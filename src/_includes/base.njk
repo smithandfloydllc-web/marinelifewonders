@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 <script type="application/ld+json">{{ page | schema(site, books, { kind: kind, title: title, description: description, pageType: pageType, book: book, species: sp, items: species if kind == 'pillar' else null, base: '/marine-mammals/', aboutName: aboutName or (cmp.a + ' and ' + cmp.b if cmp else null), aboutWiki: aboutWiki, faq: faq or (cmp.faq if cmp else null) }) | safe }}</script>
 </head>
@@ -22,44 +22,70 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="/">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20c4-6 9-6 13 0s9 6 13 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M3 12c4-6 9-6 13 0s9 6 13 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".45"/></svg>
-      <span><strong>{{ site.name }}</strong><small>{{ site.tagline }}</small></span>
+    <a class="brand" href="/" aria-label="Marine Life Wonders, home">
+      {% include "emblem.njk" %}
+      <span class="wordmark"><span>Marine Life</span><span>Wonders</span></span>
     </a>
-    <nav aria-label="Main">
-      <a href="/marine-mammals/"{% if page.url.startsWith('/marine-mammals/') %} aria-current="page"{% endif %}>Marine mammals</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="/marine-mammals/"{% if page.url.startsWith('/marine-mammals/') or page.url.startsWith('/compare/') %} aria-current="page"{% endif %}>Marine mammals</a>
+      <a href="/marine-life-a-z/"{% if page.url == '/marine-life-a-z/' %} aria-current="page"{% endif %}>A–Z</a>
+      <a href="/tools/whale-size-comparison/"{% if page.url.startsWith('/tools/') %} aria-current="page"{% endif %}>Explore</a>
       <a href="/books/"{% if page.url.startsWith('/books/') %} aria-current="page"{% endif %}>Books</a>
       <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
-      <a href="/editorial-standards/"{% if page.url == '/editorial-standards/' %} aria-current="page"{% endif %}>Sources</a>
     </nav>
+    <a class="search-link" href="/search/" aria-label="Search Marine Life Wonders">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Search</span>
+    </a>
   </div>
 </header>
-<main id="main">
+<main id="main" data-pagefind-body>
 {{ content | safe }}
 </main>
 <footer class="site-footer">
+  <svg class="footer-contours" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 C150 90 300 140 450 110 S750 70 900 100 1100 130 1200 95" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M0 140 C200 115 330 155 500 128 S780 95 950 122 1120 145 1200 120" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M0 100 C120 70 280 115 420 88 S720 45 880 78 1080 108 1200 70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
   <div class="wrap footer-grid">
     <div>
-      <p class="footer-brand">{{ site.name }}</p>
-      <p>Clear, sourced explanations of ocean life from the author of the {{ site.series }} series.</p>
+      <a class="brand brand--footer" href="/">
+        {% include "emblem.njk" %}
+        <span class="wordmark"><span>Marine Life</span><span>Wonders</span></span>
+      </a>
+      <p class="footer-about">A digital natural history guide to the ocean, from the author of the {{ site.series }} series.</p>
     </div>
     <div>
-      <p class="footer-head">Site</p>
+      <p class="footer-head">Explore</p>
       <ul>
-        <li><a href="/marine-life-a-z/">Marine life A–Z</a></li>
         <li><a href="/marine-mammals/">Marine mammals</a></li>
-        <li><a href="/books/">The books</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/lucas-s-smith/">The author</a></li>
-        <li><a href="/editorial-standards/">Editorial standards and sources</a></li>
+        <li><a href="/marine-life-a-z/">Marine life A–Z</a></li>
+        <li><a href="/tools/whale-size-comparison/">Whale size comparison</a></li>
+        <li><a href="/search/">Search</a></li>
       </ul>
     </div>
     <div>
-      <p class="footer-head">Disclosure</p>
-      <p>Book links go to Amazon. Marine Life Wonders is published by {{ site.publisher }}, which also publishes the books.</p>
+      <p class="footer-head">Books</p>
+      <ul>
+        <li><a href="/books/">{{ site.series }}</a></li>
+        <li><a href="/lucas-s-smith/">About the author</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-head">About</p>
+      <ul>
+        <li><a href="/about/">About the site</a></li>
+        <li><a href="/editorial-standards/">Editorial standards</a></li>
+        <li><a href="/editorial-standards/#corrections">Corrections</a></li>
+        <li><a href="mailto:hello@marinelifewonders.com">Contact</a></li>
+      </ul>
     </div>
   </div>
-  <div class="wrap footer-base">© 2026 {{ site.publisher }}</div>
+  <div class="wrap footer-base">
+    <span>© 2026 {{ site.publisher }}</span>
+    <span>Book links go to Amazon. {{ site.publisher }} publishes both this site and the books.</span>
+  </div>
 </footer>
 </body>
 </html>

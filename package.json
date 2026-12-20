@@ -5,15 +5,18 @@
   "description": "marinelifewonders.com - Eleventy site for the Ocean Life Explained book series, served from Cloudflare Workers static assets.",
   "type": "module",
   "scripts": {
-    "build": "eleventy",
+    "build": "eleventy && pagefind --site _site --output-subdir pagefind",
     "start": "eleventy --serve --port=8792",
-    "check": "eleventy --quiet && node scripts/check.mjs",
+    "check": "eleventy --quiet && pagefind --site _site --output-subdir pagefind --silent && node scripts/check.mjs",
     "dev": "wrangler dev --port 8793",
     "deploy": "npm run check && wrangler deploy"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.7",
+    "pagefind": "^1.6.0",
     "wrangler": "^4.0.0"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

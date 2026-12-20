@@ -10,7 +10,7 @@ const files = [];
 (function walk(d) {
   for (const f of fs.readdirSync(d)) {
     const p = path.join(d, f);
-    if (fs.statSync(p).isDirectory()) walk(p); else if (p.endsWith('.html')) files.push(p);
+    if (fs.statSync(p).isDirectory()) walk(p); else if (p.endsWith('.html') && !p.includes(`${path.sep}pagefind${path.sep}`)) files.push(p);
   }
 })(root);
 

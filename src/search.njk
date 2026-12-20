@@ -1,0 +1,23 @@
+---
+layout: base.njk
+kind: page
+title: "Search"
+description: "Search every marine life profile, comparison and guide on Marine Life Wonders."
+permalink: /search/
+eleventyExcludeFromCollections: true
+---
+<div class="wrap prose" data-pagefind-ignore>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Search</nav>
+  <h1>Search Marine Life Wonders</h1>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <div id="search"></div>
+  <script src="/pagefind/pagefind-ui.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      new PagefindUI({ element: '#search', showSubResults: true, showImages: false, autofocus: true });
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) { var i = document.querySelector('#search input'); if (i) { i.value = q; i.dispatchEvent(new Event('input')); } }
+    });
+  </script>
+  <noscript><p>Search needs JavaScript. Try the <a href="/marine-life-a-z/">Marine life A–Z</a> instead.</p></noscript>
+</div>

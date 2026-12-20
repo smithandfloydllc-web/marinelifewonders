@@ -7,77 +7,175 @@ description: "Marine life explained clearly and in order: whales, sea turtles, c
 permalink: /
 ---
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">{{ site.series }}</p>
-      <h1>Marine Life, Explained</h1>
-      <p class="lead">Marine life is every animal, plant and microorganism that lives in the salt water of seas and oceans, from microscopic phytoplankton to the blue whale. Scientists have documented more than 242,000 marine species, and perhaps two million more have yet to be described (<a href="https://en.wikipedia.org/wiki/Marine_life">Wikipedia, Marine life</a>).</p>
-      <p>Marine Life Wonders explains that world clearly and in order, for curious adults, students and the parents who teach them. Every page names its sources, and every topic has a book behind it for readers who want to go further.</p>
-      <p class="hero-actions"><a class="button" href="#topics">Start with a topic</a> <a class="button button--ghost" href="/books/">See the books</a></p>
-    </div>
-    <figure class="depth-figure" aria-label="The ocean's light zones by depth">
-      <svg viewBox="0 0 240 300" role="img">
-        <title>Ocean zones by depth</title>
-        <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9fc2"/><stop offset=".25" stop-color="#1f5f86"/><stop offset=".6" stop-color="#0d2f4c"/><stop offset="1" stop-color="#050f1d"/></linearGradient></defs>
-        <rect x="0" y="0" width="240" height="300" rx="12" fill="url(#sea)"/>
-        <g font-family="Source Sans 3, sans-serif" font-size="11" fill="#e9f3f8">
-          <text x="14" y="30">Sunlight zone</text><text x="226" y="30" text-anchor="end" opacity=".8">0–200 m</text>
-          <line x1="14" y1="62" x2="226" y2="62" stroke="#e9f3f8" stroke-opacity=".25"/>
-          <text x="14" y="84">Twilight zone</text><text x="226" y="84" text-anchor="end" opacity=".8">200–1,000 m</text>
-          <line x1="14" y1="118" x2="226" y2="118" stroke="#e9f3f8" stroke-opacity=".25"/>
-          <text x="14" y="140">Midnight zone</text><text x="226" y="140" text-anchor="end" opacity=".8">1,000–4,000 m</text>
-          <line x1="14" y1="178" x2="226" y2="178" stroke="#e9f3f8" stroke-opacity=".25"/>
-          <text x="14" y="200">Abyssal zone</text><text x="226" y="200" text-anchor="end" opacity=".8">4,000–6,000 m</text>
-          <line x1="14" y1="236" x2="226" y2="236" stroke="#e9f3f8" stroke-opacity=".25"/>
-          <text x="14" y="258">Hadal zone</text><text x="226" y="258" text-anchor="end" opacity=".8">6,000 m +</text>
-        </g>
-      </svg>
-      <figcaption>Ocean zones by depth. Source: <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>.</figcaption>
-    </figure>
+  <svg class="hero-art" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="h-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#167D8D"/><stop offset=".45" stop-color="#103B50"/><stop offset="1" stop-color="#071D2B"/></linearGradient>
+      <linearGradient id="h-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7F3F2" stop-opacity=".22"/><stop offset="1" stop-color="#E7F3F2" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1440" height="560" fill="url(#h-sea)"/>
+    <g fill="url(#h-ray)">
+      <polygon points="820,0 900,0 1060,560 900,560"/><polygon points="960,0 1010,0 1220,560 1120,560"/>
+      <polygon points="1080,0 1150,0 1400,560 1290,560"/><polygon points="700,0 740,0 820,560 760,560"/>
+    </g>
+    <g fill="#E7F3F2" opacity=".35">
+      <circle cx="980" cy="420" r="3"/><circle cx="1010" cy="380" r="2"/><circle cx="995" cy="330" r="2.5"/><circle cx="1180" cy="460" r="2"/><circle cx="1200" cy="410" r="3"/><circle cx="1215" cy="360" r="1.5"/><circle cx="880" cy="480" r="2"/>
+    </g>
+    <path d="M0 520 C200 495 380 545 600 515 S1000 480 1200 510 1360 530 1440 505 V560 H0Z" fill="#071D2B" opacity=".8"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Discover the world beneath the waves</p>
+    <h1>Marine Life, Explained.</h1>
+    <p class="hero-sub">Explore the animals, ecosystems and science of the ocean through clear, carefully sourced guides.</p>
+    <p class="hero-actions"><a class="button button--light" href="#explore">Explore marine life <span aria-hidden="true">→</span></a> <a class="button button--outline-light" href="#journey">Journey through the ocean</a></p>
   </div>
 </section>
 
-<section class="section" id="topics">
+<section class="intro-band">
+  <div class="wrap intro-grid">
+    <h2>What is marine life?</h2>
+    <p>Marine life is every animal, plant and microorganism that lives in the salt water of seas and oceans, from microscopic phytoplankton to the blue whale. Scientists have documented more than 242,000 marine species, and perhaps two million more have yet to be described (<a href="https://en.wikipedia.org/wiki/Marine_life">Wikipedia, Marine life</a>).</p>
+  </div>
+</section>
+
+<section class="numbers" aria-label="The ocean by the numbers">
+  <div class="wrap numbers-grid">
+    <a class="number" href="https://en.wikipedia.org/wiki/Marine_life"><strong>242,000+</strong><span>marine species documented by scientists</span></a>
+    <a class="number" href="https://noaa.gov/jetstream/ocean/layers-of-ocean"><strong>5</strong><span>depth zones, from sunlight to the hadal trenches</span></a>
+    <a class="number" href="https://iucn-csg.org/red-list-status-of-cetaceans/"><strong>93</strong><span>species of whales, dolphins and porpoises</span></a>
+    <a class="number" href="/marine-mammals/blue-whale/"><strong>110 ft</strong><span>length of a blue whale, the largest animal ever</span></a>
+  </div>
+  <p class="wrap numbers-note">Each number links to its source.</p>
+</section>
+
+<section class="section" id="explore">
   <div class="wrap">
-    <h2>Start with a topic</h2>
-    <p class="section-lead">Seven areas of marine life, each covered in depth by one of the books. Guides on each topic are being added through 2027.</p>
-    <ul class="topic-grid">
+    <div class="section-head">
+      <h2>Explore marine life</h2>
+      <p>Seven areas of ocean life, each covered in depth by a book in the {{ site.series }} series.</p>
+    </div>
+    <ul class="cat-grid">
       {% for t in site.topics %}{% set b = books | bookBySlug(t.book) %}
-      <li class="topic-card">
-        <h3>{{ t.name }}</h3>
-        <p>{{ t.blurb }}</p>
-        {% if t.hub %}<a href="{{ t.hub }}">Explore {{ t.name | lower }}</a><br>{% endif %}
-        <a href="/books/{{ b.slug }}/">Read about <cite>{{ b.title }}</cite></a>
+      <li class="cat-card cat--{{ loop.index }}">
+        <a href="{{ t.hub or ('/books/' + b.slug + '/') }}">
+          {% include "cat-art.njk" %}
+          <span class="cat-text">
+            <span class="cat-name">{{ t.name }}</span>
+            <span class="cat-blurb">{{ t.blurb }}</span>
+            <span class="cat-more">{% if t.hub %}Explore the guides{% else %}Read about the book · guides coming{% endif %} <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
       </li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="section section--tint">
-  <div class="wrap">
-    <h2>How this site is different</h2>
-    <div class="pillars">
-      <div><h3>Explained clearly</h3><p>Plain language, terms defined once, and diagrams wherever a picture explains faster than words.</p></div>
-      <div><h3>Checked and sourced</h3><p>Facts come from NOAA, the IUCN Red List, the World Register of Marine Species and peer-reviewed research, and each page shows when it was last reviewed. <a href="/editorial-standards/">How we source</a>.</p></div>
-      <div><h3>Go deeper with the books</h3><p>Each topic points to the book in the {{ site.series }} series that covers it in full.</p></div>
+<section class="journey" id="journey">
+  <div class="wrap journey-grid">
+    <div>
+      <h2>Journey through the ocean</h2>
+      <p>Scientists divide the ocean into five layers by depth. Most visible light stays in the top 200 meters, and below 1,000 meters it is dark all the time. Select a zone to see what it is like.</p>
+      <p class="journey-source">Source: <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>.</p>
+      <p><a class="button button--light" href="/books/deep-sea-exploration/">Explore the deep sea book <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div class="zones" data-zones>
+      <div class="zone-list" role="tablist" aria-label="Ocean zones">
+        <button role="tab" aria-selected="true" aria-controls="z1" id="t1">Sunlight zone <span>0–200 m</span></button>
+        <button role="tab" aria-selected="false" aria-controls="z2" id="t2">Twilight zone <span>200–1,000 m</span></button>
+        <button role="tab" aria-selected="false" aria-controls="z3" id="t3">Midnight zone <span>1,000–4,000 m</span></button>
+        <button role="tab" aria-selected="false" aria-controls="z4" id="t4">Abyssal zone <span>4,000–6,000 m</span></button>
+        <button role="tab" aria-selected="false" aria-controls="z5" id="t5">Hadal zone <span>below 6,000 m</span></button>
+      </div>
+      <div class="zone-panels">
+        <div role="tabpanel" id="z1" aria-labelledby="t1"><p>Also called the epipelagic zone. Enough sunlight reaches this layer for phytoplankton and seaweeds to photosynthesize, which makes it the source of most of the ocean's food.</p></div>
+        <div role="tabpanel" id="z2" aria-labelledby="t2" hidden><p>The mesopelagic, or midwater, zone. Sunlight here is very faint, water temperature drops fast with depth, and animals begin to make their own light (bioluminescence).</p></div>
+        <div role="tabpanel" id="z3" aria-labelledby="t3" hidden><p>The bathypelagic zone is in constant darkness, lit only by bioluminescent animals, and stays near 39°F (4°C). At 4,000 meters the pressure exceeds 5,850 pounds per square inch, yet <a href="/marine-mammals/sperm-whale/">sperm whales</a> dive this deep to hunt.</p></div>
+        <div role="tabpanel" id="z4" aria-labelledby="t4" hidden><p>The abyssopelagic zone is pitch black and near freezing, and few creatures live here. Its name comes from a Greek word meaning "no bottom." Three-quarters of the deep-ocean floor lies in this zone.</p></div>
+        <div role="tabpanel" id="z5" aria-labelledby="t5" hidden><p>The hadalpelagic zone runs from 6,000 meters to the very bottom: 10,994 meters in the Mariana Trench, where water pressure exceeds 8 tons per square inch. Even here, life exists.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap">
-    <h2>The books</h2>
-    <p class="section-lead">{{ site.series }} is a series by {{ site.author }}, published by {{ site.publisher }}. Each book stands on its own and can be read in any order.</p>
-    <ul class="book-grid">
-      {% for b in books | where("page", true) %}
-      <li class="book-card">
-        <a href="/books/{{ b.slug }}/">{% include "cover.njk" %}<span class="book-card-title">{{ b.title }}</span></a>
-        <p>{{ b.summary }}</p>
-      </li>
-      {% endfor %}
+  <div class="wrap featured">
+    <div class="featured-intro">
+      <h2>Featured</h2>
+      <p>Guides that answer the questions people ask most about ocean life.</p>
+      <p><a href="/marine-life-a-z/">See everything A–Z <span aria-hidden="true">→</span></a></p>
+    </div>
+    <a class="featured-main" href="/tools/whale-size-comparison/">
+      <span class="featured-art" aria-hidden="true">
+        <svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#103B50"/>
+          <g fill="#83C5BE"><rect x="30" y="40" width="340" height="18" rx="9"/><rect x="30" y="72" width="263" height="18" rx="9" opacity=".85"/><rect x="30" y="104" width="186" height="18" rx="9" opacity=".7"/><rect x="30" y="136" width="99" height="18" rx="9" opacity=".55"/><rect x="30" y="168" width="19" height="18" rx="9" fill="#E58B76"/></g>
+        </svg>
+      </span>
+      <span class="featured-label">Interactive</span>
+      <span class="featured-title">Whale size comparison</span>
+      <span class="featured-text">See the blue whale, sperm whale, orca and more drawn to scale beside a person.</span>
+    </a>
+    <ul class="featured-list">
+      <li><a href="/marine-mammals/are-orcas-dolphins/"><span class="featured-label">Short answer</span>Are orcas dolphins?</a></li>
+      <li><a href="/compare/dolphin-vs-porpoise/"><span class="featured-label">Comparison</span>Dolphin vs porpoise</a></li>
+      <li><a href="/marine-mammals/blue-whale/"><span class="featured-label">Profile</span>Blue whale: the largest animal ever</a></li>
     </ul>
-    <p><a href="/books/">See all books in the series</a></p>
   </div>
 </section>
-<p class="wrap updated">Last reviewed: December 20, 2026</p>
+
+<section class="section section--foam">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Meet the inhabitants</h2>
+      <p><a href="/marine-mammals/">All marine mammal profiles <span aria-hidden="true">→</span></a></p>
+    </div>
+    <ul class="inhabitants">
+      {% for s in species %}
+      {%- set status = "" -%}
+      {%- for f in s.facts %}{% if f[0] == "IUCN Red List" %}{% set status = "IUCN: " + f[1] %}{% endif %}{% endfor -%}
+      {%- if not status %}{% for f in s.facts %}{% if f[0] == "US Endangered Species Act" %}{% set status = "US: " + f[1] %}{% endif %}{% endfor %}{% endif -%}
+      <li><a href="/marine-mammals/{{ s.slug }}/">
+        <span class="inh-name">{{ s.name }}</span>
+        <em class="inh-sci">{{ s.sci }}</em>
+        <span class="inh-group">{{ s.group }}</span>
+        <span class="inh-status">{{ status.split(" (")[0] }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="wrap books-band">
+    <div>
+      <p class="eyebrow eyebrow--dark">The {{ site.series }} series</p>
+      <h2>Go deeper with the books</h2>
+      <p>{{ site.series }} is a series of 13 science-based guides by {{ site.author }}, published by {{ site.publisher }}. Each book stands on its own. New to the subject? Start with <a href="/books/marine-biology/"><cite>Marine Biology</cite></a>.</p>
+      <p><a class="button" href="/books/">See all the books <span aria-hidden="true">→</span></a></p>
+    </div>
+    <ul class="cover-row">
+      {% for b in books | where("page", true) %}{% if b.series !== false %}
+      <li><a href="/books/{{ b.slug }}/" aria-label="{{ b.title }}">{% include "cover.njk" %}</a></li>{% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="standards">
+  <div class="wrap standards-grid">
+    <h2>Our editorial standards</h2>
+    <div><strong>Sourced</strong><span>Facts come from NOAA, the IUCN Red List and other scientific bodies, with sources linked on the page.</span></div>
+    <div><strong>Dated</strong><span>Guides show when they were last reviewed.</span></div>
+    <div><strong>Correctable</strong><span>Report an error and we fix it and note the change.</span></div>
+    <a href="/editorial-standards/">Read our editorial standards <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('[data-zones] [role="tab"]');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (o) { o.setAttribute('aria-selected', o === t); document.getElementById(o.getAttribute('aria-controls')).hidden = o !== t; });
+    });
+  });
+})();
+</script>
