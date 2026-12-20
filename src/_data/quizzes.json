@@ -2,19 +2,34 @@
   "/marine-mammals/orca/": [
     {
       "q": "Which animal family does the orca belong to?",
-      "options": ["The porpoise family", "The baleen whale family", "The dolphin family", "The seal family"],
+      "options": [
+        "The porpoise family",
+        "The baleen whale family",
+        "The dolphin family",
+        "The seal family"
+      ],
       "answer": 2,
       "why": "The orca belongs to the family Delphinidae, the oceanic dolphins, and is the largest member of that family."
     },
     {
       "q": "How big can an adult orca get?",
-      "options": ["Up to 32 feet and 11 tons", "Up to 16 feet and 2 tons", "Up to 60 feet and 40 tons", "Up to 110 feet and 150 tons"],
+      "options": [
+        "Up to 32 feet and 11 tons",
+        "Up to 16 feet and 2 tons",
+        "Up to 60 feet and 40 tons",
+        "Up to 110 feet and 150 tons"
+      ],
       "answer": 0,
       "why": "Adult orcas reach up to 32 feet and 11 tons."
     },
     {
       "q": "What do resident orcas in the North Pacific mainly eat?",
-      "options": ["Krill", "Marine mammals and squid", "Seagrass", "Fish, mainly salmon"],
+      "options": [
+        "Krill",
+        "Marine mammals and squid",
+        "Seagrass",
+        "Fish, mainly salmon"
+      ],
       "answer": 3,
       "why": "Residents eat fish, mainly salmon, while transients hunt marine mammals and squid."
     }
@@ -22,19 +37,34 @@
   "/marine-mammals/blue-whale/": [
     {
       "q": "What is the blue whale best known for?",
-      "options": ["Being the largest toothed whale", "Being the largest animal ever known to have lived on Earth", "Being the smallest baleen whale", "Living only in the Arctic"],
+      "options": [
+        "Being the largest toothed whale",
+        "Being the largest animal ever known to have lived on Earth",
+        "Being the smallest baleen whale",
+        "Living only in the Arctic"
+      ],
       "answer": 1,
       "why": "The blue whale is the largest animal ever known to have lived on Earth."
     },
     {
       "q": "What do blue whales eat almost entirely?",
-      "options": ["Squid", "Salmon", "Krill", "Seals"],
+      "options": [
+        "Squid",
+        "Salmon",
+        "Krill",
+        "Seals"
+      ],
       "answer": 2,
       "why": "Blue whales feed almost exclusively on krill, small shrimp-like crustaceans."
     },
     {
       "q": "How does a blue whale catch its food?",
-      "options": ["It strains food from huge mouthfuls of water with plates of baleen", "It bites prey with sharp teeth", "It sucks food off the seafloor", "It stuns prey with its tail"],
+      "options": [
+        "It strains food from huge mouthfuls of water with plates of baleen",
+        "It bites prey with sharp teeth",
+        "It sucks food off the seafloor",
+        "It stuns prey with its tail"
+      ],
       "answer": 0,
       "why": "Blue whales are baleen whales: instead of teeth they have plates of baleen that strain krill from huge mouthfuls of water."
     }
@@ -42,19 +72,34 @@
   "/marine-mammals/humpback-whale/": [
     {
       "q": "What is bubble-net feeding?",
-      "options": ["Whales hide inside bubbles to rest", "Whales blow bubbles to call their calves", "Whales pop bubbles made by fish", "Whales blow curtains of air bubbles around a school of fish, then lunge up through the middle"],
+      "options": [
+        "Whales hide inside bubbles to rest",
+        "Whales blow bubbles to call their calves",
+        "Whales pop bubbles made by fish",
+        "Whales blow curtains of air bubbles around a school of fish, then lunge up through the middle"
+      ],
       "answer": 3,
       "why": "Groups of humpbacks blow curtains of air bubbles around a school of fish, then lunge up through the middle of this bubble net with their mouths open."
     },
     {
       "q": "How far do some humpback populations travel each way on migration?",
-      "options": ["About 50 miles", "About 5,000 miles", "About 500 miles", "About 50,000 miles"],
+      "options": [
+        "About 50 miles",
+        "About 5,000 miles",
+        "About 500 miles",
+        "About 50,000 miles"
+      ],
       "answer": 1,
       "why": "Some populations travel about 5,000 miles each way between feeding and breeding grounds."
     },
     {
       "q": "How big does a humpback whale grow?",
-      "options": ["Up to about 16 feet and 2 tons", "Up to about 32 feet and 11 tons", "Up to about 60 feet and 40 tons", "Up to about 110 feet and 165 tons"],
+      "options": [
+        "Up to about 16 feet and 2 tons",
+        "Up to about 32 feet and 11 tons",
+        "Up to about 60 feet and 40 tons",
+        "Up to about 110 feet and 165 tons"
+      ],
       "answer": 2,
       "why": "The humpback grows up to about 60 feet long and about 40 tons."
     }
@@ -62,19 +107,34 @@
   "/marine-mammals/sperm-whale/": [
     {
       "q": "What is special about the sperm whale's size?",
-      "options": ["It is the largest of the toothed whales", "It is the largest animal ever", "It is the smallest whale", "It is the largest baleen whale"],
+      "options": [
+        "It is the largest of the toothed whales",
+        "It is the largest animal ever",
+        "It is the smallest whale",
+        "It is the largest baleen whale"
+      ],
       "answer": 0,
       "why": "The sperm whale is the largest of the toothed whales, with males reaching about 52 feet and 45 tons."
     },
     {
       "q": "How deep do sperm whales routinely dive?",
-      "options": ["About 20 feet", "About 200 feet", "About 20,000 feet", "About 2,000 feet"],
+      "options": [
+        "About 20 feet",
+        "About 200 feet",
+        "About 20,000 feet",
+        "About 2,000 feet"
+      ],
       "answer": 3,
       "why": "Their deep dives routinely reach 2,000 feet and can last 45 minutes."
     },
     {
       "q": "What do sperm whales mostly eat?",
-      "options": ["Krill", "Squid", "Seagrass", "Jellyfish"],
+      "options": [
+        "Krill",
+        "Squid",
+        "Seagrass",
+        "Jellyfish"
+      ],
       "answer": 1,
       "why": "Sperm whales eat mostly squid, along with sharks, skates and fish."
     }
@@ -82,19 +142,34 @@
   "/marine-mammals/beluga-whale/": [
     {
       "q": "What color is a beluga whale when it is born?",
-      "options": ["White", "Pale blue", "Dark gray", "Black and white"],
+      "options": [
+        "White",
+        "Pale blue",
+        "Dark gray",
+        "Black and white"
+      ],
       "answer": 2,
       "why": "Belugas are born dark gray and turn white as they mature."
     },
     {
       "q": "Why are belugas nicknamed the canaries of the sea?",
-      "options": ["They make many whistles, squeals and chirps", "They have yellow skin", "They can leap high out of the water", "They eat seeds that float on the water"],
+      "options": [
+        "They make many whistles, squeals and chirps",
+        "They have yellow skin",
+        "They can leap high out of the water",
+        "They eat seeds that float on the water"
+      ],
       "answer": 0,
       "why": "Belugas whistle, squeal, moo, chirp and click so much that they earned the nickname canaries of the sea."
     },
     {
       "q": "Where do beluga whales live?",
-      "options": ["Tropical coral reefs", "Warm rivers in South America", "Only around Antarctica", "Arctic and subarctic waters"],
+      "options": [
+        "Tropical coral reefs",
+        "Warm rivers in South America",
+        "Only around Antarctica",
+        "Arctic and subarctic waters"
+      ],
       "answer": 3,
       "why": "The beluga is a small, white toothed whale of Arctic and subarctic seas."
     }
@@ -102,19 +177,34 @@
   "/marine-mammals/manatee/": [
     {
       "q": "What do manatees eat?",
-      "options": ["Fish", "Plants", "Crabs and shrimp", "Jellyfish"],
+      "options": [
+        "Fish",
+        "Plants",
+        "Crabs and shrimp",
+        "Jellyfish"
+      ],
       "answer": 1,
       "why": "Manatees are herbivores that eat up to 10 percent of their body weight in plants each day."
     },
     {
       "q": "Manatees cannot stay for long in water colder than what temperature?",
-      "options": ["32°F", "50°F", "68°F", "86°F"],
+      "options": [
+        "32°F",
+        "50°F",
+        "68°F",
+        "86°F"
+      ],
       "answer": 2,
       "why": "Manatees cannot tolerate water below 68°F for extended periods."
     },
     {
       "q": "How big is a typical adult West Indian manatee?",
-      "options": ["3 to 4 feet long and about 100 pounds", "5 to 6 feet long and about 300 pounds", "20 to 25 feet long and about 5,000 pounds", "9 to 10 feet long and about 1,000 pounds"],
+      "options": [
+        "3 to 4 feet long and about 100 pounds",
+        "5 to 6 feet long and about 300 pounds",
+        "20 to 25 feet long and about 5,000 pounds",
+        "9 to 10 feet long and about 1,000 pounds"
+      ],
       "answer": 3,
       "why": "Adults are typically 9 to 10 feet long and about 1,000 pounds."
     }
@@ -122,19 +212,34 @@
   "/sea-turtles/green-sea-turtle/": [
     {
       "q": "What is the green sea turtle named for?",
-      "options": ["The color of its shell", "The greenish color of its fat", "The color of its eggs", "The green water where it lives"],
+      "options": [
+        "The color of its shell",
+        "The greenish color of its fat",
+        "The color of its eggs",
+        "The green water where it lives"
+      ],
       "answer": 1,
       "why": "Green sea turtles are named for the greenish color of their fat, not their shells."
     },
     {
       "q": "What do adult green sea turtles mainly eat?",
-      "options": ["Algae and seagrasses", "Jellyfish", "Sea sponges", "Whelks and conch"],
+      "options": [
+        "Algae and seagrasses",
+        "Jellyfish",
+        "Sea sponges",
+        "Whelks and conch"
+      ],
       "answer": 0,
       "why": "Adults graze mainly on algae and seagrasses, and green turtles are the only herbivorous sea turtle."
     },
     {
       "q": "How big is an adult green sea turtle?",
-      "options": ["1 to 2 feet long and up to 50 pounds", "5 to 6 feet long and up to 1,000 pounds", "3 to 4 feet long and up to 400 pounds", "8 to 9 feet long and up to 2,000 pounds"],
+      "options": [
+        "1 to 2 feet long and up to 50 pounds",
+        "5 to 6 feet long and up to 1,000 pounds",
+        "3 to 4 feet long and up to 400 pounds",
+        "8 to 9 feet long and up to 2,000 pounds"
+      ],
       "answer": 2,
       "why": "Adults are 3 to 4 feet long and weigh up to 400 pounds."
     }
@@ -142,19 +247,34 @@
   "/sea-turtles/loggerhead-sea-turtle/": [
     {
       "q": "What is the loggerhead sea turtle named for?",
-      "options": ["The logs it rests on", "Its long tail", "Its flat shell", "Its large head and powerful jaws"],
+      "options": [
+        "The logs it rests on",
+        "Its long tail",
+        "Its flat shell",
+        "Its large head and powerful jaws"
+      ],
       "answer": 3,
       "why": "The loggerhead is named for its large head and powerful jaws, which crush shellfish."
     },
     {
       "q": "What do coastal juvenile and adult loggerheads mostly eat?",
-      "options": ["Seagrasses and algae", "Bottom-dwelling invertebrates such as whelks, conch and crabs", "Sea sponges", "Salps"],
+      "options": [
+        "Seagrasses and algae",
+        "Bottom-dwelling invertebrates such as whelks, conch and crabs",
+        "Sea sponges",
+        "Salps"
+      ],
       "answer": 1,
       "why": "Coastal juveniles and adults eat mostly bottom-dwelling invertebrates such as whelks, conch, crabs and horseshoe crabs."
     },
     {
       "q": "In a loggerhead nest, what decides whether a hatchling is male or female?",
-      "options": ["The temperature of the sand", "The size of the egg", "The age of the mother", "The phase of the moon"],
+      "options": [
+        "The temperature of the sand",
+        "The size of the egg",
+        "The age of the mother",
+        "The phase of the moon"
+      ],
       "answer": 0,
       "why": "The temperature of the sand decides the hatchlings' sex: cooler nests produce males and warmer nests produce females."
     }
@@ -162,39 +282,69 @@
   "/sea-turtles/leatherback-sea-turtle/": [
     {
       "q": "How big is an adult leatherback, the largest turtle in the world?",
-      "options": ["2 to 3 feet long and 100 to 150 pounds", "3 to 4 feet long and 250 to 400 pounds", "5 to 6 feet long and 750 to 1,000 pounds", "10 to 12 feet long and 3,000 to 4,000 pounds"],
+      "options": [
+        "2 to 3 feet long and 100 to 150 pounds",
+        "3 to 4 feet long and 250 to 400 pounds",
+        "5 to 6 feet long and 750 to 1,000 pounds",
+        "10 to 12 feet long and 3,000 to 4,000 pounds"
+      ],
       "answer": 2,
       "why": "The leatherback is the largest turtle in the world: 5 to 6 feet long and 750 to 1,000 pounds."
     },
     {
       "q": "What covers a leatherback's back instead of a hard shell?",
-      "options": ["Thick fur", "Rubbery skin over a layer of small bones", "Large overlapping scales", "A shell made of coral"],
+      "options": [
+        "Thick fur",
+        "Rubbery skin over a layer of small bones",
+        "Large overlapping scales",
+        "A shell made of coral"
+      ],
       "answer": 1,
       "why": "Instead of hard scutes, the leatherback's back is covered in mostly black, rubbery skin over a layer of small bones."
     },
     {
       "q": "What does a leatherback live on almost entirely?",
-      "options": ["Seagrass", "Sea sponges", "Crabs", "Jellyfish"],
+      "options": [
+        "Seagrass",
+        "Sea sponges",
+        "Crabs",
+        "Jellyfish"
+      ],
       "answer": 3,
       "why": "The leatherback lives almost entirely on jellyfish, along with other soft-bodied prey such as salps."
     }
   ],
   "/sea-turtles/hawksbill-sea-turtle/": [
     {
-      "q": "What gives the hawksbill sea turtle its name?",
-      "options": ["A narrow, pointed beak shaped like a hawk's", "Wide flippers shaped like wings", "A habit of hunting from the air", "Feathery patterns on its head"],
+      "q": "What does a hawksbill's beak look like?",
+      "options": [
+        "Narrow and pointed, like a hawk's",
+        "Wide and flat, like a duck's",
+        "Short and blunt",
+        "Long and thin, like a needle"
+      ],
       "answer": 0,
       "why": "Hawksbills have a tapered head and a narrow, pointed beak shaped like a hawk's."
     },
     {
       "q": "What is the hawksbill's main food?",
-      "options": ["Seagrasses", "Krill", "Sea sponges", "Salps"],
+      "options": [
+        "Seagrasses",
+        "Krill",
+        "Sea sponges",
+        "Salps"
+      ],
       "answer": 2,
       "why": "Hawksbills eat mainly sea sponges and are the only sea turtle that can survive on a diet made up mainly of sponges."
     },
     {
       "q": "What is the main reason hawksbills are critically endangered?",
-      "options": ["Cold winters", "Attacks by sharks", "A shortage of sponges", "Hunting for their shell, sold as tortoiseshell"],
+      "options": [
+        "Cold winters",
+        "Attacks by sharks",
+        "A shortage of sponges",
+        "Hunting for their shell, sold as tortoiseshell"
+      ],
       "answer": 3,
       "why": "Hawksbills are critically endangered mostly because of hunting for their shell, sold as tortoiseshell."
     }
@@ -202,19 +352,34 @@
   "/compare/dolphin-vs-porpoise/": [
     {
       "q": "What shape is a porpoise's dorsal fin?",
-      "options": ["Hooked or curved", "Triangular", "Long and thin like a whip", "Round like a paddle"],
+      "options": [
+        "Hooked or curved",
+        "Triangular",
+        "Long and thin like a whip",
+        "Round like a paddle"
+      ],
       "answer": 1,
       "why": "Porpoises have a triangular dorsal fin, while dolphins have a hooked or curved one."
     },
     {
       "q": "What shape are a dolphin's teeth?",
-      "options": ["Cone-shaped", "Spade-shaped", "Flat like a horse's teeth", "Dolphins have baleen, not teeth"],
+      "options": [
+        "Cone-shaped",
+        "Spade-shaped",
+        "Flat like a horse's teeth",
+        "Dolphins have baleen, not teeth"
+      ],
       "answer": 0,
       "why": "Dolphins have cone-shaped teeth, while porpoises have spade-shaped teeth."
     },
     {
       "q": "Is a porpoise a kind of dolphin?",
-      "options": ["Yes, porpoises are small dolphins", "Yes, and dolphins are a kind of porpoise too", "No, they are separate groups of toothed whales", "No, porpoises are fish"],
+      "options": [
+        "Yes, porpoises are small dolphins",
+        "Yes, and dolphins are a kind of porpoise too",
+        "No, they are separate groups of toothed whales",
+        "No, porpoises are fish"
+      ],
       "answer": 2,
       "why": "Both are toothed whales, but dolphins and porpoises are separate groups: a porpoise is not a kind of dolphin."
     }
@@ -222,19 +387,34 @@
   "/compare/seal-vs-sea-lion/": [
     {
       "q": "You see a small ear flap on the side of the animal's head. What is it?",
-      "options": ["A true seal", "A walrus", "A manatee", "A sea lion"],
+      "options": [
+        "A true seal",
+        "A walrus",
+        "A manatee",
+        "A sea lion"
+      ],
       "answer": 3,
       "why": "A visible ear flap means a sea lion, because true seals have only ear holes."
     },
     {
       "q": "How does a true seal move on land?",
-      "options": ["It walks on its flippers", "It crawls on its belly", "It hops on its tail", "It rolls on its side"],
+      "options": [
+        "It walks on its flippers",
+        "It crawls on its belly",
+        "It hops on its tail",
+        "It rolls on its side"
+      ],
       "answer": 1,
       "why": "Seals crawl on their bellies on land, while sea lions walk by rotating their hind flippers forward."
     },
     {
       "q": "How do the sounds of seals and sea lions compare?",
-      "options": ["Sea lions are loud and bark, while seals are quiet and make soft grunts", "Seals are loud and bark, while sea lions are quiet", "Both are completely silent", "Both bark loudly all day"],
+      "options": [
+        "Sea lions are loud and bark, while seals are quiet and make soft grunts",
+        "Seals are loud and bark, while sea lions are quiet",
+        "Both are completely silent",
+        "Both bark loudly all day"
+      ],
       "answer": 0,
       "why": "Sea lions are noisy and bark; seals are quieter and make soft grunts."
     }
@@ -242,19 +422,34 @@
   "/compare/manatee-vs-dugong/": [
     {
       "q": "What does a manatee's tail look like?",
-      "options": ["Split into flukes like a dolphin's", "Long and thin like a whip", "A rounded paddle", "A tall fin like a shark's"],
+      "options": [
+        "Split into flukes like a dolphin's",
+        "Long and thin like a whip",
+        "A rounded paddle",
+        "A tall fin like a shark's"
+      ],
       "answer": 2,
       "why": "A manatee's tail is a rounded paddle, while a dugong's tail is split into flukes like a dolphin's."
     },
     {
       "q": "Where does the dugong live?",
-      "options": ["In the Indo-Pacific, from East Africa to Australia", "Along the coast from Florida to Brazil", "In the Amazon River", "Along the west coast of Africa"],
+      "options": [
+        "In the Indo-Pacific, from East Africa to Australia",
+        "Along the coast from Florida to Brazil",
+        "In the Amazon River",
+        "Along the west coast of Africa"
+      ],
       "answer": 0,
       "why": "The dugong lives in the Indo-Pacific, from East Africa to Australia, and its range never meets the manatees' ranges."
     },
     {
       "q": "How many living species of sea cow are there?",
-      "options": ["Two", "Four", "Six", "Ten"],
+      "options": [
+        "Two",
+        "Four",
+        "Six",
+        "Ten"
+      ],
       "answer": 1,
       "why": "There are four living species: three manatees and the dugong."
     }
@@ -262,19 +457,34 @@
   "/compare/marine-life-vs-marine-biology/": [
     {
       "q": "What is the difference between marine life and marine biology?",
-      "options": ["They mean exactly the same thing", "Marine life is animals and marine biology is plants", "Marine life is a science and marine biology is a group of animals", "Marine life is the living things of the sea, and marine biology is the science that studies them"],
+      "options": [
+        "They mean exactly the same thing",
+        "Marine life is animals and marine biology is plants",
+        "Marine life is a science and marine biology is a group of animals",
+        "Marine life is the living things of the sea, and marine biology is the science that studies them"
+      ],
       "answer": 3,
       "why": "Marine life is the living things in the sea; marine biology is the science that studies them."
     },
     {
       "q": "Which of these is an example of marine life, not a part of marine biology?",
-      "options": ["Ichthyology", "Phycology", "Phytoplankton", "Invertebrate zoology"],
+      "options": [
+        "Ichthyology",
+        "Phycology",
+        "Phytoplankton",
+        "Invertebrate zoology"
+      ],
       "answer": 2,
       "why": "Phytoplankton are living things, so they are marine life, while ichthyology, phycology and invertebrate zoology are fields of marine biology."
     },
     {
       "q": "How is oceanography different from marine biology?",
-      "options": ["Oceanography only studies whales", "Oceanography is the broader science of the ocean, also covering its circulation, seafloor geology and chemistry", "Oceanography is the study of lakes and rivers", "Oceanography is another name for fishing"],
+      "options": [
+        "Oceanography only studies whales",
+        "Oceanography is the broader science of the ocean, also covering its circulation, seafloor geology and chemistry",
+        "Oceanography is the study of lakes and rivers",
+        "Oceanography is another name for fishing"
+      ],
       "answer": 1,
       "why": "Oceanography is the broader science of the ocean, which also covers its circulation, seafloor geology and chemistry, while marine biology focuses on the life in it."
     }
@@ -282,19 +492,34 @@
   "/marine-mammals/": [
     {
       "q": "What is a marine mammal?",
-      "options": ["A mammal that relies on the ocean to survive", "Any animal that lives in the sea", "A fish that breathes air", "A mammal that never leaves the water"],
+      "options": [
+        "A mammal that relies on the ocean to survive",
+        "Any animal that lives in the sea",
+        "A fish that breathes air",
+        "A mammal that never leaves the water"
+      ],
       "answer": 0,
       "why": "Marine mammals are mammals that rely on the ocean to survive, and some, like seals and sea lions, come ashore or onto ice."
     },
     {
       "q": "Which group includes whales, dolphins and porpoises?",
-      "options": ["Pinnipeds", "Sirenians", "Marine carnivores", "Cetaceans"],
+      "options": [
+        "Pinnipeds",
+        "Sirenians",
+        "Marine carnivores",
+        "Cetaceans"
+      ],
       "answer": 3,
       "why": "Cetaceans are the whales, dolphins and porpoises, and they live entirely in water."
     },
     {
       "q": "What is the largest marine mammal?",
-      "options": ["The sperm whale", "The humpback whale", "The blue whale", "The orca"],
+      "options": [
+        "The sperm whale",
+        "The humpback whale",
+        "The blue whale",
+        "The orca"
+      ],
       "answer": 2,
       "why": "The blue whale is the largest marine mammal and also the largest animal ever known to have lived."
     }
@@ -302,19 +527,34 @@
   "/marine-mammals/types-of-whales/": [
     {
       "q": "What are the two groups that every whale belongs to?",
-      "options": ["Warm-water whales and cold-water whales", "Baleen whales and toothed whales", "Big whales and small whales", "Coastal whales and deep-sea whales"],
+      "options": [
+        "Warm-water whales and cold-water whales",
+        "Baleen whales and toothed whales",
+        "Big whales and small whales",
+        "Coastal whales and deep-sea whales"
+      ],
       "answer": 1,
       "why": "Every whale belongs to one of two groups: baleen whales and toothed whales."
     },
     {
       "q": "How do baleen whales feed?",
-      "options": ["They catch large prey with teeth", "They scrape plants off rocks", "They filter krill and small fish through baleen plates", "They swallow sand and spit out the food"],
+      "options": [
+        "They catch large prey with teeth",
+        "They scrape plants off rocks",
+        "They filter krill and small fish through baleen plates",
+        "They swallow sand and spit out the food"
+      ],
       "answer": 2,
       "why": "Baleen whales filter krill and small fish through baleen plates made of keratin."
     },
     {
       "q": "Which of these is a toothed whale?",
-      "options": ["Sperm whale", "Blue whale", "Humpback whale", "Fin whale"],
+      "options": [
+        "Sperm whale",
+        "Blue whale",
+        "Humpback whale",
+        "Fin whale"
+      ],
       "answer": 0,
       "why": "The sperm whale is a toothed whale, while blue, fin and humpback whales are baleen whales."
     }
@@ -322,19 +562,34 @@
   "/marine-mammals/are-orcas-dolphins/": [
     {
       "q": "What kind of animal is an orca, scientifically?",
-      "options": ["A baleen whale", "A porpoise", "A large seal", "A dolphin"],
+      "options": [
+        "A baleen whale",
+        "A porpoise",
+        "A large seal",
+        "A dolphin"
+      ],
       "answer": 3,
       "why": "The orca is a dolphin: it belongs to the oceanic dolphin family, Delphinidae, and is its largest member."
     },
     {
       "q": "Why is the name \"killer whale\" not wrong?",
-      "options": ["Because orcas have baleen", "Because every dolphin is also a toothed whale", "Because orcas are larger than blue whales", "Because orcas are not related to dolphins"],
+      "options": [
+        "Because orcas have baleen",
+        "Because every dolphin is also a toothed whale",
+        "Because orcas are larger than blue whales",
+        "Because orcas are not related to dolphins"
+      ],
       "answer": 1,
       "why": "Every dolphin is also a toothed whale, so calling an orca a whale is broadly true and calling it a dolphin is more precise."
     },
     {
       "q": "How big can an adult orca get?",
-      "options": ["Up to 8 feet and 1 ton", "Up to 16 feet and 3 tons", "Up to 32 feet and 11 tons", "Up to 90 feet and 100 tons"],
+      "options": [
+        "Up to 8 feet and 1 ton",
+        "Up to 16 feet and 3 tons",
+        "Up to 32 feet and 11 tons",
+        "Up to 90 feet and 100 tons"
+      ],
       "answer": 2,
       "why": "Adult orcas reach up to 32 feet and 11 tons."
     }
@@ -342,19 +597,34 @@
   "/sea-turtles/": [
     {
       "q": "How many species of sea turtles are alive today?",
-      "options": ["Three", "Seven", "Twelve", "Twenty"],
+      "options": [
+        "Three",
+        "Seven",
+        "Twelve",
+        "Twenty"
+      ],
       "answer": 1,
       "why": "There are seven species of sea turtles alive today: the green, loggerhead, leatherback, hawksbill, Kemp's ridley, olive ridley and flatback."
     },
     {
       "q": "Which is the largest sea turtle?",
-      "options": ["Leatherback", "Green", "Loggerhead", "Hawksbill"],
+      "options": [
+        "Leatherback",
+        "Green",
+        "Loggerhead",
+        "Hawksbill"
+      ],
       "answer": 0,
       "why": "The leatherback is the largest, at 5 to 6 feet long and 750 to 1,000 pounds."
     },
     {
       "q": "Where do all sea turtles lay their eggs?",
-      "options": ["In floating seaweed", "On coral reefs", "On the deep seafloor", "On land, on sandy beaches"],
+      "options": [
+        "In floating seaweed",
+        "On coral reefs",
+        "On the deep seafloor",
+        "On land, on sandy beaches"
+      ],
       "answer": 3,
       "why": "Sea turtles spend nearly their whole lives at sea, but every one of them still lays its eggs on land, on sandy beaches."
     }
@@ -362,19 +632,34 @@
   "/sea-turtles/life-cycle/": [
     {
       "q": "About how long do sea turtle eggs incubate in the sand?",
-      "options": ["About two days", "About two weeks", "About two months", "About two years"],
+      "options": [
+        "About two days",
+        "About two weeks",
+        "About two months",
+        "About two years"
+      ],
       "answer": 2,
       "why": "The eggs incubate in the warm sand for about two months."
     },
     {
       "q": "How do hatchlings find the sea?",
-      "options": ["They move away from the dark dunes and toward the brightest horizon", "They follow their mother", "They follow the smell of seaweed", "They wait for a wave to carry them"],
+      "options": [
+        "They move away from the dark dunes and toward the brightest horizon",
+        "They follow their mother",
+        "They follow the smell of seaweed",
+        "They wait for a wave to carry them"
+      ],
       "answer": 0,
       "why": "Hatchlings find the water by moving away from the dark silhouette of the dunes and toward the brightest horizon."
     },
     {
       "q": "Where do young sea turtles spend their first years after leaving the beach?",
-      "options": ["Buried in the beach sand", "Far out in the open ocean", "In rivers", "In caves on the seafloor"],
+      "options": [
+        "Buried in the beach sand",
+        "Far out in the open ocean",
+        "In rivers",
+        "In caves on the seafloor"
+      ],
       "answer": 1,
       "why": "Young turtles spend years far out at sea, feeding near the surface, before they move to coastal feeding grounds."
     }
@@ -382,19 +667,34 @@
   "/sea-turtles/what-do-sea-turtles-eat/": [
     {
       "q": "Which is the only sea turtle that is a plant-eater as an adult?",
-      "options": ["Leatherback", "Loggerhead", "Kemp's ridley", "Green"],
+      "options": [
+        "Leatherback",
+        "Loggerhead",
+        "Kemp's ridley",
+        "Green"
+      ],
       "answer": 3,
       "why": "The green turtle is the only sea turtle that is herbivorous as an adult, grazing mainly on algae and seagrasses."
     },
     {
       "q": "Which sea turtle eats mostly sea sponges?",
-      "options": ["Loggerhead", "Hawksbill", "Flatback", "Kemp's ridley"],
+      "options": [
+        "Loggerhead",
+        "Hawksbill",
+        "Flatback",
+        "Kemp's ridley"
+      ],
       "answer": 1,
       "why": "On coral reefs, hawksbills eat mostly sea sponges."
     },
     {
       "q": "How does a sea turtle's diet change as it grows?",
-      "options": ["It never changes", "Young turtles eat only sand", "Most young turtles eat what drifts near the surface of the open ocean, then switch to an adult diet in coastal waters", "Young turtles are fed by their parents until they are adults"],
+      "options": [
+        "It never changes",
+        "Young turtles eat only sand",
+        "Most young turtles eat what drifts near the surface of the open ocean, then switch to an adult diet in coastal waters",
+        "Young turtles are fed by their parents until they are adults"
+      ],
       "answer": 2,
       "why": "Most young sea turtles start life in the open ocean, eating whatever drifts near the surface, and switch to their adult diet when they move to coastal waters."
     }
@@ -402,19 +702,34 @@
   "/deep-sea/": [
     {
       "q": "Below about what depth does sunlight fade out?",
-      "options": ["About 200 meters (656 feet)", "About 2 meters", "About 5,000 meters", "About 10,000 meters"],
+      "options": [
+        "About 200 meters (656 feet)",
+        "About 2 meters",
+        "About 5,000 meters",
+        "About 10,000 meters"
+      ],
       "answer": 0,
       "why": "Below about 200 meters (656 feet), sunlight fades out."
     },
     {
       "q": "What is marine snow?",
-      "options": ["Ice that forms on the seafloor", "White sand stirred up by fish", "Salt crystals that sink in cold water", "A steady fall of dead plankton, animals and other material from the waters above"],
+      "options": [
+        "Ice that forms on the seafloor",
+        "White sand stirred up by fish",
+        "Salt crystals that sink in cold water",
+        "A steady fall of dead plankton, animals and other material from the waters above"
+      ],
       "answer": 3,
       "why": "Marine snow is the steady fall of dead plankton, animals and other material from the waters above, and most deep animals depend on it for food."
     },
     {
       "q": "Why are red animals hard to see in the deep sea?",
-      "options": ["Deep sea predators have no eyes", "Red light is absorbed quickly in seawater, so red animals look colorless", "The seafloor is bright red", "Red skin glows and blinds attackers"],
+      "options": [
+        "Deep sea predators have no eyes",
+        "Red light is absorbed quickly in seawater, so red animals look colorless",
+        "The seafloor is bright red",
+        "Red skin glows and blinds attackers"
+      ],
       "answer": 1,
       "why": "Red light is absorbed quickly in seawater, so red animals look colorless, and effectively invisible, at depth."
     }
@@ -422,19 +737,34 @@
   "/deep-sea/challenger-deep/": [
     {
       "q": "What is the Challenger Deep?",
-      "options": ["The largest coral reef", "The coldest sea on Earth", "The deepest known point in the ocean", "The longest underwater mountain range"],
+      "options": [
+        "The largest coral reef",
+        "The coldest sea on Earth",
+        "The deepest known point in the ocean",
+        "The longest underwater mountain range"
+      ],
       "answer": 2,
       "why": "The Challenger Deep is the deepest known point in the ocean, at the southern end of the Mariana Trench."
     },
     {
       "q": "How deep is the Challenger Deep, according to NOAA?",
-      "options": ["About 1,000 meters", "About 10,935 meters", "About 4,000 meters", "About 20,000 meters"],
+      "options": [
+        "About 1,000 meters",
+        "About 10,935 meters",
+        "About 4,000 meters",
+        "About 20,000 meters"
+      ],
       "answer": 1,
       "why": "NOAA gives its depth as about 10,935 meters (35,876 feet), nearly 7 miles down."
     },
     {
       "q": "Who were the first people to reach the bottom of the Challenger Deep?",
-      "options": ["Jacques Piccard and Don Walsh", "James Cameron", "Victor Vescovo", "Kathryn Sullivan"],
+      "options": [
+        "Jacques Piccard and Don Walsh",
+        "James Cameron",
+        "Victor Vescovo",
+        "Kathryn Sullivan"
+      ],
       "answer": 0,
       "why": "Jacques Piccard and Don Walsh first reached the bottom in the bathyscaphe Trieste on January 23, 1960."
     }
@@ -442,19 +772,34 @@
   "/deep-sea/deep-sea-fish/": [
     {
       "q": "What do many lanternfish do every night?",
-      "options": ["Bury themselves in the mud", "Swim down to the trenches", "Stop glowing until morning", "Rise to the surface to feed, then sink back down by dawn"],
+      "options": [
+        "Bury themselves in the mud",
+        "Swim down to the trenches",
+        "Stop glowing until morning",
+        "Rise to the surface to feed, then sink back down by dawn"
+      ],
       "answer": 3,
       "why": "Many twilight-zone fish, such as lanternfish, rise to the surface at night to feed and sink back down by dawn."
     },
     {
       "q": "Where does the light in a deep-sea anglerfish's lure come from?",
-      "options": ["Sunlight stored in its skin", "Electricity made by its muscles", "Glowing bacteria that the fish grows in special light organs", "Shiny scales that reflect light"],
+      "options": [
+        "Sunlight stored in its skin",
+        "Electricity made by its muscles",
+        "Glowing bacteria that the fish grows in special light organs",
+        "Shiny scales that reflect light"
+      ],
       "answer": 2,
       "why": "Deep-sea anglerfish grow bioluminescent bacteria inside special light organs, and the bacteria supply the light that attracts prey."
     },
     {
       "q": "Which kind of fish holds the record for the deepest fish ever filmed?",
-      "options": ["Snailfish", "Fangtooth", "Viperfish", "Hatchetfish"],
+      "options": [
+        "Snailfish",
+        "Fangtooth",
+        "Viperfish",
+        "Hatchetfish"
+      ],
       "answer": 0,
       "why": "Snailfish hold the record for the deepest fish ever filmed, at 8,336 meters in the Izu-Ogasawara Trench in 2022."
     }
@@ -462,19 +807,34 @@
   "/deep-sea/mariana-trench-animals/": [
     {
       "q": "Which fish lives in the Mariana Trench down to about 8,000 meters?",
-      "options": ["The great white shark", "The Mariana snailfish", "The bluefin tuna", "The clownfish"],
+      "options": [
+        "The great white shark",
+        "The Mariana snailfish",
+        "The bluefin tuna",
+        "The clownfish"
+      ],
       "answer": 1,
       "why": "The deepest fish in the trench, the Mariana snailfish, lives down to about 8,000 meters."
     },
     {
       "q": "How was the Mariana Trench formed?",
-      "options": ["A meteor hit the seafloor", "An underwater volcano collapsed", "Strong currents washed the seafloor away", "One tectonic plate is diving beneath another"],
+      "options": [
+        "A meteor hit the seafloor",
+        "An underwater volcano collapsed",
+        "Strong currents washed the seafloor away",
+        "One tectonic plate is diving beneath another"
+      ],
       "answer": 3,
       "why": "The trench marks a subduction zone, where the Pacific Plate is sinking beneath the Philippine Sea Plate."
     },
     {
       "q": "What are xenophyophores?",
-      "options": ["Small shrimp-like crustaceans", "See-through fish without scales", "Among the largest single cells known", "Deep-sea jellyfish"],
+      "options": [
+        "Small shrimp-like crustaceans",
+        "See-through fish without scales",
+        "Among the largest single cells known",
+        "Deep-sea jellyfish"
+      ],
       "answer": 2,
       "why": "Xenophyophores are among the largest single cells known, often more than 10 centimeters (4 inches) across."
     }
@@ -482,19 +842,34 @@
   "/ocean-zones/": [
     {
       "q": "Which ocean zone runs from the surface down to 200 meters?",
-      "options": ["The twilight zone", "The midnight zone", "The sunlight zone", "The abyssal zone"],
+      "options": [
+        "The twilight zone",
+        "The midnight zone",
+        "The sunlight zone",
+        "The abyssal zone"
+      ],
       "answer": 2,
       "why": "The sunlight (epipelagic) zone runs from the surface to 200 meters and is where most of the ocean's visible light is found."
     },
     {
       "q": "Which ocean zone exists only in ocean trenches?",
-      "options": ["The hadal zone", "The sunlight zone", "The twilight zone", "The midnight zone"],
+      "options": [
+        "The hadal zone",
+        "The sunlight zone",
+        "The twilight zone",
+        "The midnight zone"
+      ],
       "answer": 0,
       "why": "The hadal (hadalpelagic) zone exists only in ocean trenches, from 6,000 meters to the bottom."
     },
     {
       "q": "How does each ocean zone compare with the one above it?",
-      "options": ["It is brighter and warmer", "It is darker, colder and under more pressure", "It is warmer and under less pressure", "It is exactly the same"],
+      "options": [
+        "It is brighter and warmer",
+        "It is darker, colder and under more pressure",
+        "It is warmer and under less pressure",
+        "It is exactly the same"
+      ],
       "answer": 1,
       "why": "Each zone is darker, colder and under more pressure than the one above it."
     }
@@ -502,19 +877,34 @@
   "/marine-biology/": [
     {
       "q": "What is marine biology?",
-      "options": ["The study of ocean waves and tides", "The study of ships and sailing", "The study of rocks on the seafloor", "The scientific study of life in the sea"],
+      "options": [
+        "The study of ocean waves and tides",
+        "The study of ships and sailing",
+        "The study of rocks on the seafloor",
+        "The scientific study of life in the sea"
+      ],
       "answer": 3,
       "why": "Marine biology is the scientific study of life in the sea: the plants, animals and other organisms of the ocean and the ecosystems they form."
     },
     {
       "q": "How does oceanography differ from marine biology?",
-      "options": ["Oceanography is the broader science of the ocean, and marine biology focuses on the life in it", "Oceanography studies only fish", "Oceanography is the study of fresh water", "They do not overlap at all"],
+      "options": [
+        "Oceanography is the broader science of the ocean, and marine biology focuses on the life in it",
+        "Oceanography studies only fish",
+        "Oceanography is the study of fresh water",
+        "They do not overlap at all"
+      ],
       "answer": 0,
       "why": "Oceanography is the broader science of the ocean, also covering circulation, seafloor geology and the chemistry and physics of seawater, while marine biology focuses on the life."
     },
     {
       "q": "What does ichthyology study?",
-      "options": ["Algae", "Corals and jellyfish", "Fish", "Whales and seals"],
+      "options": [
+        "Algae",
+        "Corals and jellyfish",
+        "Fish",
+        "Whales and seals"
+      ],
       "answer": 2,
       "why": "Ichthyology is the branch of marine biology that studies fish."
     }
@@ -522,19 +912,34 @@
   "/marine-biology/how-to-become-a-marine-biologist/": [
     {
       "q": "What is the usual starting point for becoming a marine biologist?",
-      "options": ["A diving certificate", "A bachelor's degree in biology or a related science", "A master's degree", "A PhD"],
+      "options": [
+        "A diving certificate",
+        "A bachelor's degree in biology or a related science",
+        "A master's degree",
+        "A PhD"
+      ],
       "answer": 1,
       "why": "Most marine biologists start with a bachelor's degree in biology or a related science."
     },
     {
       "q": "Which skill does NOAA Fisheries call a key skill for fisheries biologists?",
-      "options": ["Writing computer code, especially in the R language", "Painting pictures of fish", "Speaking five languages", "Building boats"],
+      "options": [
+        "Writing computer code, especially in the R language",
+        "Painting pictures of fish",
+        "Speaking five languages",
+        "Building boats"
+      ],
       "answer": 0,
       "why": "NOAA Fisheries says fisheries biologists need statistics and calculus, and that writing computer code, especially in the R language, is a key skill."
     },
     {
       "q": "Which degree is typically needed to lead research projects?",
-      "options": ["No degree", "A high school diploma", "A bachelor's degree", "A PhD"],
+      "options": [
+        "No degree",
+        "A high school diploma",
+        "A bachelor's degree",
+        "A PhD"
+      ],
       "answer": 3,
       "why": "A master's degree may be needed for higher-level jobs, and a PhD is typically needed to lead research projects."
     }

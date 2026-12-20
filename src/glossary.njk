@@ -12,7 +12,7 @@ permalink: /glossary/
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Glossary</nav>
   <p class="eyebrow">Reference</p>
   <h1>Marine life glossary</h1>
-  <p class="lead">Short, plain-English definitions of the science terms used across Marine Life Wonders. Each one links to the guide where the idea is explained in full.</p>
+  <p class="lead">Short, plain-English definitions of the science terms used across Marine Life Wonders. Each one links to a guide that uses the term and to the source the definition was checked against.</p>
   </header>
 
   {%- set letters = [] -%}
@@ -26,13 +26,13 @@ permalink: /glossary/
   <dl class="glossary">{% set last = g.term[0] %}{% endif %}
     <div class="glossary-entry" id="{{ g.id }}">
       <dt>{{ g.term }}</dt>
-      <dd>{{ g.def }}{% if g.see %} <a class="glossary-see" href="{{ g.see[1] }}">See: {{ g.see[0] }} <span aria-hidden="true">→</span></a>{% endif %}</dd>
+      <dd>{{ g.def }}{% if g.see %} <a class="glossary-see" href="{{ g.see[1] }}">See: {{ g.see[0] }} <span aria-hidden="true">→</span></a>{% endif %}{% if g.src %} <span class="glossary-src">Source: <a href="{{ g.src[1] }}">{{ g.src[0] }}</a></span>{% endif %}</dd>
     </div>
   {%- endfor %}
   </dl>
 
   <h2>About these definitions</h2>
-  <p>The definitions follow the usage of the sources our guides cite, mainly NOAA and the IUCN Red List, and each is explained with its sources in the linked guide. If a definition is unclear or wrong, see our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+  <p>Every term here is used in at least one of our guides, and each definition was checked against the source linked beside it, mainly NOAA, the IUCN and the Woods Hole Oceanographic Institution. The definitions are written in plain English, so they are simpler than the technical ones. If one is unclear or wrong, see our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
   <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
 </div>
 <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "DefinedTermSet", "@id": site.url + "/glossary/#terms", "name": "Marine life glossary", "url": site.url + "/glossary/" } | dump | safe }}</script>

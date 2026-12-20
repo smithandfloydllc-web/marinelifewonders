@@ -1,39 +1,570 @@
 [
-  {"id": "abyssal-zone", "term": "Abyssal zone", "def": "The ocean layer from 4,000 to 6,000 meters deep, also called the abyssopelagic zone. It is pitch black and near freezing.", "see": ["Ocean zones", "/ocean-zones/"], "match": ["abyssal zone", "abyssopelagic zone"]},
-  {"id": "baleen", "term": "Baleen", "def": "Plates made of keratin, the same material as fingernails, that hang from the upper jaw of baleen whales and strain small prey such as krill from the water.", "see": ["Types of whales", "/marine-mammals/types-of-whales/"], "match": ["baleen plates", "baleen"]},
-  {"id": "baleen-whale", "term": "Baleen whale", "def": "A whale that feeds by filtering small prey through baleen instead of catching it with teeth. Blue whales and humpback whales are baleen whales.", "see": ["Types of whales", "/marine-mammals/types-of-whales/"], "match": ["baleen whales", "baleen whale"]},
-  {"id": "bioluminescence", "term": "Bioluminescence", "def": "Light made by a living thing. In the deep sea, where sunlight never reaches, many animals make their own light to hunt, hide or signal.", "see": ["Deep sea creatures", "/deep-sea/"], "match": ["bioluminescence", "bioluminescent"]},
-  {"id": "blowhole", "term": "Blowhole", "def": "The nostril on top of a whale's or dolphin's head, used to breathe at the surface. Baleen whales have two blowholes and toothed whales have one.", "see": ["Types of whales", "/marine-mammals/types-of-whales/"], "match": ["blowholes", "blowhole"]},
-  {"id": "blubber", "term": "Blubber", "def": "The thick layer of fat under the skin of whales, seals and other marine mammals. It keeps them warm and stores energy.", "see": ["Marine mammals", "/marine-mammals/"], "match": ["blubber"]},
-  {"id": "bycatch", "term": "Bycatch", "def": "Animals caught by accident in fishing gear meant for other species. It is a major threat to sea turtles and many marine mammals.", "see": ["Sea turtles", "/sea-turtles/"], "match": ["bycatch"]},
-  {"id": "carapace", "term": "Carapace", "def": "The upper shell of a turtle.", "see": ["Sea turtles", "/sea-turtles/"], "match": ["carapace"]},
-  {"id": "cetacean", "term": "Cetacean", "def": "A whale, dolphin or porpoise. Cetaceans are marine mammals that spend their entire lives in the water.", "see": ["Marine mammals", "/marine-mammals/"], "match": ["cetaceans", "cetacean"]},
-  {"id": "chemosynthesis", "term": "Chemosynthesis", "def": "Making food from chemical energy instead of sunlight. Microbes at hydrothermal vents do this, and they are the base of the food web there.", "see": ["Deep sea creatures", "/deep-sea/"], "match": ["chemosynthesis", "chemosynthetic"]},
-  {"id": "data-deficient", "term": "Data Deficient", "def": "An IUCN Red List category meaning there is not enough information to judge a species' risk of extinction. It does not mean the species is safe.", "see": ["Editorial standards", "/editorial-standards/"], "match": ["Data Deficient"]},
-  {"id": "echolocation", "term": "Echolocation", "def": "Finding objects by making sounds and listening for the echoes. Toothed whales, including dolphins and sperm whales, use it to find prey.", "see": ["Types of whales", "/marine-mammals/types-of-whales/"], "match": ["echolocation", "echolocate"]},
-  {"id": "ecotype", "term": "Ecotype", "def": "A population within a species that differs from others in diet, behavior or appearance. Orcas in the North Pacific have three recognized ecotypes.", "see": ["Orca", "/marine-mammals/orca/"], "match": ["ecotypes", "ecotype"]},
-  {"id": "endangered-species-act", "term": "Endangered Species Act", "def": "The United States law that protects species listed as endangered or threatened, along with the habitat they depend on.", "see": ["Marine mammals", "/marine-mammals/"], "match": ["Endangered Species Act"]},
-  {"id": "fluke", "term": "Fluke", "def": "One of the two lobes of a whale's tail. Whales swim by moving their flukes up and down.", "see": ["Types of whales", "/marine-mammals/types-of-whales/"], "match": ["flukes", "fluke"]},
-  {"id": "hadal-zone", "term": "Hadal zone", "def": "The deepest ocean layer, below 6,000 meters, found mainly in ocean trenches. It is also called the hadalpelagic zone.", "see": ["Ocean zones", "/ocean-zones/"], "match": ["hadal zone", "hadalpelagic zone"]},
-  {"id": "hatchling", "term": "Hatchling", "def": "A newly hatched animal. Sea turtle hatchlings dig out of the nest and crawl to the sea on their own.", "see": ["Sea turtle life cycle", "/sea-turtles/life-cycle/"], "match": ["hatchlings", "hatchling"]},
-  {"id": "hydrothermal-vent", "term": "Hydrothermal vent", "def": "An opening in the seafloor that releases water heated inside the Earth's crust and rich in dissolved minerals.", "see": ["Deep sea creatures", "/deep-sea/"], "match": ["hydrothermal vents", "hydrothermal vent"]},
-  {"id": "iucn-red-list", "term": "IUCN Red List", "def": "The global list of the conservation status of species, kept by the International Union for Conservation of Nature. Its categories run from Least Concern to Extinct.", "see": ["Editorial standards", "/editorial-standards/"], "match": ["IUCN Red List"]},
-  {"id": "krill", "term": "Krill", "def": "Small, shrimp-like crustaceans that swim in huge swarms. They are the main food of blue whales.", "see": ["Blue whale", "/marine-mammals/blue-whale/"], "match": ["krill"]},
-  {"id": "marine-mammal", "term": "Marine mammal", "def": "A mammal that relies on the ocean to survive. Whales, dolphins, seals, sea lions, manatees, sea otters and polar bears are marine mammals.", "see": ["Marine mammals", "/marine-mammals/"], "match": ["marine mammals", "marine mammal"]},
-  {"id": "marine-snow", "term": "Marine snow", "def": "Bits of dead plankton, waste and other material that drift down from the upper ocean. It is the main food supply for much of the deep sea.", "see": ["Deep sea creatures", "/deep-sea/"], "match": ["marine snow"]},
-  {"id": "midnight-zone", "term": "Midnight zone", "def": "The ocean layer from 1,000 to 4,000 meters deep, also called the bathypelagic zone. It is in constant darkness.", "see": ["Ocean zones", "/ocean-zones/"], "match": ["midnight zone", "bathypelagic zone"]},
-  {"id": "migration", "term": "Migration", "def": "A regular journey between places, usually between feeding areas and breeding areas. Many whales and sea turtles migrate across whole oceans.", "see": ["Humpback whale", "/marine-mammals/humpback-whale/"], "match": ["migration"]},
-  {"id": "phytoplankton", "term": "Phytoplankton", "def": "Microscopic drifting organisms that, like plants, make food from sunlight. They are the base of most ocean food webs.", "see": ["Marine biology", "/marine-biology/"], "match": ["phytoplankton"]},
-  {"id": "pinniped", "term": "Pinniped", "def": "A seal, sea lion or walrus. Pinnipeds live mostly in the water but rest and breed on land or ice.", "see": ["Marine mammals", "/marine-mammals/"], "match": ["pinnipeds", "pinniped"]},
-  {"id": "plankton", "term": "Plankton", "def": "Living things that drift with the currents because they cannot swim against them. Most are tiny, but jellyfish are plankton too.", "see": ["Marine biology", "/marine-biology/"], "match": ["plankton"]},
-  {"id": "plastron", "term": "Plastron", "def": "The lower shell of a turtle, covering its belly.", "see": ["Sea turtles", "/sea-turtles/"], "match": ["plastron"]},
-  {"id": "pod", "term": "Pod", "def": "A group of whales or dolphins that live and travel together. An orca pod is a family group related through the mothers.", "see": ["Orca", "/marine-mammals/orca/"], "match": ["pods", "pod"]},
-  {"id": "rorqual", "term": "Rorqual", "def": "A family of baleen whales with pleated throats that expand to take in huge mouthfuls of water and prey. Blue whales and humpback whales are rorquals.", "see": ["Types of whales", "/marine-mammals/types-of-whales/"], "match": ["rorquals", "rorqual"]},
-  {"id": "scute", "term": "Scute", "def": "One of the hard plates that cover the shell of every sea turtle except the leatherback. Counting scutes is one way to tell species apart.", "see": ["Sea turtle identifier", "/tools/sea-turtle-identifier/"], "match": ["scutes", "scute"]},
-  {"id": "sirenian", "term": "Sirenian", "def": "A manatee or dugong. Sirenians are plant-eating marine mammals, sometimes called sea cows.", "see": ["Manatee", "/marine-mammals/manatee/"], "match": ["sirenians", "sirenian"]},
-  {"id": "sunlight-zone", "term": "Sunlight zone", "def": "The top ocean layer, from the surface to 200 meters, also called the epipelagic zone. Most of the ocean's visible light is found here.", "see": ["Ocean zones", "/ocean-zones/"], "match": ["sunlight zone", "epipelagic zone"]},
-  {"id": "toothed-whale", "term": "Toothed whale", "def": "A whale that has teeth and hunts individual prey such as fish and squid. Dolphins, porpoises, orcas, belugas and sperm whales are toothed whales.", "see": ["Types of whales", "/marine-mammals/types-of-whales/"], "match": ["toothed whales", "toothed whale"]},
-  {"id": "trench", "term": "Trench", "def": "A long, narrow and very deep valley in the seafloor. The Mariana Trench holds the deepest known point in the ocean.", "see": ["Mariana Trench animals", "/deep-sea/mariana-trench-animals/"], "match": ["ocean trenches", "ocean trench"]},
-  {"id": "twilight-zone", "term": "Twilight zone", "def": "The ocean layer from 200 to 1,000 meters deep, also called the mesopelagic zone. Sunlight here is very faint.", "see": ["Ocean zones", "/ocean-zones/"], "match": ["twilight zone", "mesopelagic zone"]},
-  {"id": "zooplankton", "term": "Zooplankton", "def": "Drifting animals, from microscopic larvae to krill and jellyfish. Many feed on phytoplankton and are eaten in turn by fish and whales.", "see": ["Marine biology", "/marine-biology/"], "match": ["zooplankton"]}
+  {
+    "id": "abyssal-zone",
+    "term": "Abyssal zone",
+    "def": "The ocean layer from 4,000 to 6,000 meters deep, also called the abyssopelagic zone. It is pitch black and near freezing.",
+    "see": [
+      "Ocean zones",
+      "/ocean-zones/"
+    ],
+    "match": [
+      "abyssal zone",
+      "abyssopelagic zone"
+    ],
+    "src": [
+      "NOAA, Layers of the Ocean",
+      "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
+    ]
+  },
+  {
+    "id": "baleen",
+    "term": "Baleen",
+    "def": "Plates made of keratin, the same material as fingernails, that hang from the upper jaw of baleen whales and strain small prey such as krill from the water.",
+    "see": [
+      "Types of whales",
+      "/marine-mammals/types-of-whales/"
+    ],
+    "match": [
+      "baleen plates",
+      "baleen"
+    ],
+    "src": [
+      "NOAA Ocean Today, Whale Anatomy",
+      "https://oceantoday.noaa.gov/whaleanatomy/"
+    ]
+  },
+  {
+    "id": "baleen-whale",
+    "term": "Baleen whale",
+    "def": "A whale that feeds by filtering small prey through baleen instead of catching it with teeth. Blue whales and humpback whales are baleen whales.",
+    "see": [
+      "Types of whales",
+      "/marine-mammals/types-of-whales/"
+    ],
+    "match": [
+      "baleen whales",
+      "baleen whale"
+    ],
+    "src": [
+      "NOAA Fisheries, Whales",
+      "https://www.fisheries.noaa.gov/whales"
+    ]
+  },
+  {
+    "id": "bioluminescence",
+    "term": "Bioluminescence",
+    "def": "Light made by a living thing. In the deep sea, where little or no sunlight reaches, many animals make their own light to hunt, hide or signal.",
+    "see": [
+      "Deep sea creatures",
+      "/deep-sea/"
+    ],
+    "match": [
+      "bioluminescence",
+      "bioluminescent"
+    ],
+    "src": [
+      "NOAA Ocean Service",
+      "https://oceanservice.noaa.gov/facts/biolum.html"
+    ]
+  },
+  {
+    "id": "blowhole",
+    "term": "Blowhole",
+    "def": "The nostril on top of a whale's or dolphin's head, used to breathe at the surface. Baleen whales have two blowholes and toothed whales have one.",
+    "see": [
+      "Types of whales",
+      "/marine-mammals/types-of-whales/"
+    ],
+    "match": [
+      "blowholes",
+      "blowhole"
+    ],
+    "src": [
+      "NOAA Ocean Today, Whale Anatomy",
+      "https://oceantoday.noaa.gov/whaleanatomy/"
+    ]
+  },
+  {
+    "id": "bycatch",
+    "term": "Bycatch",
+    "def": "Animals caught by accident in fishing gear meant for other species. It is a major threat to sea turtles and many marine mammals.",
+    "see": [
+      "Loggerhead sea turtle",
+      "/sea-turtles/loggerhead-sea-turtle/"
+    ],
+    "match": [
+      "bycatch"
+    ],
+    "src": [
+      "NOAA Fisheries, Understanding Bycatch",
+      "https://www.fisheries.noaa.gov/insight/understanding-bycatch"
+    ]
+  },
+  {
+    "id": "cetacean",
+    "term": "Cetacean",
+    "def": "A whale, dolphin or porpoise. Cetaceans are marine mammals that spend their entire lives in the water.",
+    "see": [
+      "Marine mammals",
+      "/marine-mammals/"
+    ],
+    "match": [
+      "cetaceans",
+      "cetacean"
+    ],
+    "src": [
+      "NOAA Education, Marine Mammals",
+      "https://www.noaa.gov/education/resource-collections/marine-life/marine-mammals"
+    ]
+  },
+  {
+    "id": "chemosynthesis",
+    "term": "Chemosynthesis",
+    "def": "Making food from chemical energy instead of sunlight. Microbes at hydrothermal vents do this, and they are the base of the food web there.",
+    "see": [
+      "Deep sea creatures",
+      "/deep-sea/"
+    ],
+    "match": [
+      "chemosynthesis",
+      "chemosynthetic"
+    ],
+    "src": [
+      "NOAA Ocean Exploration",
+      "https://oceanexplorer.noaa.gov/facts/photochemo.html"
+    ]
+  },
+  {
+    "id": "data-deficient",
+    "term": "Data Deficient",
+    "def": "An IUCN Red List category meaning there is not enough information to judge a species' risk of extinction. It does not mean the species is safe.",
+    "see": [
+      "Orca",
+      "/marine-mammals/orca/"
+    ],
+    "match": [
+      "Data Deficient"
+    ],
+    "src": [
+      "IUCN Red List Categories and Criteria",
+      "https://portals.iucn.org/library/efiles/documents/RL-2001-001-2nd.pdf"
+    ]
+  },
+  {
+    "id": "echolocation",
+    "term": "Echolocation",
+    "def": "Finding objects by making sounds and listening for the echoes. Toothed whales, including dolphins and sperm whales, use it to find prey.",
+    "see": [
+      "Sperm whale",
+      "/marine-mammals/sperm-whale/"
+    ],
+    "match": [
+      "echolocation",
+      "echolocate"
+    ],
+    "src": [
+      "Woods Hole Oceanographic Institution",
+      "https://www.whoi.edu/press-room/news-release/dolphin-biosonar/"
+    ]
+  },
+  {
+    "id": "ecotype",
+    "term": "Ecotype",
+    "def": "A population within a species that differs from others in diet, behavior or appearance. Orcas in the North Pacific have three main ecotypes: resident, transient and offshore.",
+    "see": [
+      "Orca",
+      "/marine-mammals/orca/"
+    ],
+    "match": [
+      "ecotypes",
+      "ecotype"
+    ],
+    "src": [
+      "NOAA Fisheries, Killer Whale",
+      "https://www.fisheries.noaa.gov/species/killer-whale"
+    ]
+  },
+  {
+    "id": "endangered-species-act",
+    "term": "Endangered Species Act",
+    "def": "The United States law that protects species listed as endangered or threatened and aims to conserve the ecosystems they depend on.",
+    "see": [
+      "Sea turtles",
+      "/sea-turtles/"
+    ],
+    "match": [
+      "Endangered Species Act"
+    ],
+    "src": [
+      "NOAA Fisheries, Endangered Species Act",
+      "https://www.fisheries.noaa.gov/national/endangered-species-conservation/endangered-species-act"
+    ]
+  },
+  {
+    "id": "fluke",
+    "term": "Fluke",
+    "def": "One of the two lobes of a whale's tail. Whales swim by moving their flukes up and down.",
+    "see": [
+      "Manatee vs dugong",
+      "/compare/manatee-vs-dugong/"
+    ],
+    "match": [
+      "flukes",
+      "fluke"
+    ],
+    "src": [
+      "NOAA Ocean Today, Whale Anatomy",
+      "https://oceantoday.noaa.gov/whaleanatomy/"
+    ]
+  },
+  {
+    "id": "hadal-zone",
+    "term": "Hadal zone",
+    "def": "The deepest ocean layer, below 6,000 meters, which exists only in ocean trenches. It is also called the hadalpelagic zone.",
+    "see": [
+      "Ocean zones",
+      "/ocean-zones/"
+    ],
+    "match": [
+      "hadal zone",
+      "hadalpelagic zone"
+    ],
+    "src": [
+      "NOAA, Layers of the Ocean",
+      "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
+    ]
+  },
+  {
+    "id": "hatchling",
+    "term": "Hatchling",
+    "def": "A newly hatched animal. Sea turtle hatchlings dig out of the nest together and crawl to the sea with no help from a parent.",
+    "see": [
+      "Sea turtle life cycle",
+      "/sea-turtles/life-cycle/"
+    ],
+    "match": [
+      "hatchlings",
+      "hatchling"
+    ],
+    "src": [
+      "US National Park Service",
+      "https://www.nps.gov/pais/learn/nature/nesting-and-emerging-habits.htm"
+    ]
+  },
+  {
+    "id": "hydrothermal-vent",
+    "term": "Hydrothermal vent",
+    "def": "An opening in the seafloor that releases water heated inside the Earth's crust and rich in dissolved minerals.",
+    "see": [
+      "Deep sea creatures",
+      "/deep-sea/"
+    ],
+    "match": [
+      "hydrothermal vents",
+      "hydrothermal vent"
+    ],
+    "src": [
+      "NOAA Ocean Service",
+      "https://oceanservice.noaa.gov/facts/vents.html"
+    ]
+  },
+  {
+    "id": "iucn-red-list",
+    "term": "IUCN Red List",
+    "def": "The global list of species' risk of extinction, kept by the International Union for Conservation of Nature. Its nine categories include a scale of risk from Least Concern to Extinct, plus Data Deficient and Not Evaluated.",
+    "see": [
+      "Editorial standards",
+      "/editorial-standards/"
+    ],
+    "match": [
+      "IUCN Red List"
+    ],
+    "src": [
+      "IUCN Red List, FAQs",
+      "https://www.iucnredlist.org/about/faqs"
+    ]
+  },
+  {
+    "id": "krill",
+    "term": "Krill",
+    "def": "Small, shrimp-like crustaceans that swim in huge swarms. They are the main food of blue whales.",
+    "see": [
+      "Blue whale",
+      "/marine-mammals/blue-whale/"
+    ],
+    "match": [
+      "krill"
+    ],
+    "src": [
+      "NOAA Fisheries, Blue Whale",
+      "https://www.fisheries.noaa.gov/species/blue-whale"
+    ]
+  },
+  {
+    "id": "marine-mammal",
+    "term": "Marine mammal",
+    "def": "A mammal that relies on the ocean to survive. Whales, dolphins, seals, sea lions, manatees, sea otters and polar bears are marine mammals.",
+    "see": [
+      "Marine mammals",
+      "/marine-mammals/"
+    ],
+    "match": [
+      "marine mammals",
+      "marine mammal"
+    ],
+    "src": [
+      "NOAA Fisheries, Marine Mammal Protection",
+      "https://www.fisheries.noaa.gov/topic/marine-mammal-protection"
+    ]
+  },
+  {
+    "id": "marine-snow",
+    "term": "Marine snow",
+    "def": "Bits of dead plankton, waste and other material that drift down from the upper ocean. It is the main food supply for much of the deep sea.",
+    "see": [
+      "Deep sea creatures",
+      "/deep-sea/"
+    ],
+    "match": [
+      "marine snow"
+    ],
+    "src": [
+      "NOAA Ocean Service",
+      "https://oceanservice.noaa.gov/facts/marinesnow.html"
+    ]
+  },
+  {
+    "id": "midnight-zone",
+    "term": "Midnight zone",
+    "def": "The ocean layer from 1,000 to 4,000 meters deep, also called the bathypelagic zone. It is in constant darkness.",
+    "see": [
+      "Ocean zones",
+      "/ocean-zones/"
+    ],
+    "match": [
+      "midnight zone",
+      "bathypelagic zone"
+    ],
+    "src": [
+      "NOAA, Layers of the Ocean",
+      "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
+    ]
+  },
+  {
+    "id": "migration",
+    "term": "Migration",
+    "def": "A regular journey between places, usually between feeding areas and breeding areas. Many whales and sea turtles migrate thousands of miles.",
+    "see": [
+      "Humpback whale",
+      "/marine-mammals/humpback-whale/"
+    ],
+    "match": [
+      "migration"
+    ],
+    "src": [
+      "NOAA Fisheries, Humpback Whale",
+      "https://www.fisheries.noaa.gov/species/humpback-whale"
+    ]
+  },
+  {
+    "id": "phytoplankton",
+    "term": "Phytoplankton",
+    "def": "Microscopic drifting organisms that, like plants, make food from sunlight. They are the base of many ocean food webs.",
+    "see": [
+      "Marine biology",
+      "/marine-biology/"
+    ],
+    "match": [
+      "phytoplankton"
+    ],
+    "src": [
+      "NOAA Ocean Service",
+      "https://oceanservice.noaa.gov/facts/phyto.html"
+    ]
+  },
+  {
+    "id": "pinniped",
+    "term": "Pinniped",
+    "def": "A seal, sea lion or walrus. Pinnipeds live mostly in the water but come onto land or ice to rest, give birth and molt.",
+    "see": [
+      "Marine mammals",
+      "/marine-mammals/"
+    ],
+    "match": [
+      "pinnipeds",
+      "pinniped"
+    ],
+    "src": [
+      "NOAA Education, Marine Mammals",
+      "https://www.noaa.gov/education/resource-collections/marine-life/marine-mammals"
+    ]
+  },
+  {
+    "id": "plankton",
+    "term": "Plankton",
+    "def": "Living things that drift with the currents because they cannot swim strongly enough to move against them. Most are tiny, but many jellyfish are plankton too.",
+    "see": [
+      "Marine biology",
+      "/marine-biology/"
+    ],
+    "match": [
+      "plankton"
+    ],
+    "src": [
+      "NOAA Ocean Service",
+      "https://oceanservice.noaa.gov/facts/plankton.html"
+    ]
+  },
+  {
+    "id": "pod",
+    "term": "Pod",
+    "def": "A group of whales or dolphins that live and travel together. An orca pod is a family group related through the mothers.",
+    "see": [
+      "Orca",
+      "/marine-mammals/orca/"
+    ],
+    "match": [
+      "pods",
+      "pod"
+    ],
+    "src": [
+      "NOAA Fisheries, Killer Whale",
+      "https://www.fisheries.noaa.gov/species/killer-whale"
+    ]
+  },
+  {
+    "id": "rorqual",
+    "term": "Rorqual",
+    "def": "A family of baleen whales with pleated throats that expand to take in huge mouthfuls of water and prey. Blue whales and humpback whales are rorquals.",
+    "see": [
+      "Blue whale",
+      "/marine-mammals/blue-whale/"
+    ],
+    "match": [
+      "rorquals",
+      "rorqual"
+    ],
+    "src": [
+      "NOAA Fisheries, Blue Whale",
+      "https://www.fisheries.noaa.gov/species/blue-whale"
+    ]
+  },
+  {
+    "id": "scute",
+    "term": "Scute",
+    "def": "One of the hard plates that cover the shell of every sea turtle except the leatherback. Counting scutes is one way to tell species apart.",
+    "see": [
+      "Sea turtle identifier",
+      "/tools/sea-turtle-identifier/"
+    ],
+    "match": [
+      "scutes",
+      "scute"
+    ],
+    "src": [
+      "NOAA Fisheries, Leatherback Turtle",
+      "https://www.fisheries.noaa.gov/species/leatherback-turtle"
+    ]
+  },
+  {
+    "id": "sirenian",
+    "term": "Sirenian",
+    "def": "A manatee or dugong. Sirenians are plant-eating marine mammals, sometimes called sea cows.",
+    "see": [
+      "Manatee",
+      "/marine-mammals/manatee/"
+    ],
+    "match": [
+      "sirenians",
+      "sirenian"
+    ],
+    "src": [
+      "US Fish and Wildlife Service, Manatee",
+      "https://www.fws.gov/species/manatee-trichechus-manatus"
+    ]
+  },
+  {
+    "id": "sunlight-zone",
+    "term": "Sunlight zone",
+    "def": "The top ocean layer, from the surface to 200 meters, also called the epipelagic zone. Most of the ocean's visible light is found here.",
+    "see": [
+      "Ocean zones",
+      "/ocean-zones/"
+    ],
+    "match": [
+      "sunlight zone",
+      "epipelagic zone"
+    ],
+    "src": [
+      "NOAA, Layers of the Ocean",
+      "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
+    ]
+  },
+  {
+    "id": "toothed-whale",
+    "term": "Toothed whale",
+    "def": "A whale that has teeth and hunts individual prey such as fish and squid. Dolphins, porpoises, orcas, belugas and sperm whales are toothed whales.",
+    "see": [
+      "Types of whales",
+      "/marine-mammals/types-of-whales/"
+    ],
+    "match": [
+      "toothed whales",
+      "toothed whale"
+    ],
+    "src": [
+      "NOAA Fisheries, Whales",
+      "https://www.fisheries.noaa.gov/whales"
+    ]
+  },
+  {
+    "id": "trench",
+    "term": "Trench",
+    "def": "A long, narrow and very deep valley in the seafloor. The Mariana Trench holds the deepest known point in the ocean.",
+    "see": [
+      "Mariana Trench animals",
+      "/deep-sea/mariana-trench-animals/"
+    ],
+    "match": [
+      "ocean trenches",
+      "ocean trench"
+    ],
+    "src": [
+      "Woods Hole Oceanographic Institution",
+      "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/seafloor-below/ocean-trenches/"
+    ]
+  },
+  {
+    "id": "twilight-zone",
+    "term": "Twilight zone",
+    "def": "The ocean layer from 200 to 1,000 meters deep, also called the mesopelagic zone. Sunlight here is very faint.",
+    "see": [
+      "Ocean zones",
+      "/ocean-zones/"
+    ],
+    "match": [
+      "twilight zone",
+      "mesopelagic zone"
+    ],
+    "src": [
+      "NOAA, Layers of the Ocean",
+      "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
+    ]
+  },
+  {
+    "id": "zooplankton",
+    "term": "Zooplankton",
+    "def": "Drifting animals, from microscopic larvae to krill and jellyfish. Many feed on phytoplankton and are eaten in turn by fish and whales.",
+    "see": [
+      "Deep sea fish",
+      "/deep-sea/deep-sea-fish/"
+    ],
+    "match": [
+      "zooplankton"
+    ],
+    "src": [
+      "Woods Hole Oceanographic Institution",
+      "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/jellyfish-other-zooplankton/"
+    ]
+  }
 ]
