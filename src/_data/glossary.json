@@ -63,7 +63,7 @@
       "bioluminescent"
     ],
     "src": [
-      "NOAA Ocean Service",
+      "NOAA Ocean Service, What is bioluminescence?",
       "https://oceanservice.noaa.gov/facts/biolum.html"
     ]
   },
@@ -163,7 +163,7 @@
       "echolocate"
     ],
     "src": [
-      "Woods Hole Oceanographic Institution",
+      "Woods Hole Oceanographic Institution, dolphin biosonar",
       "https://www.whoi.edu/press-room/news-release/dolphin-biosonar/"
     ]
   },
@@ -264,7 +264,7 @@
       "hydrothermal vent"
     ],
     "src": [
-      "NOAA Ocean Service",
+      "NOAA Ocean Service, What is a hydrothermal vent?",
       "https://oceanservice.noaa.gov/facts/vents.html"
     ]
   },
@@ -329,7 +329,7 @@
       "marine snow"
     ],
     "src": [
-      "NOAA Ocean Service",
+      "NOAA Ocean Service, What is marine snow?",
       "https://oceanservice.noaa.gov/facts/marinesnow.html"
     ]
   },
@@ -378,7 +378,7 @@
       "phytoplankton"
     ],
     "src": [
-      "NOAA Ocean Service",
+      "NOAA Ocean Service, What are phytoplankton?",
       "https://oceanservice.noaa.gov/facts/phyto.html"
     ]
   },
@@ -411,7 +411,7 @@
       "plankton"
     ],
     "src": [
-      "NOAA Ocean Service",
+      "NOAA Ocean Service, What are plankton?",
       "https://oceanservice.noaa.gov/facts/plankton.html"
     ]
   },
@@ -530,7 +530,7 @@
       "ocean trench"
     ],
     "src": [
-      "Woods Hole Oceanographic Institution",
+      "Woods Hole Oceanographic Institution, Ocean Trenches",
       "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/seafloor-below/ocean-trenches/"
     ]
   },
@@ -563,7 +563,7 @@
       "zooplankton"
     ],
     "src": [
-      "Woods Hole Oceanographic Institution",
+      "Woods Hole Oceanographic Institution, Jellyfish and Other Zooplankton",
       "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/jellyfish-other-zooplankton/"
     ]
   }
