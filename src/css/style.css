@@ -326,3 +326,33 @@ em, cite { font-style: italic; }
 .path h2 { margin: .2rem 0 .3rem; font-size: 1.35rem; }
 .path p { margin: .2rem 0; }
 .disclosure { font-size: .92rem; background: var(--foam); border-radius: 8px; padding: .7rem 1rem; max-width: 760px; }
+
+/* Deep sea pages */
+.creature { border-top: 1px solid var(--line); padding-top: .9rem; margin-top: .9rem; scroll-margin-top: 90px; }
+.creature h3 { font-size: 1.3rem; }
+.creature-sci { font-family: var(--sans); font-weight: 400; font-size: 1rem; color: var(--muted); margin-left: .3rem; }
+.creature-src { display: block; font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+.zones-figure { margin: 1.5rem 0 2rem; }
+.zones-figure svg { width: 100%; max-width: 900px; height: auto; display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.zones-figure figcaption { text-align: center; font-size: .92rem; color: var(--muted); margin-top: .6rem; }
+.depth-tool { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: 1.2rem; margin: 1.5rem 0 2rem; }
+.depth-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin-bottom: 1rem; }
+.depth-label { font-weight: 600; }
+#depth-range { flex: 1 1 260px; accent-color: var(--sea); }
+.depth-controls .button { margin: 0; }
+.depth-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.depth-column svg { display: block; }
+.dmark { cursor: pointer; }
+.dmark:hover text, .dmark:focus text { fill: var(--sea); text-decoration: underline; }
+.depth-readout { position: sticky; top: 90px; background: var(--abyss); color: #dceaec; border-radius: var(--radius); padding: 1.2rem 1.3rem; }
+.readout-depth { font: 600 clamp(2rem, 4vw, 2.8rem)/1.1 var(--serif); color: #fff; margin: 0 0 .8rem; }
+.readout-depth span { display: block; font: 400 1rem var(--sans); color: var(--glass); margin-top: .3rem; }
+.readout-list { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: 0 0 1rem; font-size: .98rem; }
+.readout-list dt { color: var(--glass); font-weight: 600; }
+.readout-list dd { margin: 0; }
+.readout-note { margin: 0; font-size: .95rem; border-top: 1px solid rgba(131,197,190,.3); padding-top: .8rem; }
+.depth-readout a { color: var(--glass); }
+@media (max-width: 760px) {
+  .depth-body { grid-template-columns: 1fr; }
+  .depth-readout { position: static; order: -1; }
+}

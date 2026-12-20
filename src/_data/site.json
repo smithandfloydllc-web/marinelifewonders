@@ -28,7 +28,8 @@
     {
       "name": "The deep sea",
       "blurb": "Ocean zones, the deepest trenches and life without sunlight.",
-      "book": "deep-sea-exploration"
+      "book": "deep-sea-exploration",
+      "hub": "/deep-sea/"
     },
     {
       "name": "Ocean conservation",

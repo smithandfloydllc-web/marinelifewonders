@@ -12,6 +12,10 @@ permalink: /marine-life-a-z/
 {%- for c in comparisons -%}{%- set entries = (entries.push({ name: c.a + " vs " + (c.b | lower), url: "/compare/" + c.slug + "/", note: "Comparison" }), entries) -%}{%- endfor -%}
 {%- set entries = (entries.push({ name: "Marine mammals", url: "/marine-mammals/", note: "Overview" }), entries) -%}
 {%- for t in turtles -%}{%- set entries = (entries.push({ name: t.name, url: "/sea-turtles/" + t.slug + "/", note: "Sea turtle" }), entries) -%}{%- endfor -%}
+{%- for c in deepSea.creatures -%}{%- set entries = (entries.push({ name: c.name | replace('"',''), url: "/deep-sea/#" + c.id, note: "Deep sea creature" }), entries) -%}{%- endfor -%}
+{%- set entries = (entries.push({ name: "Deep sea creatures", url: "/deep-sea/", note: "Overview" }), entries) -%}
+{%- set entries = (entries.push({ name: "Ocean zones", url: "/ocean-zones/", note: "Guide with to-scale diagram" }), entries) -%}
+{%- set entries = (entries.push({ name: "Ocean Depth Explorer", url: "/tools/ocean-depth-explorer/", note: "Interactive tool" }), entries) -%}
 {%- set entries = (entries.push({ name: "Marine biology", url: "/marine-biology/", note: "Overview" }), entries) -%}
 {%- set entries = (entries.push({ name: "Marine biologist, how to become one", url: "/marine-biology/how-to-become-a-marine-biologist/", note: "Career guide" }), entries) -%}
 {%- set entries = (entries.push({ name: "Marine biology books", url: "/marine-biology/best-books/", note: "Reading guide" }), entries) -%}

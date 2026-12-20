@@ -1,0 +1,113 @@
+---
+layout: base.njk
+kind: article
+title: "Ocean Zones: The 5 Layers of the Ocean, Explained"
+metaTitle: "Ocean Zones: The 5 Layers of the Ocean (with Depths) | Marine Life Wonders"
+description: "The ocean has five depth zones: sunlight, twilight, midnight, abyssal and hadal. The depth, light, temperature and pressure of each, with a to-scale diagram and NOAA sources."
+aboutName: "Pelagic zone"
+aboutWiki: "https://en.wikipedia.org/wiki/Pelagic_zone"
+faq:
+  - ["What are the 5 zones of the ocean?", "The sunlight (epipelagic) zone from the surface to 200 m, the twilight (mesopelagic) zone to 1,000 m, the midnight (bathypelagic) zone to 4,000 m, the abyssal (abyssopelagic) zone to 6,000 m, and the hadal (hadalpelagic) zone below 6,000 m in the deep trenches."]
+  - ["Which ocean zone has the most life?", "The sunlight zone, where enough light reaches for photosynthesis. Most marine life is concentrated in the shallow waters of the continental shelf."]
+  - ["How deep is the ocean on average?", "About 3,682 meters (12,080 feet), according to NOAA. The deepest point, the Challenger Deep in the Mariana Trench, is about 10,935 meters (35,876 feet) deep."]
+  - ["How much pressure is there at the bottom of the ocean?", "Pressure rises by about one atmosphere for every 10 meters of depth. At the bottom of the Mariana Trench it exceeds 8 tons per square inch, about a thousand times the pressure at sea level."]
+permalink: /ocean-zones/
+---
+{% set b = books | bookBySlug("deep-sea-exploration") %}
+<article class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Ocean zones</nav>
+  <p class="eyebrow eyebrow--dark">Layers of the ocean</p>
+  <h1>Ocean zones: the five layers of the ocean</h1>
+  <p class="lead">Scientists divide the open ocean into five zones by depth: the sunlight, twilight, midnight, abyssal and hadal zones. Each one is darker, colder and under more pressure than the one above it, and each is home to different life (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>).</p>
+
+  <figure class="zones-figure">
+    <svg viewBox="0 0 900 620" role="img" aria-labelledby="zt zd">
+      <title id="zt">The five ocean zones drawn to scale</title>
+      <desc id="zd">A cross-section from the surface to 11,000 meters. Sunlight zone 0 to 200 m, twilight zone 200 to 1,000 m, midnight zone 1,000 to 4,000 m, abyssal zone 4,000 to 6,000 m, hadal zone 6,000 m to about 11,000 m. The average ocean depth of 3,682 m and the Titanic wreck at 3,800 m are marked.</desc>
+      {% set top = 30 %}{% set k = 0.05 %}
+      <rect x="0" y="0" width="900" height="620" fill="#F8FAFA"/>
+      <rect x="120" y="30" width="560" height="10" fill="#83C5BE"/>
+      <rect x="120" y="40" width="560" height="40" fill="#167D8D"/>
+      <rect x="120" y="80" width="560" height="150" fill="#103B50"/>
+      <rect x="120" y="230" width="560" height="100" fill="#0b2c3e"/>
+      <rect x="120" y="330" width="560" height="250" fill="#071D2B"/>
+      <path d="M120 330 H430 L470 580 H510 L540 330 H680 V580 H120Z" fill="#DCCDB5" opacity=".25"/>
+      <g font-family="Source Sans 3, sans-serif" font-size="14" fill="#203540" text-anchor="end">
+        <text x="110" y="35">0 m</text><text x="110" y="84">1,000 m</text><text x="110" y="234">4,000 m</text><text x="110" y="334">6,000 m</text><text x="110" y="584">11,000 m</text>
+      </g>
+      <g font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600" fill="#fff">
+        <text x="140" y="66">Twilight zone</text><text x="140" y="160">Midnight zone</text><text x="140" y="285">Abyssal zone</text><text x="140" y="460">Seafloor</text>
+      </g>
+      <g font-family="Source Sans 3, sans-serif" font-size="13" fill="#E7F3F2">
+        <text x="140" y="182">Dark all the time; about 4°C (39°F)</text><text x="140" y="305">Pitch black; near freezing</text><text x="140" y="482">The hadal zone exists only in trenches</text>
+      </g>
+      <line x1="690" y1="34" x2="720" y2="34" stroke="#167D8D" stroke-width="2"/><text x="726" y="38" font-family="Source Sans 3, sans-serif" font-size="13" fill="#203540">Sunlight zone (0–200 m)</text>
+      <g stroke="#E58B76" stroke-width="2" stroke-dasharray="5 4"><line x1="120" y1="214" x2="680" y2="214"/></g>
+      <text x="690" y="210" font-family="Source Sans 3, sans-serif" font-size="13" fill="#203540">Average depth</text><text x="690" y="225" font-family="Source Sans 3, sans-serif" font-size="13" fill="#4d6470">3,682 m (12,080 ft)</text>
+      <circle cx="600" cy="220" r="5" fill="#E58B76"/><text x="690" y="246" font-family="Source Sans 3, sans-serif" font-size="13" fill="#203540">Titanic wreck, 3,800 m</text>
+      <line x1="605" y1="222" x2="686" y2="242" stroke="#E58B76" stroke-width="1"/>
+      <line x1="505" y1="450" x2="686" y2="450" stroke="#4d6470" stroke-width="1"/><text x="690" y="446" font-family="Fraunces, Georgia, serif" font-size="15" font-weight="600" fill="#071D2B">Hadal zone</text><text x="690" y="462" font-family="Source Sans 3, sans-serif" font-size="13" fill="#4d6470">6,000 m to the bottom</text>
+      <text x="690" y="572" font-family="Source Sans 3, sans-serif" font-size="13" fill="#203540">Challenger Deep</text><text x="690" y="587" font-family="Source Sans 3, sans-serif" font-size="13" fill="#4d6470">about 10,935 m</text>
+      <text x="886" y="612" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="11" fill="#4d6470">Drawn to scale. Sources: NOAA · marinelifewonders.com</text>
+    </svg>
+    <figcaption>Drawn to scale, the sunlight zone is a thin strip at the top: almost all of the ocean's volume is dark. Explore every depth in the <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>.</figcaption>
+  </figure>
+
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>The five zones at a glance</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Zone</th><th scope="col">Depth</th><th scope="col">Light</th><th scope="col">Temperature</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Sunlight<br><em>epipelagic</em></th><td>0–200 m<br>(0–660 ft)</td><td>Most visible light</td><td>Varies widely: 28°F (−2°C) near the North Pole to 97°F (36°C) in the Persian Gulf</td></tr>
+          <tr><th scope="row">Twilight<br><em>mesopelagic</em></th><td>200–1,000 m<br>(660–3,300 ft)</td><td>Very faint</td><td>Drops fast with depth (the thermocline)</td></tr>
+          <tr><th scope="row">Midnight<br><em>bathypelagic</em></th><td>1,000–4,000 m<br>(3,300–13,100 ft)</td><td>None, except from animals</td><td>Steady, near 4°C (39°F)</td></tr>
+          <tr><th scope="row">Abyssal<br><em>abyssopelagic</em></th><td>4,000–6,000 m<br>(13,100–19,700 ft)</td><td>None</td><td>Near freezing</td></tr>
+          <tr><th scope="row">Hadal<br><em>hadalpelagic</em></th><td>6,000 m to the bottom<br>(19,700 ft+)</td><td>None</td><td>Steady, just above freezing</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Source: <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>.</p>
+
+      <h2>1. The sunlight zone (0–200 m)</h2>
+      <p>Also called the epipelagic zone, this is where most of the ocean's visible light is found. Its temperature depends on season and latitude, and wind keeps it mixed, spreading the sun's heat downward. Where that mixed layer ends, the thermocline begins (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). It is home to the drifting plants and animals of the <a href="/books/plankton/">plankton</a> and most of the animals people know best, from <a href="/sea-turtles/">sea turtles</a> to <a href="/marine-mammals/">marine mammals</a>.</p>
+
+      <h2>2. The twilight zone (200–1,000 m)</h2>
+      <p>In the mesopelagic, or midwater, zone sunlight is very faint, and the temperature drops faster than anywhere else in the ocean as you descend. Animals begin to make their own light here, and fish tend to have large, upward-facing eyes, probably for spotting the silhouettes of other animals against the dim light above (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). A <a href="/deep-sea/#giant-squid">giant squid</a> was filmed at the bottom of this zone, at 759 meters, in 2019.</p>
+
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} is a guided descent through every layer of the ocean, from early submersibles to life at hydrothermal vents and the deepest trenches.</p>
+      </aside>
+
+      <h2>3. The midnight zone (1,000–4,000 m)</h2>
+      <p>The bathypelagic zone is in constant darkness, lit only by bioluminescent animals. Its temperature stays near 4°C (39°F), and at 4,000 meters the pressure exceeds 5,850 pounds per square inch. Even so, <a href="/marine-mammals/sperm-whale/">sperm whales</a> dive into this zone to hunt (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). Meet its residents on our <a href="/deep-sea/">deep sea creatures</a> page.</p>
+
+      <h2>4. The abyssal zone (4,000–6,000 m)</h2>
+      <p>The abyssopelagic zone is pitch black and near freezing, and few creatures live here. Its name comes from a Greek word meaning "no bottom," because people once thought the ocean was bottomless. Three-quarters of the deep-ocean floor lies in this zone (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). The ocean's average depth, about 3,682 meters (12,080 feet), is just above it (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>).</p>
+
+      <h2>5. The hadal zone (6,000 m to the bottom)</h2>
+      <p>The hadalpelagic zone exists only in ocean trenches. Its temperature is constant, just above freezing, and in the Mariana Trench the water pressure exceeds 8 tons per square inch (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). The deepest point, the Challenger Deep, is about 10,935 meters (35,876 feet) down (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>); different surveys give slightly different figures. Life reaches even here: single-celled foraminifera have been found in the Challenger Deep, and the deepest fish ever filmed, a snailfish, was recorded at 8,336 meters (<a href="/deep-sea/#deep-snailfish">deep sea creatures</a>).</p>
+
+      <h2>Why pressure and light change so much</h2>
+      <p>Pressure rises by about one atmosphere for every 10 meters of water, so at the bottom of the Mariana Trench it is about a thousand times the pressure at sea level. Light fades even faster: sunlight rarely reaches below 200 meters, and red light disappears first, so red animals look colorless in the deep (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>).</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">The deep sea</p>
+      <ul>
+        <li><a href="/deep-sea/">Deep sea creatures</a></li>
+        <li><a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a></li>
+        <li><a href="/marine-biology/">Marine biology, explained</a></li>
+      </ul>
+      <p class="side-head">The book</p>
+      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+    </aside>
+  </div>
+</article>

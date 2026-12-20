@@ -1,0 +1,72 @@
+---
+layout: base.njk
+kind: article
+title: "Deep Sea Creatures: 10 Animals of the Ocean's Dark Depths"
+metaTitle: "Deep Sea Creatures: 10 Real Animals and How They Survive | Marine Life Wonders"
+description: "Meet 10 real deep sea creatures, from the giant squid and anglerfish to the deepest fish ever filmed, and learn how animals survive darkness, cold and crushing pressure. With NOAA sources."
+aboutName: "Deep sea"
+aboutWiki: "https://en.wikipedia.org/wiki/Deep_sea"
+faq:
+  - ["What animals live in the deep sea?", "Fish such as anglerfish and snailfish, squid including the giant squid and vampire squid, jellyfish, siphonophores, sea cucumbers, shrimp, and whole communities of tubeworms, mussels and shrimp around hydrothermal vents."]
+  - ["How do deep sea creatures survive the pressure?", "Many lack the air-filled spaces that pressure would crush. Sea cucumbers, for example, have no lungs or gas-filled spaces and breathe through internal respiratory trees instead."]
+  - ["Why do so many deep sea animals glow?", "Light is rare below 200 meters, so animals make their own to find food, attract prey, hide, warn off or distract predators, attract mates and communicate. More than 75% of animals in the open ocean's water column produce light."]
+  - ["What is the deepest fish ever found?", "A snailfish of the genus Pseudoliparis, filmed at 8,336 meters (27,349 feet) in the Izu-Ogasawara Trench south of Japan in 2022."]
+permalink: /deep-sea/
+---
+{% set b = books | bookBySlug("deep-sea-exploration") %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Deep sea</nav>
+  <p class="eyebrow eyebrow--dark">The deep sea</p>
+  <h1>Deep sea creatures</h1>
+  <p class="lead">Below about 200 meters (656 feet), sunlight fades out, the water averages a cold 4°C (39°F), and pressure keeps climbing with every meter. Food is scarce, and the only light comes from animals themselves. Yet the deep sea is full of life, from giant squid to fish living more than eight kilometers down (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>).</p>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>10 deep sea creatures at a glance</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Creature</th><th scope="col">Where it lives</th><th scope="col">Known for</th></tr></thead>
+        <tbody>
+          {% for c in deepSea.creatures %}<tr><th scope="row"><a href="#{{ c.id }}">{{ c.name }}</a><br><em>{{ c.sci }}</em></th><td>{{ c.where }}</td><td>{{ c.trait }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} takes a guided descent through every layer of the ocean, from early submersibles to life at hydrothermal vents and the deepest trenches.</p>
+      </aside>
+
+      <h2>How animals survive the deep</h2>
+      <p><strong>Pressure.</strong> Water pressure rises by one atmosphere, about 14.7 pounds per square inch, for every 10 meters of depth. At the bottom of the Mariana Trench it is about a thousand times the pressure at sea level. Many deep animals have no air-filled spaces for that pressure to crush (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>).</p>
+      <p><strong>Darkness.</strong> Red light is absorbed quickly in seawater, so red animals look colorless, and effectively invisible, at depth. Being red is a way to hide. Other animals make their own light: more than 75% of the animals living in the open ocean's water column are bioluminescent (<a href="https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf">NOAA Ocean Exploration</a>).</p>
+      <p><strong>Food.</strong> With no sunlight there is no photosynthesis, so food is scarce. Most deep animals depend on <em>marine snow</em>, the steady fall of dead plankton, animals and other material from the waters above. In a few places, bacteria make food from chemicals instead of light, supporting rich communities at hydrothermal vents, cold seeps and whale carcasses (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>).</p>
+
+      <h2>Meet the creatures</h2>
+      {% for c in deepSea.creatures %}
+      <section class="creature" id="{{ c.id }}">
+        <h3>{{ loop.index }}. {{ c.name }} <em class="creature-sci">{{ c.sci }}</em></h3>
+        <p>{{ c.text }} <span class="creature-src">Source: <a href="{{ c.src[1] }}">{{ c.src[0] }}</a></span></p>
+      </section>
+      {% endfor %}
+
+      <h2>Deep divers from the surface</h2>
+      <p>Some familiar animals visit the deep to feed. <a href="/marine-mammals/sperm-whale/">Sperm whales</a> routinely dive to around 2,000 feet to hunt squid, and <a href="/sea-turtles/leatherback-sea-turtle/">leatherback sea turtles</a> can dive to about 4,000 feet, deeper than any other turtle. See how they compare with the rest of the ocean in the <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">The deep sea</p>
+      <ul>
+        <li><a href="/ocean-zones/">Ocean zones</a></li>
+        <li><a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a></li>
+        <li><a href="/marine-mammals/sperm-whale/">Sperm whale</a></li>
+      </ul>
+      <p class="side-head">The book</p>
+      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+    </aside>
+  </div>
+</div>

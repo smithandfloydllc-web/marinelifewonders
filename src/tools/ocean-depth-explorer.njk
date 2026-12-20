@@ -1,0 +1,126 @@
+---
+layout: base.njk
+kind: page
+pageType: WebApplication
+title: "Ocean Depth Explorer: How Deep Is the Ocean?"
+metaTitle: "How Deep Is the Ocean? Interactive Ocean Depth Explorer | Marine Life Wonders"
+description: "How deep is the ocean? Dive from the surface to the Challenger Deep, 10,935 meters down, and see the zones, pressure, the Titanic, the deepest fish and how deep whales dive, all to scale."
+permalink: /tools/ocean-depth-explorer/
+---
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Ocean Depth Explorer</nav>
+  <p class="eyebrow eyebrow--dark">Interactive</p>
+  <h1>How deep is the ocean?</h1>
+  <p class="lead">The ocean averages about 3,682 meters (12,080 feet) deep, and its deepest point, the Challenger Deep in the Mariana Trench, is about 10,935 meters (35,876 feet) down: deeper than Mount Everest is tall (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>). Drag the slider or press Dive to descend, or pick a landmark.</p>
+
+  <div class="depth-tool" id="depth-tool">
+    <div class="depth-controls">
+      <label for="depth-range" class="depth-label">Depth</label>
+      <input type="range" id="depth-range" min="0" max="10935" step="1" value="0" aria-describedby="depth-readout">
+      <button type="button" class="button" id="dive-btn">Dive ▾</button>
+      <div class="unit-toggle" role="radiogroup" aria-label="Units">
+        <label><input type="radio" name="dunit" value="m" checked> Meters</label>
+        <label><input type="radio" name="dunit" value="ft"> Feet</label>
+      </div>
+    </div>
+    <div class="depth-body">
+      <div class="depth-column" id="depth-column"></div>
+      <div class="depth-readout" id="depth-readout" aria-live="polite"></div>
+    </div>
+  </div>
+  <noscript><p>This tool needs JavaScript. The same landmarks are listed in the table below.</p></noscript>
+
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>Landmarks of the deep</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Depth</th><th scope="col">What is there</th><th scope="col">Source</th></tr></thead>
+        <tbody id="depth-table"></tbody>
+      </table>
+      </div>
+      <p class="source-note">Pressure is estimated with the rule NOAA gives: about one extra atmosphere (14.7 pounds per square inch) for every 10 meters of seawater. Zone depths and temperatures are from <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>. Surveys of the Challenger Deep differ slightly; we use NOAA Ocean Service's figure.</p>
+      <p>Learn more about each layer in our <a href="/ocean-zones/">ocean zones guide</a>, and meet the animals of the dark on our <a href="/deep-sea/">deep sea creatures</a> page.</p>
+      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var MAX = 10935;
+  var marks = [
+    { d: 0, name: "Sea level", note: "Pressure: 1 atmosphere.", src: null },
+    { d: 200, name: "Sunlight fades", note: "End of the sunlight zone. Below here, light comes only from animals.", src: ["NOAA", "https://noaa.gov/jetstream/ocean/layers-of-ocean"] },
+    { d: 610, name: "Sperm whale hunting dives", short: "Sperm whale dives", note: "Sperm whales routinely dive to about 2,000 feet (610 m) to hunt squid.", src: ["NOAA Fisheries", "https://www.fisheries.noaa.gov/species/sperm-whale"], url: "/marine-mammals/sperm-whale/" },
+    { d: 759, name: "Giant squid filmed", note: "A 10- to 12-foot giant squid was filmed here in the Gulf of Mexico in 2019.", src: ["NOAA Ocean Exploration", "https://oceanexplorer.noaa.gov/video_playlist/best_5_squid.html"], url: "/deep-sea/#giant-squid" },
+    { d: 1000, name: "Midnight zone begins", note: "Constant darkness and a steady temperature near 4°C (39°F).", src: ["NOAA", "https://noaa.gov/jetstream/ocean/layers-of-ocean"] },
+    { d: 1219, name: "Leatherback turtle dives", short: "Leatherback dives", note: "Leatherbacks dive to about 4,000 feet (1,219 m), deeper than any other turtle.", src: ["NOAA Fisheries", "https://www.fisheries.noaa.gov/species/leatherback-turtle"], url: "/sea-turtles/leatherback-sea-turtle/" },
+    { d: 2086, name: "Peak of Mount Everest, if it stood in the Challenger Deep", short: "Everest's peak, if sunk", note: "Everest is 8,849 m (29,032 ft) tall. Set on the floor of the Challenger Deep, its peak would still be about 2,086 m underwater.", src: ["Wikipedia, Mount Everest", "https://en.wikipedia.org/wiki/Mount_Everest"], dashed: true },
+    { d: 3682, name: "Average ocean depth", note: "The average depth of the ocean: 3,682 m (12,080 ft).", src: ["NOAA Ocean Service", "https://oceanservice.noaa.gov/facts/oceandepth.html"] },
+    { d: 3800, name: "Titanic wreck", note: "The wreck of the Titanic rests on the North Atlantic seafloor.", src: ["NOAA Ocean Exploration", "https://oceanexplorer.noaa.gov/?p=13754"] },
+    { d: 4000, name: "Abyssal zone begins", note: "Pitch black and near freezing. At this depth pressure exceeds 5,850 psi.", src: ["NOAA", "https://noaa.gov/jetstream/ocean/layers-of-ocean"] },
+    { d: 6000, name: "Hadal zone begins", note: "Found only in ocean trenches.", src: ["NOAA", "https://noaa.gov/jetstream/ocean/layers-of-ocean"] },
+    { d: 8336, name: "Deepest fish ever filmed", short: "Deepest fish filmed", note: "A snailfish filmed in the Izu-Ogasawara Trench south of Japan in 2022.", src: ["University of Western Australia", "https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish"], url: "/deep-sea/#deep-snailfish" },
+    { d: 10935, name: "Challenger Deep", note: "The deepest known point in the ocean, at the southern end of the Mariana Trench.", src: ["NOAA Ocean Service", "https://oceanservice.noaa.gov/facts/oceandepth.html"] }
+  ];
+  var zones = [
+    { from: 0, to: 200, name: "Sunlight zone", sci: "epipelagic", light: "Most of the ocean's visible light", temp: "Varies with season and latitude", fill: "#5fa9b1" },
+    { from: 200, to: 1000, name: "Twilight zone", sci: "mesopelagic", light: "Very faint", temp: "Drops fast with depth", fill: "#167D8D" },
+    { from: 1000, to: 4000, name: "Midnight zone", sci: "bathypelagic", light: "None, except from animals", temp: "Steady, near 4°C (39°F)", fill: "#103B50" },
+    { from: 4000, to: 6000, name: "Abyssal zone", sci: "abyssopelagic", light: "None", temp: "Near freezing", fill: "#0b2c3e" },
+    { from: 6000, to: 11000, name: "Hadal zone", sci: "hadalpelagic", light: "None", temp: "Just above freezing", fill: "#071D2B" }
+  ];
+  var range = document.getElementById("depth-range"), col = document.getElementById("depth-column"),
+      out = document.getElementById("depth-readout"), table = document.getElementById("depth-table"),
+      btn = document.getElementById("dive-btn"), unit = "m", depth = 0, timer = null;
+  var H = 760, TOP = 14, k = (H - TOP - 16) / MAX;
+  function y(d) { return TOP + d * k; }
+  function fmt(d) { return unit === "m" ? Math.round(d).toLocaleString("en-US") + " m" : Math.round(d * 3.28084).toLocaleString("en-US") + " ft"; }
+  function zoneAt(d) { for (var i = zones.length - 1; i >= 0; i--) if (d >= zones[i].from) return zones[i]; return zones[0]; }
+  function draw() {
+    var W = Math.max(300, col.clientWidth || 420), bar = Math.min(150, W * 0.32), lx = bar + 26;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Ocean depth to scale, from sea level to 10,935 meters">';
+    zones.forEach(function (z) { s += '<rect x="0" y="' + y(z.from) + '" width="' + bar + '" height="' + (y(Math.min(z.to, MAX)) - y(z.from)) + '" fill="' + z.fill + '"/>'; });
+    s += '<rect x="0" y="0" width="' + bar + '" height="' + TOP + '" fill="#E7F3F2"/>';
+    // spread labels so they don't overlap
+    var ly = [], gap = 19;
+    marks.forEach(function (m, i) { var t = y(m.d) + 4; if (i && t < ly[i - 1] + gap) t = ly[i - 1] + gap; ly.push(t); });
+    var over = ly[ly.length - 1] - (H - 4); if (over > 0) for (var j = ly.length - 1; j >= 0; j--) { ly[j] -= over; if (j && ly[j - 1] > ly[j] - gap) over = ly[j - 1] - (ly[j] - gap); else break; }
+    marks.forEach(function (m, i) {
+      var my = y(m.d), active = Math.abs(m.d - depth) < 1;
+      s += '<line x1="0" x2="' + bar + '" y1="' + my + '" y2="' + my + '" stroke="' + (m.dashed ? '#E58B76' : 'rgba(231,243,242,.55)') + '" stroke-width="1"' + (m.dashed ? ' stroke-dasharray="4 3"' : '') + '/>';
+      s += '<path d="M' + bar + ' ' + my + ' L' + (lx - 6) + ' ' + (ly[i] - 4) + '" stroke="#9fb6bd" fill="none"/>';
+      s += '<g class="dmark" data-d="' + m.d + '" tabindex="0" role="button" aria-label="Go to ' + m.name + '"><text x="' + lx + '" y="' + ly[i] + '" font-size="13" font-family="Source Sans 3, sans-serif" fill="' + (active ? '#167D8D' : '#203540') + '" font-weight="' + (active ? 700 : 400) + '">' + fmt(m.d) + ' · ' + (m.short || m.name) + '</text></g>';
+    });
+    var dy = y(depth);
+    s += '<line x1="0" x2="' + bar + '" y1="' + dy + '" y2="' + dy + '" stroke="#E58B76" stroke-width="3"/><circle cx="' + (bar / 2) + '" cy="' + dy + '" r="7" fill="#E58B76" stroke="#fff" stroke-width="2"/>';
+    s += '</svg>';
+    col.innerHTML = s;
+    col.querySelectorAll(".dmark").forEach(function (g) {
+      function go() { stop(); set(+g.getAttribute("data-d")); }
+      g.addEventListener("click", go); g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+    var z = zoneAt(depth), atm = 1 + depth / 10, near = marks.reduce(function (a, m) { return m.d <= depth ? m : a; }, marks[0]);
+    out.innerHTML = '<p class="readout-depth">' + fmt(depth) + '<span>' + (unit === "m" ? Math.round(depth * 3.28084).toLocaleString("en-US") + " ft" : Math.round(depth).toLocaleString("en-US") + " m") + '</span></p>' +
+      '<dl class="readout-list"><dt>Zone</dt><dd>' + z.name + ' <em>(' + z.sci + ')</em></dd><dt>Light</dt><dd>' + z.light + '</dd><dt>Temperature</dt><dd>' + z.temp + '</dd>' +
+      '<dt>Pressure</dt><dd>About ' + Math.round(atm).toLocaleString("en-US") + (Math.round(atm) === 1 ? ' atmosphere (' : ' atmospheres (') + Math.round(atm * 14.7).toLocaleString("en-US") + ' psi)</dd></dl>' +
+      '<p class="readout-note"><strong>' + near.name + '.</strong> ' + near.note + (near.url ? ' <a href="' + near.url + '">Read more</a>' : '') + '</p>';
+  }
+  function set(d) { depth = Math.max(0, Math.min(MAX, d)); range.value = depth; draw(); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; btn.textContent = "Dive ▾"; } }
+  range.addEventListener("input", function () { stop(); set(+range.value); });
+  btn.addEventListener("click", function () {
+    if (timer) return stop();
+    if (depth >= MAX) set(0);
+    btn.textContent = "Pause";
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    timer = setInterval(function () { set(depth + (reduce ? 500 : 40)); if (depth >= MAX) stop(); }, reduce ? 400 : 30);
+  });
+  document.querySelectorAll('input[name="dunit"]').forEach(function (r) { r.addEventListener("change", function () { unit = r.value; draw(); fill(); }); });
+  function fill() {
+    table.innerHTML = marks.map(function (m) { return '<tr><th scope="row">' + fmt(m.d) + '</th><td>' + (m.url ? '<a href="' + m.url + '">' + m.name + '</a>' : m.name) + ': ' + m.note + '</td><td>' + (m.src ? '<a href="' + m.src[1] + '">' + m.src[0] + '</a>' : '—') + '</td></tr>'; }).join("");
+  }
+  window.addEventListener("resize", draw);
+  draw(); fill();
+})();
+</script>

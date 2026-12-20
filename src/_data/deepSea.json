@@ -1,0 +1,94 @@
+{
+  "creatures": [
+    {
+      "id": "giant-squid",
+      "name": "Giant squid",
+      "sci": "Architeuthis",
+      "where": "Midnight zone; one was filmed at 759 m (2,490 ft)",
+      "trait": "Rarely seen alive",
+      "text": "In June 2019 a NOAA-funded expedition filmed a giant squid at least 10 to 12 feet long at 759 meters (2,490 feet) in the Gulf of Mexico. It was the first giant squid ever filmed in US waters and only the second filmed alive anywhere. The squid approached the camera's glowing lure, an electronic imitation of a bioluminescent jellyfish, before realizing it was not food and retreating.",
+      "src": ["NOAA Ocean Exploration", "https://oceanexplorer.noaa.gov/video_playlist/best_5_squid.html"]
+    },
+    {
+      "id": "anglerfish",
+      "name": "Anglerfish",
+      "sci": "Order Lophiiformes",
+      "where": "Twilight and midnight zones",
+      "trait": "Glowing lure",
+      "text": "Deep-sea anglerfish fish with a light. They grow bioluminescent bacteria inside special light organs: the fish supplies the bacteria with nutrients, and the bacteria supply light that attracts prey.",
+      "src": ["NOAA Ocean Exploration, Bioluminescence fact sheet", "https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf"]
+    },
+    {
+      "id": "deep-snailfish",
+      "name": "Deep snailfish",
+      "sci": "Pseudoliparis",
+      "where": "Hadal trenches; filmed at 8,336 m (27,349 ft)",
+      "trait": "Deepest fish ever filmed",
+      "text": "In 2022, scientists from the University of Western Australia and Japan filmed a snailfish of the genus Pseudoliparis at 8,336 meters in the Izu-Ogasawara Trench south of Japan, the deepest fish ever recorded. Days later, in the Japan Trench, they caught two snailfish from 8,022 meters, the deepest fish ever collected.",
+      "src": ["University of Western Australia", "https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish"]
+    },
+    {
+      "id": "vampire-squid",
+      "name": "Vampire squid",
+      "sci": "Vampyroteuthis infernalis",
+      "where": "Deep open ocean",
+      "trait": "Light show defense",
+      "text": "The vampire squid is covered in light organs called photophores. When threatened, it uses them to put on a disorienting light display that distracts attackers.",
+      "src": ["NOAA Ocean Exploration, Bioluminescence fact sheet", "https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf"]
+    },
+    {
+      "id": "atolla-jellyfish",
+      "name": "Atolla jellyfish",
+      "sci": "Atolla",
+      "where": "Deep sea",
+      "trait": "Burglar alarm",
+      "text": "When attacked, the Atolla jellyfish flashes a bright ring of light. Scientists call it a burglar alarm: the light may draw in bigger predators that will go after the jellyfish's attacker.",
+      "src": ["NOAA Ocean Exploration, Bioluminescence fact sheet", "https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf"]
+    },
+    {
+      "id": "light-vomiting-shrimp",
+      "name": "Light-vomiting shrimp",
+      "sci": "Heterocarpus ensifer",
+      "where": "Deep sea",
+      "trait": "Spews glowing fluid",
+      "text": "This pandalid shrimp can \"vomit\" light from glands near its mouth. The glowing cloud is thought to distract predators while the shrimp makes a quick getaway.",
+      "src": ["NOAA Ocean Exploration, Bioluminescence fact sheet", "https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf"]
+    },
+    {
+      "id": "headless-chicken-monster",
+      "name": "\"Headless chicken monster\"",
+      "sci": "Enypniastes eximia",
+      "where": "Abyssal zone, worldwide",
+      "trait": "A sea cucumber that swims",
+      "text": "This deep-sea sea cucumber can lift off the seafloor and swim. It has been recorded in the Gulf of Mexico, the Atlantic, off New Zealand and in the Southern Ocean. Like other sea cucumbers it breathes through two internal \"respiratory trees\" and has no gas-filled spaces for the crushing pressure to squeeze.",
+      "src": ["NOAA Ocean Exploration", "https://oceanexplorer.noaa.gov/explainers/marine-life/"]
+    },
+    {
+      "id": "tubeworms",
+      "name": "Tubeworms",
+      "sci": "Lamellibrachia and relatives",
+      "where": "Hydrothermal vents and cold seeps",
+      "trait": "Live without sunlight",
+      "text": "Tubeworms live in communities powered by chemistry rather than sunlight. Their red tentacles get their color from hemoglobin-rich blood. Around them, vent mussels host food-making bacteria in their tissues, and vent shrimp about 4 inches long eat bacteria they grow on their own bodies.",
+      "src": ["NOAA Ocean Exploration", "https://oceanexplorer.noaa.gov/explainers/marine-life/"]
+    },
+    {
+      "id": "siphonophores",
+      "name": "Siphonophores",
+      "sci": "Order Siphonophorae",
+      "where": "Midwater; some anchor to the seafloor",
+      "trait": "A colony that acts like one animal",
+      "text": "A siphonophore is a colony of specialized units called zooids that work together like a single animal. About 175 species have been described. The Portuguese man o' war is the only species that lives at the surface; the rest live below it.",
+      "src": ["NOAA Ocean Exploration", "https://oceanexplorer.noaa.gov/explainers/marine-life/"]
+    },
+    {
+      "id": "armored-searobin",
+      "name": "Armored searobin",
+      "sci": "Family Peristediidae",
+      "where": "Deep seafloor",
+      "trait": "Walks on its fins",
+      "text": "Found only in the deep ocean, the armored searobin walks along the seafloor on thickened rays of its pectoral fins. It has four rows of spiny bony plates, horn-like projections on its snout, and barbels lined with taste buds for finding food.",
+      "src": ["NOAA Ocean Exploration", "https://oceanexplorer.noaa.gov/explainers/marine-life/"]
+    }
+  ]
+}
