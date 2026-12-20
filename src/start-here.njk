@@ -10,10 +10,12 @@ permalink: /start-here/
 ---
 {% set b = books | bookBySlug("marine-biology") %}
 <article class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Start here</nav>
   <p class="eyebrow eyebrow--dark">Learning path</p>
   <h1>Start here: learn marine life in order</h1>
   <p class="lead">New to ocean science? Follow these steps in order. Each one builds on the one before, from what marine life is to how whales and sea turtles live. No science background needed.</p>
+  </header>
   <div class="species-grid">
     <div class="species-main">
       <ol class="path">
@@ -58,7 +60,7 @@ permalink: /start-here/
         <li><a href="/books/marine-conservation/"><cite>Marine Conservation</cite></a>: what threatens the ocean and what works to protect it</li>
       </ol>
       <p>Want more after that? See our <a href="/marine-biology/best-books/">marine biology reading guide</a>, from Rachel Carson to college textbooks.</p>
-      <p class="updated">Last reviewed: December 20, 2026.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">Begin with</p>

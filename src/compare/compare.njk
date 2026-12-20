@@ -5,6 +5,7 @@ pagination:
   data: comparisons
   size: 1
   alias: cmp
+  addAllPagesToCollections: true
 permalink: "/compare/{{ cmp.slug }}/"
 eleventyComputed:
   title: "{{ cmp.title }}"
@@ -13,10 +14,12 @@ eleventyComputed:
 ---
 {% set b = books | bookBySlug(cmp.book or "marine-mammals") %}{% set hub = cmp.hub or ["Marine mammals", "/marine-mammals/"] %}
 <article class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="{{ hub[1] }}">{{ hub[0] }}</a> › {{ cmp.a }} vs {{ cmp.b | lower }}</nav>
   <p class="eyebrow">Comparison</p>
   <h1>{{ cmp.a }} vs {{ cmp.b | lower }}</h1>
   <p class="lead">{{ cmp.lead }}</p>
+  </header>
   <div class="species-grid">
     <div class="species-main">
       <h2>Side by side</h2>
@@ -39,7 +42,7 @@ eleventyComputed:
       <dl class="faq">{% for q in cmp.faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}</dl>
       <h2>Sources</h2>
       <ul class="sources">{% for s in cmp.sources %}<li><a href="{{ s[1] }}">{{ s[0] }}</a></li>{% endfor %}</ul>
-      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">More comparisons</p>

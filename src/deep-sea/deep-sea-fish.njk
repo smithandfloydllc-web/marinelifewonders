@@ -15,10 +15,12 @@ permalink: /deep-sea/deep-sea-fish/
 ---
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 <article class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Deep sea fish</nav>
   <p class="eyebrow eyebrow--dark">The deep sea</p>
   <h1>Deep sea fish</h1>
   <p class="lead">Deep sea fish live below the reach of sunlight, where food is scarce and the only light comes from animals. Many are small, dark and armed with oversized jaws, light-up lures or upward-pointing eyes, and some of them, like lanternfish and bristlemouths, are among the most numerous animals on Earth.</p>
+  </header>
   <div class="species-grid">
     <div class="species-main">
       <h2>9 deep sea fish at a glance</h2>
@@ -55,7 +57,7 @@ permalink: /deep-sea/deep-sea-fish/
       <dl class="faq">
         {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
       </dl>
-      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "deep-side.njk" %}
   </div>

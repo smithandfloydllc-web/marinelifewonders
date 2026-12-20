@@ -8,9 +8,11 @@ description: "Every book in the Ocean Life Explained series by Lucas S. Smith, p
 permalink: /books/
 ---
 <div class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Books</nav>
   <h1>The {{ site.series }} books</h1>
   <p class="lead">{{ site.series }} is a series of clear, science-based guides to the creatures and ecosystems of the ocean, written by {{ site.author }} for students, nature lovers and curious readers. Each book stands on its own and can be read in any order.</p>
+  </header>
 
   <h2>Where to start</h2>
   <p>New to the subject? Start with <a href="/books/marine-biology/"><cite>Marine Biology</cite></a>, the broadest book in the series. Then follow your interest: whales and dolphins in <a href="/books/marine-mammals/"><cite>Marine Mammals</cite></a>, the deep ocean in <a href="/books/deep-sea-exploration/"><cite>Deep Sea Exploration</cite></a>, or the tiny organisms that feed it all in <a href="/books/plankton/"><cite>Plankton</cite></a>.</p>
@@ -44,5 +46,5 @@ permalink: /books/
     </li>
     {% endfor %}
   </ul>
-  <p class="updated">Last reviewed: December 20, 2026</p>
+  <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
 </div>

@@ -6,9 +6,11 @@ description: "How Marine Life Wonders sources its facts, which scientific bodies
 permalink: /editorial-standards/
 ---
 <div class="wrap prose">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Editorial standards</nav>
   <h1>Editorial standards and sources</h1>
   <p class="lead">Every fact on Marine Life Wonders should be traceable to a source you can check. This page explains which sources we use, how pages are reviewed, and how to tell us about a mistake.</p>
+  </header>
 
   <h2>Sources we rely on</h2>
   <table class="formats">
@@ -36,5 +38,5 @@ permalink: /editorial-standards/
 
   <h2>Books and links</h2>
   <p>Pages link to the {{ site.series }} book that covers the topic. Those books are published by {{ site.publisher }}, which also runs this site. We do not accept payment to recommend anything else.</p>
-  <p class="updated">Last reviewed: December 20, 2026</p>
+  <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
 </div>

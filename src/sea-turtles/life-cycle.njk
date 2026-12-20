@@ -16,9 +16,11 @@ permalink: /sea-turtles/life-cycle/
 ---
 {% set b = books | bookBySlug("sea-turtles") %}
 <article class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sea-turtles/">Sea turtles</a> › Life cycle</nav>
   <h1>The sea turtle life cycle</h1>
   <p class="lead">A sea turtle's life is a loop between beach and ocean. A female lays her eggs on a sandy beach; the hatchlings dash to the sea and drift for years in the open ocean; the juveniles move to coastal feeding grounds; and decades later, the adults migrate back to a nesting beach to start the cycle again.</p>
+  </header>
 
   <figure class="cycle-figure">
     <svg viewBox="0 0 720 560" role="img" aria-labelledby="cycle-title cycle-desc">
@@ -97,7 +99,7 @@ permalink: /sea-turtles/life-cycle/
       <dl class="faq">
         {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
       </dl>
-      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">Sea turtle profiles</p>

@@ -11,9 +11,11 @@ permalink: /marine-mammals/
 ---
 {% set b = books | bookBySlug("marine-mammals") %}
 <div class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine mammals</nav>
   <h1>Marine mammals</h1>
   <p class="lead">Marine mammals are mammals that rely on the ocean to survive (<a href="https://www.fisheries.noaa.gov/marine-mammal-protection">NOAA Fisheries</a>). Like all mammals they breathe air, are warm-blooded and nurse their young, but they find their food in the sea. Whales and dolphins never leave the water; seals and sea lions come ashore or onto ice to rest and give birth.</p>
+  </header>
 
   <div class="species-grid">
     <div class="species-main">
@@ -67,7 +69,7 @@ permalink: /marine-mammals/
         <dt>Are orcas whales or dolphins?</dt><dd>Dolphins. The <a href="/marine-mammals/orca/">orca</a> is the largest member of the dolphin family.</dd>
         <dt>Is a polar bear a marine mammal?</dt><dd>Yes. It depends on sea ice and the ocean for food, and US law protects it as a marine mammal.</dd>
       </dl>
-      <p class="updated">Last reviewed: December 20, 2026</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
     </div>
     <aside class="species-side">
       <p class="side-head">Profiles</p>

@@ -14,9 +14,11 @@ permalink: /marine-mammals/types-of-whales/
 ---
 {% set b = books | bookBySlug("marine-mammals") %}
 <article class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › Types of whales</nav>
   <h1>Types of whales</h1>
   <p class="lead">Every whale belongs to one of two groups: baleen whales, which strain small prey from the water through plates of baleen, and toothed whales, which hunt larger prey with teeth. Dolphins and porpoises are toothed whales too (<a href="https://www.amnh.org/explore/news-blogs/whale-classification-baleen-toothed">American Museum of Natural History</a>).</p>
+  </header>
   <div class="species-grid">
     <div class="species-main">
       <h2>Baleen vs toothed whales</h2>
@@ -62,7 +64,7 @@ permalink: /marine-mammals/types-of-whales/
         <li><a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN SSC Cetacean Specialist Group: Red List status of cetaceans</a></li>
         <li><a href="https://www.fisheries.noaa.gov/species/fin-whale">NOAA Fisheries: Fin whale</a> and the other species profiles linked above</li>
       </ul>
-      <p class="updated">Last reviewed: December 20, 2026</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
     </div>
     <aside class="species-side">
       <p class="side-head">Whale profiles</p>

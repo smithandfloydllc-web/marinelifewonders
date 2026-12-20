@@ -15,10 +15,12 @@ permalink: /marine-biology/how-to-become-a-marine-biologist/
 ---
 {% set b = books | bookBySlug("marine-biology") %}
 <article class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-biology/">Marine biology</a> › How to become a marine biologist</nav>
   <p class="eyebrow eyebrow--dark">Career guide</p>
   <h1>How to become a marine biologist</h1>
   <p class="lead">Most marine biologists start with a bachelor's degree in biology or a related science, build experience through internships, volunteering or field jobs, and learn statistics and data skills. A master's degree opens higher-level jobs, and a PhD is usually needed to lead research (<a href="https://www.bls.gov/ooh/life-physical-and-social-science/zoologists-and-wildlife-biologists.htm">US Bureau of Labor Statistics</a>).</p>
+  </header>
   <div class="species-grid">
     <div class="species-main">
       <h2>Pay and job outlook</h2>
@@ -72,7 +74,7 @@ permalink: /marine-biology/how-to-become-a-marine-biologist/
       <dl class="faq">
         {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
       </dl>
-      <p class="updated">Last reviewed: December 20, 2026. Pay and outlook figures are from the BLS Occupational Outlook Handbook. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Pay and outlook figures are from the BLS Occupational Outlook Handbook. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">Marine biology</p>

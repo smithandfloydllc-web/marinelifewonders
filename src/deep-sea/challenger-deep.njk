@@ -15,10 +15,12 @@ permalink: /deep-sea/challenger-deep/
 ---
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 <article class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Challenger Deep</nav>
   <p class="eyebrow eyebrow--dark">The deepest place on Earth</p>
   <h1>Challenger Deep: the deepest part of the ocean</h1>
   <p class="lead">The Challenger Deep is the deepest known point in the ocean. It lies at the southern end of the Mariana Trench in the western Pacific, east of the Philippines, and NOAA gives its depth as about 10,935 meters (35,876 feet), nearly 7 miles down (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>).</p>
+  </header>
   <div class="species-grid">
     <div class="species-main">
       <table class="facts">
@@ -82,7 +84,7 @@ permalink: /deep-sea/challenger-deep/
       <dl class="faq">
         {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
       </dl>
-      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "deep-side.njk" %}
   </div>

@@ -8,10 +8,12 @@ description: "How deep is the ocean? Dive from the surface to the Challenger Dee
 permalink: /tools/ocean-depth-explorer/
 ---
 <div class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Ocean Depth Explorer</nav>
   <p class="eyebrow eyebrow--dark">Interactive</p>
   <h1>How deep is the ocean?</h1>
   <p class="lead">The ocean averages about 3,682 meters (12,080 feet) deep, and its deepest point, the Challenger Deep in the Mariana Trench, is about 10,935 meters (35,876 feet) down: deeper than Mount Everest is tall (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>). Drag the slider or press Dive to descend, or pick a landmark.</p>
+  </header>
 
   <div class="depth-tool" id="depth-tool">
     <div class="depth-controls">
@@ -41,7 +43,7 @@ permalink: /tools/ocean-depth-explorer/
       </div>
       <p class="source-note">Pressure is estimated with the rule NOAA gives: about one extra atmosphere (14.7 pounds per square inch) for every 10 meters of seawater. Zone depths and temperatures are from <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>. Surveys of the Challenger Deep differ slightly; we use NOAA Ocean Service's figure.</p>
       <p>Learn more about each layer in our <a href="/ocean-zones/">ocean zones guide</a>, and meet the animals of the dark on our <a href="/deep-sea/">deep sea creatures</a> page.</p>
-      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
   </div>
 </div>

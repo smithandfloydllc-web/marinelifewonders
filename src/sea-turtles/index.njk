@@ -17,10 +17,12 @@ permalink: /sea-turtles/
 ---
 {% set b = books | bookBySlug("sea-turtles") %}
 <div class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Sea turtles</nav>
   <p class="eyebrow eyebrow--dark">Marine reptiles</p>
   <h1>Types of sea turtles</h1>
   <p class="lead">There are seven species of sea turtles alive today: the green, loggerhead, leatherback, hawksbill, Kemp's ridley, olive ridley and flatback. They are reptiles that breathe air and spend nearly their whole lives at sea, but every one of them still lays its eggs on land, on sandy beaches (<a href="https://www.fisheries.noaa.gov/sea-turtles">NOAA Fisheries</a>).</p>
+  </header>
 
   <div class="species-grid">
     <div class="species-main">
@@ -72,7 +74,7 @@ permalink: /sea-turtles/
       <dl class="faq">
         {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
       </dl>
-      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">Sea turtle profiles</p>

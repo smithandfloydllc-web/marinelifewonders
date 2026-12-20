@@ -3,7 +3,35 @@
 // Book data lives in src/_data/books.json; site-wide settings in src/_data/site.json.
 // Every page's JSON-LD is built here (schema filter) so the publisher, author and
 // series entities are written the same way everywhere.
+import fs from 'node:fs';
+
+const siteData = JSON.parse(fs.readFileSync(new URL('./src/_data/site.json', import.meta.url), 'utf8'));
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
 export default function (eleventyConfig) {
+  eleventyConfig.addPassthroughCopy({ 'src/og.png': 'og.png' });
+  eleventyConfig.addPassthroughCopy({ 'src/_headers': '_headers' });
+  // Changes on every build, so the stylesheet can be cached for a year (see src/_headers).
+  eleventyConfig.addGlobalData('buildId', () => Date.now().toString(36));
+  eleventyConfig.addFilter('longDate', (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }));
+
+  // BreadcrumbList JSON-LD, read from the visible breadcrumb so the two can never disagree.
+  eleventyConfig.addTransform('breadcrumbs', function (content) {
+    if (!(this.page.outputPath || '').endsWith('.html')) return content;
+    const m = content.match(/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/);
+    if (!m) return content;
+    const items = m[1].split('›').map((part, i) => {
+      const a = part.match(/<a href="([^"]+)">([\s\S]*?)<\/a>/);
+      return {
+        '@type': 'ListItem', position: i + 1,
+        name: decode((a ? a[2] : part).replace(/<[^>]+>/g, '').trim()),
+        item: siteData.url + (a ? a[1] : this.page.url),
+      };
+    });
+    const json = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items });
+    return content.replace('</head>', `<script type="application/ld+json">${json}</script>\n</head>`);
+  });
+
   eleventyConfig.addPassthroughCopy({ 'src/css': 'css' });
   eleventyConfig.addPassthroughCopy({ 'src/favicon.svg': 'favicon.svg' });
   eleventyConfig.addPassthroughCopy({ 'src/robots.txt': 'robots.txt' });
@@ -51,6 +79,7 @@ export default function (eleventyConfig) {
       name: data.title, description: data.description,
       isPartOf: { '@id': website['@id'] }, inLanguage: 'en-US',
       dateModified: site.updated,
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${site.url}/og.png`, width: 1200, height: 630 },
     };
     const graph = [webpage, website, org];
     if (data.kind === 'home') {
@@ -68,6 +97,7 @@ export default function (eleventyConfig) {
       const s = data.species;
       webpage['@type'] = 'Article';
       webpage.headline = data.title;
+      webpage.image = `${site.url}/og.png`;
       webpage.author = { '@id': author['@id'] };
       webpage.publisher = { '@id': org['@id'] };
       webpage.about = { '@type': 'Thing', name: s.name, alternateName: s.sci, sameAs: s.wiki };
@@ -80,6 +110,7 @@ export default function (eleventyConfig) {
     if (data.kind === 'article') {
       webpage['@type'] = 'Article';
       webpage.headline = data.title;
+      webpage.image = `${site.url}/og.png`;
       webpage.author = { '@id': author['@id'] };
       webpage.publisher = { '@id': org['@id'] };
       if (data.aboutWiki) webpage.about = { '@type': 'Thing', name: data.aboutName, sameAs: data.aboutWiki };

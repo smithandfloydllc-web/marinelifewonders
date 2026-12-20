@@ -8,9 +8,11 @@ description: "See whales to scale: blue whale, fin whale, humpback, sperm whale,
 permalink: /tools/whale-size-comparison/
 ---
 <div class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › Whale size comparison</nav>
   <h1>Whale size comparison</h1>
   <p class="lead">The blue whale reaches about 110 feet, roughly 18 times the length of a 6-foot person. Pick the animals you want to compare; every bar below is drawn to the same scale.</p>
+  </header>
 
   <div class="size-tool" id="size-tool">
     <fieldset class="size-controls">
@@ -31,7 +33,7 @@ permalink: /tools/whale-size-comparison/
     <tbody id="size-table"></tbody>
   </table>
   <p class="source-note">Lengths are the maximums NOAA Fisheries and the US Fish and Wildlife Service give for each species; most adults are smaller. The person is a 6-foot reference figure.</p>
-  <p class="updated">Last reviewed: December 20, 2026</p>
+  <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
 </div>
 <script>
 (function () {

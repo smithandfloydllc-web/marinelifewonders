@@ -6,6 +6,7 @@ pagination:
   data: featuredBooks
   size: 1
   alias: book
+  addAllPagesToCollections: true
 permalink: "/books/{{ book.slug }}/"
 eleventyComputed:
   title: "{{ book.title }} by {{ site.author }}"
@@ -59,6 +60,6 @@ eleventyComputed:
         {% endif %}{% endfor %}
       </ul>
     </section>
-    <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
   </div>
 </article>

@@ -1,0 +1,54 @@
+---
+layout: base.njk
+kind: page
+pageType: CollectionPage
+title: "Interactive Ocean Tools"
+metaTitle: "Interactive Ocean Tools: Whale Sizes and Ocean Depth | Marine Life Wonders"
+description: "Free interactive ocean tools: compare whale sizes drawn to scale beside a person, and scroll from the surface to the Challenger Deep in the Ocean Depth Explorer."
+permalink: /tools/
+---
+<div class="wrap">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Tools</nav>
+  <p class="eyebrow">Interactive</p>
+  <h1>Interactive ocean tools</h1>
+  <p class="lead">Some things about the ocean are easier to see than to read. These free tools draw whales and ocean depths to scale, using the same sourced figures as our guides.</p>
+  </header>
+
+  <ul class="tool-cards">
+    <li><a href="/tools/whale-size-comparison/">
+      <span class="tool-art" aria-hidden="true">
+        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#103B50"/>
+          <g fill="#83C5BE"><rect x="30" y="32" width="340" height="18" rx="9"/><rect x="30" y="64" width="263" height="18" rx="9" opacity=".85"/><rect x="30" y="96" width="186" height="18" rx="9" opacity=".7"/><rect x="30" y="128" width="99" height="18" rx="9" opacity=".55"/><rect x="30" y="160" width="19" height="18" rx="9" fill="#E58B76"/></g>
+        </svg>
+      </span>
+      <span class="tool-name">Whale size comparison</span>
+      <span class="tool-text">Pick from the blue whale, sperm whale, humpback, orca, beluga and manatee and see them drawn to the same scale beside a 6-foot person.</span>
+      <span class="tool-more">Compare whale sizes <span aria-hidden="true">→</span></span>
+    </a></li>
+    <li><a href="/tools/ocean-depth-explorer/">
+      <span class="tool-art" aria-hidden="true">
+        <svg viewBox="0 0 400 200"><defs><linearGradient id="t-depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#167D8D"/><stop offset=".4" stop-color="#103B50"/><stop offset="1" stop-color="#071D2B"/></linearGradient></defs>
+          <rect width="400" height="200" fill="url(#t-depth)"/>
+          <g stroke="#E7F3F2" stroke-opacity=".35" stroke-dasharray="4 6"><path d="M0 40H400M0 80H400M0 120H400M0 160H400"/></g>
+          <g fill="#E7F3F2" font-family="Georgia, serif" font-size="13"><text x="16" y="32">200 m</text><text x="16" y="72">1,000 m</text><text x="16" y="112">4,000 m</text><text x="16" y="152">6,000 m</text><text x="16" y="190">10,935 m</text></g>
+          <circle cx="300" cy="178" r="6" fill="#E58B76"/>
+        </svg>
+      </span>
+      <span class="tool-name">Ocean Depth Explorer</span>
+      <span class="tool-text">Slide from the surface to the Challenger Deep, nearly 11 kilometers down, and see the zone, the pressure and what lives at every depth.</span>
+      <span class="tool-more">Explore the depths <span aria-hidden="true">→</span></span>
+    </a></li>
+  </ul>
+
+  <div class="prose">
+    <h2>Guides that go with the tools</h2>
+    <ul>
+      <li><a href="/marine-mammals/types-of-whales/">Types of whales</a>: the two groups every whale belongs to.</li>
+      <li><a href="/marine-mammals/blue-whale/">Blue whale</a>: the largest animal ever known to have lived.</li>
+      <li><a href="/ocean-zones/">Ocean zones</a>: the five layers of the ocean, with a to-scale diagram.</li>
+      <li><a href="/deep-sea/challenger-deep/">Challenger Deep</a>: the deepest known point in the ocean.</li>
+    </ul>
+    <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
+  </div>
+</div>

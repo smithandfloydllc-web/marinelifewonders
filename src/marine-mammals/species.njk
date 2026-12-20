@@ -5,6 +5,7 @@ pagination:
   data: species
   size: 1
   alias: sp
+  addAllPagesToCollections: true
 permalink: "/marine-mammals/{{ sp.slug }}/"
 eleventyComputed:
   title: "{{ sp.title }}"
@@ -13,10 +14,12 @@ eleventyComputed:
 ---
 {% set b = books | bookBySlug("marine-mammals") %}
 <article class="wrap species">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › {{ sp.name }}</nav>
   <p class="eyebrow">{{ sp.group }}</p>
   <h1>{{ sp.name }}{% if sp.alt %} ({{ sp.alt | title }}){% endif %}</h1>
   <p class="lead">{{ sp.lead }}</p>
+  </header>
 
   <div class="species-grid">
     <div class="species-main">
@@ -49,7 +52,7 @@ eleventyComputed:
         <li><a href="{{ sp.noaa }}">{{ sp.srcName or "NOAA Fisheries" }}: {{ sp.name }} species profile</a></li>
         {% if sp.iucnSrc %}<li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a></li>{% endif %}
       </ul>
-      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">More marine mammals</p>

@@ -5,6 +5,7 @@ pagination:
   data: turtles
   size: 1
   alias: sp
+  addAllPagesToCollections: true
 permalink: "/sea-turtles/{{ sp.slug }}/"
 eleventyComputed:
   title: "{{ sp.title }}"
@@ -14,10 +15,12 @@ base: /sea-turtles/
 ---
 {% set b = books | bookBySlug("sea-turtles") %}
 <article class="wrap species">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sea-turtles/">Sea turtles</a> › {{ sp.name }}</nav>
   <p class="eyebrow">{{ sp.group }}</p>
   <h1>{{ sp.name }}</h1>
   <p class="lead">{{ sp.lead }}</p>
+  </header>
 
   <div class="species-grid">
     <div class="species-main">
@@ -50,7 +53,7 @@ base: /sea-turtles/
         <li><a href="{{ sp.noaa }}">{{ sp.srcName or "NOAA Fisheries" }}: {{ sp.name }} species profile</a></li>
         <li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a> (IUCN Red List status)</li>
       </ul>
-      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">More sea turtles</p>

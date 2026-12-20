@@ -15,10 +15,12 @@ permalink: /deep-sea/mariana-trench-animals/
 ---
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 <article class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Mariana Trench animals</nav>
   <p class="eyebrow eyebrow--dark">The deepest trench</p>
   <h1>Mariana Trench animals</h1>
   <p class="lead">The Mariana Trench is a crescent-shaped scar in the western Pacific seafloor, east of the Philippines, about 2,550 kilometers (1,580 miles) long and 69 kilometers (43 miles) wide on average (<a href="https://www.ncei.noaa.gov/node/239">NOAA NCEI</a>). Its deepest point, the <a href="/deep-sea/challenger-deep/">Challenger Deep</a>, is the deepest place in the ocean. Despite crushing pressure, total darkness and near-freezing water, it is home to fish, crustaceans, giant single cells and thousands of microbes.</p>
+  </header>
   <div class="species-grid">
     <div class="species-main">
       <h2>What lives in the Mariana Trench</h2>
@@ -54,7 +56,7 @@ permalink: /deep-sea/mariana-trench-animals/
       <dl class="faq">
         {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
       </dl>
-      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "deep-side.njk" %}
   </div>

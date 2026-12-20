@@ -15,10 +15,12 @@ permalink: /marine-biology/
 ---
 {% set b = books | bookBySlug("marine-biology") %}
 <article class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine biology</nav>
   <p class="eyebrow eyebrow--dark">The science of ocean life</p>
   <h1>Marine biology, explained</h1>
   <p class="lead">Marine biology is the scientific study of life in the sea: the plants, animals and other organisms of the ocean and the ecosystems they form. It covers everything from microscopic algae and plankton to fish, sea turtles and whales (<a href="https://oceanservice.noaa.gov/education/tutorial_nautical_charts/nautical_charts05_difference.html">NOAA</a>).</p>
+  </header>
   <div class="species-grid">
     <div class="species-main">
       <h2>What marine biologists study</h2>
@@ -78,7 +80,7 @@ permalink: /marine-biology/
       <dl class="faq">
         {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
       </dl>
-      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">Marine biology</p>

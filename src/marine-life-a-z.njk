@@ -33,14 +33,16 @@ permalink: /marine-life-a-z/
 {%- set entries = (entries.push({ name: "Are orcas dolphins?", url: "/marine-mammals/are-orcas-dolphins/", note: "Short answer" }), entries) -%}
 {%- set entries = (entries.push({ name: "Whale size comparison", url: "/tools/whale-size-comparison/", note: "Interactive tool" }), entries) -%}
 <div class="wrap prose">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine life A–Z</nav>
   <h1>Marine life A–Z</h1>
   <p class="lead">Every animal profile, comparison and guide on Marine Life Wonders, in alphabetical order. New entries are added as the site grows.</p>
+  </header>
   {%- set last = "" -%}
   {%- for e in entries | sort(false, false, "name") -%}
     {%- set letter = e.name[0] | upper -%}
     {%- if letter != last %}{% if last %}</ul>{% endif %}<h2 class="az-letter" id="{{ letter }}">{{ letter }}</h2><ul class="az-list">{% set last = letter %}{% endif %}
     <li><a href="{{ e.url }}">{{ e.name }}</a> <span>· {{ e.note }}</span></li>
   {%- endfor %}</ul>
-  <p class="updated">Last reviewed: December 20, 2026</p>
+  <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
 </div>
