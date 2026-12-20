@@ -1,0 +1,29 @@
+---
+layout: base.njk
+kind: page
+title: "Which Whale Is It? Quiz"
+metaTitle: "Which Whale Is It? A 10-Question Whale Quiz | Marine Life Wonders"
+description: "Ten clues, five whales. Can you tell a blue whale from a sperm whale, an orca, a humpback and a beluga? A free whale identification quiz with the answer explained each time."
+permalink: /tools/which-whale-quiz/
+---
+{%- set quizItems = whaleQuiz -%}
+{%- set quizTitle = "The quiz" -%}
+{%- set quizIntro = "Pick the whale each clue describes. You will see the answer straight away." -%}
+<div class="wrap prose">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Which whale is it?</nav>
+  <p class="eyebrow">Quiz</p>
+  <h1>Which whale is it?</h1>
+  <p class="lead">Ten clues, five whales: the blue whale, sperm whale, humpback whale, orca and beluga. Every clue comes from the facts in our whale profiles.</p>
+  </header>
+
+  {% include "quiz.njk" %}
+
+  <h2>Meet the five whales</h2>
+  <ul>
+    {% for s in species %}{% if s.slug != "manatee" %}<li><a href="/marine-mammals/{{ s.slug }}/">{{ s.name }}</a> (<em>{{ s.sci }}</em>): {{ s.group | lower }}</li>
+    {% endif %}{% endfor %}
+  </ul>
+  <p>Want to see how they measure up? Try the <a href="/tools/whale-size-comparison/">whale size comparison</a>, or read about the two <a href="/marine-mammals/types-of-whales/">types of whales</a>.</p>
+  <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+</div>

@@ -436,3 +436,95 @@ h2 { text-wrap: balance; }
   .page-head .lead { font-size: 1.08rem; }
   .hero-popular a { display: inline-block; }
 }
+
+/* Glossary and in-text term links */
+a.term { color: inherit; text-decoration: underline dotted var(--sea); text-underline-offset: 4px; cursor: help; }
+a.term:hover { color: var(--sea); }
+.az-jump { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.az-jump a { display: grid; place-items: center; min-width: 2.2rem; height: 2.2rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; text-decoration: none; font-weight: 600; }
+.az-jump a:hover { border-color: var(--sea); }
+.glossary { margin: 0; }
+.glossary-entry { padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.glossary-entry:target { background: var(--foam); margin-inline: -1rem; padding-inline: 1rem; border-radius: 8px; }
+.glossary dt { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--abyss); }
+.glossary dd { margin: .2rem 0 0; }
+.glossary-see { white-space: nowrap; font-size: .95rem; font-weight: 600; }
+
+/* Form controls shared by the tools */
+.finder-controls, .compare-picks, .calc-form { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: end; margin: 1rem 0; }
+.finder-controls label, .compare-picks label { display: grid; gap: .25rem; font-size: .88rem; font-weight: 600; color: var(--muted); flex: 1 1 150px; }
+.finder-controls input, .finder-controls select, .compare-picks select, .calc-form input[type="number"] { font: 400 1rem var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--sand-strong); border-radius: 8px; padding: .55rem .7rem; width: 100%; }
+.finder-group { color: var(--muted); font-size: .9rem; }
+.finder-count { font-size: .92rem; color: var(--muted); }
+.finder tbody th { width: 32%; }
+.compare-tool, .calc, .idkey { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; margin: 0 0 2rem; box-shadow: 0 1px 2px rgba(7,29,43,.04); }
+.compare-picks .button { margin: 0; padding: .5rem .9rem; flex: none; }
+.compare-summary { font-family: var(--serif); font-size: 1.2rem; color: var(--abyss); margin: .4rem 0 1rem; min-height: 1.5em; }
+.compare-table tbody th { width: 22%; }
+
+/* Pressure calculator */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.5rem; align-items: start; }
+.calc-form { display: grid; gap: .6rem; margin: 0; }
+.calc-form > label { font-weight: 600; }
+.calc-form input[type="number"] { font-size: 1.6rem; font-family: var(--serif); }
+.calc-out { background: var(--abyss); color: #dceaec; border-radius: var(--radius); padding: 1.2rem 1.3rem; }
+.calc-big { font: 600 clamp(2.2rem, 5vw, 3.2rem)/1.05 var(--serif); color: #fff; margin: 0; }
+.calc-unit { font: 400 1.05rem var(--sans); color: var(--glass); }
+.calc-times { margin: .4rem 0 1rem; color: var(--glass); }
+
+/* Sea turtle identifier */
+.idkey-step { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; font-weight: 600; color: var(--sea); margin: 0; }
+.idkey-q { margin: .2rem 0 .3rem; outline: 0; }
+.idkey-help { color: var(--muted); margin: 0 0 1rem; max-width: 720px; }
+.idkey-options, .quiz-options { display: grid; gap: .6rem; }
+.idkey-option, .quiz-option { text-align: left; font: 600 1.02rem var(--sans); color: var(--abyss); background: var(--pearl); border: 2px solid var(--line); border-radius: 10px; padding: .8rem 1rem; cursor: pointer; transition: border-color .15s, background .15s; }
+.idkey-option:hover, .quiz-option:not(:disabled):hover { border-color: var(--sea); background: var(--foam); }
+.idkey-sci { font-style: italic; color: var(--muted); margin: 0 0 .6rem; }
+.idkey-result ul { padding-left: 1.2rem; margin: 0 0 .8rem; }
+.idkey-nav { margin: 1rem 0 0; }
+.idkey-nav .button { margin-bottom: 0; }
+
+/* Quizzes */
+.quiz { background: var(--foam); border-radius: var(--radius); padding: 1.4rem 1.5rem 1.2rem; margin: 2.2rem 0; }
+.quiz h2 { margin: 0 0 .2rem; }
+.quiz-intro { color: var(--muted); margin: 0 0 1rem; }
+.quiz-list { margin: 0; padding-left: 1.4rem; }
+.quiz-item { margin-bottom: 1.4rem; }
+.quiz-item::marker { font-family: var(--serif); font-weight: 600; color: var(--sea); }
+.quiz-q { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--abyss); margin: 0 0 .6rem; }
+.quiz-options { grid-template-columns: 1fr 1fr; }
+.quiz-option { background: #fff; }
+.quiz-option:disabled { cursor: default; color: var(--muted); }
+.quiz-option.is-right { border-color: #2e8b6f; background: #e3f4ec; color: #14503d; }
+.quiz-option.is-wrong { border-color: #c8553d; background: #fbe9e4; color: #7c2a1a; }
+.quiz-why { margin: .6rem 0 0; font-size: .98rem; }
+.js .quiz-item:not(.is-answered) .quiz-why { display: none; }
+.quiz-score { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--abyss); margin: 0; }
+
+/* Cite this page */
+.cite { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: .8rem 1.1rem; margin: 2rem 0 1rem; }
+.cite summary { cursor: pointer; font-weight: 600; color: var(--deep); }
+.cite-note { font-size: .9rem; color: var(--muted); margin: .6rem 0 .4rem; }
+.cite dl { margin: 0; }
+.cite dt { text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; font-weight: 600; color: var(--muted); margin-top: .8rem; }
+.cite dd { margin: .2rem 0 0; font-size: .95rem; overflow-wrap: anywhere; }
+.copy-button { font: 600 .82rem var(--sans); color: var(--sea); background: var(--foam); border: 0; border-radius: 6px; padding: .2rem .6rem; margin-left: .3rem; cursor: pointer; }
+.copy-button:hover { background: var(--glass); color: var(--abyss); }
+
+/* Print fact sheet */
+.sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; font-size: .9rem; color: var(--muted); }
+.sheet-actions .print-button { margin-left: 0; }
+.sheet-foot { display: none; }
+@media (max-width: 760px) {
+  .calc { grid-template-columns: 1fr; }
+  .quiz-options { grid-template-columns: 1fr; }
+  .quiz { padding: 1.1rem 1rem; }
+}
+@media print {
+  .page-head { border-image: none; color: #000; padding: 0; margin-bottom: 1rem; }
+  .page-head h1, .page-head .lead, .page-head .lead a, .page-head .lead strong, .page-head .eyebrow, .page-head .eyebrow--dark { color: #000; }
+  .cite, .quiz, .sheet-actions, .nav-toggle, .finder-controls { display: none !important; }
+  a.term { text-decoration: none; }
+  body.print-sheet .species-main > *:not(.sheet) { display: none !important; }
+  body.print-sheet .sheet-foot { display: block; font-size: 10pt; color: #444; border-top: 1px solid #999; padding-top: .5rem; margin-top: 1.5rem; }
+}

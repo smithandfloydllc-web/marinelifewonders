@@ -23,13 +23,15 @@ eleventyComputed:
 
   <div class="species-grid">
     <div class="species-main">
-      <h2>Quick facts</h2>
-      <table class="facts">
+      <h2 class="sheet">Quick facts</h2>
+      <table class="facts sheet">
         <tbody>
           {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
         </tbody>
       </table>
-      <p class="source-note">Sources: <a href="{{ sp.noaa }}">{{ sp.srcName or "NOAA Fisheries" }}, {{ sp.name }}</a>{% if sp.iucnSrc %}; IUCN status: <a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>{% endif %}.</p>
+      <p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">{{ sp.srcName or "NOAA Fisheries" }}, {{ sp.name }}</a>{% if sp.iucnSrc %}; IUCN status: <a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>{% endif %}.</p>
+      <p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+      <p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ site.updated | longDate }}</p>
 
       {% for s in sp.sections %}
       <h2>{{ s.h }}</h2>
@@ -52,6 +54,7 @@ eleventyComputed:
         <li><a href="{{ sp.noaa }}">{{ sp.srcName or "NOAA Fisheries" }}: {{ sp.name }} species profile</a></li>
         {% if sp.iucnSrc %}<li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a></li>{% endif %}
       </ul>
+      {% include "page-tools.njk" %}
       <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">

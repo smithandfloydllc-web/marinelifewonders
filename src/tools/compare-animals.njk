@@ -1,0 +1,90 @@
+---
+layout: base.njk
+kind: page
+pageType: WebApplication
+title: "Compare Two Marine Animals Side by Side"
+metaTitle: "Compare Marine Animals: Size, Diet, Lifespan and Status Side by Side | Marine Life Wonders"
+description: "Pick any two whales, sea turtles or other marine animals and compare their size, weight, lifespan, diet, range and conservation status side by side, with sources."
+permalink: /tools/compare-animals/
+---
+{%- set animals = species | animalList(turtles) -%}
+<div class="wrap">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Compare two animals</nav>
+  <p class="eyebrow">Interactive</p>
+  <h1>Compare two marine animals</h1>
+  <p class="lead">Pick any two animals from our profiles and see their quick facts side by side: size, weight, lifespan, diet, range and conservation status.</p>
+  </header>
+
+  <div class="compare-tool" id="compare-tool" hidden>
+    <div class="compare-picks">
+      <label>First animal <select id="cmp-a">{% for s in animals %}<option value="{{ s.slug }}">{{ s.name }}</option>{% endfor %}</select></label>
+      <button type="button" class="button button--ghost" id="cmp-swap" aria-label="Swap the two animals">⇄</button>
+      <label>Second animal <select id="cmp-b">{% for s in animals %}<option value="{{ s.slug }}">{{ s.name }}</option>{% endfor %}</select></label>
+    </div>
+    <p class="compare-summary" id="cmp-summary" aria-live="polite"></p>
+    <div class="table-scroll">
+    <table class="facts compare-table">
+      <thead><tr><th scope="col">Fact</th><th scope="col" id="cmp-ha"></th><th scope="col" id="cmp-hb"></th></tr></thead>
+      <tbody id="cmp-body"></tbody>
+    </table>
+    </div>
+    <p class="source-note">Every figure comes from the animal's own profile, where its sources are listed. A dash means the profile does not give that fact.</p>
+  </div>
+  <noscript><p>This tool needs JavaScript. Every animal's quick facts are on its profile, listed in the <a href="/marine-life-a-z/#finder">species finder</a>.</p></noscript>
+
+  <div class="prose">
+    <h2>Animals you can compare</h2>
+    <ul>
+      {% for s in animals %}<li><a href="{{ s.url }}">{{ s.name }}</a> (<em>{{ s.sci }}</em>)</li>
+      {% endfor %}
+    </ul>
+    <h2>Written comparisons</h2>
+    <p>For animal groups that are often confused, we have full guides:</p>
+    <ul>
+      {% for c in comparisons %}<li><a href="/compare/{{ c.slug }}/">{{ c.a }} vs {{ c.b | lower }}</a></li>
+      {% endfor %}
+    </ul>
+    {% include "page-tools.njk" %}
+    <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var animals = {{ animals | dump | safe }};
+  var order = ["Scientific name", "Family", "Group", "Length", "Weight", "Lifespan", "Maturity", "Diet", "Dives", "Diving", "Water temperature", "Range", "Population", "IUCN Red List", "US Endangered Species Act"];
+  var tool = document.getElementById("compare-tool"), a = document.getElementById("cmp-a"), b = document.getElementById("cmp-b");
+  var by = {}; animals.forEach(function (x) { by[x.slug] = x; });
+  var params = new URLSearchParams(location.search);
+  a.value = by[params.get("a")] ? params.get("a") : "blue-whale";
+  b.value = by[params.get("b")] ? params.get("b") : "orca";
+  tool.hidden = false;
+  function fact(x, k) { for (var i = 0; i < x.facts.length; i++) if (x.facts[i][0] === k) return x.facts[i][1]; return null; }
+  function cell(tag, text, italic) { var c = document.createElement(tag); if (italic) { var e = document.createElement("em"); e.textContent = text; c.appendChild(e); } else c.textContent = text; return c; }
+  function head(el, x) { el.textContent = ""; var l = document.createElement("a"); l.href = x.url; l.textContent = x.name; el.appendChild(l); }
+  function render() {
+    var x = by[a.value], y = by[b.value], body = document.getElementById("cmp-body");
+    head(document.getElementById("cmp-ha"), x); head(document.getElementById("cmp-hb"), y);
+    body.textContent = "";
+    var keys = order.slice();
+    x.facts.concat(y.facts).forEach(function (f) { if (keys.indexOf(f[0]) < 0) keys.push(f[0]); });
+    keys.forEach(function (k) {
+      var fx = fact(x, k), fy = fact(y, k);
+      if (!fx && !fy) return;
+      var tr = document.createElement("tr"), th = cell("th", k); th.scope = "row";
+      tr.appendChild(th); tr.appendChild(cell("td", fx || "—", k === "Scientific name")); tr.appendChild(cell("td", fy || "—", k === "Scientific name"));
+      body.appendChild(tr);
+    });
+    var s = document.getElementById("cmp-summary");
+    if (x.slug === y.slug) s.textContent = "Pick two different animals to compare.";
+    else if (x.maxFt && y.maxFt && x.maxFt !== y.maxFt) {
+      var big = x.maxFt > y.maxFt ? x : y, small = big === x ? y : x, ratio = big.maxFt / small.maxFt;
+      s.textContent = "At maximum length, the " + big.name.toLowerCase() + " (" + big.maxFt + " ft) is about " + (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + " times as long as the " + small.name.toLowerCase() + " (" + small.maxFt + " ft).";
+    } else s.textContent = "";
+    history.replaceState(null, "", "?a=" + x.slug + "&b=" + y.slug);
+  }
+  a.addEventListener("change", render); b.addEventListener("change", render);
+  document.getElementById("cmp-swap").addEventListener("click", function () { var t = a.value; a.value = b.value; b.value = t; render(); });
+  render();
+})();
+</script>

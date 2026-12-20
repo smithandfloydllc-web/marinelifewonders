@@ -83,8 +83,7 @@
         <li><a href="/start-here/">Start here</a></li>
         <li><a href="/marine-life-a-z/">Marine life A–Z</a></li>
         <li><a href="/tools/">Interactive tools</a></li>
-        <li><a href="/tools/whale-size-comparison/">Whale size comparison</a></li>
-        <li><a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a></li>
+        <li><a href="/glossary/">Glossary</a></li>
         <li><a href="/search/">Search</a></li>
       </ul>
     </div>
@@ -113,10 +112,26 @@
 <script>
 (function () {
   var b = document.querySelector('.nav-toggle'), h = document.querySelector('.site-header');
-  if (!b) return;
   b.addEventListener('click', function () {
     var open = h.classList.toggle('nav-open');
     b.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-copy], [data-print-sheet]');
+    if (!t) return;
+    if (t.hasAttribute('data-print-sheet')) {
+      document.body.classList.add('print-sheet');
+      window.addEventListener('afterprint', function () { document.body.classList.remove('print-sheet'); }, { once: true });
+      window.print();
+      return;
+    }
+    var text = t.parentNode.querySelector('.cite-text').textContent.trim();
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+      t.textContent = 'Copied'; setTimeout(function () { t.textContent = 'Copy'; }, 2000);
+    }, function () {
+      var r = document.createRange(); r.selectNodeContents(t.parentNode.querySelector('.cite-text'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    });
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && h.classList.contains('nav-open')) { h.classList.remove('nav-open'); b.setAttribute('aria-expanded', 'false'); b.focus(); }

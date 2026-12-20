@@ -1,0 +1,95 @@
+---
+layout: base.njk
+kind: page
+pageType: WebApplication
+title: "Sea Turtle Identifier: Which Species Is It?"
+metaTitle: "Sea Turtle Identification: Tell the 7 Species Apart | Marine Life Wonders"
+description: "Identify a sea turtle in a few questions. Shell type, scute count, beak shape and location narrow it down to one of the seven species, with an identification chart."
+permalink: /tools/sea-turtle-identifier/
+---
+<div class="wrap">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Sea turtle identifier</nav>
+  <p class="eyebrow">Interactive</p>
+  <h1>Sea turtle identifier</h1>
+  <p class="lead">There are seven species of sea turtles, and a few features tell them apart: the shell, the number of large plates along its side, the beak and where in the world you are. Answer up to four questions to find the species.</p>
+  </header>
+
+  <div class="idkey" id="idkey" hidden>
+    <p class="idkey-step" id="idkey-step"></p>
+    <h2 class="idkey-q" id="idkey-q" tabindex="-1"></h2>
+    <p class="idkey-help" id="idkey-help"></p>
+    <div class="idkey-options" id="idkey-options"></div>
+    <div class="idkey-result" id="idkey-result" hidden></div>
+    <p class="idkey-nav"><button type="button" class="button button--ghost" id="idkey-back" hidden>← Back</button> <button type="button" class="button button--ghost" id="idkey-restart" hidden>Start again</button></p>
+  </div>
+  <noscript><p>The identifier needs JavaScript. The chart below has the same information.</p></noscript>
+
+  <p class="disclosure"><strong>Watch from a distance.</strong> Sea turtles are protected by law in the United States and many other countries. Never touch, chase or pick up a turtle or hatchling to identify it; a photo from several yards away is enough.</p>
+
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>Sea turtle identification chart</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Species</th><th scope="col">Shell</th><th scope="col">Side scutes</th><th scope="col">Other clues</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          {% for k in turtleKey.order %}{% set t = turtleKey.species[k] %}<tr><th scope="row">{% if t.url %}<a href="{{ t.url }}">{{ t.name | replace(" sea turtle", "") }}</a>{% else %}{{ t.name | replace(" sea turtle", "") }}{% endif %}<br><em>{{ t.sci }}</em></th><td>{{ t.shell }}</td><td>{{ t.scutes }}</td><td>{{ t.look }}</td><td>{{ t.where }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Sources: NOAA Fisheries species pages for the <a href="https://www.fisheries.noaa.gov/species/leatherback-turtle">leatherback</a>, <a href="https://www.fisheries.noaa.gov/species/green-turtle">green</a>, <a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">hawksbill</a>, <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>, <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a> and <a href="https://www.fisheries.noaa.gov/species/olive-ridley-turtle">olive ridley</a>; US Fish and Wildlife Service profiles of the <a href="https://www.fws.gov/species/green-sea-turtle-chelonia-mydas">green</a> and <a href="https://www.fws.gov/species/loggerhead-sea-turtle-caretta-caretta">loggerhead</a>; scute and scale counts and the flatback from <a href="https://www.widecast.org/Resources/Docs/Pritchard_and_Mortimer_1999_Sea_Turtle_Taxonomy.pdf">Pritchard and Mortimer (1999), IUCN/SSC Marine Turtle Specialist Group</a>; flatback range from the <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle">Queensland Government</a>.</p>
+
+      <h2>How to count scutes</h2>
+      <p>A hard-shelled sea turtle's shell is covered in plates called scutes. One row runs down the middle of the back. On each side of it is a row of larger plates, the costal (or lateral) scutes, and these are the ones to count. Green, hawksbill and flatback turtles have four on each side; loggerheads and Kemp's ridleys have five; olive ridleys have five to nine, usually six or more.</p>
+      <p>Scute counts can vary a little between individual turtles, and on an olive ridley even between the two sides, so use them together with the other clues, and treat the result as a likely match, not a certain one.</p>
+
+      <h2>More on sea turtles</h2>
+      <p>Read about all seven species in our <a href="/sea-turtles/">guide to the types of sea turtles</a>, how they grow up in the <a href="/sea-turtles/life-cycle/">sea turtle life cycle</a>, and <a href="/sea-turtles/what-do-sea-turtles-eat/">what each species eats</a>.</p>
+      {% include "page-tools.njk" %}
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var key = {{ turtleKey | dump | safe }};
+  var box = document.getElementById("idkey"), path = ["start"];
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  box.hidden = false;
+  function show(focus) {
+    var id = path[path.length - 1], result = id.charAt(0) === "=";
+    $("idkey-options").textContent = ""; $("idkey-result").textContent = "";
+    $("idkey-result").hidden = !result; $("idkey-options").hidden = result; $("idkey-help").hidden = result;
+    $("idkey-back").hidden = path.length < 2; $("idkey-restart").hidden = path.length < 2;
+    if (result) {
+      var t = key.species[id.slice(1)], r = $("idkey-result");
+      $("idkey-step").textContent = "Likely match";
+      $("idkey-q").textContent = t.name;
+      r.appendChild(el("p", t.sci, "idkey-sci"));
+      var ul = el("ul");
+      [["Shell", t.shell], ["Side scutes", t.scutes], ["Other clues", t.look], ["Where", t.where]].forEach(function (f) {
+        var li = el("li"); li.appendChild(el("strong", f[0] + ": ")); li.appendChild(document.createTextNode(f[1])); ul.appendChild(li);
+      });
+      r.appendChild(ul);
+      var p = el("p"), a = el("a", t.url ? "Read the " + t.name.toLowerCase() + " profile →" : "See all seven species →");
+      a.href = t.url || "/sea-turtles/"; p.appendChild(a); r.appendChild(p);
+    } else {
+      var s = key.steps[id];
+      $("idkey-step").textContent = "Question " + path.length;
+      $("idkey-q").textContent = s.q; $("idkey-help").textContent = s.help;
+      s.options.forEach(function (o) {
+        var b = el("button", o[0], "idkey-option"); b.type = "button";
+        b.addEventListener("click", function () { path.push(o[1]); show(true); });
+        $("idkey-options").appendChild(b);
+      });
+    }
+    if (focus) $("idkey-q").focus();
+  }
+  $("idkey-back").addEventListener("click", function () { path.pop(); show(true); });
+  $("idkey-restart").addEventListener("click", function () { path = ["start"]; show(true); });
+  show(false);
+})();
+</script>

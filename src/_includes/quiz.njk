@@ -1,0 +1,41 @@
+{# Multiple-choice quiz. Expects quizItems: [{ q, options, answer, why }]. Works without JavaScript: the answers are then shown as text. #}
+<section class="quiz" data-quiz aria-labelledby="quiz-title">
+  <h2 id="quiz-title">{{ quizTitle or "Test yourself" }}</h2>
+  <p class="quiz-intro">{{ quizIntro or "Three quick questions on what you just read. Every answer is on this page." }}</p>
+  <ol class="quiz-list">
+    {% for item in quizItems %}
+    <li class="quiz-item" data-answer="{{ item.answer }}">
+      <p class="quiz-q" id="quiz-q{{ loop.index }}">{{ item.q }}</p>
+      <div class="quiz-options" role="group" aria-labelledby="quiz-q{{ loop.index }}">
+        {% for o in item.options %}<button type="button" class="quiz-option" data-i="{{ loop.index0 }}">{{ o }}</button>{% endfor %}
+      </div>
+      <p class="quiz-why" aria-live="polite"><strong class="quiz-verdict">Answer: {{ item.options[item.answer] }}.</strong> {{ item.why }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="quiz-score" aria-live="polite" hidden></p>
+</section>
+<script>
+(function () {
+  document.querySelectorAll('[data-quiz]').forEach(function (quiz) {
+    var items = quiz.querySelectorAll('.quiz-item'), score = quiz.querySelector('.quiz-score'), right = 0, done = 0;
+    items.forEach(function (item) {
+      var answer = Number(item.dataset.answer), buttons = item.querySelectorAll('.quiz-option');
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (item.classList.contains('is-answered')) return;
+          var ok = Number(b.dataset.i) === answer;
+          item.classList.add('is-answered');
+          b.classList.add(ok ? 'is-right' : 'is-wrong');
+          b.setAttribute('aria-pressed', 'true');
+          buttons[answer].classList.add('is-right');
+          buttons.forEach(function (o) { o.disabled = true; });
+          item.querySelector('.quiz-verdict').textContent = ok ? 'Correct.' : 'Not quite. The answer is ' + buttons[answer].textContent + '.';
+          done++; if (ok) right++;
+          if (done === items.length) { score.hidden = false; score.textContent = 'You got ' + right + ' of ' + items.length + '.'; }
+        });
+      });
+    });
+  });
+})();
+</script>

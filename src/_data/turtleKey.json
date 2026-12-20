@@ -1,0 +1,31 @@
+{
+  "species": {
+    "leatherback": {"name": "Leatherback sea turtle", "sci": "Dermochelys coriacea", "url": "/sea-turtles/leatherback-sea-turtle/", "shell": "No hard shell or scutes: dark, leathery skin with seven ridges running head to tail", "scutes": "None", "look": "The largest sea turtle, 5 to 6 feet long", "where": "Atlantic, Pacific and Indian oceans"},
+    "green": {"name": "Green sea turtle", "sci": "Chelonia mydas", "url": "/sea-turtles/green-sea-turtle/", "shell": "Hard shell; the first side scute does not touch the scute behind the neck", "scutes": "4 on each side", "look": "Comparatively small, rounded head with one pair of scales between the eyes; serrated beak", "where": "Tropical and subtropical seas worldwide"},
+    "hawksbill": {"name": "Hawksbill sea turtle", "sci": "Eretmochelys imbricata", "url": "/sea-turtles/hawksbill-sea-turtle/", "shell": "Thick scutes that overlap like roof shingles in most adults; strongly serrated rear edge", "scutes": "4 on each side", "look": "Narrow head with a pointed, hawk-like beak and two pairs of scales between the eyes", "where": "Tropical coral reefs in the Atlantic, Pacific and Indian oceans"},
+    "flatback": {"name": "Flatback sea turtle", "sci": "Natator depressus", "url": null, "shell": "Flat, smooth shell with upturned edges", "scutes": "4 on each side", "look": "One pair of scales between the eyes", "where": "Tropical waters of northern Australia, reaching to southern New Guinea; nests only in Australia"},
+    "loggerhead": {"name": "Loggerhead sea turtle", "sci": "Caretta caretta", "url": "/sea-turtles/loggerhead-sea-turtle/", "shell": "Reddish-brown, heart-shaped shell", "scutes": "5 on each side", "look": "Very large head; the first side scute touches the scute behind the neck", "where": "Subtropical and temperate Atlantic, Pacific and Indian oceans and the Mediterranean"},
+    "kemps": {"name": "Kemp's ridley sea turtle", "sci": "Lepidochelys kempii", "url": null, "shell": "Gray-olive shell that is almost as wide as it is long", "scutes": "5 on each side", "look": "One of the two smallest sea turtles, about 2 feet long", "where": "Mainly the Gulf of Mexico and the Atlantic coast of North America"},
+    "olive": {"name": "Olive ridley sea turtle", "sci": "Lepidochelys olivacea", "url": null, "shell": "Olive-gray, heart-shaped to rounded shell", "scutes": "Usually 6 or more on each side (5 to 9)", "look": "Small, 2 to 2.5 feet long; scute count often differs between the two sides", "where": "Tropical Pacific, Indian and South Atlantic oceans"}
+  },
+  "order": ["leatherback", "green", "hawksbill", "flatback", "loggerhead", "kemps", "olive"],
+  "steps": {
+    "start": {"q": "What does the shell look like?", "help": "Look at the turtle's back.", "options": [
+      ["Leathery skin with long ridges and no hard plates", "=leatherback"],
+      ["A hard shell covered in plates (scutes)", "count"]]},
+    "count": {"q": "How many large scutes run along each side of the shell?", "help": "Count the costal scutes: the row of big plates between the centre row and the small plates on the rim. Count one side only.", "options": [
+      ["Four", "four"],
+      ["Five", "five"],
+      ["Six or more", "=olive"]]},
+    "four": {"q": "Do the scutes overlap, and is the beak pointed?", "help": "On most adult hawksbills the scutes overlap like roof shingles. The head is narrow and the beak is pointed, like a hawk's.", "options": [
+      ["Yes: overlapping scutes and a pointed, hawk-like beak", "=hawksbill"],
+      ["No: the scutes do not overlap like shingles and the head is small and rounded", "flat"]]},
+    "flat": {"q": "Is the shell flat with upturned edges, and are you in northern Australia or New Guinea?", "help": "The flatback lives only in that region. Anywhere else, a four-scute turtle with a small, rounded head is most likely a green turtle.", "options": [
+      ["Yes", "=flatback"],
+      ["No: the shell is domed, or I am somewhere else", "=green"]]},
+    "five": {"q": "How big is the head, and what colour is the shell?", "help": "Loggerheads are named for their oversized heads. The two ridleys are the smallest sea turtles.", "options": [
+      ["A very large head and a reddish-brown shell", "=loggerhead"],
+      ["A small turtle with a gray-olive, nearly round shell, in the Gulf of Mexico or North Atlantic", "=kemps"],
+      ["A small turtle with an olive shell, in the Pacific, Indian or South Atlantic", "=olive"]]}
+  }
+}

@@ -1,0 +1,38 @@
+---
+layout: base.njk
+kind: page
+pageType: CollectionPage
+title: "Marine Life Glossary: Ocean Terms Explained"
+metaTitle: "Marine Life Glossary: Ocean Science Terms in Plain English | Marine Life Wonders"
+description: "Plain-English definitions of the ocean science terms used in our guides, from baleen and bioluminescence to pinniped, scute and the hadal zone, each linked to the guide that explains it."
+permalink: /glossary/
+---
+<div class="wrap prose">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Glossary</nav>
+  <p class="eyebrow">Reference</p>
+  <h1>Marine life glossary</h1>
+  <p class="lead">Short, plain-English definitions of the science terms used across Marine Life Wonders. Each one links to the guide where the idea is explained in full.</p>
+  </header>
+
+  {%- set letters = [] -%}
+  {%- for g in glossary | sort(false, false, "term") -%}{%- if g.term[0] not in letters -%}{%- set letters = (letters.push(g.term[0]), letters) -%}{%- endif -%}{%- endfor %}
+  <nav class="az-jump" aria-label="Jump to letter">{% for l in letters %}<a href="#letter-{{ l | lower }}">{{ l }}</a>{% endfor %}</nav>
+
+  {%- set last = "" -%}
+  {%- for g in glossary | sort(false, false, "term") -%}
+  {%- if g.term[0] != last %}{% if last %}</dl>{% endif %}
+  <h2 class="az-letter" id="letter-{{ g.term[0] | lower }}">{{ g.term[0] }}</h2>
+  <dl class="glossary">{% set last = g.term[0] %}{% endif %}
+    <div class="glossary-entry" id="{{ g.id }}">
+      <dt>{{ g.term }}</dt>
+      <dd>{{ g.def }}{% if g.see %} <a class="glossary-see" href="{{ g.see[1] }}">See: {{ g.see[0] }} <span aria-hidden="true">→</span></a>{% endif %}</dd>
+    </div>
+  {%- endfor %}
+  </dl>
+
+  <h2>About these definitions</h2>
+  <p>The definitions follow the usage of the sources our guides cite, mainly NOAA and the IUCN Red List, and each is explained with its sources in the linked guide. If a definition is unclear or wrong, see our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+  <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
+</div>
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "DefinedTermSet", "@id": site.url + "/glossary/#terms", "name": "Marine life glossary", "url": site.url + "/glossary/" } | dump | safe }}</script>

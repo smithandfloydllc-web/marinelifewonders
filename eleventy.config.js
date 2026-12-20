@@ -6,6 +6,14 @@
 import fs from 'node:fs';
 
 const siteData = JSON.parse(fs.readFileSync(new URL('./src/_data/site.json', import.meta.url), 'utf8'));
+const glossary = JSON.parse(fs.readFileSync(new URL('./src/_data/glossary.json', import.meta.url), 'utf8'));
+// Longest phrases first, so "baleen whale" wins over "baleen".
+const glossaryMatchers = glossary
+  .flatMap((g) => (g.match || [g.term]).map((m) => ({ g, m })))
+  .sort((a, b) => b.m.length - a.m.length)
+  .map(({ g, m }) => ({ g, re: new RegExp(`\\b(${m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'i') }));
+const GLOSSARY_SECTIONS = ['/marine-mammals/', '/sea-turtles/', '/deep-sea/', '/marine-biology/', '/compare/', '/ocean-zones/'];
+const GLOSSARY_MAX_LINKS = 6;
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
 export default function (eleventyConfig) {
@@ -14,6 +22,37 @@ export default function (eleventyConfig) {
   // Changes on every build, so the stylesheet can be cached for a year (see src/_headers).
   eleventyConfig.addGlobalData('buildId', () => Date.now().toString(36));
   eleventyConfig.addFilter('longDate', (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }));
+
+  // Glossary links: the first mention of a glossary term in a guide's body text links to its
+  // definition. Only plain <p> paragraphs are touched, never headings, tables, leads or existing links.
+  eleventyConfig.addTransform('glossaryLinks', function (content) {
+    const url = this.page.url || '';
+    if (!(this.page.outputPath || '').endsWith('.html') || !GLOSSARY_SECTIONS.some((s) => url.startsWith(s))) return content;
+    const start = content.indexOf('<main'), end = content.indexOf('</main>');
+    if (start < 0 || end < 0) return content;
+    const used = new Set();
+    const links = [];
+    const body = content.slice(start, end).replace(/<p>([\s\S]*?)<\/p>/g, (whole, inner) => {
+      if (links.length >= GLOSSARY_MAX_LINKS) return whole;
+      let inLink = 0;
+      const tokens = inner.split(/(<[^>]+>)/).map((t) => {
+        if (t.startsWith('<')) { if (/^<a[\s>]/.test(t)) inLink++; else if (t === '</a>') inLink--; return t; }
+        if (inLink > 0) return t;
+        for (const { g, re } of glossaryMatchers) {
+          if (links.length >= GLOSSARY_MAX_LINKS) break;
+          if (used.has(g.id) || (g.see && g.see[1] === url)) continue;
+          const m = re.exec(t);
+          if (!m) continue;
+          used.add(g.id);
+          links.push(`<a class="term" href="/glossary/#${g.id}" title="${g.def.replace(/"/g, '&quot;')}">${m[1]}</a>`);
+          t = `${t.slice(0, m.index)}\u0000${links.length - 1}\u0000${t.slice(m.index + m[1].length)}`;
+        }
+        return t;
+      });
+      return `<p>${tokens.join('')}</p>`;
+    }).replace(/\u0000(\d+)\u0000/g, (_, i) => links[Number(i)]);
+    return content.slice(0, start) + body + content.slice(end);
+  });
 
   // BreadcrumbList JSON-LD, read from the visible breadcrumb so the two can never disagree.
   eleventyConfig.addTransform('breadcrumbs', function (content) {
@@ -35,6 +74,46 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/css': 'css' });
   eleventyConfig.addPassthroughCopy({ 'src/favicon.svg': 'favicon.svg' });
   eleventyConfig.addPassthroughCopy({ 'src/robots.txt': 'robots.txt' });
+
+  // Citation helpers for the "Cite this page" box.
+  const d = (iso) => new Date(`${iso}T12:00:00Z`);
+  const month = (iso, style) => d(iso).toLocaleDateString('en-US', { month: style, timeZone: 'UTC' });
+  eleventyConfig.addFilter('apaDate', (iso) => `${d(iso).getUTCFullYear()}, ${month(iso, 'long')} ${d(iso).getUTCDate()}`);
+  eleventyConfig.addFilter('mlaDate', (iso) => {
+    const m = month(iso, 'long');
+    return `${d(iso).getUTCDate()} ${m.length > 4 ? `${m.slice(0, m === 'September' ? 4 : 3)}.` : m} ${d(iso).getUTCFullYear()}`;
+  });
+  eleventyConfig.addFilter('apaName', (name) => {
+    const parts = name.split(' ');
+    return `${parts.pop()}, ${parts.map((p) => `${p[0]}.`).join(' ')}`;
+  });
+  eleventyConfig.addFilter('mlaName', (name) => {
+    const parts = name.split(' ');
+    return `${parts.pop()}, ${parts.join(' ')}`;
+  });
+  eleventyConfig.addFilter('uniqueBy', (arr, key) => [...new Set(arr.map((x) => x[key]))]);
+  eleventyConfig.addFilter('num', (n, digits = 0) => Number(n).toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits }));
+  // NOAA's rule of thumb: one more atmosphere for every 33 feet (10.06 m) of seawater.
+  eleventyConfig.addFilter('atm', (meters) => 1 + meters / 10.06);
+
+  // One list of every animal profile, for the species finder and the comparison tool.
+  // Maximum length and status are read from each profile's quick facts, so they cannot drift.
+  const factOf = (facts, key) => (facts.find((f) => f[0] === key) || [])[1];
+  const maxFeet = (facts) => {
+    const n = [...(factOf(facts, 'Length') || '').matchAll(/([\d.]+)\s*(?:feet|foot)/g)].map((m) => parseFloat(m[1]));
+    return n.length ? Math.max(...n) : null;
+  };
+  eleventyConfig.addFilter('animalList', (species, turtles) => [
+    ...species.map((s) => ({ s, url: `/marine-mammals/${s.slug}/`, type: 'Marine mammal' })),
+    ...turtles.map((s) => ({ s, url: `/sea-turtles/${s.slug}/`, type: 'Sea turtle' })),
+  ].map(({ s, url, type }) => {
+    const iucn = factOf(s.facts, 'IUCN Red List');
+    return {
+      slug: s.slug, name: s.name, sci: s.sci, group: s.group, url, type, facts: s.facts,
+      maxFt: maxFeet(s.facts),
+      status: iucn ? iucn.split(' (')[0] : 'Not assessed here',
+    };
+  }).sort((a, b) => a.name.localeCompare(b.name)));
 
   const amazon = (asin) => `https://www.amazon.com/dp/${asin}`;
   eleventyConfig.addFilter('amazon', amazon);

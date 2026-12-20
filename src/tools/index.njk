@@ -3,8 +3,8 @@ layout: base.njk
 kind: page
 pageType: CollectionPage
 title: "Interactive Ocean Tools"
-metaTitle: "Interactive Ocean Tools: Whale Sizes and Ocean Depth | Marine Life Wonders"
-description: "Free interactive ocean tools: compare whale sizes drawn to scale beside a person, and scroll from the surface to the Challenger Deep in the Ocean Depth Explorer."
+metaTitle: "Interactive Ocean Tools, Calculators and Quizzes | Marine Life Wonders"
+description: "Free interactive ocean tools: whale size comparison, Ocean Depth Explorer, pressure calculator, sea turtle identifier, animal comparison and a whale quiz, all built on sourced figures."
 permalink: /tools/
 ---
 <div class="wrap">
@@ -12,7 +12,7 @@ permalink: /tools/
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Tools</nav>
   <p class="eyebrow">Interactive</p>
   <h1>Interactive ocean tools</h1>
-  <p class="lead">Some things about the ocean are easier to see than to read. These free tools draw whales and ocean depths to scale, using the same sourced figures as our guides.</p>
+  <p class="lead">Some things about the ocean are easier to see than to read. These free tools and quizzes let you compare, measure, identify and test yourself, using the same sourced figures as our guides.</p>
   </header>
 
   <ul class="tool-cards">
@@ -39,6 +39,54 @@ permalink: /tools/
       <span class="tool-text">Slide from the surface to the Challenger Deep, nearly 11 kilometers down, and see the zone, the pressure and what lives at every depth.</span>
       <span class="tool-more">Explore the depths <span aria-hidden="true">→</span></span>
     </a></li>
+    <li><a href="/tools/compare-animals/">
+      <span class="tool-art" aria-hidden="true">
+        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#103B50"/>
+          <rect x="40" y="36" width="140" height="128" rx="10" fill="#167D8D"/><rect x="220" y="36" width="140" height="128" rx="10" fill="#83C5BE"/>
+          <g fill="#E7F3F2" opacity=".85"><rect x="58" y="60" width="104" height="10" rx="5"/><rect x="58" y="86" width="80" height="10" rx="5"/><rect x="58" y="112" width="92" height="10" rx="5"/><rect x="58" y="138" width="60" height="10" rx="5"/></g>
+          <g fill="#103B50" opacity=".7"><rect x="238" y="60" width="70" height="10" rx="5"/><rect x="238" y="86" width="104" height="10" rx="5"/><rect x="238" y="112" width="56" height="10" rx="5"/><rect x="238" y="138" width="88" height="10" rx="5"/></g>
+          <circle cx="200" cy="100" r="16" fill="#E58B76"/>
+        </svg>
+      </span>
+      <span class="tool-name">Compare two animals</span>
+      <span class="tool-text">Pick any two animals from our profiles and see their size, weight, lifespan, diet, range and conservation status side by side.</span>
+      <span class="tool-more">Compare animals <span aria-hidden="true">→</span></span>
+    </a></li>
+    <li><a href="/tools/ocean-pressure-calculator/">
+      <span class="tool-art" aria-hidden="true">
+        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#071D2B"/>
+          <path d="M90 160a110 110 0 0 1 220 0" fill="none" stroke="#103B50" stroke-width="22" stroke-linecap="round"/>
+          <path d="M90 160a110 110 0 0 1 165-95" fill="none" stroke="#83C5BE" stroke-width="22" stroke-linecap="round"/>
+          <path d="M200 160 262 78" stroke="#E58B76" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="160" r="10" fill="#E58B76"/>
+        </svg>
+      </span>
+      <span class="tool-name">Ocean pressure calculator</span>
+      <span class="tool-text">Enter any depth in meters or feet and get the water pressure in atmospheres, psi and bar, plus the ocean zone it falls in.</span>
+      <span class="tool-more">Calculate pressure <span aria-hidden="true">→</span></span>
+    </a></li>
+    <li><a href="/tools/sea-turtle-identifier/">
+      <span class="tool-art" aria-hidden="true">
+        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#167D8D"/>
+          <ellipse cx="190" cy="100" rx="84" ry="60" fill="#DCCDB5"/><path d="M190 44v112M132 72l116 56M132 128l116-56" stroke="#8a7a5e" stroke-width="5" opacity=".5"/>
+          <ellipse cx="292" cy="94" rx="26" ry="19" fill="#83C5BE"/><circle cx="302" cy="89" r="4" fill="#071D2B"/>
+          <path d="M146 50l-52-34 18 44zM146 150l-52 34 18-44zM236 50l34-28-6 38zM236 150l34 28-6-38z" fill="#83C5BE"/>
+        </svg>
+      </span>
+      <span class="tool-name">Sea turtle identifier</span>
+      <span class="tool-text">Answer up to four questions about the shell, scutes, beak and location to narrow a sea turtle down to one of the seven species.</span>
+      <span class="tool-more">Identify a sea turtle <span aria-hidden="true">→</span></span>
+    </a></li>
+    <li><a href="/tools/which-whale-quiz/">
+      <span class="tool-art" aria-hidden="true">
+        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#103B50"/>
+          <path d="M50 96c34-28 100-40 168-30 34 5 58 15 76 26l26-18c3 12 0 23-8 32 8 8 11 20 8 32l-26-18c-20 13-50 23-86 25-72 3-134-15-158-49z" fill="#83C5BE"/>
+          <text x="330" y="78" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#E58B76">?</text>
+        </svg>
+      </span>
+      <span class="tool-name">Which whale is it?</span>
+      <span class="tool-text">Ten clues, five whales. Tell a blue whale from a sperm whale, an orca, a humpback and a beluga, with each answer explained.</span>
+      <span class="tool-more">Take the quiz <span aria-hidden="true">→</span></span>
+    </a></li>
   </ul>
 
   <div class="prose">
@@ -46,6 +94,7 @@ permalink: /tools/
     <ul>
       <li><a href="/marine-mammals/types-of-whales/">Types of whales</a>: the two groups every whale belongs to.</li>
       <li><a href="/marine-mammals/blue-whale/">Blue whale</a>: the largest animal ever known to have lived.</li>
+      <li><a href="/glossary/">Glossary</a>: the science terms used across the site, in plain English.</li>
       <li><a href="/ocean-zones/">Ocean zones</a>: the five layers of the ocean, with a to-scale diagram.</li>
       <li><a href="/deep-sea/challenger-deep/">Challenger Deep</a>: the deepest known point in the ocean.</li>
     </ul>

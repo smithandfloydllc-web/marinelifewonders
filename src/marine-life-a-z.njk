@@ -32,12 +32,40 @@ permalink: /marine-life-a-z/
 {%- set entries = (entries.push({ name: "Types of whales", url: "/marine-mammals/types-of-whales/", note: "Guide" }), entries) -%}
 {%- set entries = (entries.push({ name: "Are orcas dolphins?", url: "/marine-mammals/are-orcas-dolphins/", note: "Short answer" }), entries) -%}
 {%- set entries = (entries.push({ name: "Whale size comparison", url: "/tools/whale-size-comparison/", note: "Interactive tool" }), entries) -%}
+{%- set entries = (entries.push({ name: "Compare two animals", url: "/tools/compare-animals/", note: "Interactive tool" }), entries) -%}
+{%- set entries = (entries.push({ name: "Ocean pressure calculator", url: "/tools/ocean-pressure-calculator/", note: "Interactive tool" }), entries) -%}
+{%- set entries = (entries.push({ name: "Sea turtle identifier", url: "/tools/sea-turtle-identifier/", note: "Interactive tool" }), entries) -%}
+{%- set entries = (entries.push({ name: "Which whale is it? quiz", url: "/tools/which-whale-quiz/", note: "Quiz" }), entries) -%}
+{%- set entries = (entries.push({ name: "Glossary", url: "/glossary/", note: "Ocean terms explained" }), entries) -%}
+{%- set animals = species | animalList(turtles) -%}
 <div class="wrap prose">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine life A–Z</nav>
   <h1>Marine life A–Z</h1>
   <p class="lead">Every animal profile, comparison and guide on Marine Life Wonders, in alphabetical order. New entries are added as the site grows.</p>
   </header>
+
+  <h2 id="finder">Species finder</h2>
+  <p>Filter and sort every animal profile on the site. Lengths are the maximums given in each profile; status is the global IUCN Red List category.</p>
+  <form class="finder-controls" id="finder-controls" hidden>
+    <label>Search <input type="search" id="finder-q" placeholder="Name or scientific name" autocomplete="off"></label>
+    <label>Type <select id="finder-type"><option value="">All animals</option><option>Marine mammal</option><option>Sea turtle</option></select></label>
+    <label>Status <select id="finder-status"><option value="">Any status</option>{% for s in animals | uniqueBy("status") %}<option>{{ s }}</option>{% endfor %}</select></label>
+    <label>Sort <select id="finder-sort"><option value="name">A to Z</option><option value="big">Largest first</option><option value="small">Smallest first</option></select></label>
+  </form>
+  <div class="table-scroll">
+  <table class="facts finder" id="finder">
+    <thead><tr><th scope="col">Animal</th><th scope="col">Type</th><th scope="col">Max length</th><th scope="col">IUCN status</th></tr></thead>
+    <tbody>
+      {% for s in animals %}<tr data-name="{{ (s.name + ' ' + s.sci) | lower }}" data-type="{{ s.type }}" data-status="{{ s.status }}" data-ft="{{ s.maxFt }}"><th scope="row"><a href="{{ s.url }}">{{ s.name }}</a><br><em>{{ s.sci }}</em></th><td>{{ s.type }}<br><span class="finder-group">{{ s.group }}</span></td><td>{{ s.maxFt }} ft<br><span class="finder-group">{{ (s.maxFt * 0.3048) | num(1) }} m</span></td><td>{{ s.status }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="finder-count" id="finder-count" aria-live="polite"></p>
+  <p class="source-note">Want two of them side by side? Use the <a href="/tools/compare-animals/">compare tool</a>. Sources for every figure are on each profile.</p>
+
+  <h2 id="index">Everything, A to Z</h2>
   {%- set last = "" -%}
   {%- for e in entries | sort(false, false, "name") -%}
     {%- set letter = e.name[0] | upper -%}
@@ -46,3 +74,26 @@ permalink: /marine-life-a-z/
   {%- endfor %}</ul>
   <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
 </div>
+<script>
+(function () {
+  var form = document.getElementById('finder-controls'), body = document.querySelector('#finder tbody');
+  var rows = Array.prototype.slice.call(body.rows), count = document.getElementById('finder-count');
+  var q = document.getElementById('finder-q'), type = document.getElementById('finder-type'), status = document.getElementById('finder-status'), sort = document.getElementById('finder-sort');
+  form.hidden = false;
+  function update() {
+    var text = q.value.trim().toLowerCase(), shown = 0;
+    rows.slice().sort(function (a, b) {
+      if (sort.value === 'name') return a.dataset.name.localeCompare(b.dataset.name);
+      return (sort.value === 'big' ? -1 : 1) * (Number(a.dataset.ft) - Number(b.dataset.ft));
+    }).forEach(function (r) {
+      var ok = (!text || r.dataset.name.indexOf(text) > -1) && (!type.value || r.dataset.type === type.value) && (!status.value || r.dataset.status === status.value);
+      r.hidden = !ok; if (ok) shown++;
+      body.appendChild(r);
+    });
+    count.textContent = shown === rows.length ? 'Showing all ' + rows.length + ' animals.' : 'Showing ' + shown + ' of ' + rows.length + ' animals.';
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  update();
+})();
+</script>

@@ -1,0 +1,15 @@
+{# "Test yourself" quiz (when src/_data/quizzes.json has questions for this URL) and the "Cite this page" box. #}
+{% set quizItems = quizItems or quizzes[page.url] %}
+{% if quizItems %}{% include "quiz.njk" %}{% endif %}
+<details class="cite">
+  <summary>Cite this page</summary>
+  <p class="cite-note">Copy a ready-made citation. Check it against the style guide your teacher or journal uses.</p>
+  <dl>
+    <dt>APA</dt>
+    <dd><span class="cite-text">{{ site.author | apaName }} ({{ site.updated | apaDate }}). <em>{{ title }}</em>. {{ site.name }}. {{ site.url }}{{ page.url }}</span> <button type="button" class="copy-button" data-copy>Copy</button></dd>
+    <dt>MLA</dt>
+    <dd><span class="cite-text">{{ site.author | mlaName }} "{{ title }}." <em>{{ site.name }}</em>, {{ site.updated | mlaDate }}, {{ site.url }}{{ page.url }}.</span> <button type="button" class="copy-button" data-copy>Copy</button></dd>
+    <dt>Chicago</dt>
+    <dd><span class="cite-text">{{ site.author | mlaName }} "{{ title }}." {{ site.name }}. Last modified {{ site.updated | longDate }}. {{ site.url }}{{ page.url }}.</span> <button type="button" class="copy-button" data-copy>Copy</button></dd>
+  </dl>
+</details>

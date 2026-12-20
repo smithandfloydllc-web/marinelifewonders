@@ -1,0 +1,113 @@
+---
+layout: base.njk
+kind: page
+pageType: WebApplication
+title: "Ocean Pressure Calculator: Water Pressure at Any Depth"
+metaTitle: "Ocean Pressure Calculator: Water Pressure at Any Depth | Marine Life Wonders"
+description: "Enter any ocean depth in meters or feet and get the water pressure in atmospheres, psi and bar, the ocean zone it falls in, and what lives there. Uses NOAA's rule of thumb."
+permalink: /tools/ocean-pressure-calculator/
+---
+{%- set marks = [
+  [0, "The surface", "One atmosphere: the weight of the air above you."],
+  [10.06, "33 feet down", "Pressure has already doubled."],
+  [200, "Sunlight zone ends", "Below here there is too little light for photosynthesis."],
+  [610, "Routine sperm whale dive", "Sperm whales routinely dive to 2,000 feet."],
+  [1000, "Midnight zone begins", "Constant darkness from here down."],
+  [1219, "Leatherback turtle dive", "Leatherbacks dive to about 4,000 feet."],
+  [4000, "Abyssal zone begins", "Pitch black and near freezing."],
+  [6000, "Hadal zone begins", "The ocean trenches."],
+  [10935, "Challenger Deep", "The deepest known point in the ocean."]
+] -%}
+<div class="wrap">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Ocean pressure calculator</nav>
+  <p class="eyebrow">Interactive</p>
+  <h1>Ocean pressure calculator</h1>
+  <p class="lead">Water is heavy. For every 33 feet (10.06 meters) you go down, the pressure rises by one more atmosphere, the same as the weight of all the air above you at sea level (<a href="https://oceanservice.noaa.gov/facts/pressure.html">NOAA Ocean Service</a>). Enter a depth to see the pressure there.</p>
+  </header>
+
+  <div class="calc" id="calc" hidden>
+    <form class="calc-form" id="calc-form">
+      <label for="calc-depth">Depth</label>
+      <input type="number" id="calc-depth" min="0" max="11000" step="any" value="1000" inputmode="decimal">
+      <div class="unit-toggle" role="radiogroup" aria-label="Units">
+        <label><input type="radio" name="cunit" value="m" checked> Meters</label>
+        <label><input type="radio" name="cunit" value="ft"> Feet</label>
+      </div>
+    </form>
+    <div class="calc-out" aria-live="polite">
+      <p class="calc-big"><span id="calc-atm"></span> <span class="calc-unit">atmospheres</span></p>
+      <p class="calc-times" id="calc-times"></p>
+      <dl class="readout-list">
+        <dt>Pounds per square inch</dt><dd id="calc-psi"></dd>
+        <dt>Bar</dt><dd id="calc-bar"></dd>
+        <dt>Ocean zone</dt><dd id="calc-zone"></dd>
+      </dl>
+      <p class="readout-note" id="calc-note"></p>
+    </div>
+  </div>
+  <noscript><p>The calculator needs JavaScript. The table below gives the pressure at key depths.</p></noscript>
+
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>Pressure at key depths</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Depth</th><th scope="col">What is there</th><th scope="col">Pressure</th></tr></thead>
+        <tbody>
+          {% for m in marks %}<tr><th scope="row">{{ m[0] | num }} m<br><span class="finder-group">{{ (m[0] / 0.3048) | num }} ft</span></th><td><strong>{{ m[1] }}</strong><br>{{ m[2] }}</td><td>{{ (m[0] | atm) | num(0 if (m[0] | atm) >= 100 else 1) }} atm<br><span class="finder-group">{{ ((m[0] | atm) * 14.696) | num }} psi</span></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Dive depths are from our <a href="/marine-mammals/sperm-whale/">sperm whale</a> and <a href="/sea-turtles/leatherback-sea-turtle/">leatherback</a> profiles, zone depths from <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>, and the Challenger Deep from <a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>.</p>
+
+      <h2>How the calculator works</h2>
+      <p>At the surface, the air above presses down with one atmosphere, about 14.7 pounds on every square inch. NOAA's rule of thumb is that each 33 feet (10.06 meters) of seawater adds one more atmosphere. So the calculator divides the depth by 10.06 meters and adds one for the air.</p>
+      <p>This is an estimate. Real pressure also depends on the water's temperature and saltiness and on latitude, so measured values differ slightly, especially at great depth.</p>
+
+      <h2>Why pressure matters to ocean life</h2>
+      <p>Pressure squeezes anything that holds air. Deep-diving whales and turtles cope with it in different ways, and fish that live in the trenches have bodies with no air spaces to crush. See how life changes with depth in our <a href="/ocean-zones/">ocean zones guide</a>, or scroll the whole water column in the <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>.</p>
+      {% include "page-tools.njk" %}
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var zones = [
+    [200, "Sunlight zone (epipelagic)", "Most of the ocean's visible light is found here."],
+    [1000, "Twilight zone (mesopelagic)", "Sunlight is very faint, and animals begin to make their own light."],
+    [4000, "Midnight zone (bathypelagic)", "Constant darkness, lit only by bioluminescent animals."],
+    [6000, "Abyssal zone (abyssopelagic)", "Pitch black and near freezing. Few creatures live here."],
+    [Infinity, "Hadal zone (hadalpelagic)", "The ocean trenches. Even here, life exists."]
+  ];
+  var MAX = 10935, calc = document.getElementById("calc"), input = document.getElementById("calc-depth");
+  var fmt = function (n, d) { return n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }); };
+  var $ = function (id) { return document.getElementById(id); };
+  calc.hidden = false;
+  function unit() { return document.querySelector('input[name="cunit"]:checked').value; }
+  function update() {
+    var v = parseFloat(input.value), m = unit() === "ft" ? v * 0.3048 : v;
+    if (!isFinite(m) || m < 0) { $("calc-atm").textContent = "—"; $("calc-times").textContent = "Enter a depth of zero or more."; $("calc-psi").textContent = $("calc-bar").textContent = $("calc-zone").textContent = ""; $("calc-note").textContent = ""; return; }
+    var atm = 1 + m / 10.06, zone;
+    for (var i = 0; i < zones.length; i++) if (m <= zones[i][0]) { zone = zones[i]; break; }
+    $("calc-atm").textContent = fmt(atm, atm >= 100 ? 0 : 1);
+    $("calc-times").textContent = m === 0 ? "This is normal air pressure at sea level." : "About " + fmt(atm, atm >= 100 ? 0 : 1) + " times the pressure at the surface.";
+    $("calc-psi").textContent = fmt(atm * 14.696, 0) + " psi";
+    $("calc-bar").textContent = fmt(atm * 1.01325, atm >= 100 ? 0 : 1) + " bar";
+    $("calc-zone").textContent = zone[1];
+    $("calc-note").textContent = m > MAX ? "That is deeper than the Challenger Deep (10,935 m), the deepest known point in the ocean. " : zone[2];
+  }
+  input.addEventListener("input", update);
+  document.querySelectorAll('input[name="cunit"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      var v = parseFloat(input.value);
+      if (isFinite(v)) input.value = Math.round(r.value === "ft" ? v / 0.3048 : v * 0.3048);
+      update();
+    });
+  });
+  $("calc-form").addEventListener("submit", function (e) { e.preventDefault(); });
+  update();
+})();
+</script>
