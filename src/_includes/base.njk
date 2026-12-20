@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{{ page | schema(site, books, { kind: kind, title: title, description: description, pageType: pageType, book: book, species: sp, items: species if kind == 'pillar' else null, base: '/marine-mammals/', aboutName: aboutName or (cmp.a + ' and ' + cmp.b if cmp else null), aboutWiki: aboutWiki, faq: faq or (cmp.faq if cmp else null) }) | safe }}</script>
+<script type="application/ld+json">{{ page | schema(site, books, { kind: kind, title: title, description: description, pageType: pageType, book: book, species: sp, items: ((turtles if base == '/sea-turtles/' else species) if kind == 'pillar' else null), base: base or '/marine-mammals/', aboutName: aboutName or (cmp.a + ' and ' + cmp.b if cmp else null), aboutWiki: aboutWiki, faq: faq or (cmp.faq if cmp else null) }) | safe }}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +28,7 @@
     </a>
     <nav class="main-nav" aria-label="Main">
       <a href="/marine-mammals/"{% if page.url.startsWith('/marine-mammals/') or page.url.startsWith('/compare/') %} aria-current="page"{% endif %}>Marine mammals</a>
+      <a href="/sea-turtles/"{% if page.url.startsWith('/sea-turtles/') %} aria-current="page"{% endif %}>Sea turtles</a>
       <a href="/marine-life-a-z/"{% if page.url == '/marine-life-a-z/' %} aria-current="page"{% endif %}>A–Z</a>
       <a href="/tools/whale-size-comparison/"{% if page.url.startsWith('/tools/') %} aria-current="page"{% endif %}>Explore</a>
       <a href="/books/"{% if page.url.startsWith('/books/') %} aria-current="page"{% endif %}>Books</a>
@@ -60,6 +61,7 @@
       <p class="footer-head">Explore</p>
       <ul>
         <li><a href="/marine-mammals/">Marine mammals</a></li>
+        <li><a href="/sea-turtles/">Sea turtles</a></li>
         <li><a href="/marine-life-a-z/">Marine life A–Z</a></li>
         <li><a href="/tools/whale-size-comparison/">Whale size comparison</a></li>
         <li><a href="/search/">Search</a></li>

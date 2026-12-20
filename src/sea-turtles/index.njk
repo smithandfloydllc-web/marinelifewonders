@@ -1,0 +1,84 @@
+---
+layout: base.njk
+kind: pillar
+pageType: CollectionPage
+base: /sea-turtles/
+title: "Types of Sea Turtles: All 7 Species, Size, Diet and Status"
+metaTitle: "Types of Sea Turtles: All 7 Species Compared | Marine Life Wonders"
+description: "There are seven species of sea turtles: green, loggerhead, leatherback, hawksbill, Kemp's ridley, olive ridley and flatback. Size, diet and conservation status for each, with sources."
+aboutName: "Sea turtle"
+aboutWiki: "https://en.wikipedia.org/wiki/Sea_turtle"
+faq:
+  - ["How many types of sea turtles are there?", "Seven: the green, loggerhead, leatherback, hawksbill, Kemp's ridley, olive ridley and flatback sea turtles. Six of them are found in US waters; the flatback lives only around northern Australia and southern Papua New Guinea."]
+  - ["What is the largest sea turtle?", "The leatherback, at 5 to 6 feet long and 750 to 1,000 pounds. It is the largest turtle of any kind."]
+  - ["What is the smallest sea turtle?", "Kemp's ridley, at about 2 feet long and 70 to 100 pounds."]
+  - ["Are all sea turtles endangered?", "No longer all of them. On the IUCN Red List, the hawksbill and Kemp's ridley are Critically Endangered, the leatherback, loggerhead and olive ridley are Vulnerable, the flatback is Data Deficient, and the green turtle moved to Least Concern in 2025. All six species found in the US are protected under the Endangered Species Act."]
+permalink: /sea-turtles/
+---
+{% set b = books | bookBySlug("sea-turtles") %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Sea turtles</nav>
+  <p class="eyebrow eyebrow--dark">Marine reptiles</p>
+  <h1>Types of sea turtles</h1>
+  <p class="lead">There are seven species of sea turtles alive today: the green, loggerhead, leatherback, hawksbill, Kemp's ridley, olive ridley and flatback. They are reptiles that breathe air and spend nearly their whole lives at sea, but every one of them still lays its eggs on land, on sandy beaches (<a href="https://www.fisheries.noaa.gov/sea-turtles">NOAA Fisheries</a>).</p>
+
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>All seven species at a glance</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Species</th><th scope="col">Adult size</th><th scope="col">Main food</th><th scope="col">IUCN status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="/sea-turtles/leatherback-sea-turtle/">Leatherback</a><br><em>Dermochelys coriacea</em></th><td>5–6 ft; 750–1,000 lb</td><td>Jellyfish, salps</td><td>Vulnerable</td></tr>
+          <tr><th scope="row"><a href="/sea-turtles/green-sea-turtle/">Green</a><br><em>Chelonia mydas</em></th><td>3–4 ft; 250–400 lb</td><td>Algae, seagrasses</td><td>Least Concern (2025)</td></tr>
+          <tr><th scope="row"><a href="/sea-turtles/loggerhead-sea-turtle/">Loggerhead</a><br><em>Caretta caretta</em></th><td>2.5–3.5 ft; 200–350 lb</td><td>Whelks, conch, crabs</td><td>Vulnerable</td></tr>
+          <tr><th scope="row"><a href="/sea-turtles/hawksbill-sea-turtle/">Hawksbill</a><br><em>Eretmochelys imbricata</em></th><td>2–3.5 ft; 100–150 lb</td><td>Sea sponges</td><td>Critically Endangered</td></tr>
+          <tr><th scope="row">Flatback<br><em>Natator depressus</em></th><td>31–37 in</td><td>Crabs, other crustaceans, mollusks</td><td>Data Deficient</td></tr>
+          <tr><th scope="row">Olive ridley<br><em>Lepidochelys olivacea</em></th><td>2–2.5 ft; up to 100 lb</td><td>Algae, crustaceans, tunicates, mollusks</td><td>Vulnerable</td></tr>
+          <tr><th scope="row">Kemp's ridley<br><em>Lepidochelys kempii</em></th><td>About 2 ft; 70–100 lb</td><td>Crabs</td><td>Critically Endangered</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Sizes and diets: NOAA Fisheries species pages (<a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a>, <a href="https://www.fisheries.noaa.gov/species/olive-ridley-turtle">olive ridley</a> and the four profiles); flatback from <a href="https://www.worldwildlife.org/pages/infographic-sea-turtles">WWF</a>. IUCN statuses: <a href="https://wwf.panda.org/discover/our_focus/wildlife_practice/profiles/reptiles/marine_turtles">WWF</a>, with the green turtle's 2025 change from the <a href="https://iucn.org/node/45130">IUCN</a>.</p>
+
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers how sea turtles live and navigate, the threats they face, and practical ways anyone can help.</p>
+      </aside>
+
+      <h2>Sea turtle profiles</h2>
+      <ul class="profile-cards">
+        {% for t in turtles %}{% set iucn = "" %}{% for f in t.facts %}{% if f[0] == "IUCN Red List" %}{% set iucn = f[1].split(" (")[0] %}{% endif %}{% endfor %}
+        <li><a href="/sea-turtles/{{ t.slug }}/"><span class="inh-name">{{ t.name }}</span><em class="inh-sci">{{ t.sci }}</em><span class="inh-group">{{ t.facts[2][1].split(" (")[0] }} long</span><span class="inh-status">IUCN: {{ iucn }}</span></a></li>
+        {% endfor %}
+      </ul>
+
+      <h2>Hard shells and one leathery one</h2>
+      <p>Six of the seven species belong to one family, the Cheloniidae, and have hard shells covered in plates called scutes. The leatherback is the odd one out: it is the only sea turtle without scales or a hard shell, and the only living member of its own family, the Dermochelyidae. Its back is rubbery skin over a layer of small bones (<a href="https://www.fisheries.noaa.gov/species/leatherback-turtle">NOAA Fisheries</a>).</p>
+
+      <h2>The two ridleys and their mass nesting</h2>
+      <p>Kemp's ridley and olive ridley are the two smallest species, and the only two that nest in an <em>arribada</em>, Spanish for "arrival": large, synchronized groups of females come ashore to nest together, sometimes thousands at once. Kemp's ridley, the smallest sea turtle in the world, is also the only species that routinely nests during the day (<a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">NOAA Fisheries</a>).</p>
+
+      <h2>Sea turtles in the United States</h2>
+      <p>Six species are found in US waters: the green, hawksbill, Kemp's ridley, leatherback, loggerhead and olive ridley. All six are protected under the Endangered Species Act. NOAA Fisheries is responsible for them in the ocean and the US Fish and Wildlife Service on nesting beaches (<a href="https://www.fisheries.noaa.gov/sea-turtles">NOAA Fisheries</a>).</p>
+
+      <h2>Guides</h2>
+      <ul class="related">
+        <li><a href="/sea-turtles/life-cycle/">Sea turtle life cycle</a>: from egg to nesting adult, with a printable diagram</li>
+        <li><a href="/sea-turtles/what-do-sea-turtles-eat/">What do sea turtles eat?</a> Diet by species and by age</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">Sea turtle profiles</p>
+      <ul>{% for o in turtles %}<li><a href="/sea-turtles/{{ o.slug }}/">{{ o.name }}</a></li>{% endfor %}</ul>
+      <p class="side-head">The book</p>
+      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+    </aside>
+  </div>
+</div>

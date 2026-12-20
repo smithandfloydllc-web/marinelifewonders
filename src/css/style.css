@@ -298,3 +298,22 @@ em, cite { font-style: italic; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 #search mark { background: #83C5BE; color: #071D2B; }
+
+/* Sea turtle pages */
+.table-scroll { overflow-x: auto; }
+.profile-cards { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.profile-cards a { display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; text-decoration: none; color: var(--ink); height: 100%; }
+.profile-cards a:hover { border-color: var(--sea); }
+.cycle-figure { margin: 1.5rem 0 2rem; }
+.cycle-figure svg { width: 100%; max-width: 860px; height: auto; display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.cycle-figure figcaption { text-align: center; font-size: .92rem; color: var(--muted); margin-top: .7rem; }
+.print-button { margin-left: .6rem; font: 600 .9rem var(--sans); color: #fff; background: var(--sea); border: 0; border-radius: 6px; padding: .35rem .8rem; cursor: pointer; }
+@media (max-width: 760px) { .profile-cards { grid-template-columns: 1fr; } }
+@media print {
+  .site-header, .site-footer, .crumbs, .species-side, .go-deeper, .print-button, .skip { display: none !important; }
+  body { background: #fff; font-size: 12pt; }
+  .species-grid { display: block; }
+  .cycle-figure { break-after: page; }
+  .cycle-figure svg { border: 0; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+}

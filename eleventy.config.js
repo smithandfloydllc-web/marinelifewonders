@@ -94,6 +94,10 @@ export default function (eleventyConfig) {
         '@type': 'ItemList',
         itemListElement: data.items.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${site.url}${data.base}${s.slug}/` })),
       };
+      if (data.faq) graph.push({
+        '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': webpage['@id'] },
+        mainEntity: data.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      });
     }
     if (data.kind === 'book' && data.book) {
       webpage.mainEntity = { '@id': `${site.url}/books/${data.book.slug}/#book` };

@@ -16,7 +16,8 @@
     {
       "name": "Sea turtles",
       "blurb": "All seven species, their life cycle and what threatens them.",
-      "book": "sea-turtles"
+      "book": "sea-turtles",
+      "hub": "/sea-turtles/"
     },
     {
       "name": "Marine biology",

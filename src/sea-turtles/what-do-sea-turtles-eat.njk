@@ -1,0 +1,74 @@
+---
+layout: base.njk
+kind: article
+base: /sea-turtles/
+title: "What Do Sea Turtles Eat? Diet by Species and Age"
+metaTitle: "What Do Sea Turtles Eat? Diet of All 7 Species | Marine Life Wonders"
+description: "Sea turtles eat everything from seagrass to jellyfish, sponges and crabs, depending on the species. What each of the seven species eats, and how diet changes from hatchling to adult."
+aboutName: "Sea turtle"
+aboutWiki: "https://en.wikipedia.org/wiki/Sea_turtle"
+faq:
+  - ["What do sea turtles eat?", "It depends on the species. Green turtles eat mainly algae and seagrasses, leatherbacks eat jellyfish, hawksbills eat sponges, loggerheads and Kemp's ridleys eat crabs and shellfish, and olive ridleys eat a mix of algae and small animals."]
+  - ["Do sea turtles eat jellyfish?", "Yes. The leatherback lives mainly on jellyfish and other soft-bodied prey such as salps, and hawksbills also eat jellyfish."]
+  - ["Are sea turtles herbivores?", "Only one is: the green sea turtle, which eats mainly algae and seagrasses as an adult. The others are carnivores or omnivores."]
+  - ["Do sea turtles eat plastic?", "Some do by accident. NOAA Fisheries notes that young loggerheads in the open ocean eat floating items, including plastic debris."]
+permalink: /sea-turtles/what-do-sea-turtles-eat/
+---
+{% set b = books | bookBySlug("sea-turtles") %}
+<article class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sea-turtles/">Sea turtles</a> › What sea turtles eat</nav>
+  <h1>What do sea turtles eat?</h1>
+  <p class="lead">It depends on the species. Each of the seven sea turtles has its own menu: the green turtle grazes on seagrass, the leatherback hunts jellyfish, the hawksbill eats sponges, and the loggerhead crushes crabs and shellfish. What a turtle eats also changes as it grows.</p>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>Diet by species</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Species</th><th scope="col">Type of eater</th><th scope="col">Main foods</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="/sea-turtles/green-sea-turtle/">Green</a></th><td>Herbivore (adults)</td><td>Algae and seagrasses</td></tr>
+          <tr><th scope="row"><a href="/sea-turtles/leatherback-sea-turtle/">Leatherback</a></th><td>Carnivore</td><td>Jellyfish, salps and other soft-bodied prey</td></tr>
+          <tr><th scope="row"><a href="/sea-turtles/hawksbill-sea-turtle/">Hawksbill</a></th><td>Omnivore</td><td>Mainly sea sponges; also algae, corals, mollusks, crustaceans, sea urchins, small fish, jellyfish</td></tr>
+          <tr><th scope="row"><a href="/sea-turtles/loggerhead-sea-turtle/">Loggerhead</a></th><td>Carnivore</td><td>Whelks, conch, crabs, horseshoe crabs and other bottom-dwelling invertebrates</td></tr>
+          <tr><th scope="row">Kemp's ridley</th><td>Carnivore</td><td>Crabs are the preferred food</td></tr>
+          <tr><th scope="row">Olive ridley</th><td>Omnivore</td><td>Algae, crustaceans, tunicates and mollusks</td></tr>
+          <tr><th scope="row">Flatback</th><td>Carnivore</td><td>Crabs, other crustaceans and mollusks</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Sources: NOAA Fisheries species pages for the <a href="https://www.fisheries.noaa.gov/species/green-turtle">green</a>, <a href="https://www.fisheries.noaa.gov/species/leatherback-turtle">leatherback</a>, <a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">hawksbill</a>, <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>, <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a> and <a href="https://www.fisheries.noaa.gov/species/olive-ridley-turtle">olive ridley</a>; flatback from <a href="https://www.worldwildlife.org/pages/infographic-sea-turtles">WWF</a>.</p>
+
+      <h2>The only plant-eater: the green sea turtle</h2>
+      <p>The green turtle is the only sea turtle that is herbivorous as an adult. It grazes mainly on algae and seagrasses, though it will sometimes take invertebrates or discarded fish, and green turtles in the eastern Pacific eat more animal prey than others (<a href="https://www.fisheries.noaa.gov/species/green-turtle">NOAA Fisheries</a>).</p>
+
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} explains how sea turtles live, from feeding and navigation to the threats they face.</p>
+      </aside>
+
+      <h2>Jellyfish hunters: leatherbacks</h2>
+      <p>Leatherbacks live on soft-bodied open-ocean animals such as jellyfish and salps. They have sharp-edged jaws with tooth-like points, and backward-pointing spines line their mouth and throat to keep slippery prey from escaping. They dive as deep as about 4,000 feet to find food (<a href="https://www.fisheries.noaa.gov/species/leatherback-turtle">NOAA Fisheries</a>).</p>
+
+      <h2>Sponge specialists: hawksbills</h2>
+      <p>On coral reefs, hawksbills eat mostly sea sponges. NOAA Fisheries calls them the only sea turtle that can survive on a diet made up mainly of sponges. Where sponges are scarce, as in Hawaii, they eat whatever is available (<a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">NOAA Fisheries</a>).</p>
+
+      <h2>Shell crushers: loggerheads and ridleys</h2>
+      <p>Loggerheads have huge heads and powerful jaws for crushing hard-shelled prey such as whelks, conch and horseshoe crabs. Kemp's ridleys prefer crabs once they move into shallow coastal water, and olive ridleys can dive to about 500 feet to feed on bottom-dwelling invertebrates (NOAA Fisheries: <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>, <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a>, <a href="https://www.fisheries.noaa.gov/species/olive-ridley-turtle">olive ridley</a>).</p>
+
+      <h2>How diet changes with age</h2>
+      <p>Most young sea turtles start life in the open ocean, eating whatever drifts near the surface. Young green turtles and Kemp's ridleys feed on small plants and animals living in floating mats of <em>Sargassum</em> seaweed. Young loggerheads spend 7 to 15 years in the open ocean eating floating food, and that sometimes includes plastic. When they move to coastal waters, each species switches to its adult diet (NOAA Fisheries: <a href="https://www.fisheries.noaa.gov/species/green-turtle">green</a>, <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a>, <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>). The <a href="/sea-turtles/life-cycle/">sea turtle life cycle</a> follows these stages.</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">Sea turtle profiles</p>
+      <ul>{% for o in turtles %}<li><a href="/sea-turtles/{{ o.slug }}/">{{ o.name }}</a></li>{% endfor %}<li><a href="/sea-turtles/">All seven species</a></li></ul>
+      <p class="side-head">The book</p>
+      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+    </aside>
+  </div>
+</article>
