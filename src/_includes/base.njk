@@ -29,6 +29,7 @@
     <nav class="main-nav" aria-label="Main">
       <a href="/marine-mammals/"{% if page.url.startsWith('/marine-mammals/') or page.url.startsWith('/compare/') %} aria-current="page"{% endif %}>Marine mammals</a>
       <a href="/sea-turtles/"{% if page.url.startsWith('/sea-turtles/') %} aria-current="page"{% endif %}>Sea turtles</a>
+      <a href="/marine-biology/"{% if page.url.startsWith('/marine-biology/') or page.url == '/start-here/' %} aria-current="page"{% endif %}>Marine biology</a>
       <a href="/marine-life-a-z/"{% if page.url == '/marine-life-a-z/' %} aria-current="page"{% endif %}>A–Z</a>
       <a href="/tools/whale-size-comparison/"{% if page.url.startsWith('/tools/') %} aria-current="page"{% endif %}>Explore</a>
       <a href="/books/"{% if page.url.startsWith('/books/') %} aria-current="page"{% endif %}>Books</a>
@@ -62,6 +63,8 @@
       <ul>
         <li><a href="/marine-mammals/">Marine mammals</a></li>
         <li><a href="/sea-turtles/">Sea turtles</a></li>
+        <li><a href="/marine-biology/">Marine biology</a></li>
+        <li><a href="/start-here/">Start here</a></li>
         <li><a href="/marine-life-a-z/">Marine life A–Z</a></li>
         <li><a href="/tools/whale-size-comparison/">Whale size comparison</a></li>
         <li><a href="/search/">Search</a></li>

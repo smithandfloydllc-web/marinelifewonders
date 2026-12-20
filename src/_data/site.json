@@ -22,7 +22,8 @@
     {
       "name": "Marine biology",
       "blurb": "The science of ocean life, explained in order from the start.",
-      "book": "marine-biology"
+      "book": "marine-biology",
+      "hub": "/marine-biology/"
     },
     {
       "name": "The deep sea",

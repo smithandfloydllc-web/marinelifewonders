@@ -11,9 +11,9 @@ eleventyComputed:
   metaTitle: "{{ cmp.title }} | Marine Life Wonders"
   description: "{{ cmp.description }}"
 ---
-{% set b = books | bookBySlug("marine-mammals") %}
+{% set b = books | bookBySlug(cmp.book or "marine-mammals") %}{% set hub = cmp.hub or ["Marine mammals", "/marine-mammals/"] %}
 <article class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › {{ cmp.a }} vs {{ cmp.b | lower }}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="{{ hub[1] }}">{{ hub[0] }}</a> › {{ cmp.a }} vs {{ cmp.b | lower }}</nav>
   <p class="eyebrow">Comparison</p>
   <h1>{{ cmp.a }} vs {{ cmp.b | lower }}</h1>
   <p class="lead">{{ cmp.lead }}</p>
@@ -31,7 +31,7 @@ eleventyComputed:
       {% if loop.first %}
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
-        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers whales, dolphins, seals, manatees and more, and how each adapted to life in the sea.</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} {{ cmp.deeper or "covers whales, dolphins, seals, manatees and more, and how each adapted to life in the sea." }}</p>
       </aside>
       {% endif %}
       {% endfor %}
@@ -44,8 +44,10 @@ eleventyComputed:
     <aside class="species-side">
       <p class="side-head">More comparisons</p>
       <ul>{% for o in comparisons %}{% if o.slug != cmp.slug %}<li><a href="/compare/{{ o.slug }}/">{{ o.a }} vs {{ o.b | lower }}</a></li>{% endif %}{% endfor %}</ul>
-      <p class="side-head">Marine mammals</p>
-      <ul><li><a href="/marine-mammals/">All marine mammals</a></li><li><a href="/marine-mammals/types-of-whales/">Types of whales</a></li></ul>
+      {% if cmp.hub %}<p class="side-head">{{ hub[0] }}</p>
+      <ul><li><a href="{{ hub[1] }}">{{ hub[0] }}, explained</a></li><li><a href="/start-here/">Start here</a></li></ul>
+      {% else %}<p class="side-head">Marine mammals</p>
+      <ul><li><a href="/marine-mammals/">All marine mammals</a></li><li><a href="/marine-mammals/types-of-whales/">Types of whales</a></li></ul>{% endif %}
     </aside>
   </div>
 </article>

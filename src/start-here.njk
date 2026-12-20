@@ -1,0 +1,68 @@
+---
+layout: base.njk
+kind: article
+title: "Start Here: Learn Marine Life in Order"
+metaTitle: "Start Here: Learn Marine Biology for Beginners, in Order | Marine Life Wonders"
+description: "New to marine biology? A step-by-step path through ocean life for beginners: what marine life is, how the ocean is layered, then mammals, sea turtles and more, with the books to read alongside."
+aboutName: "Marine biology"
+aboutWiki: "https://en.wikipedia.org/wiki/Marine_biology"
+permalink: /start-here/
+---
+{% set b = books | bookBySlug("marine-biology") %}
+<article class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Start here</nav>
+  <p class="eyebrow eyebrow--dark">Learning path</p>
+  <h1>Start here: learn marine life in order</h1>
+  <p class="lead">New to ocean science? Follow these steps in order. Each one builds on the one before, from what marine life is to how whales and sea turtles live. No science background needed.</p>
+  <div class="species-grid">
+    <div class="species-main">
+      <ol class="path">
+        <li>
+          <h2>What is marine life?</h2>
+          <p>Start with the big picture: what counts as marine life, and how many species scientists have found so far.</p>
+          <p><a href="/#explore">Marine life, explained</a> · <a href="/compare/marine-life-vs-marine-biology/">Marine life vs marine biology</a></p>
+        </li>
+        <li>
+          <h2>The science: marine biology</h2>
+          <p>What marine biologists study, how the field differs from oceanography, and the moments that shaped it.</p>
+          <p><a href="/marine-biology/">Marine biology, explained</a></p>
+        </li>
+        <li>
+          <h2>The ocean's layers</h2>
+          <p>Light, temperature and pressure change with depth, and they shape what can live where. Learn the five depth zones.</p>
+          <p><a href="/#journey">Journey through the ocean</a></p>
+        </li>
+        <li>
+          <h2>Marine mammals</h2>
+          <p>Mammals that live in the sea: the four groups, the two types of whales, and profiles of six species.</p>
+          <p><a href="/marine-mammals/">Marine mammals</a> · <a href="/marine-mammals/types-of-whales/">Types of whales</a> · <a href="/tools/whale-size-comparison/">Whale size comparison</a></p>
+        </li>
+        <li>
+          <h2>Sea turtles</h2>
+          <p>The seven species, what they eat, and the life cycle that takes them from a beach to the open ocean and back.</p>
+          <p><a href="/sea-turtles/">Types of sea turtles</a> · <a href="/sea-turtles/life-cycle/">Life cycle</a> · <a href="/sea-turtles/what-do-sea-turtles-eat/">What they eat</a></p>
+        </li>
+        <li>
+          <h2>Keep exploring</h2>
+          <p>Browse everything on the site, or test what you know by comparing look-alike animals.</p>
+          <p><a href="/marine-life-a-z/">Marine life A–Z</a> · <a href="/compare/dolphin-vs-porpoise/">Dolphin vs porpoise</a> · <a href="/compare/seal-vs-sea-lion/">Seal vs sea lion</a></p>
+        </li>
+      </ol>
+
+      <h2>Read alongside: the books in order</h2>
+      <p>The {{ site.series }} books by {{ site.author }} follow the same path. Start with <a href="/books/marine-biology/"><cite>Marine Biology</cite></a>, the broadest book in the series, then follow your interest. Each book stands on its own.</p>
+      <ol>
+        <li><a href="/books/marine-biology/"><cite>Marine Biology</cite></a>: the foundation, from phytoplankton to whales</li>
+        <li><a href="/books/marine-mammals/"><cite>Marine Mammals</cite></a> or <a href="/books/sea-turtles/"><cite>Sea Turtles</cite></a>: the animals people ask about most</li>
+        <li><a href="/books/coral-reefs/"><cite>Coral Reefs</cite></a>, <a href="/books/deep-sea-exploration/"><cite>Deep Sea Exploration</cite></a> or <a href="/books/plankton/"><cite>Plankton</cite></a>: the ocean's ecosystems</li>
+        <li><a href="/books/marine-conservation/"><cite>Marine Conservation</cite></a>: what threatens the ocean and what works to protect it</li>
+      </ol>
+      <p>Want more after that? See our <a href="/marine-biology/best-books/">marine biology reading guide</a>, from Rachel Carson to college textbooks.</p>
+      <p class="updated">Last reviewed: December 20, 2026.</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">Begin with</p>
+      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+    </aside>
+  </div>
+</article>

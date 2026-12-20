@@ -1,0 +1,99 @@
+---
+layout: base.njk
+kind: article
+title: "Marine Biology, Explained: What It Is and What It Studies"
+metaTitle: "What Is Marine Biology? A Clear Introduction | Marine Life Wonders"
+description: "Marine biology is the scientific study of life in the sea. What it covers, how it differs from oceanography, its main branches, key moments in its history, and where to start learning."
+aboutName: "Marine biology"
+aboutWiki: "https://en.wikipedia.org/wiki/Marine_biology"
+faq:
+  - ["What is marine biology?", "The scientific study of the organisms that live in the sea. It groups living things by where they live (the ocean) rather than by what they are, so it covers everything from algae and plankton to fish, sea turtles and whales."]
+  - ["What is the difference between marine biology and oceanography?", "Oceanography studies the ocean itself: its physics, chemistry and geology. Marine biology studies the life in it. They overlap in biological oceanography, which looks at how organisms affect and are affected by the ocean's physical and chemical conditions."]
+  - ["Who is the father of marine biology?", "Edward Forbes (1815 to 1854) is generally regarded as the founder of marine biology as a science, though Aristotle recorded observations of sea life more than 2,000 years earlier."]
+  - ["What are the branches of marine biology?", "They include phycology (algae), invertebrate zoology, ichthyology (fish), the study of marine mammals and reptiles, biological oceanography, marine biotechnology, and the closely related fields of fisheries science and marine conservation."]
+permalink: /marine-biology/
+---
+{% set b = books | bookBySlug("marine-biology") %}
+<article class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine biology</nav>
+  <p class="eyebrow eyebrow--dark">The science of ocean life</p>
+  <h1>Marine biology, explained</h1>
+  <p class="lead">Marine biology is the scientific study of life in the sea. Rather than grouping living things by what they are, it groups them by where they live, so it covers everything from microscopic algae to fish, sea turtles and whales, plus land-linked animals such as seabirds whose lives revolve around the sea (<a href="https://en.wikipedia.org/wiki/Marine_biology">Wikipedia, Marine biology</a>).</p>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>What marine biologists study</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Branch</th><th scope="col">What it studies</th><th scope="col">Start here</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Phycology</th><td>Algae, from phytoplankton to kelp</td><td><a href="/books/plankton/"><cite>Plankton</cite> (book)</a></td></tr>
+          <tr><th scope="row">Invertebrate zoology</th><td>Animals without backbones: corals, jellyfish, crabs, octopuses</td><td><a href="/books/coral-reefs/"><cite>Coral Reefs</cite> (book)</a></td></tr>
+          <tr><th scope="row">Ichthyology</th><td>Fish</td><td><a href="/marine-life-a-z/">Marine life A–Z</a></td></tr>
+          <tr><th scope="row">Marine mammals and reptiles</th><td>Whales, dolphins, seals, manatees, sea turtles</td><td><a href="/marine-mammals/">Marine mammals</a>, <a href="/sea-turtles/">sea turtles</a></td></tr>
+          <tr><th scope="row">Biological oceanography</th><td>How organisms, especially plankton and microbes, interact with the ocean's physics and chemistry</td><td><a href="/#journey">The ocean's depth zones</a></td></tr>
+          <tr><th scope="row">Marine biotechnology</th><td>Molecules and proteins from sea life used in medicine and engineering</td><td>—</td></tr>
+          <tr><th scope="row">Fisheries science and conservation</th><td>Managing and protecting ocean life; close offshoots of marine biology</td><td><a href="/books/marine-conservation/"><cite>Marine Conservation</cite> (book)</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Branches from <a href="https://en.wikipedia.org/wiki/Marine_biology">Wikipedia, Marine biology</a>, plus the marine mammal and reptile groups this site covers.</p>
+
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} is a start-to-finish introduction to how life works in the ocean, written for readers with no science background.</p>
+      </aside>
+
+      <h2>Marine biology vs oceanography</h2>
+      <p>Oceanography is the study of the ocean itself: its physics, chemistry and geology. Marine biology is the study of the life in it. The two meet in biological oceanography, which looks at how organisms affect and are affected by the ocean around them. One way to see the difference: marine biology tends to look at the ocean from the top of the food web down, starting with the organisms, while biological oceanography works from the bottom up, starting with plankton, microbes and the water they live in (<a href="https://en.wikipedia.org/wiki/Marine_biology">Wikipedia</a>).</p>
+      <p>Not sure how marine biology differs from marine life itself? See <a href="/compare/marine-life-vs-marine-biology/">marine life vs marine biology</a>.</p>
+
+      <h2>Why the ocean is such a big subject</h2>
+      <p>The ocean covers about 71% of Earth's surface, and scientists have documented more than 242,000 marine species, with many more still undescribed. Fish alone number about 33,400 described species, more than all other vertebrates combined. Yet most marine life is packed into the continental shelf, the shallow edge of the continents, which makes up only about 7% of the ocean's area (Wikipedia: <a href="https://en.wikipedia.org/wiki/Marine_biology">Marine biology</a>, <a href="https://en.wikipedia.org/wiki/Marine_life">Marine life</a>).</p>
+      <p>Below the surface, the ocean is layered. Scientists divide it into five depth zones, from the sunlit surface layer to the hadal trenches nearly 11,000 meters down (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). Explore them on our <a href="/#journey">ocean zones guide</a>.</p>
+
+      <h2>Key moments in marine biology</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">When</th><th scope="col">What happened</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">384–322 BC</th><td>Aristotle records many observations of sea life around the Greek island of Lesbos</td></tr>
+          <tr><th scope="row">1768</th><td>Samuel Gottlieb Gmelin's <em>Historia Fucorum</em>, the first marine biology work to use Linnaean two-part scientific names</td></tr>
+          <tr><th scope="row">1815–1854</th><td>Life of Edward Forbes, generally regarded as the founder of marine biology as a science</td></tr>
+          <tr><th scope="row">1830s</th><td>Charles Darwin develops his theory of how coral reefs form during the voyage of HMS <em>Beagle</em></td></tr>
+          <tr><th scope="row">1870s</th><td>The voyage of HMS <em>Challenger</em> finds unexpectedly high species diversity in the deep sea</td></tr>
+          <tr><th scope="row">1903</th><td>The beginnings of the Scripps Institution of Oceanography in California</td></tr>
+          <tr><th scope="row">1930</th><td>The Woods Hole Oceanographic Institution is founded in Massachusetts</td></tr>
+          <tr><th scope="row">1941–1955</th><td>Rachel Carson publishes her sea trilogy, bringing ocean science to a wide public (see our <a href="/marine-biology/best-books/">reading guide</a>)</td></tr>
+          <tr><th scope="row">1960</th><td>The bathyscaphe <em>Trieste</em>, carrying Jacques Piccard and Don Walsh, reaches the bottom of the Challenger Deep, about 35,797 feet down</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Source: <a href="https://en.wikipedia.org/wiki/Marine_biology">Wikipedia, Marine biology</a>.</p>
+
+      <h2>Where to go next</h2>
+      <ul class="related">
+        <li><a href="/start-here/">Start here</a>: a learning path through marine life, in order</li>
+        <li><a href="/marine-biology/how-to-become-a-marine-biologist/">How to become a marine biologist</a>: education, skills, pay and outlook</li>
+        <li><a href="/marine-biology/best-books/">Marine biology books</a>: a reading guide from beginner to textbook</li>
+        <li><a href="/marine-mammals/">Marine mammals</a> and <a href="/sea-turtles/">sea turtles</a>: our species guides</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">Marine biology</p>
+      <ul>
+        <li><a href="/start-here/">Start here</a></li>
+        <li><a href="/marine-biology/how-to-become-a-marine-biologist/">Becoming a marine biologist</a></li>
+        <li><a href="/marine-biology/best-books/">Marine biology books</a></li>
+        <li><a href="/compare/marine-life-vs-marine-biology/">Marine life vs marine biology</a></li>
+      </ul>
+      <p class="side-head">The book</p>
+      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+    </aside>
+  </div>
+</article>

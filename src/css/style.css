@@ -317,3 +317,12 @@ em, cite { font-style: italic; }
   .cycle-figure svg { border: 0; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* Learning path and disclosures */
+.path { list-style: none; counter-reset: step; padding: 0; margin: 1rem 0 2rem; }
+.path > li { counter-increment: step; position: relative; padding: 0 0 1.4rem 3.6rem; border-left: 2px solid var(--glass); margin-left: 1.2rem; }
+.path > li:last-child { border-left-color: transparent; }
+.path > li::before { content: counter(step); position: absolute; left: -1.25rem; top: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--sea); color: #fff; font: 600 1.1rem var(--serif); display: grid; place-items: center; }
+.path h2 { margin: .2rem 0 .3rem; font-size: 1.35rem; }
+.path p { margin: .2rem 0; }
+.disclosure { font-size: .92rem; background: var(--foam); border-radius: 8px; padding: .7rem 1rem; max-width: 760px; }

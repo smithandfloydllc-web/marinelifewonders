@@ -12,6 +12,10 @@ permalink: /marine-life-a-z/
 {%- for c in comparisons -%}{%- set entries = (entries.push({ name: c.a + " vs " + (c.b | lower), url: "/compare/" + c.slug + "/", note: "Comparison" }), entries) -%}{%- endfor -%}
 {%- set entries = (entries.push({ name: "Marine mammals", url: "/marine-mammals/", note: "Overview" }), entries) -%}
 {%- for t in turtles -%}{%- set entries = (entries.push({ name: t.name, url: "/sea-turtles/" + t.slug + "/", note: "Sea turtle" }), entries) -%}{%- endfor -%}
+{%- set entries = (entries.push({ name: "Marine biology", url: "/marine-biology/", note: "Overview" }), entries) -%}
+{%- set entries = (entries.push({ name: "Marine biologist, how to become one", url: "/marine-biology/how-to-become-a-marine-biologist/", note: "Career guide" }), entries) -%}
+{%- set entries = (entries.push({ name: "Marine biology books", url: "/marine-biology/best-books/", note: "Reading guide" }), entries) -%}
+{%- set entries = (entries.push({ name: "Start here", url: "/start-here/", note: "Learning path" }), entries) -%}
 {%- set entries = (entries.push({ name: "Sea turtles: all seven species", url: "/sea-turtles/", note: "Overview" }), entries) -%}
 {%- set entries = (entries.push({ name: "Sea turtle life cycle", url: "/sea-turtles/life-cycle/", note: "Guide with printable diagram" }), entries) -%}
 {%- set entries = (entries.push({ name: "What do sea turtles eat?", url: "/sea-turtles/what-do-sea-turtles-eat/", note: "Guide" }), entries) -%}

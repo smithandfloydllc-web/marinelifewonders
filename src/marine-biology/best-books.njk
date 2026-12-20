@@ -1,0 +1,70 @@
+---
+layout: base.njk
+kind: article
+title: "Marine Biology Books: A Reading Guide from Beginner to Textbook"
+metaTitle: "Best Marine Biology Books: A Reading Guide | Marine Life Wonders"
+description: "Which marine biology book to read, by level: classic popular science from Rachel Carson, beginner guides, and the standard college textbooks from Castro and Huber and from Nybakken and Bertness."
+aboutName: "Marine biology"
+aboutWiki: "https://en.wikipedia.org/wiki/Marine_biology"
+faq:
+  - ["What is a good marine biology book for beginners?", "For a readable introduction with no science background needed, start with a general guide such as Marine Biology by Lucas S. Smith, or Rachel Carson's The Sea Around Us for classic popular science. Move on to a college textbook such as Castro and Huber's Marine Biology when you want the full course."]
+  - ["What textbook is used for intro marine biology?", "A widely used one is Marine Biology by Peter Castro and Michael E. Huber (McGraw Hill), an introductory one-semester text designed for students who are not biology majors."]
+  - ["What did Rachel Carson write about the sea?", "Three books, often called her sea trilogy: Under the Sea Wind (1941), The Sea Around Us (1951) and The Edge of the Sea (1955). The Sea Around Us won the 1952 National Book Award for Nonfiction."]
+permalink: /marine-biology/best-books/
+---
+{% set b = books | bookBySlug("marine-biology") %}
+<article class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-biology/">Marine biology</a> › Marine biology books</nav>
+  <p class="eyebrow eyebrow--dark">Reading guide</p>
+  <h1>Marine biology books: a reading guide</h1>
+  <p class="lead">The right marine biology book depends on where you are starting. Classic popular science builds the wonder, a beginner's guide builds the foundations, and a college textbook gives you the full course. Here is what to read at each stage.</p>
+  <p class="disclosure"><strong>Disclosure:</strong> {{ site.publisher }} publishes both this site and the {{ site.series }} books by {{ site.author }}, which appear in this guide. We earn nothing from the other books listed.</p>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>At a glance</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Book</th><th scope="col">Author</th><th scope="col">Level</th><th scope="col">Best for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><cite>The Sea Around Us</cite> (1951)</th><td>Rachel Carson</td><td>General reader</td><td>Falling in love with the ocean</td></tr>
+          <tr><th scope="row"><a href="/books/marine-biology/"><cite>Marine Biology</cite></a></th><td>{{ site.author }}</td><td>Beginner; no science background needed</td><td>A start-to-finish foundation</td></tr>
+          <tr><th scope="row"><cite>Marine Biology</cite></th><td>Peter Castro and Michael E. Huber</td><td>Intro college course</td><td>A one-semester course for non-majors</td></tr>
+          <tr><th scope="row"><cite>Marine Biology: An Ecological Approach</cite></th><td>James W. Nybakken and Mark D. Bertness</td><td>Undergraduate majors and graduate students</td><td>Marine ecology, habitat by habitat</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>For wonder: Rachel Carson's sea trilogy</h2>
+      <p>Rachel Carson was a marine biologist before she was a famous writer: in 1936 she became only the second woman hired by the US Bureau of Fisheries for a full-time professional post, as a junior aquatic biologist. Her three books about the sea are <cite>Under the Sea Wind</cite> (1941), <cite>The Sea Around Us</cite> (1951) and <cite>The Edge of the Sea</cite> (1955). <cite>The Sea Around Us</cite> won the 1952 National Book Award for Nonfiction and spent 86 weeks on the <cite>New York Times</cite> best-seller list (<a href="https://en.wikipedia.org/wiki/Rachel_Carson">Wikipedia, Rachel Carson</a>). The science has moved on since the 1950s, so read them for their writing and pair them with a current guide.</p>
+
+      <h2>For foundations: a beginner's guide</h2>
+      <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}: {{ b.subtitle }}</cite></a> by {{ site.author }} is written for adults and teens with no science background. {{ b.summary }} It covers how marine organisms cope with pressure, darkness and cold, ocean zones and food webs, coral reefs, life at hydrothermal vents, and the threats facing the ocean.</p>
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Then follow your interest</p>
+        <p>The rest of the {{ site.series }} series goes deeper on single topics: <a href="/books/marine-mammals/"><cite>Marine Mammals</cite></a>, <a href="/books/sea-turtles/"><cite>Sea Turtles</cite></a>, <a href="/books/coral-reefs/"><cite>Coral Reefs</cite></a>, <a href="/books/deep-sea-exploration/"><cite>Deep Sea Exploration</cite></a> and <a href="/books/plankton/"><cite>Plankton</cite></a>. See <a href="/books/">all the books</a>.</p>
+      </aside>
+
+      <h2>For a college course: Castro and Huber</h2>
+      <p><cite>Marine Biology</cite> by Peter Castro and Michael E. Huber, published by McGraw Hill, is an introductory one-semester textbook designed for students who are not biology majors. It covers the basics of marine biology with examples from regions and ecosystems around the world, and includes the basic biology, physical science and scientific method a general education course needs. The publisher updates it regularly, typically every two to four years, so check for the current edition (<a href="https://www.mheducation.com/highered/product/marine-biology-castro-huber/9781260722192.html">McGraw Hill</a>).</p>
+
+      <h2>For majors: Nybakken and Bertness</h2>
+      <p><cite>Marine Biology: An Ecological Approach</cite> by James W. Nybakken and Mark D. Bertness is aimed at undergraduate majors and graduate students. It is organized by habitat rather than by type of organism, so each environment, from the open ocean and deep sea to intertidal zones, salt marshes, estuaries and coral reefs, gets its own in-depth treatment. The most recent edition we could confirm is the sixth, from 2005 (<a href="https://blackwells.co.uk/bookshop/product/Marine-Biology-by-James-W-Nybakken-Mark-D-Bertness/9780805345827">Blackwell's</a>, <a href="https://marineinfo.org/doc/publication/344363">Flanders Marine Institute</a>).</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">Marine biology</p>
+      <ul>
+        <li><a href="/marine-biology/">Marine biology, explained</a></li>
+        <li><a href="/start-here/">Start here</a></li>
+        <li><a href="/marine-biology/how-to-become-a-marine-biologist/">Becoming a marine biologist</a></li>
+      </ul>
+      <p class="side-head">Our beginner's guide</p>
+      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+    </aside>
+  </div>
+</article>
