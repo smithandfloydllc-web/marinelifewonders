@@ -17,6 +17,18 @@ permalink: /marine-life-a-z/
 {%- for f in deepSea.fish -%}{%- if f.id != "anglerfish" and f.id != "armored-searobin" -%}{%- set entries = (entries.push({ name: f.name, url: "/deep-sea/deep-sea-fish/#" + f.id, note: "Deep sea fish" }), entries) -%}{%- endif -%}{%- endfor -%}
 {%- set entries = (entries.push({ name: "Deep sea fish", url: "/deep-sea/deep-sea-fish/", note: "Guide" }), entries) -%}
 {%- set entries = (entries.push({ name: "Mariana Trench animals", url: "/deep-sea/mariana-trench-animals/", note: "Guide" }), entries) -%}
+{%- set entries = (entries.push({ name: "Marine conservation", url: "/conservation/", note: "Overview" }), entries) -%}
+{%- set entries = (entries.push({ name: "Ocean pollution", url: "/conservation/ocean-pollution/", note: "Conservation" }), entries) -%}
+{%- set entries = (entries.push({ name: "Microplastics", url: "/conservation/ocean-pollution/", note: "Conservation" }), entries) -%}
+{%- set entries = (entries.push({ name: "Dead zones", url: "/conservation/ocean-pollution/", note: "Conservation" }), entries) -%}
+{%- set entries = (entries.push({ name: "Ocean acidification", url: "/conservation/ocean-acidification/", note: "Conservation" }), entries) -%}
+{%- set entries = (entries.push({ name: "Overfishing", url: "/conservation/overfishing/", note: "Conservation" }), entries) -%}
+{%- set entries = (entries.push({ name: "Bycatch", url: "/conservation/overfishing/", note: "Conservation" }), entries) -%}
+{%- set entries = (entries.push({ name: "Endangered marine animals", url: "/conservation/endangered-marine-animals/", note: "Conservation" }), entries) -%}
+{%- set entries = (entries.push({ name: "Vaquita", url: "/conservation/endangered-marine-animals/", note: "Endangered species" }), entries) -%}
+{%- set entries = (entries.push({ name: "North Atlantic right whale", url: "/conservation/endangered-marine-animals/", note: "Endangered species" }), entries) -%}
+{%- set entries = (entries.push({ name: "Hawaiian monk seal", url: "/conservation/endangered-marine-animals/", note: "Endangered species" }), entries) -%}
+{%- set entries = (entries.push({ name: "Elkhorn coral", url: "/conservation/endangered-marine-animals/", note: "Endangered species" }), entries) -%}
 {%- set entries = (entries.push({ name: "Mariana snailfish", url: "/deep-sea/mariana-trench-animals/#mariana-snailfish", note: "Trench animal" }), entries) -%}
 {%- set entries = (entries.push({ name: "Xenophyophores", url: "/deep-sea/mariana-trench-animals/#xenophyophores", note: "Trench life" }), entries) -%}
 {%- set entries = (entries.push({ name: "Challenger Deep", url: "/deep-sea/challenger-deep/", note: "Deepest point in the ocean" }), entries) -%}

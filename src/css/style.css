@@ -528,3 +528,7 @@ a.term:hover { color: var(--sea); }
   body.print-sheet .species-main > *:not(.sheet) { display: none !important; }
   body.print-sheet .sheet-foot { display: block; font-size: 10pt; color: #444; border-top: 1px solid #999; padding-top: .5rem; margin-top: 1.5rem; }
 }
+/* Numbered process steps (conservation) */
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 1.2rem 0; }
+.steps li { counter-increment: step; position: relative; padding: 0.9rem 1rem 0.9rem 3.4rem; margin-bottom: 0.6rem; background: var(--foam); border-radius: 10px; }
+.steps li::before { content: counter(step); position: absolute; left: 1rem; top: 0.9rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--sea); color: #fff; font-weight: 700; font-size: 0.95rem; display: grid; place-items: center; }

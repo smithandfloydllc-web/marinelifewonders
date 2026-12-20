@@ -34,7 +34,8 @@
     {
       "name": "Ocean conservation",
       "blurb": "Pollution, acidification, overfishing and what works against them.",
-      "book": "marine-conservation"
+      "book": "marine-conservation",
+      "hub": "/conservation/"
     },
     {
       "name": "Coral reefs",

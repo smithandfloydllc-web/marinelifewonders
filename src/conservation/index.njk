@@ -1,0 +1,68 @@
+---
+layout: base.njk
+kind: article
+title: "Marine Conservation: The Threats to Ocean Life and What Is Working"
+metaTitle: "Marine Conservation: Threats to the Ocean and What Works | Marine Life Wonders"
+description: "Marine conservation protects ocean species and habitats. The five biggest threats, from overfishing to ocean acidification, the latest figures on each, and the protections that are working."
+aboutName: "Marine conservation"
+aboutWiki: "https://en.wikipedia.org/wiki/Marine_conservation"
+faq:
+  - ["What is marine conservation?", "The protection of ocean species, habitats and ecosystems, through measures such as fisheries management, marine protected areas, pollution control and protection of endangered species."]
+  - ["What are the biggest threats to the ocean?", "Overfishing, pollution, climate change (including ocean warming and acidification), the loss of habitats such as coral reefs, and bycatch, the accidental capture of animals in fishing gear."]
+  - ["How much of the ocean is protected?", "As of April 2026, 10.01% of the ocean is within officially designated protected and conserved areas, according to the IUCN. Governments have agreed to a target of 30% by 2030."]
+  - ["Is marine conservation working?", "In places, yes. The US has rebuilt 52 overfished fish stocks since 2000, the green sea turtle has recovered enough to be moved to Least Concern, and the North Atlantic right whale population has grown slowly for four years. Other species, such as the vaquita, remain on the edge of extinction."]
+permalink: /conservation/
+---
+{% set b = books | bookBySlug("marine-conservation") %}
+<article class="wrap">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine conservation</nav>
+  <p class="eyebrow eyebrow--dark">Protecting ocean life</p>
+  <h1>Marine conservation</h1>
+  <p class="lead">Marine conservation is the work of protecting ocean species and the habitats they depend on. The threats are large: more than a third of the world's fish stocks are overfished, and 44% of reef-building corals are threatened with extinction. But the record also shows that protection works where it is applied, from recovering sea turtles to rebuilt fisheries.</p>
+  </header>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>The five biggest threats</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Threat</th><th scope="col">The latest figure</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="/conservation/overfishing/">Overfishing</a></th><td>35.5% of assessed marine fish stocks are overfished</td><td><a href="https://www.fao.org/newsroom/detail/fao-releases-the-most-detailed-global-assessment-of-marine-fish-stocks-to-date/en">FAO, 2025</a></td></tr>
+          <tr><th scope="row"><a href="/conservation/ocean-pollution/">Pollution</a></th><td>19–23 million tonnes of plastic waste leak into lakes, rivers and seas every year</td><td><a href="https://www.unep.org/topics/ocean-seas-and-coasts/ecosystem-degradation-pollution/plastic-pollution-and-marine-litter">UN Environment Programme</a></td></tr>
+          <tr><th scope="row">Ocean warming</th><td>Bleaching-level heat stress hit about 84% of the world's coral reef area in the 2023–2025 global bleaching event, the largest on record</td><td><a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php">NOAA Coral Reef Watch</a></td></tr>
+          <tr><th scope="row"><a href="/conservation/ocean-acidification/">Ocean acidification</a></th><td>Surface seawater is roughly 26–30% more acidic than before the industrial revolution</td><td><a href="https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification">NOAA</a></td></tr>
+          <tr><th scope="row">Threatened species</th><td>44% of reef-building corals and more than a third of sharks and rays are threatened with extinction</td><td><a href="https://iucn.org/press-release/202411/over-40-coral-species-face-extinction-iucn-red-list">IUCN</a>; <a href="https://doi.org/10.1016/j.cub.2021.08.062">Dulvy and others, 2021</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} explains the threats facing the ocean and the conservation tools that are making a difference.</p>
+      </aside>
+
+      <h2>How the ocean is protected</h2>
+      <p><strong>Marine protected areas.</strong> As of April 2026, 10.01% of the ocean lies within officially designated protected and conserved areas, up from 8.6% in 2024. Designation is not the same as protection on the water, though: only 1.3% of the ocean is covered by protected areas whose management effectiveness has been assessed and reported (<a href="https://iucn.org/press-release/202604/world-reaches-milestone-nature-10-ocean-now-officially-protected">IUCN</a>, citing the Protected Planet Report 2024). Under Target 3 of the Kunming-Montreal Global Biodiversity Framework, agreed in December 2022, governments committed to conserve 30% of Earth's land and sea by 2030, a goal known as "30x30."</p>
+      <p><strong>The High Seas Treaty.</strong> About two-thirds of the ocean lies beyond any country's jurisdiction. The Agreement on Biodiversity Beyond National Jurisdiction, known as the High Seas Treaty, reached its 60th ratification in September 2025 and entered into force on January 17, 2026, creating the first legal framework for protecting marine life in those waters (<a href="https://news.un.org/en/story/2025/09/1165901">UN News</a>).</p>
+      <p><strong>Fisheries management.</strong> Where fishing is managed on scientific advice, stocks recover. In the Northeast Pacific, 92.7% of assessed stocks are fished sustainably (<a href="https://www.fao.org/newsroom/detail/fao-releases-the-most-detailed-global-assessment-of-marine-fish-stocks-to-date/en">FAO</a>), and the US has rebuilt 52 overfished stocks since 2000 (<a href="https://www.fisheries.noaa.gov/national/sustainable-fisheries/status-stocks-2025">NOAA Fisheries</a>). See <a href="/conservation/overfishing/">overfishing</a>.</p>
+      <p><strong>Species protection.</strong> Laws such as the US Endangered Species Act and Marine Mammal Protection Act, and international trade bans, protect the most threatened animals. See <a href="/conservation/endangered-marine-animals/">endangered marine animals</a>.</p>
+
+      <h2>Signs of recovery</h2>
+      <ul>
+        <li><strong>Green sea turtle:</strong> moved from Endangered to Least Concern on the IUCN Red List in October 2025, after its global population grew about 28% since the 1970s (<a href="https://iucn.org/press-release/202510/arctic-seals-threatened-climate-change-birds-decline-globally-iucn-red-list">IUCN</a>). <a href="/sea-turtles/green-sea-turtle/">Read the profile</a>.</li>
+        <li><strong>Humpback whale:</strong> 9 of its 14 populations no longer need listing under the US Endangered Species Act (<a href="https://www.fisheries.noaa.gov/species/humpback-whale">NOAA Fisheries</a>). <a href="/marine-mammals/humpback-whale/">Read the profile</a>.</li>
+        <li><strong>North Atlantic right whale:</strong> estimated at 384 whales at the start of 2024, the fourth straight year of slow growth, though still critically endangered (<a href="https://repository.library.noaa.gov/view/noaa/72014">NOAA</a>; <a href="https://www.neaq.org/?p=20662">New England Aquarium</a>).</li>
+        <li><strong>Hawaiian monk seal:</strong> about 1,600 seals and growing slowly since 2013 thanks to recovery efforts (<a href="https://www.fisheries.noaa.gov/species/hawaiian-monk-seal">NOAA Fisheries</a>).</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      {% include "page-tools.njk" %}
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    {% include "cons-side.njk" %}
+  </div>
+</article>

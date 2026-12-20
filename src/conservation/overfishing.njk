@@ -1,0 +1,79 @@
+---
+layout: base.njk
+kind: article
+title: "Overfishing: How Much of the Ocean Is Overfished, and Can Fish Stocks Recover?"
+metaTitle: "Overfishing: Facts, Causes and Recovery | Marine Life Wonders"
+description: "Overfishing means catching fish faster than they can replace themselves. The FAO's 2025 figures on overfished stocks, the difference between overfishing and overfished, bycatch, and the stocks that have recovered."
+aboutName: "Overfishing"
+aboutWiki: "https://en.wikipedia.org/wiki/Overfishing"
+faq:
+  - ["What is overfishing?", "Catching fish faster than a population can replace itself. NOAA Fisheries defines overfishing as a harvest rate higher than the rate that produces the maximum sustainable yield (MSY), the largest catch that can be taken year after year."]
+  - ["What is the difference between overfishing and overfished?", "Overfishing describes the catch rate: too many fish are being taken now. Overfished describes the population: it is already too small to produce its maximum sustainable yield. A stock can be overfished even after overfishing has stopped, while it rebuilds."]
+  - ["How much of the world's fish is overfished?", "In its 2025 review of 2,570 marine fish stocks, the FAO found 35.5% overfished and 64.5% fished within biologically sustainable levels. Weighted by catch, 77.2% of fish landed came from sustainable stocks."]
+  - ["Can overfished stocks recover?", "Yes. The US has rebuilt 52 overfished stocks since 2000, and in the Northeast Pacific, 92.7% of assessed stocks are fished sustainably. Recovery depends on science-based catch limits that are enforced."]
+  - ["How does overfishing affect sharks?", "A 2021 global assessment found that 32.6% of shark, ray and chimaera species are threatened with extinction, and overfishing is a threat to every one of the threatened species."]
+permalink: /conservation/overfishing/
+---
+{% set b = books | bookBySlug("marine-conservation") %}
+{% set sf = books | bookBySlug("sustainable-fisheries") %}
+<article class="wrap">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/conservation/">Marine conservation</a> › Overfishing</nav>
+  <p class="eyebrow eyebrow--dark">Marine conservation</p>
+  <h1>Overfishing</h1>
+  <p class="lead">Overfishing is catching fish faster than their populations can replace themselves. In the most detailed global assessment to date, the UN Food and Agriculture Organization (FAO) found in 2025 that 35.5% of the world's marine fish stocks are overfished. The same data show that well-managed fisheries recover.</p>
+  </header>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>Overfishing vs overfished</h2>
+      <p>Fisheries scientists use two related terms (<a href="https://www.fisheries.noaa.gov/national/sustainable-fisheries/status-stocks-2025">NOAA Fisheries</a>):</p>
+      <ul>
+        <li><strong>Overfishing</strong> is about the catch: a stock is being harvested at a rate higher than the one that produces its maximum sustainable yield (MSY), the largest catch it can support year after year.</li>
+        <li><strong>Overfished</strong> is about the population: the stock is already too small to produce its maximum sustainable yield.</li>
+      </ul>
+      <p>The two can differ. When fishing pressure is cut, a stock stops being subject to overfishing straight away but may stay overfished for years while it rebuilds.</p>
+
+      <h2>The global picture</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Marine fish stocks assessed</th><td>2,570</td></tr>
+          <tr><th scope="row">Within biologically sustainable levels</th><td>64.5%</td></tr>
+          <tr><th scope="row">Overfished</th><td>35.5%</td></tr>
+          <tr><th scope="row">Share of landings from sustainable stocks</th><td>77.2%</td></tr>
+          <tr><th scope="row">Best-performing region</th><td>Northeast Pacific, 92.7% sustainable (Antarctic stocks: 100%)</td></tr>
+          <tr><th scope="row">Trend</th><td>The share of overfished stocks has risen by about 1% a year</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Source: <a href="https://www.fao.org/newsroom/detail/fao-releases-the-most-detailed-global-assessment-of-marine-fish-stocks-to-date/en">FAO, Review of the state of world marine fishery resources, 2025</a>.</p>
+      <p>Demand keeps rising. The FAO's <cite>State of World Fisheries and Aquaculture 2024</cite> reported total fisheries and aquaculture production of 223.2 million tonnes in 2022, and for the first time aquaculture (fish farming) produced more aquatic animals than wild capture: 94.4 million tonnes, or 51% (<a href="https://doi.org/10.4060/cd0683en">FAO SOFIA 2024</a>).</p>
+
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="{{ sf.kindle | amazon }}" rel="nofollow noopener"><cite>{{ sf.title }}</cite></a> by {{ site.author }} explains how fish stocks are assessed and managed. For the wider picture, see <a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a>.</p>
+      </aside>
+
+      <h2>Bycatch: the animals caught by accident</h2>
+      <p>Fishing also catches animals nobody is targeting. For some species this is the main threat:</p>
+      <ul>
+        <li><strong>Sharks and rays.</strong> A 2021 global reassessment of 1,199 species of sharks, rays and chimaeras found 391 (32.6%) threatened with extinction. Overfishing was a threat to every one of them, and the sole threat for 67.3% (<a href="https://doi.org/10.1016/j.cub.2021.08.062">Dulvy and others, <cite>Current Biology</cite>, 2021</a>).</li>
+        <li><strong>The vaquita.</strong> The world's most endangered porpoise has been driven to the edge of extinction by entanglement in gillnets in Mexico's Upper Gulf of California. See <a href="/conservation/endangered-marine-animals/">endangered marine animals</a>.</li>
+        <li><strong>The North Atlantic right whale.</strong> Researchers logged 16 entanglements in fishing gear and 8 vessel strikes affecting right whales in 2024 (<a href="https://www.wbur.org/news/2025/10/21/right-whale-population-2024-increase-threats-entanglements">WBUR, reporting New England Aquarium data</a>).</li>
+      </ul>
+
+      <h2>Fisheries that recovered</h2>
+      <p>In the United States, NOAA Fisheries tracks 522 stocks and stock complexes. Its 2025 report found the overfishing list at an all-time low of 15 stocks, the overfished list unchanged at 42, and 52 stocks rebuilt since 2000 (<a href="https://www.fisheries.noaa.gov/national/sustainable-fisheries/status-stocks-2025">NOAA Fisheries, Status of Stocks 2025</a>).</p>
+      <p>The main management tools are catch limits set from stock assessments, enforcement against illegal fishing, changes to gear that reduce bycatch, and <a href="/conservation/">marine protected areas</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      {% include "page-tools.njk" %}
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    {% include "cons-side.njk" %}
+  </div>
+</article>

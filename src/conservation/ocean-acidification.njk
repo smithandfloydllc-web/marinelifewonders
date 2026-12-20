@@ -1,0 +1,76 @@
+---
+layout: base.njk
+kind: article
+title: "Ocean Acidification: What It Is, Why It Happens and What It Does"
+metaTitle: "Ocean Acidification Explained: Causes and Effects | Marine Life Wonders"
+description: "Ocean acidification is the drop in seawater pH caused by carbon dioxide the ocean absorbs. The chemistry in four steps, how much pH has changed, and what it means for shells, corals and crabs."
+aboutName: "Ocean acidification"
+aboutWiki: "https://en.wikipedia.org/wiki/Ocean_acidification"
+faq:
+  - ["What is ocean acidification?", "A long-term drop in the pH of seawater, caused mainly by carbon dioxide the ocean absorbs from the atmosphere. The dissolved CO2 forms carbonic acid, which releases hydrogen ions that make the water more acidic."]
+  - ["How much has ocean pH changed?", "Surface ocean pH has fallen by about 0.1 units since the industrial revolution, from about 8.2 to about 8.1. Because the pH scale is logarithmic, that is roughly a 26–30% increase in acidity, according to NOAA."]
+  - ["Is the ocean becoming acidic?", "Not literally. At about pH 8.1 seawater is still basic (above 7). Acidification means the ocean is moving toward the acidic end of the scale, not that it has become an acid."]
+  - ["Which animals are affected by ocean acidification?", "Animals that build shells or skeletons from calcium carbonate are most at risk, including oysters, clams, sea urchins, corals, pteropods (sea butterflies) and calcareous plankton. NOAA-funded research has also found effects on the shells and sensory organs of young Dungeness crabs."]
+permalink: /conservation/ocean-acidification/
+---
+{% set b = books | bookBySlug("marine-conservation") %}
+<article class="wrap">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/conservation/">Marine conservation</a> › Ocean acidification</nav>
+  <p class="eyebrow eyebrow--dark">Marine conservation</p>
+  <h1>Ocean acidification</h1>
+  <p class="lead">Ocean acidification is the gradual drop in the pH of seawater caused by carbon dioxide (CO2) that the ocean absorbs from the air. The ocean takes up about 30% of the CO2 people release, and as it does, its surface water has become roughly 26–30% more acidic since the industrial revolution. That makes it harder for many animals to build shells and skeletons.</p>
+  </header>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>The chemistry in four steps</h2>
+      <ol class="steps">
+        <li><strong>CO2 dissolves.</strong> Carbon dioxide from the atmosphere dissolves into surface seawater. As CO2 in the air rises, CO2 in the ocean rises with it.</li>
+        <li><strong>Carbonic acid forms.</strong> Water and CO2 combine to form carbonic acid (H2CO3), a weak acid.</li>
+        <li><strong>Hydrogen ions are released.</strong> Carbonic acid breaks apart into hydrogen ions (H+) and bicarbonate ions (HCO3−). More hydrogen ions means lower pH: the water is more acidic.</li>
+        <li><strong>Carbonate becomes scarcer.</strong> Some of those hydrogen ions react with carbonate ions (CO3²−) to form more bicarbonate. Carbonate ions are a building block of calcium carbonate, the mineral in shells and coral skeletons, so less is left for animals to use.</li>
+      </ol>
+      <p class="source-note">Sources: <a href="https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification">NOAA Education</a>; <a href="https://oceanacidification.noaa.gov/what-is-ocean-acidification/">NOAA Ocean Acidification Program</a>.</p>
+
+      <h2>How much the ocean has changed</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Share of human CO2 emissions the ocean absorbs</th><td>About 30%</td></tr>
+          <tr><th scope="row">Drop in surface pH since the industrial revolution</th><td>About 0.1 units (to about 8.1 today)</td></tr>
+          <tr><th scope="row">Increase in acidity</th><td>About 30% (NOAA Education); about 26% over the past 250 years (NOAA Ocean Acidification Program)</td></tr>
+          <tr><th scope="row">Possible pH by 2100</th><td>About 7.8 (NOAA projection)</td></tr>
+          <tr><th scope="row">Last time ocean pH was this low</th><td>The middle Miocene, 14–17 million years ago</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Sources: <a href="https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification">NOAA Education</a>; <a href="https://oceanacidification.noaa.gov/OurChangingOcean.aspx">NOAA Ocean Acidification Program</a>. The pH scale is logarithmic, which is why a 0.1 drop is a large change in acidity. At about 8.1, seawater is still basic, not acidic; "acidification" describes the direction of change.</p>
+
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} explains acidification alongside warming, pollution and overfishing.</p>
+      </aside>
+
+      <h2>What it does to ocean life</h2>
+      <p>NOAA lists the animals most at risk as those that build shells and other structures from calcium carbonate: oysters, clams, sea urchins, shallow-water and deep-sea corals, and calcareous plankton (<a href="https://oceanservice.noaa.gov/facts/acidification.html">NOAA Ocean Service</a>).</p>
+      <ul>
+        <li><strong>Pteropods.</strong> These tiny swimming snails are sometimes called sea butterflies. In NOAA laboratory images, a pteropod shell placed in seawater with the pH and carbonate levels projected for 2100 slowly dissolved over 45 days (<a href="https://pmel.noaa.gov/co2/story/What+is+Ocean+Acidification%3F">NOAA PMEL</a>).</li>
+        <li><strong>Corals.</strong> Researchers have reported that acidification could compromise fertilization, larval settlement and survival in elkhorn coral, a Critically Endangered Caribbean species (<a href="https://pmel.noaa.gov/co2/story/What+is+Ocean+Acidification%3F">NOAA PMEL</a>). The IUCN lists future acidification among the threats to the deep-water white coral, assessed as Vulnerable (<a href="https://iucn.org/press-release/202411/over-40-coral-species-face-extinction-iucn-red-list">IUCN</a>).</li>
+        <li><strong>Crabs.</strong> A NOAA-funded study found that acidification is affecting the shells and sensory organs of young Dungeness crabs (<a href="https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification">NOAA Education</a>).</li>
+      </ul>
+
+      <h2>What can be done</h2>
+      <p>Because acidification is driven by carbon dioxide the ocean absorbs from the air, slowing it depends on reducing CO2 emissions. Scientists track it by measuring pH, total alkalinity and other carbon parameters in seawater (<a href="https://oceanacidification.noaa.gov/what-is-ocean-acidification/">NOAA Ocean Acidification Program</a>).</p>
+      <p>See also: <a href="/conservation/ocean-pollution/">ocean pollution</a> and <a href="/conservation/endangered-marine-animals/">endangered marine animals</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      {% include "page-tools.njk" %}
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    {% include "cons-side.njk" %}
+  </div>
+</article>
