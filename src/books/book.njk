@@ -19,7 +19,7 @@ eleventyComputed:
   <div class="book-hero">
     {% include "cover.njk" %}
     <div>
-      {% if b.series %}<p class="eyebrow">{{ site.series }}</p>{% endif %}
+      {% if b.series %}<p class="eyebrow eyebrow--dark">{{ site.series }}</p>{% endif %}
       <h1>{{ b.title }}</h1>
       <p class="subtitle">{{ b.subtitle }}</p>
       <p class="byline">By <a href="/lucas-s-smith/">{{ site.author }}</a> · Published by {{ site.publisher }}</p>

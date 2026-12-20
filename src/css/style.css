@@ -1,9 +1,20 @@
+/* Self-hosted fonts (SIL Open Font License; see /fonts/). */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/fraunces-latin.woff2) format('woff2-variations'); unicode-range: ; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/fraunces-latin-ext.woff2) format('woff2-variations'); unicode-range: ; }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/source-sans-3-latin-400.woff2) format('woff2'); unicode-range: ; }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/source-sans-3-latin-ext-400.woff2) format('woff2'); unicode-range: ; }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/source-sans-3-latin-600.woff2) format('woff2'); unicode-range: ; }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/source-sans-3-latin-ext-600.woff2) format('woff2'); unicode-range: ; }
+/* Metric-matched fallbacks so text does not jump when the web fonts arrive. */
+@font-face { font-family: 'Fraunces Fallback'; src: local('Georgia'), local('Gelasio'), local('Times New Roman'); size-adjust: 89.1%; ascent-override: 109.7%; descent-override: 28.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Source Sans 3 Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); size-adjust: 92.2%; ascent-override: 111%; descent-override: 43.4%; line-gap-override: 0%; }
+
 /* Marine Life Wonders: a digital natural history guide. Palette runs from the surface (pearl, sea foam) to the abyss (abyssal navy). */
 :root {
   --abyss: #071D2B;
   --deep: #103B50;
   --navy: #103B50;
-  --sea: #167D8D;
+  --sea: #137382;
   --glass: #83C5BE;
   --foam: #E7F3F2;
   --pearl: #F8FAFA;
@@ -15,8 +26,8 @@
   --line: #d9e4e6;
   --paper: #F8FAFA;
   --radius: 12px;
-  --serif: "Fraunces", Georgia, serif;
-  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Fraunces", "Fraunces Fallback", Georgia, serif;
+  --sans: "Source Sans 3", "Source Sans 3 Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
@@ -379,7 +390,7 @@ em, cite { font-style: italic; }
 }
 
 /* Page header band: a full-width strip of deep water behind the breadcrumb, title and lead. */
-.page-head { border-image: linear-gradient(180deg, var(--deep), var(--abyss)) fill 0 / 0 / 0 100vw; padding: 1.1rem 0 2.2rem; margin-bottom: 2.2rem; color: #dceaec; }
+.page-head { background-color: var(--abyss); border-image: linear-gradient(180deg, var(--deep), var(--abyss)) fill 0 / 0 / 0 100vw; padding: 1.1rem 0 2.2rem; margin-bottom: 2.2rem; color: #dceaec; }
 .page-head .crumbs { margin: 0 0 1.6rem; color: #a9c3c8; }
 .page-head .crumbs a { color: #cfe2e4; text-decoration-color: rgba(207,226,228,.4); }
 .page-head .crumbs a:hover { color: #fff; }
