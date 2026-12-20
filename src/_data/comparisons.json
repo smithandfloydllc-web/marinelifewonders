@@ -272,8 +272,8 @@
    ],
    [
     "How big",
-    "More than 242,000 documented species, with many more undescribed",
-    "A branch of marine science, closely linked to oceanography"
+    "About 242,000 described species; estimates of the total range up to 2.2 million",
+    "A branch of the ocean sciences, overlapping with oceanography"
    ],
    [
     "Who works with it",
@@ -285,13 +285,13 @@
    {
     "h": "Marine life: the subject",
     "p": [
-     "Marine life means all the plants, animals and other organisms that live in the salt water of seas and oceans. Scientists have documented more than 242,000 marine species, and perhaps two million more have yet to be described (<a href=\"https://en.wikipedia.org/wiki/Marine_life\">Wikipedia, Marine life</a>). Browse the species on this site in our <a href=\"/marine-life-a-z/\">Marine life A–Z</a>."
+     "Marine life means all the plants, animals and other organisms that live in the salt water of seas and oceans. Scientists have described about 242,000 marine species, and estimates of the total range from 300,000 to 2.2 million (<a href=\"https://www.marinespecies.org/introduced/wiki/Number_of_marine_species\">World Register of Marine Species</a>). Browse the species on this site in our <a href=\"/marine-life-a-z/\">Marine life A–Z</a>."
     ]
    },
    {
     "h": "Marine biology: the science",
     "p": [
-     "Marine biology is the scientific study of the organisms that inhabit the sea. It groups living things by where they live rather than what they are, and it is closely linked to oceanography, the study of the ocean's physics, chemistry and geology (<a href=\"https://en.wikipedia.org/wiki/Marine_biology\">Wikipedia, Marine biology</a>). Read our introduction: <a href=\"/marine-biology/\">marine biology, explained</a>."
+     "Marine biologists study the ocean's plants, animals and ecosystems (<a href=\"https://oceanservice.noaa.gov/education/tutorial_nautical_charts/nautical_charts05_difference.html\">NOAA</a>). Oceanography is the broader science of the ocean, which also covers its circulation, seafloor geology and chemistry (<a href=\"https://oceanservice.noaa.gov/facts/oceanographer.html\">NOAA Ocean Service</a>). Read our introduction: <a href=\"/marine-biology/\">marine biology, explained</a>."
     ]
    },
    {
@@ -312,17 +312,21 @@
    ],
    [
     "Is marine biology part of oceanography?",
-    "They overlap. Oceanography studies the ocean itself, marine biology studies the life in it, and the two meet in biological oceanography."
+    "They overlap. Oceanography studies the whole ocean, including its physics, chemistry and geology; marine biology focuses on the life in it. The two meet in biological oceanography."
    ]
   ],
   "sources": [
    [
-    "Wikipedia: Marine life",
-    "https://en.wikipedia.org/wiki/Marine_life"
+    "World Register of Marine Species: Number of marine species",
+    "https://www.marinespecies.org/introduced/wiki/Number_of_marine_species"
    ],
    [
-    "Wikipedia: Marine biology",
-    "https://en.wikipedia.org/wiki/Marine_biology"
+    "NOAA: Biological oceanographers and marine biologists",
+    "https://oceanservice.noaa.gov/education/tutorial_nautical_charts/nautical_charts05_difference.html"
+   ],
+   [
+    "NOAA Ocean Service: What does an oceanographer do?",
+    "https://oceanservice.noaa.gov/facts/oceanographer.html"
    ]
   ]
  }

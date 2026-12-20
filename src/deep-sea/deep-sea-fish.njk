@@ -45,7 +45,7 @@ permalink: /deep-sea/deep-sea-fish/
       {% for f in deepSea.fish %}
       <section class="creature" id="{{ f.id }}">
         <h3>{{ loop.index }}. {{ f.name }} <em class="creature-sci">{{ f.sci }}</em></h3>
-        <p>{{ f.text | safe }} <span class="creature-src">Source: <a href="{{ f.src[1] }}">{{ f.src[0] }}</a></span></p>
+        <p>{{ f.text | safe }} <span class="creature-src">Source{% if f.src2 %}s{% endif %}: <a href="{{ f.src[1] }}">{{ f.src[0] }}</a>{% if f.src2 %}; <a href="{{ f.src2[1] }}">{{ f.src2[0] }}</a>{% endif %}</span></p>
       </section>
       {% endfor %}
 

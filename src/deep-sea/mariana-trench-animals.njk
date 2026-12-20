@@ -3,14 +3,14 @@ layout: base.njk
 kind: article
 title: "Mariana Trench Animals: What Lives in the Deepest Trench"
 metaTitle: "Mariana Trench Animals: What Lives at the Bottom? | Marine Life Wonders"
-description: "What lives in the Mariana Trench? The Mariana snailfish, supergiant amphipods, giant single-celled xenophyophores, foraminifera, sea cucumbers and thousands of microbes, with sources."
+description: "What lives in the Mariana Trench? The Mariana snailfish, scavenging amphipods, giant single-celled xenophyophores, foraminifera and thousands of microbes, with the original research for each."
 aboutName: "Mariana Trench"
 aboutWiki: "https://en.wikipedia.org/wiki/Mariana_Trench"
 faq:
-  - ["What animals live in the Mariana Trench?", "The Mariana snailfish, amphipods (including supergiant amphipods), sea cucumbers, worms and shrimp, plus single-celled xenophyophores and foraminifera and many microbes."]
-  - ["What is the deepest animal in the Mariana Trench?", "Single-celled foraminifera and small animals such as amphipods and sea cucumbers have been found at the bottom of the Challenger Deep, nearly 11,000 meters down. The deepest fish there, the Mariana snailfish, lives down to about 8,000 meters."]
-  - ["Is there plastic in the Mariana Trench?", "Yes. A 2019 study found synthetic material in the stomachs of every amphipod sampled, and explorers have reported a plastic bag and candy wrappers on the bottom."]
-  - ["How was the Mariana Trench formed?", "It forms where the Pacific plate dives beneath the Mariana plate in a process called subduction."]
+  - ["What animals live in the Mariana Trench?", "The Mariana snailfish and scavenging amphipods, plus giant single-celled xenophyophores, foraminifera and thousands of species of microbes."]
+  - ["What is the deepest animal in the Mariana Trench?", "Scavenging amphipods have been collected from more than 10,000 meters down, and single-celled foraminifera live in the mud of the Challenger Deep itself. The deepest fish there, the Mariana snailfish, lives down to about 8,000 meters."]
+  - ["Is there plastic in the Mariana Trench?", "Yes. A 2019 study found microplastics or synthetic fibers in every amphipod examined from the trench, and a plastic bag filmed at 10,898 meters in 1998 is the deepest plastic debris on record."]
+  - ["How was the Mariana Trench formed?", "By subduction: the Pacific Plate is diving beneath the Philippine Sea Plate and down into Earth's mantle."]
 permalink: /deep-sea/mariana-trench-animals/
 ---
 {% set b = books | bookBySlug("deep-sea-exploration") %}
@@ -18,7 +18,7 @@ permalink: /deep-sea/mariana-trench-animals/
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Mariana Trench animals</nav>
   <p class="eyebrow eyebrow--dark">The deepest trench</p>
   <h1>Mariana Trench animals</h1>
-  <p class="lead">The Mariana Trench is a 2,550-kilometer (1,580-mile) gash in the western Pacific seafloor, about 200 kilometers east of the Mariana Islands, and its deepest point, the <a href="/deep-sea/challenger-deep/">Challenger Deep</a>, is the deepest place in the ocean. Despite crushing pressure, total darkness and near-freezing water, it is home to fish, crustaceans, sea cucumbers, giant single cells and thousands of microbes (<a href="https://en.wikipedia.org/wiki/Mariana_Trench">Wikipedia, Mariana Trench</a>).</p>
+  <p class="lead">The Mariana Trench is a crescent-shaped scar in the western Pacific seafloor, east of the Philippines, about 2,550 kilometers (1,580 miles) long and 69 kilometers (43 miles) wide on average (<a href="https://www.ncei.noaa.gov/node/239">NOAA NCEI</a>). Its deepest point, the <a href="/deep-sea/challenger-deep/">Challenger Deep</a>, is the deepest place in the ocean. Despite crushing pressure, total darkness and near-freezing water, it is home to fish, crustaceans, giant single cells and thousands of microbes.</p>
   <div class="species-grid">
     <div class="species-main">
       <h2>What lives in the Mariana Trench</h2>
@@ -34,7 +34,7 @@ permalink: /deep-sea/mariana-trench-animals/
       {% for t in deepSea.trench %}
       <section class="creature" id="{{ t.id }}">
         <h3>{{ loop.index }}. {{ t.name }} <em class="creature-sci">{{ t.sci }}</em></h3>
-        <p>{{ t.text | safe }} <span class="creature-src">Source: <a href="{{ t.src[1] }}">{{ t.src[0] }}</a></span></p>
+        <p>{{ t.text | safe }} <span class="creature-src">Source{% if t.src2 %}s{% endif %}: <a href="{{ t.src[1] }}">{{ t.src[0] }}</a>{% if t.src2 %}; <a href="{{ t.src2[1] }}">{{ t.src2[0] }}</a>{% endif %}</span></p>
       </section>
       {% if loop.first %}
       <aside class="go-deeper">
@@ -45,10 +45,10 @@ permalink: /deep-sea/mariana-trench-animals/
       {% endfor %}
 
       <h2>How the trench formed</h2>
-      <p>The Mariana Trench sits where the Pacific plate, carrying some of the oldest ocean crust on Earth (up to 170 million years old), dives beneath the Mariana plate. Water released from the sinking plate helps melt rock in the mantle above it, which feeds the volcanoes of the Mariana Islands. The trench is about 69 kilometers (43 miles) wide (<a href="https://en.wikipedia.org/wiki/Mariana_Trench">Wikipedia</a>).</p>
+      <p>The trench marks a subduction zone, where one of Earth's tectonic plates dives beneath another. Here the Pacific Plate is sinking beneath the Philippine Sea Plate and down into the mantle (<a href="https://oceanexplorer.noaa.gov/okeanos/explorations/ex1605/background/geology/welcome.html">NOAA Ocean Exploration</a>; <a href="https://www.ncei.noaa.gov/node/239">NOAA NCEI</a>).</p>
 
       <h2>Is the trench protected?</h2>
-      <p>Partly. In 2009 the United States created the Mariana Trench Marine National Monument from the parts of the trench in US waters, covering 246,610 square kilometers (95,216 square miles). The Challenger Deep itself is not included: it lies in the waters of the Federated States of Micronesia (<a href="https://en.wikipedia.org/wiki/Mariana_Trench">Wikipedia</a>).</p>
+      <p>Much of it is. In January 2009 the United States established the Mariana Trench Marine National Monument, about 95,216 square miles (246,608 square kilometers) of submerged lands and waters in the Mariana Archipelago, managed jointly by NOAA, the US Fish and Wildlife Service and the government of the Commonwealth of the Northern Mariana Islands (<a href="https://www.fisheries.noaa.gov/pacific-islands/habitat-conservation/mariana-trench-marine-national-monument">NOAA Fisheries</a>).</p>
 
       <h2>Frequently asked questions</h2>
       <dl class="faq">

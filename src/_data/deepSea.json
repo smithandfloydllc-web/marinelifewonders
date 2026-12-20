@@ -230,13 +230,17 @@
    "id": "snailfish",
    "name": "Hadal snailfish",
    "sci": "Genus Pseudoliparis",
-   "size": "Up to about 29 cm (Mariana snailfish)",
+   "size": "About 23 cm (Mariana snailfish)",
    "depth": "Trenches; filmed at 8,336 m",
    "trait": "The deepest fish known",
    "text": "Snailfish hold the records for the deepest fish ever filmed (8,336 meters, Izu-Ogasawara Trench, 2022) and caught (8,022 meters, Japan Trench). See <a href=\"/deep-sea/mariana-trench-animals/#mariana-snailfish\">the Mariana snailfish</a> for how they survive.",
    "src": [
     "University of Western Australia",
     "https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish"
+   ],
+   "src2": [
+    "FishBase, Mariana snailfish",
+    "https://fishbase.se/summary/68464"
    ]
   }
  ],
@@ -245,66 +249,67 @@
    "id": "mariana-snailfish",
    "name": "Mariana snailfish",
    "sci": "Pseudoliparis swirei",
-   "depth": "6,198–8,076 m",
-   "text": "Described by scientists in 2017, the Mariana snailfish is a pale, tadpole-shaped fish with see-through, unpigmented skin, up to about 29 cm (11 inches) long. It feeds on tiny crustaceans and appears to be the top predator along parts of the trench, where few larger hunters can follow. Its bones, including its skull, are only partly hardened, and its proteins and cell membranes keep working under crushing pressure.",
+   "depth": "About 6,900–8,000 m",
+   "text": "Formally described in 2017 from 37 fish caught in the trench between about 6,900 and 8,000 meters, the Mariana snailfish is the deepest fish ever collected from the seafloor. Like other deep snailfish it is small, translucent and scaleless, and it sucks up tiny crustaceans and shrimp. One of its discoverers calls it the top predator at those depths, with plenty of invertebrate prey; the fish caught looked well fed. It is named for Herbert Swire, an officer on the HMS <em>Challenger</em> expedition that first found the trench.",
    "src": [
-    "Wikipedia, Mariana snailfish",
-    "https://en.wikipedia.org/wiki/Mariana_snailfish"
+    "University of Washington",
+    "https://www.washington.edu/news/2017/11/28/theres-a-deeper-fish-in-the-sea/"
+   ],
+   "src2": [
+    "Gerringer and others, Zootaxa, 2017",
+    "https://doi.org/10.11646/zootaxa.4358.1.7"
    ]
   },
   {
    "id": "amphipods",
    "name": "Amphipods",
    "sci": "Order Amphipoda",
-   "depth": "Down to the trench floor",
-   "text": "These small crustaceans live all the way down the trench, and a 2014 expedition filmed \"supergiant\" amphipods, an example of deep-sea gigantism. Amphipods also show how far pollution reaches: in 2016 researchers found extremely high levels of PCBs, chemicals banned in the 1970s, in crustacean scavengers from 7,841 to 10,250 meters, and a 2019 study found synthetic fibers or plastic in the stomach of every amphipod it sampled.",
+   "depth": "To more than 10,000 m",
+   "text": "Scavenging amphipods, small shrimp-like crustaceans, live all the way down the trench, and they show how far human pollution reaches. In 2017 scientists reported extraordinary levels of persistent pollutants, including PCBs banned since the 1970s, in amphipods from more than 10,000 meters down in the Mariana and Kermadec trenches. In 2019 the same team found microplastics or synthetic fibers in every amphipod they examined from the Mariana Trench.",
    "src": [
-    "Wikipedia, Mariana Trench",
-    "https://en.wikipedia.org/wiki/Mariana_Trench"
+    "Jamieson and others, Nature Ecology & Evolution, 2017",
+    "https://www.nature.com/articles/s41559-016-0051"
+   ],
+   "src2": [
+    "Jamieson and others, Royal Society Open Science, 2019",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6408374/"
    ]
   },
   {
    "id": "xenophyophores",
    "name": "Xenophyophores",
-   "sci": "Giant foraminiferans",
-   "depth": "Trench floor",
-   "text": "Xenophyophores are single-celled organisms that can grow larger than 10 centimeters (4 inches), giants among single cells. Drop cameras recorded them in the Mariana Trench in 2011.",
+   "sci": "Giant single-celled foraminiferans",
+   "depth": "Filmed to 10,641 m",
+   "text": "Xenophyophores are among the largest single cells known, often more than 10 centimeters (4 inches) across. In July 2011, free-falling camera landers deployed by Scripps Institution of Oceanography filmed them at up to 10,641 meters in the Sirena Deep of the Mariana Trench, the deepest they had ever been seen.",
    "src": [
-    "Wikipedia, Mariana Trench",
-    "https://en.wikipedia.org/wiki/Mariana_Trench"
+    "Scripps Institution of Oceanography",
+    "https://scripps.ucsd.edu/news/scientists-id-giant-amoebas-extreme-deep"
    ]
   },
   {
    "id": "foraminifera",
    "name": "Foraminifera",
    "sci": "Single-celled shelled protists",
-   "depth": "To the bottom of the Challenger Deep",
-   "text": "These single-celled organisms live even at the deepest point on Earth: foraminifera were collected from the Challenger Deep in 2005.",
+   "depth": "The floor of the Challenger Deep",
+   "text": "Japanese scientists using the robot vehicle <em>Kaikō</em> found foraminifera living in abundance in mud from the Challenger Deep. The community is dominated by species with simple, mostly organic shells, which seem to be characteristic of the very deepest parts of the ocean.",
    "src": [
-    "NOAA, Layers of the Ocean",
-    "https://noaa.gov/jetstream/ocean/layers-of-ocean"
-   ]
-  },
-  {
-   "id": "sea-cucumbers",
-   "name": "Sea cucumbers",
-   "sci": "Class Holothuroidea",
-   "depth": "Down to the Challenger Deep",
-   "text": "Sea cucumbers are among the animals seen at the bottom of the Challenger Deep. Biologists now think the \"flatfish\" reported by the first crewed dive in 1960 may actually have been a sea cucumber. Deep-sea sea cucumbers have no lungs or gas-filled spaces for the pressure to crush, and they feed by eating seafloor mud.",
-   "src": [
-    "Wikipedia, Challenger Deep",
-    "https://en.wikipedia.org/wiki/Challenger_Deep"
+    "Todo and others, Science, 2005",
+    "https://doi.org/10.1126/science.1105407"
    ]
   },
   {
    "id": "microbes",
    "name": "Microbes",
-   "sci": "Bacteria and fungi",
-   "depth": "Trench sediments",
-   "text": "Mud brought up from the trench by the Japanese robot Kaikō in 1996 contained bacteria and fungi. In 2025, three studies in the journal <cite>Cell</cite> reported more than 7,000 microbial species from the hadal zone, 89% of them new to science.",
+   "sci": "Bacteria and archaea",
+   "depth": "Hadal sediments, 6–11 km",
+   "text": "In 2025, a team that made 33 dives with the Chinese submersible <em>Fendouzhe</em> reported 7,564 species of microbes from sediments 6 to 11 kilometers deep in the Mariana Trench and nearby, 89.4% of them never reported before.",
    "src": [
-    "Wikipedia, Mariana Trench",
-    "https://en.wikipedia.org/wiki/Mariana_Trench"
+    "Xiao and others, Cell, 2025",
+    "https://pubmed.ncbi.nlm.nih.gov/40054447/"
+   ],
+   "src2": [
+    "Shanghai Jiao Tong University",
+    "https://global.sjtu.edu.cn/en/news-events/news/1955"
    ]
   }
  ]
