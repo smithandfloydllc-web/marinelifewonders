@@ -1,0 +1,33 @@
+---
+layout: base.njk
+kind: page
+title: "Accessibility"
+description: "How Marine Life Wonders is built to be usable by everyone, the standard it aims for, and how to report a barrier."
+permalink: /accessibility/
+---
+<div class="wrap prose">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Accessibility</nav>
+  <h1>Accessibility</h1>
+  <p class="lead">We want everyone to be able to use Marine Life Wonders, and we aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.</p>
+  </header>
+
+  <h2>What we have done</h2>
+  <ul>
+    <li>Pages use real headings, lists and tables, so screen readers can navigate them.</li>
+    <li>Text and background colors are checked for contrast on every page.</li>
+    <li>Every interactive tool has the same information in a plain table or list on the same page, so it works without JavaScript.</li>
+    <li>The menu, the quizzes and the interactive tools can be used with a keyboard alone, and the item in focus is always outlined.</li>
+    <li>Right and wrong quiz answers are marked with a tick or a cross and a written answer, not by color alone.</li>
+    <li>Results from the quizzes and tools are announced to screen readers as they appear.</li>
+    <li>We test pages with automated accessibility checks, by hand with a keyboard, and with the NVDA screen reader in Chrome on Windows.</li>
+  </ul>
+
+  <h2>Known limits</h2>
+  <p>Our checks do not catch everything. We have tested with one screen reader (NVDA) and not yet with others such as JAWS or VoiceOver, and the site has not had a full manual audit.</p>
+
+  <h2>Tell us about a barrier</h2>
+  <p>If something on the site is hard to use, email <a href="mailto:hello@marinelifewonders.com">hello@marinelifewonders.com</a> with the page address and what went wrong. We aim to reply within five business days and to fix the problem or give you the information another way.</p>
+
+  <p class="updated">Effective: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
+</div>

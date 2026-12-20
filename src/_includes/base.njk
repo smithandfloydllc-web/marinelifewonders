@@ -58,6 +58,7 @@
 <main id="main" data-pagefind-body>
 {{ content | safe }}
 </main>
+<p class="sr-only" role="status" id="sr-status"></p>
 <footer class="site-footer">
   <svg class="footer-contours" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 120 C150 90 300 140 450 110 S750 70 900 100 1100 130 1200 95" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -102,6 +103,9 @@
         <li><a href="/editorial-standards/">Editorial standards</a></li>
         <li><a href="/editorial-standards/#corrections">Corrections</a></li>
         <li><a href="mailto:hello@marinelifewonders.com">Contact</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms of use</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
       </ul>
     </div>
   </div>
@@ -129,6 +133,7 @@
     var text = t.parentNode.querySelector('.cite-text').textContent.trim();
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
       t.textContent = 'Copied'; setTimeout(function () { t.textContent = 'Copy'; }, 2000);
+      var st = document.getElementById('sr-status'); if (st) st.textContent = 'Citation copied.';
     }, function () {
       var r = document.createRange(); r.selectNodeContents(t.parentNode.querySelector('.cite-text'));
       var s = getSelection(); s.removeAllRanges(); s.addRange(r);

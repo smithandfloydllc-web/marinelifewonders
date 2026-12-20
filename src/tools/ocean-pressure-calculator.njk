@@ -35,7 +35,7 @@ permalink: /tools/ocean-pressure-calculator/
         <label><input type="radio" name="cunit" value="ft"> Feet</label>
       </div>
     </form>
-    <div class="calc-out" aria-live="polite">
+    <div class="calc-out" aria-live="polite" aria-atomic="true">
       <p class="calc-big"><span id="calc-atm"></span> <span class="calc-unit">atmospheres</span></p>
       <p class="calc-times" id="calc-times"></p>
       <dl class="readout-list">
@@ -45,6 +45,7 @@ permalink: /tools/ocean-pressure-calculator/
       </dl>
       <p class="readout-note" id="calc-note"></p>
     </div>
+    <p class="source-note">This calculator uses a standard approximation for seawater. It is for learning, not for planning dives.</p>
   </div>
   <noscript><p>The calculator needs JavaScript. The table below gives the pressure at key depths.</p></noscript>
 

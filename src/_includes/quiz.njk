@@ -9,16 +9,17 @@
       <div class="quiz-options" role="group" aria-labelledby="quiz-q{{ loop.index }}">
         {% for o in item.options %}<button type="button" class="quiz-option" data-i="{{ loop.index0 }}">{{ o }}</button>{% endfor %}
       </div>
-      <p class="quiz-why" aria-live="polite"><strong class="quiz-verdict">Answer: {{ item.options[item.answer] }}.</strong> {{ item.why }}</p>
+      <p class="quiz-why"><strong class="quiz-verdict">Answer: {{ item.options[item.answer] }}.</strong> {{ item.why }}</p>
     </li>
     {% endfor %}
   </ol>
-  <p class="quiz-score" aria-live="polite" hidden></p>
+  <p class="quiz-score" hidden></p>
+  <p class="sr-only" role="status" data-quiz-live></p>
 </section>
 <script>
 (function () {
   document.querySelectorAll('[data-quiz]').forEach(function (quiz) {
-    var items = quiz.querySelectorAll('.quiz-item'), score = quiz.querySelector('.quiz-score'), right = 0, done = 0;
+    var items = quiz.querySelectorAll('.quiz-item'), score = quiz.querySelector('.quiz-score'), live = quiz.querySelector('[data-quiz-live]'), right = 0, done = 0;
     items.forEach(function (item) {
       var answer = Number(item.dataset.answer), buttons = item.querySelectorAll('.quiz-option');
       buttons.forEach(function (b) {
@@ -29,10 +30,12 @@
           b.classList.add(ok ? 'is-right' : 'is-wrong');
           b.setAttribute('aria-pressed', 'true');
           buttons[answer].classList.add('is-right');
-          buttons.forEach(function (o) { o.disabled = true; });
+          buttons.forEach(function (o) { o.setAttribute('aria-disabled', 'true'); });
           item.querySelector('.quiz-verdict').textContent = ok ? 'Correct.' : 'Not quite. The answer is ' + buttons[answer].textContent + '.';
           done++; if (ok) right++;
-          if (done === items.length) { score.hidden = false; score.textContent = 'You got ' + right + ' of ' + items.length + '.'; }
+          var said = item.querySelector('.quiz-why').textContent;
+          if (done === items.length) { score.hidden = false; score.textContent = 'You got ' + right + ' of ' + items.length + '.'; said += ' ' + score.textContent; }
+          live.textContent = said;
         });
       });
     });

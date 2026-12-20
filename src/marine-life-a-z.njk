@@ -66,7 +66,7 @@ permalink: /marine-life-a-z/
     <label>Sort <select id="finder-sort"><option value="name">A to Z</option><option value="big">Largest first</option><option value="small">Smallest first</option></select></label>
   </form>
   <div class="table-scroll">
-  <table class="facts finder" id="finder">
+  <table class="facts finder" id="finder-table">
     <thead><tr><th scope="col">Animal</th><th scope="col">Type</th><th scope="col">Max length</th><th scope="col">IUCN status</th></tr></thead>
     <tbody>
       {% for s in animals %}<tr data-name="{{ (s.name + ' ' + s.sci) | lower }}" data-type="{{ s.type }}" data-status="{{ s.status }}" data-ft="{{ s.maxFt }}"><th scope="row"><a href="{{ s.url }}">{{ s.name }}</a><br><em>{{ s.sci }}</em></th><td>{{ s.type }}<br><span class="finder-group">{{ s.group }}</span></td><td>{{ s.maxFt }} ft<br><span class="finder-group">{{ (s.maxFt * 0.3048) | num(1) }} m</span></td><td>{{ s.status }}</td></tr>
@@ -88,7 +88,7 @@ permalink: /marine-life-a-z/
 </div>
 <script>
 (function () {
-  var form = document.getElementById('finder-controls'), body = document.querySelector('#finder tbody');
+  var form = document.getElementById('finder-controls'), body = document.querySelector('#finder-table tbody');
   var rows = Array.prototype.slice.call(body.rows), count = document.getElementById('finder-count');
   var q = document.getElementById('finder-q'), type = document.getElementById('finder-type'), status = document.getElementById('finder-status'), sort = document.getElementById('finder-sort');
   form.hidden = false;

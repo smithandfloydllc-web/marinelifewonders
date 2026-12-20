@@ -82,7 +82,7 @@ permalink: /tools/ocean-depth-explorer/
   function zoneAt(d) { for (var i = zones.length - 1; i >= 0; i--) if (d >= zones[i].from) return zones[i]; return zones[0]; }
   function draw() {
     var W = Math.max(300, col.clientWidth || 420), bar = Math.min(150, W * 0.32), lx = bar + 26;
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Ocean depth to scale, from sea level to 10,935 meters">';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="group" aria-label="Ocean depth to scale, from sea level to 10,935 meters. Choose a landmark to jump to its depth.">';
     zones.forEach(function (z) { s += '<rect x="0" y="' + y(z.from) + '" width="' + bar + '" height="' + (y(Math.min(z.to, MAX)) - y(z.from)) + '" fill="' + z.fill + '"/>'; });
     s += '<rect x="0" y="0" width="' + bar + '" height="' + TOP + '" fill="#E7F3F2"/>';
     // spread labels so they don't overlap
@@ -98,7 +98,9 @@ permalink: /tools/ocean-depth-explorer/
     var dy = y(depth);
     s += '<line x1="0" x2="' + bar + '" y1="' + dy + '" y2="' + dy + '" stroke="#E58B76" stroke-width="3"/><circle cx="' + (bar / 2) + '" cy="' + dy + '" r="7" fill="#E58B76" stroke="#fff" stroke-width="2"/>';
     s += '</svg>';
+    var af = document.activeElement, fd = af && af.classList && af.classList.contains("dmark") ? af.getAttribute("data-d") : null;
     col.innerHTML = s;
+    if (fd !== null) { var nf = col.querySelector('.dmark[data-d="' + fd + '"]'); if (nf) nf.focus(); }
     col.querySelectorAll(".dmark").forEach(function (g) {
       function go() { stop(); set(+g.getAttribute("data-d")); }
       g.addEventListener("click", go); g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
@@ -109,7 +111,7 @@ permalink: /tools/ocean-depth-explorer/
       '<dt>Pressure</dt><dd>About ' + Math.round(atm).toLocaleString("en-US") + (Math.round(atm) === 1 ? ' atmosphere (' : ' atmospheres (') + Math.round(atm * 14.7).toLocaleString("en-US") + ' psi)</dd></dl>' +
       '<p class="readout-note"><strong>' + near.name + '.</strong> ' + near.note + (near.url ? ' <a href="' + near.url + '">Read more</a>' : '') + '</p>';
   }
-  function set(d) { depth = Math.max(0, Math.min(MAX, d)); range.value = depth; draw(); }
+  function set(d) { depth = Math.max(0, Math.min(MAX, d)); range.value = depth; range.setAttribute("aria-valuetext", Math.round(depth) + " meters"); draw(); }
   function stop() { if (timer) { clearInterval(timer); timer = null; btn.textContent = "Dive ▾"; } }
   range.addEventListener("input", function () { stop(); set(+range.value); });
   btn.addEventListener("click", function () {
