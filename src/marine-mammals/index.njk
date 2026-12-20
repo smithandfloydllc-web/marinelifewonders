@@ -1,0 +1,67 @@
+---
+layout: base.njk
+kind: pillar
+pageType: CollectionPage
+title: "Marine Mammals: Types, List and How They Live in the Sea"
+metaTitle: "Marine Mammals: Types, List and Facts | Marine Life Wonders"
+description: "Marine mammals are mammals that rely on the ocean to survive: whales, dolphins, porpoises, seals, sea lions, walruses, manatees, dugongs, sea otters and polar bears."
+aboutName: "Marine mammal"
+aboutWiki: "https://en.wikipedia.org/wiki/Marine_mammal"
+permalink: /marine-mammals/
+---
+{% set b = books | bookBySlug("marine-mammals") %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine mammals</nav>
+  <h1>Marine mammals</h1>
+  <p class="lead">Marine mammals are mammals that rely on the ocean to survive (<a href="https://www.fisheries.noaa.gov/marine-mammal-protection">NOAA Fisheries</a>). Like all mammals they breathe air, are warm-blooded and nurse their young, but they find their food in the sea. Whales and dolphins never leave the water; seals and sea lions come ashore or onto ice to rest and give birth.</p>
+
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>Types of marine mammals</h2>
+      <table class="facts">
+        <thead><tr><th scope="col">Group</th><th scope="col">Animals</th><th scope="col">Lives</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cetaceans</th><td>Whales, dolphins and porpoises</td><td>Entirely in water</td></tr>
+          <tr><th scope="row">Pinnipeds</th><td>Seals, sea lions and walruses</td><td>Mostly in water; rest and breed on land or ice</td></tr>
+          <tr><th scope="row">Sirenians</th><td>Manatees and dugongs</td><td>Entirely in water; warm coastal seas and rivers</td></tr>
+          <tr><th scope="row">Marine carnivores</th><td>Sea otters and polar bears</td><td>Sea otters mostly in water; polar bears on sea ice</td></tr>
+        </tbody>
+      </table>
+      <p>Cetaceans are the largest group. The IUCN Cetacean Specialist Group tracks 93 species, and just over half of them (53%) are assessed as Least Concern (<a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN SSC Cetacean Specialist Group</a>).</p>
+
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} explains how mammals returned to the sea and the adaptations that let them thrive there.</p>
+      </aside>
+
+      <h2>Marine mammal profiles</h2>
+      <table class="facts">
+        <thead><tr><th scope="col">Animal</th><th scope="col">Type</th><th scope="col">Maximum size</th><th scope="col">IUCN status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="/marine-mammals/blue-whale/">Blue whale</a></th><td>Baleen whale</td><td>About 110 ft; 330,000 lb</td><td>Endangered</td></tr>
+          <tr><th scope="row"><a href="/marine-mammals/sperm-whale/">Sperm whale</a></th><td>Toothed whale</td><td>About 52 ft; 45 tons</td><td>Vulnerable</td></tr>
+          <tr><th scope="row"><a href="/marine-mammals/humpback-whale/">Humpback whale</a></th><td>Baleen whale</td><td>About 60 ft; 40 tons</td><td>Least Concern</td></tr>
+          <tr><th scope="row"><a href="/marine-mammals/orca/">Orca (killer whale)</a></th><td>Toothed whale (dolphin)</td><td>About 32 ft; 11 tons</td><td>Data Deficient</td></tr>
+        </tbody>
+      </table>
+      <p class="source-note">Sizes from NOAA Fisheries species profiles; status from the IUCN Red List. Profiles of the beluga, manatee and more are coming next.</p>
+
+      <h2>Who protects marine mammals in the US</h2>
+      <p>All marine mammals in US waters are protected under the Marine Mammal Protection Act. NOAA Fisheries manages whales, dolphins, porpoises, seals and sea lions; the US Fish and Wildlife Service manages polar bears, walruses, sea otters, manatees and dugongs (<a href="https://www.fisheries.noaa.gov/marine-mammal-protection">NOAA Fisheries</a>).</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        <dt>What is the largest marine mammal?</dt><dd>The <a href="/marine-mammals/blue-whale/">blue whale</a>, which is also the largest animal ever known to have lived.</dd>
+        <dt>Are orcas whales or dolphins?</dt><dd>Dolphins. The <a href="/marine-mammals/orca/">orca</a> is the largest member of the dolphin family.</dd>
+        <dt>Is a polar bear a marine mammal?</dt><dd>Yes. It depends on sea ice and the ocean for food, and US law protects it as a marine mammal.</dd>
+      </dl>
+      <p class="updated">Last reviewed: December 20, 2026</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">Profiles</p>
+      <ul>{% for o in species %}<li><a href="/marine-mammals/{{ o.slug }}/">{{ o.name }}</a></li>{% endfor %}</ul>
+      <p class="side-head">The book</p>
+      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+    </aside>
+  </div>
+</div>

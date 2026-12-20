@@ -46,6 +46,7 @@ permalink: /
       <li class="topic-card">
         <h3>{{ t.name }}</h3>
         <p>{{ t.blurb }}</p>
+        {% if t.hub %}<a href="{{ t.hub }}">Explore {{ t.name | lower }}</a><br>{% endif %}
         <a href="/books/{{ b.slug }}/">Read about <cite>{{ b.title }}</cite></a>
       </li>
       {% endfor %}

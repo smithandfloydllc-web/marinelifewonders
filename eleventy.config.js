@@ -63,6 +63,26 @@ export default function (eleventyConfig) {
       webpage.mainEntity = { '@id': series['@id'] };
       graph.push(author, series, ...books.map(bookNode));
     }
+    if (data.kind === 'species' && data.species) {
+      const s = data.species;
+      webpage['@type'] = 'Article';
+      webpage.headline = data.title;
+      webpage.author = { '@id': author['@id'] };
+      webpage.publisher = { '@id': org['@id'] };
+      webpage.about = { '@type': 'Thing', name: s.name, alternateName: s.sci, sameAs: s.wiki };
+      webpage.citation = [s.noaa];
+      graph.push(author, {
+        '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': webpage['@id'] },
+        mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      });
+    }
+    if (data.kind === 'pillar' && data.items) {
+      webpage.about = { '@type': 'Thing', name: data.aboutName, sameAs: data.aboutWiki };
+      webpage.mainEntity = {
+        '@type': 'ItemList',
+        itemListElement: data.items.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${site.url}${data.base}${s.slug}/` })),
+      };
+    }
     if (data.kind === 'book' && data.book) {
       webpage.mainEntity = { '@id': `${site.url}/books/${data.book.slug}/#book` };
       graph.push(author, bookNode(data.book));

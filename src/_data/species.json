@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "orca",
+    "name": "Orca",
+    "alt": "killer whale",
+    "sci": "Orcinus orca",
+    "wiki": "https://en.wikipedia.org/wiki/Orca",
+    "noaa": "https://www.fisheries.noaa.gov/species/killer-whale",
+    "group": "Toothed whale (dolphin family)",
+    "title": "Orca (Killer Whale): Size, Diet, Pods and Status",
+    "description": "The orca is the largest member of the dolphin family: up to 32 feet and 11 tons. Its diet, pods, ecotypes, lifespan and conservation status, with sources.",
+    "lead": "The orca (Orcinus orca), also called the killer whale, is the largest member of the dolphin family. Adults reach up to 32 feet and 11 tons, live in tight family groups called pods, and are found in every ocean, most commonly in colder waters.",
+    "facts": [
+      ["Scientific name", "Orcinus orca"],
+      ["Family", "Delphinidae (oceanic dolphins)"],
+      ["Length", "Up to 32 feet (about 9.8 m)"],
+      ["Weight", "Up to 11 tons"],
+      ["Lifespan", "Females average about 50 years and can reach at least 90; males average about 30 and can reach at least 60"],
+      ["Range", "All oceans; most abundant in colder waters"],
+      ["Population", "About 50,000 worldwide"],
+      ["IUCN Red List", "Data Deficient"],
+      ["US Endangered Species Act", "Southern Resident population listed as endangered (74 whales in the July 2025 census)"]
+    ],
+    "sections": [
+      { "h": "Is an orca a whale or a dolphin?", "p": ["Both names are fair, but scientifically the orca is a dolphin. It belongs to the family Delphinidae, the oceanic dolphins, and NOAA Fisheries describes it as the largest member of that family. All dolphins are toothed whales, which is why the older name \"killer whale\" stuck."] },
+      { "h": "What orcas eat: ecotypes", "p": ["Orcas are not one diet but several. In the North Pacific, scientists recognize three ecotypes. Residents eat fish, mainly salmon. Transients hunt marine mammals and squid. Offshores eat fish, including sharks.", "These differences are a large part of why the IUCN lists the orca as Data Deficient: many scientists think some ecotypes may be separate species, which makes a single global assessment hard."] },
+      { "h": "Pods and communication", "p": ["Orcas are highly social. A pod is a group of maternally related whales, usually a few to 20 or more members. Pods communicate with clicks, whistles and pulsed calls, and they hunt cooperatively."] },
+      { "h": "Threats", "p": ["NOAA Fisheries lists chemical contaminants, disturbance from vessel traffic and noise, entanglement in fishing gear, shortages of prey, and oil spills. The endangered Southern Resident population of the Pacific Northwest eats mainly salmon, so a shortage of salmon is a direct threat to it."] }
+    ],
+    "faq": [
+      ["How big do orcas get?", "Up to about 32 feet long and 11 tons, according to NOAA Fisheries."],
+      ["How long do orcas live?", "Females average about 50 years and can reach at least 90. Males average about 30 years and can reach at least 60."],
+      ["Are orcas endangered?", "Not as a species: the IUCN lists the orca as Data Deficient. In the US, the Southern Resident population is listed as endangered under the Endangered Species Act."]
+    ]
+  },
+  {
+    "slug": "blue-whale",
+    "name": "Blue whale",
+    "sci": "Balaenoptera musculus",
+    "wiki": "https://en.wikipedia.org/wiki/Blue_whale",
+    "noaa": "https://www.fisheries.noaa.gov/species/blue-whale",
+    "group": "Baleen whale (rorqual)",
+    "title": "Blue Whale: The Largest Animal Ever, Size, Diet and Status",
+    "description": "The blue whale is the largest animal ever to live: up to 110 feet and 330,000 pounds, eating up to 6 tons of krill a day. Size, diet, calls, lifespan and status.",
+    "lead": "The blue whale (Balaenoptera musculus) is the largest animal ever known to have lived on Earth. Antarctic blue whales reach about 110 feet and 330,000 pounds, and the biggest individuals may eat up to 6 tons of krill in a day.",
+    "facts": [
+      ["Scientific name", "Balaenoptera musculus"],
+      ["Group", "Baleen whale; the largest of the rorquals"],
+      ["Length", "Up to about 110 feet (33.5 m) in the Antarctic; about 90 feet in the North Atlantic and North Pacific"],
+      ["Weight", "Up to 330,000 pounds"],
+      ["Lifespan", "Estimated at around 80 to 90 years"],
+      ["Diet", "Almost entirely krill; up to 6 tons a day for the largest whales"],
+      ["Range", "All oceans except the Arctic; five subspecies are recognized"],
+      ["IUCN Red List", "Endangered"],
+      ["US Endangered Species Act", "Endangered"]
+    ],
+    "sections": [
+      { "h": "How big is a blue whale?", "p": ["Bigger than any dinosaur known. NOAA Fisheries gives a maximum of about 110 feet and 330,000 pounds for Antarctic blue whales, while those in the North Atlantic and North Pacific reach about 90 feet and weigh over 100,000 pounds."] },
+      { "h": "What blue whales eat", "p": ["Blue whales feed almost exclusively on krill, small shrimp-like crustaceans. They are baleen whales: instead of teeth they have plates of baleen that strain krill from huge mouthfuls of water. The largest individuals may eat up to 6 tons of krill a day."] },
+      { "h": "Calls heard across an ocean", "p": ["Blue whales are among the loudest animals on the planet, producing pulses, groans and moans. Under the right conditions, NOAA Fisheries says, other whales may hear these calls up to 1,000 miles away."] },
+      { "h": "Status and threats", "p": ["Commercial whaling in the 1900s cut blue whale numbers to a small fraction of earlier levels. Populations are now increasing, but the species is still listed as Endangered by the IUCN and under the US Endangered Species Act. Today the main threats are collisions with ships and entanglement in fishing gear, along with ocean noise."] }
+    ],
+    "faq": [
+      ["What is the largest animal ever?", "The blue whale. NOAA Fisheries describes it as the largest animal ever known to have lived on the planet."],
+      ["How much does a blue whale eat?", "The biggest blue whales may eat up to 6 tons of krill a day."],
+      ["Are blue whales endangered?", "Yes. The blue whale is listed as Endangered on the IUCN Red List and under the US Endangered Species Act, though populations are increasing."]
+    ]
+  },
+  {
+    "slug": "humpback-whale",
+    "name": "Humpback whale",
+    "sci": "Megaptera novaeangliae",
+    "wiki": "https://en.wikipedia.org/wiki/Humpback_whale",
+    "noaa": "https://www.fisheries.noaa.gov/species/humpback-whale",
+    "group": "Baleen whale (rorqual)",
+    "title": "Humpback Whale: Size, Bubble-Net Feeding, Migration and Status",
+    "description": "Humpback whales reach about 60 feet and 40 tons, hunt with bubble nets and migrate up to 5,000 miles. Size, diet, migration, lifespan and recovery, with sources.",
+    "lead": "The humpback whale (Megaptera novaeangliae) is a baleen whale that grows to about 60 feet and 40 tons. It is known for bubble-net feeding and for some of the longest migrations of any mammal, up to about 5,000 miles between feeding and breeding grounds.",
+    "facts": [
+      ["Scientific name", "Megaptera novaeangliae"],
+      ["Group", "Baleen whale (rorqual)"],
+      ["Length", "Up to about 60 feet (18 m)"],
+      ["Weight", "Up to about 40 tons"],
+      ["Lifespan", "About 80 to 90 years"],
+      ["Diet", "Krill and small fish, filtered through baleen plates"],
+      ["Range", "All major oceans"],
+      ["IUCN Red List", "Least Concern (the Arabian Sea and Oceania subpopulations are Endangered)"],
+      ["US Endangered Species Act", "4 of 14 populations endangered, 1 threatened; 9 have recovered and are no longer listed"]
+    ],
+    "sections": [
+      { "h": "Bubble-net feeding", "p": ["Humpbacks are filter feeders, straining krill and small fish through baleen. Groups of humpbacks also hunt cooperatively: they blow curtains of air bubbles around a school of fish, then lunge up through the middle of this bubble net with their mouths open. Techniques vary from region to region."] },
+      { "h": "Migration", "p": ["Many humpbacks feed in cold, food-rich waters at high latitudes and breed in the tropics. Some populations travel about 5,000 miles each way. Humpbacks from Alaska reach Hawaiʻi, about 3,000 miles, in as few as 28 days."] },
+      { "h": "A conservation success story", "p": ["Humpbacks were heavily hunted, but many populations have recovered. NOAA Fisheries recognizes 14 distinct populations; 9 are no longer listed under the Endangered Species Act. The IUCN moved the species from Vulnerable to Least Concern in 2008. Entanglement in fishing gear, vessel strikes, harassment by vessels, ocean noise and changing ocean conditions remain threats."] }
+    ],
+    "faq": [
+      ["How big are humpback whales?", "Up to about 60 feet long and about 40 tons, according to NOAA Fisheries."],
+      ["How far do humpback whales migrate?", "Some populations travel about 5,000 miles between feeding and breeding grounds. Alaska to Hawaiʻi, about 3,000 miles, can take as few as 28 days."],
+      ["Are humpback whales endangered?", "Not as a species: the IUCN lists them as Least Concern. In the US, 4 of 14 populations are endangered and 1 is threatened; the other 9 have recovered."]
+    ]
+  },
+  {
+    "slug": "sperm-whale",
+    "name": "Sperm whale",
+    "sci": "Physeter macrocephalus",
+    "wiki": "https://en.wikipedia.org/wiki/Sperm_whale",
+    "noaa": "https://www.fisheries.noaa.gov/species/sperm-whale",
+    "group": "Toothed whale",
+    "title": "Sperm Whale: Largest Toothed Whale, Deep Dives, Diet and Status",
+    "description": "The sperm whale is the largest toothed whale: males reach 52 feet and 45 tons, diving to 2,000 feet for squid. Size, diet, dives, lifespan and status, with sources.",
+    "lead": "The sperm whale (Physeter macrocephalus) is the largest of the toothed whales. Males reach about 52 feet and 45 tons, females about 40 feet and 15 tons, and both routinely dive to around 2,000 feet to hunt squid in the dark.",
+    "facts": [
+      ["Scientific name", "Physeter macrocephalus"],
+      ["Group", "Toothed whale; the largest of them"],
+      ["Length", "About 40 feet (females) to 52 feet (males)"],
+      ["Weight", "About 15 tons (females) to 45 tons (males)"],
+      ["Lifespan", "Up to 60 years"],
+      ["Diet", "Squid, sharks, skates and fish; about 3 to 3.5% of body weight a day"],
+      ["Dives", "Routinely to 2,000 feet, lasting up to 45 minutes"],
+      ["Range", "All deep oceans, from the equator to the edge of the polar pack ice"],
+      ["IUCN Red List", "Vulnerable (reassessed in 2025)"],
+      ["US Endangered Species Act", "Endangered throughout its range"]
+    ],
+    "sections": [
+      { "h": "Deep divers", "p": ["Sperm whales hunt far below the reach of sunlight. NOAA Fisheries says their deep dives routinely reach 2,000 feet and can last 45 minutes, followed by several minutes of rest at the surface. At those depths they find prey by echolocation, not sight. See the <a href=\"/books/deep-sea-exploration/\">Deep Sea Exploration</a> book for what lives down there."] },
+      { "h": "What sperm whales eat", "p": ["Mostly squid, along with sharks, skates and fish. A sperm whale eats about 3 to 3.5 percent of its body weight each day."] },
+      { "h": "Status and threats", "p": ["Sperm whales were heavily hunted by commercial whalers. The IUCN lists them as Vulnerable, a status it confirmed in its 2025 reassessment, and they are endangered under the US Endangered Species Act. Current threats include entanglement in fishing gear, marine debris, ocean noise, oil spills and contaminants, vessel strikes and changing ocean conditions."] }
+    ],
+    "faq": [
+      ["What is the largest toothed whale?", "The sperm whale. Males reach about 52 feet and 45 tons."],
+      ["How deep do sperm whales dive?", "Their deep dives routinely reach about 2,000 feet and can last 45 minutes, according to NOAA Fisheries."],
+      ["Are sperm whales endangered?", "The IUCN lists the sperm whale as Vulnerable. Under the US Endangered Species Act it is listed as endangered throughout its range."]
+    ]
+  }
+]

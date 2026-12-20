@@ -7,12 +7,41 @@
   "series": "Ocean Life Explained",
   "updated": "2026-12-20",
   "topics": [
-    { "name": "Marine mammals", "blurb": "Whales, dolphins, seals and manatees: how mammals live in the sea.", "book": "marine-mammals" },
-    { "name": "Sea turtles", "blurb": "All seven species, their life cycle and what threatens them.", "book": "sea-turtles" },
-    { "name": "Marine biology", "blurb": "The science of ocean life, explained in order from the start.", "book": "marine-biology" },
-    { "name": "The deep sea", "blurb": "Ocean zones, the deepest trenches and life without sunlight.", "book": "deep-sea-exploration" },
-    { "name": "Ocean conservation", "blurb": "Pollution, acidification, overfishing and what works against them.", "book": "marine-conservation" },
-    { "name": "Coral reefs", "blurb": "How reefs are built, what lives on them and why they bleach.", "book": "coral-reefs" },
-    { "name": "Plankton and food webs", "blurb": "The tiny drifters that feed the ocean and help make the air we breathe.", "book": "plankton" }
+    {
+      "name": "Marine mammals",
+      "blurb": "Whales, dolphins, seals and manatees: how mammals live in the sea.",
+      "book": "marine-mammals",
+      "hub": "/marine-mammals/"
+    },
+    {
+      "name": "Sea turtles",
+      "blurb": "All seven species, their life cycle and what threatens them.",
+      "book": "sea-turtles"
+    },
+    {
+      "name": "Marine biology",
+      "blurb": "The science of ocean life, explained in order from the start.",
+      "book": "marine-biology"
+    },
+    {
+      "name": "The deep sea",
+      "blurb": "Ocean zones, the deepest trenches and life without sunlight.",
+      "book": "deep-sea-exploration"
+    },
+    {
+      "name": "Ocean conservation",
+      "blurb": "Pollution, acidification, overfishing and what works against them.",
+      "book": "marine-conservation"
+    },
+    {
+      "name": "Coral reefs",
+      "blurb": "How reefs are built, what lives on them and why they bleach.",
+      "book": "coral-reefs"
+    },
+    {
+      "name": "Plankton and food webs",
+      "blurb": "The tiny drifters that feed the ocean and help make the air we breathe.",
+      "book": "plankton"
+    }
   ]
 }

@@ -1,0 +1,62 @@
+---
+layout: base.njk
+kind: species
+pagination:
+  data: species
+  size: 1
+  alias: sp
+permalink: "/marine-mammals/{{ sp.slug }}/"
+eleventyComputed:
+  title: "{{ sp.title }}"
+  metaTitle: "{{ sp.title }} | Marine Life Wonders"
+  description: "{{ sp.description }}"
+---
+{% set b = books | bookBySlug("marine-mammals") %}
+<article class="wrap species">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › {{ sp.name }}</nav>
+  <p class="eyebrow">{{ sp.group }}</p>
+  <h1>{{ sp.name }}{% if sp.alt %} ({{ sp.alt | title }}){% endif %}</h1>
+  <p class="lead">{{ sp.lead }}</p>
+
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>Quick facts</h2>
+      <table class="facts">
+        <tbody>
+          {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      <p class="source-note">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, {{ sp.name }}</a> and the <a href="https://www.iucnredlist.org/">IUCN Red List</a>.</p>
+
+      {% for s in sp.sections %}
+      <h2>{{ s.h }}</h2>
+      {% for p in s.p %}<p>{{ p | safe }}</p>{% endfor %}
+      {% if loop.index == 1 %}
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers the biology, intelligence and conservation of whales, dolphins, seals and more.</p>
+      </aside>
+      {% endif %}
+      {% endfor %}
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in sp.faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="{{ sp.noaa }}">NOAA Fisheries: {{ sp.name }} species profile</a></li>
+        <li><a href="https://www.iucnredlist.org/">IUCN Red List of Threatened Species</a></li>
+        <li><a href="{{ sp.wiki }}">Wikipedia: {{ sp.name }}</a> (background)</li>
+      </ul>
+      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">More marine mammals</p>
+      <ul>{% for o in species %}{% if o.slug != sp.slug %}<li><a href="/marine-mammals/{{ o.slug }}/">{{ o.name }}</a></li>{% endif %}{% endfor %}</ul>
+      <p class="side-head">The book</p>
+      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+    </aside>
+  </div>
+</article>
