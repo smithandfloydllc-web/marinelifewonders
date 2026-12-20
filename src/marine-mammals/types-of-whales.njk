@@ -1,0 +1,74 @@
+---
+layout: base.njk
+kind: article
+title: "Types of Whales: Baleen Whales vs Toothed Whales"
+metaTitle: "Types of Whales: Baleen vs Toothed, with Examples | Marine Life Wonders"
+description: "Every whale is either a baleen whale or a toothed whale. How the two types differ, which whales belong to each, and how big the best-known species get, with sources."
+aboutName: "Cetacea"
+aboutWiki: "https://en.wikipedia.org/wiki/Whale"
+faq:
+  - ["What are the two types of whales?", "Baleen whales (mysticetes), which filter small prey through baleen plates, and toothed whales (odontocetes), which hunt with teeth. Dolphins and porpoises are toothed whales."]
+  - ["How many species of whales are there?", "The IUCN Cetacean Specialist Group tracks 93 species of cetaceans, the group that includes whales, dolphins and porpoises."]
+  - ["Is a dolphin a whale?", "Yes, in the broad sense: dolphins are toothed whales. The orca, often called a killer whale, is the largest dolphin."]
+permalink: /marine-mammals/types-of-whales/
+---
+{% set b = books | bookBySlug("marine-mammals") %}
+<article class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › Types of whales</nav>
+  <h1>Types of whales</h1>
+  <p class="lead">Every whale belongs to one of two groups: baleen whales, which strain small prey from the water through plates of baleen, and toothed whales, which hunt larger prey with teeth. Dolphins and porpoises are toothed whales too (<a href="https://www.amnh.org/explore/news-blogs/whale-classification-baleen-toothed">American Museum of Natural History</a>).</p>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>Baleen vs toothed whales</h2>
+      <table class="facts compare-table">
+        <thead><tr><th scope="col"></th><th scope="col">Baleen whales (mysticetes)</th><th scope="col">Toothed whales (odontocetes)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Feeding</th><td>Filter krill and small fish through baleen plates made of keratin</td><td>Catch fish, squid and larger prey with teeth</td></tr>
+          <tr><th scope="row">Blowholes</th><td>Two</td><td>One</td></tr>
+          <tr><th scope="row">Examples</th><td>Blue, fin, humpback, gray, minke and right whales</td><td>Sperm whale, beluga, orca, dolphins and porpoises</td></tr>
+          <tr><th scope="row">Largest</th><td><a href="/marine-mammals/blue-whale/">Blue whale</a>, up to about 110 feet</td><td><a href="/marine-mammals/sperm-whale/">Sperm whale</a>, males up to about 52 feet</td></tr>
+        </tbody>
+      </table>
+      <p class="source-note">Sources: <a href="https://www.amnh.org/explore/news-blogs/whale-classification-baleen-toothed">AMNH</a>; sizes from NOAA Fisheries species profiles.</p>
+
+      <h2>How many kinds of whales are there?</h2>
+      <p>Whales, dolphins and porpoises together make up the cetaceans. The IUCN Cetacean Specialist Group currently tracks 93 cetacean species, and just over half are assessed as Least Concern (<a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN SSC Cetacean Specialist Group</a>).</p>
+
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} explains how whales evolved, how they dive and how they communicate.</p>
+      </aside>
+
+      <h2>Whales by size</h2>
+      <table class="facts">
+        <thead><tr><th scope="col">Whale</th><th scope="col">Type</th><th scope="col">Maximum length</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="/marine-mammals/blue-whale/">Blue whale</a></th><td>Baleen</td><td>About 110 ft</td></tr>
+          <tr><th scope="row">Fin whale</th><td>Baleen</td><td>75 to 85 ft</td></tr>
+          <tr><th scope="row"><a href="/marine-mammals/humpback-whale/">Humpback whale</a></th><td>Baleen</td><td>About 60 ft</td></tr>
+          <tr><th scope="row"><a href="/marine-mammals/sperm-whale/">Sperm whale</a></th><td>Toothed</td><td>About 52 ft (males)</td></tr>
+          <tr><th scope="row"><a href="/marine-mammals/orca/">Orca</a></th><td>Toothed (dolphin)</td><td>About 32 ft</td></tr>
+          <tr><th scope="row"><a href="/marine-mammals/beluga-whale/">Beluga whale</a></th><td>Toothed</td><td>About 16 ft</td></tr>
+        </tbody>
+      </table>
+      <p class="source-note">Lengths from NOAA Fisheries species profiles. See them to scale in the <a href="/tools/whale-size-comparison/">whale size comparison</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">{% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}</dl>
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://www.amnh.org/explore/news-blogs/whale-classification-baleen-toothed">American Museum of Natural History: What are whales?</a></li>
+        <li><a href="https://www.ifaw.org/journal/types-of-whales">IFAW: Types of whales</a></li>
+        <li><a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN SSC Cetacean Specialist Group: Red List status of cetaceans</a></li>
+        <li><a href="https://www.fisheries.noaa.gov/species/fin-whale">NOAA Fisheries: Fin whale</a> and the other species profiles linked above</li>
+      </ul>
+      <p class="updated">Last reviewed: December 20, 2026</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">Whale profiles</p>
+      <ul>{% for o in species %}<li><a href="/marine-mammals/{{ o.slug }}/">{{ o.name }}</a></li>{% endfor %}</ul>
+      <p class="side-head">The book</p>
+      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+    </aside>
+  </div>
+</article>

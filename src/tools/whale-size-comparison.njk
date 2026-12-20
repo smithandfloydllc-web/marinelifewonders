@@ -1,0 +1,91 @@
+---
+layout: base.njk
+kind: page
+pageType: WebApplication
+title: "Whale Size Comparison: Whales to Scale Next to a Person"
+metaTitle: "Whale Size Comparison Chart: Blue Whale to Beluga, to Scale | Marine Life Wonders"
+description: "See whales to scale: blue whale, fin whale, humpback, sperm whale, orca, beluga and manatee next to a 6-foot person. Switch between feet and meters. Lengths from NOAA."
+permalink: /tools/whale-size-comparison/
+---
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › Whale size comparison</nav>
+  <h1>Whale size comparison</h1>
+  <p class="lead">The blue whale reaches about 110 feet, roughly 18 times the length of a 6-foot person. Pick the animals you want to compare; every bar below is drawn to the same scale.</p>
+
+  <div class="size-tool" id="size-tool">
+    <fieldset class="size-controls">
+      <legend>Show</legend>
+      <div id="size-picks"></div>
+      <div class="unit-toggle" role="radiogroup" aria-label="Units">
+        <label><input type="radio" name="unit" value="ft" checked> Feet</label>
+        <label><input type="radio" name="unit" value="m"> Meters</label>
+      </div>
+    </fieldset>
+    <div id="size-chart" aria-live="polite"></div>
+  </div>
+  <noscript><p>This chart needs JavaScript. The same lengths are in the table below.</p></noscript>
+
+  <h2>Maximum lengths</h2>
+  <table class="facts">
+    <thead><tr><th scope="col">Animal</th><th scope="col">Maximum length</th><th scope="col">Compared with a 6-ft person</th><th scope="col">Source</th></tr></thead>
+    <tbody id="size-table"></tbody>
+  </table>
+  <p class="source-note">Lengths are the maximums NOAA Fisheries and the US Fish and Wildlife Service give for each species; most adults are smaller. The person is a 6-foot reference figure.</p>
+  <p class="updated">Last reviewed: December 20, 2026</p>
+</div>
+<script>
+(function () {
+  var animals = [
+    { name: "Blue whale", ft: 110, url: "/marine-mammals/blue-whale/", src: "NOAA Fisheries", srcUrl: "https://www.fisheries.noaa.gov/species/blue-whale", color: "#1f5f86" },
+    { name: "Fin whale", ft: 85, src: "NOAA Fisheries", srcUrl: "https://www.fisheries.noaa.gov/species/fin-whale", color: "#2f6f8f" },
+    { name: "Humpback whale", ft: 60, url: "/marine-mammals/humpback-whale/", src: "NOAA Fisheries", srcUrl: "https://www.fisheries.noaa.gov/species/humpback-whale", color: "#3f7f9a" },
+    { name: "Sperm whale", ft: 52, url: "/marine-mammals/sperm-whale/", src: "NOAA Fisheries", srcUrl: "https://www.fisheries.noaa.gov/species/sperm-whale", color: "#23395b" },
+    { name: "Orca", ft: 32, url: "/marine-mammals/orca/", src: "NOAA Fisheries", srcUrl: "https://www.fisheries.noaa.gov/species/killer-whale", color: "#12222f" },
+    { name: "Beluga whale", ft: 16, url: "/marine-mammals/beluga-whale/", src: "NOAA Fisheries", srcUrl: "https://www.fisheries.noaa.gov/species/beluga-whale", color: "#8fb3c4" },
+    { name: "Manatee", ft: 13, url: "/marine-mammals/manatee/", src: "US Fish and Wildlife Service", srcUrl: "https://www.fws.gov/species/west-indian-manatee-trichechus-manatus", color: "#7a8f8f" },
+    { name: "Person", ft: 6, ref: true, color: "#e07a5f" }
+  ];
+  var picks = document.getElementById("size-picks");
+  var chart = document.getElementById("size-chart");
+  var table = document.getElementById("size-table");
+  var on = {}; animals.forEach(function (a) { on[a.name] = true; });
+  var unit = "ft";
+  var fmt = function (ft) { return unit === "ft" ? ft + " ft" : (ft * 0.3048).toFixed(1) + " m"; };
+
+  animals.forEach(function (a) {
+    if (a.ref) return;
+    var l = document.createElement("label");
+    l.innerHTML = '<input type="checkbox" checked> ' + a.name;
+    l.querySelector("input").addEventListener("change", function (e) { on[a.name] = e.target.checked; draw(); });
+    picks.appendChild(l);
+  });
+  document.querySelectorAll('input[name="unit"]').forEach(function (r) {
+    r.addEventListener("change", function (e) { unit = e.target.value; draw(); });
+  });
+
+  animals.forEach(function (a) {
+    if (a.ref) return;
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<th scope="row">' + (a.url ? '<a href="' + a.url + '">' + a.name + '</a>' : a.name) + '</th><td class="len" data-ft="' + a.ft + '"></td><td>' + (a.ft / 6).toFixed(1) + ' times as long</td><td><a href="' + a.srcUrl + '">' + a.src + '</a></td>';
+    table.appendChild(tr);
+  });
+
+  function draw() {
+    var shown = animals.filter(function (a) { return on[a.name]; });
+    var max = Math.max.apply(null, shown.map(function (a) { return a.ft; }));
+    var W = Math.max(300, chart.clientWidth || 1000), narrow = W < 560, row = 44, labelW = narrow ? 124 : 170, H = shown.length * row + 30;
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Animals drawn to scale"><title>Whale lengths to scale</title>';
+    shown.forEach(function (a, i) {
+      var y = i * row + 10, w = Math.max(4, (a.ft / max) * (W - labelW - (narrow ? 58 : 90)));
+      svg += '<text x="0" y="' + (y + 22) + '" font-size="' + (narrow ? 13 : 15) + '" fill="#12222f" font-family="Source Sans 3, sans-serif">' + a.name + '</text>';
+      svg += '<rect x="' + labelW + '" y="' + (y + 6) + '" width="' + w + '" height="24" rx="12" fill="' + a.color + '"></rect>';
+      svg += '<text x="' + (labelW + w + 8) + '" y="' + (y + 23) + '" font-size="14" fill="#4b5f6e" font-family="Source Sans 3, sans-serif">' + fmt(a.ft) + '</text>';
+    });
+    svg += '</svg>';
+    chart.innerHTML = svg;
+    document.querySelectorAll("#size-table .len").forEach(function (td) { td.textContent = fmt(+td.dataset.ft); });
+  }
+  draw();
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 150); });
+})();
+</script>

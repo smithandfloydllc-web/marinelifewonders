@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "dolphin-vs-porpoise",
+    "a": "Dolphin", "b": "Porpoise",
+    "title": "Dolphin vs Porpoise: How to Tell the Difference",
+    "description": "Dolphins have beaks, cone-shaped teeth and curved dorsal fins; porpoises have small mouths, spade-shaped teeth and triangular fins. A side-by-side comparison with sources.",
+    "lead": "Dolphins and porpoises are both small toothed whales, but they are different families. The quickest way to tell them apart is the face and the fin: dolphins have a prominent beak and a curved, hooked dorsal fin, while porpoises have a small mouth and a triangular fin.",
+    "rows": [
+      ["Face", "Prominent, elongated beak", "Small mouth; the harbor porpoise has no beak"],
+      ["Teeth", "Cone-shaped", "Spade-shaped"],
+      ["Dorsal fin", "Hooked or curved", "Triangular"],
+      ["Body", "Longer and leaner", "Shorter and stockier"],
+      ["Whistles", "Whistle through the blowhole", "Scientists are fairly sure they do not whistle"],
+      ["Number of species", "32, plus 5 river dolphins", "6"],
+      ["Largest member", "Orca (up to 32 feet)", "—"]
+    ],
+    "sections": [
+      { "h": "Are porpoises dolphins?", "p": ["No. Both are toothed whales and both belong to the order of cetaceans, but dolphins and porpoises are separate groups. A porpoise is not a kind of dolphin, and a dolphin is not a kind of porpoise."] },
+      { "h": "Which is more common?", "p": ["Dolphins, by far. NOAA's Ocean Service counts 32 dolphin species, plus five closely related river dolphins, against only six porpoise species. The largest dolphin is the <a href=\"/marine-mammals/orca/\">orca</a>."] }
+    ],
+    "faq": [
+      ["What is the main difference between a dolphin and a porpoise?", "Dolphins have a prominent beak, cone-shaped teeth and a curved dorsal fin. Porpoises have a small mouth, spade-shaped teeth and a triangular dorsal fin."],
+      ["How many species of porpoise are there?", "Six, compared with 32 dolphin species plus five river dolphins, according to NOAA's Ocean Service."],
+      ["Is an orca a dolphin or a porpoise?", "A dolphin. The orca is the largest member of the dolphin family."]
+    ],
+    "sources": [["NOAA Ocean Service: What's the difference between dolphins and porpoises?", "https://oceanservice.noaa.gov/facts/dolphin_porpoise.html"], ["NOAA Fisheries: Is it a dolphin or a porpoise?", "https://www.fisheries.noaa.gov/feature-story/it-dolphin-or-porpoise"]]
+  },
+  {
+    "slug": "seal-vs-sea-lion",
+    "a": "Seal", "b": "Sea lion",
+    "title": "Seal vs Sea Lion: How to Tell the Difference",
+    "description": "Sea lions have ear flaps and walk on land with their flippers; seals have only ear holes and wriggle on their bellies. A side-by-side comparison of seals and sea lions, with sources.",
+    "lead": "Seals and sea lions are both pinnipeds, but you can tell them apart in seconds: sea lions have small external ear flaps and \"walk\" on land on their flippers, while true seals have only ear holes and wriggle along on their bellies.",
+    "rows": [
+      ["Ears", "Ear holes only, no external flap", "Small external ear flaps"],
+      ["Front flippers", "Short, thinly webbed, with a claw on each toe", "Long and mostly skin-covered"],
+      ["On land", "Crawl on their bellies", "\"Walk\" by rotating their hind flippers forward"],
+      ["In water", "Smaller and more streamlined", "Larger and less streamlined"],
+      ["Noise", "Quiet; soft grunts", "Loud; known for barking"],
+      ["Social life", "Often solitary in the wild", "Gather in groups called herds or rafts"]
+    ],
+    "sections": [
+      { "h": "The quick test", "p": ["Look at the side of the head. A visible ear flap means a sea lion. Then watch how it moves on land: a sea lion props itself up on its front flippers and walks, while a seal shuffles on its belly."] },
+      { "h": "Which spends more time in the water?", "p": ["Seals. NOAA's Ocean Service notes that seals spend more time in the water than sea lions, and their backward-angled hind flippers make them efficient swimmers."] }
+    ],
+    "faq": [
+      ["What is the main difference between a seal and a sea lion?", "Sea lions have external ear flaps and can walk on land using their flippers. Seals have only ear holes and move on land by crawling on their bellies."],
+      ["Are sea lions louder than seals?", "Yes. Sea lions are noisy and bark; seals are quieter and make soft grunts."],
+      ["Are walruses seals or sea lions?", "Neither. Walruses are pinnipeds too, but they form a separate group of their own."]
+    ],
+    "sources": [["NOAA Ocean Service: What's the difference between seals and sea lions?", "https://oceanservice.noaa.gov/facts/seal-sealion.html"], ["NOAA Fisheries: Is it a seal or sea lion?", "https://www.fisheries.noaa.gov/feature-story/it-seal-or-sea-lion"]]
+  },
+  {
+    "slug": "manatee-vs-dugong",
+    "a": "Manatee", "b": "Dugong",
+    "title": "Manatee vs Dugong: How to Tell the Difference",
+    "description": "Manatees have rounded, paddle-shaped tails; dugongs have whale-like fluked tails and live from East Africa to Australia. A side-by-side comparison of the two sea cows, with sources.",
+    "lead": "Manatees and dugongs are the only living sirenians, or sea cows, and they look alike, but the tail gives them away: a manatee's tail is a rounded paddle, while a dugong's tail is split into flukes like a dolphin's. Their ranges do not overlap.",
+    "rows": [
+      ["Tail", "Rounded, paddle-shaped", "Fluked, like a whale or dolphin"],
+      ["Species", "3: West Indian, Amazonian and West African", "1"],
+      ["Range", "Atlantic coasts and rivers: Florida to Brazil, the Amazon, West Africa", "Indo-Pacific: East Africa to Australia"],
+      ["Snout", "Shorter", "Longer, trunk-like, used to graze seagrass"],
+      ["Size", "West Indian manatees: typically 9 to 10 feet, can exceed 13 feet", "Rarely more than about 9.8 feet (3 m)"]
+    ],
+    "sections": [
+      { "h": "How many kinds of sea cow are there?", "p": ["Four living species: three manatees and the dugong. A fifth, Steller's sea cow, is extinct."] },
+      { "h": "Where each lives", "p": ["Their ranges never meet. The West Indian manatee lives along the coast from Florida to Brazil, the Amazonian manatee in the Amazon River and the West African manatee along Africa's west coast. The dugong lives in the Indo-Pacific, from East Africa to Australia."] }
+    ],
+    "faq": [
+      ["What is the difference between a manatee and a dugong?", "The tail: manatees have a rounded, paddle-shaped tail, while dugongs have a fluked tail like a whale's. Dugongs also live only in the Indo-Pacific."],
+      ["Do manatees and dugongs live in the same place?", "No. Manatees live in Atlantic coastal waters and rivers; the dugong lives from East Africa to Australia."],
+      ["How many species of sea cow are there?", "Four living species: three manatees and the dugong."]
+    ],
+    "sources": [["FAO: Marine Mammals of the World, Sirenians", "https://www.fao.org/3/t0725e/t0725e31.pdf"], ["PADI: How to tell the difference between manatees and dugongs", "https://blog.padi.com/how-to-tell-the-difference-between-manatees-and-dugongs/"], ["The Marine Mammal Center: Manatees and dugongs", "https://www.marinemammalcenter.org/animal-care/learn-about-marine-mammals/manatees-and-dugongs"], ["US Fish and Wildlife Service: West Indian manatee", "https://www.fws.gov/species/west-indian-manatee-trichechus-manatus"]]
+  }
+]

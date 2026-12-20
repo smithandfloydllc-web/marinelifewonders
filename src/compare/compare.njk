@@ -1,0 +1,51 @@
+---
+layout: base.njk
+kind: article
+pagination:
+  data: comparisons
+  size: 1
+  alias: cmp
+permalink: "/compare/{{ cmp.slug }}/"
+eleventyComputed:
+  title: "{{ cmp.title }}"
+  metaTitle: "{{ cmp.title }} | Marine Life Wonders"
+  description: "{{ cmp.description }}"
+---
+{% set b = books | bookBySlug("marine-mammals") %}
+<article class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › {{ cmp.a }} vs {{ cmp.b | lower }}</nav>
+  <p class="eyebrow">Comparison</p>
+  <h1>{{ cmp.a }} vs {{ cmp.b | lower }}</h1>
+  <p class="lead">{{ cmp.lead }}</p>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>Side by side</h2>
+      <table class="facts compare-table">
+        <thead><tr><th scope="col"></th><th scope="col">{{ cmp.a }}</th><th scope="col">{{ cmp.b }}</th></tr></thead>
+        <tbody>{% for r in cmp.rows %}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>{% endfor %}</tbody>
+      </table>
+      <p class="source-note">Sources listed at the end of the page.</p>
+      {% for s in cmp.sections %}
+      <h2>{{ s.h }}</h2>
+      {% for p in s.p %}<p>{{ p | safe }}</p>{% endfor %}
+      {% if loop.first %}
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers whales, dolphins, seals, manatees and more, and how each adapted to life in the sea.</p>
+      </aside>
+      {% endif %}
+      {% endfor %}
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">{% for q in cmp.faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}</dl>
+      <h2>Sources</h2>
+      <ul class="sources">{% for s in cmp.sources %}<li><a href="{{ s[1] }}">{{ s[0] }}</a></li>{% endfor %}</ul>
+      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">More comparisons</p>
+      <ul>{% for o in comparisons %}{% if o.slug != cmp.slug %}<li><a href="/compare/{{ o.slug }}/">{{ o.a }} vs {{ o.b | lower }}</a></li>{% endif %}{% endfor %}</ul>
+      <p class="side-head">Marine mammals</p>
+      <ul><li><a href="/marine-mammals/">All marine mammals</a></li><li><a href="/marine-mammals/types-of-whales/">Types of whales</a></li></ul>
+    </aside>
+  </div>
+</article>

@@ -1,0 +1,28 @@
+---
+layout: base.njk
+kind: page
+pageType: CollectionPage
+title: "Marine Life A–Z: Every Animal and Guide on the Site"
+metaTitle: "Marine Life A–Z: Ocean Animals and Guides | Marine Life Wonders"
+description: "An alphabetical index of every marine animal profile, comparison and guide on Marine Life Wonders, from the beluga whale to the sperm whale. Updated as new pages are added."
+permalink: /marine-life-a-z/
+---
+{%- set entries = [] -%}
+{%- for s in species -%}{%- set entries = (entries.push({ name: s.name, url: "/marine-mammals/" + s.slug + "/", note: s.group }), entries) -%}{%- endfor -%}
+{%- for c in comparisons -%}{%- set entries = (entries.push({ name: c.a + " vs " + (c.b | lower), url: "/compare/" + c.slug + "/", note: "Comparison" }), entries) -%}{%- endfor -%}
+{%- set entries = (entries.push({ name: "Marine mammals", url: "/marine-mammals/", note: "Overview" }), entries) -%}
+{%- set entries = (entries.push({ name: "Types of whales", url: "/marine-mammals/types-of-whales/", note: "Guide" }), entries) -%}
+{%- set entries = (entries.push({ name: "Are orcas dolphins?", url: "/marine-mammals/are-orcas-dolphins/", note: "Short answer" }), entries) -%}
+{%- set entries = (entries.push({ name: "Whale size comparison", url: "/tools/whale-size-comparison/", note: "Interactive tool" }), entries) -%}
+<div class="wrap prose">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine life A–Z</nav>
+  <h1>Marine life A–Z</h1>
+  <p class="lead">Every animal profile, comparison and guide on Marine Life Wonders, in alphabetical order. New entries are added as the site grows.</p>
+  {%- set last = "" -%}
+  {%- for e in entries | sort(false, false, "name") -%}
+    {%- set letter = e.name[0] | upper -%}
+    {%- if letter != last %}{% if last %}</ul>{% endif %}<h2 class="az-letter" id="{{ letter }}">{{ letter }}</h2><ul class="az-list">{% set last = letter %}{% endif %}
+    <li><a href="{{ e.url }}">{{ e.name }}</a> <span>· {{ e.note }}</span></li>
+  {%- endfor %}</ul>
+  <p class="updated">Last reviewed: December 20, 2026</p>
+</div>

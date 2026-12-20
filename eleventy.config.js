@@ -11,6 +11,7 @@ export default function (eleventyConfig) {
   const amazon = (asin) => `https://www.amazon.com/dp/${asin}`;
   eleventyConfig.addFilter('amazon', amazon);
   eleventyConfig.addFilter('bookBySlug', (books, slug) => books.find((b) => b.slug === slug));
+  eleventyConfig.addFilter('contains', (s, x) => String(s).includes(x));
   eleventyConfig.addFilter('where', (arr, key, val) => arr.filter((x) => x[key] === val));
 
   // One JSON-LD graph per page. `kind` comes from the page's front matter.
@@ -75,6 +76,17 @@ export default function (eleventyConfig) {
         '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': webpage['@id'] },
         mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
       });
+    }
+    if (data.kind === 'article') {
+      webpage['@type'] = 'Article';
+      webpage.headline = data.title;
+      webpage.author = { '@id': author['@id'] };
+      webpage.publisher = { '@id': org['@id'] };
+      if (data.aboutWiki) webpage.about = { '@type': 'Thing', name: data.aboutName, sameAs: data.aboutWiki };
+      if (data.faq) graph.push(author, {
+        '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': webpage['@id'] },
+        mainEntity: data.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }); else graph.push(author);
     }
     if (data.kind === 'pillar' && data.items) {
       webpage.about = { '@type': 'Thing', name: data.aboutName, sameAs: data.aboutWiki };

@@ -146,3 +146,16 @@ nav a[aria-current="page"], nav a:hover { color: var(--sea); }
   .species-side { position: static; }
   .facts tbody th { width: 40%; }
 }
+
+/* Comparisons and size tool */
+.compare-table thead th:not(:first-child) { color: var(--deep); font-family: var(--serif); text-transform: none; letter-spacing: 0; font-size: 1.05rem; }
+.size-tool { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; margin: 1.5rem 0 2rem; background: #fff; }
+.size-controls { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+.size-controls legend { font-weight: 600; margin-bottom: .4rem; }
+#size-picks { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .95rem; }
+.unit-toggle { display: flex; gap: 1rem; font-size: .95rem; }
+#size-chart svg { width: 100%; height: auto; display: block; }
+.az-letter { font-family: var(--serif); font-size: 1.6rem; color: var(--sea); margin: 1.5rem 0 .3rem; }
+.az-list { list-style: none; padding: 0; margin: 0; }
+.az-list li { padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.az-list span { color: var(--muted); font-size: .95rem; }

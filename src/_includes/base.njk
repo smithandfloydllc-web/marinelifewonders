@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{{ page | schema(site, books, { kind: kind, title: title, description: description, pageType: pageType, book: book, species: sp, items: species if kind == 'pillar' else null, base: '/marine-mammals/', aboutName: aboutName, aboutWiki: aboutWiki }) | safe }}</script>
+<script type="application/ld+json">{{ page | schema(site, books, { kind: kind, title: title, description: description, pageType: pageType, book: book, species: sp, items: species if kind == 'pillar' else null, base: '/marine-mammals/', aboutName: aboutName or (cmp.a + ' and ' + cmp.b if cmp else null), aboutWiki: aboutWiki, faq: faq or (cmp.faq if cmp else null) }) | safe }}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,6 +46,8 @@
     <div>
       <p class="footer-head">Site</p>
       <ul>
+        <li><a href="/marine-life-a-z/">Marine life A–Z</a></li>
+        <li><a href="/marine-mammals/">Marine mammals</a></li>
         <li><a href="/books/">The books</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/lucas-s-smith/">The author</a></li>
