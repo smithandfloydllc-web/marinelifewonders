@@ -1,0 +1,62 @@
+---
+layout: base.njk
+kind: article
+title: "Deep Sea Fish: 9 Fish That Live in the Dark"
+metaTitle: "Deep Sea Fish: 9 Real Species and Their Adaptations | Marine Life Wonders"
+description: "Lanternfish, bristlemouths, anglerfish, fangtooth, viperfish, hatchetfish, stoplight loosejaw and the record-breaking snailfish: 9 deep sea fish and how they survive, with sources."
+aboutName: "Deep-sea fish"
+aboutWiki: "https://en.wikipedia.org/wiki/Deep-sea_fish"
+faq:
+  - ["What is the most common deep sea fish?", "Bristlemouths, tiny fish mostly 2 to 3 centimeters long, are widely considered the most abundant animal on Earth, with numbers estimated in the quadrillions. Lanternfish are also hugely abundant, making up an estimated 60% of all deep-sea fish."]
+  - ["What is the deepest fish ever found?", "A snailfish of the genus Pseudoliparis, filmed at 8,336 meters in the Izu-Ogasawara Trench south of Japan in 2022."]
+  - ["How do deep sea fish make light?", "Many have light organs called photophores. Some, like anglerfish, grow glowing bacteria in special organs instead."]
+  - ["Which fish has the biggest teeth?", "For its size, the fangtooth: it has the greatest teeth-to-body-size ratio of any fish in the ocean."]
+permalink: /deep-sea/deep-sea-fish/
+---
+{% set b = books | bookBySlug("deep-sea-exploration") %}
+<article class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Deep sea fish</nav>
+  <p class="eyebrow eyebrow--dark">The deep sea</p>
+  <h1>Deep sea fish</h1>
+  <p class="lead">Deep sea fish live below the reach of sunlight, where food is scarce and the only light comes from animals. Many are small, dark and armed with oversized jaws, light-up lures or upward-pointing eyes, and some of them, like lanternfish and bristlemouths, are among the most numerous animals on Earth.</p>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>9 deep sea fish at a glance</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Fish</th><th scope="col">Size</th><th scope="col">Depth</th><th scope="col">Known for</th></tr></thead>
+        <tbody>
+          {% for f in deepSea.fish %}<tr><th scope="row"><a href="#{{ f.id }}">{{ f.name }}</a><br><em>{{ f.sci }}</em></th><td>{{ f.size }}</td><td>{{ f.depth }}</td><td>{{ f.trait }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      <h2>How deep sea fish survive</h2>
+      <p><strong>Making light.</strong> More than 75% of animals in the open ocean's water column make their own light (<a href="https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf">NOAA Ocean Exploration</a>). Fish use it as lures, as signals, and as camouflage: hatchetfish and viperfish shine dim light from their bellies to hide their silhouettes from predators below.</p>
+      <p><strong>Big mouths, rare meals.</strong> With food scarce, many deep sea fish can swallow large prey when they find it. A viperfish can eat prey more than half again its own size and then go days without eating (<a href="https://twilightzone.whoi.edu/explore-the-otz/creature-features/sloanes-viperfish/">WHOI</a>).</p>
+      <p><strong>The nightly commute.</strong> Many twilight-zone fish, such as lanternfish, rise to the surface at night to feed and sink back down by dawn (<a href="https://twilightzone.whoi.edu/explore-the-otz/creature-features/lanternfishes/">WHOI</a>).</p>
+
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} is a guided descent through every layer of the ocean and the life in it.</p>
+      </aside>
+
+      <h2>Meet the fish</h2>
+      {% for f in deepSea.fish %}
+      <section class="creature" id="{{ f.id }}">
+        <h3>{{ loop.index }}. {{ f.name }} <em class="creature-sci">{{ f.sci }}</em></h3>
+        <p>{{ f.text | safe }} <span class="creature-src">Source: <a href="{{ f.src[1] }}">{{ f.src[0] }}</a></span></p>
+      </section>
+      {% endfor %}
+
+      <p>For other animals of the dark, from giant squid to tubeworms, see <a href="/deep-sea/">deep sea creatures</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    {% include "deep-side.njk" %}
+  </div>
+</article>

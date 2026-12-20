@@ -1,0 +1,61 @@
+---
+layout: base.njk
+kind: article
+title: "Mariana Trench Animals: What Lives in the Deepest Trench"
+metaTitle: "Mariana Trench Animals: What Lives at the Bottom? | Marine Life Wonders"
+description: "What lives in the Mariana Trench? The Mariana snailfish, supergiant amphipods, giant single-celled xenophyophores, foraminifera, sea cucumbers and thousands of microbes, with sources."
+aboutName: "Mariana Trench"
+aboutWiki: "https://en.wikipedia.org/wiki/Mariana_Trench"
+faq:
+  - ["What animals live in the Mariana Trench?", "The Mariana snailfish, amphipods (including supergiant amphipods), sea cucumbers, worms and shrimp, plus single-celled xenophyophores and foraminifera and many microbes."]
+  - ["What is the deepest animal in the Mariana Trench?", "Single-celled foraminifera and small animals such as amphipods and sea cucumbers have been found at the bottom of the Challenger Deep, nearly 11,000 meters down. The deepest fish there, the Mariana snailfish, lives down to about 8,000 meters."]
+  - ["Is there plastic in the Mariana Trench?", "Yes. A 2019 study found synthetic material in the stomachs of every amphipod sampled, and explorers have reported a plastic bag and candy wrappers on the bottom."]
+  - ["How was the Mariana Trench formed?", "It forms where the Pacific plate dives beneath the Mariana plate in a process called subduction."]
+permalink: /deep-sea/mariana-trench-animals/
+---
+{% set b = books | bookBySlug("deep-sea-exploration") %}
+<article class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Mariana Trench animals</nav>
+  <p class="eyebrow eyebrow--dark">The deepest trench</p>
+  <h1>Mariana Trench animals</h1>
+  <p class="lead">The Mariana Trench is a 2,550-kilometer (1,580-mile) gash in the western Pacific seafloor, about 200 kilometers east of the Mariana Islands, and its deepest point, the <a href="/deep-sea/challenger-deep/">Challenger Deep</a>, is the deepest place in the ocean. Despite crushing pressure, total darkness and near-freezing water, it is home to fish, crustaceans, sea cucumbers, giant single cells and thousands of microbes (<a href="https://en.wikipedia.org/wiki/Mariana_Trench">Wikipedia, Mariana Trench</a>).</p>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>What lives in the Mariana Trench</h2>
+      <div class="table-scroll">
+      <table class="facts">
+        <thead><tr><th scope="col">Life form</th><th scope="col">What it is</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          {% for t in deepSea.trench %}<tr><th scope="row"><a href="#{{ t.id }}">{{ t.name }}</a></th><td>{{ t.sci }}</td><td>{{ t.depth }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      {% for t in deepSea.trench %}
+      <section class="creature" id="{{ t.id }}">
+        <h3>{{ loop.index }}. {{ t.name }} <em class="creature-sci">{{ t.sci }}</em></h3>
+        <p>{{ t.text | safe }} <span class="creature-src">Source: <a href="{{ t.src[1] }}">{{ t.src[0] }}</a></span></p>
+      </section>
+      {% if loop.first %}
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} follows the exploration of the ocean all the way down to its deepest trenches.</p>
+      </aside>
+      {% endif %}
+      {% endfor %}
+
+      <h2>How the trench formed</h2>
+      <p>The Mariana Trench sits where the Pacific plate, carrying some of the oldest ocean crust on Earth (up to 170 million years old), dives beneath the Mariana plate. Water released from the sinking plate helps melt rock in the mantle above it, which feeds the volcanoes of the Mariana Islands. The trench is about 69 kilometers (43 miles) wide (<a href="https://en.wikipedia.org/wiki/Mariana_Trench">Wikipedia</a>).</p>
+
+      <h2>Is the trench protected?</h2>
+      <p>Partly. In 2009 the United States created the Mariana Trench Marine National Monument from the parts of the trench in US waters, covering 246,610 square kilometers (95,216 square miles). The Challenger Deep itself is not included: it lies in the waters of the Federated States of Micronesia (<a href="https://en.wikipedia.org/wiki/Mariana_Trench">Wikipedia</a>).</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    {% include "deep-side.njk" %}
+  </div>
+</article>
