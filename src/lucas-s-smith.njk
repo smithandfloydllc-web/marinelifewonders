@@ -1,0 +1,24 @@
+---
+layout: base.njk
+kind: author
+pageType: ProfilePage
+title: "Lucas S. Smith, Author of Ocean Life Explained"
+metaTitle: "Lucas S. Smith | Author of the Ocean Life Explained Series"
+description: "Lucas S. Smith writes the Ocean Life Explained series: clear, science-based guides to whales, sea turtles, coral reefs, plankton, the deep sea and more."
+permalink: /lucas-s-smith/
+---
+<div class="wrap prose">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Author</nav>
+  <h1>Lucas S. Smith</h1>
+  <p class="lead">{{ site.author }} writes the {{ site.series }} series: clear, science-based guides to the creatures and ecosystems of the ocean, for students, nature lovers and curious readers.</p>
+
+  <h2>Books by {{ site.author }}</h2>
+  <ul class="related">
+    {% for b in books %}
+    <li>{% if b.page %}<a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a>{% else %}<a href="{{ b.paperback | amazon }}" rel="nofollow noopener"><cite>{{ b.title }}</cite></a>{% endif %}: {{ b.subtitle }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>How the books are researched</h2>
+  <p>The books and this site draw on the same sources: NOAA, the IUCN Red List, the World Register of Marine Species, research institutions such as WHOI, and peer-reviewed studies. See the <a href="/editorial-standards/">editorial standards</a> for details.</p>
+</div>

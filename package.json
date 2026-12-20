@@ -1,0 +1,19 @@
+{
+  "name": "marinelifewonders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "marinelifewonders.com - Eleventy site for the Ocean Life Explained book series, served from Cloudflare Workers static assets.",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve --port=8792",
+    "check": "eleventy --quiet && node scripts/check.mjs",
+    "dev": "wrangler dev --port 8793",
+    "deploy": "npm run check && wrangler deploy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.7",
+    "wrangler": "^4.0.0"
+  },
+  "engines": { "node": ">=20" }
+}

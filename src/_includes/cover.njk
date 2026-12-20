@@ -1,0 +1,6 @@
+{# A drawn cover card: no cover images yet, so each book gets a consistent typographic cover. #}
+<div class="cover cover--{{ b.slug }}" aria-hidden="true">
+  <span class="cover-series">{{ site.series if b.series else site.author }}</span>
+  <span class="cover-title">{{ b.title }}</span>
+  <span class="cover-author">{{ site.author }}</span>
+</div>

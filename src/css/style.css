@@ -1,0 +1,123 @@
+/* Marine Life Wonders — natural-history-museum feel: deep navy, sea-glass accents, serif headings. */
+:root {
+  --ink: #12222f;
+  --muted: #4b5f6e;
+  --navy: #0f3d5e;
+  --deep: #0a2a42;
+  --sea: #1f7a9c;
+  --glass: #9fd6e8;
+  --sand: #f6f2ea;
+  --line: #dde4e8;
+  --paper: #ffffff;
+  --radius: 10px;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 18px/1.6 var(--sans); color: var(--ink); background: var(--paper); }
+a { color: var(--sea); text-underline-offset: 2px; }
+a:hover { color: var(--navy); }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; color: var(--deep); font-weight: 700; }
+h1 { font-size: clamp(2.1rem, 4.5vw, 3.2rem); margin: .2em 0 .35em; letter-spacing: -.01em; }
+h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); margin: 1.6em 0 .5em; }
+h3 { font-size: 1.2rem; margin: 0 0 .35em; }
+cite { font-style: italic; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.prose { max-width: 760px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+
+/* Header and footer */
+.site-header { border-bottom: 1px solid var(--line); background: #fff; }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; }
+.brand { display: flex; align-items: center; gap: .6rem; color: var(--deep); text-decoration: none; }
+.brand-mark { width: 34px; height: 34px; color: var(--sea); }
+.brand strong { display: block; font-family: var(--serif); font-size: 1.25rem; line-height: 1.1; }
+.brand small { display: block; color: var(--muted); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; }
+nav a { color: var(--ink); text-decoration: none; margin-left: 1.3rem; font-weight: 600; }
+nav a[aria-current="page"], nav a:hover { color: var(--sea); }
+.site-footer { background: var(--deep); color: #d6e6ee; margin-top: 4rem; padding: 2.5rem 0 1.5rem; font-size: .95rem; }
+.site-footer a { color: var(--glass); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 2rem; }
+.footer-brand { font-family: var(--serif); font-size: 1.3rem; color: #fff; margin: 0 0 .4rem; }
+.footer-head { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--glass); margin: 0 0 .4rem; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin: .2rem 0; }
+.footer-base { border-top: 1px solid rgba(255,255,255,.12); margin-top: 1.5rem; padding-top: 1rem; font-size: .85rem; color: #9fb6c3; }
+
+/* Hero */
+.hero { background: linear-gradient(180deg, var(--sand), #fff); padding: 3rem 0 2.5rem; }
+.hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: center; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .82rem; font-weight: 600; color: var(--sea); margin: 0; }
+.lead { font-size: 1.15rem; color: var(--ink); }
+.hero-actions { margin-top: 1.5rem; }
+.button { display: inline-block; background: var(--navy); color: #fff; padding: .7rem 1.2rem; border-radius: 999px; text-decoration: none; font-weight: 600; margin: 0 .5rem .5rem 0; border: 2px solid var(--navy); }
+.button:hover { background: var(--deep); color: #fff; }
+.button--ghost { background: transparent; color: var(--navy); }
+.button--ghost:hover { background: var(--navy); color: #fff; }
+.depth-figure { margin: 0; }
+.depth-figure svg { width: 100%; height: auto; display: block; box-shadow: 0 12px 30px rgba(10,42,66,.18); border-radius: 12px; }
+.depth-figure figcaption { font-size: .85rem; color: var(--muted); margin-top: .6rem; }
+
+/* Sections */
+.section { padding: 1rem 0 1.5rem; }
+.section--tint { background: var(--sand); padding: 1.5rem 0 2.5rem; margin: 2rem 0; }
+.section-lead { color: var(--muted); max-width: 720px; }
+.topic-grid, .book-grid { list-style: none; padding: 0; display: grid; gap: 1.2rem; }
+.topic-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.topic-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.2rem 1rem; background: #fff; }
+.topic-card p { color: var(--muted); margin: 0 0 .8rem; font-size: 1rem; }
+.topic-card a { font-weight: 600; font-size: .95rem; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.pillars p { color: var(--muted); }
+.book-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.6rem; }
+.book-card a { text-decoration: none; color: var(--deep); }
+.book-card-title { display: block; font-family: var(--serif); font-weight: 700; margin-top: .6rem; }
+.book-card p { color: var(--muted); font-size: .95rem; margin: .3rem 0 0; }
+
+/* Drawn covers */
+.cover { aspect-ratio: 2 / 3; border-radius: 4px 8px 8px 4px; padding: 1rem .9rem; display: flex; flex-direction: column; justify-content: space-between; color: #fff; background: linear-gradient(160deg, #1f7a9c, #0a2a42); box-shadow: inset 6px 0 0 rgba(0,0,0,.18), 0 8px 18px rgba(10,42,66,.22); }
+.cover-series { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.cover-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
+.cover-author { font-size: .75rem; opacity: .9; }
+.cover--sea-turtles { background: linear-gradient(160deg, #3b8f7a, #123f39); }
+.cover--coral-reefs, .cover--coral-reef-animals { background: linear-gradient(160deg, #e07a5f, #7a2f3b); }
+.cover--deep-sea-exploration { background: linear-gradient(160deg, #23395b, #050f1d); }
+.cover--plankton { background: linear-gradient(160deg, #6aa84f, #1e4d2b); }
+.cover--marine-mammals { background: linear-gradient(160deg, #4a6fa5, #172a45); }
+.cover--marine-conservation, .cover--sustainable-fisheries, .cover--aquaculture { background: linear-gradient(160deg, #3d8b9c, #1b3f4a); }
+
+/* Book pages */
+.crumbs { font-size: .9rem; color: var(--muted); margin: 1.5rem 0 .5rem; }
+.crumbs a { color: var(--muted); }
+.book-hero { display: grid; grid-template-columns: 240px 1fr; gap: 2.5rem; align-items: start; margin-top: 1rem; }
+.subtitle { font-family: var(--serif); font-size: 1.2rem; color: var(--muted); margin: 0 0 .8rem; }
+.byline { font-size: .95rem; color: var(--muted); }
+.book-body { max-width: 760px; }
+.formats { border-collapse: collapse; width: 100%; font-size: 1rem; }
+.formats th, .formats td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.formats th { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.related li { margin: .4rem 0; }
+.book-list { list-style: none; padding: 0; }
+.book-list > li { display: grid; grid-template-columns: 110px 1fr; gap: 1.4rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+.book-list .cover { padding: .6rem .5rem; }
+.book-list .cover-title { font-size: .9rem; }
+.book-list .cover-series, .book-list .cover-author { font-size: .55rem; }
+.book-list .subtitle { font-size: 1rem; margin-bottom: .4rem; }
+.book-list .links { font-size: .95rem; }
+.updated { color: var(--muted); font-size: .9rem; margin-top: 2rem; }
+
+@media (max-width: 820px) {
+  .hero-grid, .pillars, .footer-grid { grid-template-columns: 1fr; }
+  .book-hero { grid-template-columns: 160px 1fr; gap: 1.2rem; }
+  nav a { margin-left: .9rem; font-size: .95rem; }
+}
+@media (max-width: 560px) {
+  .header-row { flex-wrap: wrap; }
+  nav a:first-child { margin-left: 0; }
+  .book-hero { grid-template-columns: 1fr; }
+  .book-hero .cover { max-width: 180px; }
+  .book-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .book-grid .cover-title { font-size: 1.05rem; }
+}

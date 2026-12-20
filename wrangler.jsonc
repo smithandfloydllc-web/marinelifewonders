@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "marinelifewonders",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    // _site/ is the Eleventy build (npm run build) of src/.
+    "directory": "./_site",
+    "binding": "ASSETS",
+    // Every request goes through the Worker so it can 301 www and http:// first.
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "marinelifewonders.com", "custom_domain": true },
+    { "pattern": "www.marinelifewonders.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}

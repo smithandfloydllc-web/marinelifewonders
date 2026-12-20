@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ metaTitle or (title + " | " + site.name) }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ metaTitle or title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{{ page | schema(site, books, { kind: kind, title: title, description: description, pageType: pageType, book: book }) | safe }}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20c4-6 9-6 13 0s9 6 13 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M3 12c4-6 9-6 13 0s9 6 13 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".45"/></svg>
+      <span><strong>{{ site.name }}</strong><small>{{ site.tagline }}</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/books/"{% if page.url.startsWith('/books/') %} aria-current="page"{% endif %}>Books</a>
+      <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+      <a href="/editorial-standards/"{% if page.url == '/editorial-standards/' %} aria-current="page"{% endif %}>Sources</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">{{ site.name }}</p>
+      <p>Clear, sourced explanations of ocean life from the author of the {{ site.series }} series.</p>
+    </div>
+    <div>
+      <p class="footer-head">Site</p>
+      <ul>
+        <li><a href="/books/">The books</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/lucas-s-smith/">The author</a></li>
+        <li><a href="/editorial-standards/">Editorial standards and sources</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-head">Disclosure</p>
+      <p>Book links go to Amazon. Marine Life Wonders is published by {{ site.publisher }}, which also publishes the books.</p>
+    </div>
+  </div>
+  <div class="wrap footer-base">© 2026 {{ site.publisher }}</div>
+</footer>
+</body>
+</html>

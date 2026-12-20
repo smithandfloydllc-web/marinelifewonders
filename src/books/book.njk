@@ -1,0 +1,64 @@
+---
+layout: base.njk
+kind: book
+pageType: ItemPage
+pagination:
+  data: featuredBooks
+  size: 1
+  alias: book
+permalink: "/books/{{ book.slug }}/"
+eleventyComputed:
+  title: "{{ book.title }} by {{ site.author }}"
+  metaTitle: "{{ book.title }}: {{ book.subtitle }} | {{ site.name }}"
+  description: "{{ book.summary }} A book by {{ site.author }}{% if book.series %} in the {{ site.series }} series{% endif %}, in paperback and Kindle."
+---
+{% set b = book %}
+<article class="wrap book-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/books/">Books</a> › {{ b.title }}</nav>
+  <div class="book-hero">
+    {% include "cover.njk" %}
+    <div>
+      {% if b.series %}<p class="eyebrow">{{ site.series }}</p>{% endif %}
+      <h1>{{ b.title }}</h1>
+      <p class="subtitle">{{ b.subtitle }}</p>
+      <p class="byline">By <a href="/lucas-s-smith/">{{ site.author }}</a> · Published by {{ site.publisher }}</p>
+      <p class="lead">{{ b.summary }}</p>
+      <p class="buy">
+        <a class="button" href="{{ b.paperback | amazon }}" rel="nofollow noopener">Paperback on Amazon</a>
+        <a class="button button--ghost" href="{{ b.kindle | amazon }}" rel="nofollow noopener">Kindle edition</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="book-body">
+    <section>
+      <h2>Who it's for</h2>
+      <p>{{ b.forWho }}</p>
+      <p><strong>Reading level:</strong> {{ b.level }}.</p>
+    </section>
+    <section>
+      <h2>What's inside</h2>
+      <ul>{% for i in b.inside %}<li>{{ i }}</li>{% endfor %}</ul>
+      {% if b.chapters %}<p>{{ b.chapters }} chapters.</p>{% endif %}
+    </section>
+    <section>
+      <h2>Formats</h2>
+      <table class="formats">
+        <thead><tr><th scope="col">Format</th><th scope="col">ASIN</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          <tr><td>Paperback</td><td>{{ b.paperback }}</td><td><a href="{{ b.paperback | amazon }}" rel="nofollow noopener">Amazon</a></td></tr>
+          <tr><td>Kindle eBook</td><td>{{ b.kindle }}</td><td><a href="{{ b.kindle | amazon }}" rel="nofollow noopener">Amazon</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Related books</h2>
+      <ul class="related">
+        {% for r in books | where("page", true) %}{% if r.slug != b.slug %}
+        <li><a href="/books/{{ r.slug }}/">{{ r.title }}</a>: {{ r.summary }}</li>
+        {% endif %}{% endfor %}
+      </ul>
+    </section>
+    <p class="updated">Last reviewed: December 20, 2026. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+  </div>
+</article>

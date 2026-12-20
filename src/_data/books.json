@@ -1,0 +1,147 @@
+[
+  {
+    "slug": "marine-biology",
+    "title": "Marine Biology",
+    "subtitle": "A Comprehensive Guide to the Science of Ocean Life and Underwater Ecosystems",
+    "kindle": "B0H2LTM29M",
+    "paperback": "B0H2N3XNKH",
+    "series": true,
+    "page": true,
+    "level": "Adults and teens; no science background needed",
+    "summary": "The broadest book in the series: a start-to-finish introduction to how life works in the ocean, from phytoplankton to migrating whales.",
+    "forWho": "Students starting marine science, nature lovers who want a proper foundation, and anyone who wants to know why the ocean matters to everyone on land.",
+    "inside": [
+      "How marine organisms cope with pressure, darkness and cold",
+      "Ocean zones, food webs and symbiotic relationships",
+      "How coral reefs work and why plankton blooms show up from space",
+      "Life at hydrothermal vents without sunlight",
+      "Climate change, acidification, plastic, overfishing and habitat loss, and what scientists are doing about them"
+    ],
+    "chapters": 14,
+    "topic": "Marine biology"
+  },
+  {
+    "slug": "marine-mammals",
+    "title": "Marine Mammals",
+    "subtitle": "The Biology, Intelligence, and Conservation of Whales, Dolphins, Seals, and More",
+    "kindle": "B0H3D1P266",
+    "paperback": "B0H3FNJKKB",
+    "series": true,
+    "page": true,
+    "level": "Adults and teens; no science background needed",
+    "summary": "How mammals returned to the sea, and the adaptations that let whales out-dive submarines and dolphins hunt by sound.",
+    "forWho": "Students, whale watchers and lifelong nature lovers who want the biology behind the animals, in plain language.",
+    "inside": [
+      "How whales, dolphins, seals, sea otters and manatees evolved for life in the sea",
+      "Anatomy and diving physiology",
+      "Echolocation, communication and intelligence",
+      "Why marine mammals matter to healthy oceans",
+      "Threats from ship strikes to climate change, and conservation successes"
+    ],
+    "topic": "Marine mammals"
+  },
+  {
+    "slug": "sea-turtles",
+    "title": "Sea Turtles",
+    "subtitle": "Biology, Behavior, and the Fight to Protect an Ancient Ocean Traveler",
+    "kindle": "B0H5TQNNPQ",
+    "paperback": "B0H5T27R4C",
+    "series": true,
+    "page": true,
+    "level": "Adults and teens; no science background needed",
+    "summary": "A clear guide to an animal that has crossed the oceans for over 100 million years and now faces its hardest test.",
+    "forWho": "Beachgoers, students, teachers and new turtle-nesting volunteers.",
+    "inside": [
+      "How sea turtles live, navigate and return to the beaches where they hatched",
+      "The threats they face, from bycatch and plastic to poaching and disappearing beaches",
+      "Simple, practical actions anyone can take to help"
+    ],
+    "topic": "Sea turtles"
+  },
+  {
+    "slug": "marine-conservation",
+    "title": "Marine Conservation",
+    "subtitle": "A Practical Guide to Protecting Ocean Biodiversity in a Changing World",
+    "kindle": "B0H34SW81Y",
+    "paperback": "B0H36QLWF8",
+    "series": false,
+    "page": true,
+    "level": "Adults; students and practitioners",
+    "summary": "An action-oriented guide that moves from the state of the oceans to solutions that have worked, and how to repeat them.",
+    "forWho": "Students, conservation professionals and coastal community advocates who want to act, not just read about problems.",
+    "inside": [
+      "The pressures pushing ocean ecosystems toward tipping points: warming, acidification, plastic, overfishing, habitat loss",
+      "Case studies of what works and what does not",
+      "A final chapter on assessing local needs, setting goals, choosing interventions, finding funding and tracking progress"
+    ],
+    "topic": "Marine conservation"
+  },
+  {
+    "slug": "coral-reefs",
+    "title": "Coral Reefs",
+    "subtitle": "Understanding the World's Most Biodiverse Underwater Ecosystems and How to Save Them",
+    "kindle": "B0H17K8VLX",
+    "paperback": "B0H18N6HBX",
+    "series": true,
+    "page": true,
+    "level": "Adults and teens; no science background needed",
+    "summary": "How a tiny polyp builds structures visible from space, why reefs are disappearing, and what can still be done.",
+    "forWho": "First-time divers, students building a base in marine science, and readers looking for grounded hope.",
+    "inside": [
+      "How coral polyps build reefs, generation by generation",
+      "The partnerships and food webs that make reefs so rich in life",
+      "Bleaching and the other threats reefs face",
+      "Restoration techniques and actions individuals and communities can take"
+    ],
+    "topic": "Coral reefs"
+  },
+  {
+    "slug": "deep-sea-exploration",
+    "title": "Deep Sea Exploration",
+    "subtitle": "Venturing Into Earth's Final Frontier and the Extraordinary Life Found There",
+    "kindle": "B0H2922MXK",
+    "paperback": "B0H2B2W657",
+    "series": true,
+    "page": true,
+    "level": "Adults and teens; no science background needed",
+    "summary": "A guided descent through every layer of the ocean, from early submersibles to life at hydrothermal vents and the deepest trenches.",
+    "forWho": "Curious readers and marine science students who want an up-to-date guide to the last great wilderness on Earth.",
+    "inside": [
+      "The explorers and vehicles that opened up the deep",
+      "Hydrothermal vents, trenches and the animals that live there",
+      "Chemosynthesis: life without sunlight",
+      "Seafloor mapping and the deep-sea mining debate",
+      "How studying our ocean floor helps the search for life on other moons"
+    ],
+    "topic": "The deep sea"
+  },
+  {
+    "slug": "plankton",
+    "title": "Plankton",
+    "subtitle": "The Invisible Powerhouses Driving Ocean Productivity and Earth's Climate",
+    "kindle": "B0H4YWR92P",
+    "paperback": "B0H4ZLQ7XF",
+    "series": true,
+    "page": true,
+    "level": "Adults and teens; teachers",
+    "summary": "The microscopic drifters that make much of the oxygen we breathe, feed the ocean food web and pull carbon out of the air.",
+    "forWho": "Students, teachers building a lesson and budding marine biologists.",
+    "inside": [
+      "What plankton are and how they are grouped",
+      "Their role at the base of the ocean food web",
+      "How plankton shape oxygen and the carbon cycle",
+      "What a changing ocean means for plankton, and for us"
+    ],
+    "chapters": 16,
+    "topic": "Plankton"
+  },
+  { "slug": "coral-reef-animals", "title": "Coral Reef Animals", "subtitle": "Life in the Ocean's Most Vibrant Cities", "kindle": "B0H7QSDHY6", "paperback": "B0H7QRNGWM", "series": true, "page": false },
+  { "slug": "marine-ecosystems", "title": "Marine Ecosystems", "subtitle": "Exploring the Complex Web of Life That Sustains Our Oceans", "kindle": "B0H38PZT67", "paperback": "B0H3BY7GCH", "series": true, "page": false },
+  { "slug": "marine-biodiversity", "title": "Marine Biodiversity", "subtitle": "Exploring the Richness of Ocean Life and the Science of Protecting It", "kindle": "B0H2BTJT5R", "paperback": "B0H2DPNFFC", "series": true, "page": false },
+  { "slug": "ocean-life", "title": "Ocean Life", "subtitle": "Discovering the Extraordinary Creatures and Habitats of the Sea", "kindle": "B0GT2NHBPY", "paperback": "B0GT5G2PD4", "series": true, "page": false },
+  { "slug": "aquatic-life", "title": "Aquatic Life", "subtitle": "A Complete Guide to Freshwater and Marine Organisms and Their Environments", "kindle": "B0GX33TK5G", "paperback": "B0H1J4QHQN", "series": true, "page": false },
+  { "slug": "amazing-sea-animals", "title": "Amazing Sea Animals", "subtitle": "Incredible Abilities and Astonishing Lives Beneath the Waves", "kindle": "B0H8B99V45", "paperback": "B0H8BJ7ZN1", "series": true, "page": false },
+  { "slug": "marine-wildlife-wonders", "title": "Marine Wildlife Wonders", "subtitle": "A Visual and Scientific Journey Through Ocean Fauna", "kindle": "B0H4G38183", "paperback": "B0H4JCHJ61", "series": true, "page": false },
+  { "slug": "aquaculture", "title": "Aquaculture", "subtitle": "A Modern Guide to Sustainable Fish and Seafood Farming for a Growing World", "kindle": "B0H1LPPG16", "paperback": "B0H1PWWS3D", "series": false, "page": false },
+  { "slug": "sustainable-fisheries", "title": "Sustainable Fisheries", "subtitle": "Science, Policy, and Practice for Managing the World's Fish Stocks Responsibly", "kindle": "B0H6KWFJD5", "paperback": "B0H6L1SKBG", "series": false, "page": false }
+]

@@ -1,0 +1,82 @@
+---
+layout: base.njk
+kind: home
+title: "Marine Life, Explained"
+metaTitle: "Marine Life, Explained | Marine Life Wonders"
+description: "Marine life explained clearly and in order: whales, sea turtles, coral reefs, plankton and the deep sea, with sources on every page and a book behind every topic."
+permalink: /
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">{{ site.series }}</p>
+      <h1>Marine Life, Explained</h1>
+      <p class="lead">Marine life is every animal, plant and microorganism that lives in the salt water of seas and oceans, from microscopic phytoplankton to the blue whale. Scientists have documented more than 242,000 marine species, and perhaps two million more have yet to be described (<a href="https://en.wikipedia.org/wiki/Marine_life">Wikipedia, Marine life</a>).</p>
+      <p>Marine Life Wonders explains that world clearly and in order, for curious adults, students and the parents who teach them. Every page names its sources, and every topic has a book behind it for readers who want to go further.</p>
+      <p class="hero-actions"><a class="button" href="#topics">Start with a topic</a> <a class="button button--ghost" href="/books/">See the books</a></p>
+    </div>
+    <figure class="depth-figure" aria-label="The ocean's light zones by depth">
+      <svg viewBox="0 0 240 300" role="img">
+        <title>Ocean zones by depth</title>
+        <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9fc2"/><stop offset=".25" stop-color="#1f5f86"/><stop offset=".6" stop-color="#0d2f4c"/><stop offset="1" stop-color="#050f1d"/></linearGradient></defs>
+        <rect x="0" y="0" width="240" height="300" rx="12" fill="url(#sea)"/>
+        <g font-family="Source Sans 3, sans-serif" font-size="11" fill="#e9f3f8">
+          <text x="14" y="30">Sunlight zone</text><text x="226" y="30" text-anchor="end" opacity=".8">0–200 m</text>
+          <line x1="14" y1="62" x2="226" y2="62" stroke="#e9f3f8" stroke-opacity=".25"/>
+          <text x="14" y="84">Twilight zone</text><text x="226" y="84" text-anchor="end" opacity=".8">200–1,000 m</text>
+          <line x1="14" y1="118" x2="226" y2="118" stroke="#e9f3f8" stroke-opacity=".25"/>
+          <text x="14" y="140">Midnight zone</text><text x="226" y="140" text-anchor="end" opacity=".8">1,000–4,000 m</text>
+          <line x1="14" y1="178" x2="226" y2="178" stroke="#e9f3f8" stroke-opacity=".25"/>
+          <text x="14" y="200">Abyssal zone</text><text x="226" y="200" text-anchor="end" opacity=".8">4,000–6,000 m</text>
+          <line x1="14" y1="236" x2="226" y2="236" stroke="#e9f3f8" stroke-opacity=".25"/>
+          <text x="14" y="258">Hadal zone</text><text x="226" y="258" text-anchor="end" opacity=".8">6,000 m +</text>
+        </g>
+      </svg>
+      <figcaption>Ocean zones by depth. Source: <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="topics">
+  <div class="wrap">
+    <h2>Start with a topic</h2>
+    <p class="section-lead">Seven areas of marine life, each covered in depth by one of the books. Guides on each topic are being added through 2027.</p>
+    <ul class="topic-grid">
+      {% for t in site.topics %}{% set b = books | bookBySlug(t.book) %}
+      <li class="topic-card">
+        <h3>{{ t.name }}</h3>
+        <p>{{ t.blurb }}</p>
+        <a href="/books/{{ b.slug }}/">Read about <cite>{{ b.title }}</cite></a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap">
+    <h2>How this site is different</h2>
+    <div class="pillars">
+      <div><h3>Explained clearly</h3><p>Plain language, terms defined once, and diagrams wherever a picture explains faster than words.</p></div>
+      <div><h3>Checked and sourced</h3><p>Facts come from NOAA, the IUCN Red List, the World Register of Marine Species and peer-reviewed research, and each page shows when it was last reviewed. <a href="/editorial-standards/">How we source</a>.</p></div>
+      <div><h3>Go deeper with the books</h3><p>Each topic points to the book in the {{ site.series }} series that covers it in full.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>The books</h2>
+    <p class="section-lead">{{ site.series }} is a series by {{ site.author }}, published by {{ site.publisher }}. Each book stands on its own and can be read in any order.</p>
+    <ul class="book-grid">
+      {% for b in books | where("page", true) %}
+      <li class="book-card">
+        <a href="/books/{{ b.slug }}/">{% include "cover.njk" %}<span class="book-card-title">{{ b.title }}</span></a>
+        <p>{{ b.summary }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p><a href="/books/">See all books in the series</a></p>
+  </div>
+</section>
+<p class="wrap updated">Last reviewed: December 20, 2026</p>
