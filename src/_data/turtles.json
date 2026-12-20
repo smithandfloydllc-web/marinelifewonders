@@ -1,182 +1,413 @@
 [
-  {
-    "slug": "green-sea-turtle",
-    "name": "Green sea turtle",
-    "sci": "Chelonia mydas",
-    "wiki": "https://en.wikipedia.org/wiki/Green_sea_turtle",
-    "noaa": "https://www.fisheries.noaa.gov/species/green-turtle",
-    "iucnSrc": ["IUCN Red List update, October 2025", "https://iucn.org/node/45130"],
-    "group": "Hard-shelled sea turtle",
-    "title": "Green Sea Turtle: Size, Diet, Nesting and Status",
-    "description": "The green sea turtle is the largest hard-shelled sea turtle and the only plant-eater: 3 to 4 feet long and up to 400 pounds. Diet, nesting, lifespan and status, with sources.",
-    "lead": "The green sea turtle (Chelonia mydas) is the largest hard-shelled sea turtle and the only sea turtle that eats mainly plants as an adult. Adults are 3 to 4 feet long and weigh up to 400 pounds. They are named for the greenish color of their fat, not their shells.",
-    "facts": [
-      ["Scientific name", "Chelonia mydas"],
-      ["Family", "Cheloniidae (hard-shelled sea turtles)"],
-      ["Length", "3 to 4 feet (about 0.9 to 1.2 m)"],
-      ["Weight", "250 to 400 pounds"],
-      ["Lifespan", "Unknown; estimated at 70 years or more"],
-      ["Maturity", "Females mature at 25 to 35 years"],
-      ["Diet", "Mainly algae and seagrasses"],
-      ["Range", "Tropical and subtropical seas worldwide; nests in more than 80 countries"],
-      ["IUCN Red List", "Least Concern (moved from Endangered in October 2025)"],
-      ["US Endangered Species Act", "11 populations listed: 3 endangered, 8 threatened"]
-    ],
-    "sections": [
-      {"h": "Why is it called the green sea turtle?", "p": [
-        "Not because of its shell. Adult shells are dark brown, gray or olive with a yellow-to-white underside. NOAA Fisheries explains that the name comes from the color of the turtle's fat. That color was once credited to its plant diet, but other sea turtles have greenish fat too."
-      ]},
-      {"h": "What green sea turtles eat", "p": [
-        "Green turtles are the only herbivorous sea turtle. Adults graze mainly on algae and seagrasses, though they sometimes take invertebrates or discarded fish and bait, and the East Pacific population eats more animal prey. Young green turtles live in the open ocean for several years, feeding on plants and small animals in floating drift communities such as <em>Sargassum</em>, before moving to shallow coastal feeding grounds. See <a href=\"/sea-turtles/what-do-sea-turtles-eat/\">what sea turtles eat</a> for every species."
-      ]},
-      {"h": "Nesting", "p": [
-        "Adults migrate every 2 to 5 years between their feeding grounds and nesting beaches, often hundreds to thousands of miles each way. Females come ashore alone at night, lay about 110 eggs per nest, and nest every two weeks or so over several months. The eggs incubate for about two months, and the hatchlings find the sea by heading away from the dark dune line toward the brighter horizon over the water. The <a href=\"/sea-turtles/life-cycle/\">sea turtle life cycle</a> page follows each stage."
-      ]},
-      {"h": "Recovery and threats", "p": [
-        "The green turtle is a conservation success story. In October 2025 the IUCN moved it from Endangered to Least Concern worldwide because the global population is rebounding. The largest nesting colonies are at Raine Island on Australia's Great Barrier Reef (up to 60,000 females in a peak season) and Tortuguero, Costa Rica (about 30,000 females a season), and nest counts in Florida and Hawaii are trending upward.",
-        "Recovery is not complete. In the US, 11 green turtle populations remain protected under the Endangered Species Act. The main threat in US waters is bycatch in fishing gear; others are hunting of turtles and eggs, loss of nesting beaches, vessel strikes, marine debris, and a tumor-causing disease, fibropapillomatosis, that is most common in green turtles."
-      ]}
-    ],
-    "faq": [
-      ["How big do green sea turtles get?", "Adults are 3 to 4 feet long and weigh about 250 to 400 pounds, according to NOAA Fisheries."],
-      ["Are green sea turtles endangered?", "Not globally anymore: the IUCN moved the green turtle from Endangered to Least Concern in October 2025. In the US, its 11 populations are still listed under the Endangered Species Act, three as endangered and eight as threatened."],
-      ["What do green sea turtles eat?", "Mainly algae and seagrasses. They are the only sea turtle that is herbivorous as an adult."],
-      ["How long do green sea turtles live?", "Their lifespan is not known for certain, but NOAA estimates 70 years or more. Females do not start breeding until they are 25 to 35."]
+ {
+  "slug": "green-sea-turtle",
+  "name": "Green sea turtle",
+  "sci": "Chelonia mydas",
+  "wiki": "https://en.wikipedia.org/wiki/Green_sea_turtle",
+  "noaa": "https://www.fisheries.noaa.gov/species/green-turtle",
+  "iucnSrc": [
+   "IUCN Red List update, October 2025",
+   "https://iucn.org/press-release/202510/arctic-seals-threatened-climate-change-birds-decline-globally-iucn-red-list"
+  ],
+  "group": "Hard-shelled sea turtle",
+  "title": "Green Sea Turtle: Size, Diet, Nesting and Status",
+  "description": "The green sea turtle is the largest hard-shelled sea turtle and the only plant-eater: 3 to 4 feet long and up to 400 pounds. Diet, nesting, lifespan and status, with sources.",
+  "lead": "The green sea turtle (Chelonia mydas) is the largest hard-shelled sea turtle and the only sea turtle that eats mainly plants as an adult. Adults are 3 to 4 feet long and weigh up to 400 pounds. They are named for the greenish color of their fat, not their shells.",
+  "facts": [
+   [
+    "Scientific name",
+    "Chelonia mydas"
+   ],
+   [
+    "Family",
+    "Cheloniidae (hard-shelled sea turtles)"
+   ],
+   [
+    "Length",
+    "3 to 4 feet (about 0.9 to 1.2 m)"
+   ],
+   [
+    "Weight",
+    "250 to 400 pounds"
+   ],
+   [
+    "Lifespan",
+    "Unknown; estimated at 70 years or more"
+   ],
+   [
+    "Maturity",
+    "Females mature at 25 to 35 years"
+   ],
+   [
+    "Diet",
+    "Mainly algae and seagrasses"
+   ],
+   [
+    "Range",
+    "Tropical and subtropical seas worldwide; nests in more than 80 countries"
+   ],
+   [
+    "IUCN Red List",
+    "Least Concern (moved from Endangered in October 2025)"
+   ],
+   [
+    "US Endangered Species Act",
+    "11 populations listed: 3 endangered, 8 threatened"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Why is it called the green sea turtle?",
+    "p": [
+     "Not because of its shell. Adult shells are dark brown, gray or olive with a yellow-to-white underside. NOAA Fisheries explains that the name comes from the color of the turtle's fat. That color was once credited to its plant diet, but other sea turtles have greenish fat too."
     ]
-  },
-  {
-    "slug": "loggerhead-sea-turtle",
-    "name": "Loggerhead sea turtle",
-    "sci": "Caretta caretta",
-    "wiki": "https://en.wikipedia.org/wiki/Loggerhead_sea_turtle",
-    "noaa": "https://www.fisheries.noaa.gov/species/loggerhead-turtle",
-    "iucnSrc": ["WWF, Marine turtles", "https://wwf.panda.org/discover/our_focus/wildlife_practice/profiles/reptiles/marine_turtles"],
-    "group": "Hard-shelled sea turtle",
-    "title": "Loggerhead Sea Turtle: Size, Diet, Nesting and Status",
-    "description": "The loggerhead is the most common sea turtle nesting in the US: 2.5 to 3.5 feet long, up to 350 pounds, with a huge head and crushing jaws. Diet, nesting and status, with sources.",
-    "lead": "The loggerhead sea turtle (Caretta caretta) is named for its large head and powerful jaws, which crush shellfish. Adults are 2.5 to 3.5 feet long and weigh 200 to 350 pounds, and loggerheads are the most common sea turtle nesting in the United States.",
-    "facts": [
-      ["Scientific name", "Caretta caretta"],
-      ["Family", "Cheloniidae (hard-shelled sea turtles)"],
-      ["Length", "2.5 to 3.5 feet (about 0.8 to 1.1 m)"],
-      ["Weight", "200 to 350 pounds"],
-      ["Lifespan", "Unknown; NOAA estimates 70 to 80 years or more"],
-      ["Maturity", "Females mature at about 35 years"],
-      ["Diet", "Mostly bottom-dwelling invertebrates: whelks, conch, crabs, horseshoe crabs"],
-      ["Range", "Subtropical and temperate Atlantic, Pacific and Indian oceans and the Mediterranean"],
-      ["IUCN Red List", "Vulnerable"],
-      ["US Endangered Species Act", "9 populations listed: 5 endangered, 4 threatened"]
-    ],
-    "sections": [
-      {"h": "A head built for shellfish", "p": [
-        "The loggerhead's oversized head holds the muscles for jaws strong enough to crush hard-shelled prey. Coastal juveniles and adults eat mostly bottom-dwelling invertebrates such as whelks, conch, crabs and horseshoe crabs. Adults have a slightly heart-shaped, reddish-brown shell and a pale yellow underside."
-      ]},
-      {"h": "Years at sea, then the coast", "p": [
-        "Loggerhead hatchlings and juveniles spend their first 7 to 15 years in the open ocean, where they eat floating food, sometimes including plastic. They then move to coastal waters for another decade or more before they mature. Some journeys are enormous: Pacific loggerheads that hatch in Japan and Australia have been satellite-tracked to feeding grounds off Baja California, Peru and Chile, nearly 8,000 miles away."
-      ]},
-      {"h": "Nesting in the United States", "p": [
-        "More loggerheads nest in the US than any other sea turtle: well over 100,000 nests a year, along the beaches of Florida, Georgia, South Carolina, North Carolina and the Gulf coast. Females lay three to five nests a season, about two weeks apart, with roughly 100 eggs in each. Only two nesting groups in the world exceed 10,000 females a year: peninsular Florida and Oman.",
-        "In loggerhead nests, the temperature of the sand decides the hatchlings' sex: cooler nests produce males and warmer nests produce females."
-      ]},
-      {"h": "Threats", "p": [
-        "Bycatch in fishing gear is the greatest continuing threat. Others include hunting of turtles and eggs, coastal development and beachfront lighting, vessel strikes, marine debris and hotter, eroding beaches. Some populations have fallen sharply: the North Pacific population, which nests only in Japan, has declined 50 to 90 percent over the last 60 years, and South Pacific nesting females have dropped from about 3,500 a year in 1977 to around 500."
-      ]}
-    ],
-    "faq": [
-      ["How big do loggerhead sea turtles get?", "Adults are 2.5 to 3.5 feet long and weigh 200 to 350 pounds, according to NOAA Fisheries."],
-      ["Why are they called loggerheads?", "For their unusually large heads, which hold the jaw muscles they use to crush shellfish."],
-      ["Are loggerhead sea turtles endangered?", "The IUCN lists the loggerhead as Vulnerable. Under the US Endangered Species Act, five of its nine populations are endangered and four are threatened."],
-      ["Where do loggerheads nest in the US?", "Mainly in Florida, plus Georgia, South Carolina, North Carolina and the Gulf coast. US beaches see more than 100,000 loggerhead nests a year."]
+   },
+   {
+    "h": "What green sea turtles eat",
+    "p": [
+     "Green turtles are the only herbivorous sea turtle. Adults graze mainly on algae and seagrasses, though they sometimes take invertebrates or discarded fish and bait, and the East Pacific population eats more animal prey. Young green turtles live in the open ocean for several years, feeding on plants and small animals in floating drift communities such as <em>Sargassum</em>, before moving to shallow coastal feeding grounds. See <a href=\"/sea-turtles/what-do-sea-turtles-eat/\">what sea turtles eat</a> for every species."
     ]
-  },
-  {
-    "slug": "leatherback-sea-turtle",
-    "name": "Leatherback sea turtle",
-    "sci": "Dermochelys coriacea",
-    "wiki": "https://en.wikipedia.org/wiki/Leatherback_sea_turtle",
-    "noaa": "https://www.fisheries.noaa.gov/species/leatherback-turtle",
-    "iucnSrc": ["WWF, Marine turtles", "https://wwf.panda.org/discover/our_focus/wildlife_practice/profiles/reptiles/marine_turtles"],
-    "group": "Leatherback family",
-    "title": "Leatherback Sea Turtle: The Largest Turtle in the World",
-    "description": "The leatherback is the largest turtle on Earth: 5 to 6 feet long and up to 1,000 pounds, with a soft, leathery shell. It eats jellyfish, dives 4,000 feet and swims 10,000 miles a year.",
-    "lead": "The leatherback sea turtle (Dermochelys coriacea) is the largest turtle in the world: 5 to 6 feet long and 750 to 1,000 pounds. It is the only sea turtle without a hard shell, it lives almost entirely on jellyfish, and it travels farther than almost any other animal on Earth.",
-    "facts": [
-      ["Scientific name", "Dermochelys coriacea"],
-      ["Family", "Dermochelyidae (its only living member)"],
-      ["Length", "5 to 6 feet (about 1.5 to 1.8 m)"],
-      ["Weight", "750 to 1,000 pounds"],
-      ["Lifespan", "Unknown; estimated at 45 to 50 years or more"],
-      ["Maturity", "9 to 20 years on average"],
-      ["Diet", "Jellyfish, salps and other soft-bodied prey"],
-      ["Diving", "To about 4,000 feet, for up to 85 minutes"],
-      ["Range", "Atlantic, Pacific and Indian oceans: the widest range of any reptile"],
-      ["IUCN Red List", "Vulnerable"],
-      ["US Endangered Species Act", "Endangered (listed 1970)"]
-    ],
-    "sections": [
-      {"h": "A shell made of skin", "p": [
-        "Instead of hard scutes, the leatherback's back is covered in mostly black, rubbery skin over a layer of small bones, with seven ridges running down its length to a blunt point. Its front flippers are longer, for its size, than any other sea turtle's. NOAA notes that the species has existed in its current form since the age of the dinosaurs."
-      ]},
-      {"h": "A jellyfish specialist", "p": [
-        "Leatherbacks feed on soft-bodied open-ocean animals such as jellyfish and salps. Sharp-edged jaws with tooth-like points, and backward-pointing spines lining the mouth and throat, let them hold on to slippery prey. To find it they dive to about 4,000 feet, deeper than any other turtle, and can stay down for up to 85 minutes."
-      ]},
-      {"h": "Record-breaking travelers", "p": [
-        "Some leatherbacks swim more than 10,000 miles a year between nesting beaches and feeding grounds. Western Pacific leatherbacks cross the entire Pacific, a trip of nearly 7,000 miles that takes 10 to 12 months. Females return to nest every 2 to 4 years, laying several clutches of around 100 eggs about 8 to 12 days apart."
-      ]},
-      {"h": "A species in trouble", "p": [
-        "The global population has fallen by about 40 percent over the past three generations, and Pacific leatherbacks have fared far worse. Eastern Pacific nesting has dropped by more than 90 percent, and the largest Western Pacific nesting population by more than 80 percent. In Malaysia, nesting fell from about 10,000 nests in 1953 to fewer than two a year since 2003.",
-        "Bycatch in fishing gear is the main threat. Others are hunting of turtles and eggs, lost nesting beaches, vessel strikes, plastic and other debris they can swallow or get tangled in, and hotter sand that can kill eggs or skew hatchling sex ratios."
-      ]}
-    ],
-    "faq": [
-      ["How big is a leatherback sea turtle?", "Adults are 5 to 6 feet long and weigh 750 to 1,000 pounds, making them the largest turtles in the world."],
-      ["What do leatherback sea turtles eat?", "Jellyfish and other soft-bodied prey such as salps. Spines in the mouth and throat help them hold on to it."],
-      ["How deep can a leatherback dive?", "To about 4,000 feet, deeper than any other turtle, and for up to 85 minutes."],
-      ["Are leatherback sea turtles endangered?", "The IUCN lists the species as Vulnerable worldwide, but Pacific populations have collapsed. In the US, the leatherback has been listed as endangered since 1970."]
+   },
+   {
+    "h": "Nesting",
+    "p": [
+     "Adults migrate every 2 to 5 years between their feeding grounds and nesting beaches, often hundreds to thousands of miles each way. Females come ashore alone at night, lay about 110 eggs per nest, and nest every two weeks or so over several months. The eggs incubate for about two months, and the hatchlings find the sea by heading away from the dark dune line toward the brighter horizon over the water. The <a href=\"/sea-turtles/life-cycle/\">sea turtle life cycle</a> page follows each stage."
     ]
-  },
-  {
-    "slug": "hawksbill-sea-turtle",
-    "name": "Hawksbill sea turtle",
-    "sci": "Eretmochelys imbricata",
-    "wiki": "https://en.wikipedia.org/wiki/Hawksbill_sea_turtle",
-    "noaa": "https://www.fisheries.noaa.gov/species/hawksbill-turtle",
-    "iucnSrc": ["WWF, Marine turtles", "https://wwf.panda.org/discover/our_focus/wildlife_practice/profiles/reptiles/marine_turtles"],
-    "group": "Hard-shelled sea turtle",
-    "title": "Hawksbill Sea Turtle: Size, Diet, Shell and Status",
-    "description": "The hawksbill is a critically endangered coral reef turtle with a hawk-like beak: 2 to 3.5 feet long, 100 to 150 pounds, living mainly on sponges. Diet, nesting and threats, with sources.",
-    "lead": "The hawksbill sea turtle (Eretmochelys imbricata) is a coral reef turtle with a narrow, hawk-like beak and a beautifully patterned shell. Adults are 2 to 3.5 feet long and weigh 100 to 150 pounds. The IUCN lists it as Critically Endangered.",
-    "facts": [
-      ["Scientific name", "Eretmochelys imbricata"],
-      ["Family", "Cheloniidae (hard-shelled sea turtles)"],
-      ["Length", "2 to 3.5 feet (about 0.6 to 1.1 m)"],
-      ["Weight", "100 to 150 pounds"],
-      ["Lifespan", "Unknown; estimated at 50 to 60 years"],
-      ["Maturity", "20 to 35 years"],
-      ["Diet", "Mainly sea sponges; also algae, corals, mollusks, crustaceans and jellyfish"],
-      ["Range", "Tropical and subtropical Atlantic, Pacific and Indian oceans, mainly on coral reefs"],
-      ["IUCN Red List", "Critically Endangered"],
-      ["US Endangered Species Act", "Endangered (listed 1970)"]
-    ],
-    "sections": [
-      {"h": "The beak and the shell", "p": [
-        "Hawksbills have a tapered head and a narrow, pointed beak shaped like a hawk's, with a V-shaped lower jaw. Their shell is mottled amber, orange, red, yellow, black and brown, with overlapping scutes and a serrated back edge. That shell is the reason for much of their decline."
-      ]},
-      {"h": "A sponge-eater on the reef", "p": [
-        "Hawksbills spend roughly their first 1 to 5 years in the open sea, then settle in nearshore habitats, especially healthy coral reefs. NOAA Fisheries calls them the only sea turtle that can survive on a diet made up mainly of sponges. They also eat algae, corals, mollusks, crustaceans, sea urchins, small fish and jellyfish, and in Hawaii, where sponges are scarce, they eat whatever is available."
-      ]},
-      {"h": "Nesting", "p": [
-        "Females nest every 1 to 5 years, usually on small, isolated pocket beaches, laying three to five nests a season with about 130 to 160 eggs in each. The largest nesting populations are in Australia and the Solomon Islands. In the US, 500 to 1,000 nests are laid each year on Mona Island, Puerto Rico, while only 10 to 25 females nest in Hawaii."
-      ]},
-      {"h": "Threats", "p": [
-        "Hawksbill shell, sold as \"tortoiseshell,\" has long been carved into jewelry and trinkets, and illegal hunting continues in many places. International trade in sea turtle products is banned under CITES Appendix I. The species also faces bycatch, loss of nesting beaches and coral reef habitat, egg predation, vessel strikes, debris and changing ocean conditions."
-      ]}
-    ],
-    "faq": [
-      ["How big do hawksbill sea turtles get?", "Adults are 2 to 3.5 feet long and weigh 100 to 150 pounds, according to NOAA Fisheries."],
-      ["What do hawksbill sea turtles eat?", "Mainly sea sponges. They are the only sea turtle that can live on a diet made up mostly of sponges, though they also eat algae, corals, mollusks and other invertebrates."],
-      ["Why are hawksbills critically endangered?", "Mostly because of hunting for their shell, sold as tortoiseshell, along with bycatch and the loss of nesting beaches and coral reefs."],
-      ["Where do hawksbills live?", "In tropical and subtropical waters of the Atlantic, Pacific and Indian oceans, mainly around coral reefs."]
+   },
+   {
+    "h": "Recovery and threats",
+    "p": [
+     "The green turtle is a conservation success story. In October 2025 the IUCN moved it from Endangered to Least Concern worldwide because the global population is rebounding. The largest nesting colonies are at Raine Island on Australia's Great Barrier Reef (up to 60,000 females in a peak season) and Tortuguero, Costa Rica (about 30,000 females a season), and nest counts in Florida and Hawaii are trending upward.",
+     "Recovery is not complete. In the US, 11 green turtle populations remain protected under the Endangered Species Act. The main threat in US waters is bycatch in fishing gear; others are hunting of turtles and eggs, loss of nesting beaches, vessel strikes, marine debris, and a tumor-causing disease, fibropapillomatosis, that is most common in green turtles."
     ]
-  }
+   }
+  ],
+  "faq": [
+   [
+    "How big do green sea turtles get?",
+    "Adults are 3 to 4 feet long and weigh about 250 to 400 pounds, according to NOAA Fisheries."
+   ],
+   [
+    "Are green sea turtles endangered?",
+    "Not globally anymore: the IUCN moved the green turtle from Endangered to Least Concern in October 2025. In the US, its 11 populations are still listed under the Endangered Species Act, three as endangered and eight as threatened."
+   ],
+   [
+    "What do green sea turtles eat?",
+    "Mainly algae and seagrasses. They are the only sea turtle that is herbivorous as an adult."
+   ],
+   [
+    "How long do green sea turtles live?",
+    "Their lifespan is not known for certain, but NOAA estimates 70 years or more. Females do not start breeding until they are 25 to 35."
+   ]
+  ]
+ },
+ {
+  "slug": "loggerhead-sea-turtle",
+  "name": "Loggerhead sea turtle",
+  "sci": "Caretta caretta",
+  "wiki": "https://en.wikipedia.org/wiki/Loggerhead_sea_turtle",
+  "noaa": "https://www.fisheries.noaa.gov/species/loggerhead-turtle",
+  "iucnSrc": [
+   "IUCN Red List: Caretta caretta (assessed 2015)",
+   "https://www.iucnredlist.org/species/3897/119333622"
+  ],
+  "group": "Hard-shelled sea turtle",
+  "title": "Loggerhead Sea Turtle: Size, Diet, Nesting and Status",
+  "description": "The loggerhead is the most common sea turtle nesting in the US: 2.5 to 3.5 feet long, up to 350 pounds, with a huge head and crushing jaws. Diet, nesting and status, with sources.",
+  "lead": "The loggerhead sea turtle (Caretta caretta) is named for its large head and powerful jaws, which crush shellfish. Adults are 2.5 to 3.5 feet long and weigh 200 to 350 pounds, and loggerheads are the most common sea turtle nesting in the United States.",
+  "facts": [
+   [
+    "Scientific name",
+    "Caretta caretta"
+   ],
+   [
+    "Family",
+    "Cheloniidae (hard-shelled sea turtles)"
+   ],
+   [
+    "Length",
+    "2.5 to 3.5 feet (about 0.8 to 1.1 m)"
+   ],
+   [
+    "Weight",
+    "200 to 350 pounds"
+   ],
+   [
+    "Lifespan",
+    "Unknown; NOAA estimates 70 to 80 years or more"
+   ],
+   [
+    "Maturity",
+    "Females mature at about 35 years"
+   ],
+   [
+    "Diet",
+    "Mostly bottom-dwelling invertebrates: whelks, conch, crabs, horseshoe crabs"
+   ],
+   [
+    "Range",
+    "Subtropical and temperate Atlantic, Pacific and Indian oceans and the Mediterranean"
+   ],
+   [
+    "IUCN Red List",
+    "Vulnerable (assessed 2015)"
+   ],
+   [
+    "US Endangered Species Act",
+    "9 populations listed: 5 endangered, 4 threatened"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "A head built for shellfish",
+    "p": [
+     "The loggerhead's oversized head holds the muscles for jaws strong enough to crush hard-shelled prey. Coastal juveniles and adults eat mostly bottom-dwelling invertebrates such as whelks, conch, crabs and horseshoe crabs. Adults have a slightly heart-shaped, reddish-brown shell and a pale yellow underside."
+    ]
+   },
+   {
+    "h": "Years at sea, then the coast",
+    "p": [
+     "Loggerhead hatchlings and juveniles spend their first 7 to 15 years in the open ocean, where they eat floating food, sometimes including plastic. They then move to coastal waters for another decade or more before they mature. Some journeys are enormous: Pacific loggerheads that hatch in Japan and Australia have been satellite-tracked to feeding grounds off Baja California, Peru and Chile, nearly 8,000 miles away."
+    ]
+   },
+   {
+    "h": "Nesting in the United States",
+    "p": [
+     "More loggerheads nest in the US than any other sea turtle: well over 100,000 nests a year, along the beaches of Florida, Georgia, South Carolina, North Carolina and the Gulf coast. Females lay three to five nests a season, about two weeks apart, with roughly 100 eggs in each. Only two nesting groups in the world exceed 10,000 females a year: peninsular Florida and Oman.",
+     "In loggerhead nests, the temperature of the sand decides the hatchlings' sex: cooler nests produce males and warmer nests produce females."
+    ]
+   },
+   {
+    "h": "Threats",
+    "p": [
+     "Bycatch in fishing gear is the greatest continuing threat. Others include hunting of turtles and eggs, coastal development and beachfront lighting, vessel strikes, marine debris and hotter, eroding beaches. Some populations have fallen sharply: the North Pacific population, which nests only in Japan, has declined 50 to 90 percent over the last 60 years, and South Pacific nesting females have dropped from about 3,500 a year in 1977 to around 500."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "How big do loggerhead sea turtles get?",
+    "Adults are 2.5 to 3.5 feet long and weigh 200 to 350 pounds, according to NOAA Fisheries."
+   ],
+   [
+    "Why are they called loggerheads?",
+    "For their unusually large heads, which hold the jaw muscles they use to crush shellfish."
+   ],
+   [
+    "Are loggerhead sea turtles endangered?",
+    "The IUCN lists the loggerhead as Vulnerable. Under the US Endangered Species Act, five of its nine populations are endangered and four are threatened."
+   ],
+   [
+    "Where do loggerheads nest in the US?",
+    "Mainly in Florida, plus Georgia, South Carolina, North Carolina and the Gulf coast. US beaches see more than 100,000 loggerhead nests a year."
+   ]
+  ]
+ },
+ {
+  "slug": "leatherback-sea-turtle",
+  "name": "Leatherback sea turtle",
+  "sci": "Dermochelys coriacea",
+  "wiki": "https://en.wikipedia.org/wiki/Leatherback_sea_turtle",
+  "noaa": "https://www.fisheries.noaa.gov/species/leatherback-turtle",
+  "iucnSrc": [
+   "IUCN Red List: Dermochelys coriacea (assessed 2013)",
+   "https://www.iucnredlist.org/species/6494/43526147"
+  ],
+  "group": "Leatherback family",
+  "title": "Leatherback Sea Turtle: The Largest Turtle in the World",
+  "description": "The leatherback is the largest turtle on Earth: 5 to 6 feet long and up to 1,000 pounds, with a soft, leathery shell. It eats jellyfish, dives 4,000 feet and swims 10,000 miles a year.",
+  "lead": "The leatherback sea turtle (Dermochelys coriacea) is the largest turtle in the world: 5 to 6 feet long and 750 to 1,000 pounds. It is the only sea turtle without a hard shell, it lives almost entirely on jellyfish, and it travels farther than almost any other animal on Earth.",
+  "facts": [
+   [
+    "Scientific name",
+    "Dermochelys coriacea"
+   ],
+   [
+    "Family",
+    "Dermochelyidae (its only living member)"
+   ],
+   [
+    "Length",
+    "5 to 6 feet (about 1.5 to 1.8 m)"
+   ],
+   [
+    "Weight",
+    "750 to 1,000 pounds"
+   ],
+   [
+    "Lifespan",
+    "Unknown; estimated at 45 to 50 years or more"
+   ],
+   [
+    "Maturity",
+    "9 to 20 years on average"
+   ],
+   [
+    "Diet",
+    "Jellyfish, salps and other soft-bodied prey"
+   ],
+   [
+    "Diving",
+    "To about 4,000 feet, for up to 85 minutes"
+   ],
+   [
+    "Range",
+    "Atlantic, Pacific and Indian oceans: the widest range of any reptile"
+   ],
+   [
+    "IUCN Red List",
+    "Vulnerable (assessed 2013)"
+   ],
+   [
+    "US Endangered Species Act",
+    "Endangered (listed 1970)"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "A shell made of skin",
+    "p": [
+     "Instead of hard scutes, the leatherback's back is covered in mostly black, rubbery skin over a layer of small bones, with seven ridges running down its length to a blunt point. Its front flippers are longer, for its size, than any other sea turtle's. NOAA notes that the species has existed in its current form since the age of the dinosaurs."
+    ]
+   },
+   {
+    "h": "A jellyfish specialist",
+    "p": [
+     "Leatherbacks feed on soft-bodied open-ocean animals such as jellyfish and salps. Sharp-edged jaws with tooth-like points, and backward-pointing spines lining the mouth and throat, let them hold on to slippery prey. To find it they dive to about 4,000 feet, deeper than any other turtle, and can stay down for up to 85 minutes."
+    ]
+   },
+   {
+    "h": "Record-breaking travelers",
+    "p": [
+     "Some leatherbacks swim more than 10,000 miles a year between nesting beaches and feeding grounds. Western Pacific leatherbacks cross the entire Pacific, a trip of nearly 7,000 miles that takes 10 to 12 months. Females return to nest every 2 to 4 years, laying several clutches of around 100 eggs about 8 to 12 days apart."
+    ]
+   },
+   {
+    "h": "A species in trouble",
+    "p": [
+     "The global population has fallen by about 40 percent over the past three generations, and Pacific leatherbacks have fared far worse. Eastern Pacific nesting has dropped by more than 90 percent, and the largest Western Pacific nesting population by more than 80 percent. In Malaysia, nesting fell from about 10,000 nests in 1953 to fewer than two a year since 2003.",
+     "Bycatch in fishing gear is the main threat. Others are hunting of turtles and eggs, lost nesting beaches, vessel strikes, plastic and other debris they can swallow or get tangled in, and hotter sand that can kill eggs or skew hatchling sex ratios."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "How big is a leatherback sea turtle?",
+    "Adults are 5 to 6 feet long and weigh 750 to 1,000 pounds, making them the largest turtles in the world."
+   ],
+   [
+    "What do leatherback sea turtles eat?",
+    "Jellyfish and other soft-bodied prey such as salps. Spines in the mouth and throat help them hold on to it."
+   ],
+   [
+    "How deep can a leatherback dive?",
+    "To about 4,000 feet, deeper than any other turtle, and for up to 85 minutes."
+   ],
+   [
+    "Are leatherback sea turtles endangered?",
+    "The IUCN lists the species as Vulnerable worldwide, but Pacific populations have collapsed. In the US, the leatherback has been listed as endangered since 1970."
+   ]
+  ]
+ },
+ {
+  "slug": "hawksbill-sea-turtle",
+  "name": "Hawksbill sea turtle",
+  "sci": "Eretmochelys imbricata",
+  "wiki": "https://en.wikipedia.org/wiki/Hawksbill_sea_turtle",
+  "noaa": "https://www.fisheries.noaa.gov/species/hawksbill-turtle",
+  "iucnSrc": [
+   "IUCN Red List: Eretmochelys imbricata (assessed 2008)",
+   "https://www.iucnredlist.org/species/8005/12881238"
+  ],
+  "group": "Hard-shelled sea turtle",
+  "title": "Hawksbill Sea Turtle: Size, Diet, Shell and Status",
+  "description": "The hawksbill is a critically endangered coral reef turtle with a hawk-like beak: 2 to 3.5 feet long, 100 to 150 pounds, living mainly on sponges. Diet, nesting and threats, with sources.",
+  "lead": "The hawksbill sea turtle (Eretmochelys imbricata) is a coral reef turtle with a narrow, hawk-like beak and a beautifully patterned shell. Adults are 2 to 3.5 feet long and weigh 100 to 150 pounds. The IUCN lists it as Critically Endangered.",
+  "facts": [
+   [
+    "Scientific name",
+    "Eretmochelys imbricata"
+   ],
+   [
+    "Family",
+    "Cheloniidae (hard-shelled sea turtles)"
+   ],
+   [
+    "Length",
+    "2 to 3.5 feet (about 0.6 to 1.1 m)"
+   ],
+   [
+    "Weight",
+    "100 to 150 pounds"
+   ],
+   [
+    "Lifespan",
+    "Unknown; estimated at 50 to 60 years"
+   ],
+   [
+    "Maturity",
+    "20 to 35 years"
+   ],
+   [
+    "Diet",
+    "Mainly sea sponges; also algae, corals, mollusks, crustaceans and jellyfish"
+   ],
+   [
+    "Range",
+    "Tropical and subtropical Atlantic, Pacific and Indian oceans, mainly on coral reefs"
+   ],
+   [
+    "IUCN Red List",
+    "Critically Endangered (assessed 2008)"
+   ],
+   [
+    "US Endangered Species Act",
+    "Endangered (listed 1970)"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "The beak and the shell",
+    "p": [
+     "Hawksbills have a tapered head and a narrow, pointed beak shaped like a hawk's, with a V-shaped lower jaw. Their shell is mottled amber, orange, red, yellow, black and brown, with overlapping scutes and a serrated back edge. That shell is the reason for much of their decline."
+    ]
+   },
+   {
+    "h": "A sponge-eater on the reef",
+    "p": [
+     "Hawksbills spend roughly their first 1 to 5 years in the open sea, then settle in nearshore habitats, especially healthy coral reefs. NOAA Fisheries calls them the only sea turtle that can survive on a diet made up mainly of sponges. They also eat algae, corals, mollusks, crustaceans, sea urchins, small fish and jellyfish, and in Hawaii, where sponges are scarce, they eat whatever is available."
+    ]
+   },
+   {
+    "h": "Nesting",
+    "p": [
+     "Females nest every 1 to 5 years, usually on small, isolated pocket beaches, laying three to five nests a season with about 130 to 160 eggs in each. The largest nesting populations are in Australia and the Solomon Islands. In the US, 500 to 1,000 nests are laid each year on Mona Island, Puerto Rico, while only 10 to 25 females nest in Hawaii."
+    ]
+   },
+   {
+    "h": "Threats",
+    "p": [
+     "Hawksbill shell, sold as \"tortoiseshell,\" has long been carved into jewelry and trinkets, and illegal hunting continues in many places. International trade in sea turtle products is banned under CITES Appendix I. The species also faces bycatch, loss of nesting beaches and coral reef habitat, egg predation, vessel strikes, debris and changing ocean conditions."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "How big do hawksbill sea turtles get?",
+    "Adults are 2 to 3.5 feet long and weigh 100 to 150 pounds, according to NOAA Fisheries."
+   ],
+   [
+    "What do hawksbill sea turtles eat?",
+    "Mainly sea sponges. They are the only sea turtle that can live on a diet made up mostly of sponges, though they also eat algae, corals, mollusks and other invertebrates."
+   ],
+   [
+    "Why are hawksbills critically endangered?",
+    "Mostly because of hunting for their shell, sold as tortoiseshell, along with bycatch and the loss of nesting beaches and coral reefs."
+   ],
+   [
+    "Where do hawksbills live?",
+    "In tropical and subtropical waters of the Atlantic, Pacific and Indian oceans, mainly around coral reefs."
+   ]
+  ]
+ }
 ]
