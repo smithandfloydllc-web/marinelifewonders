@@ -24,7 +24,7 @@ eleventyComputed:
     <div class="species-main">
       <h2 id="call">Who to call</h2>
       <div class="table-scroll">
-        <table class="facts call-table">
+        <table class="facts call-table" aria-labelledby="call">
           <thead><tr><th scope="col">Where you are</th><th scope="col">Hotline</th><th scope="col">Number</th></tr></thead>
           <tbody>
             {% for c in g.calls %}<tr><th scope="row">{{ c[0] }}</th><td>{{ c[1] }}</td><td><a class="tel" href="tel:+1{{ c[2] | replace("(", "") | replace(")", "") | replace(" ", "") | replace("-", "") }}">{{ c[2] }}</a></td></tr>

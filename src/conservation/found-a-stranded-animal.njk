@@ -22,14 +22,14 @@ permalink: /conservation/found-a-stranded-animal/
     <div class="species-main">
       <h2>What are you seeing?</h2>
       <ul class="profile-cards help-cards">
-        {% for g in helpGuides %}<li><a href="/conservation/{{ g.slug }}/"><span class="inh-name">{{ g.short }}</span><span class="inh-group">{{ g.name }}: what to do</span></a></li>
+        {% for g in helpGuides %}<li><a href="/conservation/{{ g.slug }}/"><span class="inh-name">{{ g.short }}</span> <span class="inh-group">{{ g.name }}: what to do</span></a></li>
         {% endfor %}
       </ul>
 
       <h2 id="call">Who to call in the United States</h2>
       <p>NOAA Fisheries runs a stranding hotline for each region. These lines take reports of whales, dolphins, porpoises, seals and sea lions.</p>
       <div class="table-scroll">
-        <table class="facts call-table">
+        <table class="facts call-table" aria-labelledby="call">
           <thead><tr><th scope="col">Where you are</th><th scope="col">Hotline</th><th scope="col">Number</th></tr></thead>
           <tbody>
             {% for c in helpGuides[0].calls %}<tr><th scope="row">{{ c[0] }}</th><td>{{ c[1] }}</td><td><a class="tel" href="tel:+1{{ c[2] | replace("(", "") | replace(")", "") | replace(" ", "") | replace("-", "") }}">{{ c[2] }}</a></td></tr>

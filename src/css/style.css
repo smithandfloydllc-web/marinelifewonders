@@ -417,7 +417,7 @@ h2 { text-wrap: balance; }
 .inhabitants a, .profile-cards a, .topic-card, .tool-cards a, .cat-card a { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
 .inhabitants a:hover, .profile-cards a:hover, .tool-cards a:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(7,29,43,.10); }
 .cat-card a:hover { box-shadow: 0 12px 28px rgba(7,29,43,.25); }
-.inh-name::after { content: " \2192"; color: var(--sea); opacity: 0; transition: opacity .2s; font-family: var(--sans); }
+.inh-name::after { content: " \2192"; content: " \2192" / ""; color: var(--sea); opacity: 0; transition: opacity .2s; font-family: var(--sans); }
 .inhabitants a:hover .inh-name::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 
