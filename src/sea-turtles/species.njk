@@ -63,7 +63,7 @@ base: /sea-turtles/
       <p class="side-head">More sea turtles</p>
       <ul>{% for o in turtles %}{% if o.slug != sp.slug %}<li><a href="/sea-turtles/{{ o.slug }}/">{{ o.name }}</a></li>{% endif %}{% endfor %}<li><a href="/sea-turtles/life-cycle/">Sea turtle life cycle</a></li><li><a href="/sea-turtles/what-do-sea-turtles-eat/">What sea turtles eat</a></li></ul>
       <p class="side-head">The book</p>
-      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+      <a class="side-book" href="/books/{{ b.slug }}/" aria-label="{{ b.title }}">{% include "cover.njk" %}</a>
     </aside>
   </div>
 </article>

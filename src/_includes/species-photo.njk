@@ -1,6 +1,9 @@
 {% set ph = photos[sp.slug] %}{% if ph %}
       <figure class="species-photo">
-        <img src="/img/animals/{{ sp.slug }}-1200.jpg" srcset="/img/animals/{{ sp.slug }}-600.jpg 600w, /img/animals/{{ sp.slug }}-1200.jpg 1200w" sizes="(min-width: 860px) 760px, 100vw" width="1200" height="800" alt="{{ ph.alt }}" fetchpriority="high" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="/img/animals/{{ sp.slug }}-600.webp 600w, /img/animals/{{ sp.slug }}-800.webp 800w, /img/animals/{{ sp.slug }}-1200.webp 1200w" sizes="(min-width: 860px) 760px, 100vw">
+          <img src="/img/animals/{{ sp.slug }}-1200.jpg" srcset="/img/animals/{{ sp.slug }}-600.jpg 600w, /img/animals/{{ sp.slug }}-1200.jpg 1200w" sizes="(min-width: 860px) 760px, 100vw" width="1200" height="800" alt="{{ ph.alt }}" fetchpriority="high" decoding="async">
+        </picture>
         <figcaption>{{ ph.caption }} <span class="photo-credit">Photo: <a href="{{ ph.page }}">{{ ph.credit }}</a>{% if ph.license == "CC BY 4.0" %}, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped{% else %}, public domain{% endif %}.</span></figcaption>
       </figure>
 {% endif %}

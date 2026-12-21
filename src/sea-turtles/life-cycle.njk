@@ -106,7 +106,7 @@ permalink: /sea-turtles/life-cycle/
       <p class="side-head">Sea turtle profiles</p>
       <ul>{% for o in turtles %}<li><a href="/sea-turtles/{{ o.slug }}/">{{ o.name }}</a></li>{% endfor %}<li><a href="/sea-turtles/">All seven species</a></li></ul>
       <p class="side-head">The book</p>
-      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+      <a class="side-book" href="/books/{{ b.slug }}/" aria-label="{{ b.title }}">{% include "cover.njk" %}</a>
     </aside>
   </div>
 </article>

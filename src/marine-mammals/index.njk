@@ -76,7 +76,7 @@ permalink: /marine-mammals/
       <p class="side-head">Profiles</p>
       <ul>{% for o in species %}<li><a href="/marine-mammals/{{ o.slug }}/">{{ o.name }}</a></li>{% endfor %}</ul>
       <p class="side-head">The book</p>
-      <a class="side-book" href="/books/{{ b.slug }}/">{% include "cover.njk" %}</a>
+      <a class="side-book" href="/books/{{ b.slug }}/" aria-label="{{ b.title }}">{% include "cover.njk" %}</a>
     </aside>
   </div>
 </div>
