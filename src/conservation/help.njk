@@ -1,0 +1,98 @@
+---
+layout: base.njk
+kind: article
+pagination:
+  data: helpGuides
+  size: 1
+  alias: g
+  addAllPagesToCollections: true
+permalink: "/conservation/{{ g.slug }}/"
+eleventyComputed:
+  title: "{{ g.title | safe }}"
+  metaTitle: "{{ g.title | safe }} | Marine Life Wonders"
+  description: "{{ g.description | safe }}"
+---
+{% set b = books | bookBySlug("marine-conservation") %}
+<article class="wrap">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/conservation/">Marine conservation</a> › <a href="/conservation/found-a-stranded-animal/">Found a stranded animal</a> › {{ g.name }}</nav>
+  <p class="eyebrow eyebrow--dark">What to do if</p>
+  <h1>{{ g.title }}</h1>
+  <p class="lead">{{ g.lead }}</p>
+  </header>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2 id="call">Who to call</h2>
+      <div class="table-scroll">
+        <table class="facts call-table">
+          <thead><tr><th scope="col">Where you are</th><th scope="col">Hotline</th><th scope="col">Number</th></tr></thead>
+          <tbody>
+            {% for c in g.calls %}<tr><th scope="row">{{ c[0] }}</th><td>{{ c[1] }}</td><td><a class="tel" href="tel:+1{{ c[2] | replace("(", "") | replace(")", "") | replace(" ", "") | replace("-", "") }}">{{ c[2] }}</a></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">These are United States numbers, checked against the agencies' own pages on December 21, 2026.{% if g.callNote %} {{ g.callNote }}{% endif %} If a person is in danger, call 911.</p>
+
+      <h2>{{ g.doH or "What to do" }}</h2>
+      <ol class="steps">
+        {% for s in g.do %}<li>{{ s }}</li>
+        {% endfor %}
+      </ol>
+
+      <h2>What not to do</h2>
+      <ul class="dont">
+        {% for s in g.dont %}<li>{{ s }}</li>
+        {% endfor %}
+      </ul>
+{% if g.signs %}
+      <h2>{{ g.signsH }}</h2>
+      <ul>
+        {% for s in g.signs %}<li>{{ s }}</li>
+        {% endfor %}
+      </ul>
+{% endif %}{% for x in g.extra %}
+      <h2>{{ x.h }}</h2>
+      {% for para in x.p %}<p>{{ para }}</p>
+      {% endfor %}{% if x.list.length %}<ul>
+        {% for s in x.list %}<li>{{ s }}</li>
+        {% endfor %}
+      </ul>{% endif %}
+{% endfor %}{% if g.why %}
+      <h2>{{ g.whyH }}</h2>
+      {% for para in g.why %}<p>{{ para }}</p>
+      {% endfor %}{% endif %}
+      <h2>What to tell them</h2>
+      <ul>
+        {% for s in g.tell %}<li>{{ s }}</li>
+        {% endfor %}
+      </ul>
+      {% if g.tellNote %}<p>{{ g.tellNote }}</p>{% endif %}
+
+      <h2>The law</h2>
+      <p>{{ g.law }}</p>
+
+      <p class="disclosure">This page summarizes public guidance from the agencies listed under Sources. It is general information, not professional or emergency advice. Follow the instructions of the hotline staff and responders. See our <a href="/terms/#disclaimer">disclaimer</a>.</p>
+
+      <h2>Other situations</h2>
+      <ul>
+        {% for o in helpGuides %}{% if o.slug != g.slug %}<li><a href="/conservation/{{ o.slug }}/">{{ o.short }}</a></li>
+        {% endif %}{% endfor %}
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in g.faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        {% for s in g.src %}<li><a href="{{ s[1] }}">{{ s[0] }}</a></li>
+        {% endfor %}
+      </ul>
+      {% include "page-tools.njk" %}
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    {% include "cons-side.njk" %}
+  </div>
+</article>

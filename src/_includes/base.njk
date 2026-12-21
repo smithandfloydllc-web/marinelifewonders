@@ -27,7 +27,7 @@
 <link rel="preload" href="/fonts/source-sans-3-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css?v={{ buildId }}">
 <script>document.documentElement.classList.add('js');</script>
-<script type="application/ld+json">{{ page | schema(site, books, { kind: kind, title: title, description: description, pageType: pageType, book: book, species: sp, items: ((turtles if base == '/sea-turtles/' else species) if kind == 'pillar' else null), base: base or '/marine-mammals/', aboutName: aboutName or (cmp.a + ' and ' + cmp.b if cmp else null), aboutWiki: aboutWiki, faq: faq or (cmp.faq if cmp else null) }) | safe }}</script>
+<script type="application/ld+json">{{ page | schema(site, books, { kind: kind, title: title, description: description, pageType: pageType, book: book, species: sp, items: ((turtles if base == '/sea-turtles/' else species) if kind == 'pillar' else null), base: base or '/marine-mammals/', aboutName: aboutName or (cmp.a + ' and ' + cmp.b if cmp else null), aboutWiki: aboutWiki, faq: (faq or (g.faq if g else none)) or (cmp.faq if cmp else null) }) | safe }}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

@@ -195,9 +195,10 @@ export default function (eleventyConfig) {
       webpage.author = { '@id': author['@id'] };
       webpage.publisher = { '@id': org['@id'] };
       if (data.aboutWiki) webpage.about = { '@type': 'Thing', name: data.aboutName, sameAs: data.aboutWiki };
-      if (data.faq) graph.push(author, {
+      const faqList = data.faq;
+      if (faqList) graph.push(author, {
         '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': webpage['@id'] },
-        mainEntity: data.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        mainEntity: faqList.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
       }); else graph.push(author);
     }
     if (data.kind === 'pillar' && data.items) {

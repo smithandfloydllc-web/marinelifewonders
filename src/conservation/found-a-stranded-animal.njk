@@ -1,0 +1,68 @@
+---
+layout: base.njk
+kind: article
+title: "Found a Stranded Marine Animal? What to Do and Who to Call"
+metaTitle: "Found a Stranded Marine Animal? What to Do, Who to Call | Marine Life Wonders"
+description: "Found a whale, dolphin, seal, sea turtle or manatee in trouble? Keep back, do not push it into the water, and call the stranding hotline for your US region. Numbers and step-by-step guides."
+faq:
+  - ["What should I do if I find a stranded marine animal?", "Keep people and pets at least 50 yards (150 feet) away, do not touch it or push it back into the water, and call the stranding hotline for your region."]
+  - ["Is it illegal to touch a stranded whale, dolphin or seal?", "NOAA Fisheries says it is illegal for the public to harass protected species, which includes touching, handling or closely approaching stranded marine mammals."]
+  - ["What number do I call for a stranded animal in Florida?", "The Florida Fish and Wildlife Conservation Commission's Wildlife Alert Hotline: (888) 404-3922."]
+permalink: /conservation/found-a-stranded-animal/
+---
+{% set b = books | bookBySlug("marine-conservation") %}
+<article class="wrap">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/conservation/">Marine conservation</a> › Found a stranded animal</nav>
+  <p class="eyebrow eyebrow--dark">Marine conservation</p>
+  <h1>Found a stranded marine animal?</h1>
+  <p class="lead">Keep people and pets at least 50 yards (150 feet) away, do not touch the animal or push it back into the water, and call the stranding hotline for your region. Then pick the guide below that matches what you are seeing.</p>
+  </header>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2>What are you seeing?</h2>
+      <ul class="profile-cards help-cards">
+        {% for g in helpGuides %}<li><a href="/conservation/{{ g.slug }}/"><span class="inh-name">{{ g.short }}</span><span class="inh-group">{{ g.name }}: what to do</span></a></li>
+        {% endfor %}
+      </ul>
+
+      <h2 id="call">Who to call in the United States</h2>
+      <p>NOAA Fisheries runs a stranding hotline for each region. These lines take reports of whales, dolphins, porpoises, seals and sea lions.</p>
+      <div class="table-scroll">
+        <table class="facts call-table">
+          <thead><tr><th scope="col">Where you are</th><th scope="col">Hotline</th><th scope="col">Number</th></tr></thead>
+          <tbody>
+            {% for c in helpGuides[0].calls %}<tr><th scope="row">{{ c[0] }}</th><td>{{ c[1] }}</td><td><a class="tel" href="tel:+1{{ c[2] | replace("(", "") | replace(")", "") | replace(" ", "") | replace("-", "") }}">{{ c[2] }}</a></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Numbers checked against <a href="https://www.fisheries.noaa.gov/report">NOAA Fisheries' reporting page</a> on December 21, 2026. That page also lists state and local numbers. Sea turtles, manatees and entangled whales have some different numbers; see each guide. If a person is in danger, call 911.</p>
+
+      <h2>The three rules that apply every time</h2>
+      <ol class="steps">
+        <li><strong>Keep back.</strong> NOAA asks people to keep themselves and their pets at least 50 yards (150 feet) from a stranded marine mammal or sea turtle.</li>
+        <li><strong>Do not touch it or push it into the water.</strong> NOAA says pushing a stranded animal back can harm it, delay its treatment and put you at risk.</li>
+        <li><strong>Call, then wait if you can.</strong> A photo from a safe distance and an exact location help responders most.</li>
+      </ol>
+      <p>Only trained and authorized responders should assist marine animals in distress (<a href="https://www.fisheries.noaa.gov/topic/marine-life-distress/what-you-can-do">NOAA Fisheries</a>).</p>
+
+      <p class="disclosure">This page summarizes public guidance from NOAA Fisheries. It is general information, not professional or emergency advice. Follow the instructions of the hotline staff and responders. See our <a href="/terms/#disclaimer">disclaimer</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://www.fisheries.noaa.gov/report">NOAA Fisheries: Report a stranded or injured marine animal</a></li>
+        <li><a href="https://www.fisheries.noaa.gov/marine-life-distress/do-not-move-stranded-whales-dolphins-or-porpoises">NOAA Fisheries: Do not move stranded whales, dolphins or porpoises</a></li>
+        <li><a href="https://www.fisheries.noaa.gov/national/marine-life-distress/how-tell-when-seal-sea-lion-or-fur-seal-needs-help">NOAA Fisheries: How to tell when a seal, sea lion or fur seal needs help</a></li>
+      </ul>
+      {% include "page-tools.njk" %}
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    {% include "cons-side.njk" %}
+  </div>
+</article>

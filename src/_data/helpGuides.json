@@ -1,0 +1,526 @@
+[
+ {
+  "slug": "stranded-whale-or-dolphin",
+  "short": "A whale or dolphin on the beach",
+  "name": "Stranded whale or dolphin",
+  "title": "What to Do If You Find a Stranded Whale or Dolphin",
+  "description": "Found a whale, dolphin or porpoise on the beach? Do not push it back into the water. Stay at least 50 yards away and call the stranding hotline for your region. US numbers and NOAA's guidance.",
+  "lead": "Do not push a stranded whale, dolphin or porpoise back into the water. Keep people and pets at least 50 yards (150 feet) away and call the stranding hotline for your region. Trained responders will take it from there.",
+  "calls": [
+   [
+    "New England and Mid-Atlantic",
+    "Northeast Marine Mammal and Sea Turtle Stranding and Entanglement Hotline",
+    "(866) 755-6622"
+   ],
+   [
+    "Southeast",
+    "NOAA Fisheries Southeast Marine Mammal Stranding Hotline",
+    "(877) 942-5343"
+   ],
+   [
+    "Florida",
+    "Florida Fish and Wildlife Conservation Commission Wildlife Alert Hotline",
+    "(888) 404-3922"
+   ],
+   [
+    "West Coast (California, Oregon, Washington)",
+    "West Coast Region Stranding Hotline",
+    "(866) 767-6114"
+   ],
+   [
+    "Alaska",
+    "NOAA Fisheries Alaska Statewide 24-Hour Stranding Hotline",
+    "(877) 925-7773"
+   ],
+   [
+    "Hawaii",
+    "Hawaii Statewide Marine Animal Stranding, Entanglement, and Reporting Hotline",
+    "(888) 256-9840"
+   ]
+  ],
+  "callNote": "NOAA's Dolphin and Whale 911 app, for Apple devices, can also be used to report a stranding.",
+  "do": [
+   "Call the hotline for your region straight away.",
+   "Keep people and pets at least 50 yards (150 feet) back. On the West Coast, NOAA asks for 100 yards.",
+   "Take a photo from that distance. It helps responders identify the species and decide what to do.",
+   "Keep the area calm and quiet, and keep dogs on a leash.",
+   "If you can, wait at a safe distance so you can help responders find the animal."
+  ],
+  "dont": [
+   "Do not push or pull the animal back into the water.",
+   "Do not touch, move or feed it.",
+   "Do not chase or corral it if it tries to move away."
+  ],
+  "whyH": "Why you should not push it back",
+  "why": [
+   "Whales, dolphins and porpoises live their whole lives in the water. NOAA Fisheries says they usually come ashore only when they are severely injured or extremely sick.",
+   "Pushing one back before responders arrive can harm the animal, delay its assessment and treatment, prolong its suffering and lose important health information. It also puts you at risk: these animals can carry infectious diseases that can spread to people and pets."
+  ],
+  "tell": [
+   "The date and time",
+   "The location, as exactly as you can give it",
+   "How many animals there are",
+   "Whether the animal is alive or dead",
+   "The species, if you know it",
+   "Any photos or video you took from a safe distance"
+  ],
+  "tellNote": "On the West Coast, NOAA also asks people to report any dead marine mammal.",
+  "law": "All marine mammals are protected under the Marine Mammal Protection Act, and some are also listed under the Endangered Species Act. NOAA Fisheries says it is illegal for the public to harass protected species, which includes handling stranded marine mammals or pushing them back into the water.",
+  "src": [
+   [
+    "NOAA Fisheries: Do not move stranded whales, dolphins or porpoises",
+    "https://www.fisheries.noaa.gov/marine-life-distress/do-not-move-stranded-whales-dolphins-or-porpoises"
+   ],
+   [
+    "NOAA Fisheries: Report a stranded or injured marine animal",
+    "https://www.fisheries.noaa.gov/report"
+   ],
+   [
+    "NOAA Fisheries: Marine life in distress, what you can do",
+    "https://www.fisheries.noaa.gov/topic/marine-life-distress/what-you-can-do"
+   ],
+   [
+    "NOAA Fisheries: How to tell when a seal, sea lion or fur seal needs help",
+    "https://www.fisheries.noaa.gov/national/marine-life-distress/how-tell-when-seal-sea-lion-or-fur-seal-needs-help"
+   ],
+   [
+    "NOAA Fisheries: West Coast Marine Mammal Stranding Network",
+    "https://www.fisheries.noaa.gov/west-coast/marine-mammal-protection/west-coast-marine-mammal-stranding-network"
+   ]
+  ],
+  "faq": [
+   [
+    "Should I push a beached dolphin back into the water?",
+    "No. NOAA Fisheries says not to touch, handle or return it to the water. Call the stranding hotline for your region and keep people and pets at least 50 yards away."
+   ],
+   [
+    "Who do I call about a stranded whale or dolphin?",
+    "In the US, call the NOAA stranding hotline for your region, for example (866) 755-6622 in New England and the Mid-Atlantic or (866) 767-6114 on the West Coast."
+   ],
+   [
+    "Why do whales and dolphins strand?",
+    "NOAA Fisheries says they usually come ashore only when they are severely injured or extremely sick."
+   ]
+  ]
+ },
+ {
+  "slug": "seal-on-the-beach",
+  "short": "A seal or seal pup on the beach",
+  "name": "Seal on the beach",
+  "title": "What to Do If You See a Seal or Seal Pup on the Beach",
+  "description": "A seal or pup alone on the beach is usually resting, not stranded. Stay at least 50 yards away, keep dogs leashed, and call the stranding hotline only if it is injured, sick or entangled. NOAA's guidance.",
+  "lead": "A seal or sea lion on the beach is usually resting, not stranded, and a pup on its own has usually not been abandoned. Stay at least 50 yards (150 feet) away and keep dogs on a leash. Call the stranding hotline if the animal is injured, entangled, very thin or behaving strangely.",
+  "calls": [
+   [
+    "New England and Mid-Atlantic",
+    "Northeast Marine Mammal and Sea Turtle Stranding and Entanglement Hotline",
+    "(866) 755-6622"
+   ],
+   [
+    "Southeast",
+    "NOAA Fisheries Southeast Marine Mammal Stranding Hotline",
+    "(877) 942-5343"
+   ],
+   [
+    "Florida",
+    "Florida Fish and Wildlife Conservation Commission Wildlife Alert Hotline",
+    "(888) 404-3922"
+   ],
+   [
+    "West Coast (California, Oregon, Washington)",
+    "West Coast Region Stranding Hotline",
+    "(866) 767-6114"
+   ],
+   [
+    "Alaska",
+    "NOAA Fisheries Alaska Statewide 24-Hour Stranding Hotline",
+    "(877) 925-7773"
+   ],
+   [
+    "Hawaii",
+    "Hawaii Statewide Marine Animal Stranding, Entanglement, and Reporting Hotline",
+    "(888) 256-9840"
+   ]
+  ],
+  "callNote": "",
+  "do": [
+   "Stay at least 50 yards (150 feet) away. On the West Coast, NOAA asks for 100 yards.",
+   "Keep dogs on a leash.",
+   "Watch for signs that the animal needs help (listed below).",
+   "If you see those signs, keep your distance and call the hotline for your region."
+  ],
+  "dont": [
+   "Do not approach, touch or handle the animal.",
+   "Do not try to return it to the water. NOAA says making a seal pup go into the water can put it at risk of exhaustion, drowning or predators.",
+   "Do not feed it.",
+   "Do not take selfies with it."
+  ],
+  "whyH": "Why a pup alone is usually fine",
+  "why": [
+   "Seals, sea lions and fur seals come onto land to rest, breed, nurse and rear pups, molt and avoid predators. NOAA Fisheries calls it a common misconception that an animal on shore must be sick, injured or abandoned.",
+   "In some species, mothers leave their pups on shore while they go to sea to feed. NOAA's viewing guidelines say it is normal for a mother seal to leave a young pup alone on the beach for up to 24 hours. If she sees people near her pup, she may not come back.",
+   "Responders normally watch a pup for 24 to 48 hours before deciding whether it is truly alone. A pup's best chance of survival is to stay with its mother."
+  ],
+  "signsH": "Signs a seal needs help",
+  "signs": [
+   "Serious injuries, such as open wounds or a lot of blood",
+   "Unusual behavior, such as head shaking, seizures, seeming disoriented or foaming at the mouth",
+   "Being severely underweight",
+   "Entanglement in rope, net or other debris"
+  ],
+  "tell": [
+   "The date and time",
+   "The location",
+   "How many animals there are",
+   "Whether the animal is alive or dead",
+   "The species, if you know it",
+   "Any photos or video you took from a safe distance"
+  ],
+  "tellNote": "",
+  "law": "All marine mammals are protected under the Marine Mammal Protection Act. NOAA Fisheries says it is illegal for the public to harass protected species, which includes touching, handling or closely approaching stranded marine mammals. Feeding seals and sea lions is also illegal.",
+  "src": [
+   [
+    "NOAA Fisheries: How to tell when a seal, sea lion or fur seal needs help",
+    "https://www.fisheries.noaa.gov/national/marine-life-distress/how-tell-when-seal-sea-lion-or-fur-seal-needs-help"
+   ],
+   [
+    "NOAA Fisheries: Marine life viewing guidelines and distances",
+    "https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances"
+   ],
+   [
+    "NOAA Fisheries: Report a stranded or injured marine animal",
+    "https://www.fisheries.noaa.gov/report"
+   ],
+   [
+    "NOAA Fisheries: West Coast Marine Mammal Stranding Network",
+    "https://www.fisheries.noaa.gov/west-coast/marine-mammal-protection/west-coast-marine-mammal-stranding-network"
+   ]
+  ],
+  "faq": [
+   [
+    "Is a seal pup alone on the beach abandoned?",
+    "Usually not. NOAA says it is normal for a mother seal to leave a young pup on the beach for up to 24 hours while she feeds. Keep your distance so she can return."
+   ],
+   [
+    "How far should I stay from a seal?",
+    "At least 50 yards (150 feet), according to NOAA's national guidelines. On the West Coast, NOAA asks for 100 yards."
+   ],
+   [
+    "When should I report a seal on the beach?",
+    "When it has serious injuries, is entangled, is severely underweight or is behaving unusually. Call the stranding hotline for your region."
+   ]
+  ]
+ },
+ {
+  "slug": "stranded-or-nesting-sea-turtle",
+  "short": "A sea turtle, nest or hatchlings",
+  "name": "Sea turtle on the beach",
+  "title": "What to Do If You Find a Sea Turtle, Nest or Hatchlings",
+  "description": "What to do if you find a stranded, injured or hooked sea turtle, a turtle nesting at night, or hatchlings on the beach: who to call in the US, how far to stay back and what not to do, from NOAA and Florida's wildlife agency.",
+  "lead": "If a sea turtle is sick, injured, entangled, stranded or dead, call your local stranding network straight away and stay at least 50 yards (150 feet) back. If it is a healthy turtle nesting, or hatchlings heading for the sea, keep your distance, keep lights off and let them go on their own.",
+  "calls": [
+   [
+    "New England and Mid-Atlantic",
+    "Northeast Marine Mammal and Sea Turtle Stranding and Entanglement Hotline",
+    "(866) 755-6622"
+   ],
+   [
+    "Southeast",
+    "NOAA Fisheries Southeast Sea Turtle Stranding and Salvage Network Hotline",
+    "(844) 732-8785"
+   ],
+   [
+    "Florida",
+    "Florida Fish and Wildlife Conservation Commission Wildlife Alert Hotline",
+    "(888) 404-3922"
+   ],
+   [
+    "Texas",
+    "Texas Sea Turtle Stranding and Salvage Network",
+    "(866) 887-8535"
+   ],
+   [
+    "West Coast (California, Oregon, Washington)",
+    "West Coast Region Stranding Hotline",
+    "(866) 767-6114"
+   ],
+   [
+    "Hawaii",
+    "Hawaii Statewide Marine Animal Stranding, Entanglement, and Reporting Hotline",
+    "(888) 256-9840"
+   ]
+  ],
+  "callNote": "Several other states have their own sea turtle hotlines. NOAA lists them all on its reporting page, linked under Sources.",
+  "doH": "A stranded, injured or dead turtle",
+  "do": [
+   "Call the stranding network for your area straight away.",
+   "Keep people and pets at least 50 yards (150 feet) back.",
+   "Keep the turtle in sight from a safe distance and, if you can, wait for responders. NOAA says they can take from a few minutes to a few hours to arrive.",
+   "Give it space. Sea turtles are very strong, and a stressed turtle can act unpredictably."
+  ],
+  "dont": [
+   "Do not touch or move the turtle.",
+   "Do not chase or corral it if it tries to move away.",
+   "Do not feed it."
+  ],
+  "extra": [
+   {
+    "h": "A turtle nesting on the beach",
+    "p": [
+     "A female that comes ashore at night to lay eggs is not in trouble. If people or pets disturb her, she may give up and go back to the water without nesting."
+    ],
+    "list": [
+     "Stay well back and behind her, and stay quiet. NOAA's national guideline is at least 50 yards from a nesting turtle. Florida's wildlife agency asks for 50 feet or more.",
+     "Do not use flashlights, phone lights or flash photography.",
+     "Do not put your hands on or near her.",
+     "Keep pets leashed and away, and stay out of marked nests."
+    ]
+   },
+   {
+    "h": "Hatchlings",
+    "p": [
+     "Hatchlings find the sea on their own."
+    ],
+    "list": [
+     "Let them crawl to the water by themselves. Do not pick them up or carry them.",
+     "Keep lights off. Lights visible from the beach can disorient hatchlings and lead them away from the water.",
+     "In Florida, if hatchlings are heading away from the water, or into a road or parking lot, call the Wildlife Alert Hotline at (888) 404-3922."
+    ]
+   },
+   {
+    "h": "A turtle caught on your fishing line",
+    "p": [
+     "Call your local stranding network straight away. NOAA's fishing tips say not to lift the turtle by the hook or by pulling on the line, to keep your hands away from its mouth and flippers, and to leave the hook in place, because removing it could cause more harm. The responders will tell you what to do next. On the water, you can also reach the US Coast Guard on VHF Channel 16."
+    ],
+    "list": []
+   }
+  ],
+  "tell": [
+   "Where the turtle is",
+   "Its size",
+   "Whether it is alive or dead",
+   "Whether it is entangled, hooked or injured"
+  ],
+  "tellNote": "",
+  "law": "All sea turtles found in the United States are listed under the Endangered Species Act. NOAA Fisheries says that makes it illegal to harass, harm, possess or kill turtles, their eggs or hatchlings.",
+  "src": [
+   [
+    "NOAA Fisheries: Sea Turtle Stranding and Salvage Network",
+    "https://www.fisheries.noaa.gov/national/marine-life-distress/sea-turtle-stranding-and-salvage-network"
+   ],
+   [
+    "NOAA Fisheries: Report a stranded or injured marine animal",
+    "https://www.fisheries.noaa.gov/report"
+   ],
+   [
+    "NOAA Fisheries: What can you do to help sea turtles?",
+    "https://www.fisheries.noaa.gov/feature-story/what-can-you-do-help-sea-turtles"
+   ],
+   [
+    "NOAA Fisheries: Marine life viewing guidelines and distances",
+    "https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances"
+   ],
+   [
+    "NOAA Fisheries: Fishing tips to protect sea turtles and marine mammals",
+    "https://www.fisheries.noaa.gov/national/resources-fishing/fishing-tips-protect-sea-turtles-and-marine-mammals"
+   ],
+   [
+    "Florida Fish and Wildlife Conservation Commission: Sea turtle FAQ",
+    "https://myfwc.com/research/wildlife/sea-turtles/florida/faq/"
+   ],
+   [
+    "Florida Fish and Wildlife Conservation Commission: Share the beach with nesting sea turtles",
+    "https://myfwc.com/news/all-news/share-the-beach-0726/"
+   ],
+   [
+    "NOAA Fisheries: Sea turtles in the Pacific Islands, frequent questions",
+    "https://www.fisheries.noaa.gov/pacific-islands/endangered-species-conservation/frequent-questions-sea-turtles-pacific-islands-region"
+   ]
+  ],
+  "faq": [
+   [
+    "Should I help baby sea turtles get to the ocean?",
+    "No. Let hatchlings crawl to the water on their own and keep lights off. In Florida, if they are heading away from the water, call the Wildlife Alert Hotline at (888) 404-3922."
+   ],
+   [
+    "Who do I call about a stranded sea turtle?",
+    "Your local sea turtle stranding network. In the Southeast US the regional hotline is (844) 732-8785; in Florida call (888) 404-3922."
+   ],
+   [
+    "Can I use a flashlight near a nesting sea turtle?",
+    "No. Florida's wildlife agency says not to use flashlights, phone lights or flash photography, which can frighten a nesting female and lead hatchlings away from the water."
+   ]
+  ]
+ },
+ {
+  "slug": "injured-manatee",
+  "short": "An injured or distressed manatee",
+  "name": "Injured manatee",
+  "title": "What to Do If You See an Injured or Distressed Manatee",
+  "description": "If you see an injured, orphaned, entangled, distressed or dead manatee in Florida, call the Wildlife Alert Hotline at (888) 404-3922. Do not touch it, feed it or give it water. What to tell the dispatcher.",
+  "lead": "In Florida, report an injured, orphaned, entangled, distressed or dead manatee to the Wildlife Alert Hotline at (888) 404-3922. Do not touch the manatee, feed it or give it water. Early reports are what set a rescue team in motion.",
+  "calls": [
+   [
+    "Florida",
+    "Florida Fish and Wildlife Conservation Commission Wildlife Alert Hotline",
+    "(888) 404-3922"
+   ]
+  ],
+  "callNote": "Cell phone users in Florida can also dial *FWC or #FWC. Outside Florida, the US Fish and Wildlife Service says to report manatees in trouble to your state's wildlife agency.",
+  "do": [
+   "Call the hotline as soon as you can.",
+   "Be ready to answer the dispatcher's questions (listed below).",
+   "Take photos or a video. A manatee biologist will call you back and may ask for them."
+  ],
+  "dont": [
+   "Do not touch or handle the manatee. Florida's wildlife agency says handling a distressed or stranded manatee can harm it further and could seriously injure you.",
+   "Do not feed it or give it water.",
+   "Do not chase it, and do not separate a mother and her calf.",
+   "Do not touch or remove a tracking tag if it has one."
+  ],
+  "whyH": "Why you should not feed or water a manatee",
+  "why": [
+   "The US Fish and Wildlife Service says feeding manatees or giving them fresh water can teach them to approach people and dangerous places such as docks, which puts them at greater risk of being hit by a boat."
+  ],
+  "tell": [
+   "Whether the manatee is alive or dead",
+   "When you saw it, and for how long you have watched it",
+   "Its exact location",
+   "Its approximate size",
+   "The public boat ramp closest to it",
+   "Whether it has a tag attached near its tail",
+   "A phone number where you can be reached"
+  ],
+  "tellNote": "",
+  "law": "Manatees are protected under the Marine Mammal Protection Act, the Endangered Species Act and the Florida Manatee Sanctuary Act. Florida's wildlife agency says it is illegal to feed, harass or harm them.",
+  "src": [
+   [
+    "Florida Fish and Wildlife Conservation Commission: Report a distressed manatee",
+    "https://myfwc.com/research/manatee/information/support/contact/"
+   ],
+   [
+    "Florida Fish and Wildlife Conservation Commission: manatee news release",
+    "https://myfwc.com/news/all-news/manatees-0326/"
+   ],
+   [
+    "Florida Fish and Wildlife Conservation Commission: Manatee viewing guidelines",
+    "https://myfwc.com/education/wildlife/manatee/viewing-guidelines/"
+   ],
+   [
+    "US Fish and Wildlife Service: West Indian manatee questions and answers",
+    "https://www.fws.gov/question-answer/12-month-finding-two-west-indian-manatee-petitions-frequently-asked-questions"
+   ]
+  ],
+  "faq": [
+   [
+    "Who do I call about an injured manatee in Florida?",
+    "The Florida Fish and Wildlife Conservation Commission's Wildlife Alert Hotline at (888) 404-3922. Cell phone users can also dial *FWC or #FWC."
+   ],
+   [
+    "Can I give a manatee water from a hose?",
+    "No. It is illegal to feed manatees or give them water, and it can teach them to approach docks and boats."
+   ],
+   [
+    "Should I try to help a stranded manatee myself?",
+    "No. Florida's wildlife agency says handling a distressed manatee can harm it and could seriously injure you. Report it so trained responders can help."
+   ]
+  ]
+ },
+ {
+  "slug": "entangled-whale",
+  "short": "A whale tangled in rope or net",
+  "name": "Entangled whale",
+  "title": "What to Do If You See an Entangled Whale",
+  "description": "If you see a whale tangled in rope, net or fishing gear, do not try to free it. Stay at least 100 yards away and report it to the US Coast Guard on VHF Channel 16 or the NOAA hotline for your region.",
+  "lead": "Do not try to free an entangled whale yourself. Stay at least 100 yards away and report it as soon as possible to the US Coast Guard on VHF Channel 16 or to the NOAA hotline for your region. If you can do so safely, stand by until responders arrive.",
+  "calls": [
+   [
+    "Maine through Virginia",
+    "NOAA 24-hour regional hotline",
+    "(866) 755-6622"
+   ],
+   [
+    "North Carolina through Texas, and the Caribbean",
+    "NOAA 24-hour regional hotline",
+    "(877) 942-5343"
+   ],
+   [
+    "California, Oregon and Washington",
+    "NOAA 24-hour regional hotline",
+    "(877) 767-9425"
+   ],
+   [
+    "Alaska",
+    "NOAA 24-hour regional hotline",
+    "(877) 925-7773"
+   ],
+   [
+    "Hawaii",
+    "NOAA 24-hour regional hotline",
+    "(888) 256-9840"
+   ]
+  ],
+  "callNote": "At sea, you can also report it to the US Coast Guard on VHF Channel 16.",
+  "do": [
+   "Report it straight away, with as much information as you have.",
+   "Stay at least 100 yards from the whale (500 yards from a North Atlantic right whale).",
+   "Take photos or video from that distance, from different angles if you can.",
+   "Stand by at a safe distance until responders arrive, if it is safe to do so.",
+   "Watch for trailing gear behind the whale. NOAA warns it can stretch many yards and catch on your boat or motor."
+  ],
+  "dont": [
+   "Do not try to cut the whale free or remove any gear.",
+   "Do not get in the water.",
+   "Do not approach closely. A whale in distress can act unpredictably."
+  ],
+  "whyH": "Why you should not cut it free",
+  "why": [
+   "NOAA Fisheries says people, including trained and authorized responders, have died while trying to rescue an entangled whale.",
+   "Cutting away the lines and buoys you can reach can also make things worse for the whale. NOAA's Alaska office says it may reduce the chance of freeing the animal of all the gear and can leave lethal wraps behind.",
+   "Only responders who are trained and authorized by NOAA Fisheries should approach or disentangle a marine mammal."
+  ],
+  "tell": [
+   "The date",
+   "The location, with latitude and longitude if you know them",
+   "A description of the gear or debris",
+   "Where on the whale the entanglement is",
+   "How the whale is behaving, and its heading and speed if it is moving",
+   "Whether it is alive or dead",
+   "The species, if you know it"
+  ],
+  "tellNote": "For an entangled dolphin, porpoise, seal or sea lion, NOAA says to call your regional stranding hotline and wait for guidance.",
+  "law": "Entanglement responders work under permits issued under the Marine Mammal Protection Act and the Endangered Species Act. NOAA Fisheries says only trained and authorized responders should come within 100 yards of an entangled whale, or within 500 yards of a North Atlantic right whale.",
+  "src": [
+   [
+    "NOAA Fisheries: Report an entangled marine mammal",
+    "https://www.fisheries.noaa.gov/national/marine-life-distress/report-entangled-marine-mammal"
+   ],
+   [
+    "NOAA Fisheries: Large whale entanglement response",
+    "https://www.fisheries.noaa.gov/national/marine-life-distress/large-whale-entanglement-response"
+   ],
+   [
+    "NOAA Fisheries: Large whale entanglements in Alaska",
+    "https://www.fisheries.noaa.gov/alaska/marine-life-distress/large-whale-entanglements-alaska"
+   ],
+   [
+    "NOAA Fisheries: Marine life in distress, what you can do",
+    "https://www.fisheries.noaa.gov/topic/marine-life-distress/what-you-can-do"
+   ]
+  ],
+  "faq": [
+   [
+    "Should I cut an entangled whale free?",
+    "No. NOAA Fisheries says only trained and authorized responders should try. People have died attempting it, and removing some of the gear can leave lethal wraps behind."
+   ],
+   [
+    "Who do I call about an entangled whale?",
+    "The US Coast Guard on VHF Channel 16, or NOAA's 24-hour hotline for your region, for example (866) 755-6622 from Maine through Virginia or (877) 767-9425 for California, Oregon and Washington."
+   ],
+   [
+    "How close can I get to an entangled whale?",
+    "Stay at least 100 yards away, or 500 yards from a North Atlantic right whale."
+   ]
+  ]
+ }
+]
