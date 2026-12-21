@@ -24,7 +24,7 @@ base: /sea-turtles/
 
   <div class="species-grid">
     <div class="species-main">
-      <h2 class="sheet">Quick facts</h2>
+{% include "species-photo.njk" %}      <h2 class="sheet">Quick facts</h2>
       <table class="facts sheet">
         <tbody>
           {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}

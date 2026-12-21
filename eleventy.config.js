@@ -73,6 +73,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ 'src/css': 'css' });
   eleventyConfig.addPassthroughCopy({ 'src/fonts': 'fonts' });
+  eleventyConfig.addPassthroughCopy({ 'src/img': 'img' });
   eleventyConfig.addPassthroughCopy({ 'src/favicon.svg': 'favicon.svg' });
   eleventyConfig.addPassthroughCopy({ 'src/robots.txt': 'robots.txt' });
 
