@@ -158,7 +158,7 @@ export default function (eleventyConfig) {
       '@type': data.pageType || 'WebPage', '@id': `${url}#webpage`, url,
       name: data.title, description: data.description,
       isPartOf: { '@id': website['@id'] }, inLanguage: 'en-US',
-      dateModified: site.updated,
+      dateModified: `${site.updated}T00:00:00+00:00`,
       primaryImageOfPage: { '@type': 'ImageObject', url: `${site.url}/og.png`, width: 1200, height: 630 },
     };
     const graph = [webpage, website, org];
