@@ -559,5 +559,5 @@ a.term:hover { color: var(--sea); }
 .call-table .tel { font-weight: 700; white-space: nowrap; }
 .dont { list-style: none; padding: 0; margin: 1rem 0; }
 .dont li { position: relative; padding: .55rem 0 .55rem 2rem; border-bottom: 1px solid var(--line); }
-.dont li::before { content: "\2715"; position: absolute; left: .3rem; top: .55rem; font-weight: 700; color: #a4262c; }
+.dont li::before { content: "\2715"; content: "\2715" / ""; position: absolute; left: .3rem; top: .55rem; font-weight: 700; color: #a4262c; }
 .help-cards .inh-group { display: block; }

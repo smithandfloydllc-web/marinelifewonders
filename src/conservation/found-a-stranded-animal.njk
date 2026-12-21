@@ -22,7 +22,7 @@ permalink: /conservation/found-a-stranded-animal/
     <div class="species-main">
       <h2>What are you seeing?</h2>
       <ul class="profile-cards help-cards">
-        {% for g in helpGuides %}<li><a href="/conservation/{{ g.slug }}/"><span class="inh-name">{{ g.short }}</span> <span class="inh-group">{{ g.name }}: what to do</span></a></li>
+        {% for g in helpGuides %}<li><a href="/conservation/{{ g.slug }}/"><span class="inh-name">{{ g.short }}</span><span class="sr-only">. </span><span class="inh-group">{{ g.name }}: what to do</span></a></li>
         {% endfor %}
       </ul>
 
