@@ -8,9 +8,9 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/marine-mammals/{{ sp.slug }}/"
 eleventyComputed:
-  title: "{{ sp.title }}"
-  metaTitle: "{{ sp.title }} | Marine Life Wonders"
-  description: "{{ sp.description }}"
+  title: "{{ sp.title | safe }}"
+  metaTitle: "{{ sp.title | safe }} | Marine Life Wonders"
+  description: "{{ sp.description | safe }}"
 ---
 {% set b = books | bookBySlug("marine-mammals") %}
 <article class="wrap species">

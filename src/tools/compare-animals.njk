@@ -79,7 +79,8 @@ permalink: /tools/compare-animals/
     if (x.slug === y.slug) s.textContent = "Pick two different animals to compare.";
     else if (x.maxFt && y.maxFt && x.maxFt !== y.maxFt) {
       var big = x.maxFt > y.maxFt ? x : y, small = big === x ? y : x, ratio = big.maxFt / small.maxFt;
-      s.textContent = "At maximum length, the " + big.name.toLowerCase() + " (" + big.maxFt + " ft) is about " + (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + " times as long as the " + small.name.toLowerCase() + " (" + small.maxFt + " ft).";
+      var lc = function (n) { return /^Kemp/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); };
+      s.textContent = "At maximum length, the " + lc(big.name) + " (" + big.maxFt + " ft) is about " + (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + " times as long as the " + lc(small.name) + " (" + small.maxFt + " ft).";
     } else s.textContent = "";
     history.replaceState(null, "", "?a=" + x.slug + "&b=" + y.slug);
   }

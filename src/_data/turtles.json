@@ -409,5 +409,327 @@
     "In tropical and subtropical waters of the Atlantic, Pacific and Indian oceans, mainly around coral reefs."
    ]
   ]
+ },
+ {
+  "slug": "kemps-ridley-sea-turtle",
+  "name": "Kemp's ridley sea turtle",
+  "sci": "Lepidochelys kempii",
+  "wiki": "https://en.wikipedia.org/wiki/Kemp%27s_ridley_sea_turtle",
+  "noaa": "https://www.fisheries.noaa.gov/species/kemps-ridley-turtle",
+  "iucnSrc": [
+   "IUCN Red List: Lepidochelys kempii (assessed 2019)",
+   "https://www.iucnredlist.org/species/11533/155057916"
+  ],
+  "group": "Hard-shelled sea turtle",
+  "title": "Kemp's Ridley Sea Turtle: Size, Nesting and Status",
+  "description": "Kemp's ridley is the smallest sea turtle in the world: about 2 feet long and 70 to 100 pounds. Where it lives, its daytime mass nesting in Mexico, and how it came back from 702 nests, with sources.",
+  "lead": "Kemp's ridley (Lepidochelys kempii) is the smallest sea turtle in the world. Adults are about 2 feet long and weigh 70 to 100 pounds. Almost all of them nest on one stretch of Mexico's Gulf coast, and the IUCN lists the species as Critically Endangered.",
+  "facts": [
+   [
+    "Scientific name",
+    "Lepidochelys kempii"
+   ],
+   [
+    "Family",
+    "Cheloniidae (hard-shelled sea turtles)"
+   ],
+   [
+    "Length",
+    "About 2 feet (0.6 m)"
+   ],
+   [
+    "Weight",
+    "70 to 100 pounds"
+   ],
+   [
+    "Lifespan",
+    "Unknown; estimated at 30 years or more"
+   ],
+   [
+    "Maturity",
+    "About 13 years"
+   ],
+   [
+    "Diet",
+    "Crabs are the preferred food"
+   ],
+   [
+    "Range",
+    "Gulf of Mexico and the US Atlantic coast, from Florida to New England"
+   ],
+   [
+    "IUCN Red List",
+    "Critically Endangered (assessed 2019)"
+   ],
+   [
+    "US Endangered Species Act",
+    "Endangered"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "The smallest sea turtle",
+    "p": [
+     "NOAA Fisheries calls Kemp's ridley the smallest sea turtle in the world. It has a triangular head with a slightly hooked beak, and its shell is often as wide as it is long. Adults are grayish-green on top with a pale, yellowish underside, while hatchlings are dark on both sides.",
+     "The species is named after Richard M. Kemp, a fisherman from Key West, Florida, who first submitted it for identification in 1906."
+    ]
+   },
+   {
+    "h": "Where it lives",
+    "p": [
+     "Kemp's ridleys live in the Gulf of Mexico and along the US Atlantic coast from Florida to New England, and juveniles have been found as far north as Nova Scotia. Hatchlings spend their first 1 to 2 years drifting with floating Sargassum seaweed, feeding on small animals and plants, until they are about 8 inches long.",
+     "They then move to nearshore waters, where crabs become their preferred food. Adults stay mainly in coastal habitats of the Gulf, over the muddy and sandy bottoms where their prey lives."
+    ]
+   },
+   {
+    "h": "Nesting by day, together",
+    "p": [
+     "Kemp's ridley is one of only two sea turtles that nest in an arribada, a synchronized mass arrival of females on the beach, and it is the only sea turtle that routinely nests during the day. Scientists have not yet worked out what triggers an arribada.",
+     "Ninety-five percent of all nesting happens in the Mexican state of Tamaulipas, mainly on three beaches: Rancho Nuevo, Tepehuajes and Barra del Tordo. Smaller numbers nest in Veracruz and in Texas. Nesting runs from April to July. A female returns every 1 to 3 years and lays 2 to 3 clutches of about 100 eggs, which hatch after 50 to 60 days."
+    ]
+   },
+   {
+    "h": "Collapse and recovery",
+    "p": [
+     "An amateur film from 1947 shows tens of thousands of Kemp's ridleys nesting near Rancho Nuevo on a single day. Between the late 1940s and the mid-1980s the species collapsed, reaching a record low of 702 nests in 1985, which represented fewer than 250 nesting females.",
+     "After nests and turtles were protected in both Mexico and the United States, the number of nests rose by about 15 percent a year through 2009. That rapid increase ended abruptly in 2010, and the number of nests has fluctuated since."
+    ]
+   },
+   {
+    "h": "Threats",
+    "p": [
+     "NOAA Fisheries names bycatch in fishing gear as the biggest threat. The others it lists are the harvest of turtles and eggs, loss of nesting habitat, predation of eggs and hatchlings, vessel strikes, ocean pollution and marine debris, and changing environmental conditions."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "How big is a Kemp's ridley sea turtle?",
+    "Adults are about 2 feet long and weigh 70 to 100 pounds. It is the smallest sea turtle in the world, according to NOAA Fisheries."
+   ],
+   [
+    "Where do Kemp's ridley turtles nest?",
+    "Ninety-five percent of nesting is in Tamaulipas, Mexico, mainly at Rancho Nuevo, Tepehuajes and Barra del Tordo. Smaller numbers nest in Veracruz and in Texas."
+   ],
+   [
+    "Why is Kemp's ridley critically endangered?",
+    "Its numbers collapsed between the late 1940s and the mid-1980s, to a low of 702 nests in 1985. Bycatch in fishing gear is the biggest threat today."
+   ],
+   [
+    "What do Kemp's ridley turtles eat?",
+    "Crabs are their preferred food once they settle in shallow coastal water. Young turtles drifting in Sargassum eat small animals and plants."
+   ]
+  ]
+ },
+ {
+  "slug": "olive-ridley-sea-turtle",
+  "name": "Olive ridley sea turtle",
+  "sci": "Lepidochelys olivacea",
+  "wiki": "https://en.wikipedia.org/wiki/Olive_ridley_sea_turtle",
+  "noaa": "https://www.fisheries.noaa.gov/species/olive-ridley-turtle",
+  "iucnSrc": [
+   "IUCN Red List: Lepidochelys olivacea (assessed 2008)",
+   "https://www.iucnredlist.org/species/11534/3292503"
+  ],
+  "group": "Hard-shelled sea turtle",
+  "title": "Olive Ridley Sea Turtle: Size, Arribadas and Status",
+  "description": "The olive ridley is the most abundant sea turtle: 2 to 2.5 feet long and up to 100 pounds, famous for mass nestings of tens of thousands. Where it lives, what it eats and its status, with sources.",
+  "lead": "The olive ridley (Lepidochelys olivacea) is a small sea turtle of tropical oceans, 2 to 2.5 feet long and up to 100 pounds. NOAA Fisheries calls it the most widespread and abundant of the world's sea turtles, yet the IUCN lists it as Vulnerable.",
+  "facts": [
+   [
+    "Scientific name",
+    "Lepidochelys olivacea"
+   ],
+   [
+    "Family",
+    "Cheloniidae (hard-shelled sea turtles)"
+   ],
+   [
+    "Length",
+    "2 to 2.5 feet (about 0.6 to 0.8 m)"
+   ],
+   [
+    "Weight",
+    "Up to 100 pounds"
+   ],
+   [
+    "Lifespan",
+    "Unknown; estimated at 30 to 50 years"
+   ],
+   [
+    "Maturity",
+    "Around 14 years"
+   ],
+   [
+    "Diet",
+    "Omnivore: algae, crustaceans, tunicates and mollusks"
+   ],
+   [
+    "Range",
+    "Tropical Pacific, Indian and Atlantic oceans"
+   ],
+   [
+    "IUCN Red List",
+    "Vulnerable (assessed 2008)"
+   ],
+   [
+    "US Endangered Species Act",
+    "Endangered (Mexico's Pacific coast breeding populations); Threatened (all others)"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Named for its shell",
+    "p": [
+     "The olive ridley gets its name from the olive green color of its heart-shaped shell. It looks very similar to Kemp's ridley, and its shell has 5 to 9 pairs of large side scutes. The largest olive ridleys are found in West Africa."
+    ]
+   },
+   {
+    "h": "A turtle of the open ocean",
+    "p": [
+     "Olive ridleys live mainly in the open ocean, though they also use coastal waters. Ships crossing the Pacific have seen them more than 2,400 miles from shore. They are found in the tropical Pacific, Indian and Atlantic oceans; in the eastern Pacific they range from Southern California to northern Chile, and in the Atlantic along West Africa and northern South America.",
+     "They are omnivores, eating algae, crustaceans, tunicates and mollusks, and can dive to about 500 feet to feed on bottom-dwelling invertebrates."
+    ]
+   },
+   {
+    "h": "Arribadas: mass nesting",
+    "p": [
+     "Olive ridleys are best known for the arribada, a synchronized mass nesting of thousands, sometimes tens of thousands, of females. Only the two ridley turtles nest this way. NOAA Fisheries gives these figures for the largest sites: an estimated 450,000 nesting females at La Escobilla in Mexico, 600,000 between the Nancite and Ostional beaches in Costa Rica, and more than 100,000 nests a year on three beaches in Odisha, India.",
+     "Many olive ridleys also nest alone, and nesting has been recorded in about 40 countries. Females nest every year, one to three times a season, laying about 100 eggs each time."
+    ]
+   },
+   {
+    "h": "Abundant, but declining",
+    "p": [
+     "Up to 10 million olive ridleys are thought to have once lived in the Pacific. The IUCN estimates the global population has fallen by 30 to 36 percent over the last century, and some arribada populations in Suriname have dropped by more than 90 percent since 1967. The main cause of the decline was the long-term collection of eggs and the mass killing of nesting females for meat.",
+     "Today NOAA Fisheries names bycatch in fishing gear and the direct harvest of turtles and eggs as the most significant threats. Harvest has fallen in some countries that have banned the killing of turtles and the collection of eggs."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "How big do olive ridley sea turtles get?",
+    "Adults are 2 to 2.5 feet long and weigh up to 100 pounds, according to NOAA Fisheries."
+   ],
+   [
+    "What is an arribada?",
+    "A synchronized mass nesting in which thousands, sometimes tens of thousands, of female ridley turtles come ashore together to lay their eggs. Only olive ridleys and Kemp's ridleys do it."
+   ],
+   [
+    "Are olive ridleys endangered?",
+    "The IUCN lists the species as Vulnerable. In the US, Mexico's Pacific coast breeding populations are listed as endangered and all others as threatened."
+   ],
+   [
+    "What do olive ridley turtles eat?",
+    "They are omnivores, eating algae, crustaceans, tunicates and mollusks."
+   ]
+  ]
+ },
+ {
+  "slug": "flatback-sea-turtle",
+  "name": "Flatback sea turtle",
+  "sci": "Natator depressus",
+  "wiki": "https://en.wikipedia.org/wiki/Flatback_sea_turtle",
+  "noaa": "https://www.dcceew.gov.au/environment/marine/marine-species/marine-turtles/flatback",
+  "srcName": "Australian Government (DCCEEW)",
+  "moreSrc": [
+   [
+    "Queensland Government: Flatback turtle",
+    "https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle"
+   ]
+  ],
+  "iucnSrc": [
+   "IUCN Red List: Natator depressus (assessed 1996)",
+   "https://www.iucnredlist.org/species/14363/4435952"
+  ],
+  "group": "Hard-shelled sea turtle",
+  "title": "Flatback Sea Turtle: Australia's Own Sea Turtle",
+  "description": "The flatback sea turtle breeds only in Australia. Its flat shell is about 3 feet long. Where it nests and feeds, what it eats and the threats it faces, with sources.",
+  "lead": "The flatback sea turtle (Natator depressus) breeds only in Australia. It has a low, flat shell about 0.9 meters (3 feet) long with upturned edges. The IUCN lists it as Data Deficient, and Australia lists it as Vulnerable.",
+  "facts": [
+   [
+    "Scientific name",
+    "Natator depressus"
+   ],
+   [
+    "Family",
+    "Cheloniidae (hard-shelled sea turtles)"
+   ],
+   [
+    "Length",
+    "Shell about 3 feet (0.9 m)"
+   ],
+   [
+    "Eggs per nest",
+    "About 50, the fewest of any sea turtle"
+   ],
+   [
+    "Diet",
+    "Carnivore: sea cucumbers, soft corals and jellyfish"
+   ],
+   [
+    "Range",
+    "Northern Australia; feeding grounds reach Indonesia and Papua New Guinea"
+   ],
+   [
+    "IUCN Red List",
+    "Data Deficient (assessed 1996)"
+   ],
+   [
+    "Australian law",
+    "Vulnerable (national listing)"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "A flat shell",
+    "p": [
+     "The flatback is named for its shell, which is low-domed with upturned edges. It is olive-gray, about 0.9 meters long, with four or more pairs of large scales along each side that do not overlap (Australian Government). The underside is creamy yellow, and hatchlings are olive-green with each shell plate outlined in black (Queensland Government)."
+    ]
+   },
+   {
+    "h": "Only in Australia",
+    "p": [
+     "The flatback is endemic to Australia: every known breeding site is there. It nests on inshore islands and the mainland from Mon Repos in southern Queensland around the north coast to Exmouth in Western Australia. There are four major nesting areas, each a separate genetic stock, and the largest concentration is in the north-eastern Gulf of Carpentaria and western Torres Strait.",
+     "It feeds along Australia's northern coast as far south as the Tropic of Capricorn, and its feeding grounds extend to the Indonesian archipelago and the coast of Papua New Guinea."
+    ]
+   },
+   {
+    "h": "Shallow, soft seabeds",
+    "p": [
+     "Flatbacks prefer shallow, soft-bottomed seabed away from reefs. They are carnivores and feed mostly on soft-bodied animals such as sea cucumbers, soft corals and jellyfish."
+    ]
+   },
+   {
+    "h": "Nesting",
+    "p": [
+     "Flatbacks lay about 50 eggs in a nest, the fewest of any sea turtle (Queensland Government). The season depends on the coast. On Queensland's east coast, nesting peaks between late November and early December and most hatchlings emerge in February. In the Gulf of Carpentaria turtles nest all year with a mid-year peak, and in Western Australia's Kimberley and Pilbara regions the peak is in midsummer."
+    ]
+   },
+   {
+    "h": "Threats",
+    "p": [
+     "The Queensland Government lists feral pigs, which in the past destroyed 90 percent of nests in west Cape York, along with vehicles on nesting beaches, lights that disorient hatchlings, pollution of waterways and drowning in fishing gear such as discarded nets. Many hatchlings are also eaten by sharks and crocodiles."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "Where do flatback sea turtles live?",
+    "In northern Australia. They breed only in Australia and feed along its northern coast, with feeding grounds reaching Indonesia and Papua New Guinea."
+   ],
+   [
+    "Why is it called a flatback?",
+    "Because of its shell, which is low-domed with upturned edges, flatter than that of other sea turtles."
+   ],
+   [
+    "What do flatback turtles eat?",
+    "Mostly soft-bodied animals: sea cucumbers, soft corals and jellyfish."
+   ],
+   [
+    "Is the flatback sea turtle endangered?",
+    "The IUCN lists it as Data Deficient, meaning there is not enough information to judge its risk. Australia lists it nationally as Vulnerable."
+   ]
+  ]
  }
 ]

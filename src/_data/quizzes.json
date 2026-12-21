@@ -943,5 +943,110 @@
       "answer": 3,
       "why": "A master's degree may be needed for higher-level jobs, and a PhD is typically needed to lead research projects."
     }
+  ],
+  "/sea-turtles/kemps-ridley-sea-turtle/": [
+    {
+      "q": "What makes Kemp's ridley different from every other sea turtle when it nests?",
+      "options": [
+        "It nests underwater",
+        "It routinely nests during the day",
+        "It nests only in winter",
+        "It lays a single egg"
+      ],
+      "answer": 1,
+      "why": "Kemp's ridley is the only sea turtle that routinely nests during the day."
+    },
+    {
+      "q": "Where does 95 percent of Kemp's ridley nesting take place?",
+      "options": [
+        "Florida",
+        "Costa Rica",
+        "Tamaulipas, Mexico",
+        "Nova Scotia"
+      ],
+      "answer": 2,
+      "why": "Ninety-five percent of all nesting happens in the Mexican state of Tamaulipas."
+    },
+    {
+      "q": "How low did the number of Kemp's ridley nests fall in 1985?",
+      "options": [
+        "702",
+        "7,000",
+        "70,000",
+        "700,000"
+      ],
+      "answer": 0,
+      "why": "The species reached a record low of 702 nests in 1985, fewer than 250 nesting females."
+    }
+  ],
+  "/sea-turtles/olive-ridley-sea-turtle/": [
+    {
+      "q": "What is an arribada?",
+      "options": [
+        "A long migration across the Pacific",
+        "A deep feeding dive",
+        "A synchronized mass nesting of thousands of females",
+        "A hatchling's first swim"
+      ],
+      "answer": 2,
+      "why": "An arribada is a synchronized mass nesting of thousands, sometimes tens of thousands, of females."
+    },
+    {
+      "q": "Where do olive ridleys mainly live?",
+      "options": [
+        "In rivers",
+        "In the open ocean",
+        "Under polar ice",
+        "Only on coral reefs"
+      ],
+      "answer": 1,
+      "why": "Olive ridleys live mainly in the open ocean, though they also use coastal waters."
+    },
+    {
+      "q": "How did the olive ridley get its name?",
+      "options": [
+        "From the olives it eats",
+        "From a scientist named Olive",
+        "From the olive trees near its beaches",
+        "From the olive green color of its shell"
+      ],
+      "answer": 3,
+      "why": "The olive ridley gets its name from the olive green color of its heart-shaped shell."
+    }
+  ],
+  "/sea-turtles/flatback-sea-turtle/": [
+    {
+      "q": "Where do all known flatback breeding sites lie?",
+      "options": [
+        "Australia",
+        "Mexico",
+        "India",
+        "Costa Rica"
+      ],
+      "answer": 0,
+      "why": "The flatback is endemic to Australia: every known breeding site is there."
+    },
+    {
+      "q": "About how many eggs does a flatback lay in a nest?",
+      "options": [
+        "About 5",
+        "About 50",
+        "About 150",
+        "About 500"
+      ],
+      "answer": 1,
+      "why": "Flatbacks lay about 50 eggs in a nest, the fewest of any sea turtle."
+    },
+    {
+      "q": "What do flatbacks mostly eat?",
+      "options": [
+        "Seagrass and algae",
+        "Crabs and conch",
+        "Sponges",
+        "Soft-bodied animals such as sea cucumbers, soft corals and jellyfish"
+      ],
+      "answer": 3,
+      "why": "They feed mostly on soft-bodied animals such as sea cucumbers, soft corals and jellyfish."
+    }
   ]
 }

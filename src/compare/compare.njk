@@ -8,9 +8,9 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/compare/{{ cmp.slug }}/"
 eleventyComputed:
-  title: "{{ cmp.title }}"
-  metaTitle: "{{ cmp.title }} | Marine Life Wonders"
-  description: "{{ cmp.description }}"
+  title: "{{ cmp.title | safe }}"
+  metaTitle: "{{ cmp.title | safe }} | Marine Life Wonders"
+  description: "{{ cmp.description | safe }}"
 ---
 {% set b = books | bookBySlug(cmp.book or "marine-mammals") %}{% set hub = cmp.hub or ["Marine mammals", "/marine-mammals/"] %}
 <article class="wrap">

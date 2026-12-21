@@ -9,9 +9,9 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/books/{{ book.slug }}/"
 eleventyComputed:
-  title: "{{ book.title }} by {{ site.author }}"
-  metaTitle: "{{ book.title }}: {{ book.subtitle }} | {{ site.name }}"
-  description: "{{ book.summary }} A book by {{ site.author }}{% if book.series %} in the {{ site.series }} series{% endif %}, in paperback and Kindle."
+  title: "{{ book.title | safe }} by {{ site.author | safe }}"
+  metaTitle: "{{ book.title | safe }}: {{ book.subtitle | safe }} | {{ site.name | safe }}"
+  description: "{{ book.summary | safe }} A book by {{ site.author | safe }}{% if book.series %} in the {{ site.series | safe }} series{% endif %}, in paperback and Kindle."
 ---
 {% set b = book %}
 <article class="wrap book-page">

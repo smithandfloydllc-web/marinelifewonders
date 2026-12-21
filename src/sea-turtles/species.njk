@@ -8,9 +8,9 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/sea-turtles/{{ sp.slug }}/"
 eleventyComputed:
-  title: "{{ sp.title }}"
-  metaTitle: "{{ sp.title }} | Marine Life Wonders"
-  description: "{{ sp.description }}"
+  title: "{{ sp.title | safe }}"
+  metaTitle: "{{ sp.title | safe }} | Marine Life Wonders"
+  description: "{{ sp.description | safe }}"
 base: /sea-turtles/
 ---
 {% set b = books | bookBySlug("sea-turtles") %}
@@ -53,7 +53,8 @@ base: /sea-turtles/
       <h2>Sources</h2>
       <ul class="sources">
         <li><a href="{{ sp.noaa }}">{{ sp.srcName or "NOAA Fisheries" }}: {{ sp.name }} species profile</a></li>
-        <li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a> (IUCN Red List status)</li>
+        {% for m in sp.moreSrc %}<li><a href="{{ m[1] }}">{{ m[0] }}</a></li>
+        {% endfor %}<li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a> (IUCN Red List status)</li>
       </ul>
       {% include "page-tools.njk" %}
       <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
