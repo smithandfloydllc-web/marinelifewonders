@@ -1,0 +1,68 @@
+---
+layout: base.njk
+kind: article
+title: "Ocean Animal Records: Largest, Deepest, Oldest and Loudest"
+metaTitle: "Ocean Animal Records: Largest, Deepest, Oldest, Loudest | Marine Life Wonders"
+description: "19 ocean records with the source for each: the largest animal, the deepest-diving mammal, the deepest fish, the longest-lived vertebrate, the loudest animal and the truth about the fastest fish."
+aboutName: "Marine life"
+aboutWiki: "https://en.wikipedia.org/wiki/Marine_life"
+faq:
+  - ["What is the largest animal in the ocean?", "The blue whale. NOAA Fisheries says blue whales are the largest animals ever to live on the planet, reaching up to 110 feet and 330,000 pounds in the Antarctic."]
+  - ["What is the deepest-diving mammal?", "Cuvier's beaked whale. A 2014 study recorded a dive to 2,992 meters (9,816 feet), and a 2020 study recorded a dive lasting 222 minutes."]
+  - ["What is the longest-living animal in the ocean?", "Among animals with backbones, the Greenland shark: a 2016 study found a life span of at least 272 years. An ocean quahog clam aged by Bangor University had lived for 507 years."]
+  - ["What is the loudest animal in the ocean?", "The sperm whale. A 2003 study measured its clicks at up to 236 decibels underwater and called them by far the loudest sounds recorded from any biological source."]
+  - ["What is the fastest fish in the ocean?", "It is not settled. Sailfish are often said to reach about 70 miles per hour, but two studies that measured them found bursts of about 16 to 19 mph and a limit of 10 to 15 meters per second (about 22 to 34 mph)."]
+permalink: /ocean-animal-records/
+---
+{% set b = books | bookBySlug("deep-sea-exploration") %}
+<article class="wrap">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Ocean animal records</nav>
+  <p class="eyebrow eyebrow--dark">Record holders</p>
+  <h1>Ocean animal records: largest, deepest, oldest and loudest</h1>
+  <p class="lead">The blue whale is the largest animal ever known, Cuvier's beaked whale has made the deepest dive recorded for any mammal, and the Greenland shark is the longest-lived animal with a backbone that science knows of. Below are {% set n = 0 %}{% for g in records %}{% set n = n + g.items.length %}{% endfor %}{{ n }} ocean records, each with the figure and the source it comes from. Where the sources hedge or disagree, we say so.</p>
+  </header>
+
+  <div class="species-grid">
+    <div class="species-main">
+      <h2 id="glance">The records at a glance</h2>
+      <div class="table-scroll">
+      <table class="facts" aria-labelledby="glance">
+        <thead><tr><th scope="col">Record</th><th scope="col">Holder</th><th scope="col">Figure</th></tr></thead>
+        <tbody>
+          {% for g in records %}{% for r in g.items %}<tr><th scope="row"><a href="#{{ r.id }}">{{ r.record }}</a></th><td>{{ r.holder }}</td><td>{{ r.figure }}</td></tr>
+          {% endfor %}{% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      {% for g in records %}
+      <h2 id="{{ g.id }}">{{ g.h }}</h2>
+      {% for r in g.items %}
+      <h3 id="{{ r.id }}">{{ r.record }}: {{ r.holder | replace("A ", "a ") if r.holder.startsWith("A ") else r.holder }}</h3>
+      <p class="record-figure">{{ r.figure }}</p>
+      <p>{{ r.p }}{% if r.url %} <a href="{{ r.url }}">Read more about {% if r.url.startsWith('/deep-sea/deep-sea-fish') %}deep sea fish{% elif r.url.startsWith('/deep-sea/') %}the Challenger Deep{% else %}the {{ r.holder | lower | replace("kemp's", "Kemp's") }}{% endif %}</a>.{% endif %}</p>
+      <p class="source-note">Source{% if r.src.length > 1 %}s{% endif %}: {% for s in r.src %}<a href="{{ s[1] }}">{{ s[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+      {% endfor %}
+      {% if loop.index == 2 %}
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} follows the exploration of the ocean all the way down to its deepest trenches.</p>
+      </aside>
+      {% endif %}
+      {% endfor %}
+
+      <h2>How we chose these records</h2>
+      <p>Every record here comes from a government science agency, a museum, a university or a peer-reviewed study, checked on December 22, 2026. Records in the ocean are records of what has been measured so far: most of the deep sea has never been explored, and a new tag or camera can replace any of these figures. We left out popular claims we could not trace to a measurement.</p>
+      <p>See how the animals compare in the <a href="/tools/whale-size-comparison/">whale size comparison</a> and <a href="/tools/compare-animals/">compare animals</a> tools, or see how far down these dives go in the <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
+      </dl>
+      {% include "page-tools.njk" %}
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    {% include "deep-side.njk" %}
+  </div>
+</article>

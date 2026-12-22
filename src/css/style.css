@@ -561,3 +561,4 @@ a.term:hover { color: var(--sea); }
 .dont li { position: relative; padding: .55rem 0 .55rem 2rem; border-bottom: 1px solid var(--line); }
 .dont li::before { content: "\2715"; content: "\2715" / ""; position: absolute; left: .3rem; top: .55rem; font-weight: 700; color: #a4262c; }
 .help-cards .inh-group { display: block; }
+.record-figure { font-family: var(--serif, Georgia, serif); font-size: 1.25rem; font-weight: 600; color: var(--sea); margin: .2rem 0 .5rem; }
