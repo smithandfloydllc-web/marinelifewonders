@@ -85,8 +85,12 @@ def main():
         if not pair:
             continue
         im = Image.new("RGB", (W, H), NAVY)
+        # Each half is much narrower than the photo, so a comparison can say which part
+        # to keep with "ogPos" in comparisons.json. Without it the photo's own `pos` is used.
+        og_pos = c.get("ogPos") or [None, None]
         for i, slug in enumerate(pair):
-            im.paste(cover(source(slug), half, H, *pos_of(photos[slug])), (i * (half + gap), 0))
+            where = pos_of({"pos": og_pos[i]}) if og_pos[i] else pos_of(photos[slug])
+            im.paste(cover(source(slug), half, H, *where), (i * (half + gap), 0))
         save(im, OUT / f"{pair[0]}--{pair[1]}.jpg")
 
     default_image(photos)
