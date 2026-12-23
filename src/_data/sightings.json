@@ -1,0 +1,178 @@
+{
+  "checked": "December 22, 2026",
+  "regions": [
+    {"id": "california", "name": "California"},
+    {"id": "pacific-nw", "name": "Oregon and Washington"},
+    {"id": "alaska", "name": "Alaska"},
+    {"id": "hawaii", "name": "Hawaii"},
+    {"id": "massachusetts", "name": "Massachusetts"},
+    {"id": "southeast", "name": "Georgia and the Carolinas"},
+    {"id": "florida", "name": "Florida"},
+    {"id": "texas", "name": "Texas"}
+  ],
+  "groups": [
+    {"id": "whales", "name": "Whales"},
+    {"id": "turtles", "name": "Sea turtles"},
+    {"id": "manatees", "name": "Manatees"},
+    {"id": "seals", "name": "Seals"}
+  ],
+  "items": [
+    {
+      "id": "gray-whales-california", "animal": "Gray whales", "what": "Migration, seen from shore", "group": "whales",
+      "regions": ["california"], "where": "California",
+      "months": [12, 1, 2, 3], "peak": [1],
+      "when": "Mid-December to March, with a peak off San Diego in mid-January",
+      "places": "Point Reyes Lighthouse, the end of the Chimney Rock trail and the Tomales Point Trail at Point Reyes National Seashore; the Kelp Forest Overlook and Old Point Loma Lighthouse at Cabrillo National Monument in San Diego.",
+      "p": "Gray whales swim south past Point Reyes in December and January on their way to the lagoons of Baja California. Sightings there slow in February and pick up again in March as the whales head north. At Cabrillo the whales are visible from mid- to late December through March; the park says the northbound whales in spring are generally too far out to see.",
+      "src": [["National Park Service, gray whales at Point Reyes", "https://www.nps.gov/pore/learn/nature/gray_whales.htm"], ["National Park Service, whale watching at Point Reyes", "https://www.nps.gov/pore/planyourvisit/wildlife_viewing_whales.htm"], ["National Park Service, whale watching at Cabrillo", "https://www.nps.gov/cabr/learn/nature/whale-watching.htm"]]
+    },
+    {
+      "id": "gray-whales-oregon", "animal": "Gray whales", "what": "Migration and summer residents, seen from shore", "group": "whales",
+      "regions": ["pacific-nw"], "where": "Oregon",
+      "months": [12, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11], "peak": [],
+      "when": "Mid-December to mid-January heading south; late March to June heading north; June to mid-November for the whales that stay",
+      "places": "The Whale Watching Center in Depoe Bay, staffed year-round. During Whale Watch Weeks in late December and late March, volunteers are posted at 15 whale watching sites along the coast.",
+      "p": "Oregon State Parks says thousands of gray whales pass from mid-December through mid-January, and the northbound whales pass from the end of March until June. About 200 gray whales stay to feed close to shore through summer and fall, and the central coast is a hot spot for them from June to mid-November.",
+      "src": [["Oregon State Parks, whale watching", "https://stateparks.oregon.gov/index.cfm?do=thingstodo.dsp_whaleWatching"]]
+    },
+    {
+      "id": "humpback-whales-hawaii", "animal": "Humpback whales", "what": "Winter breeding season, from shore or by boat", "group": "whales",
+      "regions": ["hawaii"], "where": "Hawaii",
+      "months": [11, 12, 1, 2, 3, 4, 5], "peak": [1, 2, 3],
+      "when": "November to April or May, with a peak from January to March",
+      "places": "The waters of the Hawaiian Islands Humpback Whale National Marine Sanctuary, where the sanctuary says whales can be seen from shore and at sea.",
+      "p": "The sanctuary's own pages differ on when the season ends: one says November through April, another says November through May. Both are shown here. Whales may be met in small numbers in other months.",
+      "url": "/marine-mammals/humpback-whale/", "readMore": "humpback whale",
+      "rule": "Federal law forbids approaching a humpback whale within 100 yards in Hawaiian waters, by boat, board, drone or swimming.",
+      "src": [["Hawaiian Islands Humpback Whale National Marine Sanctuary", "https://hawaiihumpbackwhale.noaa.gov/"], ["Sanctuary boating guide", "https://hawaiihumpbackwhale.noaa.gov/visit/boating.html"], ["Sanctuary regulations", "https://hawaiihumpbackwhale.noaa.gov/protect/regulations.html"]]
+    },
+    {
+      "id": "humpback-whales-alaska", "animal": "Humpback whales", "what": "Summer feeding season, by boat", "group": "whales",
+      "regions": ["alaska"], "where": "Alaska",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11], "peak": [7, 8],
+      "when": "Mid-April to November, with a peak in Glacier Bay in July and August",
+      "places": "Glacier Bay National Park; Resurrection Bay and the waters around Kenai Fjords National Park, including spots near the Chiswell Islands.",
+      "p": "In Glacier Bay, whale numbers typically rise in mid-June, peak in July and August, and are lower in April, May and September. Around Kenai Fjords, humpbacks feed from mid-April until November.",
+      "url": "/marine-mammals/humpback-whale/", "readMore": "humpback whale",
+      "rule": "Federal rules forbid approaching within 100 yards of a humpback whale in Alaska. In Glacier Bay park waters, vessels including kayaks must stay a quarter of a nautical mile away.",
+      "src": [["National Park Service, Glacier Bay humpback whales", "https://www.nps.gov/glba/learn/nature/whales.htm"], ["National Park Service, Glacier Bay boating regulations", "https://www.nps.gov/glba/planyourvisit/boatregs.htm"], ["National Park Service, Kenai Fjords humpback whale", "https://www.nps.gov/kefj/learn/nature/humpback-whale.htm"], ["NOAA Fisheries, Alaska viewing regulations", "https://www.fisheries.noaa.gov/alaska/marine-life-viewing-guidelines/alaska-marine-mammal-viewing-guidelines-and-regulations"]]
+    },
+    {
+      "id": "whales-stellwagen-bank", "animal": "Humpback, fin and minke whales", "what": "Summer feeding season, by boat only", "group": "whales",
+      "regions": ["massachusetts"], "where": "Massachusetts",
+      "months": [5, 6, 7, 8, 9, 10], "peak": [],
+      "when": "May to October, when most whale watch boats run",
+      "places": "Stellwagen Bank National Marine Sanctuary. The sanctuary has no land, so a visit needs a boat; whale watch boats leave from ports between Newburyport and Provincetown.",
+      "p": "Humpbacks start arriving in April and appear in large numbers in summer, when fin and minke whales come to feed as well. In fall the humpbacks begin their migration to the Caribbean. The sanctuary says most companies run trips from the beginning of May until the end of October.",
+      "url": "/marine-mammals/humpback-whale/", "readMore": "humpback whale",
+      "src": [["Stellwagen Bank National Marine Sanctuary, whale watching", "https://stellwagen.noaa.gov/visit/whalewatching/"], ["Stellwagen Bank, seasons in the sanctuary", "https://stellwagen.noaa.gov/about/the-setting/seasons.html"], ["Stellwagen Bank, visiting", "https://stellwagen.noaa.gov/visit/"]]
+    },
+    {
+      "id": "right-whales-southeast", "animal": "North Atlantic right whales", "what": "Calving season, rarely seen and only from far off", "group": "whales",
+      "regions": ["southeast", "florida"], "where": "Georgia and Florida",
+      "months": [11, 12, 1, 2, 3, 4], "peak": [],
+      "when": "Mid-November to mid-April",
+      "places": "The coastal waters off Georgia and north Florida, the only known calving area for the species. The agencies name no viewing sites.",
+      "p": "NOAA Fisheries runs its calving season from mid-November through mid-April, and Florida's wildlife agency says right whales are typically sighted off Florida between November and April. Georgia's wildlife agency says most calves are born from December through March. This is one of the most endangered large whales, so treat any sighting as luck and keep well away.",
+      "rule": "Federal rules forbid approaching or staying within 500 yards (1,500 feet) of a right whale anywhere in US waters.",
+      "src": [["NOAA Fisheries, right whale calving season", "https://www.fisheries.noaa.gov/national/endangered-species-conservation/north-atlantic-right-whale-calving-season-2027"], ["Florida Fish and Wildlife Conservation Commission, right whales", "https://myfwc.com/research/wildlife/right-whales/"], ["Georgia Department of Natural Resources, right whales", "https://georgiawildlife.com/conservation/rightwhales"], ["NOAA Fisheries, North Atlantic right whale", "https://www.fisheries.noaa.gov/species/north-atlantic-right-whale"]]
+    },
+    {
+      "id": "blue-whales-california", "animal": "Blue whales", "what": "Summer feeding season, by boat", "group": "whales",
+      "regions": ["california"], "where": "California",
+      "months": [6, 7, 8, 9, 10], "peak": [7, 8, 9, 10],
+      "when": "About June to October; the sources differ at each end",
+      "places": "Channel Islands National Marine Sanctuary.",
+      "p": "The sanctuary says blue whales can be seen feeding on krill from late May to September. The National Park Service says they feed off California from June to November and that encounters off Southern California are most numerous from July through October. The months shown are the ones the sources share.",
+      "url": "/marine-mammals/blue-whale/", "readMore": "blue whale",
+      "rule": "The National Park Service says boaters must stay at least 100 yards from whales under the Marine Mammal Protection Act.",
+      "src": [["Channel Islands National Marine Sanctuary, what will I see", "https://channelislands.noaa.gov/visit/what-will-i-see.html"], ["National Park Service, Channel Islands blue whale", "https://www.nps.gov/chis/learn/nature/blue-whale.htm"], ["National Park Service, Channel Islands whale watching", "https://www.nps.gov/chis/planyourvisit/whale-watching.htm"]]
+    },
+    {
+      "id": "orcas-washington", "animal": "Orcas", "what": "Seen from shore, less predictable than it used to be", "group": "whales",
+      "regions": ["pacific-nw"], "where": "Washington",
+      "months": [3, 4, 5, 6, 7, 8, 9, 10, 11], "peak": [],
+      "when": "Spring through fall; the sources give seasons, not months",
+      "places": "Lime Kiln Point State Park at the west end of San Juan Island, from the viewpoint or the lighthouse.",
+      "p": "Washington State Parks says Lime Kiln Point offers views of orcas, gray whales and porpoises from spring through fall, with peak times depending on the salmon runs. The state wildlife agency says the Southern Resident orcas historically used these waters from late spring to fall, but that the pattern has been changing and they now spend less time in Puget Sound.",
+      "url": "/marine-mammals/orca/", "readMore": "orca",
+      "rule": "Since January 1, 2025, Washington law requires boaters and paddlers to stay 1,000 yards from Southern Resident orcas, and at least 200 yards from all other orcas.",
+      "src": [["Washington State Parks, Lime Kiln Point", "https://parks.wa.gov/find-parks/state-parks/lime-kiln-point-state-park"], ["Washington Department of Fish and Wildlife, killer whale", "https://wdfw.wa.gov/species-habitats/species/orcinus-orca"], ["Washington Department of Fish and Wildlife, orca regulations for boaters", "https://wdfw.wa.gov/species-habitats/at-risk/species-recovery/orca/regulations"]]
+    },
+    {
+      "id": "belugas-cook-inlet", "animal": "Beluga whales", "what": "Seen from the roadside", "group": "whales",
+      "regions": ["alaska"], "where": "Alaska",
+      "months": [7, 8], "peak": [],
+      "when": "Mid-July through August, when salmon are running",
+      "places": "Beluga Point, at milepost 110.5 of the Seward Highway on Turnagain Arm, just south of Anchorage. Belugas may also be seen from other turnouts along Turnagain Arm.",
+      "p": "Alaska's wildlife agency says the white whales are often spotted from Beluga Point as they move up and down the inlet. The agency says the number of belugas in Cook Inlet has stayed between 300 and 375 whales since 2000.",
+      "url": "/marine-mammals/beluga-whale/", "readMore": "beluga whale",
+      "rule": "NOAA Fisheries asks viewers to stay at least 100 yards (300 feet) from belugas and to watch for 30 minutes or less.",
+      "src": [["Alaska Department of Fish and Game, Beluga Point", "https://www.adfg.alaska.gov/index.cfm?adfg=viewinglocations.belugapoint"], ["NOAA Fisheries, beluga whale", "https://www.fisheries.noaa.gov/species/beluga-whale"]]
+    },
+    {
+      "id": "manatees-florida", "animal": "Manatees", "what": "Winter gathering at warm springs", "group": "manatees",
+      "regions": ["florida"], "where": "Florida",
+      "months": [11, 12, 1, 2, 3], "peak": [],
+      "when": "Mid-November to the end of March",
+      "places": "Crystal River National Wildlife Refuge, where manatees can be seen from the boardwalk at Three Sisters Springs on a limited schedule. Florida's wildlife agency lists more sites on its where-to-see page.",
+      "p": "In the winter months manatees head for warm water such as springs and power plant discharge basins; for the rest of the year they are spread widely through Florida's waterways. The manatee season at Crystal River National Wildlife Refuge runs from November 15 to March 31.",
+      "url": "/marine-mammals/manatee/", "readMore": "manatee",
+      "rule": "Florida's wildlife agency says to look but not touch. State law makes it unlawful to annoy, molest, harass or disturb a manatee.",
+      "src": [["US Fish and Wildlife Service, Crystal River National Wildlife Refuge", "https://www.fws.gov/refuge/crystal-river"], ["Florida Fish and Wildlife Conservation Commission, where to see manatees", "https://myfwc.com/education/wildlife/manatee/where-to-see/"], ["Florida Fish and Wildlife Conservation Commission, manatee viewing guidelines", "https://myfwc.com/education/wildlife/manatee/viewing-guidelines/"]]
+    },
+    {
+      "id": "sea-turtle-nesting-florida", "animal": "Sea turtles", "what": "Nesting season, on permitted night walks", "group": "turtles",
+      "regions": ["florida"], "where": "Florida",
+      "months": [3, 4, 5, 6, 7, 8, 9, 10], "peak": [],
+      "when": "March to October 31; permitted public turtle walks run May to August",
+      "places": "Florida's wildlife agency says the way to see a nesting turtle is a permitted public turtle walk, a public hatchling release or a nest evaluation. It lists the permit holders on its viewing page.",
+      "p": "Nesting begins in March on the southeast Atlantic coast and in April or May on the Gulf Coast and in north Florida. The main nesting months are May to October. <a href=\"/sea-turtles/leatherback-sea-turtle/\">Leatherbacks</a> nest mainly from March through July, <a href=\"/sea-turtles/loggerhead-sea-turtle/\">loggerheads</a> from April to September and <a href=\"/sea-turtles/green-sea-turtle/\">green turtles</a> from June through late September.",
+      "rule": "Stay more than 50 feet from a nesting turtle and keep all lights off, including phones and camera flashes. It is illegal to harm or disturb nesting turtles, their nests or eggs, or to handle hatchlings.",
+      "src": [["Florida Fish and Wildlife Conservation Commission, sea turtle FAQ", "https://myfwc.com/research/wildlife/sea-turtles/florida/faq/"], ["FWC, nesting season notice", "https://myfwc.com/news/all-news/sea-turtles-0326/"], ["FWC, sea turtles and lights", "https://myfwc.com/wildlifehabitats/wildlife/sea-turtle/lighting/"], ["FWC, sea turtle viewing opportunities", "https://myfwc.com/wildlifehabitats/wildlife/sea-turtle/where-to-view/"], ["FWC, wildlife viewing assistance", "https://myfwc.com/viewing/how/getting-help/"], ["FWC, leatherback nesting", "https://myfwc.com/research/wildlife/sea-turtles/nesting/leatherback/"], ["FWC, loggerhead nesting", "https://myfwc.com/research/wildlife/sea-turtles/nesting/loggerhead/"], ["FWC, green turtle nesting", "https://myfwc.com/research/wildlife/sea-turtles/nesting/green-turtle/"]]
+    },
+    {
+      "id": "loggerhead-nesting-southeast", "animal": "Loggerhead sea turtles", "what": "Nesting and hatching season", "group": "turtles",
+      "regions": ["southeast"], "where": "Georgia and the Carolinas",
+      "months": [5, 6, 7, 8, 9, 10], "peak": [],
+      "when": "May to October: nesting from May to mid-August, hatching from July to October",
+      "places": "Cape Hatteras National Seashore in North Carolina; the barrier islands of South Carolina; the Georgia coast.",
+      "p": "South Carolina's wildlife agency says the season runs from May to October, with nesting from mid-May to mid-August and hatching from July to October. Georgia gives late May to mid-August for nesting. At Cape Hatteras most nesting happens from May through September. Turtles nest at night.",
+      "url": "/sea-turtles/loggerhead-sea-turtle/", "readMore": "loggerhead sea turtle",
+      "rule": "Cape Hatteras National Seashore asks visitors to stay at least 30 feet from a nesting female, stay quiet, and use no flashlights or flash photography.",
+      "src": [["South Carolina Department of Natural Resources, marine turtle program", "https://www.dnr.sc.gov/marine/turtles/cc.htm"], ["Georgia Department of Natural Resources, sea turtles", "https://georgiawildlife.com/conservation/seaturtles"], ["National Park Service, Cape Hatteras sea turtles", "https://www.nps.gov/caha/learn/nature/seaturtles.htm"]]
+    },
+    {
+      "id": "kemps-ridley-texas", "animal": "Kemp's ridley sea turtles", "what": "Nesting season and public hatchling releases", "group": "turtles",
+      "regions": ["texas"], "where": "Texas",
+      "months": [4, 5, 6, 7, 8], "peak": [],
+      "when": "Nesting from April to mid-July; hatchling releases typically mid-June through August",
+      "places": "Malaquite Beach, in front of the visitor center at Padre Island National Seashore in Corpus Christi.",
+      "p": "The park releases hatchlings in public when nests hatch, mostly at 6:45 in the morning. Releases depend on the nests and are announced at short notice, so check the park's hatchling release page before you go. If you find a nesting turtle, tracks or hatchlings on a Texas beach, the park asks you to report it at once on 1-866-TURTLE5.",
+      "url": "/sea-turtles/kemps-ridley-sea-turtle/", "readMore": "Kemp's ridley sea turtle",
+      "src": [["National Park Service, Padre Island nesting", "https://www.nps.gov/pais/learn/nature/nesting-and-emerging-habits.htm"], ["National Park Service, Padre Island hatchling releases", "https://www.nps.gov/pais/planyourvisit/hatchlingreleases.htm"]]
+    },
+    {
+      "id": "elephant-seals-california", "animal": "Northern elephant seals", "what": "Breeding season, seen from overlooks", "group": "seals",
+      "regions": ["california"], "where": "California",
+      "months": [12, 1, 2, 3, 4], "peak": [],
+      "when": "December to March for breeding; weaned pups stay through April",
+      "places": "Año Nuevo State Park, on guided walks only from December 15 to March 31; the Elephant Seal Overlook near Chimney Rock and the South Beach Overlook at Point Reyes National Seashore; the viewing area at the Piedras Blancas rookery near San Simeon.",
+      "p": "This is when the males fight on the beaches and the females give birth. At Año Nuevo most adults are gone by early March, leaving the weaned pups, which stay through April. Some seals can be seen in every month: at Piedras Blancas, California State Parks says the most activity is in late January, April and October.",
+      "rule": "Año Nuevo State Park says never to get within 25 feet of an elephant seal. NOAA's general guideline for seals is 50 yards.",
+      "src": [["California State Parks, Año Nuevo", "https://www.parks.ca.gov/?page_id=523"], ["National Park Service, elephant seals at Point Reyes", "https://www.nps.gov/pore/planyourvisit/wildlife_viewing_elephantseals.htm"], ["California State Parks, Hearst San Simeon", "https://www.parks.ca.gov/?page_id=590"]]
+    }
+  ],
+  "distanceIntro": "NOAA Fisheries publishes national viewing guidelines, and some animals have stricter limits set by law. These are minimums. If an animal changes what it is doing because of you, you are too close.",
+  "distances": [
+    {"animal": "Large whales", "distance": "At least 100 yards", "applies": "Everywhere in the US, as a NOAA guideline"},
+    {"animal": "Humpback whales", "distance": "100 yards, by federal law", "applies": "Hawaii and Alaska"},
+    {"animal": "North Atlantic right whales", "distance": "500 yards, by federal law", "applies": "All US waters"},
+    {"animal": "Orcas (killer whales)", "distance": "200 yards by federal law; 1,000 yards from Southern Resident orcas by Washington law", "applies": "Washington; the federal rule covers the state's inland waters"},
+    {"animal": "Dolphins and porpoises", "distance": "At least 50 yards; 100 yards in some places", "applies": "Everywhere in the US, as a NOAA guideline. In Hawaii, federal law sets 50 yards for spinner dolphins"},
+    {"animal": "Seals and sea lions", "distance": "At least 50 yards", "applies": "Everywhere in the US, as a NOAA guideline"},
+    {"animal": "Sea turtles", "distance": "At least 50 yards; at least 10 feet in Hawaii", "applies": "NOAA guideline; the shorter Hawaii distance is NOAA's own recommendation for that state"},
+    {"animal": "Manatees", "distance": "No set distance: look, but do not touch", "applies": "Florida, where state law forbids disturbing a manatee"}
+  ],
+  "distanceSrc": [["NOAA Fisheries, marine life viewing guidelines", "https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines"], ["NOAA Fisheries, killer whale", "https://www.fisheries.noaa.gov/species/killer-whale"], ["Florida Fish and Wildlife Conservation Commission, manatee viewing guidelines", "https://myfwc.com/education/wildlife/manatee/viewing-guidelines/"]]
+}

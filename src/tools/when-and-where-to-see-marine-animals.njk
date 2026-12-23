@@ -1,0 +1,110 @@
+---
+layout: base.njk
+kind: page
+pageType: WebApplication
+title: "When and Where to See Whales, Sea Turtles and Manatees in the US"
+metaTitle: "When and Where to See Whales, Sea Turtles and Manatees | Marine Life Wonders"
+description: "Pick a month and a US coast to see which whales, sea turtles, manatees and seals are in season, where to watch them, and how far away the law says to stay."
+permalink: /tools/when-and-where-to-see-marine-animals/
+---
+{%- set monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"] -%}
+{%- set monthLetters = ["J","F","M","A","M","J","J","A","S","O","N","D"] -%}
+<div class="wrap">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › When and where to see marine animals</nav>
+  <p class="eyebrow">Interactive</p>
+  <h1>When and where to see marine animals</h1>
+  <p class="lead">Whales, sea turtles and manatees keep to a calendar. Pick a month and a coast of the United States to see what is in season, where the agencies that manage these places say to look, and how far away to stay.</p>
+  </header>
+
+  <div class="compare-tool see-tool">
+    <div class="finder-controls" id="see-controls" hidden>
+      <label>Month <select id="see-month"><option value="0">Any month</option>{% for m in monthNames %}<option value="{{ loop.index }}">{{ m }}</option>{% endfor %}</select></label>
+      <label>Where <select id="see-region"><option value="">Anywhere in the US</option>{% for r in sightings.regions %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</select></label>
+      <label>Animal <select id="see-group"><option value="">Any animal</option>{% for g in sightings.groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></label>
+    </div>
+    <p class="finder-count" id="see-count" role="status">{{ sightings.items | length }} seasons listed.</p>
+    <h2 class="see-h">In season</h2>
+    <ul class="see-list" id="see-list">
+      {% for it in sightings.items %}
+      <li class="see-card" id="{{ it.id }}" data-months="{{ it.months | join(' ') }}" data-regions="{{ it.regions | join(" ") }}" data-group="{{ it.group }}">
+        <h3>{{ it.animal }}, {{ it.where }}<span class="sr-only">. </span><span class="see-what">{{ it.what }}</span></h3>
+        <p class="see-when"><strong>When:</strong> {{ it.when }}</p>
+        <p class="see-strip" aria-hidden="true">{% for l in monthLetters %}<span class="{% if loop.index in it.peak %}peak{% elif loop.index in it.months %}on{% endif %}">{{ l }}</span>{% endfor %}</p>
+        <p><strong>Where:</strong> {{ it.places | safe }}</p>
+        <p>{{ it.p | safe }}{% if it.url %} <a href="{{ it.url }}">Read more about the {{ it.readMore }}</a>.{% endif %}</p>
+        {% if it.rule %}<p class="see-rule"><strong>Keep your distance:</strong> {{ it.rule | safe }}</p>{% endif %}
+        <p class="source-note">Source{% if it.src | length > 1 %}s{% endif %}: {% for s in it.src %}<a href="{{ s[1] }}">{{ s[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <p id="see-none" hidden>Nothing on our list matches that month and place. Try "Any month" or "Anywhere in the US".</p>
+    <p class="source-note see-key" aria-hidden="true"><span class="see-strip"><span class="on">M</span></span> in season <span class="see-strip"><span class="peak">M</span></span> peak months, where the source names them</p>
+  </div>
+
+  <p class="disclosure"><strong>Seasons shift.</strong> Animals do not keep exact dates, and weather, food and water temperature move them from year to year. The months here are the ones the managing agencies publish. Check with the park, refuge or sanctuary before you travel, and never count on a sighting.</p>
+
+  <div class="species-grid">
+    <div class="species-main">
+      <h2 id="distances">How far away to stay</h2>
+      <p>{{ sightings.distanceIntro | safe }}</p>
+      <div class="table-scroll">
+      <table class="facts" aria-labelledby="distances">
+        <thead><tr><th scope="col">Animal</th><th scope="col">Distance</th><th scope="col">Where it applies</th></tr></thead>
+        <tbody>
+          {% for d in sightings.distances %}<tr><th scope="row">{{ d.animal }}</th><td>{{ d.distance }}</td><td>{{ d.applies }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Sources: {% for s in sightings.distanceSrc %}<a href="{{ s[1] }}">{{ s[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+
+      <h2 id="calendar">The whole year at a glance</h2>
+      <div class="table-scroll">
+      <table class="facts" aria-labelledby="calendar">
+        <thead><tr><th scope="col">Animal</th><th scope="col">Where</th><th scope="col">When</th></tr></thead>
+        <tbody>
+          {% for it in sightings.items %}<tr><th scope="row"><a href="#{{ it.id }}" class="see-jump">{{ it.animal }}</a></th><td>{{ it.where }}</td><td>{{ it.when }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      <h2>How we built this list</h2>
+      <p>Every season, place and distance on this page comes from the agency that manages the animal or the place: NOAA Fisheries, NOAA's national marine sanctuaries, the National Park Service, the US Fish and Wildlife Service, or a state wildlife or parks agency. We did not use tour operators or travel sites. Where an agency publishes no season we could tie to months, we left the animal out. Where a source gives seasons instead of months, as for orcas in Washington, the month filter counts spring as March to May and fall as September to November. The list covers the United States only and was checked against the sources on {{ sightings.checked }}.</p>
+      <p>If you find an animal in trouble while you are out, see <a href="/conservation/found-a-stranded-animal/">what to do if you find a stranded marine animal</a>.</p>
+
+      <h2>More to explore</h2>
+      <p>Tell the species apart with the <a href="/tools/sea-turtle-identifier/">sea turtle identifier</a> and the <a href="/tools/which-whale-quiz/">whale quiz</a>, or read about <a href="/marine-mammals/types-of-whales/">the types of whales</a> and <a href="/sea-turtles/">the seven sea turtles</a>.</p>
+      {% include "page-tools.njk" %}
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var month = $("see-month"), region = $("see-region"), group = $("see-group");
+  var cards = [].slice.call(document.querySelectorAll("#see-list .see-card"));
+  var names = {{ monthNames | dump | safe }};
+  $("see-controls").hidden = false;
+  month.value = String(new Date().getMonth() + 1);
+  function apply() {
+    var m = month.value, r = region.value, g = group.value, n = 0;
+    cards.forEach(function (c) {
+      var ok = (m === "0" || (" " + c.getAttribute("data-months") + " ").indexOf(" " + m + " ") > -1) &&
+        (!r || (" " + c.getAttribute("data-regions") + " ").indexOf(" " + r + " ") > -1) && (!g || c.getAttribute("data-group") === g);
+      c.hidden = !ok; if (ok) n++;
+    });
+    $("see-none").hidden = n > 0;
+    var where = r ? region.options[region.selectedIndex].text : "the US";
+    var when = m === "0" ? "at some point in the year" : "in " + names[m - 1];
+    $("see-count").textContent = n + (n === 1 ? " season" : " seasons") + " listed " + when + " for " + where + ".";
+  }
+  [month, region, group].forEach(function (s) { s.addEventListener("change", apply); });
+  [].forEach.call(document.querySelectorAll(".see-jump"), function (a) {
+    a.addEventListener("click", function () { month.value = "0"; region.value = ""; group.value = ""; apply(); });
+  });
+  apply();
+})();
+</script>

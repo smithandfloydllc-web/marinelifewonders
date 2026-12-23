@@ -562,3 +562,20 @@ a.term:hover { color: var(--sea); }
 .dont li::before { content: "\2715"; content: "\2715" / ""; position: absolute; left: .3rem; top: .55rem; font-weight: 700; color: #a4262c; }
 .help-cards .inh-group { display: block; }
 .record-figure { font-family: var(--serif, Georgia, serif); font-size: 1.25rem; font-weight: 600; color: var(--sea); margin: .2rem 0 .5rem; }
+
+/* When and where to see tool */
+.see-h { font-size: 1.3rem; margin: 1rem 0 .6rem; }
+.see-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.see-card { border: 1px solid var(--line); border-left: 4px solid var(--sea); border-radius: 8px; padding: 1rem 1.2rem; }
+.see-card[hidden] { display: none; }
+.see-card:target { background: var(--foam); }
+.see-card h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
+.see-card p { margin: .4rem 0; }
+.see-what { display: block; font: 600 .82rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: .15rem; }
+.see-strip { display: inline-flex; gap: 3px; margin: .2rem 0; }
+.see-strip span { width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 600; border-radius: 4px; background: #fff; border: 1px solid var(--line); color: var(--muted); }
+.see-strip .on { background: var(--foam); border-color: var(--sea); color: var(--abyss); }
+.see-strip .peak { background: var(--sea); border-color: var(--sea); color: #fff; }
+.see-rule { background: var(--foam); border-radius: 6px; padding: .5rem .8rem; font-size: .95rem; }
+.see-key { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin: 1rem 0 0; }
+@media (max-width: 420px) { .see-strip span { width: 1.3rem; height: 1.3rem; } }
