@@ -8,13 +8,17 @@ aboutName: "Marine biology"
 aboutWiki: "https://en.wikipedia.org/wiki/Marine_biology"
 permalink: /start-here/
 ---
+{% from "pic.njk" import headPhoto %}
 {% set b = books | bookBySlug("marine-biology") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Start here</nav>
   <p class="eyebrow eyebrow--dark">Learning path</p>
   <h1>Start here: learn marine life in order</h1>
   <p class="lead">New to ocean science? Follow these steps in order. Each one builds on the one before, from what marine life is to how whales and sea turtles live. No science background needed.</p>
+  </div>
+  {{ headPhoto("green-sea-turtle", photos["green-sea-turtle"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">

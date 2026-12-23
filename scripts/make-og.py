@@ -1,50 +1,100 @@
-# Draws src/og.png, the 1200x630 image used when a page is shared (og:image).
-# Run from the repo root: python scripts/make-og.py   (needs Pillow and the Windows Georgia fonts)
+# Makes the 1200 x 630 sharing images (og:image) from the site's own photo files.
+#
+#   python scripts/make-og.py
+#
+# Run from the repo root after adding or changing a photo (needs Pillow). It writes:
+#   src/img/og/{slug}.jpg            one per photo in src/_data/photos.json
+#   src/img/og/{slugA}--{slugB}.jpg  one per comparison that shows two animals side by side
+#   src/og.jpg                       the default, from the loggerhead photo with the site name
+#
+# eleventy.config.js gives each page the image that matches its header photo, and the
+# default to pages without one. Each crop keeps the part of the photo named by `pos`.
+import json
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
+ROOT = Path(__file__).resolve().parent.parent
+ANIMALS = ROOT / "src" / "img" / "animals"
+OUT = ROOT / "src" / "img" / "og"
+FONTS = ROOT / "src" / "fonts"
 W, H = 1200, 630
-stops = [(0, (22, 125, 141)), (0.45, (16, 59, 80)), (1, (7, 29, 43))]
-img = Image.new("RGB", (W, H))
-px = img.load()
-for y in range(H):
-    t = y / (H - 1)
-    for (a, ca), (b, cb) in zip(stops, stops[1:]):
-        if a <= t <= b:
-            k = (t - a) / (b - a)
-            c = tuple(round(ca[i] + (cb[i] - ca[i]) * k) for i in range(3))
-    for x in range(W):
-        px[x, y] = c
+NAVY = (7, 29, 43)
 
-# Light rays from the surface, fading with depth.
-rays = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-rd = ImageDraw.Draw(rays)
-for pts in ([(700, 0), (770, 0), (930, H), (790, H)], [(840, 0), (880, 0), (1080, H), (990, H)],
-            [(950, 0), (1010, 0), (1240, H), (1140, H)], [(600, 0), (630, 0), (700, H), (650, H)]):
-    rd.polygon(pts, fill=(231, 243, 242, 26))
-fade = Image.linear_gradient("L").resize((W, H)).point(lambda v: 255 - v)
-rays.putalpha(Image.composite(rays.getchannel("A"), Image.new("L", (W, H), 0), fade))
-img = Image.alpha_composite(img.convert("RGBA"), rays)
-d = ImageDraw.Draw(img)
 
-serif_b = lambda s: ImageFont.truetype("C:/Windows/Fonts/georgiab.ttf", s)
-sans = lambda s: ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", s)
-sans_b = lambda s: ImageFont.truetype("C:/Windows/Fonts/seguisb.ttf", s)
+def pos_of(ph):
+    x, y = (ph.get("pos") or "50% 50%").replace("%", "").split()
+    return float(x) / 100, float(y) / 100
 
-# Emblem: ring and waves.
-cx, cy, r = 118, 112, 40
-d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(131, 197, 190), width=4)
-for dy, a in ((6, 255), (20, 150)):
-    pts = [(cx - 24 + i, cy + dy + 5 * __import__("math").sin(i / 48 * 6.283 * 2)) for i in range(49)]
-    d.line(pts, fill=(131, 197, 190, a), width=4)
-d.polygon([(cx, cy - 2), (cx - 26, cy - 20), (cx - 8, cy - 22)], fill=(131, 197, 190))
-d.polygon([(cx, cy - 2), (cx + 26, cy - 20), (cx + 8, cy - 22)], fill=(131, 197, 190))
-d.text((178, 78), "MARINE LIFE", font=serif_b(28), fill="white")
-d.text((178, 112), "WONDERS", font=serif_b(28), fill="white")
 
-d.text((78, 236), "DISCOVER THE WORLD BENEATH THE WAVES", font=sans_b(22), fill=(131, 197, 190))
-d.text((74, 276), "Marine Life,", font=serif_b(104), fill="white")
-d.text((74, 388), "Explained.", font=serif_b(104), fill="white")
-d.text((78, 528), "Clear, carefully sourced guides to the animals,", font=sans(30), fill=(220, 234, 236))
-d.text((78, 566), "ecosystems and science of the ocean.", font=sans(30), fill=(220, 234, 236))
-d.text((W - 78, 566), "marinelifewonders.com", font=sans_b(26), fill=(131, 197, 190), anchor="ra")
-img.convert("RGB").save("src/og.png", optimize=True)
+def cover(im, w, h, px, py):
+    """Scale and crop `im` to exactly w x h, keeping the part at (px, py)."""
+    scale = max(w / im.width, h / im.height)
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    left = round((im.width - w) * px)
+    top = round((im.height - h) * py)
+    return im.crop((left, top, left + w, top + h))
+
+
+def source(slug):
+    wide = ANIMALS / f"{slug}-2400.webp"
+    return Image.open(wide if wide.exists() else ANIMALS / f"{slug}-1200.jpg").convert("RGB")
+
+
+def save(im, path):
+    im.save(path, "JPEG", quality=84, optimize=True, progressive=True)
+    print(f"{path.relative_to(ROOT).as_posix()}  {path.stat().st_size // 1024} KB")
+
+
+def fraunces(size, weight=500):
+    f = ImageFont.truetype(str(FONTS / "fraunces-latin.woff2"), size)
+    f.set_variation_by_axes([min(size, 144), weight])
+    return f
+
+
+def default_image(photos):
+    """The loggerhead photo, darkened toward the bottom, with the site logo and line."""
+    im = cover(source("loggerhead-sea-turtle"), W, H, 0.5, 0.62)
+    shade = Image.new("L", (1, H))
+    for y in range(H):
+        t = max(0.0, (y - 250) / (H - 250))
+        shade.putpixel((0, y), round(235 * t ** 1.25))
+    im.paste(Image.new("RGB", (W, H), NAVY), (0, 0), shade.resize((W, H)))
+    d = ImageDraw.Draw(im)
+    logo = Image.open(ROOT / "src" / "img" / "brand" / "logo-on-dark.webp").convert("RGBA")
+    logo = logo.resize((round(logo.width * 104 / logo.height), 104), Image.LANCZOS)
+    im.paste(logo, (66, 44), logo)
+    d.text((66, 430), "Marine Life, Explained.", font=fraunces(98), fill="white")
+    small = ImageFont.truetype(str(FONTS / "source-sans-3-latin-400.woff2"), 25)
+    d.text((70, 566), "marinelifewonders.com", font=small, fill=(220, 234, 236))
+    save(im, ROOT / "src" / "og.jpg")
+
+
+def main():
+    photos = json.loads((ROOT / "src" / "_data" / "photos.json").read_text(encoding="utf-8"))
+    comparisons = json.loads((ROOT / "src" / "_data" / "comparisons.json").read_text(encoding="utf-8"))
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    for slug, ph in photos.items():
+        save(cover(source(slug), W, H, *pos_of(ph)), OUT / f"{slug}.jpg")
+
+    gap = 8
+    half = (W - gap) // 2
+    for c in comparisons:
+        pair = c.get("photos")
+        if not pair:
+            continue
+        im = Image.new("RGB", (W, H), NAVY)
+        # Each half is much narrower than the photo, so a comparison can say which part
+        # to keep with "ogPos" in comparisons.json. Without it the photo's own `pos` is used.
+        og_pos = c.get("ogPos") or [None, None]
+        for i, slug in enumerate(pair):
+            where = pos_of({"pos": og_pos[i]}) if og_pos[i] else pos_of(photos[slug])
+            im.paste(cover(source(slug), half, H, *where), (i * (half + gap), 0))
+        save(im, OUT / f"{pair[0]}--{pair[1]}.jpg")
+
+    default_image(photos)
+
+
+if __name__ == "__main__":
+    main()
