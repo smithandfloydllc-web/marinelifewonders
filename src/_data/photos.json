@@ -93,7 +93,8 @@
   "credit": "Hugo Innes",
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Natator_depressus_in_Australia_338715379.jpg",
-  "pos": "50% 65%"
+  "pos": "50% 65%",
+  "cropped": true
  },
  "coral-reef": {
   "alt": "A shallow coral reef crowded with table corals, with butterflyfish and surgeonfish swimming over it",
@@ -110,5 +111,133 @@
   "license": "Public domain",
   "page": "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-ex1903-dailyupdates-june29-media-jelly-2/",
   "pos": "50% 60%"
+ },
+ "beluga-whale": {
+  "alt": "A white beluga whale swimming underwater in an aquarium tank",
+  "caption": "A beluga in captivity at the Vancouver Aquarium.",
+  "credit": "iwona_kellie",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Delphinapterus_leucas_16.jpg",
+  "pos": "40% 45%"
+ },
+ "bottlenose-dolphin": {
+  "alt": "A bottlenose dolphin breaking the surface, showing its beak and curved dorsal fin",
+  "caption": "A bottlenose dolphin.",
+  "credit": "Wayne Hoggard / NOAA",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Tursiops.jpg",
+  "pos": "60% 45%"
+ },
+ "harbor-porpoise": {
+  "alt": "The small triangular dorsal fin and back of a harbor porpoise at the surface of calm water",
+  "caption": "A harbor porpoise of the eastern Pacific subspecies.",
+  "credit": "Ben Phalan",
+  "license": "CC BY 4.0",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Phocoena_phocoena_ssp._vomerina.jpg",
+  "pos": "65% 65%"
+ },
+ "harbor-seal": {
+  "alt": "A spotted harbor seal swimming underwater, looking toward the camera",
+  "caption": "A harbor seal in Monterey Bay National Marine Sanctuary.",
+  "credit": "Chad King / NOAA",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:MBNMS_-_harbor_seal_(27225662993).jpg",
+  "pos": "65% 40%"
+ },
+ "california-sea-lion": {
+  "alt": "California sea lions swimming underwater among kelp, one upright in the foreground",
+  "caption": "California sea lions in the kelp forest off San Miguel Island, Channel Islands National Marine Sanctuary.",
+  "credit": "Claire Fackler / NOAA",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:California_sea_lions_in_the_kelp_forest_off_San_Miguel_Island.jpg",
+  "pos": "55% 35%"
+ },
+ "dugong": {
+  "alt": "The head and front flipper of a dugong underwater, showing its broad, down-turned snout",
+  "caption": "A dugong in Egypt.",
+  "credit": "Jean-Paul Boerekamps",
+  "license": "CC0",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Dugong_dugon_in_Egypt_168378319.jpg",
+  "pos": "60% 45%"
+ },
+ "goosefish": {
+  "alt": "A flat, wide-mouthed goosefish resting on the seafloor, facing the camera, with fleshy fringes around its body",
+  "caption": "A goosefish (Lophiodes beroe), a type of anglerfish, seen at about 640 meters (2,100 feet) in the Gulf of Mexico in 2018.",
+  "credit": "NOAA Okeanos Explorer",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Lophiodes-hires.jpg",
+  "pos": "45% 50%"
+ },
+ "tubeworms": {
+  "alt": "A cluster of white tube worms with red plumes on dark rock, with pale anemones among them",
+  "caption": "Riftia pachyptila tube worms with anemones and mussels, seen on the 2011 NOAA Galápagos Rift Expedition.",
+  "credit": "NOAA Okeanos Explorer Program",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Riftia_tube_worm_colony_Galapagos_2011.jpg",
+  "pos": "50% 50%"
+ },
+ "derelict-nets": {
+  "alt": "A tangle of green and blue fishing nets on a white sand beach, with people working at more nets in the distance",
+  "caption": "Marine debris team members removing derelict fishing nets from a shoreline in Hawaii.",
+  "credit": "NOAA Coral Reef Ecosystem Program",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Derelict_Nets_on_a_Beach_(32826495250).jpg",
+  "pos": "35% 65%"
+ },
+ "purse-seine": {
+  "alt": "A purse seine net drawn up beside a fishing boat, packed with thousands of silver fish",
+  "caption": "About 400 tons of Chilean jack mackerel caught by a Chilean purse seiner off Peru.",
+  "credit": "C. Ortiz Rojas / NOAA",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Chilean_purse_seine.jpg",
+  "pos": "50% 50%"
+ },
+ "zooplankton": {
+  "alt": "Several small, translucent shrimp-like animals and larvae against a black background",
+  "caption": "A zooplankton sample.",
+  "credit": "Matt Wilson and Jay Clark / NOAA",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Zooplankton.jpg",
+  "pos": "55% 50%"
+ },
+ "diatoms": {
+  "alt": "Glassy diatoms of many shapes, long, round and ribbed, seen through a microscope",
+  "caption": "Diatoms that were living between crystals of sea ice in McMurdo Sound, Antarctica, seen through a microscope.",
+  "credit": "Gordon T. Taylor, Stony Brook University / NOAA",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg",
+  "pos": "50% 50%"
+ },
+ "vaquita": {
+  "alt": "The dark back and tall triangular dorsal fin of a vaquita at the surface of calm, pale blue water",
+  "caption": "A vaquita, photographed under permit from Mexico’s environment ministry.",
+  "credit": "Paula Olson / NOAA",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Vaquita4_Olson_NOAA.jpg",
+  "pos": "60% 55%"
+ },
+ "hawaiian-monk-seal": {
+  "alt": "A young Hawaiian monk seal underwater in clear shallows, facing the camera",
+  "caption": "A young Hawaiian monk seal at Pearl and Hermes Reef in the Northwestern Hawaiian Islands.",
+  "credit": "NOAA/PIFSC/HMSRP",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anim2600_(34712516246).jpg",
+  "pos": "50% 35%"
+ },
+ "trieste-1960": {
+  "alt": "A black and white photo of the bathyscaphe Trieste low in a rough sea, with a navy ship behind it",
+  "caption": "The US Navy bathyscaphe Trieste just before its record dive to the bottom of the Mariana Trench on January 23, 1960, with the destroyer escort USS Lewis behind.",
+  "credit": "US Navy, photo NH 96797",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Bathyscaphe_Trieste_with_USS_Lewis_(DE-535)_over_the_Marianas_Trench,_23_January_1960_(NH_96797).jpg",
+  "pos": "60% 55%"
  }
 }

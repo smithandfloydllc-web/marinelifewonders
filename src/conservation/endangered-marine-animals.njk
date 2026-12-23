@@ -13,7 +13,7 @@ faq:
   - ["Are marine animals recovering?", "Some are. The green sea turtle moved from Endangered to Least Concern in 2025, most humpback whale populations no longer need US Endangered Species Act protection, and the Hawaiian monk seal has grown slowly since 2013."]
 permalink: /conservation/endangered-marine-animals/
 ---
-{% from "pic.njk" import pic, thumb, headPhoto %}
+{% from "pic.njk" import pic, thumb, headPhoto, figPhoto %}
 {% set b = books | bookBySlug("marine-conservation") %}
 <article class="wrap">
   <header class="page-head page-head--photo">
@@ -23,7 +23,7 @@ permalink: /conservation/endangered-marine-animals/
   <h1>Endangered marine animals</h1>
   <p class="lead">The most endangered marine animal is the vaquita, a small porpoise with roughly 7 to 10 individuals left. Others on the brink include the North Atlantic right whale, the hawksbill and Kemp's ridley sea turtles, and the elkhorn and staghorn corals of the Caribbean. Here is where each stands, with its IUCN Red List status and the year it was assessed.</p>
   </div>
-  {{ headPhoto("leatherback-sea-turtle", photos["leatherback-sea-turtle"]) }}
+  {{ headPhoto("vaquita", photos["vaquita"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">
@@ -68,6 +68,7 @@ permalink: /conservation/endangered-marine-animals/
         <li><a href="/marine-mammals/humpback-whale/">Humpback whale</a>: Least Concern on the Red List since 2008; 9 of its 14 populations no longer need US Endangered Species Act listing (<a href="https://www.fisheries.noaa.gov/species/humpback-whale">NOAA Fisheries</a>).</li>
         <li>Hawaiian monk seal: growing slowly since 2013 thanks to recovery efforts, though still only about a third of its historic size (<a href="https://www.fisheries.noaa.gov/species/hawaiian-monk-seal/spotlight">NOAA Fisheries</a>).</li>
       </ul>
+      {{ figPhoto("hawaiian-monk-seal", photos["hawaiian-monk-seal"]) }}
       <p>More profiles: <a href="/marine-mammals/">marine mammals</a> · <a href="/sea-turtles/">sea turtles</a>.</p>
 
       <h2>Frequently asked questions</h2>

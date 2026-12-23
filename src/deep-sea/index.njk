@@ -13,7 +13,7 @@ faq:
   - ["What is the deepest fish ever found?", "A snailfish of the genus Pseudoliparis, filmed at 8,336 meters (27,349 feet) in the Izu-Ogasawara Trench south of Japan in 2022."]
 permalink: /deep-sea/
 ---
-{% from "pic.njk" import pic, thumb, headPhoto %}
+{% from "pic.njk" import pic, thumb, headPhoto, figPhoto %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 <div class="wrap">
   <header class="page-head page-head--photo">
@@ -52,6 +52,7 @@ permalink: /deep-sea/
       <section class="creature" id="{{ c.id }}">
         <h3>{{ loop.index }}. {{ c.name }} <em class="creature-sci">{{ c.sci }}</em></h3>
         <p>{{ c.text }} <span class="creature-src">Source: <a href="{{ c.src[1] }}">{{ c.src[0] }}</a></span></p>
+        {% if c.id == "tubeworms" %}{{ figPhoto("tubeworms", photos["tubeworms"]) }}{% endif %}
       </section>
       {% endfor %}
 
