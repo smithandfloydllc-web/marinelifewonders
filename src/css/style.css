@@ -209,7 +209,7 @@ h2 + .photo-cards { margin-top: 1.4rem; }
 .cover-row .cover { padding: .9rem .8rem; }
 .cover-row .cover-title { font-size: 1.15rem; }
 .cover-row .cover-series, .cover-row .cover-author { font-size: .62rem; }
-.cover-img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 8px 18px rgba(10,42,66,.22); }
+.cover-img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 10px 26px rgba(7,29,43,.16), 0 2px 6px rgba(7,29,43,.10); }
 
 /* Search page */
 #search { margin: 1.5rem 0 3rem; --pagefind-ui-primary: #167D8D; --pagefind-ui-text: #203540; --pagefind-ui-border: #d9e4e6; --pagefind-ui-border-radius: 10px; --pagefind-ui-font: "Source Sans 3", system-ui, sans-serif; }
@@ -253,13 +253,6 @@ h2 + .photo-cards { margin-top: 1.4rem; }
 .formats th, .formats td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .formats th { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .related li { margin: .4rem 0; }
-.book-list { list-style: none; padding: 0; }
-.book-list > li { display: grid; grid-template-columns: 110px 1fr; gap: 1.4rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
-.book-list .cover { padding: .6rem .5rem; }
-.book-list .cover-title { font-size: .9rem; }
-.book-list .cover-series, .book-list .cover-author { font-size: .55rem; }
-.book-list .subtitle { font-size: 1rem; margin-bottom: .4rem; }
-.book-list .links { font-size: .95rem; }
 .updated { color: var(--muted); font-size: .9rem; margin-top: 2rem; }
 
 @media (max-width: 820px) {
@@ -661,3 +654,29 @@ a.term:hover { color: var(--sea); }
 .duo-name { display: block; font: 500 clamp(1.15rem, 2.2vw, 1.5rem) var(--serif); color: #fff; margin-bottom: .2rem; }
 @media print { .duo { display: none !important; } }
 @media (max-width: 559px) { .tool-cards { grid-template-columns: 1fr; } }
+
+/* Books page: Marine Biology leads with a large cover, the rest sit in a grid of covers. No boxes, no tilt. */
+.book-lead { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 3.5rem; align-items: center; margin: 1.6rem 0 4rem; }
+.book-lead-cover, .book-shelf-cover { display: block; }
+.book-lead h3 { font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.08; margin: 0 0 .5rem; }
+.book-lead h3 a, .book-shelf h3 a { color: inherit; text-decoration: none; }
+.book-lead h3 a:hover, .book-shelf h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.book-lead .subtitle { font-size: 1.25rem; }
+.book-lead p { max-width: 54ch; }
+.book-lead .buy { margin: 1.4rem 0 .4rem; }
+.book-shelf { list-style: none; padding: 0; margin: 1.6rem 0 4rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 2.2rem; }
+.book-shelf .cover-title { font-size: 1.2rem; }
+.book-shelf h3 { font-size: 1.3rem; line-height: 1.2; margin: 1.1rem 0 .3rem; }
+.book-shelf-text { color: var(--muted); font-size: .98rem; line-height: 1.5; margin: 0 0 .5rem; }
+.book-lead .links, .book-shelf .links { font-size: .95rem; margin: 0; }
+@media (max-width: 899px) {
+  .book-lead { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2rem; }
+  .book-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.4rem; }
+}
+@media (max-width: 559px) {
+  .book-lead { grid-template-columns: 1fr; gap: 1.6rem; margin-bottom: 3rem; }
+  .book-lead-cover { max-width: 70%; }
+  .book-shelf { gap: 2rem 1rem; }
+  .book-shelf h3 { font-size: 1.12rem; }
+  .book-shelf-text { font-size: .9rem; }
+}

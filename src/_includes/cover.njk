@@ -1,5 +1,10 @@
-{# The real cover when src/img/covers/{slug}.* exists (see src/_data/coverFiles.js), otherwise a drawn typographic one. #}
-{% if coverFiles[b.slug] %}<img class="cover-img" src="{{ coverFiles[b.slug] }}" alt="" loading="lazy" decoding="async">{% else %}<div class="cover cover--{{ b.slug }}" aria-hidden="true">
+{# The real cover when src/img/covers/{slug}.* exists (see src/_data/coverFiles.js), otherwise a drawn typographic one.
+   Real covers are 800 px wide, with 400 and 800 px WebP copies in src/img/covers/w/. Set `coverSizes` before the
+   include where the cover is shown large; the default suits the small covers in sidebars and rows. #}
+{% if coverFiles[b.slug] %}<picture>
+  <source type="image/webp" srcset="/img/covers/w/{{ b.slug }}-400.webp 400w, /img/covers/w/{{ b.slug }}-800.webp 800w" sizes="{{ coverSizes or '200px' }}">
+  <img class="cover-img" src="{{ coverFiles[b.slug] }}" width="800" height="1199" alt="" loading="lazy" decoding="async">
+</picture>{% else %}<div class="cover cover--{{ b.slug }}" aria-hidden="true">
   <span class="cover-series">{{ site.series if b.series else site.author }}</span>
   <span class="cover-title">{{ b.title }}</span>
   <span class="cover-author">{{ site.author }}</span>
