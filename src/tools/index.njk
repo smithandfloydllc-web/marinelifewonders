@@ -7,6 +7,7 @@ metaTitle: "Interactive Ocean Tools, Calculators and Quizzes | Marine Life Wonde
 description: "Free interactive ocean tools: whale size comparison, Ocean Depth Explorer, pressure calculator, sea turtle identifier, a when-and-where-to-see calendar, animal comparison and a whale quiz, all built on sourced figures."
 permalink: /tools/
 ---
+{% from "pic.njk" import pic, credit %}
 <div class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Tools</nav>
@@ -17,89 +18,54 @@ permalink: /tools/
 
   <ul class="tool-cards">
     <li><a href="/tools/whale-size-comparison/">
-      <span class="tool-art" aria-hidden="true">
-        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#103B50"/>
-          <g fill="#83C5BE"><rect x="30" y="32" width="340" height="18" rx="9"/><rect x="30" y="64" width="263" height="18" rx="9" opacity=".85"/><rect x="30" y="96" width="186" height="18" rx="9" opacity=".7"/><rect x="30" y="128" width="99" height="18" rx="9" opacity=".55"/><rect x="30" y="160" width="19" height="18" rx="9" fill="#E58B76"/></g>
-        </svg>
-      </span>
+      {{ pic("blue-whale", photos["blue-whale"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
       <span class="tool-name">Whale size comparison</span>
       <span class="tool-text">Pick from the blue whale, sperm whale, humpback, orca, beluga and manatee and see them drawn to the same scale beside a 6-foot person.</span>
       <span class="tool-more">Compare whale sizes <span aria-hidden="true">→</span></span>
-    </a></li>
+    </a>
+    <p class="tool-credit">{{ credit(photos["blue-whale"]) }}</p></li>
     <li><a href="/tools/ocean-depth-explorer/">
-      <span class="tool-art" aria-hidden="true">
-        <svg viewBox="0 0 400 200"><defs><linearGradient id="t-depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#167D8D"/><stop offset=".4" stop-color="#103B50"/><stop offset="1" stop-color="#071D2B"/></linearGradient></defs>
-          <rect width="400" height="200" fill="url(#t-depth)"/>
-          <g stroke="#E7F3F2" stroke-opacity=".35" stroke-dasharray="4 6"><path d="M0 40H400M0 80H400M0 120H400M0 160H400"/></g>
-          <g fill="#E7F3F2" font-family="Georgia, serif" font-size="13"><text x="16" y="32">200 m</text><text x="16" y="72">1,000 m</text><text x="16" y="112">4,000 m</text><text x="16" y="152">6,000 m</text><text x="16" y="190">10,935 m</text></g>
-          <circle cx="300" cy="178" r="6" fill="#E58B76"/>
-        </svg>
-      </span>
+      {{ pic("deep-sea-jelly", photos["deep-sea-jelly"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
       <span class="tool-name">Ocean Depth Explorer</span>
       <span class="tool-text">Slide from the surface to the Challenger Deep, nearly 11 kilometers down, and see the zone, the pressure and what lives at every depth.</span>
       <span class="tool-more">Explore the depths <span aria-hidden="true">→</span></span>
-    </a></li>
+    </a>
+    <p class="tool-credit">{{ credit(photos["deep-sea-jelly"]) }}</p></li>
     <li><a href="/tools/compare-animals/">
-      <span class="tool-art" aria-hidden="true">
-        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#103B50"/>
-          <rect x="40" y="36" width="140" height="128" rx="10" fill="#167D8D"/><rect x="220" y="36" width="140" height="128" rx="10" fill="#83C5BE"/>
-          <g fill="#E7F3F2" opacity=".85"><rect x="58" y="60" width="104" height="10" rx="5"/><rect x="58" y="86" width="80" height="10" rx="5"/><rect x="58" y="112" width="92" height="10" rx="5"/><rect x="58" y="138" width="60" height="10" rx="5"/></g>
-          <g fill="#103B50" opacity=".7"><rect x="238" y="60" width="70" height="10" rx="5"/><rect x="238" y="86" width="104" height="10" rx="5"/><rect x="238" y="112" width="56" height="10" rx="5"/><rect x="238" y="138" width="88" height="10" rx="5"/></g>
-          <circle cx="200" cy="100" r="16" fill="#E58B76"/>
-        </svg>
-      </span>
+      {{ pic("orca", photos["orca"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
       <span class="tool-name">Compare two animals</span>
       <span class="tool-text">Pick any two animals from our profiles and see their size, weight, lifespan, diet, range and conservation status side by side.</span>
       <span class="tool-more">Compare animals <span aria-hidden="true">→</span></span>
-    </a></li>
+    </a>
+    <p class="tool-credit">{{ credit(photos["orca"]) }}</p></li>
     <li><a href="/tools/ocean-pressure-calculator/">
-      <span class="tool-art" aria-hidden="true">
-        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#071D2B"/>
-          <path d="M90 160a110 110 0 0 1 220 0" fill="none" stroke="#103B50" stroke-width="22" stroke-linecap="round"/>
-          <path d="M90 160a110 110 0 0 1 165-95" fill="none" stroke="#83C5BE" stroke-width="22" stroke-linecap="round"/>
-          <path d="M200 160 262 78" stroke="#E58B76" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="160" r="10" fill="#E58B76"/>
-        </svg>
-      </span>
+      {{ pic("trieste-1960", photos["trieste-1960"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
       <span class="tool-name">Ocean pressure calculator</span>
       <span class="tool-text">Enter any depth in meters or feet and get the water pressure in atmospheres, psi and bar, plus the ocean zone it falls in.</span>
       <span class="tool-more">Calculate pressure <span aria-hidden="true">→</span></span>
-    </a></li>
+    </a>
+    <p class="tool-credit">{{ credit(photos["trieste-1960"]) }}</p></li>
     <li><a href="/tools/when-and-where-to-see-marine-animals/">
-      <span class="tool-art" aria-hidden="true">
-        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#103B50"/>
-          <g fill="#E7F3F2" opacity=".25"><rect x="26" y="84" width="24" height="32" rx="5"/><rect x="286" y="84" width="24" height="32" rx="5"/><rect x="318" y="84" width="24" height="32" rx="5"/><rect x="350" y="84" width="24" height="32" rx="5"/><rect x="254" y="84" width="24" height="32" rx="5"/></g>
-          <g fill="#83C5BE"><rect x="58" y="84" width="24" height="32" rx="5"/><rect x="186" y="84" width="24" height="32" rx="5"/><rect x="222" y="84" width="24" height="32" rx="5"/></g>
-          <g fill="#E58B76"><rect x="90" y="76" width="24" height="48" rx="5"/><rect x="122" y="76" width="24" height="48" rx="5"/><rect x="154" y="76" width="24" height="48" rx="5"/></g>
-          <path d="M26 150h348" stroke="#E7F3F2" stroke-opacity=".4" stroke-width="2"/>
-        </svg>
-      </span>
+      {{ pic("humpback-whale", photos["humpback-whale"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
       <span class="tool-name">When and where to see them</span>
       <span class="tool-text">Pick a month and a US coast to see which whales, sea turtles, manatees and seals are in season, where to watch, and how far away to stay.</span>
       <span class="tool-more">Find what is in season <span aria-hidden="true">→</span></span>
-    </a></li>
+    </a>
+    <p class="tool-credit">{{ credit(photos["humpback-whale"]) }}</p></li>
     <li><a href="/tools/sea-turtle-identifier/">
-      <span class="tool-art" aria-hidden="true">
-        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#167D8D"/>
-          <ellipse cx="190" cy="100" rx="84" ry="60" fill="#DCCDB5"/><path d="M190 44v112M132 72l116 56M132 128l116-56" stroke="#8a7a5e" stroke-width="5" opacity=".5"/>
-          <ellipse cx="292" cy="94" rx="26" ry="19" fill="#83C5BE"/><circle cx="302" cy="89" r="4" fill="#071D2B"/>
-          <path d="M146 50l-52-34 18 44zM146 150l-52 34 18-44zM236 50l34-28-6 38zM236 150l34 28-6-38z" fill="#83C5BE"/>
-        </svg>
-      </span>
+      {{ pic("hawksbill-sea-turtle", photos["hawksbill-sea-turtle"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
       <span class="tool-name">Sea turtle identifier</span>
       <span class="tool-text">Answer up to four questions about the shell, scutes, beak and location to narrow a sea turtle down to one of the seven species.</span>
       <span class="tool-more">Identify a sea turtle <span aria-hidden="true">→</span></span>
-    </a></li>
+    </a>
+    <p class="tool-credit">{{ credit(photos["hawksbill-sea-turtle"]) }}</p></li>
     <li><a href="/tools/which-whale-quiz/">
-      <span class="tool-art" aria-hidden="true">
-        <svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#103B50"/>
-          <path d="M50 96c34-28 100-40 168-30 34 5 58 15 76 26l26-18c3 12 0 23-8 32 8 8 11 20 8 32l-26-18c-20 13-50 23-86 25-72 3-134-15-158-49z" fill="#83C5BE"/>
-          <text x="330" y="78" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#E58B76">?</text>
-        </svg>
-      </span>
+      {{ pic("sperm-whale", photos["sperm-whale"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
       <span class="tool-name">Which whale is it?</span>
       <span class="tool-text">Ten clues, five whales. Tell a blue whale from a sperm whale, an orca, a humpback and a beluga, with each answer explained.</span>
       <span class="tool-more">Take the quiz <span aria-hidden="true">→</span></span>
-    </a></li>
+    </a>
+    <p class="tool-credit">{{ credit(photos["sperm-whale"]) }}</p></li>
   </ul>
 
   <div class="prose">
