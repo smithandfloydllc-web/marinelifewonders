@@ -1,7 +1,8 @@
 {# Photo helpers. Every photo lives in src/img/animals/ as {slug}-240/600/800/1200, with its alt text, credit and focal point (`pos`) in src/_data/photos.json.
-   `eager` is for the one photo at the top of a page; `decorative` drops the alt text where the link already names the animal. #}
-{% macro pic(slug, ph, sizes, eager, decorative) %}<picture>
-  <source type="image/webp" srcset="/img/animals/{{ slug }}-600.webp 600w, /img/animals/{{ slug }}-800.webp 800w, /img/animals/{{ slug }}-1200.webp 1200w" sizes="{{ sizes }}">
+   `eager` is for the one photo at the top of a page; `decorative` drops the alt text where the link already names the animal;
+   `wide` also offers the {slug}-2400.webp file, for a full-width photo that has one (make it with scripts/add-photo.py --wide). #}
+{% macro pic(slug, ph, sizes, eager, decorative, wide) %}<picture>
+  <source type="image/webp" srcset="/img/animals/{{ slug }}-600.webp 600w, /img/animals/{{ slug }}-800.webp 800w, /img/animals/{{ slug }}-1200.webp 1200w{% if wide %}, /img/animals/{{ slug }}-2400.webp 2400w{% endif %}" sizes="{{ sizes }}">
   <img src="/img/animals/{{ slug }}-1200.jpg" srcset="/img/animals/{{ slug }}-600.jpg 600w, /img/animals/{{ slug }}-1200.jpg 1200w" sizes="{{ sizes }}" width="1200" height="800" alt="{% if not decorative %}{{ ph.alt }}{% endif %}" style="object-position: {{ ph.pos or '50% 50%' }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
 </picture>{% endmacro %}
 

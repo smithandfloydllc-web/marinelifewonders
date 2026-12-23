@@ -11,7 +11,7 @@ inhabitants: [orca, sperm-whale, green-sea-turtle, manatee]
 {% from "pic.njk" import pic, credit %}
 <section class="hero">
   {% set hp = photos[heroPhoto] %}
-  <div class="hero-photo">{{ pic(heroPhoto, hp, "100vw", true) }}</div>
+  <div class="hero-photo">{{ pic(heroPhoto, hp, "100vw", true, false, true) }}</div>
   <div class="wrap hero-inner">
     <div class="hero-text">
       <h1>Marine Life, Explained.</h1>
