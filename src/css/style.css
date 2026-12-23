@@ -55,10 +55,10 @@ em, cite { font-style: italic; }
 .header-row { display: flex; align-items: center; gap: 1.5rem; padding: .7rem 0; }
 .brand { display: flex; align-items: center; gap: .65rem; color: #fff; text-decoration: none; }
 .brand:hover { color: #fff; }
+.brand-logo { display: block; height: 52px; width: auto; }
+.brand--footer .brand-logo { height: 60px; }
+@media (max-width: 760px) { .brand-logo { height: 44px; } }
 .emblem { width: 44px; height: 44px; color: var(--glass); flex: none; }
-.wordmark { font-family: var(--serif); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; line-height: 1; font-size: 1.05rem; }
-.wordmark span { display: block; }
-.wordmark span + span { margin-top: .15rem; }
 .main-nav { display: flex; gap: 1.35rem; margin-left: auto; }
 .main-nav a { color: #dbe9eb; text-decoration: none; font-weight: 600; font-size: .98rem; padding: .3rem 0; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s, border-color .15s; }
 .main-nav a:hover, .main-nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--glass); }
@@ -324,7 +324,6 @@ h2 + .photo-cards { margin-top: 1.4rem; }
 }
 @media (max-width: 860px) {
   .emblem { width: 38px; height: 38px; }
-  .wordmark { font-size: .95rem; }
   .search-link { padding: .3rem .6rem; }
   .search-link span { display: none; }
   .hero { aspect-ratio: auto; min-height: 0; padding-top: 88vw; }

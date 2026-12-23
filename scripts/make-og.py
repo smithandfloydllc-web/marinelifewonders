@@ -53,7 +53,7 @@ def fraunces(size, weight=500):
 
 
 def default_image(photos):
-    """The loggerhead photo, darkened toward the bottom, with the site name and line."""
+    """The loggerhead photo, darkened toward the bottom, with the site logo and line."""
     im = cover(source("loggerhead-sea-turtle"), W, H, 0.5, 0.62)
     shade = Image.new("L", (1, H))
     for y in range(H):
@@ -61,8 +61,9 @@ def default_image(photos):
         shade.putpixel((0, y), round(235 * t ** 1.25))
     im.paste(Image.new("RGB", (W, H), NAVY), (0, 0), shade.resize((W, H)))
     d = ImageDraw.Draw(im)
-    sans = ImageFont.truetype(str(FONTS / "source-sans-3-latin-600.woff2"), 27)
-    d.text((70, 392), "MARINE LIFE WONDERS", font=sans, fill=(131, 197, 190))
+    logo = Image.open(ROOT / "src" / "img" / "brand" / "logo-on-dark.webp").convert("RGBA")
+    logo = logo.resize((round(logo.width * 104 / logo.height), 104), Image.LANCZOS)
+    im.paste(logo, (66, 44), logo)
     d.text((66, 430), "Marine Life, Explained.", font=fraunces(98), fill="white")
     small = ImageFont.truetype(str(FONTS / "source-sans-3-latin-400.woff2"), 25)
     d.text((70, 566), "marinelifewonders.com", font=small, fill=(220, 234, 236))

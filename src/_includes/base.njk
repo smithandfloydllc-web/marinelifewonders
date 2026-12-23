@@ -22,7 +22,9 @@
 <meta name="twitter:title" content="{{ metaTitle or title }}">
 <meta name="twitter:description" content="{{ description }}">
 <meta name="twitter:image" content="{{ site.url }}/og.jpg">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-sans-3-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/{{ cssFile }}">
@@ -34,8 +36,7 @@
 <header class="site-header{% if kind == 'home' %} site-header--over{% endif %}">
   <div class="wrap header-row">
     <a class="brand" href="/" aria-label="Marine Life Wonders, home">
-      {% include "emblem.njk" %}
-      <span class="wordmark"><span>Marine Life</span><span>Wonders</span></span>
+      <img class="brand-logo" src="/img/brand/logo-on-dark-120.webp" srcset="/img/brand/logo-on-dark-60.webp 201w, /img/brand/logo-on-dark-120.webp 402w, /img/brand/logo-on-dark-180.webp 604w" sizes="175px" width="402" height="120" alt="" decoding="async">
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="nav-toggle-bars" aria-hidden="true"></span>Menu</button>
     <nav class="main-nav" id="main-nav" aria-label="Main">
@@ -64,9 +65,8 @@
   </svg>
   <div class="wrap footer-grid">
     <div>
-      <a class="brand brand--footer" href="/">
-        {% include "emblem.njk" %}
-        <span class="wordmark"><span>Marine Life</span><span>Wonders</span></span>
+      <a class="brand brand--footer" href="/" aria-label="Marine Life Wonders, home">
+        <img class="brand-logo" src="/img/brand/logo-on-dark-120.webp" srcset="/img/brand/logo-on-dark-60.webp 201w, /img/brand/logo-on-dark-120.webp 402w, /img/brand/logo-on-dark-180.webp 604w" sizes="175px" width="402" height="120" alt="" loading="lazy" decoding="async">
       </a>
       <p class="footer-about">A digital natural history guide to the ocean, from the author of the {{ site.series }} series.</p>
     </div>
