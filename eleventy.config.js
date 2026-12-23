@@ -4,6 +4,7 @@
 // Every page's JSON-LD is built here (schema filter) so the publisher, author and
 // series entities are written the same way everywhere.
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 
 const siteData = JSON.parse(fs.readFileSync(new URL('./src/_data/site.json', import.meta.url), 'utf8'));
 const glossary = JSON.parse(fs.readFileSync(new URL('./src/_data/glossary.json', import.meta.url), 'utf8'));
@@ -19,8 +20,12 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").rep
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/og.png': 'og.png' });
   eleventyConfig.addPassthroughCopy({ 'src/_headers': '_headers' });
-  // Changes on every build, so the stylesheet can be cached for a year (see src/_headers).
-  eleventyConfig.addGlobalData('buildId', () => Date.now().toString(36));
+  // The stylesheet is published as /css/style.<hash of its contents>.css, so its address changes
+  // only when the CSS does and it can be cached for a year (see src/_headers).
+  const cssHash = crypto.createHash('sha256').update(fs.readFileSync(new URL('./src/css/style.css', import.meta.url))).digest('hex').slice(0, 10);
+  const cssFile = `style.${cssHash}.css`;
+  eleventyConfig.addGlobalData('cssFile', cssFile);
+  eleventyConfig.addPassthroughCopy({ 'src/css/style.css': `css/${cssFile}` });
   eleventyConfig.addFilter('longDate', (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }));
 
   // Glossary links: the first mention of a glossary term in a guide's body text links to its
@@ -71,7 +76,6 @@ export default function (eleventyConfig) {
     return content.replace('</head>', `<script type="application/ld+json">${json}</script>\n</head>`);
   });
 
-  eleventyConfig.addPassthroughCopy({ 'src/css': 'css' });
   eleventyConfig.addPassthroughCopy({ 'src/fonts': 'fonts' });
   eleventyConfig.addPassthroughCopy({ 'src/img': 'img' });
   eleventyConfig.addPassthroughCopy({ 'src/favicon.svg': 'favicon.svg' });
