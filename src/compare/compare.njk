@@ -12,13 +12,24 @@ eleventyComputed:
   metaTitle: "{{ cmp.title | safe }} | Marine Life Wonders"
   description: "{{ cmp.description | safe }}"
 ---
+{% from "pic.njk" import pic, credit, headPhoto %}
 {% set b = books | bookBySlug(cmp.book or "marine-mammals") %}{% set hub = cmp.hub or ["Marine mammals", "/marine-mammals/"] %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head{% if cmp.photo %} page-head--photo{% elif cmp.photos %} page-head--duo{% endif %}">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="{{ hub[1] }}">{{ hub[0] }}</a> › {{ cmp.a }} vs {{ cmp.b | lower }}</nav>
   <p class="eyebrow">Comparison</p>
   <h1>{{ cmp.a }} vs {{ cmp.b | lower }}</h1>
   <p class="lead">{{ cmp.lead }}</p>
+  </div>
+  {% if cmp.photo %}{{ headPhoto(cmp.photo, photos[cmp.photo]) }}{% elif cmp.photos %}
+  {# Both animals side by side at the same size, each under its name. They stay side by side on phones. #}
+  <div class="duo">
+    {% for slug in cmp.photos %}{% set ph = photos[slug] %}<figure class="duo-item">
+      {{ pic(slug, ph, "(min-width: 1300px) 570px, 48vw", true) }}
+      <figcaption><span class="duo-name">{{ cmp.a if loop.first else cmp.b }}</span> {{ ph.caption }} {{ credit(ph) }}</figcaption>
+    </figure>{% endfor %}
+  </div>{% endif %}
   </header>
   <div class="species-grid">
     <div class="species-main">

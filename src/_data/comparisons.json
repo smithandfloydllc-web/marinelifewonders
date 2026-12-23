@@ -1,6 +1,7 @@
 [
  {
   "slug": "dolphin-vs-porpoise",
+    "photos": ["bottlenose-dolphin", "harbor-porpoise"],
   "a": "Dolphin",
   "b": "Porpoise",
   "title": "Dolphin vs Porpoise: How to Tell the Difference",
@@ -84,6 +85,7 @@
  },
  {
   "slug": "seal-vs-sea-lion",
+    "photos": ["harbor-seal", "california-sea-lion"],
   "a": "Seal",
   "b": "Sea lion",
   "title": "Seal vs Sea Lion: How to Tell the Difference",
@@ -162,6 +164,7 @@
  },
  {
   "slug": "manatee-vs-dugong",
+    "photos": ["manatee", "dugong"],
   "a": "Manatee",
   "b": "Dugong",
   "title": "Manatee vs Dugong: How to Tell the Difference",
@@ -243,6 +246,7 @@
  },
  {
   "slug": "marine-life-vs-marine-biology",
+    "photo": "coral-reef",
   "a": "Marine life",
   "b": "Marine biology",
   "book": "marine-biology",
