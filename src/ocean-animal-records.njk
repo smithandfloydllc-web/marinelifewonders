@@ -14,13 +14,17 @@ faq:
   - ["What is the fastest fish in the ocean?", "It is not settled. Sailfish are often said to reach about 70 miles per hour, but two studies that measured them found bursts of about 16 to 19 mph and a limit of 10 to 15 meters per second (about 22 to 34 mph)."]
 permalink: /ocean-animal-records/
 ---
+{% from "pic.njk" import headPhoto %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Ocean animal records</nav>
   <p class="eyebrow eyebrow--dark">Record holders</p>
   <h1>Ocean animal records: largest, deepest, oldest and loudest</h1>
   <p class="lead">The blue whale is the largest animal ever known, Cuvier's beaked whale has made the deepest dive recorded for any mammal, and the Greenland shark is the longest-lived animal with a backbone that science knows of. Below are {% set n = 0 %}{% for g in records %}{% set n = n + g.items.length %}{% endfor %}{{ n }} ocean records, each with the figure and the source it comes from. Where the sources hedge or disagree, we say so.</p>
+  </div>
+  {{ headPhoto("blue-whale", photos["blue-whale"]) }}
   </header>
 
   <div class="species-grid">

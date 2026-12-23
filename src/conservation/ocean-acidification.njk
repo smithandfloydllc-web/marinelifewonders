@@ -13,13 +13,17 @@ faq:
   - ["Which animals are affected by ocean acidification?", "Animals that build shells or skeletons from calcium carbonate are most at risk, including oysters, clams, sea urchins, corals, pteropods (sea butterflies) and calcareous plankton. NOAA-funded research has also found effects on the shells and sensory organs of young Dungeness crabs."]
 permalink: /conservation/ocean-acidification/
 ---
+{% from "pic.njk" import headPhoto %}
 {% set b = books | bookBySlug("marine-conservation") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/conservation/">Marine conservation</a> › Ocean acidification</nav>
   <p class="eyebrow eyebrow--dark">Marine conservation</p>
   <h1>Ocean acidification</h1>
   <p class="lead">Ocean acidification is the gradual drop in the pH of seawater caused by carbon dioxide (CO2) that the ocean absorbs from the air. The ocean takes up about 30% of the CO2 people release, and as it does, its surface water has become roughly 26–30% more acidic since the industrial revolution. That makes it harder for many animals to build shells and skeletons.</p>
+  </div>
+  {{ headPhoto("coral-reef", photos["coral-reef"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">
