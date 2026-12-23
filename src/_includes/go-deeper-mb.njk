@@ -1,0 +1,11 @@
+{# The "go deeper" panel featuring Marine Biology with its cover, for pages that have no topic book.
+   Goes after the main content, never above a tool. #}
+{% set topicBook = b %}{% set b = books | bookBySlug("marine-biology") %}
+<aside class="go-deeper go-deeper--book">
+  <a class="go-deeper-cover" href="/books/{{ b.slug }}/" tabindex="-1" aria-hidden="true">{% set coverSizes = "110px" %}{% include "cover.njk" %}{% set coverSizes = "" %}</a>
+  <div>
+    <p class="go-deeper-label">Go deeper</p>
+    <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} is a start-to-finish introduction to how life works in the ocean, written for readers with no science background.</p>
+  </div>
+</aside>
+{% set b = topicBook %}

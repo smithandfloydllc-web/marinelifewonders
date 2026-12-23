@@ -45,6 +45,7 @@ permalink: /tools/compare-animals/
       {% for c in comparisons %}<li><a href="/compare/{{ c.slug }}/">{{ c.a }} vs {{ c.b | lower }}</a></li>
       {% endfor %}
     </ul>
+    {% include "go-deeper-mb.njk" %}
     {% include "page-tools.njk" %}
     <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
   </div>

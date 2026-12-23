@@ -13,6 +13,7 @@ faq:
 permalink: /marine-mammals/are-orcas-dolphins/
 ---
 {% from "pic.njk" import headPhoto %}
+{% set b = books | bookBySlug("marine-mammals") %}
 <article class="wrap">
   <header class="page-head page-head--photo">
   <div class="page-head-text">
@@ -26,6 +27,12 @@ permalink: /marine-mammals/are-orcas-dolphins/
 
   <h2>So why "killer whale"?</h2>
   <p>Because every dolphin is also a toothed whale. Whales split into two groups, baleen whales and toothed whales, and dolphins sit inside the toothed group (see <a href="/marine-mammals/types-of-whales/">types of whales</a>). Calling an orca a whale is broadly true; calling it a dolphin is more precise.</p>
+
+  <aside class="go-deeper">
+    <p class="go-deeper-label">Go deeper</p>
+    <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers the biology, intelligence and conservation of whales, dolphins, seals and more.</p>
+    {% include "start-with-mb.njk" %}
+  </aside>
 
   <h2>Orca vs a typical dolphin</h2>
   <table class="facts compare-table">

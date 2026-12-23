@@ -87,6 +87,7 @@ permalink: /marine-life-a-z/
     {%- if letter != last %}{% if last %}</ul>{% endif %}<h2 class="az-letter" id="{{ letter }}">{{ letter }}</h2><ul class="az-list">{% set last = letter %}{% endif %}
     <li><a href="{{ e.url }}">{{ e.name }}</a> <span>· {{ e.note }}</span></li>
   {%- endfor %}</ul>
+  {% include "go-deeper-mb.njk" %}
   <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
 </div>
 <script>

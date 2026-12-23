@@ -278,6 +278,10 @@ h2 + .photo-cards { margin-top: 1.4rem; }
 .go-deeper { background: var(--foam); border-radius: var(--radius); padding: 1.2rem 1.4rem; margin: 2rem 0; }
 .go-deeper p { margin: .2rem 0; }
 .go-deeper-label { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 600; color: var(--sea); }
+.go-deeper .go-deeper-start { margin-top: .6rem; font-size: .92rem; color: var(--muted, #4f6470); }
+.go-deeper--book { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1.2rem; align-items: center; max-width: 44rem; }
+.go-deeper-cover { display: block; }
+@media (max-width: 480px) { .go-deeper--book { grid-template-columns: 72px minmax(0, 1fr); gap: 1rem; } }
 .faq { margin: 0; }
 .faq dt { font-family: var(--serif); font-size: 1.14rem; font-weight: 600; color: var(--abyss); margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .faq dt:first-child { border-top: 0; padding-top: 0; }

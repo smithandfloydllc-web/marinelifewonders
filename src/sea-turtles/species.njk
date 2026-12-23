@@ -50,6 +50,7 @@ base: /sea-turtles/
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
         <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers how sea turtles live, navigate and return to the beaches where they hatched, the threats they face, and practical ways anyone can help.</p>
+        {% include "start-with-mb.njk" %}
       </aside>
       {% endif %}
       {% endfor %}

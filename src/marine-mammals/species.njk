@@ -49,6 +49,7 @@ eleventyComputed:
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
         <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers the biology, intelligence and conservation of whales, dolphins, seals and more.</p>
+        {% include "start-with-mb.njk" %}
       </aside>
       {% endif %}
       {% endfor %}
