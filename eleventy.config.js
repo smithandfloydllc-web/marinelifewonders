@@ -175,6 +175,9 @@ export default function (eleventyConfig) {
 
   const amazon = (asin) => `https://www.amazon.com/dp/${asin}`;
   eleventyConfig.addFilter('amazon', amazon);
+  // Visible book links carry the Amazon Associates ID (site.json: amazonTag). Structured data keeps the plain
+  // `amazon` URL above, and scripts/check.mjs fails the build if the two are mixed up.
+  eleventyConfig.addFilter('amazonLink', (asin) => `${amazon(asin)}?tag=${siteData.amazonTag}`);
   eleventyConfig.addFilter('bookBySlug', (books, slug) => books.find((b) => b.slug === slug));
   eleventyConfig.addFilter('contains', (s, x) => String(s).includes(x));
   eleventyConfig.addFilter('where', (arr, key, val) => arr.filter((x) => x[key] === val));
