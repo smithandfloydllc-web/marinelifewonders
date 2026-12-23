@@ -653,6 +653,15 @@ a.term:hover { color: var(--sea); }
 .duo-name { display: block; font: 500 clamp(1.15rem, 2.2vw, 1.5rem) var(--serif); color: #fff; margin-bottom: .2rem; }
 @media print { .duo { display: none !important; } }
 @media (max-width: 559px) { .tool-cards { grid-template-columns: 1fr; } }
+/* The first tool leads: a large photo on the left with its text on the right, like the lead book. */
+.tool-lead { grid-column: 1 / -1; margin-bottom: 1rem; }
+.tool-lead .tool-body { display: block; }
+@media (min-width: 560px) {
+  .tool-cards .tool-lead > a { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 clamp(1.6rem, 4vw, 3.5rem); align-items: center; }
+  .tool-lead .tool-name { font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1.1; margin-top: 0; }
+  .tool-lead .tool-text { font-size: 1.1rem; margin-top: .7rem; max-width: 40ch; }
+  .tool-lead .tool-more { margin-top: 1rem; }
+}
 
 /* Books page: Marine Biology leads with a large cover, the rest sit in a grid of covers. No boxes, no tilt. */
 .book-lead { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 3.5rem; align-items: center; margin: 1.6rem 0 4rem; }
