@@ -15,9 +15,10 @@ permalink: /lucas-s-smith/
   </header>
 
   <h2>Books by {{ site.author }}</h2>
+  <p class="paid-note">Paid links. We publish these books and earn from purchases.</p>
   <ul class="related">
     {% for b in books %}
-    <li>{% if b.page %}<a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a>{% else %}<a href="{{ b.paperback | amazon }}" rel="nofollow noopener"><cite>{{ b.title }}</cite></a>{% endif %}: {{ b.subtitle }}</li>
+    <li>{% if b.page %}<a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a>{% else %}<a href="{{ b.paperback | amazonLink }}" rel="sponsored nofollow noopener"><cite>{{ b.title }}</cite></a>{% endif %}: {{ b.subtitle }}</li>
     {% endfor %}
   </ul>
 

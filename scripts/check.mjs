@@ -2,6 +2,9 @@
 // - an internal link to a page that wasn't built
 // - a page without exactly one <h1>, a <title> or a meta description
 // - JSON-LD that doesn't parse
+// - a visible Amazon link without our Associates ID exactly once, or with the wrong rel
+// - structured data that carries the ID
+// - a page with an Amazon link but without the Associate sentence
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -21,6 +24,12 @@ const exists = (href) => {
   return fs.existsSync(p) && (fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html')));
 };
 
+const site = JSON.parse(fs.readFileSync('src/_data/site.json', 'utf8'));
+const TAG = site.amazonTag;
+const ASSOCIATE = 'As an Amazon Associate I earn from qualifying purchases.';
+let taggedLinks = 0;
+const taggedPages = new Set();
+
 const errors = [];
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8');
@@ -31,7 +40,20 @@ for (const f of files) {
   if (!/<meta name="description" content="[^"]+">/.test(html)) errors.push(`${rel}: missing meta description`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch (e) { errors.push(`${rel}: JSON-LD does not parse (${e.message})`); }
+    if (m[1].includes(TAG) || /amazon\.[a-z.]+\/[^"]*[?&]tag=/.test(m[1])) errors.push(`${rel}: structured data carries an Amazon Associates ID`);
   }
+  // Visible Amazon links: everything outside <script> blocks.
+  const visible = html.replace(/<script[\s\S]*?<\/script>/g, '');
+  for (const m of visible.matchAll(/<a\b[^>]*href="(https?:\/\/(?:[a-z0-9-]+\.)*(?:amazon\.[a-z.]+|amzn\.[a-z]+)\/[^"]*)"[^>]*>/g)) {
+    const [tag, href] = m;
+    const url = new URL(href.replace(/&amp;/g, '&'));
+    const ids = url.searchParams.getAll('tag');
+    if (url.hostname !== 'www.amazon.com') errors.push(`${rel}: Amazon link does not go straight to www.amazon.com (${href})`);
+    if (ids.length !== 1 || ids[0] !== TAG) errors.push(`${rel}: Amazon link should carry tag=${TAG} exactly once (${href})`);
+    if (!/rel="sponsored nofollow noopener"/.test(tag)) errors.push(`${rel}: Amazon link needs rel="sponsored nofollow noopener" (${href})`);
+    taggedLinks++; taggedPages.add(rel);
+  }
+  if (taggedPages.has(rel) && !visible.includes(ASSOCIATE)) errors.push(`${rel}: has an Amazon link but not the Associate sentence`);
   for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
     if (!exists(m[1])) errors.push(`${rel}: broken internal link ${m[1]}`);
   }
@@ -41,4 +63,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`check: ${files.length} pages OK`);
+console.log(`check: ${files.length} pages OK, ${taggedLinks} Amazon links tagged on ${taggedPages.size} pages`);

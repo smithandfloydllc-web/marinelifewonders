@@ -26,9 +26,10 @@ eleventyComputed:
       <p class="byline">By <a href="/lucas-s-smith/">{{ site.author }}</a> · Published by {{ site.publisher }}</p>
       <p class="lead">{{ b.summary }}</p>
       <p class="buy">
-        <a class="button" href="{{ b.paperback | amazon }}" rel="nofollow noopener">Paperback on Amazon</a>
-        <a class="button button--ghost" href="{{ b.kindle | amazon }}" rel="nofollow noopener">Kindle edition</a>
+        <a class="button" href="{{ b.paperback | amazonLink }}" rel="sponsored nofollow noopener">Paperback on Amazon</a>
+        <a class="button button--ghost" href="{{ b.kindle | amazonLink }}" rel="sponsored nofollow noopener">Kindle edition</a>
       </p>
+      <p class="paid-note">Paid links. We publish these books and earn from purchases.</p>
     </div>
   </div>
 
@@ -52,10 +53,11 @@ eleventyComputed:
       <table class="formats">
         <thead><tr><th scope="col">Format</th><th scope="col">ASIN</th><th scope="col">Where</th></tr></thead>
         <tbody>
-          <tr><td>Paperback</td><td>{{ b.paperback }}</td><td><a href="{{ b.paperback | amazon }}" rel="nofollow noopener">Amazon</a></td></tr>
-          <tr><td>Kindle eBook</td><td>{{ b.kindle }}</td><td><a href="{{ b.kindle | amazon }}" rel="nofollow noopener">Amazon</a></td></tr>
+          <tr><td>Paperback</td><td>{{ b.paperback }}</td><td><a href="{{ b.paperback | amazonLink }}" rel="sponsored nofollow noopener">Amazon</a></td></tr>
+          <tr><td>Kindle eBook</td><td>{{ b.kindle }}</td><td><a href="{{ b.kindle | amazonLink }}" rel="sponsored nofollow noopener">Amazon</a></td></tr>
         </tbody>
       </table>
+      <p class="paid-note">Paid links. We publish these books and earn from purchases.</p>
     </section>
     <section>
       <h2>Related books</h2>

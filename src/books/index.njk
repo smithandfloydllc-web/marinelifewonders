@@ -18,6 +18,7 @@ permalink: /books/
   <p>New to the subject? Start with <a href="/books/marine-biology/"><cite>Marine Biology</cite></a>, the broadest book in the series. Then follow your interest: whales and dolphins in <a href="/books/marine-mammals/"><cite>Marine Mammals</cite></a>, the deep ocean in <a href="/books/deep-sea-exploration/"><cite>Deep Sea Exploration</cite></a>, or the tiny organisms that feed it all in <a href="/books/plankton/"><cite>Plankton</cite></a>.</p>
 
   <h2>Books in the series</h2>
+  <p class="paid-note">Paid links. We publish these books and earn from purchases.</p>
   {% set coverSizes = "(min-width: 900px) 380px, (min-width: 560px) 40vw, 70vw" %}
   {% for b in books | where("series", true) %}{% if loop.first %}
   <div class="book-lead">
@@ -27,8 +28,8 @@ permalink: /books/
       <p class="subtitle">{{ b.subtitle }}</p>
       <p>{{ b.summary }}</p>
       <p class="buy">
-        <a class="button" href="{{ b.paperback | amazon }}" rel="nofollow noopener">Paperback</a>
-        <a class="button button--ghost" href="{{ b.kindle | amazon }}" rel="nofollow noopener">Kindle</a>
+        <a class="button" href="{{ b.paperback | amazonLink }}" rel="sponsored nofollow noopener">Paperback</a>
+        <a class="button button--ghost" href="{{ b.kindle | amazonLink }}" rel="sponsored nofollow noopener">Kindle</a>
       </p>
       <p class="links"><a href="/books/{{ b.slug }}/">About this book</a></p>
     </div>
@@ -41,7 +42,7 @@ permalink: /books/
       {% if b.page %}<a class="book-shelf-cover" href="/books/{{ b.slug }}/" aria-label="{{ b.title }}">{% include "cover.njk" %}</a>{% else %}<span class="book-shelf-cover">{% include "cover.njk" %}</span>{% endif %}
       <h3>{% if b.page %}<a href="/books/{{ b.slug }}/">{{ b.title }}</a>{% else %}{{ b.title }}{% endif %}</h3>
       <p class="book-shelf-text">{{ b.summary or b.subtitle }}</p>
-      <p class="links"><a href="{{ b.paperback | amazon }}" rel="nofollow noopener">Paperback</a> · <a href="{{ b.kindle | amazon }}" rel="nofollow noopener">Kindle</a>{% if b.page %} · <a href="/books/{{ b.slug }}/">About this book</a>{% endif %}</p>
+      <p class="links"><a href="{{ b.paperback | amazonLink }}" rel="sponsored nofollow noopener">Paperback</a> · <a href="{{ b.kindle | amazonLink }}" rel="sponsored nofollow noopener">Kindle</a>{% if b.page %} · <a href="/books/{{ b.slug }}/">About this book</a>{% endif %}</p>
     </li>
     {% endif %}{% endfor %}
   </ul>
@@ -53,7 +54,7 @@ permalink: /books/
       {% if b.page %}<a class="book-shelf-cover" href="/books/{{ b.slug }}/" aria-label="{{ b.title }}">{% include "cover.njk" %}</a>{% else %}<span class="book-shelf-cover">{% include "cover.njk" %}</span>{% endif %}
       <h3>{% if b.page %}<a href="/books/{{ b.slug }}/">{{ b.title }}</a>{% else %}{{ b.title }}{% endif %}</h3>
       <p class="book-shelf-text">{{ b.summary or b.subtitle }}</p>
-      <p class="links"><a href="{{ b.paperback | amazon }}" rel="nofollow noopener">Paperback</a> · <a href="{{ b.kindle | amazon }}" rel="nofollow noopener">Kindle</a>{% if b.page %} · <a href="/books/{{ b.slug }}/">About this book</a>{% endif %}</p>
+      <p class="links"><a href="{{ b.paperback | amazonLink }}" rel="sponsored nofollow noopener">Paperback</a> · <a href="{{ b.kindle | amazonLink }}" rel="sponsored nofollow noopener">Kindle</a>{% if b.page %} · <a href="/books/{{ b.slug }}/">About this book</a>{% endif %}</p>
     </li>
     {% endfor %}
   </ul>
