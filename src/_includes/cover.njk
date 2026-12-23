@@ -1,6 +1,6 @@
-{# A drawn cover card: no cover images yet, so each book gets a consistent typographic cover. #}
-<div class="cover cover--{{ b.slug }}" aria-hidden="true">
+{# The real cover when src/img/covers/{slug}.* exists (see src/_data/coverFiles.js), otherwise a drawn typographic one. #}
+{% if coverFiles[b.slug] %}<img class="cover-img" src="{{ coverFiles[b.slug] }}" alt="" loading="lazy" decoding="async">{% else %}<div class="cover cover--{{ b.slug }}" aria-hidden="true">
   <span class="cover-series">{{ site.series if b.series else site.author }}</span>
   <span class="cover-title">{{ b.title }}</span>
   <span class="cover-author">{{ site.author }}</span>
-</div>
+</div>{% endif %}

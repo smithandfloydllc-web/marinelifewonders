@@ -13,13 +13,17 @@ faq:
   - ["What are the branches of marine biology?", "They include phycology (algae), invertebrate zoology, ichthyology (fish), the study of marine mammals and reptiles, biological oceanography, and the closely related fields of fisheries science and marine conservation."]
 permalink: /marine-biology/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("marine-biology") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine biology</nav>
   <p class="eyebrow eyebrow--dark">The science of ocean life</p>
   <h1>Marine biology, explained</h1>
   <p class="lead">Marine biology is the scientific study of life in the sea: the plants, animals and other organisms of the ocean and the ecosystems they form. It covers everything from microscopic algae and plankton to fish, sea turtles and whales (<a href="https://oceanservice.noaa.gov/education/tutorial_nautical_charts/nautical_charts05_difference.html">NOAA</a>).</p>
+  </div>
+  {{ headPhoto("coral-reef", photos["coral-reef"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">

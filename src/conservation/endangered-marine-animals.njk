@@ -13,13 +13,17 @@ faq:
   - ["Are marine animals recovering?", "Some are. The green sea turtle moved from Endangered to Least Concern in 2025, most humpback whale populations no longer need US Endangered Species Act protection, and the Hawaiian monk seal has grown slowly since 2013."]
 permalink: /conservation/endangered-marine-animals/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("marine-conservation") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/conservation/">Marine conservation</a> › Endangered marine animals</nav>
   <p class="eyebrow eyebrow--dark">Marine conservation</p>
   <h1>Endangered marine animals</h1>
   <p class="lead">The most endangered marine animal is the vaquita, a small porpoise with roughly 7 to 10 individuals left. Others on the brink include the North Atlantic right whale, the hawksbill and Kemp's ridley sea turtles, and the elkhorn and staghorn corals of the Caribbean. Here is where each stands, with its IUCN Red List status and the year it was assessed.</p>
+  </div>
+  {{ headPhoto("leatherback-sea-turtle", photos["leatherback-sea-turtle"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">

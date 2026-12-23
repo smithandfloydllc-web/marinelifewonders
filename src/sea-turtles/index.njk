@@ -15,17 +15,28 @@ faq:
   - ["Are all sea turtles endangered?", "No longer all of them. On the IUCN Red List, the hawksbill and Kemp's ridley are Critically Endangered, the leatherback, loggerhead and olive ridley are Vulnerable, the flatback is Data Deficient, and the green turtle moved to Least Concern in 2025. Several of these assessments are old and marked as needing an update. All six species found in the US are protected under the Endangered Species Act."]
 permalink: /sea-turtles/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("sea-turtles") %}
 <div class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Sea turtles</nav>
   <p class="eyebrow eyebrow--dark">Marine reptiles</p>
   <h1>Types of sea turtles</h1>
   <p class="lead">There are seven species of sea turtles alive today: the green, loggerhead, leatherback, hawksbill, Kemp's ridley, olive ridley and flatback. They are reptiles that breathe air and spend nearly their whole lives at sea, but every one of them still lays its eggs on land, on sandy beaches (<a href="https://www.fisheries.noaa.gov/sea-turtles">NOAA Fisheries</a>).</p>
+  </div>
+  {{ headPhoto("hawksbill-sea-turtle", photos["hawksbill-sea-turtle"]) }}
   </header>
 
   <div class="species-grid">
     <div class="species-main">
+      <h2>Sea turtle profiles</h2>
+      <ul class="photo-cards">
+        {% for a in [] | animalList(turtles) %}
+        <li><a href="{{ a.url }}">{% if photos[a.slug] %}{{ pic(a.slug, photos[a.slug], "(min-width: 760px) 380px, 100vw", false, true) }}{% else %}<span class="photo-none">{% include "emblem.njk" %}</span>{% endif %}<span class="inh-name">{{ a.name }}</span><em class="inh-sci">{{ a.sci }}</em><span class="inh-status">{{ a.maxFt }} ft {% if a.slug == "flatback-sea-turtle" %}shell{% else %}long{% endif %}{% if a.statusLabel %} · {{ a.statusLabel }}{% endif %}</span></a></li>
+        {% endfor %}
+      </ul>
+
       <h2>All seven species at a glance</h2>
       <div class="table-scroll">
       <table class="facts">
@@ -47,13 +58,6 @@ permalink: /sea-turtles/
         <p class="go-deeper-label">Go deeper</p>
         <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers how sea turtles live and navigate, the threats they face, and practical ways anyone can help.</p>
       </aside>
-
-      <h2>Sea turtle profiles</h2>
-      <ul class="profile-cards">
-        {% for t in turtles %}{% set iucn = "" %}{% for f in t.facts %}{% if f[0] == "IUCN Red List" %}{% set iucn = f[1].split(" (")[0] %}{% endif %}{% endfor %}
-        <li><a href="/sea-turtles/{{ t.slug }}/"><span class="inh-name">{{ t.name }}</span><em class="inh-sci">{{ t.sci }}</em><span class="inh-group">{{ t.facts[2][1].split(" (")[0] }} long</span><span class="inh-status">IUCN: {{ iucn }}</span></a></li>
-        {% endfor %}
-      </ul>
 
       <h2>Hard shells and one leathery one</h2>
       <p>Six of the seven species belong to one family, the Cheloniidae, and have hard shells covered in plates called scutes. The leatherback is the odd one out: it is the only sea turtle without scales or a hard shell, and the only living member of its own family, the Dermochelyidae. Its back is rubbery skin over a layer of small bones (<a href="https://www.fisheries.noaa.gov/species/leatherback-turtle">NOAA Fisheries</a>).</p>

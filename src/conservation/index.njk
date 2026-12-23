@@ -13,13 +13,17 @@ faq:
   - ["Is marine conservation working?", "In places, yes. The US has rebuilt 52 overfished fish stocks since 2000, the green sea turtle has recovered enough to be moved to Least Concern, and the North Atlantic right whale population has grown slowly for four years. Other species, such as the vaquita, remain on the edge of extinction."]
 permalink: /conservation/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("marine-conservation") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine conservation</nav>
   <p class="eyebrow eyebrow--dark">Protecting ocean life</p>
   <h1>Marine conservation</h1>
   <p class="lead">Marine conservation is the work of protecting ocean species and the habitats they depend on. The threats are large: more than a third of the world's fish stocks are overfished, and 44% of reef-building corals are threatened with extinction. But the record also shows that protection works where it is applied, from recovering sea turtles to rebuilt fisheries.</p>
+  </div>
+  {{ headPhoto("kemps-ridley-sea-turtle", photos["kemps-ridley-sea-turtle"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">

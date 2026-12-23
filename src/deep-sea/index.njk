@@ -13,13 +13,17 @@ faq:
   - ["What is the deepest fish ever found?", "A snailfish of the genus Pseudoliparis, filmed at 8,336 meters (27,349 feet) in the Izu-Ogasawara Trench south of Japan in 2022."]
 permalink: /deep-sea/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 <div class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Deep sea</nav>
   <p class="eyebrow eyebrow--dark">The deep sea</p>
   <h1>Deep sea creatures</h1>
   <p class="lead">Below about 200 meters (656 feet), sunlight fades out, the water averages a cold 4°C (39°F), and pressure keeps climbing with every meter. Food is scarce, and the only light comes from animals themselves. Yet the deep sea is full of life, from giant squid to fish living more than eight kilometers down (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>).</p>
+  </div>
+  {{ headPhoto("deep-sea-jelly", photos["deep-sea-jelly"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">

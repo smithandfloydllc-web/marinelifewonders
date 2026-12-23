@@ -105,6 +105,28 @@ export default function (eleventyConfig) {
     const n = [...(factOf(facts, 'Length') || '').matchAll(/([\d.]+)\s*(?:feet|foot)/g)].map((m) => parseFloat(m[1]));
     return n.length ? Math.max(...n) : null;
   };
+  // "IUCN: Vulnerable", or the US listing where the profile has no IUCN status.
+  const statusLabel = (facts) => {
+    const iucn = factOf(facts, 'IUCN Red List'), us = factOf(facts, 'US Endangered Species Act');
+    return iucn ? `IUCN: ${iucn.split(' (')[0]}` : us ? `US: ${us.split(' (')[0]}` : '';
+  };
+  // The headline figures at the top of a profile, read from the same quick facts.
+  eleventyConfig.addFilter('keyStats', (facts) => {
+    const out = [];
+    const ft = maxFeet(facts), length = factOf(facts, 'Length') || '';
+    if (ft) out.push({ label: /^Shell/.test(length) ? 'Shell length' : 'Length', value: `${ft} ft`, note: /^(About|Shell)/.test(length) && !/ to /.test(length) ? 'about' : 'maximum' });
+    const weight = factOf(facts, 'Weight') || '';
+    const w = [...weight.matchAll(/([\d.,]+)\s*(?:\([a-z]+\)\s*)?(tons|pounds)/g)].map((m) => ({ text: m[1], n: parseFloat(m[1].replace(/,/g, '')), unit: m[2] }));
+    if (w.length) {
+      const top = w.reduce((a, b) => (b.n > a.n ? b : a));
+      out.push({ label: 'Weight', value: `${top.text} ${top.unit === 'pounds' ? 'lb' : top.unit}`, note: /^Average/.test(weight) ? 'average' : 'maximum' });
+    }
+    const life = factOf(facts, 'Lifespan') || '', y = life.match(/(\d+)(?: to (\d+))? years( or more)?/);
+    if (y && !/average/i.test(life)) out.push({ label: 'Lifespan', value: `${y[1]}${y[2] ? `–${y[2]}` : ''} years`, note: y[3] ? 'or more, estimated' : /estimated/i.test(life) ? 'estimated' : /^Up to/.test(life) ? 'maximum' : 'about' });
+    const [body, status] = statusLabel(facts).split(': ');
+    if (status && status.length < 24) out.push({ label: body === 'IUCN' ? 'IUCN Red List' : 'US status', value: status, note: ((factOf(facts, body === 'IUCN' ? 'IUCN Red List' : 'US Endangered Species Act') || '').match(/\((.*)\)/) || [])[1] || '' });
+    return out;
+  });
   eleventyConfig.addFilter('animalList', (species, turtles) => [
     ...species.map((s) => ({ s, url: `/marine-mammals/${s.slug}/`, type: 'Marine mammal' })),
     ...turtles.map((s) => ({ s, url: `/sea-turtles/${s.slug}/`, type: 'Sea turtle' })),
@@ -114,8 +136,11 @@ export default function (eleventyConfig) {
       slug: s.slug, name: s.name, sci: s.sci, group: s.group, url, type, facts: s.facts,
       maxFt: maxFeet(s.facts),
       status: iucn ? iucn.split(' (')[0] : 'Not assessed here',
+      statusLabel: statusLabel(s.facts),
     };
   }).sort((a, b) => a.name.localeCompare(b.name)));
+
+  eleventyConfig.addFilter('photosFirst', (animals, photos) => [...animals].sort((a, b) => Boolean(photos[b.slug]) - Boolean(photos[a.slug])));
 
   const amazon = (asin) => `https://www.amazon.com/dp/${asin}`;
   eleventyConfig.addFilter('amazon', amazon);

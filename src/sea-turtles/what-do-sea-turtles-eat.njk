@@ -14,12 +14,16 @@ faq:
   - ["Do sea turtles eat plastic?", "Some do by accident. NOAA Fisheries notes that young loggerheads in the open ocean eat floating items, including plastic debris."]
 permalink: /sea-turtles/what-do-sea-turtles-eat/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("sea-turtles") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sea-turtles/">Sea turtles</a> › What sea turtles eat</nav>
   <h1>What do sea turtles eat?</h1>
   <p class="lead">It depends on the species. Each of the seven sea turtles has its own menu: the green turtle grazes on seagrass, the leatherback hunts jellyfish, the hawksbill eats sponges, and the loggerhead crushes crabs and shellfish. What a turtle eats also changes as it grows.</p>
+  </div>
+  {{ headPhoto("green-sea-turtle", photos["green-sea-turtle"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">

@@ -12,12 +12,16 @@ faq:
   - ["Is a dolphin a whale?", "Yes, in the broad sense: dolphins are toothed whales. The orca, often called a killer whale, is the largest dolphin."]
 permalink: /marine-mammals/types-of-whales/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("marine-mammals") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › Types of whales</nav>
   <h1>Types of whales</h1>
   <p class="lead">Every whale belongs to one of two groups: baleen whales, which strain small prey from the water through plates of baleen, and toothed whales, which hunt larger prey with teeth. Dolphins and porpoises are toothed whales too (<a href="https://www.amnh.org/explore/news-blogs/whale-classification-baleen-toothed">American Museum of Natural History</a>).</p>
+  </div>
+  {{ headPhoto("sperm-whale", photos["sperm-whale"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">

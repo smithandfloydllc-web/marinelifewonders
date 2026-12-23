@@ -7,6 +7,7 @@ metaTitle: "Marine Life A–Z: Ocean Animals and Guides | Marine Life Wonders"
 description: "An alphabetical index of every marine animal profile, comparison and guide on Marine Life Wonders, from the beluga whale to the sperm whale. Updated as new pages are added."
 permalink: /marine-life-a-z/
 ---
+{% from "pic.njk" import thumb %}
 {%- set entries = [] -%}
 {%- for s in species -%}{%- set entries = (entries.push({ name: s.name, url: "/marine-mammals/" + s.slug + "/", note: s.group }), entries) -%}{%- endfor -%}
 {%- for c in comparisons -%}{%- set entries = (entries.push({ name: c.a + " vs " + (c.b | lower), url: "/compare/" + c.slug + "/", note: "Comparison" }), entries) -%}{%- endfor -%}
@@ -71,7 +72,7 @@ permalink: /marine-life-a-z/
   <table class="facts finder" id="finder-table">
     <thead><tr><th scope="col">Animal</th><th scope="col">Type</th><th scope="col">Max length</th><th scope="col">IUCN status</th></tr></thead>
     <tbody>
-      {% for s in animals %}<tr data-name="{{ (s.name + ' ' + s.sci) | lower }}" data-type="{{ s.type }}" data-status="{{ s.status }}" data-ft="{{ s.maxFt }}"><th scope="row"><a href="{{ s.url }}">{{ s.name }}</a><br><em>{{ s.sci }}</em></th><td>{{ s.type }}<br><span class="finder-group">{{ s.group }}</span></td><td>{{ s.maxFt }} ft<br><span class="finder-group">{{ (s.maxFt * 0.3048) | num(1) }} m</span></td><td>{{ s.status }}</td></tr>
+      {% for s in animals %}<tr data-name="{{ (s.name + ' ' + s.sci) | lower }}" data-type="{{ s.type }}" data-status="{{ s.status }}" data-ft="{{ s.maxFt }}"><th scope="row"><span class="finder-animal">{% if photos[s.slug] %}{{ thumb(s.slug, photos[s.slug]) }}{% else %}<span class="thumb"></span>{% endif %}<span><a href="{{ s.url }}">{{ s.name }}</a><br><em>{{ s.sci }}</em></span></span></th><td>{{ s.type }}<br><span class="finder-group">{{ s.group }}</span></td><td>{{ s.maxFt }} ft<br><span class="finder-group">{{ (s.maxFt * 0.3048) | num(1) }} m</span></td><td>{{ s.status }}</td></tr>
       {% endfor %}
     </tbody>
   </table>
