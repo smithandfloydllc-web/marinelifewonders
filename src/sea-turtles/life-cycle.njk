@@ -14,12 +14,16 @@ faq:
   - ["How old are sea turtles when they start to breed?", "It varies by species: leatherbacks at about 9 to 20 years, hawksbills at 20 to 35, green turtles at 25 to 35, and loggerheads at about 35."]
 permalink: /sea-turtles/life-cycle/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("sea-turtles") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sea-turtles/">Sea turtles</a> › Life cycle</nav>
   <h1>The sea turtle life cycle</h1>
   <p class="lead">A sea turtle's life is a loop between beach and ocean. A female lays her eggs on a sandy beach; the hatchlings dash to the sea and drift for years in the open ocean; the juveniles move to coastal feeding grounds; and decades later, the adults migrate back to a nesting beach to start the cycle again.</p>
+  </div>
+  {{ headPhoto("flatback-sea-turtle", photos["flatback-sea-turtle"]) }}
   </header>
 
   <figure class="cycle-figure">

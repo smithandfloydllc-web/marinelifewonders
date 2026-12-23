@@ -13,13 +13,17 @@ faq:
   - ["How much pressure is there at the bottom of the ocean?", "Pressure rises by about one atmosphere for every 10 meters of depth. At the bottom of the Mariana Trench it exceeds 8 tons per square inch, about a thousand times the pressure at sea level."]
 permalink: /ocean-zones/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Ocean zones</nav>
   <p class="eyebrow eyebrow--dark">Layers of the ocean</p>
   <h1>Ocean zones: the five layers of the ocean</h1>
   <p class="lead">Scientists divide the open ocean into five zones by depth: the sunlight, twilight, midnight, abyssal and hadal zones. Each one is darker, colder and under more pressure than the one above it, and each is home to different life (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>).</p>
+  </div>
+  {{ headPhoto("deep-sea-jelly", photos["deep-sea-jelly"]) }}
   </header>
 
   <figure class="zones-figure">

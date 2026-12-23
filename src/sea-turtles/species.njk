@@ -13,18 +13,27 @@ eleventyComputed:
   description: "{{ sp.description | safe }}"
 base: /sea-turtles/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("sea-turtles") %}
 <article class="wrap species">
-  <header class="page-head">
+  <header class="page-head{% if photos[sp.slug] %} page-head--photo{% endif %}">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sea-turtles/">Sea turtles</a> › {{ sp.name }}</nav>
   <p class="eyebrow">{{ sp.group }}</p>
   <h1>{{ sp.name }}</h1>
   <p class="lead">{{ sp.lead }}</p>
+  </div>
+  {% if photos[sp.slug] %}{{ headPhoto(sp.slug, photos[sp.slug]) }}{% endif %}
   </header>
+
+  <dl class="key-stats">
+    {% for k in sp.facts | keyStats %}<div><dt>{{ k.label }}</dt><dd><strong>{{ k.value }}</strong>{% if k.note %}<span>{{ k.note }}</span>{% endif %}</dd></div>
+    {% endfor %}
+  </dl>
 
   <div class="species-grid">
     <div class="species-main">
-{% include "species-photo.njk" %}      <h2 class="sheet">Quick facts</h2>
+      <h2 class="sheet">Quick facts</h2>
       <table class="facts sheet">
         <tbody>
           {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
@@ -61,7 +70,7 @@ base: /sea-turtles/
     </div>
     <aside class="species-side">
       <p class="side-head">More sea turtles</p>
-      <ul>{% for o in turtles %}{% if o.slug != sp.slug %}<li><a href="/sea-turtles/{{ o.slug }}/">{{ o.name }}</a></li>{% endif %}{% endfor %}<li><a href="/sea-turtles/life-cycle/">Sea turtle life cycle</a></li><li><a href="/sea-turtles/what-do-sea-turtles-eat/">What sea turtles eat</a></li></ul>
+      <ul class="side-photos">{% for o in turtles %}{% if o.slug != sp.slug %}<li><a href="/sea-turtles/{{ o.slug }}/">{% if photos[o.slug] %}{{ thumb(o.slug, photos[o.slug]) }}{% else %}<span class="thumb"></span>{% endif %}<span>{{ o.name }}</span></a></li>{% endif %}{% endfor %}<li><a href="/sea-turtles/life-cycle/">Sea turtle life cycle</a></li><li><a href="/sea-turtles/what-do-sea-turtles-eat/">What sea turtles eat</a></li></ul>
       <p class="side-head">The book</p>
       <a class="side-book" href="/books/{{ b.slug }}/" aria-label="{{ b.title }}">{% include "cover.njk" %}</a>
     </aside>

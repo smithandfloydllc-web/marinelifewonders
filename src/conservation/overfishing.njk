@@ -14,14 +14,18 @@ faq:
   - ["How does overfishing affect sharks?", "A 2021 global assessment found that 32.6% of shark, ray and chimaera species are threatened with extinction, and overfishing is a threat to every one of the threatened species."]
 permalink: /conservation/overfishing/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("marine-conservation") %}
 {% set sf = books | bookBySlug("sustainable-fisheries") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/conservation/">Marine conservation</a> › Overfishing</nav>
   <p class="eyebrow eyebrow--dark">Marine conservation</p>
   <h1>Overfishing</h1>
   <p class="lead">Overfishing is catching fish faster than their populations can replace themselves. In the most detailed global assessment to date, the UN Food and Agriculture Organization (FAO) found in 2025 that 35.5% of the world's marine fish stocks are overfished. The same data show that well-managed fisheries recover.</p>
+  </div>
+  {{ headPhoto("purse-seine", photos["purse-seine"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">

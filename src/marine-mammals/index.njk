@@ -9,16 +9,27 @@ aboutName: "Marine mammal"
 aboutWiki: "https://en.wikipedia.org/wiki/Marine_mammal"
 permalink: /marine-mammals/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("marine-mammals") %}
 <div class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine mammals</nav>
   <h1>Marine mammals</h1>
   <p class="lead">Marine mammals are mammals that rely on the ocean to survive (<a href="https://www.fisheries.noaa.gov/marine-mammal-protection">NOAA Fisheries</a>). Like all mammals they breathe air, are warm-blooded and nurse their young, but they find their food in the sea. Whales and dolphins never leave the water; seals and sea lions come ashore or onto ice to rest and give birth.</p>
+  </div>
+  {{ headPhoto("humpback-whale", photos["humpback-whale"]) }}
   </header>
 
   <div class="species-grid">
     <div class="species-main">
+      <h2>Marine mammal profiles</h2>
+      <ul class="photo-cards">
+        {% for a in species | animalList([]) | photosFirst(photos) %}
+        <li><a href="{{ a.url }}">{% if photos[a.slug] %}{{ pic(a.slug, photos[a.slug], "(min-width: 760px) 380px, 100vw", false, true) }}{% else %}<span class="photo-none">{% include "emblem.njk" %}</span>{% endif %}<span class="inh-name">{{ a.name }}</span><em class="inh-sci">{{ a.sci }}</em><span class="inh-status">{{ a.maxFt }} ft long{% if a.statusLabel %} · {{ a.statusLabel }}{% endif %}</span></a></li>
+        {% endfor %}
+      </ul>
+
       <h2>Types of marine mammals</h2>
       <table class="facts">
         <thead><tr><th scope="col">Group</th><th scope="col">Animals</th><th scope="col">Lives</th></tr></thead>
@@ -36,7 +47,7 @@ permalink: /marine-mammals/
         <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} explains how mammals returned to the sea and the adaptations that let them thrive there.</p>
       </aside>
 
-      <h2>Marine mammal profiles</h2>
+      <h2>Size and status compared</h2>
       <table class="facts">
         <thead><tr><th scope="col">Animal</th><th scope="col">Type</th><th scope="col">Maximum size</th><th scope="col">IUCN status</th></tr></thead>
         <tbody>

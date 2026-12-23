@@ -14,13 +14,17 @@ faq:
   - ["How big is the Gulf of America dead zone?", "NOAA measured the 2026 Gulf of America (Gulf of Mexico) dead zone at about 1,332 square miles, the second smallest in 40 years of measurement. The five-year average is 3,745 square miles."]
 permalink: /conservation/ocean-pollution/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("marine-conservation") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/conservation/">Marine conservation</a> › Ocean pollution</nav>
   <p class="eyebrow eyebrow--dark">Marine conservation</p>
   <h1>Ocean pollution</h1>
   <p class="lead">Ocean pollution is anything people add to the sea that harms its life: plastic and other litter, lost fishing gear, chemicals, and the fertilizer runoff that starves water of oxygen. Plastic is the most visible. The UN Environment Programme estimates that 19–23 million tonnes of plastic waste leak into lakes, rivers and seas every year.</p>
+  </div>
+  {{ headPhoto("derelict-nets", photos["derelict-nets"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">

@@ -11,31 +11,31 @@
       "name": "Marine mammals",
       "blurb": "Whales, dolphins, seals and manatees: how mammals live in the sea.",
       "book": "marine-mammals",
-      "hub": "/marine-mammals/"
+      "hub": "/marine-mammals/", "photo": "humpback-whale"
     },
     {
       "name": "Sea turtles",
       "blurb": "All seven species, their life cycle and what threatens them.",
       "book": "sea-turtles",
-      "hub": "/sea-turtles/"
+      "hub": "/sea-turtles/", "photo": "hawksbill-sea-turtle"
     },
     {
       "name": "Marine biology",
       "blurb": "The science of ocean life, explained in order from the start.",
       "book": "marine-biology",
-      "hub": "/marine-biology/"
+      "hub": "/marine-biology/", "photo": "coral-reef"
     },
     {
       "name": "The deep sea",
       "blurb": "Ocean zones, the deepest trenches and life without sunlight.",
       "book": "deep-sea-exploration",
-      "hub": "/deep-sea/"
+      "hub": "/deep-sea/", "photo": "deep-sea-jelly"
     },
     {
       "name": "Ocean conservation",
       "blurb": "Pollution, acidification, overfishing and what works against them.",
       "book": "marine-conservation",
-      "hub": "/conservation/"
+      "hub": "/conservation/", "photo": "kemps-ridley-sea-turtle"
     },
     {
       "name": "Coral reefs",

@@ -13,13 +13,17 @@ faq:
   - ["Which fish has the biggest teeth?", "For its size, the fangtooth: it has the greatest teeth-to-body-size ratio of any fish in the ocean."]
 permalink: /deep-sea/deep-sea-fish/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Deep sea fish</nav>
   <p class="eyebrow eyebrow--dark">The deep sea</p>
   <h1>Deep sea fish</h1>
   <p class="lead">Deep sea fish live below the reach of sunlight, where food is scarce and the only light comes from animals. Many are small, dark and armed with oversized jaws, light-up lures or upward-pointing eyes, and some of them, like lanternfish and bristlemouths, are among the most numerous animals on Earth.</p>
+  </div>
+  {{ headPhoto("goosefish", photos["goosefish"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">

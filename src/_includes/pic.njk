@@ -1,0 +1,22 @@
+{# Photo helpers. Every photo lives in src/img/animals/ as {slug}-240/600/800/1200, with its alt text, credit and focal point (`pos`) in src/_data/photos.json.
+   `eager` is for the one photo at the top of a page; `decorative` drops the alt text where the link already names the animal;
+   `wide` also offers the {slug}-2400.webp file, for a full-width photo that has one (make it with scripts/add-photo.py --wide). #}
+{% macro pic(slug, ph, sizes, eager, decorative, wide) %}<picture>
+  <source type="image/webp" srcset="/img/animals/{{ slug }}-600.webp 600w, /img/animals/{{ slug }}-800.webp 800w, /img/animals/{{ slug }}-1200.webp 1200w{% if wide %}, /img/animals/{{ slug }}-2400.webp 2400w{% endif %}" sizes="{{ sizes }}">
+  <img src="/img/animals/{{ slug }}-1200.jpg" srcset="/img/animals/{{ slug }}-600.jpg 600w, /img/animals/{{ slug }}-1200.jpg 1200w" sizes="{{ sizes }}" width="1200" height="800" alt="{% if not decorative %}{{ ph.alt }}{% endif %}" style="object-position: {{ ph.pos or '50% 50%' }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+</picture>{% endmacro %}
+
+{% macro thumb(slug, ph) %}<img class="thumb" src="/img/animals/{{ slug }}-240.webp" width="240" height="160" alt="" style="object-position: {{ ph.pos or '50% 50%' }}" loading="lazy" decoding="async">{% endmacro %}
+
+{% macro credit(ph) %}<span class="photo-credit">Photo: <a href="{{ ph.page }}">{{ ph.credit }}</a>, {% if ph.license == "CC BY 4.0" %}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% elif ph.license == "CC BY 3.0" %}<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>{% elif ph.license == "CC BY 2.0" %}<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>{% elif ph.license == "CC0" %}<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>{% else %}public domain{% endif %}{% if ph.cropped %}, cropped{% endif %}.</span>{% endmacro %}
+
+{# A photo inside the text of a page, with its caption and credit below. #}
+{% macro figPhoto(slug, ph) %}<figure class="inline-photo">
+    {{ pic(slug, ph, "(min-width: 900px) 720px, 100vw") }}
+    <figcaption>{{ ph.caption }} {{ credit(ph) }}</figcaption>
+  </figure>{% endmacro %}
+
+{% macro headPhoto(slug, ph) %}<figure class="head-photo">
+    {{ pic(slug, ph, "(min-width: 900px) 58vw, 100vw", true) }}
+    <figcaption>{{ ph.caption }} {{ credit(ph) }}</figcaption>
+  </figure>{% endmacro %}

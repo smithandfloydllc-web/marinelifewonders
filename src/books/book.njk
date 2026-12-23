@@ -13,6 +13,7 @@ eleventyComputed:
   metaTitle: "{{ book.title | safe }}: {{ book.subtitle | safe }} | {{ site.name | safe }}"
   description: "{{ book.summary | safe }} A book by {{ site.author | safe }}{% if book.series %} in the {{ site.series | safe }} series{% endif %}, in paperback and Kindle."
 ---
+{% from "pic.njk" import figPhoto %}
 {% set b = book %}
 <article class="wrap book-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/books/">Books</a> › {{ b.title }}</nav>
@@ -42,6 +43,10 @@ eleventyComputed:
       <ul>{% for i in b.inside %}<li>{{ i }}</li>{% endfor %}</ul>
       {% if b.chapters %}<p>{{ b.chapters }} chapters.</p>{% endif %}
     </section>
+    {% if b.slug == "plankton" %}<section class="book-photos">
+      {{ figPhoto("zooplankton", photos["zooplankton"]) }}
+      {{ figPhoto("diatoms", photos["diatoms"]) }}
+    </section>{% endif %}
     <section>
       <h2>Formats</h2>
       <table class="formats">

@@ -13,13 +13,17 @@ faq:
   - ["Does anything live at the bottom of the Challenger Deep?", "Yes. Single-celled foraminifera are abundant in its sediment, and scavenging amphipods have been collected from more than 10,000 meters down in the trench."]
 permalink: /deep-sea/challenger-deep/
 ---
+{% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 <article class="wrap">
-  <header class="page-head">
+  <header class="page-head page-head--photo">
+  <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Challenger Deep</nav>
   <p class="eyebrow eyebrow--dark">The deepest place on Earth</p>
   <h1>Challenger Deep: the deepest part of the ocean</h1>
   <p class="lead">The Challenger Deep is the deepest known point in the ocean. It lies at the southern end of the Mariana Trench in the western Pacific, east of the Philippines, and NOAA gives its depth as about 10,935 meters (35,876 feet), nearly 7 miles down (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>).</p>
+  </div>
+  {{ headPhoto("trieste-1960", photos["trieste-1960"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">

@@ -4,83 +4,240 @@
   "caption": "Two orcas off Unimak Island in Alaska's eastern Aleutian Islands.",
   "credit": "Robert Pittman / NOAA",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg",
+  "pos": "35% 45%"
  },
  "blue-whale": {
   "alt": "A blue whale seen from the air at the sea surface, with its blow drifting behind it",
   "caption": "A blue whale at the surface, seen from the air.",
   "credit": "NOAA Photo Library",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg",
+  "pos": "45% 50%"
  },
  "humpback-whale": {
   "alt": "A humpback whale leaping out of the water in front of a forested coast",
   "caption": "A humpback whale breaching in Kenai Fjords National Park, Alaska.",
   "credit": "Kaitlin Thoresen / National Park Service",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_-_Flickr_-_Kenai_Fjords_National_Park.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_-_Flickr_-_Kenai_Fjords_National_Park.jpg",
+  "pos": "45% 85%"
  },
  "sperm-whale": {
   "alt": "A sperm whale seen from the air, lying at the sea surface",
   "caption": "A sperm whale at the surface, seen from the air.",
   "credit": "Tim Cole / NOAA Fisheries",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Sperm_whale_Tim_Cole_NMFS_crop.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Sperm_whale_Tim_Cole_NMFS_crop.jpg",
+  "pos": "60% 45%"
  },
  "manatee": {
   "alt": "A manatee underwater with a calf tucked under her flipper",
   "caption": "A West Indian manatee and her calf.",
   "credit": "Galen Rathbun / US Fish and Wildlife Service",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD.jpg",
+  "pos": "80% 45%"
  },
  "green-sea-turtle": {
   "alt": "A green sea turtle swimming over a coral reef, seen from behind",
   "caption": "A green sea turtle swimming over a reef.",
   "credit": "David Vogel / US Fish and Wildlife Service",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Green-sea-turtle.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Green-sea-turtle.jpg",
+  "pos": "60% 45%"
  },
  "loggerhead-sea-turtle": {
   "alt": "A loggerhead sea turtle swimming toward the camera in open blue water",
   "caption": "A loggerhead in Flower Garden Banks National Marine Sanctuary, Gulf of Mexico.",
   "credit": "G.P. Schmahl / NOAA",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:FGBNMS_-_Loggerhead_(33934273156).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:FGBNMS_-_Loggerhead_(33934273156).jpg",
+  "pos": "50% 55%"
  },
  "leatherback-sea-turtle": {
   "alt": "A leatherback sea turtle on a sandy beach, showing the ridges along its dark shell",
   "caption": "A leatherback at Sandy Point National Wildlife Refuge, US Virgin Islands.",
   "credit": "Claudia Lombard / US Fish and Wildlife Service",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Leatherback_sea_turtle_Tinglar,_USVI_(5839996547).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Leatherback_sea_turtle_Tinglar,_USVI_(5839996547).jpg",
+  "pos": "35% 60%"
  },
  "hawksbill-sea-turtle": {
   "alt": "A hawksbill sea turtle swimming past a reef, showing its patterned shell and narrow beak",
   "caption": "A hawksbill in Flower Garden Banks National Marine Sanctuary, Gulf of Mexico.",
   "credit": "G.P. Schmahl / NOAA",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:FGBNMS_-_Hawksbill_Turtle_(27618418831).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:FGBNMS_-_Hawksbill_Turtle_(27618418831).jpg",
+  "pos": "42% 45%"
  },
  "kemps-ridley-sea-turtle": {
   "alt": "A Kemp's ridley sea turtle on a sandy beach in daylight",
   "caption": "A Kemp's ridley nesting in daylight at Padre Island National Seashore, Texas.",
   "credit": "National Park Service",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Kemp%27s_Ridley_sea_turtle_nesting.JPG"
+  "page": "https://commons.wikimedia.org/wiki/File:Kemp%27s_Ridley_sea_turtle_nesting.JPG",
+  "pos": "65% 60%"
  },
  "olive-ridley-sea-turtle": {
   "alt": "An olive ridley sea turtle swimming in a pool with a small tracking tag on its shell",
   "caption": "A rescued olive ridley in a rehabilitation pool, fitted with a tracking tag ahead of its release in 2017.",
   "credit": "Joanna Gilkeson / US Fish and Wildlife Service",
   "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Tucker_gets_back_in_the_water_after_getting_his_GPS_tag._(36320635684).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Tucker_gets_back_in_the_water_after_getting_his_GPS_tag._(36320635684).jpg",
+  "pos": "55% 50%"
  },
  "flatback-sea-turtle": {
   "alt": "A flatback sea turtle on a beach at dusk, with its track in the sand behind it",
   "caption": "A flatback on a beach in Australia, leaving its track in the sand.",
   "credit": "Hugo Innes",
   "license": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Natator_depressus_in_Australia_338715379.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Natator_depressus_in_Australia_338715379.jpg",
+  "pos": "50% 65%",
+  "cropped": true
+ },
+ "coral-reef": {
+  "alt": "A shallow coral reef crowded with table corals, with butterflyfish and surgeonfish swimming over it",
+  "caption": "The coral reef around Palmyra Atoll National Wildlife Refuge in the central Pacific.",
+  "credit": "Andrew S. Wright / US Fish and Wildlife Service",
+  "license": "Public domain",
+  "page": "https://www.fws.gov/media/6jpg-0",
+  "pos": "75% 60%"
+ },
+ "deep-sea-jelly": {
+  "alt": "A deep-sea jelly with a purple bell and long pale tentacles in dark water",
+  "caption": "A jelly seen in midwater off the southeastern United States during the Windows to the Deep 2019 expedition.",
+  "credit": "NOAA Ocean Exploration",
+  "license": "Public domain",
+  "page": "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-ex1903-dailyupdates-june29-media-jelly-2/",
+  "pos": "50% 60%"
+ },
+ "beluga-whale": {
+  "alt": "A white beluga whale swimming underwater in an aquarium tank",
+  "caption": "A beluga in captivity at the Vancouver Aquarium.",
+  "credit": "iwona_kellie",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Delphinapterus_leucas_16.jpg",
+  "pos": "40% 45%"
+ },
+ "bottlenose-dolphin": {
+  "alt": "A bottlenose dolphin breaking the surface, showing its beak and curved dorsal fin",
+  "caption": "A bottlenose dolphin.",
+  "credit": "Wayne Hoggard / NOAA",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Tursiops.jpg",
+  "pos": "60% 45%"
+ },
+ "harbor-porpoise": {
+  "alt": "The small triangular dorsal fin and back of a harbor porpoise at the surface of calm water",
+  "caption": "A harbor porpoise of the eastern Pacific subspecies.",
+  "credit": "Ben Phalan",
+  "license": "CC BY 4.0",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Phocoena_phocoena_ssp._vomerina.jpg",
+  "pos": "65% 65%"
+ },
+ "harbor-seal": {
+  "alt": "A spotted harbor seal swimming underwater, looking toward the camera",
+  "caption": "A harbor seal in Monterey Bay National Marine Sanctuary.",
+  "credit": "Chad King / NOAA",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:MBNMS_-_harbor_seal_(27225662993).jpg",
+  "pos": "65% 40%"
+ },
+ "california-sea-lion": {
+  "alt": "California sea lions swimming underwater among kelp, one upright in the foreground",
+  "caption": "California sea lions in the kelp forest off San Miguel Island, Channel Islands National Marine Sanctuary.",
+  "credit": "Claire Fackler / NOAA",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:California_sea_lions_in_the_kelp_forest_off_San_Miguel_Island.jpg",
+  "pos": "55% 35%"
+ },
+ "dugong": {
+  "alt": "The head and front flipper of a dugong underwater, showing its broad, down-turned snout",
+  "caption": "A dugong in Egypt.",
+  "credit": "Jean-Paul Boerekamps",
+  "license": "CC0",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Dugong_dugon_in_Egypt_168378319.jpg",
+  "pos": "60% 45%"
+ },
+ "goosefish": {
+  "alt": "A flat, wide-mouthed goosefish resting on the seafloor, facing the camera, with fleshy fringes around its body",
+  "caption": "A goosefish (Lophiodes beroe), a type of anglerfish, seen at about 640 meters (2,100 feet) in the Gulf of Mexico in 2018.",
+  "credit": "NOAA Okeanos Explorer",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Lophiodes-hires.jpg",
+  "pos": "45% 50%"
+ },
+ "tubeworms": {
+  "alt": "A cluster of white tube worms with red plumes on dark rock, with pale anemones among them",
+  "caption": "Riftia pachyptila tube worms with anemones and mussels, seen on the 2011 NOAA Galápagos Rift Expedition.",
+  "credit": "NOAA Okeanos Explorer Program",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Riftia_tube_worm_colony_Galapagos_2011.jpg",
+  "pos": "50% 50%"
+ },
+ "derelict-nets": {
+  "alt": "A tangle of green and blue fishing nets on a white sand beach, with people working at more nets in the distance",
+  "caption": "Marine debris team members removing derelict fishing nets from a shoreline in Hawaii.",
+  "credit": "NOAA Coral Reef Ecosystem Program",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Derelict_Nets_on_a_Beach_(32826495250).jpg",
+  "pos": "35% 65%"
+ },
+ "purse-seine": {
+  "alt": "A purse seine net drawn up beside a fishing boat, packed with thousands of silver fish",
+  "caption": "About 400 tons of Chilean jack mackerel caught by a Chilean purse seiner off Peru.",
+  "credit": "C. Ortiz Rojas / NOAA",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Chilean_purse_seine.jpg",
+  "pos": "50% 50%"
+ },
+ "zooplankton": {
+  "alt": "Several small, translucent shrimp-like animals and larvae against a black background",
+  "caption": "A zooplankton sample.",
+  "credit": "Matt Wilson and Jay Clark / NOAA",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Zooplankton.jpg",
+  "pos": "55% 50%"
+ },
+ "diatoms": {
+  "alt": "Glassy diatoms of many shapes, long, round and ribbed, seen through a microscope",
+  "caption": "Diatoms that were living between crystals of sea ice in McMurdo Sound, Antarctica, seen through a microscope.",
+  "credit": "Gordon T. Taylor, Stony Brook University / NOAA",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg",
+  "pos": "50% 50%"
+ },
+ "vaquita": {
+  "alt": "The dark back and tall triangular dorsal fin of a vaquita at the surface of calm, pale blue water",
+  "caption": "A vaquita, photographed under permit from Mexico’s environment ministry.",
+  "credit": "Paula Olson / NOAA",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Vaquita4_Olson_NOAA.jpg",
+  "pos": "60% 55%"
+ },
+ "hawaiian-monk-seal": {
+  "alt": "A young Hawaiian monk seal underwater in clear shallows, facing the camera",
+  "caption": "A young Hawaiian monk seal at Pearl and Hermes Reef in the Northwestern Hawaiian Islands.",
+  "credit": "NOAA/PIFSC/HMSRP",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anim2600_(34712516246).jpg",
+  "pos": "50% 35%"
+ },
+ "trieste-1960": {
+  "alt": "A black and white photo of the bathyscaphe Trieste low in a rough sea, with a navy ship behind it",
+  "caption": "The US Navy bathyscaphe Trieste just before its record dive to the bottom of the Mariana Trench on January 23, 1960, with the destroyer escort USS Lewis behind.",
+  "credit": "US Navy, photo NH 96797",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Bathyscaphe_Trieste_with_USS_Lewis_(DE-535)_over_the_Marianas_Trench,_23_January_1960_(NH_96797).jpg",
+  "pos": "60% 55%"
  }
 }
