@@ -19,7 +19,7 @@ eleventyComputed:
   <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › {{ sp.name }}</nav>
   <p class="eyebrow">{{ sp.group }}</p>
-  <h1>{{ sp.name }}{% if sp.alt %} ({{ sp.alt | title }}){% endif %}</h1>
+  <h1>{{ sp.name }}{% if sp.alt %} <span class="nowrap">({{ sp.alt | title }})</span>{% endif %}</h1>
   <p class="lead">{{ sp.lead }}</p>
   </div>
   {% if photos[sp.slug] %}{{ headPhoto(sp.slug, photos[sp.slug]) }}{% endif %}
