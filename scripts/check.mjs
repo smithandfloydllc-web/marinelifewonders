@@ -31,6 +31,13 @@ let taggedLinks = 0;
 const taggedPages = new Set();
 
 const errors = [];
+// A real calendar day, written YYYY-MM-DD.
+const validDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`)) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const urls = (sitemap.match(/<url>/g) || []).length;
+const lastmods = [...sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]);
+if (lastmods.length !== urls) errors.push(`/sitemap.xml: ${urls} pages but ${lastmods.length} lastmod dates`);
+for (const d of lastmods) if (!validDay(d)) errors.push(`/sitemap.xml: lastmod is not a valid date (${d})`);
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8');
   const rel = f.slice(root.length);
@@ -39,6 +46,9 @@ for (const f of files) {
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${rel}: missing <title>`);
   if (!/<meta name="description" content="[^"]+">/.test(html)) errors.push(`${rel}: missing meta description`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    for (const d of m[1].matchAll(/"dateModified":\s*"([^"]*)"/g)) {
+      if (!/^\d{4}-\d{2}-\d{2}T00:00:00\+00:00$/.test(d[1]) || !validDay(d[1].slice(0, 10))) errors.push(`${rel}: dateModified is not a valid date (${d[1]})`);
+    }
     try { JSON.parse(m[1]); } catch (e) { errors.push(`${rel}: JSON-LD does not parse (${e.message})`); }
     if (m[1].includes(TAG) || /amazon\.[a-z.]+\/[^"]*[?&]tag=/.test(m[1])) errors.push(`${rel}: structured data carries an Amazon Associates ID`);
   }
