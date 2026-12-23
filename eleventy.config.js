@@ -15,10 +15,12 @@ const glossaryMatchers = glossary
   .map(({ g, m }) => ({ g, re: new RegExp(`\\b(${m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'i') }));
 const GLOSSARY_SECTIONS = ['/marine-mammals/', '/sea-turtles/', '/deep-sea/', '/marine-biology/', '/compare/', '/ocean-zones/'];
 const GLOSSARY_MAX_LINKS = 6;
+const photos = JSON.parse(fs.readFileSync(new URL('./src/_data/photos.json', import.meta.url), 'utf8'));
+const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
 export default function (eleventyConfig) {
-  eleventyConfig.addPassthroughCopy({ 'src/og.png': 'og.png' });
+  eleventyConfig.addPassthroughCopy({ 'src/og.jpg': 'og.jpg' });
   eleventyConfig.addPassthroughCopy({ 'src/_headers': '_headers' });
   // The stylesheet is published as /css/style.<hash of its contents>.css, so its address changes
   // only when the CSS does and it can be cached for a year (see src/_headers).
@@ -60,6 +62,31 @@ export default function (eleventyConfig) {
   });
 
   // BreadcrumbList JSON-LD, read from the visible breadcrumb so the two can never disagree.
+  // Sharing image: a page with a photo header shares that photo (src/img/og/, made by
+  // scripts/make-og.py) in og:image, twitter:image and its JSON-LD. Other pages keep /og.jpg.
+  eleventyConfig.addTransform('shareImage', function (content) {
+    if (!(this.page.outputPath || '').endsWith('.html')) return content;
+    const slugsIn = (html) => [...html.matchAll(/\/img\/animals\/([a-z0-9-]+)-1200\.jpg"/g)].map((m) => m[1]);
+    const duo = content.match(/<div class="duo">[\s\S]*?<\/div>/);
+    const head = content.match(/<figure class="head-photo">[\s\S]*?<\/figure>/);
+    let name, alt;
+    if (duo) {
+      const [a, b] = slugsIn(duo[0]);
+      name = `${a}--${b}`;
+      alt = `Left: ${photos[a].alt}. Right: ${photos[b].alt}.`;
+    } else if (head) {
+      [name] = slugsIn(head[0]);
+      alt = photos[name].alt;
+    }
+    if (!name) return content;
+    if (!fs.existsSync(new URL(`./src/img/og/${name}.jpg`, import.meta.url))) {
+      throw new Error(`No sharing image for ${name} (${this.page.url}). Run: python scripts/make-og.py`);
+    }
+    return content
+      .replaceAll(`${siteData.url}/og.jpg`, `${siteData.url}/img/og/${name}.jpg`)
+      .replace(/(<meta property="og:image:alt" content=")[^"]*(">)/, (m, a, b) => a + attr(alt) + b);
+  });
+
   eleventyConfig.addTransform('breadcrumbs', function (content) {
     if (!(this.page.outputPath || '').endsWith('.html')) return content;
     const m = content.match(/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/);
@@ -189,7 +216,7 @@ export default function (eleventyConfig) {
       name: data.title, description: data.description,
       isPartOf: { '@id': website['@id'] }, inLanguage: 'en-US',
       dateModified: `${site.updated}T00:00:00+00:00`,
-      primaryImageOfPage: { '@type': 'ImageObject', url: `${site.url}/og.png`, width: 1200, height: 630 },
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${site.url}/og.jpg`, width: 1200, height: 630 },
     };
     const graph = [webpage, website, org];
     if (data.kind === 'home') {
@@ -207,7 +234,7 @@ export default function (eleventyConfig) {
       const s = data.species;
       webpage['@type'] = 'Article';
       webpage.headline = data.title;
-      webpage.image = `${site.url}/og.png`;
+      webpage.image = `${site.url}/og.jpg`;
       webpage.author = { '@id': author['@id'] };
       webpage.publisher = { '@id': org['@id'] };
       webpage.about = { '@type': 'Thing', name: s.name, alternateName: s.sci, sameAs: s.wiki };
@@ -220,7 +247,7 @@ export default function (eleventyConfig) {
     if (data.kind === 'article') {
       webpage['@type'] = 'Article';
       webpage.headline = data.title;
-      webpage.image = `${site.url}/og.png`;
+      webpage.image = `${site.url}/og.jpg`;
       webpage.author = { '@id': author['@id'] };
       webpage.publisher = { '@id': org['@id'] };
       if (data.aboutWiki) webpage.about = { '@type': 'Thing', name: data.aboutName, sameAs: data.aboutWiki };
