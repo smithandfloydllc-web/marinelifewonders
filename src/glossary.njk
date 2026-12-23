@@ -33,6 +33,7 @@ permalink: /glossary/
 
   <h2>About these definitions</h2>
   <p>Every term here is used in at least one of our guides, and each definition was checked against the source linked beside it, mainly NOAA, the IUCN and the Woods Hole Oceanographic Institution. The definitions are written in plain English, so they are simpler than the technical ones. If one is unclear or wrong, see our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+  {% include "go-deeper-mb.njk" %}
   <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
 </div>
 <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "DefinedTermSet", "@id": site.url + "/glossary/#terms", "name": "Marine life glossary", "url": site.url + "/glossary/" } | dump | safe }}</script>

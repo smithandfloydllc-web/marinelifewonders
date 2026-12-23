@@ -46,6 +46,7 @@ eleventyComputed:
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
         <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} {{ cmp.deeper or "covers whales, dolphins, seals, manatees and more, and how each adapted to life in the sea." }}</p>
+        {% include "start-with-mb.njk" %}
       </aside>
       {% endif %}
       {% endfor %}
