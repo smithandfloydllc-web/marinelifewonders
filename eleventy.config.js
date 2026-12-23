@@ -28,6 +28,13 @@ export default function (eleventyConfig) {
   const cssFile = `style.${cssHash}.css`;
   eleventyConfig.addGlobalData('cssFile', cssFile);
   eleventyConfig.addPassthroughCopy({ 'src/css/style.css': `css/${cssFile}` });
+  // A front-matter date without quotes arrives as a Date; a quoted one as a string. Either way: YYYY-MM-DD in UTC.
+  const isoDay = (v) => {
+    const dt = v instanceof Date ? v : new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? `${v}T00:00:00Z` : v);
+    if (Number.isNaN(dt.getTime())) throw new Error(`Not a valid date: ${v}`);
+    return dt.toISOString().slice(0, 10);
+  };
+  eleventyConfig.addFilter('isoDay', isoDay);
   eleventyConfig.addFilter('longDate', (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }));
 
   // Glossary links: the first mention of a glossary term in a guide's body text links to its
@@ -218,7 +225,7 @@ export default function (eleventyConfig) {
       '@type': data.pageType || 'WebPage', '@id': `${url}#webpage`, url,
       name: data.title, description: data.description,
       isPartOf: { '@id': website['@id'] }, inLanguage: 'en-US',
-      dateModified: `${site.updated}T00:00:00+00:00`,
+      dateModified: `${isoDay(data.modified || site.modified)}T00:00:00+00:00`,
       primaryImageOfPage: { '@type': 'ImageObject', url: `${site.url}/og.jpg`, width: 1200, height: 630 },
     };
     const graph = [webpage, website, org];
