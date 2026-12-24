@@ -834,6 +834,13 @@ a.term:hover { color: var(--sea); }
 .fin-art .f-wave { fill: none; stroke: #fff; stroke-opacity: .6; stroke-width: 2; }
 .fin-art .f-bar { fill: none; stroke: var(--abyss); stroke-width: 3; }
 .fin-art .f-text { font: 600 24px var(--sans); fill: var(--abyss); }
+.fin-strip { display: flex; align-items: flex-start; margin: 1.2rem 0 .4rem; background: #fff; border: 2px solid var(--deep); border-radius: var(--radius); overflow: hidden; }
+.fin-strip a { flex: 1 1 0; min-width: 0; display: block; color: var(--abyss); text-align: center; text-decoration: none; font-size: .82rem; font-weight: 700; line-height: 1.2; }
+.fin-strip a span { display: block; padding: .45rem .1rem .55rem; text-decoration: underline; text-underline-offset: .15em; }
+.fin-strip a:hover span, .fin-strip a:focus-visible span { color: var(--sea); }
+.fin-strip a:focus-visible { outline: 3px solid var(--sea); outline-offset: -3px; }
+.fin-strip .f-bar { stroke-width: 7; }
+.fin-key { font-size: .95rem; margin: 0 0 1rem; }
 .fin-card h3 { font-size: 1.2rem; margin: 0; }
 .fin-length { margin: .15rem 0 0; font-weight: 600; }
 .fin-card dl { margin: 0; }
@@ -842,6 +849,11 @@ a.term:hover { color: var(--sea); }
 .fin-card dd { margin: 0; }
 .fin-tell dd { font-weight: 600; }
 .fin-note { color: var(--abyss); }
+/* The same drawings in the What could I see? tool */
+.seen-fins { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 240px)); gap: .6rem; align-items: start; margin: .8rem 0 .3rem; }
+.seen-fins figure { margin: 0; background: #fff; border: 2px solid var(--deep); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.seen-fins .fin-art { margin-top: auto; }
+.seen-fins figcaption { order: 2; padding: .5rem .7rem .6rem; font-size: .92rem; line-height: 1.35; color: var(--abyss); }
 .fin-art, .fin-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 @media (max-width: 760px) {
   .fin-guide { grid-template-columns: 1fr; }

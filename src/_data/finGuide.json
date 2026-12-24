@@ -1,5 +1,5 @@
 {
-  "about": "Words for the fin drawings in src/_includes/fin-art.njk. Each animal's key is also the name of its drawing. 'taxon' is the iNaturalist id used in seen.json and seenGuide.json, so the What could I see? tool can look a drawing up with byTaxon.",
+  "about": "Words for the fin drawings in src/_includes/fin-art.njk. Each animal's key is also the name of its drawing. 'taxon' is the iNaturalist id used in seen.json and seenGuide.json, so the What could I see? tool can look a drawing up with byTaxon. 'short' and 'strip' ([left edge, width] of the animal in its drawing) are for the one-line strip.",
   "byTaxon": {
     "41446": [
       "dalls-porpoise"
@@ -29,7 +29,12 @@
       "fin": "Straight and pointed, up to 6 ft (1.8 m).",
       "color": "Black, with a gray saddle behind the fin.",
       "giveaway": "A fin as tall as a person.",
-      "alt": "An adult male orca at the surface: a black back, a white patch by the eye, a gray saddle patch and a straight, pointed dorsal fin about 6 feet or 1.8 meters tall."
+      "alt": "An adult male orca at the surface: a black back, a white patch by the eye, a gray saddle patch and a straight, pointed dorsal fin about 6 feet or 1.8 meters tall.",
+      "short": "Male orca",
+      "strip": [
+        10,
+        410
+      ]
     },
     "orca-female": {
       "name": "Female or young orca",
@@ -38,7 +43,12 @@
       "fin": "Curved, under 3 ft (0.9 m).",
       "color": "Black, with a gray saddle behind the fin.",
       "giveaway": "The white patch by the eye.",
-      "alt": "A female or young orca at the surface: a black back, a white patch by the eye, a gray saddle patch and a curved dorsal fin under 3 feet or 0.9 meters tall."
+      "alt": "A female or young orca at the surface: a black back, a white patch by the eye, a gray saddle patch and a curved dorsal fin under 3 feet or 0.9 meters tall.",
+      "short": "Female or young",
+      "strip": [
+        10,
+        370
+      ]
     },
     "rissos-dolphin": {
       "name": "Risso's dolphin",
@@ -47,7 +57,12 @@
       "fin": "Tall and sickle-shaped, in mid-back.",
       "color": "Slate gray to nearly white.",
       "giveaway": "Scratches all over. Blunt head, no beak.",
-      "alt": "A Risso's dolphin at the surface: a pale gray back covered in white scratches, a blunt rounded head and a tall, sickle-shaped dorsal fin."
+      "alt": "A Risso's dolphin at the surface: a pale gray back covered in white scratches, a blunt rounded head and a tall, sickle-shaped dorsal fin.",
+      "short": "Risso's",
+      "strip": [
+        15,
+        225
+      ]
     },
     "dalls-porpoise": {
       "name": "Dall's porpoise",
@@ -56,7 +71,12 @@
       "fin": "A small triangle with white trim, often leaning forward.",
       "color": "Black, with a white patch on each side.",
       "giveaway": "A fan of spray at speed. No eye patch, no saddle.",
-      "alt": "A Dall's porpoise at the surface: a small black back with a white patch on the side, a small triangular dorsal fin with a white top, and a fan of spray thrown up in front."
+      "alt": "A Dall's porpoise at the surface: a small black back with a white patch on the side, a small triangular dorsal fin with a white top, and a fan of spray thrown up in front.",
+      "short": "Dall's",
+      "strip": [
+        5,
+        205
+      ]
     },
     "false-killer-whale": {
       "name": "False killer whale",
@@ -64,7 +84,12 @@
       "fin": "Curves backward, in mid-back.",
       "color": "Dark gray to black all over.",
       "giveaway": "No eye patch and no saddle.",
-      "alt": "A false killer whale at the surface: a long, slender, all-dark back with a small rounded head and a dorsal fin that curves backward."
+      "alt": "A false killer whale at the surface: a long, slender, all-dark back with a small rounded head and a dorsal fin that curves backward.",
+      "short": "False killer whale",
+      "strip": [
+        20,
+        290
+      ]
     }
   },
   "pairs": {

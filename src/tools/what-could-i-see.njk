@@ -13,6 +13,7 @@ modified: 2026-12-24
    The counts come from src/_data/seen.json, which scripts/fetch-seen.mjs writes. The notes on each animal are in src/_data/seenGuide.json. #}
 {%- from "pic.njk" import pic, credit -%}
 {%- from "seen-chart.njk" import chart -%}
+{%- from "fin-art.njk" import finArt -%}
 {%- set sp = seenPage -%}
 <div class="wrap">
   <header class="page-head">
@@ -54,6 +55,11 @@ modified: 2026-12-24
             <details class="seen-more" open>
               <summary>How to recognize it</summary>
               <p><strong>What you would see:</strong> {{ s.see | safe }}</p>
+{% set fins = finGuide.byTaxon[s.taxonId] %}{% if fins %}
+              <div class="seen-fins">
+                {% for k in fins %}{% set fa = finGuide.animals[k] %}<figure>{{ finArt(k, c.id + "-" + k, fa.alt) }}<figcaption><strong>{{ fa.name }}.</strong> {{ fa.fin }} {{ fa.giveaway }}</figcaption></figure>{% endfor %}
+              </div>
+              <p class="source-note">Above the water{% if fins | length > 1 %}, to the same scale{% endif %}. Drawing: Marine Life Wonders. {% if s.url %}<a href="{{ s.url }}#identify">Compare it with its lookalikes</a>.{% else %}<a href="/marine-mammals/orca/#identify">Compare it with an orca</a>.{% endif %}</p>{% endif %}
               <p><strong>Confused with:</strong> {{ s.mix | safe }}</p>
               {% if s.sound %}<figure class="seen-sound">
                 <figcaption><strong>Hear it:</strong> {{ s.sound.what }}</figcaption>

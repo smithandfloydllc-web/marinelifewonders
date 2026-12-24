@@ -6,7 +6,7 @@
 {% from "seen-chart.njk" import chart %}
 {% from "displays.njk" import types, dayFood, hunts, depth, life, populations, figureRow, bars, threats %}
 {% from "orca-art.njk" import orca, person %}
-{% from "fin-art.njk" import finLineup, finPair %}
+{% from "fin-art.njk" import finStrip, finLineup, finPair %}
 {% set pageReviewed = sp.reviewed or site.updated %}
 {% set seenOrca = seenPage.byAnimal["41521"] %}
 {% set d = animalDisplays[sp.slug] %}
@@ -88,6 +88,8 @@
 
 <h2 id="identify">How to tell what you saw</h2>
 <p>Start with the fin. Each drawing shows what you see above the water as the animal surfaces: an orca, and three animals that can be taken for one.</p>
+{{ finStrip(finGuide.lineups.orca, finGuide.animals) }}
+<p class="fin-note fin-key">All five to one scale. The short bar is 3.3 ft (1 m). Choose an animal to jump to its card.</p>
 {{ finLineup(finGuide.lineups.orca, finGuide.animals) }}
 <p class="fin-note">A shorter, curved fin could be a female or a young male, so those two cannot be told apart at a glance. Dall's porpoises are often taken for baby orcas, and from far off, NOAA says, Risso's dolphins and false killer whales can pass for female or young orcas.</p>
 <p class="fin-note">All five are drawn to the same scale. The orca fins follow NOAA's heights. The other three are sized from adult length, and their fin heights are our estimate from NOAA's descriptions. Drawings: Marine Life Wonders.</p>

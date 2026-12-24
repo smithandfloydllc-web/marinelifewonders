@@ -60,7 +60,7 @@ An animal with a `glance` entry shows that band under its photo in place of the 
 | The words for each drawing, with its iNaturalist taxon id | `src/_data/finGuide.json` |
 | Styles | the "Fin guide" block in `src/css/style.css` |
 
-The "What could I see?" tool can use the same drawings: `finGuide.byTaxon[id]` gives the drawing keys for a taxon id from `seen.json`, and `{{ finArt(key, "a-unique-id", finGuide.animals[key].alt) }}` draws one. Every surfacing drawing is 440 units wide at 100 units to the meter, so drawings shown at the same width are to the same scale. Orca fin heights are NOAA's. For the other animals no source gave a fin height, so they are sized from adult length and the fin is an estimate from NOAA's descriptions; the page says so.
+A strip above the cards shows all five on one water line, and each animal in it links to its card. The "What could I see?" tool shows the same drawings for the orca, Risso's dolphin and Dall's porpoise: `finGuide.byTaxon[id]` gives the drawing keys for a taxon id from `seen.json`, and `{{ finArt(key, "a-unique-id", finGuide.animals[key].alt) }}` draws one. Every surfacing drawing is 440 units wide at 100 units to the meter, so drawings shown at the same width are to the same scale. Orca fin heights are NOAA's. For the other animals no source gave a fin height, so they are sized from adult length and the fin is an estimate from NOAA's descriptions; the page says so.
 
 ## Commands
 

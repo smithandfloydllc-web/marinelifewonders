@@ -3,6 +3,7 @@
 
     Use on any page:
       {% from "fin-art.njk" import finArt, finLineup, finPair %}
+      {{ finStrip(finGuide.lineups.orca, finGuide.animals) }}       all five on one water line, each a link to its card
       {{ finLineup(finGuide.lineups.orca, finGuide.animals) }}      five cards, all to one scale
       {{ finPair(finGuide.pairs["resident-biggs"]) }}               two drawings next to each other
       {{ finArt("rissos-dolphin", "page-unique-id", alt) }}          one drawing alone
@@ -21,11 +22,13 @@
 <path class="f-bar" d="M{{ x }},{{ y }} h100 M{{ x }},{{ y - 7 }} v14 M{{ x + 100 }},{{ y - 7 }} v14"/><text class="f-text" x="{{ x + 50 }}" y="{{ y - 14 }}" text-anchor="middle">3.3 ft (1 m)</text>
 {%- endmacro %}
 
-{% macro finArt(key, uid, alt) %}
+{#- o (optional): vb = another viewBox, to crop the drawing; hidden = decorative, no label; noBar = leave out the scale bar; bar = [x, y] for a bar with no text. -#}
+{% macro finArt(key, uid, alt, o) %}
 {%- set u = uid or key -%}
+{%- set o = o or {} -%}
 {%- if key == "orca-male" -%}
 {%- set body = "M30,8 C36,-14 62,-34 100,-42 C140,-50 190,-50 240,-44 C300,-36 350,-20 400,8 Z" -%}
-<svg class="fin-art" viewBox="0 -262 440 296" role="img" aria-label="{{ alt }}">
+<svg class="fin-art" viewBox="{{ o.vb or "0 -262 440 296" }}" {% if o.hidden %}aria-hidden="true" focusable="false"{% else %}role="img" aria-label="{{ alt }}"{% endif %}>
   <clipPath id="fin-clip-{{ u }}"><path d="{{ body }}"/></clipPath>
   <path class="f-body" d="M148,-46 C162,-100 178,-170 186,-222 C187,-230 195,-230 196,-222 C204,-160 224,-95 246,-42 Z"/>
   <path class="f-body" d="{{ body }}"/>
@@ -33,12 +36,12 @@
     <path class="f-saddle" d="M222,-52 C250,-48 290,-40 326,-26 C300,-19 262,-21 236,-29 C228,-35 223,-42 222,-52 Z"/>
     <ellipse class="f-white" cx="76" cy="-15" rx="21" ry="7" transform="rotate(-14 76 -15)"/>
   </g>
-  {{ bar(318, -212) }}
+  {% if not o.noBar %}{{ bar(318, -212) }}{% endif %}
   {{ water(440) }}
 </svg>
 {%- elif key == "orca-female" -%}
 {%- set body = "M30,8 C36,-12 58,-30 94,-38 C130,-44 175,-44 220,-39 C272,-32 318,-18 360,8 Z" -%}
-<svg class="fin-art" viewBox="0 -166 440 200" role="img" aria-label="{{ alt }}">
+<svg class="fin-art" viewBox="{{ o.vb or "0 -166 440 200" }}" {% if o.hidden %}aria-hidden="true" focusable="false"{% else %}role="img" aria-label="{{ alt }}"{% endif %}>
   <clipPath id="fin-clip-{{ u }}"><path d="{{ body }}"/></clipPath>
   <path class="f-body" d="M136,-41 C150,-70 168,-104 190,-122 C196,-126 201,-121 198,-114 C191,-94 193,-66 207,-39 Z"/>
   <path class="f-body" d="{{ body }}"/>
@@ -46,12 +49,12 @@
     <path class="f-saddle" d="M186,-46 C212,-42 248,-35 282,-22 C258,-16 225,-18 202,-26 C194,-31 188,-37 186,-46 Z"/>
     <ellipse class="f-white" cx="72" cy="-13" rx="19" ry="6.5" transform="rotate(-14 72 -13)"/>
   </g>
-  {{ bar(318, -116) }}
+  {% if not o.noBar %}{{ bar(318, -116) }}{% endif %}
   {{ water(440) }}
 </svg>
 {%- elif key == "rissos-dolphin" -%}
 {%- set body = "M40,8 C40,-14 50,-26 70,-27 C100,-29 130,-27 160,-20 C185,-14 203,-6 215,8 Z" -%}
-<svg class="fin-art" viewBox="0 -112 440 146" role="img" aria-label="{{ alt }}">
+<svg class="fin-art" viewBox="{{ o.vb or "0 -112 440 146" }}" {% if o.hidden %}aria-hidden="true" focusable="false"{% else %}role="img" aria-label="{{ alt }}"{% endif %}>
   <clipPath id="fin-clip-{{ u }}"><path d="{{ body }}"/></clipPath>
   <path class="f-pale" d="M110,-27 C120,-42 132,-58 146,-67 C150,-69 153,-66 151,-62 C146,-50 147,-38 155,-23 Z"/>
   <path class="f-pale" d="{{ body }}"/>
@@ -59,12 +62,12 @@
   <path class="f-pale-fill" d="{{ body }}"/>
   <path class="f-scratch" clip-path="url(#fin-clip-{{ u }})" d="M52,-14 l20,-7 M66,-5 l28,-9 M84,-23 l16,9 M104,-21 l24,5 M112,-7 l30,-7 M146,-17 l20,9 M170,-9 l22,4 M58,-22 l10,6 M128,-24 l14,10"/>
   <path class="f-scratch" d="M134,-50 l10,7 M140,-40 l-8,-7"/>
-  {{ bar(318, -62) }}
+  {% if o.bar %}<path class="f-bar" d="M{{ o.bar[0] }},{{ o.bar[1] }} h100 M{{ o.bar[0] }},{{ o.bar[1] - 9 }} v18 M{{ o.bar[0] + 100 }},{{ o.bar[1] - 9 }} v18"/>{% elif not o.noBar %}{{ bar(318, -62) }}{% endif %}
   {{ water(440) }}
 </svg>
 {%- elif key == "dalls-porpoise" -%}
 {%- set body = "M60,8 C64,-8 78,-17 98,-19 C120,-20 142,-16 158,-9 C166,-5 172,0 175,8 Z" -%}
-<svg class="fin-art" viewBox="0 -112 440 146" role="img" aria-label="{{ alt }}">
+<svg class="fin-art" viewBox="{{ o.vb or "0 -112 440 146" }}" {% if o.hidden %}aria-hidden="true" focusable="false"{% else %}role="img" aria-label="{{ alt }}"{% endif %}>
   <clipPath id="fin-clip-{{ u }}"><path d="{{ body }}"/></clipPath>
   <path class="f-spray" d="M66,-6 C54,-28 56,-50 70,-66 M76,-12 C70,-34 76,-56 94,-70 M88,-17 C88,-36 98,-54 118,-62 M58,-2 C44,-16 40,-34 46,-50"/>
   <path class="f-drop" d="M62,-76 v.1 M84,-80 v.1 M108,-74 v.1 M40,-60 v.1 M126,-66 v.1"/>
@@ -73,19 +76,19 @@
   <path class="f-body" d="{{ body }}"/>
   <path class="f-white" clip-path="url(#fin-clip-{{ u }})" d="M116,10 C120,-5 138,-9 156,-6 C164,-4 169,2 171,10 Z"/>
   <path class="f-edge" d="{{ body }}"/>
-  {{ bar(318, -62) }}
+  {% if o.bar %}<path class="f-bar" d="M{{ o.bar[0] }},{{ o.bar[1] }} h100 M{{ o.bar[0] }},{{ o.bar[1] - 9 }} v18 M{{ o.bar[0] + 100 }},{{ o.bar[1] - 9 }} v18"/>{% elif not o.noBar %}{{ bar(318, -62) }}{% endif %}
   {{ water(440) }}
 </svg>
 {%- elif key == "false-killer-whale" -%}
-<svg class="fin-art" viewBox="0 -112 440 146" role="img" aria-label="{{ alt }}">
+<svg class="fin-art" viewBox="{{ o.vb or "0 -112 440 146" }}" {% if o.hidden %}aria-hidden="true" focusable="false"{% else %}role="img" aria-label="{{ alt }}"{% endif %}>
   <path class="f-body" d="M148,-30 C158,-44 172,-60 188,-67 C192,-69 195,-65 193,-61 C188,-50 189,-38 199,-26 Z"/>
   <path class="f-body" d="M40,8 C44,-8 60,-20 86,-25 C120,-31 170,-31 210,-25 C245,-19 272,-8 290,8 Z"/>
-  {{ bar(318, -62) }}
+  {% if o.bar %}<path class="f-bar" d="M{{ o.bar[0] }},{{ o.bar[1] }} h100 M{{ o.bar[0] }},{{ o.bar[1] - 9 }} v18 M{{ o.bar[0] + 100 }},{{ o.bar[1] - 9 }} v18"/>{% elif not o.noBar %}{{ bar(318, -62) }}{% endif %}
   {{ water(440) }}
 </svg>
 {%- elif key == "saddle-resident" -%}
 {%- set body = "M8,8 C40,-36 120,-48 200,-44 C270,-40 320,-24 352,8 Z" -%}
-<svg class="fin-art" viewBox="0 -172 360 206" role="img" aria-label="{{ alt }}">
+<svg class="fin-art" viewBox="0 -172 360 206" {% if o.hidden %}aria-hidden="true" focusable="false"{% else %}role="img" aria-label="{{ alt }}"{% endif %}>
   <clipPath id="fin-clip-{{ u }}"><path d="{{ body }}"/></clipPath>
   <path class="f-body" d="M118,-46 C138,-86 158,-126 180,-146 C190,-156 206,-152 204,-138 C196,-108 197,-76 209,-44 Z"/>
   <path class="f-body" d="{{ body }}"/>
@@ -97,7 +100,7 @@
 </svg>
 {%- elif key == "saddle-biggs" -%}
 {%- set body = "M8,8 C40,-36 120,-48 200,-44 C270,-40 320,-24 352,8 Z" -%}
-<svg class="fin-art" viewBox="0 -172 360 206" role="img" aria-label="{{ alt }}">
+<svg class="fin-art" viewBox="0 -172 360 206" {% if o.hidden %}aria-hidden="true" focusable="false"{% else %}role="img" aria-label="{{ alt }}"{% endif %}>
   <clipPath id="fin-clip-{{ u }}"><path d="{{ body }}"/></clipPath>
   <path class="f-body" d="M100,-44 C128,-84 158,-128 181,-153 C184,-156 187,-154 187,-150 C187,-112 200,-76 218,-42 Z"/>
   <path class="f-body" d="{{ body }}"/>
@@ -109,11 +112,20 @@
 {%- endif -%}
 {% endmacro %}
 
+{#- One strip: every animal on a single water line, to scale. Each is a link to its card (finLineup gives the cards
+    the matching ids). a.strip is [left edge, width] of the animal in its drawing; the widths set each link's share
+    of the row, so the scale is the same all the way across and the strip always fits the screen. -#}
+{% macro finStrip(keys, animals, prefix) %}
+<nav class="fin-strip" aria-label="The animals to scale. Choose one to jump to its card">
+  {% for k in keys %}{% set a = animals[k] %}<a href="#{{ prefix or "fin" }}-{{ k }}" style="flex-grow:{{ a.strip[1] }}">{{ finArt(k, (prefix or "fin") + "-strip-" + k, "", { vb: a.strip[0] + " -262 " + a.strip[1] + " 296", hidden: true, noBar: not loop.last, bar: [a.strip[0] + a.strip[1] - 125, -180] if loop.last else false }) }}<span>{{ a.short }}</span></a>{% endfor %}
+</nav>
+{% endmacro %}
+
 {#- Cards, all to one scale. keys: a list of drawing keys. animals: finGuide.animals -#}
 {% macro finLineup(keys, animals, prefix) %}
 <ul class="fin-guide">
-  {% for k in keys %}{% set a = animals[k] %}<li class="fin-card">
-    <div class="fin-frame">{{ finArt(k, (prefix or "lineup") + "-" + k, a.alt) }}</div>
+  {% for k in keys %}{% set a = animals[k] %}<li class="fin-card" id="{{ prefix or "fin" }}-{{ k }}">
+    <div class="fin-frame">{{ finArt(k, (prefix or "fin") + "-card-" + k, a.alt) }}</div>
     <h3>{{ a.name }}</h3>
     <p class="fin-length">{{ a.length }}</p>
     <dl>
