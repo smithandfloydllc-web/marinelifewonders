@@ -112,6 +112,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ 'src/fonts': 'fonts' });
   eleventyConfig.addPassthroughCopy({ 'src/img': 'img' });
+  eleventyConfig.addPassthroughCopy({ 'src/audio': 'audio' });
   eleventyConfig.addPassthroughCopy({ 'src/favicon.ico': 'favicon.ico', 'src/favicon.png': 'favicon.png', 'src/apple-touch-icon.png': 'apple-touch-icon.png' });
   eleventyConfig.addPassthroughCopy({ 'src/robots.txt': 'robots.txt' });
 

@@ -1,0 +1,592 @@
+{
+ "about": "Our own notes for the \"What could I see?\" prototype. \"animals\" is keyed by iNaturalist taxon id and matches src/_data/seen.json. An animal needs see, mix, mixShort, spot, photo and src once it has \"profileFrom\" records on a coast. \"local\" adds a sentence on one coast only. \"mix\" and \"mixShort\" may be split into \"pacific\" and \"atlantic\" where the lookalikes differ by ocean.",
+ "limits": {
+  "profileFrom": 5,
+  "fewBelow": 20,
+  "thinMonthBelow": 20
+ },
+ "animals": {
+  "41421": {
+   "name": "Northern bottlenose whale"
+  },
+  "41426": {
+   "name": "Baird's beaked whale",
+   "lc": "Baird's beaked whale"
+  },
+  "41428": {
+   "name": "Cuvier's beaked whale",
+   "lc": "Cuvier's beaked whale"
+  },
+  "41440": {
+   "name": "Harbor porpoise",
+   "aka": "Harbour porpoise in the UK",
+   "photo": "harbor-porpoise",
+   "see": "Small, at 5 to 5.5 feet (1.5 to 1.7 m), with a dark gray back, a short blunt beak and a medium-sized triangular dorsal fin. It rolls forward at the surface without a splash, so the usual view is a glimpse of the back and fin. It is shy: it does not ride bow waves and tends to avoid surfacing near boats. Most often alone, in pairs or in groups of up to 10. It keeps to coastal water such as bays, estuaries, harbors and fjords.",
+   "local": {
+    "scotland": "Sea Watch Foundation lists the west coast of Scotland, the Northern Isles and eastern Scotland among the places where porpoises gather."
+   },
+   "mix": {
+    "pacific": "The Dall's porpoise, which is about the same size and can roll in the same slow way. A Dall's porpoise is sharply black and white and usually throws up a spray called a rooster tail. The harbor porpoise is plain gray and makes no splash.",
+    "atlantic": "NOAA's guide to the western North Atlantic says its inshore habits make it unlikely to be confused with any other whale or dolphin. Unlike the dolphins on this page, it rarely leaps clear of the water and does not ride bow waves."
+   },
+   "mixShort": {
+    "pacific": "Dall's porpoise (black and white, throws spray)",
+    "atlantic": "Dolphins (bigger, with curved fins; they leap and ride bow waves)"
+   },
+   "spot": "Small dark back and triangular fin, rolling forward with no splash",
+   "src": [
+    [
+     "NOAA Fisheries, harbor porpoise",
+     "https://www.fisheries.noaa.gov/species/harbor-porpoise"
+    ],
+    [
+     "Sea Watch Foundation, harbour porpoise fact sheet (2020)",
+     "https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Harbour-Porpoise.pdf"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ],
+    [
+     "NOAA identification guide, western North Atlantic (NMFS CIRC-396, 1976; PDF, 54 MB)",
+     "https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf"
+    ]
+   ]
+  },
+  "41446": {
+   "name": "Dall's porpoise",
+   "lc": "Dall's porpoise",
+   "photo": "dalls-porpoise",
+   "see": "A thick black body with a large white patch on each side and white trim on the dorsal fin and tail. The small triangular dorsal fin sits in the middle of the back and often leans forward. 7 to 8 feet (2.1 to 2.4 m) long. It is fast, reaching 34 miles per hour (55 km/h) in short bursts, and it throws up a fan of spray called a rooster tail as it surfaces. It often rides beside fast boats. Groups average 2 to 12. NOAA Fisheries says it is commonly seen in the inshore waters of Washington and British Columbia.",
+   "mix": "Often mistaken for a baby orca, but its fin is a small triangle and it has no eye patch or saddle patch. When it rolls slowly in calm water it can pass for a harbor porpoise, which is plain gray with no white on the fin, sides or tail. Pacific white-sided dolphins can make a similar splash.",
+   "mixShort": "Baby orca (a Dall's has no eye patch); harbor porpoise (plain gray)",
+   "spot": "Black and white, small triangular fin, fan of spray at speed",
+   "src": [
+    [
+     "NOAA Fisheries, Dall's porpoise",
+     "https://www.fisheries.noaa.gov/species/dalls-porpoise"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ]
+   ]
+  },
+  "41461": {
+   "name": "Beluga"
+  },
+  "41478": {
+   "name": "Gray whale",
+   "aka": "Also spelled grey whale",
+   "photo": "gray-whale",
+   "see": "Mottled gray, with lighter patches, barnacles and whale lice, most of them on the head and tail. It has no dorsal fin. Look instead for a low hump about two thirds of the way back, followed by 6 to 12 small bumps called knuckles. Up to about 49 feet (15 m) long. It travels alone or in small groups, mainly in shallow coastal water. NOAA Fisheries says northbound gray whales pass the US West Coast from mid-February to May, and that some spend the summer feeding off Washington and British Columbia.",
+   "mix": "The missing dorsal fin separates it from most large whales. At a distance it could be taken for a right whale or a sperm whale. Neither has the gray whale's blotchy skin and row of knuckles: a right whale's back is smooth and evenly colored, and a sperm whale is wrinkled and uniformly gray or brown.",
+   "mixShort": "Right or sperm whale at a distance (neither is blotchy gray with knuckles)",
+   "spot": "Blotchy gray back with no fin, a low hump and a row of knuckles",
+   "src": [
+    [
+     "NOAA Fisheries, gray whale",
+     "https://www.fisheries.noaa.gov/species/gray-whale"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ]
+   ]
+  },
+  "41482": {
+   "name": "Bottlenose dolphin",
+   "photo": "bottlenose-dolphin",
+   "see": "Gray, from light gray to almost black on the back and paler on the belly, with a short, thick beak, a curved dorsal fin in the middle of the back and no markings on the sides. 6 to 13 feet (1.8 to 4 m) long. It travels alone or in groups that often split up and re-form. It lives close to shore in harbors, bays and estuaries, which NOAA Fisheries says makes it easy to watch in the wild.",
+   "local": {
+    "scotland": "A population ranges out of the Moray Firth along the east coast, Sea Watch Foundation says. It is common close to shore there in every month, with peak numbers from July to October, and most schools hold 2 to 50 animals."
+   },
+   "localSrc": {
+    "scotland": [
+     [
+      "Sea Watch Foundation, cetaceans of east Scotland",
+      "https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/12/EasternScotland.pdf"
+     ]
+    ]
+   },
+   "mix": "At a distance, the Risso's dolphin, which has a similar tall fin but no beak, and white, heavily scarred skin. Look for the bottlenose dolphin's distinct beak and plain gray sides.",
+   "mixShort": "Risso's dolphin (no beak, pale and scratched)",
+   "spot": "Plain gray dolphin with a short thick beak and curved fin, close to shore",
+   "sound": {
+    "file": "bottlenose-dolphin.mp3",
+    "what": "bottlenose dolphins calling."
+   },
+   "src": [
+    [
+     "NOAA Fisheries, common bottlenose dolphin",
+     "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin"
+    ],
+    [
+     "Sea Watch Foundation, bottlenose dolphin fact sheet (2020)",
+     "https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Bottlenose-Dolphin.pdf"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ]
+   ]
+  },
+  "41505": {
+   "name": "White-beaked dolphin",
+   "photo": "white-beaked-dolphin",
+   "see": "A robust dolphin with a very short, thick beak that is often white, and a large, tall, curved dorsal fin. It is dark gray or black, with light gray or white patches on the sides and over the back behind the fin. About 8 to 10.5 feet (2.4 to 3.2 m) long. It often breaches and jumps and sometimes surfs the waves made by boats. It prefers water less than 650 feet (200 m) deep.",
+   "local": {
+    "scotland": "Sea Watch Foundation calls it the most abundant dolphin in the central and northern North Sea. It says most British sightings are of groups of fewer than ten, with peak numbers between June and October."
+   },
+   "mix": "The Atlantic white-sided dolphin. The white-beaked dolphin has no yellow streak, its pale patch reaches over the back behind the fin, and its fin is uniformly dark.",
+   "mixShort": "Atlantic white-sided dolphin (yellow streak; white only on the side)",
+   "spot": "Big dark dolphin, tall dark fin, pale patch over the back, short pale beak",
+   "sound": {
+    "file": "white-beaked-dolphin.mp3",
+    "what": "white-beaked dolphins calling."
+   },
+   "src": [
+    [
+     "NOAA Fisheries, white-beaked dolphin",
+     "https://www.fisheries.noaa.gov/species/white-beaked-dolphin"
+    ],
+    [
+     "Sea Watch Foundation, white-beaked dolphin fact sheet (2020)",
+     "https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/White-beaked-Dolphin.pdf"
+    ],
+    [
+     "NOAA identification guide, western North Atlantic (NMFS CIRC-396, 1976; PDF, 54 MB)",
+     "https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf"
+    ]
+   ]
+  },
+  "41521": {
+   "name": "Orca",
+   "aka": "Also called killer whale",
+   "photo": "orca",
+   "url": "/marine-mammals/orca/",
+   "see": "Black above and white below, with a white patch near each eye and a gray or white saddle patch behind the dorsal fin. Adult males have much larger dorsal fins than females. Up to 32 feet (9.8 m) long. Pods usually hold from a few animals to 20 or more. Orcas use both the open sea and coastal waters.",
+   "local": {
+    "salish-sea": "In the North Pacific, NOAA Fisheries says, resident orcas have rounded dorsal fins and live in large groups, while transients have straighter fins and travel the coast in small groups.",
+    "monterey-bay": "In the North Pacific, NOAA Fisheries says, resident orcas have rounded dorsal fins and live in large groups, while transients have straighter fins and travel the coast in small groups.",
+    "scotland": "Around Britain most sightings are of single animals or groups of fewer than 15, Sea Watch Foundation says. Orcas are most often seen in coastal waters there from May to September and have been recorded in every month."
+   },
+   "localSrc": {
+    "scotland": [
+     [
+      "Sea Watch Foundation, killer whale fact sheet (2021)",
+      "https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Killer-Whale.pdf"
+     ],
+     [
+      "Sea Watch Foundation, Risso's dolphin fact sheet (2020)",
+      "https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Rissos-Dolphin.pdf"
+     ]
+    ]
+   },
+   "mix": {
+    "pacific": "Close up, or with an adult male in the group, an orca is hard to mistake. Groups of females and young can be confused with Risso's dolphins, which also have tall fins but are much paler, from slate gray to nearly white, and covered in scratches. Dall's porpoises are often mistaken for baby orcas. A Dall's porpoise has a small triangular fin and no eye patch or saddle patch.",
+    "atlantic": "Close up, or with an adult male in the group, an orca is hard to mistake. Groups of females and young can be confused with Risso's dolphins, which also have tall fins but are much paler, from slate gray to nearly white, and covered in scratches."
+   },
+   "mixShort": {
+    "pacific": "Risso's dolphin (pale and scratched); Dall's porpoise (small triangular fin, no eye patch)",
+    "atlantic": "Risso's dolphin (a tall fin too, but pale and scratched)"
+   },
+   "spot": "Tall black fin, white eye patch, gray saddle behind the fin",
+   "src": [
+    [
+     "NOAA Fisheries, killer whale",
+     "https://www.fisheries.noaa.gov/species/killer-whale"
+    ],
+    [
+     "NOAA Fisheries, Dall's porpoise",
+     "https://www.fisheries.noaa.gov/species/dalls-porpoise"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ]
+   ]
+  },
+  "41526": {
+   "name": "Common dolphin",
+   "photo": "common-dolphin",
+   "see": "A tan or yellowish panel on the side in front of the dorsal fin and a light gray one behind it, which together make an hourglass pattern. It has a tall, triangular dorsal fin in the middle of the back and a fairly long beak. About 6 to 8.5 feet (1.8 to 2.6 m) long. Lively and social: it leaps at speed and rides bow waves for long periods.",
+   "local": {
+    "monterey-bay": "Off California it travels in herds of hundreds and sometimes thousands. NOAA Fisheries says short-beaked common dolphins are abundant there all year, from near the shore to about 300 miles (480 km) out.",
+    "scotland": "In British shelf seas most groups hold 6 to 15 animals, Sea Watch Foundation says. It is common around the Hebrides, and there appears to be a seasonal movement onto the continental shelf between July and October."
+   },
+   "mix": {
+    "pacific": "The Pacific white-sided dolphin, which has a taller, more curved fin and a much shorter beak, and lacks the hourglass. The striped dolphin is built and behaves much like a common dolphin, and the crisscross or hourglass pattern on the side is the reliable difference. The short-beaked and long-beaked forms of common dolphin are easily confused with each other, and iNaturalist counts them as one species.",
+    "atlantic": "The striped dolphin, which is built and behaves much the same. The hourglass or crisscross pattern on the side is the reliable difference."
+   },
+   "mixShort": {
+    "pacific": "Pacific white-sided dolphin (short beak, taller fin); striped dolphin (no hourglass)",
+    "atlantic": "Striped dolphin (no hourglass pattern)"
+   },
+   "spot": "Tan and gray hourglass on the side, long beak, fast-moving groups",
+   "sound": {
+    "file": "common-dolphin.mp3",
+    "what": "the whistles of short-beaked common dolphins."
+   },
+   "src": [
+    [
+     "NOAA Fisheries, short-beaked common dolphin",
+     "https://www.fisheries.noaa.gov/species/short-beaked-common-dolphin"
+    ],
+    [
+     "NOAA Fisheries, long-beaked common dolphin",
+     "https://www.fisheries.noaa.gov/species/long-beaked-common-dolphin"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ],
+    [
+     "NOAA identification guide, western North Atlantic (NMFS CIRC-396, 1976; PDF, 54 MB)",
+     "https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf"
+    ],
+    [
+     "Sea Watch Foundation, common dolphin fact sheet (2020)",
+     "https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Common-Dolphin.pdf"
+    ]
+   ]
+  },
+  "41529": {
+   "name": "Long-finned pilot whale"
+  },
+  "41537": {
+   "name": "Northern right whale dolphin",
+   "photo": "northern-right-whale-dolphin",
+   "see": "The only dolphin in the North Pacific with no dorsal fin. Slim, shiny black above and white below, 6.5 to 10 feet (2 to 3 m) long. It usually travels in groups of 100 to 200 and makes low, graceful leaps, showing little of its body. It usually avoids boats. It is a deep-water animal that may come close to the coast where there are submarine canyons.",
+   "mix": "A herd moving slowly, or racing away in low leaps, can look like a group of sea lions or fur seals. At close range it is unlikely to be confused with any other dolphin or whale.",
+   "mixShort": "A herd of sea lions or fur seals at a distance",
+   "spot": "Slim black dolphins with no back fin at all, leaping low in big groups",
+   "src": [
+    [
+     "NOAA Fisheries, northern right whale dolphin",
+     "https://www.fisheries.noaa.gov/species/northern-right-whale-dolphin"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ]
+   ]
+  },
+  "41541": {
+   "name": "Risso's dolphin",
+   "lc": "Risso's dolphin",
+   "photo": "rissos-dolphin",
+   "see": "A blunt, rounded head with no beak, and a tall, curved dorsal fin in the middle of the back. Adults are covered in scratches and scars and grow paler with age, from dark gray to almost white. 8.5 to 13 feet (2.6 to 4 m) long. Groups average 10 to 30. It is active at the surface: it leaps, slaps the water with its flippers or tail, and lifts its head straight up to look around. It generally prefers deep water near the edge of the continental shelf.",
+   "local": {
+    "scotland": "Sea Watch Foundation says the main British populations are in the Hebrides, and that in coastal waters the species is most often seen from April to September."
+   },
+   "mix": "Its tall fin can lead observers to take it for an orca, especially a female or a young one. A Risso's dolphin is far paler, slate gray to nearly white, and scratched all over. At a distance the fin also resembles that of a bottlenose dolphin, which has a distinct beak and plain gray skin.",
+   "mixShort": "Orca (black, with a white eye patch); bottlenose dolphin (has a beak, plain gray)",
+   "spot": "Blunt head, tall fin, pale gray body covered in scratches",
+   "sound": {
+    "file": "rissos-dolphin.mp3",
+    "what": "the clicks of Risso's dolphins."
+   },
+   "src": [
+    [
+     "NOAA Fisheries, Risso's dolphin",
+     "https://www.fisheries.noaa.gov/species/rissos-dolphin"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ],
+    [
+     "Sea Watch Foundation, Risso's dolphin fact sheet (2020)",
+     "https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Rissos-Dolphin.pdf"
+    ]
+   ]
+  },
+  "41550": {
+   "name": "Minke whale",
+   "photo": "minke-whale",
+   "see": "The smallest baleen whale in North American waters, up to about 35 feet (10.7 m) long. It has a dark, sleek back with a fairly tall, curved dorsal fin about two thirds of the way along. It surfaces snout first, and its blow is small and weak, about 6.5 to 10 feet (2 to 3 m) high. It does not lift its tail when it dives. Usually alone or in twos and threes. It may approach a boat that has stopped. It is found both near the coast and offshore.",
+   "local": {
+    "scotland": "Around Britain the highest numbers are off the north and west coasts of Scotland and in the Hebrides, Sea Watch Foundation says, and it often feeds around headlands and small islands in summer."
+   },
+   "localSrc": {
+    "scotland": [
+     [
+      "Sea Watch Foundation, minke whale fact sheet (2020)",
+      "https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Minke-Whale.pdf"
+     ]
+    ]
+   },
+   "mix": "At close range, its small size and the white band across each flipper separate it from the other whales with tall, curved fins: fin and sei whales. At a distance that is hard to do. If only the back and fin show, it can also be mistaken for a beaked whale such as the northern bottlenose whale.",
+   "mixShort": "Fin or sei whale (much bigger, no white flipper band); beaked whales at a distance",
+   "spot": "Small whale, curved fin two thirds back, weak blow, no tail on the dive",
+   "sound": {
+    "file": "minke-whale.mp3",
+    "what": "the pulse trains of a minke whale."
+   },
+   "src": [
+    [
+     "NOAA Fisheries, minke whale",
+     "https://www.fisheries.noaa.gov/species/minke-whale"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ],
+    [
+     "NOAA identification guide, western North Atlantic (NMFS CIRC-396, 1976; PDF, 54 MB)",
+     "https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf"
+    ]
+   ]
+  },
+  "41553": {
+   "name": "Blue whale",
+   "photo": "blue-whale",
+   "url": "/marine-mammals/blue-whale/",
+   "see": "Long, slender and mottled blue-gray, looking light blue under water. In the North Pacific it grows to about 90 feet (27 m). The dorsal fin is strikingly small for the size of the animal and sits far back, so it shows well after the blow. It is more often alone or in pairs than in groups, and it travels at about 5 miles per hour (8 km/h). NOAA Fisheries says blue whales likely feed off the US West Coast in summer.",
+   "mix": "The fin whale. The two are hard to separate at a distance. A fin whale's dorsal fin is taller and more upright, sits farther forward and usually appears shortly after the blow. A fin whale does not show its tail when it dives, while a blue whale sometimes lifts its tail slightly on its last dive.",
+   "mixShort": "Fin whale (taller fin that shows soon after the blow)",
+   "spot": "Huge mottled blue-gray back, tiny fin far back that shows well after the blow",
+   "src": [
+    [
+     "NOAA Fisheries, blue whale",
+     "https://www.fisheries.noaa.gov/species/blue-whale"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ]
+   ]
+  },
+  "41559": {
+   "name": "Sei whale"
+  },
+  "41562": {
+   "name": "Fin whale",
+   "photo": "fin-whale",
+   "see": "The second largest whale, at 75 to 85 feet (23 to 26 m). It has a sleek, dark back with a tall, hooked dorsal fin about two thirds of the way along, rising at a shallow angle. The lower jaw is dark on the left side and white on the right. A fast swimmer, often in groups of two to seven. In the North Atlantic it often feeds alongside humpback whales, minke whales and Atlantic white-sided dolphins. It typically keeps to deep water offshore.",
+   "mix": "Blue and sei whales. NOAA's guide warns that the large rorquals are very difficult to tell apart at sea. Against a blue whale, the fin whale's dorsal fin is taller and shows soon after the blow. Against a sei whale, the fin whale's dorsal fin is less upright and sits farther back.",
+   "mixShort": "Blue whale (tiny fin that shows late); sei whale (more upright fin)",
+   "spot": "Very long dark back, hooked fin far back, right side of the jaw white",
+   "sound": {
+    "file": "fin-whale.mp3",
+    "what": "a fin whale, played at five times normal speed because the sound is so low."
+   },
+   "src": [
+    [
+     "NOAA Fisheries, fin whale",
+     "https://www.fisheries.noaa.gov/species/fin-whale"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ],
+    [
+     "NOAA identification guide, western North Atlantic (NMFS CIRC-396, 1976; PDF, 54 MB)",
+     "https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf"
+    ]
+   ]
+  },
+  "41566": {
+   "name": "Humpback whale",
+   "photo": "humpback-whale",
+   "url": "/marine-mammals/humpback-whale/",
+   "see": "Mostly black, with varying amounts of white on the long pectoral fins, the belly and the underside of the tail. A hump on the back gives the whale its name. Up to about 60 feet (18 m) long. Often active at the surface: it breaches and slaps the water with its fins or tail. The tail is up to 18 feet (5.5 m) wide, with a serrated rear edge and a pattern underneath that differs on every whale. It can be found close to shore.",
+   "local": {
+    "cape-cod": "Stellwagen Bank National Marine Sanctuary says humpbacks start arriving in April, are present in large numbers in summer and begin leaving for the Caribbean in fall."
+   },
+   "localSrc": {
+    "cape-cod": [
+     [
+      "Stellwagen Bank National Marine Sanctuary, seasons in the sanctuary",
+      "https://stellwagen.noaa.gov/about/the-setting/seasons.html"
+     ]
+    ]
+   },
+   "mix": "From a distance, any of the other large rorquals: blue, fin or sei whales. A humpback sets itself apart by raising its tail high when it starts a long dive, though in very shallow water it may not show the tail at all.",
+   "mixShort": "Fin, blue or sei whale at a distance (the humpback lifts its tail high to dive)",
+   "spot": "Long flippers marked with white, a hump at the fin, tail lifted high on a dive",
+   "sound": {
+    "file": "humpback-whale.mp3",
+    "what": "a humpback whale singing."
+   },
+   "src": [
+    [
+     "NOAA Fisheries, humpback whale",
+     "https://www.fisheries.noaa.gov/species/humpback-whale"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ],
+    [
+     "NOAA identification guide, western North Atlantic (NMFS CIRC-396, 1976; PDF, 54 MB)",
+     "https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf"
+    ]
+   ]
+  },
+  "41570": {
+   "name": "North Atlantic right whale",
+   "lc": "North Atlantic right whale",
+   "photo": "north-atlantic-right-whale",
+   "see": "Stocky and black, with no dorsal fin and a V-shaped blow. The head carries rough white patches called callosities. The tail is broad, deeply notched and all black. Up to 52 feet (16 m) long. It often swims or rests at or just below the surface with very little showing, which makes it hard to spot. It may skim along with its snout out of the water to feed, and it sometimes breaches. It often stays close to shore. NOAA Fisheries says many are off New England in spring, summer and into fall.",
+   "mix": "NOAA's guide says its distinct blow and smooth, dark, finless back make it unlikely to be confused with any other large whale except, perhaps, the bowhead. If only the tail shows, a humpback's is jagged along the rear edge and sometimes white underneath, while a right whale's is dark below.",
+   "mixShort": "Humpback whale (has a dorsal fin; jagged tail edge, sometimes white below)",
+   "spot": "Black, no back fin, V-shaped blow, rough white patches on the head",
+   "sound": {
+    "file": "north-atlantic-right-whale.mp3",
+    "what": "a North Atlantic right whale's upcall."
+   },
+   "src": [
+    [
+     "NOAA Fisheries, North Atlantic right whale",
+     "https://www.fisheries.noaa.gov/species/north-atlantic-right-whale"
+    ],
+    [
+     "NOAA identification guide, western North Atlantic (NMFS CIRC-396, 1976; PDF, 54 MB)",
+     "https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf"
+    ]
+   ]
+  },
+  "74890": {
+   "name": "Sperm whale"
+  },
+  "1368483": {
+   "name": "Atlantic white-sided dolphin",
+   "lc": "Atlantic white-sided dolphin",
+   "photo": "atlantic-white-sided-dolphin",
+   "see": "A dark gray back, lighter gray sides and a white belly, with a bold white patch on the flank below a yellowish-tan streak. It has a tall, curved dorsal fin midway along the back and a very short beak. 8 to 9 feet (2.4 to 2.7 m) long. Fast, usually in groups of 5 to 50, and often breaching and jumping. It is sometimes seen with fin and humpback whales. It lives on or near the edge of the continental shelf and moves closer inshore in summer.",
+   "mix": "The white-beaked dolphin, which shares its range and looks much the same. On a white-sided dolphin the white is a band along the side with a yellowish streak. On a white-beaked dolphin the pale areas reach onto the back behind the fin, there is no yellow, and the fin is uniformly dark.",
+   "mixShort": "White-beaked dolphin (no yellow streak; pale patch over the back)",
+   "spot": "White patch and yellow-tan streak on the side, tall curved fin, lots of jumping",
+   "sound": {
+    "file": "atlantic-white-sided-dolphin.mp3",
+    "what": "the whistles of Atlantic white-sided dolphins."
+   },
+   "src": [
+    [
+     "NOAA Fisheries, Atlantic white-sided dolphin",
+     "https://www.fisheries.noaa.gov/species/atlantic-white-sided-dolphin"
+    ],
+    [
+     "NOAA identification guide, western North Atlantic (NMFS CIRC-396, 1976; PDF, 54 MB)",
+     "https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf"
+    ],
+    [
+     "Sea Watch Foundation, white-beaked dolphin fact sheet (2020)",
+     "https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/White-beaked-Dolphin.pdf"
+    ]
+   ]
+  },
+  "1664971": {
+   "name": "Pacific white-sided dolphin",
+   "lc": "Pacific white-sided dolphin",
+   "photo": "pacific-white-sided-dolphin",
+   "see": "Black on the back, gray on the sides and white on the belly, with a pale stripe along each side sometimes called suspenders. The large, curved dorsal fin is dark at the front and lighter at the back. 5.5 to 8 feet (1.7 to 2.4 m) long. Groups usually number 10 to 100. It often rides the bow waves of boats, and it jumps, somersaults and spins. NOAA Fisheries calls it an open-water dolphin that is unlikely to be found close to shore.",
+   "mix": "NOAA Fisheries says it is most likely to be confused with common dolphins and Dall's porpoises, because all three have large pale patches on their sides. Its fin slicing through the water can throw a splash like a Dall's porpoise's rooster tail. Compared with a common dolphin it has a taller, more curved fin and a much shorter beak, and it lacks the hourglass pattern.",
+   "mixShort": "Common dolphin (longer beak, hourglass sides); Dall's porpoise (small triangular fin)",
+   "spot": "Tall curved two-tone fin, pale stripes along the sides, lively leaps",
+   "src": [
+    [
+     "NOAA Fisheries, Pacific white-sided dolphin",
+     "https://www.fisheries.noaa.gov/species/pacific-white-sided-dolphin"
+    ],
+    [
+     "NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)",
+     "https://repository.library.noaa.gov/view/noaa/5472"
+    ]
+   ]
+  }
+ },
+ "coasts": {
+  "salish-sea": {
+   "ocean": "pacific",
+   "shore": "Lime Kiln Point State Park, on the west side of San Juan Island, has views of orcas, gray whales and porpoises from spring through fall, Washington State Parks says.",
+   "rule": "Washington law requires boaters and paddlers to stay 1,000 yards (914 m) from Southern Resident orcas and at least 200 yards (183 m) from all other orcas. In Canada's Pacific waters the law sets 1,000 meters (1,094 yards) from Southern Resident killer whales, 200 meters (219 yards) from all other killer whales and 100 meters (109 yards) from other whales, dolphins and porpoises, or 200 meters if they are resting or with a calf. NOAA's guideline for US waters is at least 100 yards (91 m) from large whales and 50 yards (46 m) from dolphins and porpoises.",
+   "src": [
+    [
+     "Washington State Parks, Lime Kiln Point",
+     "https://parks.wa.gov/find-parks/state-parks/lime-kiln-point-state-park"
+    ],
+    [
+     "Washington Department of Fish and Wildlife, orca regulations for boaters",
+     "https://wdfw.wa.gov/species-habitats/at-risk/species-recovery/orca/regulations"
+    ],
+    [
+     "Fisheries and Oceans Canada, watching marine wildlife",
+     "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html"
+    ],
+    [
+     "NOAA Fisheries, marine life viewing guidelines",
+     "https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines"
+    ]
+   ]
+  },
+  "monterey-bay": {
+   "ocean": "pacific",
+   "shore": "We have not yet found an agency source that names shore viewpoints for whales on this bay, so this prototype lists none. Gray whales travel mainly in shallow coastal water, and NOAA Fisheries says they pass the US West Coast heading north from mid-February to May. For shore viewpoints elsewhere in California, see <a href=\"/tools/when-and-where-to-see-marine-animals/\">when and where to see marine animals</a>.",
+   "rule": "Monterey Bay National Marine Sanctuary asks boaters and paddlers to watch large whales from at least 100 yards (91 m), to stop at once if they find themselves closer, to keep to 10 knots or less and to limit watching to 30 minutes. NOAA's guideline for dolphins and porpoises is at least 50 yards (46 m).",
+   "src": [
+    [
+     "Monterey Bay National Marine Sanctuary, whale watching guidelines",
+     "https://montereybay.noaa.gov/visitor/whalewatching/welcome.html"
+    ],
+    [
+     "NOAA Fisheries, gray whale",
+     "https://www.fisheries.noaa.gov/species/gray-whale"
+    ],
+    [
+     "NOAA Fisheries, marine life viewing guidelines",
+     "https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines"
+    ]
+   ]
+  },
+  "cape-cod": {
+   "ocean": "atlantic",
+   "shore": "Stellwagen Bank National Marine Sanctuary has no land, so seeing its whales takes a boat. Whale watch boats leave from ports between Newburyport and Provincetown. North Atlantic right whales often stay close to shore, NOAA Fisheries says, but we have not yet found an agency source that names shore viewpoints on Cape Cod, so this prototype lists none.",
+   "rule": "Federal regulations prohibit approaching or staying within 500 yards (457 m) of a North Atlantic right whale. The rule covers boats, paddlers and drones. For other large whales NOAA's guideline is at least 100 yards (91 m), and for dolphins and porpoises at least 50 yards (46 m).",
+   "src": [
+    [
+     "Stellwagen Bank National Marine Sanctuary, visiting",
+     "https://stellwagen.noaa.gov/visit/"
+    ],
+    [
+     "NOAA Fisheries, North Atlantic right whale",
+     "https://www.fisheries.noaa.gov/species/north-atlantic-right-whale"
+    ],
+    [
+     "NOAA Fisheries, marine life viewing guidelines",
+     "https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines"
+    ]
+   ]
+  },
+  "scotland": {
+   "ocean": "atlantic",
+   "boxNames": [
+    "northern and western Scotland with Orkney and Shetland",
+    "Islay and west Kintyre",
+    "the Clyde and Galloway"
+   ],
+   "shore": "Bottlenose dolphins are common close to shore in the Moray Firth, Sea Watch Foundation says, and it lists Chanonry Point, near Inverness, among its sightings hotspots. A 2019 study that listened for dolphins at Chanonry detected them most often on the rising tide, between low and high water, and by day in the summer months.",
+   "rule": "In Scotland it is an offence to disturb or harass a whale, dolphin or porpoise, whether on purpose or through recklessness. NatureScot publishes the Scottish Marine Wildlife Watching Code, which sets out how to behave around marine animals. We could not check what the code says about distances for this prototype, so read it before you go.",
+   "src": [
+    [
+     "Sea Watch Foundation, cetaceans of east Scotland",
+     "https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/12/EasternScotland.pdf"
+    ],
+    [
+     "Fernandez-Betelu and others, Scientific Reports (2019)",
+     "https://www.nature.com/articles/s41598-019-38900-4"
+    ],
+    [
+     "Nature Conservation (Scotland) Act 2004, schedule 6",
+     "https://www.legislation.gov.uk/asp/2004/6/schedule/6"
+    ],
+    [
+     "Scottish Government, Scottish Marine Wildlife Watching Code",
+     "https://www.mygov.scot/scottish-marine-wildlife-watching-code"
+    ]
+   ]
+  }
+ }
+}

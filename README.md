@@ -22,6 +22,19 @@ redirects www, http:// and deepseaguide.com).
 
 A page can set its own `modified: YYYY-MM-DD` in its front matter. The sitemap then uses that date for the page in place of the site-wide one.
 
+## "What could I see?" prototype
+
+`/tools/what-could-i-see/` is a prototype. It is `noindex`, left out of `sitemap.xml` and the site search, and no page links to it. Keep it that way until it is approved.
+
+| What | Where |
+| --- | --- |
+| Monthly totals from iNaturalist (do not edit by hand) | `src/_data/seen.json`, written by `node scripts/fetch-seen.mjs` |
+| Coasts and their map boxes | the `coasts` list in `scripts/fetch-seen.mjs` |
+| Our notes on each animal and coast, with sources | `src/_data/seenGuide.json` |
+| Sound clips (NOAA Fisheries, Northeast Fisheries Science Center only) | `src/audio/` |
+
+The script counts research-grade observations licensed CC0 or CC BY and follows iNaturalist's API recommended practices: about one request a second, 78 requests a run. Visitors' browsers never call iNaturalist. A new animal that reaches five records on a coast needs an entry in `seenGuide.json`, or the build stops and says which one.
+
 ## Commands
 
 ```

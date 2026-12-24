@@ -239,5 +239,98 @@
   "cropped": true,
   "page": "https://commons.wikimedia.org/wiki/File:Bathyscaphe_Trieste_with_USS_Lewis_(DE-535)_over_the_Marianas_Trench,_23_January_1960_(NH_96797).jpg",
   "pos": "60% 55%"
+ },
+ "gray-whale": {
+  "alt": "A gray whale at the sea surface, its mottled gray back showing and its blow hanging in the air",
+  "caption": "A gray whale at the surface just after a blow.",
+  "credit": "Thomas Galewski, iNaturalist",
+  "license": "CC BY 4.0",
+  "page": "https://www.inaturalist.org/observations/193895841",
+  "pos": "55% 50%"
+ },
+ "pacific-white-sided-dolphin": {
+  "alt": "The curved, two-tone dorsal fin and dark back of a Pacific white-sided dolphin at the surface",
+  "caption": "A Pacific white-sided dolphin showing its large, curved dorsal fin.",
+  "credit": "avocat, iNaturalist",
+  "license": "CC BY 4.0",
+  "cropped": true,
+  "page": "https://www.inaturalist.org/observations/64654276",
+  "pos": "60% 40%"
+ },
+ "dalls-porpoise": {
+  "alt": "A black and white Dall's porpoise throwing up a fan of spray as it breaks the surface",
+  "caption": "A Dall's porpoise surfacing fast in the North Pacific, throwing up the spray known as a rooster tail.",
+  "credit": "Russ Namitz, iNaturalist",
+  "license": "CC0",
+  "cropped": true,
+  "page": "https://www.inaturalist.org/observations/171331673",
+  "pos": "45% 50%"
+ },
+ "minke-whale": {
+  "alt": "The dark back and small curved dorsal fin of a minke whale at the surface, with a distant shoreline behind",
+  "caption": "A minke whale in the Salish Sea, off British Columbia.",
+  "credit": "Samuelle Simard-Provençal, iNaturalist",
+  "license": "CC BY 4.0",
+  "page": "https://www.inaturalist.org/observations/100016482",
+  "pos": "50% 70%"
+ },
+ "rissos-dolphin": {
+  "alt": "A pale gray Risso's dolphin covered in scratch marks, with a tall dark dorsal fin",
+  "caption": "An adult Risso's dolphin, pale and covered in scratch marks.",
+  "credit": "Charlotte Kirchner, iNaturalist",
+  "license": "CC BY 4.0",
+  "page": "https://www.inaturalist.org/observations/325235440",
+  "pos": "50% 50%"
+ },
+ "common-dolphin": {
+  "alt": "A common dolphin leaping clear of the water, showing the tan and gray hourglass pattern on its side",
+  "caption": "A common dolphin leaping near the Galapagos Islands.",
+  "credit": "Edwin Wilke, iNaturalist",
+  "license": "CC0",
+  "cropped": true,
+  "page": "https://www.inaturalist.org/observations/385311983",
+  "pos": "50% 55%"
+ },
+ "northern-right-whale-dolphin": {
+  "alt": "Two slim black dolphins with no dorsal fins leaping low out of the water",
+  "caption": "Northern right whale dolphins off California. They have no dorsal fin.",
+  "credit": "Cricket Raspet, iNaturalist",
+  "license": "CC BY 4.0",
+  "page": "https://www.inaturalist.org/observations/75519122",
+  "pos": "50% 50%"
+ },
+ "fin-whale": {
+  "alt": "The long dark back and swept-back dorsal fin of a fin whale at the surface",
+  "caption": "A fin whale's back and dorsal fin.",
+  "credit": "Steven Lamonde, iNaturalist",
+  "license": "CC BY 4.0",
+  "page": "https://www.inaturalist.org/observations/106817091",
+  "pos": "40% 50%"
+ },
+ "north-atlantic-right-whale": {
+  "alt": "A North Atlantic right whale lying at the surface of calm, hazy water, showing its broad back with no dorsal fin, with a boat in the distance",
+  "caption": "A North Atlantic right whale off Massachusetts in 1986.",
+  "credit": "Ann McKenzie, iNaturalist",
+  "license": "CC0",
+  "cropped": true,
+  "page": "https://www.inaturalist.org/observations/349571811",
+  "pos": "50% 70%"
+ },
+ "atlantic-white-sided-dolphin": {
+  "alt": "An Atlantic white-sided dolphin leaping, showing the white patch and yellow-tan streak on its side",
+  "caption": "An Atlantic white-sided dolphin leaping.",
+  "credit": "Zac Peterson, iNaturalist",
+  "license": "CC BY 4.0",
+  "cropped": true,
+  "page": "https://www.inaturalist.org/observations/134531944",
+  "pos": "50% 55%"
+ },
+ "white-beaked-dolphin": {
+  "alt": "A white-beaked dolphin at the surface, with a tall dark dorsal fin and pale patches on its side and back",
+  "caption": "A white-beaked dolphin off northern Iceland.",
+  "credit": "Daniel Benák, iNaturalist",
+  "license": "CC BY 4.0",
+  "page": "https://www.inaturalist.org/observations/231040631",
+  "pos": "55% 50%"
  }
 }
