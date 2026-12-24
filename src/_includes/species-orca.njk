@@ -6,6 +6,7 @@
 {% from "seen-chart.njk" import chart %}
 {% from "displays.njk" import types, dayFood, hunts, depth, life, populations, figureRow, bars, threats %}
 {% from "orca-art.njk" import orca, person %}
+{% from "fin-art.njk" import finLineup, finPair %}
 {% set pageReviewed = sp.reviewed or site.updated %}
 {% set seenOrca = seenPage.byAnimal["41521"] %}
 {% set d = animalDisplays[sp.slug] %}
@@ -86,18 +87,20 @@
 <details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/northern-southern-killer-whales-2018.html">Fisheries and Oceans Canada recovery strategy (2018)</a>; <a href="https://swfsc-publications.fisheries.noaa.gov/publications/CR/2011/2011Durban2.pdf">Durban and Deecke, NOAA (2011)</a>.</p></details>
 
 <h2 id="identify">How to tell what you saw</h2>
-<p>Start with the fin.</p>
-<ul class="orca-points">
-  <li><strong>Male or female?</strong> A straight, pointed fin as tall as a person belongs to an adult male. A shorter, curved fin could be a female or a young male, so those cannot be told apart at a glance.</li>
-  <li><strong>Which type?</strong> In the Pacific Northwest, a saddle patch with a wedge of black cut into it means a resident. A pointed fin, a solid saddle and a small, quiet group suggest Bigg's, but many residents have solid saddles too.</li>
-  <li><strong>Or something else?</strong> {{ seenGuide.animals["41521"].mix.pacific }} From far off, NOAA adds, false killer whales can also pass for female and young orcas.</li>
-</ul>
+<p>Start with the fin. Each drawing shows what you see above the water as the animal surfaces: an orca, and three animals that can be taken for one.</p>
+{{ finLineup(finGuide.lineups.orca, finGuide.animals) }}
+<p class="fin-note">A shorter, curved fin could be a female or a young male, so those two cannot be told apart at a glance. Dall's porpoises are often taken for baby orcas, and from far off, NOAA says, Risso's dolphins and false killer whales can pass for female or young orcas.</p>
+<p class="fin-note">All five are drawn to the same scale. The orca fins follow NOAA's heights. The other three are sized from adult length, and their fin heights are our estimate from NOAA's descriptions. Drawings: Marine Life Wonders.</p>
+<h3 id="resident-or-biggs">Resident or Bigg's?</h3>
+<p>In the Pacific Northwest, look at the tip of the fin and at the saddle patch behind it.</p>
+{{ finPair(finGuide.pairs["resident-biggs"]) }}
+<p class="fin-note">A solid saddle does not rule out a resident, because many residents have one too. A small, quiet group also suggests Bigg's.</p>
 <figure class="orca-sound" id="calls">
   <figcaption><strong>Hear it:</strong> resident orcas calling, recorded underwater near the mouth of Glacier Bay, Alaska. These are the first 56 seconds of a recording 1 minute 25 seconds long. We trimmed the end, where there were few calls, and faded out the last second.</figcaption>
   <audio controls preload="none" src="/audio/orca-resident-calls.mp3"></audio>
   <p class="source-note orca-credit">Recording: <a href="https://www.nps.gov/glba/learn/nature/soundclips.htm">National Park Service, Glacier Bay National Park and Preserve</a> / C. Gabriele.</p>
 </figure>
-<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10966402/">Morin and others (2024)</a>; <a href="https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf">NOAA poster of orca forms</a>; <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="https://www.fisheries.noaa.gov/species/dalls-porpoise">NOAA Fisheries, Dall's porpoise</a>; <a href="https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Rissos-Dolphin.pdf">Sea Watch Foundation, Risso's dolphin</a>.</p></details>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10966402/">Morin and others (2024)</a>; <a href="https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf">NOAA poster of orca forms</a>; <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, killer whale</a>; <a href="https://www.fisheries.noaa.gov/species/dalls-porpoise">NOAA Fisheries, Dall's porpoise</a>; <a href="https://www.fisheries.noaa.gov/species/rissos-dolphin">NOAA Fisheries, Risso's dolphin</a>; <a href="https://www.fisheries.noaa.gov/species/false-killer-whale">NOAA Fisheries, false killer whale</a>; <a href="https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Rissos-Dolphin.pdf">Sea Watch Foundation, Risso's dolphin</a>.</p></details>
 
 <h2 id="sightings">When are orcas seen? Sightings by month</h2>
 <p>Around Seattle and Vancouver, orcas were photographed in every month of the year, most often in September. The charts count orca sightings posted to <a href="https://www.inaturalist.org/">iNaturalist</a> on three of the four coasts in our <a href="/tools/what-could-i-see/">What could I see?</a> tool. The fourth, Cape Cod and the Gulf of Maine, had none.</p>
@@ -223,7 +226,7 @@
 
 <h2 id="sources">Sources</h2>
 <p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
-<details class="src-fold src-all"><summary>Show all 83 sources</summary>
+<details class="src-fold src-all"><summary>Show all 85 sources</summary>
 <p class="sources-group">Agencies and official records</p>
 <ul class="sources">
   <li><a href="{{ sp.noaa }}">NOAA Fisheries: killer whale species profile</a></li>
@@ -232,6 +235,8 @@
   <li><a href="https://www.fisheries.noaa.gov/feature-story/new-research-reveals-full-diversity-killer-whales-two-species-come-view-pacific-coast">NOAA Fisheries (2024, updated 2026): two species come into view on the Pacific coast, with the taxonomy committee vote</a></li>
   <li><a href="https://www.fisheries.noaa.gov/feature-story/lost-skulls-and-latin-how-scientists-chose-names-newly-identified-killer-whale-species">NOAA Fisheries (2024): how scientists chose names for newly identified killer whale species</a></li>
   <li><a href="https://www.fisheries.noaa.gov/species/dalls-porpoise">NOAA Fisheries: Dall's porpoise species profile</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/rissos-dolphin">NOAA Fisheries: Risso's dolphin species profile</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/false-killer-whale">NOAA Fisheries: false killer whale species profile</a></li>
   <li><a href="https://oceanservice.noaa.gov/facts/dolphin.html">NOAA National Ocean Service: are dolphins fish?</a></li>
   <li><a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA: layers of the ocean</a></li>
   <li><a href="https://www.fws.gov/species/orca-orcinus-orca">US Fish and Wildlife Service: orca species page</a></li>

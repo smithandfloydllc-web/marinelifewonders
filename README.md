@@ -50,6 +50,18 @@ The orca page shows its figures as displays: an "at a glance" band, types by oce
 
 An animal with a `glance` entry shows that band under its photo in place of the three key figures, with no other change. The other displays are placed by hand in a custom page body such as `src/_includes/species-orca.njk`: `{% from "displays.njk" import bars %}` then `{{ bars(animalDisplays[sp.slug].distances) }}`. Check every number against the page's sources before adding it. Every figure is real text, and the bars and dots only repeat it, so keep the text when changing a display.
 
+## Fin guide
+
+"How to tell what you saw" on the orca page is a set of drawings of what shows above the water: five animals to one scale, and the resident and Bigg's fins next to each other.
+
+| What | Where |
+| --- | --- |
+| The drawings (one for each key) and the card layouts | `src/_includes/fin-art.njk` |
+| The words for each drawing, with its iNaturalist taxon id | `src/_data/finGuide.json` |
+| Styles | the "Fin guide" block in `src/css/style.css` |
+
+The "What could I see?" tool can use the same drawings: `finGuide.byTaxon[id]` gives the drawing keys for a taxon id from `seen.json`, and `{{ finArt(key, "a-unique-id", finGuide.animals[key].alt) }}` draws one. Every surfacing drawing is 440 units wide at 100 units to the meter, so drawings shown at the same width are to the same scale. Orca fin heights are NOAA's. For the other animals no source gave a fin height, so they are sized from adult length and the fin is an estimate from NOAA's descriptions; the page says so.
+
 ## Commands
 
 ```

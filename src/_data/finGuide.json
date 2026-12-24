@@ -1,0 +1,88 @@
+{
+  "about": "Words for the fin drawings in src/_includes/fin-art.njk. Each animal's key is also the name of its drawing. 'taxon' is the iNaturalist id used in seen.json and seenGuide.json, so the What could I see? tool can look a drawing up with byTaxon.",
+  "byTaxon": {
+    "41446": [
+      "dalls-porpoise"
+    ],
+    "41521": [
+      "orca-male",
+      "orca-female"
+    ],
+    "41541": [
+      "rissos-dolphin"
+    ]
+  },
+  "lineups": {
+    "orca": [
+      "orca-male",
+      "orca-female",
+      "rissos-dolphin",
+      "dalls-porpoise",
+      "false-killer-whale"
+    ]
+  },
+  "animals": {
+    "orca-male": {
+      "name": "Adult male orca",
+      "taxon": "41521",
+      "length": "About 23 ft (7.1 m)",
+      "fin": "Straight and pointed, up to 6 ft (1.8 m).",
+      "color": "Black, with a gray saddle behind the fin.",
+      "giveaway": "A fin as tall as a person.",
+      "alt": "An adult male orca at the surface: a black back, a white patch by the eye, a gray saddle patch and a straight, pointed dorsal fin about 6 feet or 1.8 meters tall."
+    },
+    "orca-female": {
+      "name": "Female or young orca",
+      "taxon": "41521",
+      "length": "About 21 ft (6.3 m) when adult",
+      "fin": "Curved, under 3 ft (0.9 m).",
+      "color": "Black, with a gray saddle behind the fin.",
+      "giveaway": "The white patch by the eye.",
+      "alt": "A female or young orca at the surface: a black back, a white patch by the eye, a gray saddle patch and a curved dorsal fin under 3 feet or 0.9 meters tall."
+    },
+    "rissos-dolphin": {
+      "name": "Risso's dolphin",
+      "taxon": "41541",
+      "length": "8.5 to 13 ft (2.6 to 4 m)",
+      "fin": "Tall and sickle-shaped, in mid-back.",
+      "color": "Slate gray to nearly white.",
+      "giveaway": "Scratches all over. Blunt head, no beak.",
+      "alt": "A Risso's dolphin at the surface: a pale gray back covered in white scratches, a blunt rounded head and a tall, sickle-shaped dorsal fin."
+    },
+    "dalls-porpoise": {
+      "name": "Dall's porpoise",
+      "taxon": "41446",
+      "length": "7 to 8 ft (2.1 to 2.4 m)",
+      "fin": "A small triangle with white trim, often leaning forward.",
+      "color": "Black, with a white patch on each side.",
+      "giveaway": "A fan of spray at speed. No eye patch, no saddle.",
+      "alt": "A Dall's porpoise at the surface: a small black back with a white patch on the side, a small triangular dorsal fin with a white top, and a fan of spray thrown up in front."
+    },
+    "false-killer-whale": {
+      "name": "False killer whale",
+      "length": "Up to 20 ft (6.1 m)",
+      "fin": "Curves backward, in mid-back.",
+      "color": "Dark gray to black all over.",
+      "giveaway": "No eye patch and no saddle.",
+      "alt": "A false killer whale at the surface: a long, slender, all-dark back with a small rounded head and a dorsal fin that curves backward."
+    }
+  },
+  "pairs": {
+    "resident-biggs": [
+      {
+        "art": "saddle-resident",
+        "name": "Resident",
+        "fin": "Rounded at the tip.",
+        "saddle": "Often has a wedge of black cut into it. Only residents have this open saddle.",
+        "alt": "A resident orca's dorsal fin and back: the fin tip is rounded and the gray saddle patch has a wedge of black cut into it."
+      },
+      {
+        "art": "saddle-biggs",
+        "name": "Bigg's (transient)",
+        "fin": "Wider at the base, more triangular and pointed at the tip.",
+        "saddle": "Solid, large, and reaching forward under the fin.",
+        "alt": "A Bigg's orca's dorsal fin and back: the fin is wide at the base and pointed at the tip, and the gray saddle patch is solid and reaches forward under the fin."
+      }
+    ]
+  }
+}

@@ -809,6 +809,51 @@ a.term:hover { color: var(--sea); }
 .orca-art .o-t { font-weight: 600; fill: var(--abyss); }
 .orca-art .o-s { font-weight: 400; fill: var(--muted); }
 
+/* Fin guide (src/_includes/fin-art.njk, words in src/_data/finGuide.json).
+   Made to be read outdoors on a phone: dark ink on white, strong outlines, no pale text. */
+.fin-guide, .fin-pair { list-style: none; margin: 1.2rem 0; padding: 0; display: grid; gap: .9rem; }
+.fin-guide { grid-template-columns: repeat(3, 1fr); }
+.fin-pair { grid-template-columns: 1fr 1fr; }
+.fin-card { margin: 0; background: #fff; border: 2px solid var(--deep); border-radius: var(--radius); padding: 0 .9rem 1rem; color: var(--abyss); font-size: 1.02rem; line-height: 1.4; overflow: hidden; }
+.fin-frame { display: flex; align-items: flex-end; margin: 0 -.9rem .8rem; }
+/* Three to a row: the first row is as tall as the tallest drawing, so its water lines meet. */
+.fin-guide .fin-card:nth-child(-n+3) .fin-frame { aspect-ratio: 440 / 296; }
+.fin-art { display: block; width: 100%; height: auto; }
+.fin-art .f-body, .fin-art .f-cut { fill: #12222f; }
+.fin-art .f-body { stroke: #12222f; stroke-width: 2; stroke-linejoin: round; }
+.fin-art .f-pale { fill: #9aa6ad; stroke: #12222f; stroke-width: 5; stroke-linejoin: round; }
+.fin-art .f-pale-fill { fill: #9aa6ad; }
+.fin-art .f-saddle { fill: #b4bec4; }
+.fin-art .f-white { fill: #fff; }
+.fin-art .f-trim { stroke: #12222f; stroke-width: 2; stroke-linejoin: round; }
+.fin-art .f-edge { fill: none; stroke: #12222f; stroke-width: 2; }
+.fin-art .f-scratch { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+.fin-art .f-spray { fill: none; stroke: var(--sea); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 9 7; }
+.fin-art .f-drop { fill: none; stroke: var(--sea); stroke-width: 6; stroke-linecap: round; }
+.fin-art .f-water { fill: var(--sea); }
+.fin-art .f-wave { fill: none; stroke: #fff; stroke-opacity: .6; stroke-width: 2; }
+.fin-art .f-bar { fill: none; stroke: var(--abyss); stroke-width: 3; }
+.fin-art .f-text { font: 600 24px var(--sans); fill: var(--abyss); }
+.fin-card h3 { font-size: 1.2rem; margin: 0; }
+.fin-length { margin: .15rem 0 0; font-weight: 600; }
+.fin-card dl { margin: 0; }
+.fin-card dl > div { margin-top: .55rem; }
+.fin-card dt { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); }
+.fin-card dd { margin: 0; }
+.fin-tell dd { font-weight: 600; }
+.fin-note { color: var(--abyss); }
+.fin-art, .fin-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media (max-width: 760px) {
+  .fin-guide { grid-template-columns: 1fr; }
+  .fin-guide .fin-card:nth-child(-n+3) .fin-frame { aspect-ratio: auto; }
+  .fin-guide .fin-card { font-size: 1.1rem; }
+  .fin-guide .fin-card h3 { font-size: 1.35rem; }
+  .fin-guide .fin-card dl > div { display: grid; grid-template-columns: 5.6rem 1fr; align-items: baseline; margin-top: .4rem; }
+  .fin-pair { gap: .6rem; }
+  .fin-pair .fin-card { padding: 0 .7rem .8rem; }
+  .fin-pair .fin-frame { margin: 0 -.7rem .7rem; }
+}
+
 /* Data displays (src/_includes/displays.njk, numbers from src/_data/animalDisplays.json).
    Every figure is also text, so nothing here is needed to read the page. */
 [class^="oc-"] :where(p, ul, dl, dd, dt, h3, h4), :where(ul, dl, figure)[class^="oc-"] { margin: 0; padding: 0; }
