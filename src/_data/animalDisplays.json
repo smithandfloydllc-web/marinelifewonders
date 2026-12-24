@@ -172,7 +172,7 @@
     "ever": {
       "max": 340,
       "rows": [
-        { "who": "Blue whale, the largest", "value": 199, "text": "330,000 to 439,000 lb (150 to 199 tonnes)" },
+        { "who": "Blue whale, the largest", "value": 270, "text": "330,000 to 595,000 lb (150 to 270 tonnes)" },
         { "who": "Perucetus, 2023 estimate", "tag": "Disputed", "value": 340, "text": "187,000 to 750,000 lb (85 to 340 tonnes)" },
         { "who": "Perucetus, 2024 reassessment", "value": 114, "text": "132,000 to 251,000 lb (60 to 114 tonnes)" },
         { "who": "Argentinosaurus", "value": 90, "text": "143,000 to 198,000 lb (65 to 90 tonnes)" },
@@ -182,7 +182,7 @@
     },
     "sizes": [
       { "who": "Average adult", "note": "Off California", "length": "75 ft (23 m)", "weight": "154,000 lb (70 tonnes)" },
-      { "who": "Largest, North Atlantic and North Pacific", "length": "About 90 ft (27 m)", "weight": "More than 100,000 lb (45 tonnes)" },
+      { "who": "Largest, North Atlantic and North Pacific", "length": "About 90 ft (27 m)", "weight": "No reliable figure found" },
       { "who": "Largest, Antarctic", "length": "About 110 ft (33.5 m)", "weight": "More than 330,000 lb (150 tonnes)" },
       { "who": "Largest pygmy blue whale", "length": "79 ft (24.1 m)", "weight": "No figure found" },
       { "who": "Longest in whaling records", "note": "Antarctic, 1930", "length": "108 ft (33 m)", "weight": "No weight recorded" },

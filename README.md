@@ -52,7 +52,7 @@ Taken from the orca and blue whale pages. Later animal pages follow it. A page w
 
 **Length**
 
-About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-whale` counts them: the page body with its folds closed, without the contents list, the drawings or the quiz. The blue whale page is 4,039 and the orca page 4,145.
+About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-whale` counts them: the page body with its folds closed, without the contents list, the drawings or the quiz. The blue whale page is 4,077 and the orca page 4,145.
 
 - Fold each section's sources behind its "Sources" link (`details.src-fold`), and the full list at the end.
 - Fold long reference tables behind a label that says what is in them (`details.more-fold`, with a summary that starts "Table:"). The print script opens every fold.
@@ -73,7 +73,7 @@ Use a display where a figure is easier to see than to read: the glance band, bar
 **Units**
 
 - Feet and meters for lengths, miles and kilometers for distances.
-- Pounds and tonnes for weights, never "tons". Before converting a source's "tons", check which ton it means: NOAA's are US tons of 2,000 pounds, and most journal papers mean metric tonnes even when they write "tons". If the source does not make it clear, leave the figure out.
+- Pounds and tonnes for weights. Add one sentence giving the animal's main weight in US tons, labeled as US tons, and use "tons" nowhere else. Before converting a source's "tons", check which ton it means: NOAA's are US tons of 2,000 pounds, and most journal papers mean metric tonnes even when they write "tons". If the source does not make it clear, leave the figure out.
 - A figure that appears on more than one page must be the same on each. The blue whale's food is about 16 tonnes (35,000 pounds) on a feeding day everywhere, and NOAA's lower figure is mentioned only on the blue whale page.
 
 ## Data displays on animal pages
