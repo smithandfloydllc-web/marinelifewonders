@@ -1,0 +1,481 @@
+{#- The blue whale page body. Included by src/marine-mammals/species.njk because the blue whale has "custom": true in
+    species.json. It follows the orca page: every fact is answered once, each section's sources fold behind a "Sources"
+    link, and the full list is at the end.
+    Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("blue-whale").
+    Drawings: src/_includes/whale-art.njk (scale drawings, the height tool, the surface guide) and orca-art.njk.
+    The monthly chart reads the saved iNaturalist totals through seenPage.byAnimal (taxon 41553). -#}
+{% from "seen-chart.njk" import chart %}
+{% from "displays.njk" import depth, figureRow, bars, threats, populations %}
+{% from "whale-art.njk" import blueWhale, elephant, sauropod, bus, standing, heart, surface, youBeside, youScript, herd %}
+{% from "orca-art.njk" import orca %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set seenBlue = seenPage.byAnimal["41553"] %}
+{% set d = animalDisplays[sp.slug] %}
+<details class="toc" open data-fold="narrow">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">
+  <ol>
+    <li><a href="#size">How big it is</a></li>
+    <li><a href="#you">You beside a blue whale</a></li>
+    <li><a href="#compare">Bus, elephant, orca, dinosaur</a></li>
+    <li><a href="#heart">Heart, tongue and newborn</a></li>
+    <li><a href="#biggest">Biggest and longest animals</a></li>
+    <li><a href="#ever">Was anything ever bigger?</a></li>
+    <li><a href="#sizes">Typical and record sizes</a></li>
+    <li><a href="#mammal">Mammal or fish, and the name</a></li>
+    <li><a href="#diet">Food and feeding</a></li>
+    <li><a href="#life">Predators, lifespan and calves</a></li>
+    <li><a href="#diving">Speed and diving</a></li>
+    <li><a href="#range">Where they live</a></li>
+    <li><a href="#numbers">How many are left</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#sightings">Sightings by month</a></li>
+    <li><a href="#watching">Where and when to look</a></li>
+    <li><a href="#identify">What you would see</a></li>
+    <li><a href="#calls">Hear a blue whale</a></li>
+    <li><a href="#story">The whales that came back</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+</details>
+
+<h2 id="size">How big is a blue whale?</h2>
+<p>An adult blue whale of average length is about 75 feet (23 m) long and weighs about 154,000 pounds (70 tonnes), and the largest, in the Antarctic, reach about 110 feet (33.5 m) and more than 330,000 pounds (150 tonnes). The average is the one researchers used for whales off California. The largest figures are NOAA Fisheries', which calls the blue whale the largest animal ever to live on our planet. Females are slightly larger than males.</p>
+
+<h3 id="you">You beside a blue whale</h3>
+{{ youBeside(d.you) }}
+{{ youScript() }}
+
+<h3 id="compare">Beside a bus, an elephant, an orca and the largest dinosaur</h3>
+<figure class="scale-art scale-art--wide">
+  <svg viewBox="-0.8 -3.6 41 37.4" role="img" aria-label="Scale drawing in three rows. Top: a blue whale of average adult length, 75 feet or 23 meters, under a dashed line marking the longest in whaling records, 108 feet or 33 meters. Middle: the dinosaur Patagotitan, about 123 feet or 37.5 meters, longer than the whale, with a long neck and tail. Bottom: a London double-decker bus 37 feet or 11.2 meters long, an African elephant 10.5 feet or 3.2 meters tall at the shoulder, a male orca 23 feet or 7.1 meters long, and a person 5 feet 7 inches or 1.7 meters tall.">
+    <path class="sc-rule" d="M0,-1 H33 M0,-1.6 V-.4 M33,-1.6 V-.4"/>
+    <text class="sc-lab" x="0" y="-2.1">Longest in whaling records</text>
+    {{ blueWhale("cmp", "scale(0.23)") }}
+    <text class="sc-lab" x="0" y="7.6">Blue whale</text>
+    <path class="sc-ground" d="M-0.8,20.4 H40.2 M-0.8,30.4 H40.2"/>
+    {{ sauropod("translate(0,20.4) scale(0.375)") }}
+    <text class="sc-lab" x="0" y="22.6">Patagotitan</text>
+    {{ bus(11.23, 4.42, "translate(0,30.4)") }}
+    <text class="sc-lab" x="0" y="32.6">Bus</text>
+    {{ elephant("translate(14,30.4) scale(0.032)") }}
+    <text class="sc-lab" x="13.6" y="32.6">Elephant</text>
+    {{ orca("cmp-o", "male", "translate(22.5,24.9) scale(0.071)") }}
+    <text class="sc-lab" x="22.5" y="32.6">Orca</text>
+    {{ standing("translate(37.6,30.4) scale(0.017)") }}
+    <text class="sc-lab" x="39.8" y="32.6" text-anchor="end">Person</text>
+  </svg>
+  <figcaption>All to one scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="scale-key">
+  <li><b>Blue whale, average adult</b> 75 ft (23 m). The dashed line is the longest in whaling records, 108 ft (33 m)</li>
+  <li><b>Patagotitan</b> about 123 ft (37.5 m). A museum cast stands 28 ft (8.5 m) tall at the head</li>
+  <li><b>London double-decker bus</b> 36 ft 10 in (11.23 m) long, 14 ft 6 in (4.42 m) high. An average blue whale is as long as two</li>
+  <li><b>African elephant, average bull</b> 10 ft 6 in (3.2 m) at the shoulder</li>
+  <li><b>Orca, typical adult male</b> 23 ft (7.1 m)</li>
+  <li><b>Person</b> 5 ft 7 in (1.7 m)</li>
+</ul>
+<p>Patagotitan is the giant dinosaur whose size is known with the most confidence, the Natural History Museum in London says, because its skeletons are far more complete than those of its rivals. It was longer than any blue whale. At an estimated 126,000 pounds (57 tonnes), it weighed less than an average one.</p>
+
+<h3 id="elephants">How many elephants does a blue whale weigh?</h3>
+<figure class="herd">
+  {{ herd(25, 12) }}
+  <figcaption><b>About 12 elephants for an average adult, and 25 for the largest</b><span>An average African bush elephant bull weighs about 13,200 pounds (6 tonnes). The 12 darker elephants add up to an average adult blue whale. All 25 add up to NOAA's figure for the largest, more than 330,000 pounds (150 tonnes).</span></figcaption>
+</figure>
+
+<h3 id="heart">The heart, the tongue and a newborn</h3>
+<p>Each drawing is to scale beside a person 5 ft 7 in (1.7 m) tall.</p>
+<ul class="parts">
+  <li>
+    <figure class="scale-art scale-art--part"><svg viewBox="0 0 3.2 2.4" role="img" aria-label="Scale drawing. A blue whale's heart, 3 feet 6 inches or 106 centimeters long, reaches to about the hip of a standing person. Beside it a ring the size of a human head stands for the aorta.">
+      {{ heart("translate(0.25,1.14) scale(0.01062)") }}
+      <circle class="sc-ring" cx="1.72" cy="1.98" r=".2"/><circle class="sc-hole" cx="1.72" cy="1.98" r=".145"/>
+      {{ standing("translate(2.65,2.2) scale(0.017)") }}
+      <path class="sc-ground" d="M0,2.2 H3.2"/>
+    </svg></figure>
+    <h3>Heart: 386 lb (175 kg)</h3>
+    <p>A blue whale heart preserved whole at the Royal Ontario Museum came from a 76-foot (23 m) female and weighed 386 pounds (175 kg). Preserved, it is 3 ft 6 in long and 3 ft 2 in wide (106 by 96 cm).</p>
+    <p class="myth"><b>Not the size of a car.</b> NOAA compares its weight to a studio piano. The museum says a human head would fit in the main artery, the aorta, drawn here as a ring. The National Park Service repeats the claim that a person could crawl through it but gives no measurement, and we found none that supports it.</p>
+  </li>
+  <li>
+    <figure class="scale-art scale-art--part"><svg viewBox="0 0 4.8 3.6" role="img" aria-label="Scale drawing. An African elephant cow, 8 feet 6 inches or 2.6 meters at the shoulder, beside a standing person. She weighs about what a blue whale's tongue weighs.">
+      {{ elephant("translate(0.4,3.3) scale(0.026)") }}
+      {{ standing("translate(4.25,3.3) scale(0.017)") }}
+      <path class="sc-ground" d="M0,3.3 H4.8"/>
+    </svg></figure>
+    <h3>Tongue: about 6,000 lb (2.7 tonnes)</h3>
+    <p>That weight is the North Atlantic Marine Mammal Commission's. No source gives the tongue's length or width, so the drawing shows its weight as an animal: an average African elephant cow, at 6,600 pounds (3 tonnes).</p>
+    <p class="myth"><b>As heavy as an elephant?</b> As a cow elephant, roughly. An average bull weighs twice as much. We found no published weighing of a blue whale's tongue.</p>
+  </li>
+  <li>
+    <figure class="scale-art scale-art--part"><svg viewBox="0 0 9.6 7.2" role="img" aria-label="Scale drawing. A newborn blue whale, 23 feet or 7 meters long, about four times the height of the standing person beside it.">
+      {{ blueWhale("calf", "translate(0.4,2.3) scale(0.07)") }}
+      {{ standing("translate(8.7,6.6) scale(0.017)") }}
+      <path class="sc-ground" d="M0,6.6 H9.6"/>
+    </svg></figure>
+    <h3>Newborn: 23 ft (7 m)</h3>
+    <p>A calf is about 23 feet (7 m) long at birth, the length of a grown male orca, and weighs about 5,500 pounds (2.5 tonnes). On its mother's milk it gains about 200 pounds (90 kg) a day.</p>
+    <p class="myth"><b>How much milk?</b> Sources disagree: more than 50 US gallons (190 liters) a day, a NOAA biologist wrote in 1972, and 600 liters (160 US gallons), says the Natural History Museum in London. We found no published measurement.</p>
+  </li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, blue whale</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6911174/">Goldbogen and others, PNAS (2019)</a>, average adult; <a href="https://peerj.com/articles/715/">McClain and others, PeerJ (2015)</a>, longest in whaling records; <a href="https://www.nhm.ac.uk/discover/dino-directory/patagotitan.html">Natural History Museum, Patagotitan</a>; <a href="https://www.fieldmuseum.org/exhibition/halls-and-galleries/maximo-titanosaur">Field Museum, cast height</a>; <a href="https://foi.tfl.gov.uk/FOI-1423-2223/New%20Routemaster%20Technical%20Specification%20FOI.pdf">Transport for London, New Routemaster specification</a>; <a href="https://www.app.pan.pl/archive/published/app61/app001362014.pdf">Larramendi, Acta Palaeontologica Polonica (2016)</a>, elephants; <a href="https://repository.library.noaa.gov/view/noaa/65253">Groskreutz and others (2019)</a>, orca; <a href="https://journal.plastination.org/articles/the-challenges-of-plastinating-a-blue-whale-balaenoptera-musculus-heart/">Miller and others, Journal of Plastination (2017)</a>, the heart; <a href="https://www.fisheries.noaa.gov/feature-story/big-hearted-blue-whale">NOAA Fisheries, the big-hearted blue whale</a>; <a href="https://www.rom.on.ca/collections-research/rom-research/blue-whale">Royal Ontario Museum, blue whale</a>; <a href="https://www.nps.gov/places/blue-whale.htm">National Park Service, blue whale</a>, the crawling claim; <a href="https://nammco.no/blue-whale/">North Atlantic Marine Mammal Commission, blue whale</a>; <a href="https://swfsc-publications.fisheries.noaa.gov/publications/CR/1972/7235.PDF">Rice (1972), NOAA Southwest Fisheries Science Center</a>, newborn and milk; <a href="https://www.antarctica.gov.au/about-antarctica/animals/whales/blue-whale/">Australian Antarctic Division, blue whale</a>; <a href="https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-wonderful-whales">NOAA Fisheries, whale facts</a>; <a href="https://www.nhm.ac.uk/discover/ten-animals-we-have-saved-from-extinction.html">Natural History Museum, milk figure</a>.</p></details>
+
+<h2 id="biggest">Which animal is the biggest, and which is the longest?</h2>
+<p>The blue whale is the heaviest animal alive and the longest that has been measured reliably. By weight nothing comes close: NOAA's largest figure for a blue whale is well over one and a half times its largest for any other whale.</p>
+<h3 class="oc-caption-head">Heaviest: the largest weight NOAA gives for each</h3>
+{{ bars(d.heaviest) }}
+<p class="oc-caption">Bars are drawn to scale. NOAA gives these in pounds or US tons. The sperm whale figure is for a typical male.</p>
+<h3 class="oc-caption-head">Longest: the greatest length reported for each</h3>
+{{ bars(d.longest) }}
+<p class="oc-caption">Bars are drawn to scale. The sperm whale record is one male in whaling records. NOAA gives 52 feet (15.8 m) for males.</p>
+<p>Three other animals are sometimes called the longest, and none has a measurement to match the whale's. A lion's mane jellyfish with tentacles of more than 120 feet (36.6 m) rests on one report from 1865, which a 2015 review of ocean giants doubted because it says nothing of how the animal was measured. The giant siphonophore, a colony of specialized parts that work as one animal and no thicker than a broomstick, is estimated by the Monterey Bay Aquarium Research Institute to grow to about 130 feet (40 m). The bootlace worm is credited with 160 to 200 feet (50 to 60 m), but no specimen of that length has been kept. Worms of nearly 100 feet (30 m) have been found repeatedly.</p>
+
+<h3 id="ever">Was anything ever bigger?</h3>
+<p>Longer, yes. Heavier, not on the evidence so far.</p>
+{{ bars(d.ever) }}
+<p class="oc-caption">Bars are drawn to scale, at the top of each estimate.</p>
+<p>The closest challenger is <em>Perucetus colossus</em>, a fossil whale described in 2023 from 13 vertebrae, four ribs and a hip bone. Its describers estimated 85 to 340 tonnes, enough to rival the blue whale. A 2024 reassessment cut that to between 60 and 114 tons and concluded that it did not outweigh today's blue whales: an animal 56 to 66 feet (17 to 20 m) long would have to be several times denser than a whale to match one of 98 feet (30 m).</p>
+<p>Among dinosaurs, Patagotitan is known from at least six partial skeletons. Argentinosaurus may have been heavier, but it is known from about 13 bones. The largest estimate for a sea reptile is about 82 feet (25 m), for the ichthyosaur Ichthyotitan, worked out from two jaw bones. Water carries a whale's weight, which is how it can grow heavier than any animal that had to stand on legs, the Natural History Museum's dinosaur specialist points out.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note">NOAA Fisheries species pages: <a href="{{ sp.noaa }}">blue</a>, <a href="https://www.fisheries.noaa.gov/species/north-pacific-right-whale">North Pacific right</a>, <a href="https://www.fisheries.noaa.gov/species/bowhead-whale">bowhead</a>, <a href="https://www.fisheries.noaa.gov/species/southern-right-whale">southern right</a>, <a href="https://www.fisheries.noaa.gov/species/fin-whale">fin</a>, <a href="https://www.fisheries.noaa.gov/species/sperm-whale">sperm</a> and <a href="https://www.fisheries.noaa.gov/species/humpback-whale">humpback</a> whales; <a href="https://peerj.com/articles/715/">McClain and others, PeerJ (2015)</a>, records, whale shark and jellyfish; <a href="https://annualreport.mbari.org/2021/story/mbari-reveals-a-dazzling-diversity-of-delicate-drifters">Monterey Bay Aquarium Research Institute (2021)</a>, siphonophore; <a href="http://www.repository.naturalis.nl/document/93745">Gittenberger and Schipper, Zoologische Mededelingen (2008)</a> and <a href="https://www.nature.com/articles/s41598-018-22305-w">Jacobsson and others, Scientific Reports (2018)</a>, bootlace worm; <a href="https://www.nature.com/articles/s41586-023-06381-1">Bianucci and others, Nature (2023)</a> and <a href="https://peerj.com/articles/16978/">Motani and Pyenson, PeerJ (2024)</a>, Perucetus; <a href="https://royalsocietypublishing.org/doi/10.1098/rspb.2017.1219">Carballido and others, Proceedings of the Royal Society B (2017)</a>, <a href="https://doi.org/10.1080/02724634.2020.1793158">Otero and others, Journal of Vertebrate Paleontology (2020)</a> and <a href="https://www.nhm.ac.uk/discover/dino-directory/patagotitan.html">Natural History Museum</a>, Patagotitan; <a href="https://www.nature.com/articles/srep06196">Lacovara and others, Scientific Reports (2014)</a>, <a href="https://doi.org/10.2992/007.085.0403">Paul, Annals of Carnegie Museum (2019)</a> and <a href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1001853">Benson and others, PLOS Biology (2014)</a>, Argentinosaurus; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0300289">Lomax and others, PLOS ONE (2024)</a>, Ichthyotitan; <a href="https://www.nhm.ac.uk/discover/why-were-dinosaurs-so-big.html">Natural History Museum, why were dinosaurs so big?</a>; <a href="https://www.app.pan.pl/archive/published/app61/app001362014.pdf">Larramendi (2016)</a>, elephant.</p></details>
+
+<h2 id="sizes">How long and heavy do blue whales get? Typical and record sizes</h2>
+<p>No whole blue whale has ever been weighed, so every weight is either a sum of pieces or an estimate. In US tons of 2,000 pounds, an average adult weighs about 77 tons and the largest more than 165.</p>
+<table class="size-table">
+  <thead><tr><th scope="col">Which whale</th><th scope="col">Length</th><th scope="col">Weight</th></tr></thead>
+  <tbody>
+    {% for r in d.sizes %}<tr><th scope="row">{{ r.who }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</th><td data-l="Length">{{ r.length }}</td><td data-l="Weight">{{ r.weight }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>Accounts of the one whale weighed in pieces differ, from 285,600 pounds (130 tonnes), before allowing for lost blood, to 150 tons. For the very largest whales there are only estimates: whalers arrived at 419,000 and 439,000 pounds (190 and 199 tonnes) from how many cookers a carcass filled, and a 2024 study calculated about 270 tons for a whale of 108 feet (33 m).</p>
+<p>Lengths above 100 feet (30.5 m) from before the 1920s are doubted, because some may have been taken in Norwegian feet, which are longer than British ones.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6911174/">Goldbogen and others, PNAS (2019)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, blue whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/27399">NOAA recovery plan (2020)</a>; <a href="https://open.uct.ac.za/bitstreams/e04f732e-7a0d-4b1c-9cbf-9cb8d031939a/download">Branch, International Whaling Commission Scientific Committee paper SC/58/SH8</a>, pygmy blue whale; <a href="https://peerj.com/articles/715/">McClain and others, PeerJ (2015)</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC444.pdf">NOAA identification guide, eastern North Pacific (NMFS Circular 444, 1982)</a>, longest measured by scientists; <a href="https://swfsc-publications.fisheries.noaa.gov/publications/CR/1972/7235.PDF">Rice (1972)</a>, <a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf">NOAA identification guide, western North Atlantic (CIRC-396, 1976)</a> and <a href="https://peerj.com/articles/16978/">Motani and Pyenson, PeerJ (2024)</a>, the whale weighed in pieces; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr464/mfr4644.pdf">Mizroch and others, Marine Fisheries Review (1984)</a>, newborn and weaning, with Rice (1972) for their weights.</p></details>
+
+<h2 id="mammal">Is a blue whale a mammal or a fish?</h2>
+<p>A blue whale is a mammal. Whales breathe air, are warm-blooded and bear live young that are nursed by their mothers, NOAA says. It is a baleen whale, with plates of baleen in place of teeth, and belongs to the rorqual family, Balaenopteridae, in the class Mammalia.</p>
+<p>Carl Linnaeus named it in 1758, as <em>Balaena musculus</em>. It is now <em>Balaenoptera musculus</em>. The word <em>musculus</em> can be read as "muscle" or as "little mouse", and the Carnegie Museum of Natural History says the name is thought to be a joke, since Linnaeus gave the house mouse the same species name.</p>
+<p>It is called blue because its mottled blue-gray skin looks light blue under water. An old name is sulphur-bottom. Some whales carry a yellowish tinge on the belly, which a NOAA guide puts down to tiny algae called diatoms that build up during long stays in cold water.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fisheries.noaa.gov/new-england-mid-atlantic/quiz-page-test-your-knowledge">NOAA Fisheries, whale quiz</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, blue whale</a>; <a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=137090">World Register of Marine Species</a>; <a href="https://carnegiemnh.org/scientist-takeover-mammals/">Carnegie Museum of Natural History</a>; <a href="https://nammco.no/blue-whale/">North Atlantic Marine Mammal Commission</a>; <a href="https://repository.library.noaa.gov/view/noaa/27399">NOAA recovery plan (2020)</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf">NOAA identification guide, western North Atlantic (1976)</a>.</p></details>
+
+<h2 id="diet">What do blue whales eat?</h2>
+<p>Blue whales eat krill, small shrimp-like animals, and almost nothing else. Which krill depends on the ocean: <em>Thysanoessa spinifera</em> and <em>Euphausia pacifica</em> off California, <em>Meganyctiphanes norvegica</em> in the Gulf of St. Lawrence, and Antarctic krill, <em>Euphausia superba</em>, in the Southern Ocean.</p>
+<p>The one well-documented exception is off Sri Lanka, where 87% of the prey DNA in blue whale droppings came from sergestid shrimp and only 8% from krill. NOAA's species page says fish and copepods may occasionally be eaten. Its recovery plan treats those finds as accidents, and notes that reports of blue whales eating red crabs off Baja California have never been confirmed. A blue whale has no teeth.</p>
+<h3 id="how-much">How much does a blue whale eat in a day?</h3>
+<p>About 16 tonnes (35,000 pounds) of krill on a day of feeding. That is the middle estimate of a 2021 study that tagged whales off California and measured the krill around them. NOAA's species page says some of the biggest whales may eat up to 6 tons a day and gives no basis for the figure. The study found earlier estimates about three times too low, and says its own may run high because it assumes every mouthful is full.</p>
+{{ figureRow(d.feeding) }}
+<p>The calorie figure is our arithmetic: 16 tonnes at the energy value the study used for this krill, 3,628 kilojoules a kilogram. No source states a daily total. It counts what is swallowed, and about 84% of that is absorbed.</p>
+<h3 id="how-it-feeds">How does a blue whale feed?</h3>
+<p>By lunge feeding: taking a swarm of krill in one enormous mouthful of water, then straining the water out.</p>
+<ol class="steps">
+  <li><strong>The lunge.</strong> The whale speeds up to about 8 mph (13 km/h) and opens its mouth to roughly 80 degrees.</li>
+  <li><strong>The gulp.</strong> Pleats of skin from chin to navel unfold like an accordion and the tongue turns inside out, making a pouch. A 2019 study describes the mouthful as larger than the whale's own body. An earlier model of an 82-foot (25 m) whale gives a smaller figure: 80 cubic meters, or 21,000 US gallons.</li>
+  <li><strong>The squeeze.</strong> The mouth closes, and the throat and tongue push the water out through as many as 400 baleen plates on each side of the upper jaw, each about 20 inches (0.5 m) long.</li>
+  <li><strong>The swallow.</strong> Krill caught on the fringed inner edge of the baleen are swallowed. Lunging takes about 20 seconds and filtering about 55.</li>
+</ol>
+<p>Tagged whales averaged 3.5 lunges on each feeding dive. A lunge costs the whale 770 to 1,930 kcal (3,226 to 8,071 kilojoules) and, in the densest swarms, returns up to 237 times that.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, blue whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/27399">NOAA recovery plan (2020)</a>; <a href="https://wildlife-species.canada.ca/species-risk-registry/virtual_sara/files/cosewic/sr_blue_whale_e.pdf">Committee on the Status of Endangered Wildlife in Canada, status report (2002)</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2018.00104/full">de Vos and others, Frontiers in Marine Science (2018)</a>; <a href="https://www.nature.com/articles/s41586-021-03991-5">Savoca and others, Nature (2021)</a>; <a href="https://journals.biologists.com/jeb/article/214/1/131/10226/Mechanics-hydrodynamics-and-energetics-of-blue">Goldbogen and others, Journal of Experimental Biology (2011)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6911174/">Goldbogen and others, PNAS (2019)</a>.</p></details>
+
+<h2 id="life">What hunts blue whales, and how long do they live?</h2>
+<p>Orcas are the only animals confirmed to have killed blue whales. How often it happens is not known. An adult has little to fear from predators, NOAA's recovery plan says, and calves are the most at risk. The first confirmed kills were recorded off Bremer Bay in Western Australia: an adult in March 2019, taken by about 14 orcas, a calf two weeks later and another young whale in 2021. Scars show that attacks are more common than kills. At least a quarter of the blue whales seen in Mexico's Gulf of California carry marks thought to be the tooth rakes of orcas, according to unpublished counts cited in Canada's status report.</p>
+<p>Blue whales are estimated to live around 80 to 90 years. Age is read from the wax plug in a dead whale's ear, which builds up in light and dark layers like the rings of a tree. A plug from a 70-foot (21.2 m) male that died off California in 2007 had 24 layers, two for each of his 12 years.</p>
+{{ figureRow(d.calves) }}
+<p>Calves are born in winter. Mothers with young calves are regularly seen in the Gulf of California from December through March, but the breeding grounds of some populations have never been found. A calf is weaned at about seven months.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://repository.library.noaa.gov/view/noaa/27399">NOAA recovery plan (2020)</a>; <a href="https://doi.org/10.1111/mms.12906">Totterdell and others, Marine Mammal Science (2022)</a>, with details from <a href="https://news.flinders.edu.au/blog/2022/02/01/first-records-of-orcas-hunting-largest-animals-on-earth/">Flinders University's account by the authors</a>; <a href="https://wildlife-species.canada.ca/species-risk-registry/virtual_sara/files/cosewic/sr_blue_whale_e.pdf">Committee on the Status of Endangered Wildlife in Canada (2002)</a>, tooth marks; <a href="{{ sp.noaa }}">NOAA Fisheries, blue whale</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3801066/">Trumble and others, PNAS (2013)</a>, the earplug; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr464/mfr4644.pdf">Mizroch and others, Marine Fisheries Review (1984)</a>.</p></details>
+
+<h2 id="diving">How fast do blue whales swim, and how deep do they dive?</h2>
+<p>A blue whale usually swims at about 5 mph (8 km/h) and can pass 20 mph (32 km/h) in short bursts, NOAA says. A feeding dive lasts about 10 minutes.</p>
+{{ depth(d.depth) }}
+<p>Between dives a whale spends two or three minutes at the surface and takes about 10 breaths through the pair of blowholes on top of its head. The longest dive in the tag studies read for this page lasted 16.5 minutes. Canada's status report mentions rare dives of 36 minutes in the St. Lawrence. A 2001 study calculated that a blue whale carries enough oxygen to stay down for about 31 minutes, twice as long as the longest dive it recorded.</p>
+<p>The first heart rate recorded from a wild blue whale, reported in 2019 from Monterey Bay, fell to 4 to 8 beats a minute during dives, and as low as 2. At the surface it rose to between 25 and 37.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, blue whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/27399">NOAA recovery plan (2020)</a>; <a href="https://journals.biologists.com/jeb/article/214/1/131/10226/Mechanics-hydrodynamics-and-energetics-of-blue">Goldbogen and others, Journal of Experimental Biology (2011)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6911174/">Goldbogen and others, PNAS (2019)</a>; <a href="https://wildlife-species.canada.ca/species-risk-registry/virtual_sara/files/cosewic/sr_blue_whale_e.pdf">Committee on the Status of Endangered Wildlife in Canada (2002)</a>; <a href="https://europepmc.org/article/MED/11440866">Croll and others, Comparative Biochemistry and Physiology (2001)</a>.</p></details>
+
+<h2 id="range">Where do blue whales live?</h2>
+<p>Blue whales live in every ocean except the Arctic, NOAA says, and in the North Atlantic they are regularly seen up to the edge of the ice. They are missing from some enclosed seas, the Mediterranean among them, and there are virtually no records from the Gulf of Mexico or the Caribbean. Within an ocean they avoid the nutrient-poor centers and gather where upwelling and ocean fronts feed dense krill.</p>
+<p>Most populations move with the seasons, feeding in cooler waters in summer and wintering in warmer ones, but the pattern is not simple. One whale was photographed off both Iceland and Mauritania, about 3,200 miles (5,200 km) apart. Blue whales in the northern Indian Ocean stay in tropical water all year, and the Australian Antarctic Division says the breeding grounds of Southern Hemisphere blue whales are still unknown.</p>
+<h3 id="subspecies">How many kinds of blue whale are there?</h3>
+<p>Four subspecies have names, and a fifth, off Chile, is recognized by NOAA and the IUCN but not yet named.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">Subspecies</th><th scope="col">Where</th><th scope="col">Size</th></tr></thead>
+  <tbody>
+    {% for r in d.subspecies %}<tr><th scope="row">{{ r.name }}{% if r.sci %} <small><em>{{ r.sci }}</em></small>{% endif %}</th><td data-l="Where">{{ r.where }}</td><td data-l="Size">{{ r.size }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>The Society for Marine Mammalogy's list of species, updated in April 2026, names the first four. It notes the evidence that the Chilean whales differ but has not given them a name.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, blue whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/27399">NOAA recovery plan (2020)</a>; <a href="{{ sp.iucnSrc[1] }}">IUCN Red List (2018)</a>; <a href="https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/">Society for Marine Mammalogy, list of species and subspecies (2026)</a>; <a href="https://www.int-res.com/articles/esr2020/43/n043p291.pdf">Leslie and others, Endangered Species Research (2020)</a>, sizes; <a href="https://open.uct.ac.za/bitstreams/e04f732e-7a0d-4b1c-9cbf-9cb8d031939a/download">Branch, International Whaling Commission paper SC/58/SH8</a>, pygmy blue whale; <a href="https://www.antarctica.gov.au/about-antarctica/animals/whales/blue-whale/">Australian Antarctic Division, blue whale</a>.</p></details>
+
+<h2 id="numbers">How many blue whales are left?</h2>
+<p>Between 10,000 and 25,000, the IUCN Red List estimated in 2018, of which 5,000 to 15,000 are adults. In 1926 there were at least 140,000 adults, so the species has lost between 89% and 97% of them. The IUCN records the trend as increasing.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">Where</th><th scope="col">How many</th><th scope="col">Whose figure</th></tr></thead>
+  <tbody>
+    {% for r in d.regions %}<tr><th scope="row">{{ r.where }}</th><td data-l="How many">{{ r.count }}</td><td data-l="Whose figure">{{ r.by }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<h3 id="whaling">Before and after whaling</h3>
+<p>Early whalers could not catch blue whales, which were too big and too fast for open boats and hand harpoons. That changed in the 1860s, when the Norwegian Svend Foyn brought in the steam-powered catcher boat and the exploding harpoon gun. Hunting began in the North Atlantic in 1868 and at South Georgia, in the Antarctic, in 1904. During the 20th century whalers killed 379,185 blue whales, 363,648 of them in the Southern Hemisphere. The worst single season, at the start of the 1930s, took more than 30,000.</p>
+<h3 class="oc-caption-head">Antarctic blue whales</h3>
+{{ bars(d.antarctic) }}
+<p class="oc-caption">Bars are drawn to scale. The bar for the early 1970s is too short to see.</p>
+<p>The 1998 figure is the latest agreed count that the IUCN reported in 2018, and it is known to be low, because whales in the pack ice and north of the survey area were missed. Numbers were then rising by 7% to 8% a year. The IUCN's model gives 5,000 to 8,000 by 2018.</p>
+<p>Blue whales have been protected worldwide since 1966. About 9,400 of the Southern Hemisphere catch were taken illegally by Soviet fleets in the 1960s and early 1970s and not reported at the time.</p>
+<h3 id="status">Are blue whales endangered?</h3>
+<p>Yes. The blue whale is Endangered on the IUCN Red List, and the Antarctic subspecies is Critically Endangered. In the United States it has been listed as endangered since 1970. Canada lists its Atlantic population as Endangered. It is listed on Appendix I of CITES, the treaty on trade in wildlife.</p>
+<p>One population may be close to its old size. A model published in 2015 put the whales of the eastern North Pacific, the ones seen off California, at 97% of the number their waters can support. NOAA cautions that the result rests on assumptions, among them that the ocean can feed as many whales as it once did, and the IUCN noted in 2018 that scientists had not settled whether ship strikes are holding this population down.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.iucnSrc[1] }}">IUCN Red List (2018)</a>; <a href="https://www.iucnredlist.org/species/41713/50226962">IUCN Red List, Antarctic blue whale (2018)</a>; <a href="https://www.fisheries.noaa.gov/s3/2024-12/2023-sar-blue-whale-enp.pdf">NOAA stock assessment, eastern North Pacific (2023)</a>; <a href="https://media.fisheries.noaa.gov/dam-migration/2019_sars_atlantic_bluewhale.pdf">NOAA stock assessment, western North Atlantic (2019)</a>; <a href="https://nammco.no/blue-whale/">North Atlantic Marine Mammal Commission</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr764/mfr7643.pdf">Rocha and others, Marine Fisheries Review (2014)</a>, whaling totals; <a href="https://repository.library.noaa.gov/view/noaa/27399">NOAA recovery plan (2020)</a>; <a href="https://journal.iwc.int/index.php/jcrm/article/view/674">Branch, Journal of Cetacean Research and Management (2007)</a>, the 1998 count; <a href="https://www.int-res.com/articles/esr2020/43/n043p359.pdf">Calderan and others, Endangered Species Research (2020)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, blue whale</a>; <a href="https://waves-vagues.dfo-mpo.gc.ca/Library/40779336.pdf">Fisheries and Oceans Canada (2019)</a>.</p></details>
+
+<h2 id="threats">What threatens blue whales, and what helps?</h2>
+<p>Collisions with ships and entanglement in fishing gear are the main threats today, NOAA says. The hunting that brought the species close to extinction is over.</p>
+{{ threats(d.threats) }}
+<p>Off southern Sri Lanka one of the world's busiest shipping routes passes a coast where blue whales are found almost all year. Moving the lanes 15 nautical miles (28 km) offshore could cut the risk of collisions by about 95%, one assessment found. By 2020 Sri Lanka had not put the change to the International Maritime Organization.</p>
+<p>Entanglement appears to be rare for blue whales, the IUCN says, but in 2016 four were reported caught in fishing gear off the US West Coast, two of them in the lines of Dungeness crab traps.</p>
+<p>Noise matters to an animal that lives by sound. In experiments, some tagged blue whales exposed to sonar-like sound broke off deep dives, stopped feeding or swam away, and others did not react. In another study, blue whales were less likely to call when mid-frequency sonar was in use.</p>
+<p>On warming seas the sources differ. The IUCN says Antarctic krill are predicted to decline this century as the ocean warms and turns more acidic. NOAA's recovery plan says there is low confidence in those predictions. Off California, NOAA already links years with fewer blue whales to whales moving north out of US waters as the sea warms.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, blue whale</a>; <a href="https://www.fisheries.noaa.gov/s3/2024-12/2023-sar-blue-whale-enp.pdf">NOAA stock assessment, eastern North Pacific (2023)</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0183052">Rockwood and others, PLOS ONE (2017)</a>; <a href="{{ sp.iucnSrc[1] }}">IUCN Red List (2018)</a>; <a href="https://repository.library.noaa.gov/view/noaa/27399">NOAA recovery plan (2020)</a>; <a href="https://sanctuaries.noaa.gov/news/jul23/shipping-companies-slow-down.html">NOAA Office of National Marine Sanctuaries (2023)</a>, ships slowing down; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0032681">Melcón and others, PLOS ONE (2012)</a>, sonar and calling.</p></details>
+
+<h2 id="sightings">When are blue whales seen? Sightings by month</h2>
+<p>Around Monterey Bay in California, blue whales were photographed from May to November, most often in November. The chart counts blue whale sightings posted to <a href="https://www.inaturalist.org/">iNaturalist</a> on the one coast, of the four in our <a href="/tools/what-could-i-see/">What could I see?</a> tool, that has any.</p>
+<div class="orca-charts">
+  {% for c in seenBlue %}{% if c.total %}
+  <figure class="seen-year">
+    {{ chart(c, "Blue whale sightings, " + c.name, seenPage.months, seenPage.letters) }}
+    <figcaption><strong>{{ c.name }}:</strong> {{ c.total | num }} blue whale records. <a href="/tools/what-could-i-see/?coast={{ c.id }}">What else is there this month</a></figcaption>
+  </figure>
+  {% endif %}{% endfor %}
+</div>
+<p>These counts show when people with cameras were out, not how many whales there were, and so few records cannot show a season. The other three coasts, around Seattle and Vancouver, Cape Cod and Scotland, had none.</p>
+<p class="source-note">Source: iNaturalist research-grade records under open licenses, saved on {{ seenPage.fetched | longDate }}. The tool explains the limits.</p>
+
+<h2 id="watching">Where and when can you see a blue whale?</h2>
+<p>Blue whales are seen most reliably where krill gathers close to a coast, and at each place they keep a season.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">Where</th><th scope="col">Months</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+    {% for r in d.where %}<tr><th scope="row">{{ r.place }}</th><td data-l="Months">{{ r.months }}</td><td>{{ r.note }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>Seeing one from land takes luck. At Point Reyes in California, the National Park Service says extremely lucky visitors might see a blue whale from the lighthouse or Chimney Rock in summer or fall. On the north shore of the St. Lawrence in Quebec, blue whales sometimes pass very close to the rocks.</p>
+<h3 id="britain">Are blue whales seen from Britain or Ireland?</h3>
+<p>Almost never. The Irish Whale and Dolphin Group calls the species exceedingly rare in Irish waters, and places it offshore, along the continental shelf, mainly to the west and south-west. A survey south-west of Ireland in 2013 recorded 16, more than had ever been reported from Irish waters before. They are heard far more often than seen: navy listening stations north and west of the British Isles picked up blue whale calls in every region between 1996 and 2005, with a peak in November and December in most regions.</p>
+<h3 id="distances">How close may a boat get?</h3>
+<p>In the United States, NOAA asks boats to stay at least 100 yards (91 m) from large whales, to watch for no more than 30 minutes and to keep to 10 knots or less where whales are about. For blue whales that distance is a guideline, but harassing any marine mammal is against federal law. In Canada the distance is law, and it is widest for blue whales in the St. Lawrence estuary. Scotland's watching code and its guide give 100 meters as a rule of thumb, and more for whales that are feeding, travelling or with calves. Ireland's marine notice gives 100 meters as guidance.</p>
+{{ bars(d.distances) }}
+<p class="oc-caption">Bars are drawn to scale.</p>
+<p>If a whale comes toward you, NOAA's advice is to put the engine in neutral and let it pass.</p>
+<h3 id="danger">Are blue whales dangerous to people or boats?</h3>
+<p>We found no source that says blue whales attack people or boats. The danger NOAA describes is collision. A boat can be badly damaged or wrecked by hitting a large whale, passengers can be hurt, and most captains report never seeing the whale before they struck it.</p>
+<h3 id="report">To report what you saw</h3>
+<ul class="orca-points">
+  <li><strong>California.</strong> Sightings at sea: the Whale Alert app, which the Greater Farallones sanctuary recommends. Photographs: <a href="https://cascadiaresearch.org/communityscience/">Cascadia Research</a> uses the public's pictures in its catalog of more than 2,500 blue whales. Stranded or injured animals: (866) 767-6114. Entangled whales: (877) 767-9425. Boats too close: NOAA's enforcement line, (800) 853-1964.</li>
+  <li><strong>Quebec.</strong> A whale dead or in difficulty: 1-877-722-5346, at any hour. Sightings and photographs: <a href="https://baleinesendirect.org/en/observe/where/observations-map/">Whales Online</a>.</li>
+  <li><strong>Britain and Ireland.</strong> The Sea Watch Foundation's <a href="https://www.seawatchfoundation.org.uk/report-a-sighting/">SeaWatcher</a> app in the UK. The Irish Whale and Dolphin Group's <a href="https://iwdg.ie/report-a-sighting/">sighting form</a> or app in Ireland.</li>
+</ul>
+<p>Our guide to <a href="/conservation/found-a-stranded-animal/">finding a stranded animal</a> covers other coasts.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://sanctuarysimon.org/dbtools/species-database/species-info-ajax.php?sID=389">Sanctuary Integrated Monitoring Network, blue whale</a>; <a href="https://channelislands.noaa.gov/visit/what-will-i-see.html">Channel Islands National Marine Sanctuary</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, blue whale</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/blue-whale-northwest-atlantic/chapter-1.html">Fisheries and Oceans Canada, recovery strategy (2009)</a>; <a href="https://baleinesendirect.org/en/discover/the-species-of-the-st-lawrence/the-13-species/blue-whale/">Group for Research and Education on Marine Mammals, Whales Online</a>; <a href="https://www.natt.is/is/biota/animalia/chordata/mammalia/cetacea/steypireydur-balaenoptera-musculus">Icelandic Institute of Natural History</a>; <a href="https://hi.is/visindastarf/stofnun-rannsoknasetra-hi/husavik">University of Iceland, Húsavík Research Centre</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0076507">Silva and others, PLOS ONE (2013)</a>, Azores; <a href="https://www.mdpi.com/2077-1312/2/3/534">de Vos and others, Journal of Marine Science and Engineering (2014)</a>, Sri Lanka; <a href="https://www.int-res.com/articles/meps_oa/m421p243.pdf">Gill and others, Marine Ecology Progress Series (2011)</a>, <a href="https://repository.library.noaa.gov/view/noaa/27399">NOAA recovery plan (2020)</a> and <a href="https://www.wildlife.vic.gov.au/__data/assets/pdf_file/0024/90744/Blue-Whale.pdf">State of Victoria, blue whale fact sheet (2017)</a>, southern Australia; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0168646">Galletti Vernazzani and others, PLOS ONE (2017)</a>, Chile; <a href="https://www.nps.gov/thingstodo/whale-watching-at-point-reyes.htm">National Park Service, Point Reyes</a>; <a href="https://iwdg.ie/blue-whale/">Irish Whale and Dolphin Group</a>; <a href="{{ sp.iucnSrc[1] }}">IUCN Red List (2018)</a>; <a href="https://nammco.no/blue-whale/">North Atlantic Marine Mammal Commission</a>; <a href="https://assets.publishing.service.gov.uk/media/5a7571f3e5274a1242c9e5f5/OES_UK_SOSUS_10year_report.pdf">Charif and Clark (2009), report for the UK Department of Energy and Climate Change</a>; <a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines">NOAA Fisheries, marine life viewing guidelines</a>; <a href="https://www.fisheries.noaa.gov/west-coast/marine-life-viewing-guidelines/watching-marine-mammals-west-coast">NOAA Fisheries, watching marine mammals on the West Coast</a>; <a href="https://channelislands.noaa.gov/manage/resource/responsible-boating.html">Channel Islands National Marine Sanctuary, responsible boating</a>; <a href="https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html">Fisheries and Oceans Canada, watching marine wildlife</a>; <a href="https://www.nature.scot/professional-advice/land-and-sea-management/managing-coasts-and-seas/scottish-marine-wildlife-watching-code">NatureScot, Scottish Marine Wildlife Watching Code</a>; <a href="https://assets.gov.ie/static/documents/guidelines-for-correct-procedures-when-encountering-whales-and-dolphins-in-irish-coast.pdf">Government of Ireland, Marine Notice No. 15 of 2005</a>; <a href="https://farallones.noaa.gov/eco/whales/responsible-recreation-viewing-guidelines.html">Greater Farallones National Marine Sanctuary, viewing guidelines</a>; <a href="https://baleinesendirect.org/en/marine-mammal-emergencies/">Quebec Marine Mammal Emergency Response Network</a>.</p></details>
+
+<h2 id="identify">What would you see? Blue whale, fin whale or humpback</h2>
+<p>From a boat you see a blue whale in three parts, one after another: a tall blow, a very long back, and at last a tiny fin. NOAA's guides warn that it can be confused with the fin whale. The humpback is drawn for contrast.</p>
+<div class="surf-guide">
+<table>
+  <thead><tr><th scope="col">Whale</th><th scope="col">The blow</th><th scope="col">The back and fin</th><th scope="col">The dive</th></tr></thead>
+  <tbody>
+    {% for w in d.surface %}<tr>
+      <th scope="row">{{ w.name }}<small>{{ w.tell }}</small></th>
+      <td>{{ surface(w.key, "blow", w.name + ": the blow") }}<span>{{ w.blow }}</span></td>
+      <td>{{ surface(w.key, "back", w.name + ": the back and fin") }}<span>{{ w.back }}</span></td>
+      <td>{{ surface(w.key, "tail", w.name + ": the dive") }}<span>{{ w.tail }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="oc-caption">All nine drawings are to one scale. Each is 85 feet (26 m) wide. Drawings: Marine Life Wonders.</p>
+<p>Seen from above, a blue whale's head is broad, flat and U-shaped, with a single ridge down the middle. A fin whale's is narrower and V-shaped. Sources differ on two points. Two guides say blue whales raise their tails when they dive, but the NOAA guides and counts from the St. Lawrence say otherwise, and the drawing follows them. The Sea Watch Foundation and the North Atlantic Marine Mammal Commission put the blow higher, at 33 to 39 feet (10 to 12 m).</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf">NOAA identification guide, western North Atlantic (1976)</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC444.pdf">NOAA identification guide, eastern North Pacific (1982)</a>; <a href="https://baleinesendirect.org/en/discover/the-species-of-the-st-lawrence/the-13-species/blue-whale/">Group for Research and Education on Marine Mammals, Whales Online</a>; <a href="https://www.fisheries.noaa.gov/species/fin-whale">NOAA Fisheries, fin whale</a>; <a href="https://www.fisheries.noaa.gov/species/humpback-whale">NOAA Fisheries, humpback whale</a>; <a href="https://data.jncc.gov.uk/data/a5a51895-50a1-4cd8-8f9d-8e2512345adf/atlas-cetacean-distribution-web.pdf">Joint Nature Conservation Committee, atlas of cetacean distribution (2003)</a>; <a href="https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Blue-Whale.pdf">Sea Watch Foundation, blue whale fact sheet</a>; <a href="https://nammco.no/blue-whale/">North Atlantic Marine Mammal Commission</a>; <a href="https://sanctuarysimon.org/dbtools/species-database/species-info-ajax.php?sID=389">Sanctuary Integrated Monitoring Network, blue whale</a>.</p></details>
+
+<h2 id="calls">What does a blue whale sound like?</h2>
+<p>A blue whale's call is a series of deep pulses and long moans, among the loudest and lowest sounds made by any animal. Its main tones lie between about 8 and 25 hertz, mostly at or below the bottom of human hearing, which starts near 20 hertz. That is why recordings are played back faster than life.</p>
+<figure class="orca-sound">
+  <figcaption><strong>Hear it:</strong> the two-part call of a blue whale from the Northeast Pacific, the population seen off California. NOAA sped this recording up 10 times so that people can hear it. The 24 seconds you hear took four minutes in the sea, and every note sounds 10 times higher than the whale made it.</figcaption>
+  <audio controls preload="none" src="/audio/blue-whale-call.wav"></audio>
+  <p class="source-note orca-credit">Recording: <a href="https://www.pmel.noaa.gov/acoustics/whales/sounds/sounds_nepblue.html">NOAA PMEL Acoustics Program</a>. NOAA does not say where or when it was made.</p>
+</figure>
+<p>Canada's status report on the species says the call appears to carry more acoustic power than any other animal's. Measured at the source, calls average 186 decibels off California and 189 in the Antarctic. Those are underwater decibels, measured on a different scale from sound in air, so they cannot be set beside a jet engine or a rock concert.</p>
+<p>NOAA says it is thought that, in the right conditions, other whales can hear a call up to 1,000 miles (1,600 km) away. One Antarctic study located calling whales up to about 125 miles (200 km) away. Only males sing. By 2008 the song heard off California was 31% lower in pitch than in the 1960s, and the songs of other populations are sinking too. Nobody has shown why.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://repository.library.noaa.gov/view/noaa/27399">NOAA recovery plan (2020)</a>; <a href="https://www.fisheries.noaa.gov/science-blog/sound-bytes-why-we-look-sound-and-how-you-can-help">NOAA Fisheries, why we look at sound</a>; <a href="https://www.pmel.noaa.gov/acoustics/multimedia.html">NOAA PMEL Acoustics Program, terms of use</a>; <a href="https://wildlife-species.canada.ca/species-risk-registry/virtual_sara/files/cosewic/sr_blue_whale_e.pdf">Committee on the Status of Endangered Wildlife in Canada (2002)</a>; <a href="https://europepmc.org/article/MED/11325141">McDonald and others, Journal of the Acoustical Society of America (2001)</a>; <a href="https://europepmc.org/article/MED/17672667">Širović and others, Journal of the Acoustical Society of America (2007)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, blue whale</a>; <a href="https://www.int-res.com/articles/esr2009/9/n009p013.pdf">McDonald and others, Endangered Species Research (2009)</a>.</p></details>
+
+<h2 id="story">The whales that came back to South Georgia</h2>
+<p>South Georgia is an island in the far South Atlantic, and before whaling its waters held perhaps more large whales than anywhere else on Earth. In 1904 the Norwegian Carl Anton Larsen built the Southern Ocean's first whaling station there, at Grytviken. From 1913 the catcher boats turned to blue whales. Between 1904 and 1971 whalers killed 42,698 of them at South Georgia alone, most before the mid-1930s. The worst season, 1926 to 1927, took 3,689.</p>
+<p>Then the whales were all but gone. Surveys covering more than 21,000 miles (34,000 km) between 1998 and 2018 found one blue whale, in May 2003, though a few chance sightings were reported. Watchers on nearby Bird Island saw none from 1998 to 2019.</p>
+<p>In the first weeks of 2020 a British Antarctic Survey team went back. In less than a month they counted 58 blue whales in 38 sightings and photographed 23 that could be told apart. Every one of the 31 listening buoys they dropped picked up blue whale calls. In 2003, buoys had picked up none of the calls known as D-calls.</p>
+<p>None of the 41 blue whales photographed at South Georgia from 2011 to 2020 matched any of the 517 in the Antarctic catalogue. Susannah Calderan, the study's lead author, has suggested why the return took so long: so many were killed there that the survivors may have lost the knowledge that South Georgia was a place to feed, and are only now finding it again.</p>
+<p>The authors are careful. Nobody surveyed often enough to say when the return began, and they write only that the whales have started to come back. In 2026 the British Antarctic Survey reported the first whale known to have returned: one first recorded in 2019 and seen again in 2026.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.int-res.com/articles/esr2020/43/n043p359.pdf">Calderan and others, Endangered Species Research (2020)</a>; <a href="https://www.bas.ac.uk/news/blue-whales-return-to-south-georgia-after-near-extinction/">British Antarctic Survey (2020)</a>; <a href="https://www.bas.ac.uk/blogpost/ground-breaking-discovery-in-south-georgia-waters/">British Antarctic Survey (2026)</a>.</p></details>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers the biology, intelligence and conservation of whales, dolphins, seals and more.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, {{ sp.name }}</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6911174/">Goldbogen and others (2019)</a>; <a href="https://www.nature.com/articles/s41586-021-03991-5">Savoca and others (2021)</a>; <a href="https://repository.library.noaa.gov/view/noaa/27399">NOAA recovery plan (2020)</a>; <a href="https://swfsc-publications.fisheries.noaa.gov/publications/CR/1972/7235.PDF">Rice (1972)</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr464/mfr4644.pdf">Mizroch and others (1984)</a>; <a href="https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/">Society for Marine Mammalogy (2026)</a>{% if sp.iucnSrc %}; IUCN status: <a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>{% endif %}.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
+{#- all-sources:start (written by a script from the section sources; keep the count in the summary right) -#}
+<details class="src-fold src-all"><summary>Show all 101 sources</summary>
+<p class="sources-group">Agencies and official records</p>
+<ul class="sources">
+  <li><a href="{{ sp.noaa }}">NOAA Fisheries: blue whale species profile</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/27399">National Marine Fisheries Service (2020). Recovery plan for the blue whale, first revision</a></li>
+  <li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a></li>
+  <li><a href="https://www.iucnredlist.org/species/41713/50226962">IUCN Red List: Antarctic blue whale, Balaenoptera musculus ssp. intermedia (assessed 2018)</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/s3/2024-12/2023-sar-blue-whale-enp.pdf">NOAA Fisheries: stock assessment report, blue whale, eastern North Pacific stock (2023)</a></li>
+  <li><a href="https://media.fisheries.noaa.gov/dam-migration/2019_sars_atlantic_bluewhale.pdf">NOAA Fisheries: stock assessment report, blue whale, western North Atlantic stock (2019)</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/big-hearted-blue-whale">NOAA Fisheries: the big-hearted blue whale</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-wonderful-whales">NOAA Fisheries: fun facts about wonderful whales</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/new-england-mid-atlantic/quiz-page-test-your-knowledge">NOAA Fisheries: whale quiz, on what makes a whale a mammal</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/north-pacific-right-whale">NOAA Fisheries: North Pacific right whale</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/bowhead-whale">NOAA Fisheries: bowhead whale</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/southern-right-whale">NOAA Fisheries: southern right whale</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/fin-whale">NOAA Fisheries: fin whale</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/sperm-whale">NOAA Fisheries: sperm whale</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/humpback-whale">NOAA Fisheries: humpback whale</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines">NOAA Fisheries: marine life viewing guidelines</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/west-coast/marine-life-viewing-guidelines/watching-marine-mammals-west-coast">NOAA Fisheries: watching marine mammals on the West Coast, with reporting lines</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/science-blog/sound-bytes-why-we-look-sound-and-how-you-can-help">NOAA Fisheries: Sound Bytes, on why whale sounds are studied</a></li>
+  <li><a href="https://www.pmel.noaa.gov/acoustics/whales/sounds/sounds_nepblue.html">NOAA Pacific Marine Environmental Laboratory, Acoustics Program: Northeast Pacific blue whale call</a></li>
+  <li><a href="https://www.pmel.noaa.gov/acoustics/multimedia.html">NOAA Pacific Marine Environmental Laboratory, Acoustics Program: multimedia page, with its statement on reuse</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf">Leatherwood, Caldwell and Winn (1976). Whales, dolphins and porpoises of the western North Atlantic: a guide to their identification. NOAA Technical Report NMFS CIRC-396</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC444.pdf">Leatherwood, Reeves, Perrin and Evans (1982). Whales, dolphins and porpoises of the eastern North Pacific: a guide to their identification. NOAA Technical Report NMFS Circular 444</a></li>
+  <li><a href="https://swfsc-publications.fisheries.noaa.gov/publications/CR/1972/7235.PDF">Rice (1972). The blue whale. NOAA Southwest Fisheries Science Center</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/65253">Groskreutz and others (2019). Orca body length, in the NOAA repository</a></li>
+  <li><a href="https://sanctuarysimon.org/dbtools/species-database/species-info-ajax.php?sID=389">Sanctuary Integrated Monitoring Network (NOAA sanctuaries): blue whale</a></li>
+  <li><a href="https://channelislands.noaa.gov/visit/what-will-i-see.html">Channel Islands National Marine Sanctuary: what will I see</a></li>
+  <li><a href="https://channelislands.noaa.gov/manage/resource/responsible-boating.html">Channel Islands National Marine Sanctuary: responsible boating</a></li>
+  <li><a href="https://farallones.noaa.gov/eco/whales/responsible-recreation-viewing-guidelines.html">Greater Farallones National Marine Sanctuary: responsible viewing guidelines</a></li>
+  <li><a href="https://sanctuaries.noaa.gov/news/jul23/shipping-companies-slow-down.html">NOAA Office of National Marine Sanctuaries (2023): shipping companies slow down for whales</a></li>
+  <li><a href="https://www.nps.gov/places/blue-whale.htm">National Park Service: blue whale</a></li>
+  <li><a href="https://www.wildlife.vic.gov.au/__data/assets/pdf_file/0024/90744/Blue-Whale.pdf">State of Victoria, Department of Environment, Land, Water and Planning (2017). Our wildlife fact sheet: blue whale</a></li>
+  <li><a href="https://www.nps.gov/thingstodo/whale-watching-at-point-reyes.htm">National Park Service: whale watching at Point Reyes National Seashore</a></li>
+  <li><a href="https://wildlife-species.canada.ca/species-risk-registry/virtual_sara/files/cosewic/sr_blue_whale_e.pdf">Committee on the Status of Endangered Wildlife in Canada (2002). Assessment and update status report on the blue whale</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/blue-whale-northwest-atlantic/chapter-1.html">Fisheries and Oceans Canada (2009). Recovery strategy for the blue whale, Northwest Atlantic population</a></li>
+  <li><a href="https://waves-vagues.dfo-mpo.gc.ca/Library/40779336.pdf">Fisheries and Oceans Canada (2019). Occurrence of blue whales off Nova Scotia, Newfoundland and Labrador</a></li>
+  <li><a href="https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html">Fisheries and Oceans Canada: watching marine wildlife</a></li>
+  <li><a href="https://www.antarctica.gov.au/about-antarctica/animals/whales/blue-whale/">Australian Antarctic Division: blue whale</a></li>
+  <li><a href="https://www.natt.is/is/biota/animalia/chordata/mammalia/cetacea/steypireydur-balaenoptera-musculus">Icelandic Institute of Natural History: blue whale (in Icelandic)</a></li>
+  <li><a href="https://nammco.no/blue-whale/">North Atlantic Marine Mammal Commission: blue whale</a></li>
+  <li><a href="https://data.jncc.gov.uk/data/a5a51895-50a1-4cd8-8f9d-8e2512345adf/atlas-cetacean-distribution-web.pdf">Reid, Evans and Northridge (2003). Atlas of cetacean distribution in north-west European waters. Joint Nature Conservation Committee</a></li>
+  <li><a href="https://assets.publishing.service.gov.uk/media/5a7571f3e5274a1242c9e5f5/OES_UK_SOSUS_10year_report.pdf">Charif and Clark (2009). Acoustic monitoring of large whales in deep waters north and west of the British Isles, 1996 to 2005. Preliminary report for the UK Department of Energy and Climate Change</a></li>
+  <li><a href="https://www.nature.scot/professional-advice/land-and-sea-management/managing-coasts-and-seas/scottish-marine-wildlife-watching-code">NatureScot: Scottish Marine Wildlife Watching Code</a></li>
+  <li><a href="https://assets.gov.ie/static/documents/guidelines-for-correct-procedures-when-encountering-whales-and-dolphins-in-irish-coast.pdf">Government of Ireland: Marine Notice No. 15 of 2005, on encountering whales and dolphins</a></li>
+  <li><a href="https://www.marinespecies.org/aphia.php?p=taxdetails&id=137090">World Register of Marine Species: Balaenoptera musculus (Linnaeus, 1758)</a></li>
+  <li><a href="https://open.uct.ac.za/bitstreams/e04f732e-7a0d-4b1c-9cbf-9cb8d031939a/download">Branch. Separating pygmy and Antarctic blue whales by length. International Whaling Commission Scientific Committee paper SC/58/SH8</a></li>
+</ul>
+<p class="sources-group">Museums and research groups</p>
+<ul class="sources">
+  <li><a href="https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/">Society for Marine Mammalogy, Committee on Taxonomy: list of marine mammal species and subspecies (updated April 2026)</a></li>
+  <li><a href="https://www.rom.on.ca/collections-research/rom-research/blue-whale">Royal Ontario Museum: blue whale research</a></li>
+  <li><a href="https://www.nhm.ac.uk/discover/ten-animals-we-have-saved-from-extinction.html">Natural History Museum, London: animals saved from extinction, with the blue whale</a></li>
+  <li><a href="https://carnegiemnh.org/scientist-takeover-mammals/">Carnegie Museum of Natural History: on the name musculus</a></li>
+  <li><a href="https://www.bas.ac.uk/news/blue-whales-return-to-south-georgia-after-near-extinction/">British Antarctic Survey (2020): blue whales return to South Georgia</a></li>
+  <li><a href="https://www.bas.ac.uk/blogpost/ground-breaking-discovery-in-south-georgia-waters/">British Antarctic Survey (2026): a blue whale matched across years at South Georgia</a></li>
+  <li><a href="https://annualreport.mbari.org/2021/story/mbari-reveals-a-dazzling-diversity-of-delicate-drifters">Monterey Bay Aquarium Research Institute (2021): on the giant siphonophore</a></li>
+  <li><a href="https://baleinesendirect.org/en/discover/the-species-of-the-st-lawrence/the-13-species/blue-whale/">Group for Research and Education on Marine Mammals (GREMM), Whales Online: blue whale</a></li>
+  <li><a href="https://baleinesendirect.org/en/observe/where/observations-map/">GREMM, Whales Online: observations map</a></li>
+  <li><a href="https://baleinesendirect.org/en/marine-mammal-emergencies/">Quebec Marine Mammal Emergency Response Network</a></li>
+  <li><a href="https://hi.is/visindastarf/stofnun-rannsoknasetra-hi/husavik">University of Iceland, Húsavík Research Centre (in Icelandic)</a></li>
+  <li><a href="https://iwdg.ie/blue-whale/">Irish Whale and Dolphin Group: blue whale</a></li>
+  <li><a href="https://iwdg.ie/report-a-sighting/">Irish Whale and Dolphin Group: report a sighting</a></li>
+  <li><a href="https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Blue-Whale.pdf">Sea Watch Foundation (2020). Blue whale species fact sheet</a></li>
+  <li><a href="https://www.seawatchfoundation.org.uk/report-a-sighting/">Sea Watch Foundation: report a sighting</a></li>
+  <li><a href="https://cascadiaresearch.org/communityscience/">Cascadia Research Collective: community science and the blue whale photo catalog</a></li>
+  <li><a href="https://news.flinders.edu.au/blog/2022/02/01/first-records-of-orcas-hunting-largest-animals-on-earth/">Flinders University (2022): first records of orcas killing blue whales, by the study's authors</a></li>
+  <li><a href="https://www.inaturalist.org/">iNaturalist: research-grade sighting records behind the monthly chart</a></li>
+</ul>
+<p class="sources-group">Journal papers</p>
+<ul class="sources">
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6911174/">Goldbogen and others (2019). The heart rate of a wild blue whale. PNAS</a></li>
+  <li><a href="https://journals.biologists.com/jeb/article/214/1/131/10226/Mechanics-hydrodynamics-and-energetics-of-blue">Goldbogen and others (2011). Mechanics, hydrodynamics and energetics of blue whale lunge feeding. Journal of Experimental Biology</a></li>
+  <li><a href="https://www.nature.com/articles/s41586-021-03991-5">Savoca and others (2021). Baleen whale prey consumption based on high-resolution foraging measurements. Nature</a></li>
+  <li><a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2018.00104/full">de Vos and others (2018). Prey DNA in the droppings of Sri Lankan blue whales. Frontiers in Marine Science</a></li>
+  <li><a href="https://peerj.com/articles/715/">McClain and others (2015). Sizing ocean giants. PeerJ</a></li>
+  <li><a href="https://peerj.com/articles/16978/">Motani and Pyenson (2024). Reassessing the body mass of Perucetus and of the largest whales. PeerJ</a></li>
+  <li><a href="https://www.nature.com/articles/s41586-023-06381-1">Bianucci and others (2023). A heavyweight early whale, Perucetus colossus. Nature</a></li>
+  <li><a href="https://journal.plastination.org/articles/the-challenges-of-plastinating-a-blue-whale-balaenoptera-musculus-heart/">Miller and others (2017). The challenges of plastinating a blue whale heart. Journal of Plastination</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr464/mfr4644.pdf">Mizroch, Rice and Breiwick (1984). The blue whale, Balaenoptera musculus. Marine Fisheries Review</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr764/mfr7643.pdf">Rocha, Clapham and Ivashchenko (2014). Emptying the oceans: industrial whaling catches in the 20th century. Marine Fisheries Review</a></li>
+  <li><a href="https://journal.iwc.int/index.php/jcrm/article/view/674">Branch (2007). Abundance of Antarctic blue whales south of 60°S. Journal of Cetacean Research and Management</a></li>
+  <li><a href="https://www.int-res.com/articles/esr2020/43/n043p359.pdf">Calderan and others (2020). South Georgia blue whales five decades after the end of whaling. Endangered Species Research</a></li>
+  <li><a href="https://www.int-res.com/articles/esr2020/43/n043p291.pdf">Leslie and others (2020). Body size of Chilean, pygmy and Antarctic blue whales. Endangered Species Research</a></li>
+  <li><a href="https://www.int-res.com/articles/esr2009/9/n009p013.pdf">McDonald, Hildebrand and Mesnick (2009). Worldwide decline in the pitch of blue whale songs. Endangered Species Research</a></li>
+  <li><a href="https://europepmc.org/article/MED/11325141">McDonald and others (2001). Loudness of blue whale calls off California. Journal of the Acoustical Society of America</a></li>
+  <li><a href="https://europepmc.org/article/MED/17672667">Širović, Hildebrand and Wiggins (2007). Loudness and range of blue and fin whale calls in the Southern Ocean. Journal of the Acoustical Society of America</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0032681">Melcón and others (2012). Blue whales respond to man-made noise. PLOS ONE</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0183052">Rockwood, Calambokidis and Jahncke (2017). Ship strike deaths of blue, humpback and fin whales off the US West Coast. PLOS ONE</a></li>
+  <li><a href="https://doi.org/10.1111/mms.12906">Totterdell and others (2022). Orcas killing blue whales off Western Australia. Marine Mammal Science</a></li>
+  <li><a href="https://europepmc.org/article/MED/11440866">Croll and others (2001). The diving behavior of blue and fin whales. Comparative Biochemistry and Physiology A</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3801066/">Trumble and others (2013). A blue whale earplug as a record of its life. PNAS</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0076507">Silva and others (2013). Blue and fin whales pausing to feed at the Azores on migration. PLOS ONE</a></li>
+  <li><a href="https://www.mdpi.com/2077-1312/2/3/534">de Vos, Pattiaratchi and Harcourt (2014). Blue whales off southern Sri Lanka. Journal of Marine Science and Engineering</a></li>
+  <li><a href="https://www.int-res.com/articles/meps_oa/m421p243.pdf">Gill and others (2011). Blue whale habitat in the upwelling off southern Australia. Marine Ecology Progress Series</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0168646">Galletti Vernazzani and others (2017). Blue whales feeding off southern Chile. PLOS ONE</a></li>
+  <li><a href="http://www.repository.naturalis.nl/document/93745">Gittenberger and Schipper (2008). On the length of the bootlace worm. Zoologische Mededelingen</a></li>
+  <li><a href="https://www.nature.com/articles/s41598-018-22305-w">Jacobsson and others (2018). Toxins of the bootlace worm. Scientific Reports</a></li>
+</ul>
+<p class="sources-group">For scale</p>
+<ul class="sources">
+  <li><a href="https://www.nhm.ac.uk/discover/dino-directory/patagotitan.html">Natural History Museum, London: Patagotitan</a></li>
+  <li><a href="https://www.nhm.ac.uk/discover/why-were-dinosaurs-so-big.html">Natural History Museum, London: why were dinosaurs so big?</a></li>
+  <li><a href="https://www.fieldmuseum.org/exhibition/halls-and-galleries/maximo-titanosaur">Field Museum, Chicago: Máximo the titanosaur, a cast of Patagotitan</a></li>
+  <li><a href="https://royalsocietypublishing.org/doi/10.1098/rspb.2017.1219">Carballido and others (2017). The giant titanosaur Patagotitan. Proceedings of the Royal Society B</a></li>
+  <li><a href="https://doi.org/10.1080/02724634.2020.1793158">Otero, Carballido and Pérez Moreno (2020). The body mass of Patagotitan revisited. Journal of Vertebrate Paleontology</a></li>
+  <li><a href="https://www.nature.com/articles/srep06196">Lacovara and others (2014). The titanosaur Dreadnoughtus. Scientific Reports</a></li>
+  <li><a href="https://doi.org/10.2992/007.085.0403">Paul (2019). Determining the largest known land animals. Annals of Carnegie Museum</a></li>
+  <li><a href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1001853">Benson and others (2014). Body mass across the dinosaurs. PLOS Biology</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0300289">Lomax and others (2024). The giant ichthyosaur Ichthyotitan. PLOS ONE</a></li>
+  <li><a href="https://www.app.pan.pl/archive/published/app61/app001362014.pdf">Larramendi (2016). Shoulder height, body mass and shape of elephants. Acta Palaeontologica Polonica</a></li>
+  <li><a href="https://foi.tfl.gov.uk/FOI-1423-2223/New%20Routemaster%20Technical%20Specification%20FOI.pdf">Transport for London: New Routemaster technical specification</a></li>
+</ul>
+</details>
+{#- all-sources:end -#}
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+<script>
+/* Folding. On phones the contents list starts closed; on wider screens it stays open.
+   Before printing, every folded list opens. Without this script everything is open. */
+(function () {
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+  var set = function () {
+    folds.forEach(function (el) {
+      var n = el.getAttribute("data-fold-name");
+      if (narrow.matches) { el.open = false; if (n) el.setAttribute("name", n); }
+      else { el.removeAttribute("name"); el.open = true; }
+    });
+  };
+  set();
+  if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+    if (s && !narrow.matches) e.preventDefault();
+  });
+  var shut = [];
+  window.addEventListener("beforeprint", function () {
+    shut = [].slice.call(document.querySelectorAll(".species-main details:not([open])"));
+    shut.forEach(function (el) { el.removeAttribute("name"); el.open = true; });
+  });
+  window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; set(); });
+})();
+</script>

@@ -131,5 +131,139 @@
         { "who": "Lulu, found dead on Tiree, Scotland, in 2016", "value": 950, "text": "More than 950 mg per kg, about 80 times the threshold" }
       ]
     }
+  },
+  "blue-whale": {
+    "glance": {
+      "title": "Blue whales at a glance",
+      "items": [
+        { "label": "Average adult", "value": "75", "unit": "ft", "note": "23 meters" },
+        { "label": "Largest", "value": "110", "unit": "ft", "note": "33.5 meters, in the Antarctic" },
+        { "label": "Krill on a feeding day", "value": "16", "unit": "tonnes", "note": "35,000 pounds" },
+        { "label": "Alive today", "value": "10 to 25", "unit": "thousand", "note": "IUCN estimate, 2018" }
+      ]
+    },
+    "you": { "m": 23, "ft": 75, "name": "an average adult blue whale", "cm": 170, "feet": 5, "inches": 7 },
+    "heaviest": {
+      "max": 150,
+      "rows": [
+        { "who": "Blue whale", "value": 150, "text": "More than 330,000 lb (150 tonnes)" },
+        { "who": "North Pacific right whale", "value": 91, "text": "200,000 lb (91 tonnes)" },
+        { "who": "Bowhead whale", "value": 91, "text": "200,000 lb (91 tonnes)" },
+        { "who": "Southern right whale", "value": 80, "text": "176,000 lb (80 tonnes)" },
+        { "who": "Fin whale", "value": 73, "text": "160,000 lb (73 tonnes)" },
+        { "who": "North Atlantic right whale", "value": 64, "text": "140,000 lb (64 tonnes)" },
+        { "who": "Sperm whale", "value": 41, "text": "90,000 lb (41 tonnes)" },
+        { "who": "Humpback whale", "value": 36, "text": "80,000 lb (36 tonnes)" },
+        { "who": "African bush elephant, the largest animal on land", "value": 6, "text": "13,200 lb (6 tonnes), an average bull" }
+      ]
+    },
+    "longest": {
+      "max": 33.5,
+      "rows": [
+        { "who": "Blue whale", "value": 33.5, "text": "About 110 ft (33.5 m)" },
+        { "who": "Fin whale", "value": 26, "text": "85 ft (26 m)" },
+        { "who": "Sperm whale", "value": 24, "text": "79 ft (24 m)" },
+        { "who": "North Pacific right whale", "value": 19.5, "text": "64 ft (19.5 m)" },
+        { "who": "Bowhead whale", "value": 18.9, "text": "62 ft (18.9 m)" },
+        { "who": "Whale shark", "value": 18.8, "text": "62 ft (18.8 m)" },
+        { "who": "Humpback whale", "value": 18.3, "text": "About 60 ft (18.3 m)" }
+      ]
+    },
+    "ever": {
+      "max": 340,
+      "rows": [
+        { "who": "Blue whale, the largest", "value": 199, "text": "150 to 199 tonnes" },
+        { "who": "Perucetus, 2023 estimate", "tag": "Disputed", "value": 340, "text": "85 to 340 tonnes" },
+        { "who": "Perucetus, 2024 reassessment", "value": 114, "text": "60 to 114 tons" },
+        { "who": "Argentinosaurus", "value": 90, "text": "65 to 90 tonnes" },
+        { "who": "Patagotitan", "value": 71, "text": "42 to 71 tonnes. The museum's figure is 57" },
+        { "who": "African bush elephant", "value": 6, "text": "6 tonnes" }
+      ]
+    },
+    "sizes": [
+      { "who": "Average adult", "note": "Off California", "length": "75 ft (23 m)", "weight": "154,000 lb (70 tonnes)" },
+      { "who": "Largest, North Atlantic and North Pacific", "length": "About 90 ft (27 m)", "weight": "More than 100,000 lb (45 tonnes)" },
+      { "who": "Largest, Antarctic", "length": "About 110 ft (33.5 m)", "weight": "More than 330,000 lb (150 tonnes)" },
+      { "who": "Largest pygmy blue whale", "length": "79 ft (24.1 m)", "weight": "No figure found" },
+      { "who": "Longest in whaling records", "note": "Antarctic, 1930", "length": "108 ft (33 m)", "weight": "No weight recorded" },
+      { "who": "Longest measured by scientists", "note": "NOAA's guides differ", "length": "96 to about 100 ft (29.4 to 30.5 m)", "weight": "No weight recorded" },
+      { "who": "Heaviest weighed, in pieces", "note": "A female, Antarctic, 1948", "length": "89 ft (27.1 m)", "weight": "285,600 lb (130 tonnes) or more" },
+      { "who": "Newborn", "length": "23 ft (7 m)", "weight": "5,500 lb (2.5 tonnes)" },
+      { "who": "Calf at weaning", "note": "About seven months old", "length": "52 ft (16 m)", "weight": "50,000 lb (23 tonnes)" }
+    ],
+    "feeding": [
+      { "value": "10 to 22", "label": "tonnes a day: the range of the estimate" },
+      { "value": "14 million", "label": "kilocalories in 16 tonnes of this krill (58 million kilojoules)" },
+      { "value": "90 to 120", "label": "days of heavy feeding, which supply about four fifths of the year's food" }
+    ],
+    "calves": [
+      { "value": "10 to 12", "label": "months of pregnancy" },
+      { "value": "2 to 3", "label": "years between calves" },
+      { "value": "5 to 15", "label": "years old at first breeding, usually about 10" }
+    ],
+    "depth": {
+      "title": "How deep does a blue whale dive?",
+      "maxFt": 1033,
+      "marks": [
+        { "ft": 0, "label": "Surface" },
+        { "ft": 659, "label": "659 ft (201 m)", "text": "Average feeding dive of tagged whales" },
+        { "ft": 1033, "label": "1,033 ft (315 m)", "text": "Deepest dive in the same study", "hit": true }
+      ],
+      "note": "From tags on blue whales feeding off California and Mexico."
+    },
+    "subspecies": [
+      { "name": "Antarctic blue whale", "sci": "B. m. intermedia", "where": "Around Antarctica in summer", "size": "The largest, to more than 98 ft (30 m)" },
+      { "name": "Northern blue whale", "sci": "B. m. musculus", "where": "North Atlantic and North Pacific", "size": "To about 90 ft (27 m)" },
+      { "name": "Pygmy blue whale", "sci": "B. m. brevicauda", "where": "Indian Ocean and south-west Pacific, north of the Antarctic", "size": "To 79 ft (24.1 m)" },
+      { "name": "Northern Indian Ocean blue whale", "sci": "B. m. indica", "where": "Northern Indian Ocean, including Sri Lanka", "size": "Like the pygmy or slightly smaller. Not clearly distinct from it" },
+      { "name": "Chilean blue whale", "where": "South-east Pacific, off Chile", "size": "In between. Mature whales measured averaged 74 ft (22.5 m)" }
+    ],
+    "regions": [
+      { "where": "Antarctic", "count": "2,280 in 1998", "by": "International Whaling Commission surveys" },
+      { "where": "North Pacific", "count": "3,000 to 5,000", "by": "IUCN, 2018" },
+      { "where": "Eastern North Pacific, the whales off California and Mexico", "count": "1,898", "by": "NOAA, for 2018" },
+      { "where": "North Atlantic", "count": "1,000 to 3,000", "by": "IUCN, 2018. The North Atlantic Marine Mammal Commission says more than 3,000 in the central and eastern part alone" },
+      { "where": "Western North Atlantic, off eastern Canada", "count": "402 identified from photographs, 1980 to 2008", "by": "NOAA. A minimum, not an estimate" },
+      { "where": "Eastern South Pacific, off Chile", "count": "Possibly 1,000 to 3,000", "by": "IUCN, 2018" },
+      { "where": "Pygmy blue whales", "count": "Perhaps 2,000 to 5,000", "by": "IUCN, 2018. Very uncertain" }
+    ],
+    "antarctic": {
+      "max": 239000,
+      "rows": [
+        { "who": "1904, before whaling began there", "value": 239000, "text": "239,000" },
+        { "who": "Early 1970s", "value": 360, "text": "About 360" },
+        { "who": "1998", "value": 2280, "text": "2,280" }
+      ]
+    },
+    "threats": [
+      { "icon": "ship", "name": "Ship strikes", "harm": "A model puts deaths off California at 18 blue whales a year, counting July to November only, more than four times the 4.1 a year that NOAA calculates the population can lose. Tracking shows that blue whales do little to get out of a ship's way.", "helps": "A shipping lane in the Santa Barbara Channel was moved away from the whales in June 2013. Ships that slowed down under a voluntary California program in 2022 posed about 44% less risk of a deadly strike, NOAA estimates." },
+      { "icon": "harpoon", "name": "Whaling", "harm": "Hunting cut Antarctic blue whales to about 0.15% of their number, NOAA says past hunting is the likely reason some populations are recovering so slowly.", "helps": "Worldwide protection, and the ban on all commercial whaling in force since 1986, which NOAA says has almost certainly helped the recovery." }
+    ],
+    "where": [
+      { "place": "California: Monterey Bay, the Gulf of the Farallones, the Channel Islands", "months": "June to November", "note": "The Channel Islands sanctuary gives late May to September. The whales winter off Mexico and Central America." },
+      { "place": "Mexico: Gulf of California", "months": "December to March", "note": "Mothers with young calves" },
+      { "place": "Canada: Gulf of St. Lawrence and its estuary", "months": "May to December", "note": "Most from June to August, Canada's fisheries department says. The research group GREMM says August and September." },
+      { "place": "Iceland", "months": "May to October", "note": "Mostly off the west. In Skjálfandi Bay, at Húsavík in the north-east, usually in June." },
+      { "place": "Azores", "months": "Spring and early summer", "note": "Passing through on the way north" },
+      { "place": "Sri Lanka, south coast", "months": "December to April", "note": "Some are present all year" },
+      { "place": "Southern Australia: the Bonney Upwelling, off Portland in Victoria", "months": "November to May", "note": "Most in February. Thought to be pygmy blue whales." },
+      { "place": "Southern Chile: Chiloé and the Gulf of Corcovado", "months": "December to May", "note": "A summer and autumn feeding ground" }
+    ],
+    "distances": {
+      "max": 400,
+      "rows": [
+        { "who": "Blue whales, St. Lawrence estuary and marine park", "tag": "Law", "value": 400, "text": "437 yards (400 m)" },
+        { "who": "Whales resting or with a calf, Canada", "tag": "Law", "value": 200, "text": "219 yards (200 m)" },
+        { "who": "Any whale, elsewhere in Canada", "tag": "Law", "value": 100, "text": "109 yards (100 m)" },
+        { "who": "Whales, Scotland", "tag": "Code", "value": 100, "text": "109 yards (100 m), or 219 to 437 yards (200 to 400 m) if feeding, travelling or with calves" },
+        { "who": "Whales, Ireland", "tag": "Notice", "value": 100, "text": "109 yards (100 m)" },
+        { "who": "Large whales, United States", "tag": "Guideline", "value": 91, "text": "100 yards (91 m)" }
+      ]
+    },
+    "surface": [
+      { "key": "blue", "name": "Blue whale", "tell": "Mottled blue-gray", "blow": "Tall and slender, to about 30 ft (9 m).", "back": "A long back rolls past, then a fin of 13 in (33 cm) at most, far back and well after the blow.", "tail": "Usually no tail. Fewer than one in five lifts its flukes, and then only slightly." },
+      { "key": "fin", "name": "Fin whale", "tell": "Dark gray, white right lower lip", "blow": "A tall cone, 15 to 20 ft (4.6 to 6.1 m).", "back": "The fin, up to 24 in (61 cm), shows soon after the blow.", "tail": "Does not show its tail." },
+      { "key": "humpback", "name": "Humpback whale", "tell": "Black, with a hump under the fin", "blow": "Low and bushy, 8 to 10 ft (2.4 to 3.1 m), wide for its height.", "back": "A small fin on a hump, clearest as the back arches to dive.", "tail": "Throws its flukes high. They can be 18 ft (5.5 m) across." }
+    ]
   }
 }

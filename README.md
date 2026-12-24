@@ -33,7 +33,7 @@ A link can set the coast and the month: `/tools/what-could-i-see/?coast=salish-s
 | Monthly totals from iNaturalist (do not edit by hand) | `src/_data/seen.json`, written by `node scripts/fetch-seen.mjs` |
 | Coasts and their map boxes | the `coasts` list in `scripts/fetch-seen.mjs` |
 | Our notes on each animal and coast, with sources | `src/_data/seenGuide.json` |
-| Sound clips (NOAA Fisheries, Northeast Fisheries Science Center, plus one National Park Service clip on the orca page, trimmed to its first 56 seconds with a one-second fade-out; the page says so) | `src/audio/` |
+| Sound clips (NOAA Fisheries, Northeast Fisheries Science Center, plus one National Park Service clip on the orca page, trimmed to its first 56 seconds with a one-second fade-out; the page says so; and one NOAA PMEL Acoustics Program clip on the blue whale page, `blue-whale-call.wav`, unedited, which NOAA sped up 10 times; the page says so and credits the program's page as it asks) | `src/audio/` |
 
 The script counts research-grade observations licensed CC0 or CC BY and follows iNaturalist's API recommended practices: about one request a second, 78 requests a run. Visitors' browsers never call iNaturalist. A new animal that reaches five records on a coast needs an entry in `seenGuide.json`, or the build stops and says which one.
 
@@ -61,6 +61,20 @@ An animal with a `glance` entry shows that band under its photo in place of the 
 | Styles | the "Fin guide" block in `src/css/style.css` |
 
 A strip above the cards shows all five on one water line, and each animal in it links to its card. The "What could I see?" tool shows the same drawings for the orca, Risso's dolphin and Dall's porpoise: `finGuide.byTaxon[id]` gives the drawing keys for a taxon id from `seen.json`, and `{{ finArt(key, "a-unique-id", finGuide.animals[key].alt) }}` draws one. Every surfacing drawing is 440 units wide at 100 units to the meter, so drawings shown at the same width are to the same scale. Orca fin heights are NOAA's. For the other animals no source gave a fin height, so they are sized from adult length and the fin is an estimate from NOAA's descriptions; the page says so.
+
+## Size drawings and the height tool
+
+The blue whale page (`src/_includes/species-blue-whale.njk`) leads with size. Its drawings are in `src/_includes/whale-art.njk`, each drawn in real units so that they can share one scale: a blue whale, an elephant, a long-necked dinosaur, a bus, a standing person, a heart, and the surface views (blow, back, dive) of the blue, fin and humpback whales.
+
+| What | Where |
+| --- | --- |
+| The drawings and the height tool (`youBeside`, `youScript`) | `src/_includes/whale-art.njk` |
+| The numbers and labels (`you`, the rankings, the tables, the surface guide) | `blue-whale` in `src/_data/animalDisplays.json` |
+| Styles | the "Scale drawings", "Surface panels" and "Size section" blocks in `src/css/style.css` |
+
+"You beside a blue whale" is a finished picture in the HTML, for a person 5 ft 7 in (170 cm) tall. The script only shows the height boxes and redraws the picture, so the page works without JavaScript. Nothing a visitor types is sent or stored. To give another animal the tool, add a `you` entry (`m`, `ft`, `name` and the default height) and call `{{ youBeside(d.you) }}{{ youScript() }}`; `blueWhale()` is the only animal it draws so far.
+
+The list of all sources at the foot of the blue whale page sits between two `all-sources` comments. Every link in a section's "Sources" line must also be in that list, and the number in "Show all N sources" must match.
 
 ## Commands
 

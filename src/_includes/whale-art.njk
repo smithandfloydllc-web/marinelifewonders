@@ -1,0 +1,186 @@
+{#- Scale drawings for the size comparisons on animal pages. Drawing: Marine Life Wonders.
+    Every figure faces left and is drawn in its own small unit space, then placed with a transform, so one
+    drawing can be used at any scale:
+      blueWhale(uid, transform)   100 units long, snout at x = 0, back at about y = 4, belly at about y = 21
+      elephant(transform)         100 units tall at the shoulder, feet on y = 0, about 126 units long
+      sauropod(transform)         100 units long, feet on y = 0, head about 23 units up (the Field Museum cast of
+                                  Patagotitan is 122 feet long and 28 feet tall at the head)
+      bus(len, high, transform)   in whatever units len and high are given, wheels on y = 0
+      standing(transform)         a person 100 units tall, feet at 0,0
+    uid must be unique on the page (it names a clip path).
+    Colors are in the "Scale drawings" rules in src/css/style.css. -#}
+
+{% macro blueWhale(uid, transform, cls) %}
+{%- set body = "M0,13 C3,10.6 8,8.8 13,7.4 C14.6,6.6 16.4,6 18,6.3 C24,5 31,4.4 38,4.5 C48,4.7 60,5.6 72,7.3 C73.6,6.4 75,6.2 76,6.5 C76.2,7.2 76.6,7.8 77.4,8.2 C84,9.4 90,10.6 93.4,11.3 C95.6,10 98,8.6 100,7.2 C99.6,9 98.8,10.8 98,12.2 C98.8,13.6 99.6,15.4 100,17.2 C97.8,16 95.6,14.6 93.4,13.4 C88,14.6 80,16.4 72,18 C62,20 50,21.4 38,21.5 C28,21.6 18,20.6 10,18.8 C5.6,17.8 1.6,15.6 0,13 Z" -%}
+<g class="bw {{ cls }}"{% if transform %} transform="{{ transform }}"{% endif %}>
+  <clipPath id="bw-clip-{{ uid }}"><path d="{{ body }}"/></clipPath>
+  <path class="bw-body" d="{{ body }}"/>
+  <g clip-path="url(#bw-clip-{{ uid }})">
+    <path class="bw-belly" d="M-1,14.2 C6,16.2 13,16.2 19,14.6 C30,17.6 44,18.4 58,17 C70,15.8 82,13.8 94,12.6 L94,24 L-1,24 Z"/>
+    <path class="bw-pleat" d="M3,16.2 C14,19 30,20 52,18.4 M6,17.6 C16,20 30,20.9 50,19.6 M10,19 C18,20.6 30,21.4 46,20.6"/>
+    <path class="bw-mottle" d="M24,8 h2.4 M30,10.5 h3 M37,7.2 h2.6 M43,10.2 h3.2 M50,7.6 h2.4 M56,11 h3 M62,8.6 h2.6 M68,11.4 h2.4 M34,13 h2.2 M47,13.4 h2.6 M27,12 h1.8 M59,13.8 h2.2 M80,11 h2"/>
+  </g>
+  <path class="bw-line" d="M0.6,13.4 C6,15.4 13,15.4 18.6,13.6"/>
+  <path class="bw-eye" d="M20.2,13.4 v.1"/>
+  <path class="bw-body" d="M22,17 C26,18.4 31,21.6 34.4,25.4 C30,24.6 25,21.6 21.4,18.6 Z"/>
+  <path class="bw-edge" d="{{ body }}"/>
+</g>
+{% endmacro %}
+
+{% macro elephant(transform) %}
+<g class="sc-elephant"{% if transform %} transform="{{ transform }}"{% endif %}>
+  <path d="M121,-76 C125,-66 127,-52 126,-38" class="sc-tail"/>
+  <rect x="95" y="-50" width="14" height="50" rx="3"/><rect x="108" y="-50" width="13" height="50" rx="3"/>
+  <rect x="44" y="-50" width="14" height="50" rx="3"/><rect x="61" y="-50" width="13" height="50" rx="3"/>
+  <ellipse cx="80" cy="-64" rx="44" ry="30"/><ellipse cx="58" cy="-74" rx="24" ry="26"/>
+  <ellipse cx="30" cy="-72" rx="19" ry="22"/>
+  <path d="M13,-82 C5,-66 5,-40 7,-18 C7.5,-9 10.5,-5 14,-8 C13,-16 15,-40 21,-56 Z"/>
+  <ellipse class="sc-ear" cx="46" cy="-66" rx="12.5" ry="20"/>
+  <path class="sc-tusk" d="M23,-57 C17,-48 11,-44 5,-44 C11,-47.6 16,-53 19,-61 Z"/>
+</g>
+{% endmacro %}
+
+{% macro sauropod(transform) %}
+<g class="sc-dino"{% if transform %} transform="{{ transform }}"{% endif %}>
+  <path d="M60,-18.6 C74,-17.6 89,-11.4 100,-5 C89,-8.6 76,-10 64,-7.6 Z"/>
+  <path d="M45,-19 C33,-20 17,-22.4 6,-23.4 C3.6,-23.8 1,-23 1.2,-21.4 C1.4,-20.2 3.8,-20 5.6,-19.8 C17,-17.6 29,-14 41,-9.6 Z"/>
+  <ellipse cx="52.5" cy="-12.6" rx="13.6" ry="7.2"/>
+  <rect x="43.6" y="-11" width="4.6" height="11" rx="1"/><rect x="49" y="-11" width="4.4" height="11" rx="1"/>
+  <rect x="57" y="-11" width="4.8" height="11" rx="1"/><rect x="62" y="-11" width="4.4" height="11" rx="1"/>
+</g>
+{% endmacro %}
+
+{% macro bus(len, high, transform) %}
+{%- set u = high / 4.4 -%}
+<g class="sc-bus"{% if transform %} transform="{{ transform }}"{% endif %}>
+  <rect x="0" y="{{ -high }}" width="{{ len }}" height="{{ high - 0.3 * u }}" rx="{{ 0.45 * u }}"/>
+  <path class="sc-glass" d="M{{ 0.5 * u }},{{ -high + 0.55 * u }} h{{ len - u }} v{{ 1.05 * u }} h{{ -(len - u) }} Z M{{ 0.5 * u }},{{ -high + 2.25 * u }} h{{ len - u }} v{{ 1.05 * u }} h{{ -(len - u) }} Z"/>
+  <path class="sc-bar" d="M0,{{ -high + 1.9 * u }} h{{ len }}"/>
+  <circle cx="{{ len * 0.2 }}" cy="{{ -0.5 * u }}" r="{{ 0.5 * u }}"/><circle cx="{{ len * 0.78 }}" cy="{{ -0.5 * u }}" r="{{ 0.5 * u }}"/>
+</g>
+{% endmacro %}
+
+{% macro standing(transform, cls) %}
+<g class="sc-person {{ cls }}"{% if transform %} transform="{{ transform }}"{% endif %}><circle cx="0" cy="-91.6" r="8.4"/><path d="M-12,-79.6 C-12,-83.4 12,-83.4 12,-79.6 L13.9,-40.7 L8.3,-40.7 L7.4,-64.8 L6.5,-1.9 C6.5,0.9 0.9,0.9 0.9,-1.9 L0,-37 L-0.9,-1.9 C-0.9,0.9 -6.5,0.9 -6.5,-1.9 L-7.4,-64.8 L-8.3,-40.7 L-13.9,-40.7 Z"/></g>
+{% endmacro %}
+
+{#- What a watcher sees at the surface, one moment to a panel. Units are meters, the water line is y = 0, and every
+    panel is 26 m wide and 13.5 m tall, so panels shown at the same width are to the same scale.
+    key: "blue", "fin" or "humpback". moment: "blow", "back" or "tail". -#}
+{% macro surface(key, moment, alt) %}
+<svg class="surf-art surf-{{ key }}" viewBox="0 -11.4 26 13.6" role="img" aria-label="{{ alt }}">
+{%- if key == "blue" -%}
+  {%- if moment == "blow" -%}
+  <path class="s-blow" d="M6.75,-1.1 C6.3,-4 5.9,-7 6.05,-9.4 C6.15,-10.3 8.05,-10.3 8.15,-9.4 C8.3,-7 7.9,-4 7.45,-1.1 Z"/>
+  <path class="s-body" d="M3,.4 C4.4,-.6 5.8,-1.05 6.6,-1.1 C7,-1.45 7.5,-1.45 7.9,-1.1 C12,-1.5 17,-1.2 22,.4 Z"/>
+  {%- elif moment == "back" -%}
+  <path class="s-body" d="M2.5,.4 C7,-1.5 15,-1.7 19.3,-.82 L19.95,-1.18 C20.1,-1.2 20.2,-1.1 20.25,-.95 L20.5,-.55 C21.6,-.3 22.6,0 23.5,.4 Z"/>
+  <path class="s-mottle" d="M6,-.5 h.6 M8.4,-.9 h.7 M10.8,-.5 h.6 M13,-1 h.7 M15.4,-.55 h.6 M17.4,-.9 h.5 M9.6,-.2 h.5 M14.2,-.2 h.5"/>
+  {%- else -%}
+  <path class="s-body" d="M9.2,.4 C10.6,-.35 11.9,-.7 12.7,-.8 C11.8,-1 10.8,-1.25 10.1,-1.65 C11.2,-1.75 12.2,-1.6 13,-1.25 C13.8,-1.6 14.8,-1.75 15.9,-1.65 C15.2,-1.25 14.2,-1 13.3,-.8 C14.1,-.7 15.4,-.35 16.8,.4 Z"/>
+  {%- endif -%}
+{%- elif key == "fin" -%}
+  {%- if moment == "blow" -%}
+  <path class="s-blow" d="M6.8,-1.05 L5.75,-5.6 C5.6,-6.5 8.4,-6.5 8.25,-5.6 L7.2,-1.05 Z"/>
+  <path class="s-body" d="M3.5,.4 C4.8,-.5 6,-1 6.7,-1.05 C7,-1.35 7.4,-1.35 7.7,-1.05 C11,-1.4 15,-1.1 19,.4 Z"/>
+  <path class="s-jaw" d="M3.5,.4 C4.4,-.2 5.2,-.55 5.9,-.75 C5.4,-.3 5.2,0 5.2,.4 Z"/>
+  {%- elif moment == "back" -%}
+  <path class="s-body" d="M4,.4 C8,-1.5 13,-1.75 15.8,-1.2 C16.4,-1.5 17,-1.78 17.6,-1.82 C17.4,-1.5 17.4,-1.1 17.7,-.8 C19.4,-.45 20.4,-.05 21,.4 Z"/>
+  {%- else -%}
+  <path class="s-body" d="M7,.4 C9.4,-2.1 13.6,-2.5 15.3,-1.8 C15.9,-2.1 16.5,-2.38 17.1,-2.42 C16.9,-2.1 16.9,-1.7 17.2,-1.3 C18.3,-.8 19.2,-.3 19.8,.4 Z"/>
+  {%- endif -%}
+{%- else -%}
+  {%- if moment == "blow" -%}
+  <path class="s-blow" d="M6.3,-1 C4.9,-1.7 4.6,-3.3 6,-3.9 C6.6,-4.5 8,-4.5 8.6,-3.9 C10,-3.3 9.7,-1.7 8.3,-1 Z"/>
+  <path class="s-body" d="M4.6,.4 C5.6,-.5 6.5,-.95 7,-1 C7.3,-1.25 7.6,-1.25 7.9,-1 C10,-1.2 12.6,-.9 15,.4 Z"/>
+  {%- elif moment == "back" -%}
+  <path class="s-body" d="M6,.4 C7.6,-1.9 10,-2.6 11.3,-2.5 C11.7,-3 12.3,-3.2 12.9,-3.1 C12.8,-2.75 12.95,-2.45 13.3,-2.2 C14.6,-1.7 15.6,-.8 16.2,.4 Z"/>
+  {%- else -%}
+  <path class="s-body" d="M12.1,.4 C12.4,-.7 12.6,-1.5 12.75,-2 C11.8,-2.2 10.9,-2.7 10.25,-3.5 C11.3,-3.6 12.2,-3.35 12.85,-2.85 L13,-2.65 L13.15,-2.85 C13.8,-3.35 14.7,-3.6 15.75,-3.5 C15.1,-2.7 14.2,-2.2 13.25,-2 C13.4,-1.5 13.6,-.7 13.9,.4 Z"/>
+  <path class="s-white" d="M10.9,-3.3 C11.5,-3.25 12.1,-3.05 12.55,-2.7 C11.9,-2.65 11.3,-2.9 10.9,-3.3 Z M15.1,-3.3 C14.5,-3.25 13.9,-3.05 13.45,-2.7 C14.1,-2.65 14.7,-2.9 15.1,-3.3 Z"/>
+  {%- endif -%}
+{%- endif -%}
+  <rect class="s-water" x="0" y="0" width="26" height="2.2"/>
+</svg>
+{% endmacro %}
+
+{#- You beside the whale. A plain picture with a person of defaultCm, which the script in youScript() redraws when a
+    visitor types their height. o: { m: whale length in meters, ft: the same in feet, name: "a typical adult blue whale",
+    cm: the default person's height in centimeters, feet, inches: the same height in feet and inches }.
+    Without JavaScript the form stays hidden and the picture and sentence stand as they are. -#}
+{% macro youBeside(o) %}
+{%- set s = o.m / 100 -%}
+{%- set h = o.cm / 100 -%}
+{%- set floor = (25.6 * s) | round(2) -%}
+{%- set n = (o.m / h) | round(0, "floor") | int -%}
+{%- set exact = (o.m / h) | round(1) -%}
+<div class="you-tool" data-you data-whale-m="{{ o.m }}" data-whale-name="{{ o.name }}">
+  <fieldset class="you-form" hidden>
+    <legend class="you-title">Enter your height</legend>
+    <label>Feet <input type="number" inputmode="numeric" min="1" max="8" step="1" value="{{ o.feet }}" data-you-ft></label>
+    <label>Inches <input type="number" inputmode="numeric" min="0" max="11" step="1" value="{{ o.inches }}" data-you-in></label>
+    <span class="you-or">or</span>
+    <label>Centimeters <input type="number" inputmode="numeric" min="50" max="250" step="1" value="{{ o.cm }}" data-you-cm></label>
+  </fieldset>
+  <figure class="scale-art">
+    <svg viewBox="-1 -2.6 {{ o.m + 4.4 }} {{ (floor + 6.6) | round(2) }}" role="img" aria-labelledby="you-desc">
+      <title id="you-desc" data-you-alt>Scale drawing. {{ o.name | capitalize }}, {{ o.ft }} feet or {{ o.m }} meters long, beside a standing person {{ o.feet }} feet {{ o.inches }} inches or {{ o.cm }} centimeters tall. Below, {{ n }} people of that height lie head to toe along the whale's length.</title>
+      <path class="sc-rule" d="M0,-.7 H{{ o.m }} M0,-1.2 V-.2 M{{ o.m }},-1.2 V-.2"/>
+      <text class="sc-lab" x="0" y="-1.45">{{ o.ft }} ft ({{ o.m }} m)</text>
+      {{ blueWhale("you", "scale(" + s + ")") }}
+      <g data-you-stand transform="translate({{ o.m + 1.7 }},{{ floor }}) scale({{ h / 100 }})">{{ standing("") }}</g>
+      <g data-you-row data-y="{{ (floor + 1.5) | round(2) }}">{% for i in range(0, n) %}<g transform="translate({{ (i * h) | round(3) }},{{ (floor + 1.5) | round(2) }}) rotate(90) scale({{ h / 100 }})">{{ standing("") }}</g>{% endfor %}</g>
+      <text class="sc-lab" x="0" y="{{ (floor + 3.3) | round(2) }}" data-you-count>{{ n }} of you fit, head to toe</text>
+    </svg>
+    <figcaption>Drawn to scale. Drawing: Marine Life Wonders.</figcaption>
+  </figure>
+  <p class="you-out" data-you-out aria-live="polite">At {{ o.feet }} ft {{ o.inches }} in ({{ o.cm }} cm), {{ o.name }} is as long as {{ exact }} of you lying head to toe.</p>
+</div>
+{% endmacro %}
+
+{#- The script for youBeside. Put it once, after the tool. -#}
+{% macro youScript() %}
+<script>
+/* Height tool. Reads the visitor's height, redraws the standing person and the row of people to scale,
+   and rewrites the sentence. Nothing is sent or stored. */
+(function () {
+  var box = document.querySelector("[data-you]"); if (!box) return;
+  var L = parseFloat(box.getAttribute("data-whale-m")), name = box.getAttribute("data-whale-name");
+  var q = function (s) { return box.querySelector(s); };
+  var ft = q("[data-you-ft]"), inch = q("[data-you-in]"), cm = q("[data-you-cm]");
+  var stand = q("[data-you-stand]"), row = q("[data-you-row]"), out = q("[data-you-out]"), count = q("[data-you-count]"), alt = q("[data-you-alt]");
+  var figure = stand.innerHTML, y = row.getAttribute("data-y"), standAt = stand.getAttribute("transform").replace(/scale\([^)]*\)/, "");
+  var draw = function (c, done) {
+    if (!(c >= 50 && c <= 250)) { if (done) out.textContent = "Enter a height between 50 and 250 centimeters (1 ft 8 in and 8 ft 2 in)."; return; }
+    var h = c / 100, n = Math.floor(L / h + 1e-9), k = (h / 100).toFixed(5), parts = "";
+    for (var i = 0; i < n; i++) parts += '<g transform="translate(' + (i * h).toFixed(3) + "," + y + ") rotate(90) scale(" + k + ')">' + figure + "</g>";
+    row.innerHTML = parts;
+    stand.setAttribute("transform", standAt + "scale(" + k + ")");
+    var total = Math.round(c / 2.54), f = Math.floor(total / 12), i2 = total % 12, tall = f + " ft " + i2 + " in (" + Math.round(c) + " cm)";
+    count.textContent = n + " of you fit, head to toe";
+    out.textContent = "At " + tall + ", " + name + " is as long as " + (L / h).toFixed(1).replace(/\.0$/, "") + " of you lying head to toe.";
+    alt.textContent = "Scale drawing. " + name.charAt(0).toUpperCase() + name.slice(1) + " beside a standing person " + tall + " tall. Below, " + n + " people of that height lie head to toe along the whale's length.";
+  };
+  var fromImperial = function (e) { var c = ((parseFloat(ft.value) || 0) * 12 + (parseFloat(inch.value) || 0)) * 2.54; cm.value = Math.round(c); draw(c, e.type === "change"); };
+  var fromMetric = function (e) { var c = parseFloat(cm.value); if (c >= 50 && c <= 250) { var t = Math.round(c / 2.54); ft.value = Math.floor(t / 12); inch.value = t % 12; } draw(c, e.type === "change"); };
+  ["input", "change"].forEach(function (t) { ft.addEventListener(t, fromImperial); inch.addEventListener(t, fromImperial); cm.addEventListener(t, fromMetric); });
+  q(".you-form").hidden = false;
+})();
+</script>
+{% endmacro %}
+
+{#- A herd: one elephant drawn for each elephant of weight. count whole animals, the first "solid" of them at full
+    strength and the rest paler; the caption in the page says what each group stands for. -#}
+{% macro herd(count, solid) %}
+<div class="herd-row" aria-hidden="true">{% for i in range(0, count) %}<svg{% if solid and i >= solid %} class="more"{% endif %} viewBox="0 -104 130 106" focusable="false">{{ elephant("") }}</svg>{% endfor %}</div>
+{% endmacro %}
+
+{#- A blue whale's heart, drawn 100 units tall and about 91 wide, top left at 0,0. From the Royal Ontario Museum's
+    preserved heart: 106.2 cm long and 96.3 cm wide. -#}
+{% macro heart(transform) %}
+<g class="sc-heart"{% if transform %} transform="{{ transform }}"{% endif %}>
+  <path class="h-vessel" d="M30,22 C28,10 30,2 40,1 C50,0 55,6 54,20 Z M54,20 C56,8 64,3 71,7 C77,11 74,20 68,27 Z"/>
+  <path d="M12,34 C12,22 26,16 42,20 C54,14 74,16 84,28 C94,42 92,62 80,78 C72,90 60,98 52,100 C40,98 22,88 12,70 C4,56 6,42 12,34 Z"/>
+  <path class="h-line" d="M40,24 C36,44 40,70 52,96 M62,22 C70,36 70,54 60,72"/>
+</g>
+{% endmacro %}

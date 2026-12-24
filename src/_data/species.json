@@ -60,15 +60,17 @@
  },
  {
   "slug": "blue-whale",
+  "custom": true,
   "modified": "2026-12-24",
+  "reviewed": "2026-12-24",
   "name": "Blue whale",
   "sci": "Balaenoptera musculus",
   "wiki": "https://en.wikipedia.org/wiki/Blue_whale",
   "noaa": "https://www.fisheries.noaa.gov/species/blue-whale",
   "group": "Baleen whale (rorqual)",
-  "title": "Blue Whale: The Largest Animal Ever, Size, Diet and Status",
-  "description": "The blue whale is the largest animal ever to live: up to 110 feet and 330,000 pounds, eating up to 6 tons of krill a day. Size, diet, calls, lifespan and status.",
-  "lead": "The blue whale (Balaenoptera musculus) is the largest animal ever known to have lived on Earth. Antarctic blue whales reach about 110 feet and 330,000 pounds, and the biggest individuals may eat up to 6 tons of krill in a day.",
+  "title": "Blue Whale: Size, Diet, Calls and Where to See One",
+  "description": "How big is a blue whale? An average adult is about 75 feet (23 m) and 154,000 pounds (70 tonnes). See it to scale, with diet, calls, numbers and where to look.",
+  "lead": "The blue whale (Balaenoptera musculus) is the largest animal known to have lived: a baleen whale that feeds almost entirely on krill and is found in every ocean except the Arctic. This page shows its size beside things you know, answers the common questions from original sources, and says where and when people see one.",
   "facts": [
    [
     "Scientific name",
@@ -80,11 +82,15 @@
    ],
    [
     "Length",
-    "Up to about 110 feet (33.5 m) in the Antarctic; about 90 feet in the North Atlantic and North Pacific"
+    "Average adult about 75 feet (23 m). Largest: about 110 feet (33.5 m) in the Antarctic, about 90 feet (27 m) in the North Atlantic and North Pacific"
    ],
    [
     "Weight",
-    "Up to 330,000 pounds"
+    "Average adult about 154,000 pounds (70 tonnes). Largest: more than 330,000 pounds (150 tonnes)"
+   ],
+   [
+    "Newborn",
+    "About 23 feet (7 m) and 5,500 pounds (2.5 tonnes)"
    ],
    [
     "Lifespan",
@@ -92,11 +98,19 @@
    ],
    [
     "Diet",
-    "Almost entirely krill; up to 6 tons a day for the largest whales"
+    "Almost entirely krill; about 16 tonnes (35,000 pounds) on a feeding day"
+   ],
+   [
+    "Speed",
+    "About 5 mph (8 km/h); more than 20 mph (32 km/h) in short bursts"
    ],
    [
     "Range",
-    "All oceans except the Arctic; five subspecies are recognized"
+    "All oceans except the Arctic; four named subspecies and a fifth not yet named"
+   ],
+   [
+    "Population",
+    "10,000 to 25,000 worldwide (IUCN, 2018)"
    ],
    [
     "IUCN Red List",
@@ -104,49 +118,11 @@
    ],
    [
     "US Endangered Species Act",
-    "Endangered"
+    "Endangered since 1970"
    ]
   ],
-  "sections": [
-   {
-    "h": "How big is a blue whale?",
-    "p": [
-     "Bigger than any dinosaur known. NOAA Fisheries gives a maximum of about 110 feet and 330,000 pounds for Antarctic blue whales, while those in the North Atlantic and North Pacific reach about 90 feet and weigh over 100,000 pounds."
-    ]
-   },
-   {
-    "h": "What blue whales eat",
-    "p": [
-     "Blue whales feed almost exclusively on krill, small shrimp-like crustaceans. They are baleen whales: instead of teeth they have plates of baleen that strain krill from huge mouthfuls of water. The largest individuals may eat up to 6 tons of krill a day."
-    ]
-   },
-   {
-    "h": "Calls heard across an ocean",
-    "p": [
-     "Blue whales are among the loudest animals on the planet, producing pulses, groans and moans. Under the right conditions, NOAA Fisheries says, other whales may hear these calls up to 1,000 miles away."
-    ]
-   },
-   {
-    "h": "Status and threats",
-    "p": [
-     "Commercial whaling in the 1900s cut blue whale numbers to a small fraction of earlier levels. Populations are now increasing, but the species is still listed as Endangered by the IUCN and under the US Endangered Species Act. Today the main threats are collisions with ships and entanglement in fishing gear, along with ocean noise."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "What is the largest animal ever?",
-    "The blue whale. NOAA Fisheries describes it as the largest animal ever known to have lived on the planet."
-   ],
-   [
-    "How much does a blue whale eat?",
-    "The biggest blue whales may eat up to 6 tons of krill a day."
-   ],
-   [
-    "Are blue whales endangered?",
-    "Yes. The blue whale is listed as Endangered on the IUCN Red List and under the US Endangered Species Act, though populations are increasing."
-   ]
-  ],
+  "sections": [],
+  "faq": [],
   "iucnSrc": [
    "IUCN Red List: Balaenoptera musculus (assessed 2018)",
    "https://www.iucnredlist.org/species/2477/156923585"
