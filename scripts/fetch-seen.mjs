@@ -1,4 +1,4 @@
-// Saves monthly totals of whale and dolphin records for the "What could I see?" prototype.
+// Saves monthly totals of whale and dolphin records for the "What could I see?" tool.
 //
 //   node scripts/fetch-seen.mjs
 //

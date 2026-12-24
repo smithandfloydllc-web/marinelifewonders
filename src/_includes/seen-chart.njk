@@ -1,0 +1,12 @@
+{# A 12-month bar chart of saved iNaturalist records, used by /tools/what-could-i-see/ and by animal pages.
+   s needs .months (12 counts) and .max; names and letters come from seenPage.months and seenPage.letters.
+   Every bar that is not zero carries its count, because the counts are small and the page must not hide thin data. #}
+{% macro chart(s, what, names, letters) -%}
+<svg class="seen-chart" viewBox="0 0 312 100" role="img" aria-label="{{ what }}, records by month: {% for n in s.months %}{{ names[loop.index0] }} {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}.">
+  <line x1="0" y1="78.5" x2="312" y2="78.5"/>
+  {% for n in s.months -%}
+  {%- set h = (n / s.max * 58) | round if n else 0 -%}{%- if n and h < 2 %}{% set h = 2 %}{% endif -%}
+  <g class="m" data-m="{{ loop.index }}"><title>{{ names[loop.index0] }}: {{ n }} {{ "record" if n == 1 else "records" }}</title><rect class="hit" x="{{ loop.index0 * 26 }}" y="0" width="26" height="100"/>{% if n %}<rect class="bar" x="{{ loop.index0 * 26 + 4 }}" y="{{ 78 - h }}" width="18" height="{{ h }}" rx="2"/><text class="v" x="{{ loop.index0 * 26 + 13 }}" y="{{ 74 - h }}">{{ n }}</text>{% endif %}<text class="l" x="{{ loop.index0 * 26 + 13 }}" y="93">{{ letters[loop.index0] }}</text></g>
+  {% endfor -%}
+</svg>
+{%- endmacro %}

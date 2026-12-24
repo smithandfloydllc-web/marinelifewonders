@@ -1,5 +1,5 @@
 // Joins the saved iNaturalist totals (seen.json, written by scripts/fetch-seen.mjs) to our own notes on
-// each animal and coast (seenGuide.json) for the "What could I see?" prototype.
+// each animal and coast (seenGuide.json) for the "What could I see?" tool and for animal pages that show its charts.
 // Nothing here calls the network: the page is built from the two files in this folder.
 import fs from 'node:fs';
 

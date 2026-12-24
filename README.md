@@ -22,9 +22,11 @@ redirects www, http:// and deepseaguide.com).
 
 A page can set its own `modified: YYYY-MM-DD` in its front matter. The sitemap then uses that date for the page in place of the site-wide one. An animal profile sets it with a `"modified"` field on its entry in `src/_data/species.json`.
 
-## "What could I see?" prototype
+## "What could I see?" tool
 
-`/tools/what-could-i-see/` is a prototype. It is `noindex`, left out of `sitemap.xml` and the site search, and no page links to it. Keep it that way until it is approved.
+`/tools/what-could-i-see/` is not yet approved for search engines. It is `noindex`, left out of `sitemap.xml`, the site search, the menus and the tools list. Keep it that way until it is approved.
+
+A link can set the coast and the month: `/tools/what-could-i-see/?coast=salish-sea&month=9`. `coast` is an id from `src/_data/seen.json` (`salish-sea`, `monterey-bay`, `cape-cod`, `scotland`) and `month` is 1 to 12, or `all`. With no month in the link the page opens on the visitor's current month.
 
 | What | Where |
 | --- | --- |

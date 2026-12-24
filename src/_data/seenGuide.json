@@ -1,5 +1,5 @@
 {
- "about": "Our own notes for the \"What could I see?\" prototype. \"animals\" is keyed by iNaturalist taxon id and matches src/_data/seen.json. An animal needs see, mix, mixShort, spot, photo and src once it has \"profileFrom\" records on a coast. \"local\" adds a sentence on one coast only. \"mix\" and \"mixShort\" may be split into \"pacific\" and \"atlantic\" where the lookalikes differ by ocean.",
+ "about": "Our own notes for the \"What could I see?\" tool. \"animals\" is keyed by iNaturalist taxon id and matches src/_data/seen.json. An animal needs see, mix, mixShort, spot, photo and src once it has \"profileFrom\" records on a coast. \"local\" adds a sentence on one coast only. \"mix\" and \"mixShort\" may be split into \"pacific\" and \"atlantic\" where the lookalikes differ by ocean.",
  "limits": {
   "profileFrom": 5,
   "fewBelow": 20,
@@ -524,7 +524,7 @@
   },
   "monterey-bay": {
    "ocean": "pacific",
-   "shore": "We have not yet found an agency source that names shore viewpoints for whales on this bay, so this prototype lists none. Gray whales travel mainly in shallow coastal water, and NOAA Fisheries says they pass the US West Coast heading north from mid-February to May. For shore viewpoints elsewhere in California, see <a href=\"/tools/when-and-where-to-see-marine-animals/\">when and where to see marine animals</a>.",
+   "shore": "We have not yet found an agency source that names shore viewpoints for whales on this bay, so this page lists none. Gray whales travel mainly in shallow coastal water, and NOAA Fisheries says they pass the US West Coast heading north from mid-February to May. For shore viewpoints elsewhere in California, see <a href=\"/tools/when-and-where-to-see-marine-animals/\">when and where to see marine animals</a>.",
    "rule": "Monterey Bay National Marine Sanctuary asks boaters and paddlers to watch large whales from at least 100 yards (91 m), to stop at once if they find themselves closer, to keep to 10 knots or less and to limit watching to 30 minutes. NOAA's guideline for dolphins and porpoises is at least 50 yards (46 m).",
    "src": [
     [
@@ -543,7 +543,7 @@
   },
   "cape-cod": {
    "ocean": "atlantic",
-   "shore": "Stellwagen Bank National Marine Sanctuary has no land, so seeing its whales takes a boat. Whale watch boats leave from ports between Newburyport and Provincetown. North Atlantic right whales often stay close to shore, NOAA Fisheries says, but we have not yet found an agency source that names shore viewpoints on Cape Cod, so this prototype lists none.",
+   "shore": "Stellwagen Bank National Marine Sanctuary has no land, so seeing its whales takes a boat. Whale watch boats leave from ports between Newburyport and Provincetown. North Atlantic right whales often stay close to shore, NOAA Fisheries says, but we have not yet found an agency source that names shore viewpoints on Cape Cod, so this page lists none.",
    "rule": "Federal regulations prohibit approaching or staying within 500 yards (457 m) of a North Atlantic right whale. The rule covers boats, paddlers and drones. For other large whales NOAA's guideline is at least 100 yards (91 m), and for dolphins and porpoises at least 50 yards (46 m).",
    "src": [
     [
@@ -568,7 +568,7 @@
     "the Clyde and Galloway"
    ],
    "shore": "Bottlenose dolphins are common close to shore in the Moray Firth, Sea Watch Foundation says, and it lists Chanonry Point, near Inverness, among its sightings hotspots. A 2019 study that listened for dolphins at Chanonry detected them most often on the rising tide, between low and high water, and by day in the summer months.",
-   "rule": "In Scotland it is an offence to disturb or harass a whale, dolphin or porpoise, whether on purpose or through recklessness. NatureScot publishes the Scottish Marine Wildlife Watching Code, which sets out how to behave around marine animals. We could not check what the code says about distances for this prototype, so read it before you go.",
+   "rule": "In Scotland it is an offence to disturb or harass a whale, dolphin or porpoise, whether on purpose or through recklessness. NatureScot publishes the Scottish Marine Wildlife Watching Code, which sets out how to behave around marine animals. We could not check what the code says about distances for this page, so read it before you go.",
    "src": [
     [
      "Sea Watch Foundation, cetaceans of east Scotland",

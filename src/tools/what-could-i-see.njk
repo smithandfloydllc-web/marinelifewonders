@@ -9,24 +9,18 @@ permalink: /tools/what-could-i-see/
 noindex: true
 modified: 2026-12-24
 ---
-{# Prototype. Kept out of search engines (noindex above also keeps it out of sitemap.xml), out of the site's own search
-   (data-pagefind-ignore below) and out of every menu and list: do not link to it from other pages until it is approved.
+{# Not yet approved for search engines: noindex above also keeps it out of sitemap.xml, and data-pagefind-ignore below keeps it
+   out of the site's own search. Leave it out of the menus and the tools list until it is approved.
+   A link can set the coast and the month: /tools/what-could-i-see/?coast=salish-sea&month=9 (month is 1 to 12, or "all").
+   Coast ids are in src/_data/seen.json. With no month in the link the page opens on the visitor's current month.
    The counts come from src/_data/seen.json, which scripts/fetch-seen.mjs writes. The notes on each animal are in src/_data/seenGuide.json. #}
 {%- from "pic.njk" import pic, credit -%}
+{%- from "seen-chart.njk" import chart -%}
 {%- set sp = seenPage -%}
-{%- macro chart(s, what) -%}
-<svg class="seen-chart" viewBox="0 0 312 100" role="img" aria-label="{{ what }}, records by month: {% for n in s.months %}{{ sp.months[loop.index0] }} {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}.">
-  <line x1="0" y1="78.5" x2="312" y2="78.5"/>
-  {% for n in s.months -%}
-  {%- set h = (n / s.max * 58) | round if n else 0 -%}{%- if n and h < 2 %}{% set h = 2 %}{% endif -%}
-  <g class="m" data-m="{{ loop.index }}"><title>{{ sp.months[loop.index0] }}: {{ n }} {{ "record" if n == 1 else "records" }}</title><rect class="hit" x="{{ loop.index0 * 26 }}" y="0" width="26" height="100"/>{% if n %}<rect class="bar" x="{{ loop.index0 * 26 + 4 }}" y="{{ 78 - h }}" width="18" height="{{ h }}" rx="2"/><text class="v" x="{{ loop.index0 * 26 + 13 }}" y="{{ 74 - h }}">{{ n }}</text>{% endif %}<text class="l" x="{{ loop.index0 * 26 + 13 }}" y="93">{{ sp.letters[loop.index0] }}</text></g>
-  {% endfor -%}
-</svg>
-{%- endmacro -%}
 <div class="wrap" data-pagefind-ignore>
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › What could I see?</nav>
-  <p class="eyebrow">Prototype</p>
+  <p class="eyebrow">Interactive</p>
   <h1>What could I see?</h1>
   <p class="lead">Pick a coast and a month. This page lists the whales, dolphins and porpoises that people have recorded there, with what each one looks like from a boat or the shore and what it gets confused with.</p>
   </header>
@@ -47,7 +41,7 @@ modified: 2026-12-24
       <p class="finder-count seen-status" role="status"><strong>{{ c.total | num }} records</strong> of {{ c.animals }} animals, all years to {{ sp.fetched | longDate }}.</p>
       <figure class="seen-year">
         <figcaption>All whale and dolphin records here, by month</figcaption>
-        {{ chart(c, "All whales and dolphins at " + c.name) }}
+        {{ chart(c, "All whales and dolphins at " + c.name, sp.months, sp.letters) }}
       </figure>
       <p class="seen-thin" data-thin>{% if c.thinMonths | length %}<strong>Thin months:</strong> fewer than {{ sp.limits.thinMonthBelow }} records of any whale or dolphin in {% for m in c.thinMonths %}{{ m.name }} ({{ m.n }}){% if loop.revindex0 > 1 %}, {% elif loop.revindex0 == 1 %} and {% endif %}{% endfor %}. Read nothing into those months.{% endif %}</p>
 
@@ -58,15 +52,19 @@ modified: 2026-12-24
           <div class="seen-body">
             <h3>{% if s.url %}<a href="{{ s.url }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}<span class="sr-only">. </span><span class="see-what"><i>{{ s.sci }}</i>{% if s.aka %}. {{ s.aka }}{% endif %}</span></h3>
             <p class="seen-count"><strong>{{ s.total | num }} {{ "record" if s.total == 1 else "records" }}</strong> in all months</p>
-            {{ chart(s, s.name) }}
+            {{ chart(s, s.name, sp.months, sp.letters) }}
             <p class="seen-few"{% if not s.few %} hidden{% endif %}>{% if s.few %}<strong>Few records.</strong> Only {{ s.total }} in all years. Treat the monthly pattern as a hint at most.{% endif %}</p>
-            <p><strong>What you would see:</strong> {{ s.see | safe }}</p>
-            <p><strong>Confused with:</strong> {{ s.mix | safe }}</p>
-            {% if s.sound %}<figure class="seen-sound">
-              <figcaption><strong>Hear it:</strong> {{ s.sound.what }}</figcaption>
-              <audio controls preload="none" src="/audio/{{ s.sound.file }}"></audio>
-            </figure>{% endif %}
-            <p class="source-note">Source{% if s.src | length > 1 %}s{% endif %}: {% for x in s.src %}<a href="{{ x[1] }}">{{ x[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}. {{ credit(photos[s.photo]) }}{% if s.sound %} Sound: courtesy of the National Oceanic and Atmospheric Administration.{% endif %}</p>
+            <details class="seen-more" open>
+              <summary>How to recognize it</summary>
+              <p><strong>What you would see:</strong> {{ s.see | safe }}</p>
+              <p><strong>Confused with:</strong> {{ s.mix | safe }}</p>
+              {% if s.sound %}<figure class="seen-sound">
+                <figcaption><strong>Hear it:</strong> {{ s.sound.what }}</figcaption>
+                <audio controls preload="none" src="/audio/{{ s.sound.file }}"></audio>
+              </figure>{% endif %}
+              <p class="source-note">Source{% if s.src | length > 1 %}s{% endif %}: {% for x in s.src %}<a href="{{ x[1] }}">{{ x[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.{% if s.sound %} Sound: courtesy of the National Oceanic and Atmospheric Administration.{% endif %}</p>
+            </details>
+            <p class="source-note seen-credit">{{ credit(photos[s.photo]) }}</p>
           </div>
         </li>
         {% endfor %}
@@ -122,7 +120,7 @@ modified: 2026-12-24
 
       <h2>More to explore</h2>
       <p>Tell the species apart with the <a href="/tools/which-whale-quiz/">whale quiz</a>, compare their sizes in the <a href="/tools/whale-size-comparison/">whale size comparison</a>, or read about <a href="/marine-mammals/types-of-whales/">the types of whales</a>. If you find an animal in trouble, see <a href="/conservation/found-a-stranded-animal/">what to do if you find a stranded marine animal</a>.</p>
-      <p class="updated">Records fetched: <time datetime="{{ sp.fetched }}">{{ sp.fetched | longDate }}</time>. This page is a prototype and has not had a full editorial review. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Records fetched: <time datetime="{{ sp.fetched }}">{{ sp.fetched | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
   </div>
 </div>
@@ -175,7 +173,7 @@ modified: 2026-12-24
     });
     buildPlan(current, m);
     try {
-      var q = "?coast=" + coast.value + (m ? "&month=" + m : "");
+      var q = "?coast=" + coast.value + "&month=" + (m || "all");
       history.replaceState(null, "", location.pathname + q);
     } catch (e) {}
   }
@@ -199,9 +197,17 @@ modified: 2026-12-24
       "<p class=\"plan-foot\">Records: iNaturalist (inaturalist.org), research-grade observations licensed CC0 or CC BY, fetched " + FETCHED + ". From marinelifewonders.com/tools/what-could-i-see/</p>";
   }
 
-  var q = new URLSearchParams(location.search), c0 = q.get("coast"), m0 = Number(q.get("month"));
+  // A link can set both: ?coast=salish-sea&month=9 (month 1 to 12, or "all"). With no month, open on the current one.
+  var q = new URLSearchParams(location.search), c0 = q.get("coast"), mq = q.get("month"), m0 = Number(mq);
   if (c0 && $(c0) && $(c0).classList.contains("seen-coast")) coast.value = c0;
-  if (m0 >= 1 && m0 <= 12 && Math.floor(m0) === m0) month.value = String(m0);
+  if (mq === "all" || mq === "0") month.value = "0";
+  else if (m0 >= 1 && m0 <= 12 && Math.floor(m0) === m0) month.value = String(m0);
+  else month.value = String(new Date().getMonth() + 1);
+  // On phones the longer text sits behind "How to recognize it"; on wider screens it is always open.
+  var narrow = window.matchMedia("(max-width: 760px)"), more = [].slice.call(document.querySelectorAll(".seen-more"));
+  var fold = function () { more.forEach(function (d) { d.open = !narrow.matches; }); };
+  fold();
+  if (narrow.addEventListener) narrow.addEventListener("change", fold); else if (narrow.addListener) narrow.addListener(fold);
   $("seen-controls").hidden = false; $("seen-actions").hidden = false;
   document.body.classList.add("seen-js");
   coast.addEventListener("change", apply); month.addEventListener("change", apply);
