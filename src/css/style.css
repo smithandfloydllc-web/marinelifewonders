@@ -1030,6 +1030,7 @@ a.term:hover { color: var(--sea); }
 .scale-art .sc-elephant .sc-tusk { fill: #fff; }
 .scale-art .sc-elephant .sc-tail { fill: none; stroke: #7d8790; stroke-width: 3; stroke-linecap: round; }
 .scale-art .sc-dino { fill: #8a7d5c; }
+.scale-art .sc-dino .far { fill: #6f6449; }
 .scale-art .sc-bus { fill: #c8452f; }
 .scale-art .sc-bus .sc-glass { fill: #f3ece0; }
 .scale-art .sc-bus .sc-bar { fill: none; stroke: #8f2f1f; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
@@ -1092,9 +1093,6 @@ a.term:hover { color: var(--sea); }
 .surf-guide td span { display: block; padding: .4rem .55rem .5rem; color: var(--abyss); }
 @media (max-width: 760px) {
   .parts { grid-template-columns: 1fr; }
-  .parts li { display: grid; grid-template-columns: 42% 1fr; }
-  .parts li > .scale-art { grid-row: 1 / span 2; align-self: center; }
-  .parts .myth { grid-column: 1 / -1; }
   .herd-row svg { width: 40px; }
   .surf-guide table, .surf-guide tbody, .surf-guide tr { display: block; }
   .surf-guide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -1137,3 +1135,15 @@ a.term:hover { color: var(--sea); }
 @media (min-width: 761px) {
   .scale-art--wide .sc-lab { font-size: 1.05px; }
 }
+
+/* Long tables folded behind a labelled bar on animal pages. The print script opens them. */
+.more-fold { margin: 1.2rem 0; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.more-fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1rem; font-weight: 600; color: var(--deep); }
+.more-fold > summary::-webkit-details-marker { display: none; }
+.more-fold > summary::after { content: "Show +"; flex: none; font-size: .9rem; color: var(--sea); }
+.more-fold[open] > summary::after { content: "Hide \2212"; }
+.more-fold[open] > summary { border-bottom: 1px solid var(--line); }
+.more-fold > summary:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.more-fold > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+.more-fold > table { width: calc(100% - 2rem); }
+@media print { .more-fold { border: 0; } .more-fold > summary::after { content: none; } }

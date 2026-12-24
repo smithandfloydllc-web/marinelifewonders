@@ -37,6 +37,45 @@ A link can set the coast and the month: `/tools/what-could-i-see/?coast=salish-s
 
 The script counts research-grade observations licensed CC0 or CC BY and follows iNaturalist's API recommended practices: about one request a second, 78 requests a run. Visitors' browsers never call iNaturalist. A new animal that reaches five records on a coast needs an entry in `seenGuide.json`, or the build stops and says which one.
 
+## Animal page recipe
+
+Taken from the orca and blue whale pages. Later animal pages follow it. A page with `"custom": true` in `species.json` has its body in `src/_includes/species-{slug}.njk`.
+
+**Order**
+
+1. The lead, in one or two sentences: what the animal is and what it is known for. Do not describe the page.
+2. The "at a glance" band: four figures, each on one line.
+3. The question people ask most, as the first heading, with the answer in its first sentence. For the blue whale that is size, with the height tool and the scale drawings. For the orca it is "whale or dolphin?".
+4. What a visitor cannot get elsewhere, in this order: what you would see (drawings), a real recording, where and when to look (months by place, one sentence linking to the "What could I see?" tool, boat distances, who to report to), then one true, sourced story.
+5. The common questions, each answered once with the answer first: what it is and its name, food, predators and lifespan, speed and diving, where it lives, how many are left, threats and what helps.
+6. Quick facts (the printable sheet), then sources.
+
+**Length**
+
+About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-whale` counts them: the page body with its folds closed, without the contents list, the drawings or the quiz. The blue whale page is 4,039 and the orca page 4,145.
+
+- Fold each section's sources behind its "Sources" link (`details.src-fold`), and the full list at the end.
+- Fold long reference tables behind a label that says what is in them (`details.more-fold`, with a summary that starts "Table:"). The print script opens every fold.
+- Keep details only a specialist would want in the research notes, not on the page.
+- State each fact once. A display may repeat a figure from the sentence beside it. Nothing else should.
+
+**Displays**
+
+Use a display where a figure is easier to see than to read: the glance band, bars to one scale, a row of figures, the to-scale dive, threats with what helps, and drawings to scale beside a person. They are described under "Data displays on animal pages" and "Size drawings and the height tool". Every number and label stays as real text, and nothing depends on color alone.
+
+**Tone**
+
+- Say who said it ("NOAA says", "the IUCN says") only when sources disagree or the claim is surprising. The Sources links cover the rest.
+- When sources disagree, give both figures and say which the page follows.
+- When no source supports a popular claim, say so plainly.
+- No em dashes and no stock phrases.
+
+**Units**
+
+- Feet and meters for lengths, miles and kilometers for distances.
+- Pounds and tonnes for weights, never "tons". Before converting a source's "tons", check which ton it means: NOAA's are US tons of 2,000 pounds, and most journal papers mean metric tonnes even when they write "tons". If the source does not make it clear, leave the figure out.
+- A figure that appears on more than one page must be the same on each. The blue whale's food is about 16 tonnes (35,000 pounds) on a feeding day everywhere, and NOAA's lower figure is mentioned only on the blue whale page.
+
 ## Data displays on animal pages
 
 The orca page shows its figures as displays: an "at a glance" band, types by ocean, a day's food, hunting methods, a to-scale dive, life stages, populations as dots, a row of figures, bars to one scale, and threats with what helps. They are reusable, so another animal can have them without new code.

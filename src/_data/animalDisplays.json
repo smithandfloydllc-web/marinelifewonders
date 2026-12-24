@@ -139,7 +139,7 @@
         { "label": "Average adult", "value": "75", "unit": "ft", "note": "23 meters" },
         { "label": "Largest", "value": "110", "unit": "ft", "note": "33.5 meters, in the Antarctic" },
         { "label": "Krill on a feeding day", "value": "16", "unit": "tonnes", "note": "35,000 pounds" },
-        { "label": "Alive today", "value": "10 to 25", "unit": "thousand", "note": "IUCN estimate, 2018" }
+        { "label": "Alive today, in thousands", "value": "10 to 25", "note": "IUCN estimate, 2018" }
       ]
     },
     "you": { "m": 23, "ft": 75, "name": "an average adult blue whale", "cm": 170, "feet": 5, "inches": 7 },
@@ -172,12 +172,12 @@
     "ever": {
       "max": 340,
       "rows": [
-        { "who": "Blue whale, the largest", "value": 199, "text": "150 to 199 tonnes" },
-        { "who": "Perucetus, 2023 estimate", "tag": "Disputed", "value": 340, "text": "85 to 340 tonnes" },
-        { "who": "Perucetus, 2024 reassessment", "value": 114, "text": "60 to 114 tons" },
-        { "who": "Argentinosaurus", "value": 90, "text": "65 to 90 tonnes" },
-        { "who": "Patagotitan", "value": 71, "text": "42 to 71 tonnes. The museum's figure is 57" },
-        { "who": "African bush elephant", "value": 6, "text": "6 tonnes" }
+        { "who": "Blue whale, the largest", "value": 199, "text": "330,000 to 439,000 lb (150 to 199 tonnes)" },
+        { "who": "Perucetus, 2023 estimate", "tag": "Disputed", "value": 340, "text": "187,000 to 750,000 lb (85 to 340 tonnes)" },
+        { "who": "Perucetus, 2024 reassessment", "value": 114, "text": "132,000 to 251,000 lb (60 to 114 tonnes)" },
+        { "who": "Argentinosaurus", "value": 90, "text": "143,000 to 198,000 lb (65 to 90 tonnes)" },
+        { "who": "Patagotitan", "value": 71, "text": "93,000 to 157,000 lb (42 to 71 tonnes)" },
+        { "who": "African bush elephant", "value": 6, "text": "13,200 lb (6 tonnes)" }
       ]
     },
     "sizes": [
@@ -192,9 +192,9 @@
       { "who": "Calf at weaning", "note": "About seven months old", "length": "52 ft (16 m)", "weight": "50,000 lb (23 tonnes)" }
     ],
     "feeding": [
-      { "value": "10 to 22", "label": "tonnes a day: the range of the estimate" },
-      { "value": "14 million", "label": "kilocalories in 16 tonnes of this krill (58 million kilojoules)" },
-      { "value": "90 to 120", "label": "days of heavy feeding, which supply about four fifths of the year's food" }
+      { "value": "10 to 22", "label": "tonnes a day (22,000 to 49,000 pounds): the range of the estimate" },
+      { "value": "14 million", "label": "kilocalories in a day's krill (58 million kilojoules)" },
+      { "value": "90 to 120", "label": "days of heavy feeding supply about four fifths of the year's food" }
     ],
     "calves": [
       { "value": "10 to 12", "label": "months of pregnancy" },
@@ -236,17 +236,17 @@
       ]
     },
     "threats": [
-      { "icon": "ship", "name": "Ship strikes", "harm": "A model puts deaths off California at 18 blue whales a year, counting July to November only, more than four times the 4.1 a year that NOAA calculates the population can lose. Tracking shows that blue whales do little to get out of a ship's way.", "helps": "A shipping lane in the Santa Barbara Channel was moved away from the whales in June 2013. Ships that slowed down under a voluntary California program in 2022 posed about 44% less risk of a deadly strike, NOAA estimates." },
-      { "icon": "harpoon", "name": "Whaling", "harm": "Hunting cut Antarctic blue whales to about 0.15% of their number, NOAA says past hunting is the likely reason some populations are recovering so slowly.", "helps": "Worldwide protection, and the ban on all commercial whaling in force since 1986, which NOAA says has almost certainly helped the recovery." }
+      { "icon": "ship", "name": "Ship strikes", "harm": "A model puts deaths off California at 18 blue whales a year, counting July to November only. That is more than four times the 4.1 a year the population can lose. Blue whales do little to get out of a ship's way.", "helps": "A shipping lane in the Santa Barbara Channel was moved away from the whales in 2013. Ships that slowed down under a voluntary California program in 2022 posed about 44% less risk of a deadly strike." },
+      { "icon": "harpoon", "name": "Whaling", "harm": "Hunting cut Antarctic blue whales to about 0.15% of their number. It is the likely reason some populations are recovering so slowly.", "helps": "Worldwide protection, and the ban on all commercial whaling in force since 1986." }
     ],
     "where": [
-      { "place": "California: Monterey Bay, the Gulf of the Farallones, the Channel Islands", "months": "June to November", "note": "The Channel Islands sanctuary gives late May to September. The whales winter off Mexico and Central America." },
+      { "place": "California: Monterey Bay, the Gulf of the Farallones, the Channel Islands", "months": "June to November", "note": "Late May to September at the Channel Islands" },
       { "place": "Mexico: Gulf of California", "months": "December to March", "note": "Mothers with young calves" },
-      { "place": "Canada: Gulf of St. Lawrence and its estuary", "months": "May to December", "note": "Most from June to August, Canada's fisheries department says. The research group GREMM says August and September." },
-      { "place": "Iceland", "months": "May to October", "note": "Mostly off the west. In Skjálfandi Bay, at Húsavík in the north-east, usually in June." },
+      { "place": "Canada: Gulf of St. Lawrence and its estuary", "months": "May to December", "note": "Most from June to August, or in August and September, depending on the source" },
+      { "place": "Iceland", "months": "May to October", "note": "Mostly off the west. At Húsavík in the north-east, usually in June" },
       { "place": "Azores", "months": "Spring and early summer", "note": "Passing through on the way north" },
       { "place": "Sri Lanka, south coast", "months": "December to April", "note": "Some are present all year" },
-      { "place": "Southern Australia: the Bonney Upwelling, off Portland in Victoria", "months": "November to May", "note": "Most in February. Thought to be pygmy blue whales." },
+      { "place": "Southern Australia: the Bonney Upwelling, off Portland in Victoria", "months": "November to May", "note": "Most in February. Thought to be pygmy blue whales" },
       { "place": "Southern Chile: Chiloé and the Gulf of Corcovado", "months": "December to May", "note": "A summer and autumn feeding ground" }
     ],
     "distances": {
@@ -255,7 +255,7 @@
         { "who": "Blue whales, St. Lawrence estuary and marine park", "tag": "Law", "value": 400, "text": "437 yards (400 m)" },
         { "who": "Whales resting or with a calf, Canada", "tag": "Law", "value": 200, "text": "219 yards (200 m)" },
         { "who": "Any whale, elsewhere in Canada", "tag": "Law", "value": 100, "text": "109 yards (100 m)" },
-        { "who": "Whales, Scotland", "tag": "Code", "value": 100, "text": "109 yards (100 m), or 219 to 437 yards (200 to 400 m) if feeding, travelling or with calves" },
+        { "who": "Whales, Scotland", "tag": "Code", "value": 100, "text": "109 yards (100 m), more if feeding, travelling or with calves" },
         { "who": "Whales, Ireland", "tag": "Notice", "value": 100, "text": "109 yards (100 m)" },
         { "who": "Large whales, United States", "tag": "Guideline", "value": 91, "text": "100 yards (91 m)" }
       ]
