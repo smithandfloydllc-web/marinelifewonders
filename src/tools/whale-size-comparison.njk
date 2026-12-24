@@ -6,7 +6,11 @@ title: "Whale Size Comparison: Whales to Scale Next to a Person"
 metaTitle: "Whale Size Comparison Chart: Blue Whale to Beluga, to Scale | Marine Life Wonders"
 description: "See whales to scale: blue whale, fin whale, humpback, sperm whale, orca, beluga and manatee next to a 6-foot person. Switch between feet and meters. Lengths from NOAA."
 permalink: /tools/whale-size-comparison/
+modified: 2026-12-24
 ---
+{#- Maximum lengths in feet, the same figures as the chart, for the school bus table. -#}
+{%- set busFeet = 40 -%}
+{%- set busRows = [["Blue whale", 110], ["Fin whale", 85], ["Humpback whale", 60], ["Sperm whale", 52], ["Orca", 32], ["Beluga whale", 16]] -%}
 <div class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › Whale size comparison</nav>
@@ -33,6 +37,27 @@ permalink: /tools/whale-size-comparison/
     <tbody id="size-table"></tbody>
   </table>
   <p class="source-note">Lengths are the maximums NOAA Fisheries and the US Fish and Wildlife Service give for each species; most adults are smaller. The person is a 6-foot reference figure.</p>
+  <div class="prose">
+  <h2 id="how-whales-are-measured">How are whales measured?</h2>
+  <p>A whale's length is a straight line from the tip of its upper jaw to the notch between its tail flukes. The animal lies with its body straight, and the measure is held level with the body, not laid over the curve of the back (<a href="https://repository.library.noaa.gov/view/noaa/3354">Jefferson, Myrick and Chivers, NOAA Technical Memorandum NMFS-SWFSC-198, 1994</a>, a field guide for dolphins and small whales).</p>
+  <p>That works for a whale on a beach or a ship's deck. Living whales are measured from photographs, a method called photogrammetry: with the distance to the whale and the focal length of the lens known, the size of the whale in the picture gives its real length. NOAA Fisheries takes the pictures from land, boats, aircraft and drones (<a href="https://www.fisheries.noaa.gov/west-coast/science-data/photogrammetry">NOAA Fisheries, photogrammetry</a>).</p>
+
+  <h2 id="biggest-and-smallest">The biggest and smallest whales</h2>
+  <p>The biggest is the <a href="/marine-mammals/blue-whale/">blue whale</a>. In the Antarctic it reaches about 110 feet (33.5 meters) and about 330,000 pounds (150 tonnes), which makes it the largest animal ever to live on Earth (<a href="https://www.fisheries.noaa.gov/species/blue-whale">NOAA Fisheries, blue whale</a>).</p>
+  <p>At the other end, the dwarf sperm whale grows to about 9 feet (2.7 meters) and 300 to 600 pounds (136 to 272 kilograms) (<a href="https://www.fisheries.noaa.gov/species/dwarf-sperm-whale">NOAA Fisheries, dwarf sperm whale</a>). The vaquita, a porpoise from Mexico's Gulf of California, is smaller still at about 5 feet (1.5 meters). NOAA calls it one of the smallest members of the whale, dolphin and porpoise family (<a href="https://www.fisheries.noaa.gov/species/vaquita">NOAA Fisheries, vaquita</a>). The smallest whale in the chart above is the <a href="/marine-mammals/beluga-whale/">beluga</a>, at up to 16 feet (4.9 meters).</p>
+
+  <h2 id="whale-vs-school-bus">How big is a whale compared with a school bus?</h2>
+  <p>A blue whale is as long as nearly three school buses parked end to end. School buses come in many lengths. Washington state, for one, allows them up to 43 feet (13.1 meters) (<a href="https://ospi.k12.wa.us/sites/default/files/2026-09/2026-state-bus-specification-manual.pdf">Washington Office of Superintendent of Public Instruction, 2026 school bus specifications</a>). The table uses a {{ busFeet }}-foot ({{ (busFeet * 0.3048) | num(1) }}-meter) bus.</p>
+  <table class="facts">
+    <thead><tr><th scope="col">Whale</th><th scope="col">Maximum length</th><th scope="col">{{ busFeet }}-foot school buses</th></tr></thead>
+    <tbody>
+      {% for r in busRows %}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }} ft ({{ (r[1] * 0.3048) | num(1) }} m)</td><td>{{ (r[1] / busFeet) | num(1) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="source-note">Lengths are the same NOAA Fisheries maximums as the chart. Bus counts are the whale's length divided by {{ busFeet }} feet.</p>
+  <p>In London terms, a blue whale is as long as three New Routemaster double-decker buses, which are 11.23 meters (36 feet 10 inches) each (<a href="https://foi.tfl.gov.uk/FOI-2180-2021/NRM%20-%20Redacted%20Specification.pdf">Transport for London, New Bus for London build specification</a>). An <a href="/marine-mammals/orca/">orca</a>, at up to 32 feet (9.8 meters), is shorter than either bus. For the two families of whales, see <a href="/marine-mammals/types-of-whales/">types of whales</a>.</p>
+  </div>
   {% include "go-deeper-mb.njk" %}
   {% include "page-tools.njk" %}
   <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>

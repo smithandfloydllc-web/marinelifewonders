@@ -547,6 +547,10 @@ a.term:hover { color: var(--sea); }
 .calc-big { font: 600 clamp(2.2rem, 5vw, 3.2rem)/1.05 var(--serif); color: #fff; margin: 0; }
 .calc-unit { font: 400 1.05rem var(--sans); color: var(--glass); }
 .calc-times { margin: .4rem 0 1rem; color: var(--glass); }
+/* A table that is all figures: columns size to their numbers, and the numbers line up. */
+.facts--figures tbody th { width: auto; }
+.facts--figures abbr { text-decoration: none; }
+.facts--figures tbody th, .facts--figures td { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* Sea turtle identifier */
 .idkey-step { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; font-weight: 600; color: var(--sea); margin: 0; }

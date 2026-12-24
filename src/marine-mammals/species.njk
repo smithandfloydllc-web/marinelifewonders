@@ -11,6 +11,7 @@ eleventyComputed:
   title: "{{ sp.title | safe }}"
   metaTitle: "{{ sp.title | safe }} | Marine Life Wonders"
   description: "{{ sp.description | safe }}"
+  modified: "{{ sp.modified }}"
 ---
 {% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("marine-mammals") %}
@@ -41,6 +42,8 @@ eleventyComputed:
       <p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">{{ sp.srcName or "NOAA Fisheries" }}, {{ sp.name }}</a>{% if sp.iucnSrc %}; IUCN status: <a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>{% endif %}.</p>
       <p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
       <p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ site.updated | longDate }}</p>
+
+      {% if sp.group | lower | contains("whale") %}<p>See the {{ sp.name | lower }} drawn to scale beside other whales and a 6-foot (1.8-meter) person in the <a href="/tools/whale-size-comparison/">whale size comparison</a>.</p>{% endif %}
 
       {% for s in sp.sections %}
       <h2>{{ s.h }}</h2>
