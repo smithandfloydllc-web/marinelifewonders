@@ -1,0 +1,327 @@
+{#- The orca page body. Included by src/marine-mammals/species.njk because the orca has "custom": true in species.json.
+    Every fact is answered once. Sources sit under each section and in full at the end.
+    The monthly charts read the saved iNaturalist totals through seenPage.byAnimal (taxon 41521). -#}
+{% from "seen-chart.njk" import chart %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set seenOrca = seenPage.byAnimal["41521"] %}
+<nav class="toc" aria-label="On this page">
+  <p class="toc-head">On this page</p>
+  <ol>
+    <li><a href="#whale-or-dolphin">Whale or dolphin?</a></li>
+    <li><a href="#size">Size</a></li>
+    <li><a href="#appearance">What they look like</a></li>
+    <li><a href="#types">Types of orca</a></li>
+    <li><a href="#range">Where they live</a></li>
+    <li><a href="#diet">Food and hunting</a></li>
+    <li><a href="#pods">Pods and calls</a></li>
+    <li><a href="#life">Lifespan and calves</a></li>
+    <li><a href="#numbers">How many are left</a></li>
+    <li><a href="#people">Orcas and people</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#sightings">Sightings by month</a></li>
+    <li><a href="#identify">Tell what you saw</a></li>
+    <li><a href="#watching">Watching from land</a></li>
+    <li><a href="#springer">Springer's story</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<h2 id="whale-or-dolphin">Is an orca a whale or a dolphin?</h2>
+<p>An orca is a dolphin, and since every dolphin is a toothed whale, it is a whale as well. NOAA Fisheries places it in the order Cetacea and calls it the largest member of the dolphin family, Delphinidae. Porpoises are relatives in a separate family, Phocoenidae: stouter, with triangular fins and flat, spade-shaped teeth where dolphins have cone-shaped ones.</p>
+<p>The name "killer whale" began with early whalers, NOAA's recovery plan for the Southern Residents says, and reflects the animal's size and predatory habits. "Orca", from the scientific name <em>Orcinus orca</em>, spread in recent decades as a less sinister alternative. Older English names include blackfish, grampus, swordfish and thrasher. More in <a href="/marine-mammals/are-orcas-dolphins/">are orcas dolphins?</a></p>
+<p class="source-note">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, killer whale</a>; <a href="https://www.fisheries.noaa.gov/feature-story/it-dolphin-or-porpoise">NOAA Fisheries, dolphin or porpoise?</a>; <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/lost-skulls-and-latin-how-scientists-chose-names-newly-identified-killer-whale-species">NOAA Fisheries on the names</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/killer-whale-2023.html">COSEWIC (2023)</a>.</p>
+
+<h2 id="size">How big is an orca?</h2>
+<p>A fully grown male orca is typically about 23 feet (7.1 m) long and a female about 21 feet (6.3 m). Those figures come from drone measurements of Northern Resident orcas off British Columbia, and other types differ: Ross Sea males average 18 feet (5.6 m) and Antarctic type A males 26 feet (7.8 m).</p>
+<p>Published maximums disagree. NOAA's recovery plan gives the largest male as 29.5 feet (9.0 m) and 12,275 pounds (5,568 kg), and the largest female as 25 feet (7.7 m) and 8,400 pounds (3,810 kg). NOAA's species page sets the limits higher, at 32 feet (9.8 m) and 11 tons. A newborn is 7 to 9 feet (2.2 to 2.7 m) long and weighs about 440 pounds (200 kg).</p>
+<figure class="orca-scale">
+  <svg viewBox="0 -14 640 704" role="img" aria-label="Scale drawing. A typical adult male orca, 23 feet or 7.1 meters long, beside a standing person 6 feet or 1.8 meters tall. Below them a typical adult female, 21 feet or 6.3 meters, and a newborn calf, about 8 feet or 2.4 meters. A bar across the top marks the largest reported length, 32 feet or 9.8 meters.">
+    <defs>
+      <path id="o-b" d="M0,52 C1.5,48.5 5,45 9,43 C13,39.5 19,36 27,34 C33,32.6 40,32.2 48,32.4 C60,32.8 72,35.5 82,40.5 C86,42.6 89,44.6 91.5,45.6 C94,43.5 97,40.5 100,38.6 C99.2,42 98.6,45 98.4,47.4 C98.8,50 99.4,53 100,56.4 C96.8,54.6 93.6,52 91,49.6 C84,52.4 76,55 66,57 C54,59.4 40,59.9 28,58.9 C20,58.1 12,57 7,55.6 C4,54.8 1.5,53.6 0,52 Z"/>
+      <clipPath id="o-c"><use href="#o-b"/></clipPath>
+      <g id="o-marks" clip-path="url(#o-c)">
+        <path class="o-white" d="M-1,51.6 C3,52.6 8,52.2 13,53 C22,55 36,56.4 48,55.4 C56,54.4 61,51.6 67,49.6 C71,48.4 75,48.6 78,49.8 C74.5,50.4 72,51.8 71.6,53.2 C77,52.8 84,51 92,48.6 L92,70 L-1,70 Z"/>
+        <path class="o-white" d="M9.5,45.6 C11.5,43.6 15.5,42.9 19,43.6 C18,45.4 14,46.6 9.5,45.6 Z"/>
+        <path class="o-saddle" d="M50,33 C55,33.2 61,34.8 65.5,37.4 C60,38 54,36.8 50.4,35 Z"/>
+      </g>
+      <g id="o-male"><use class="o-body" href="#o-b"/><path class="o-body" d="M38.5,33 L44.6,14 C45.3,12.4 47,12.6 47.3,14.6 L50.6,33 Z"/><use href="#o-marks"/><path class="o-body" d="M21,56 C22,61.5 26.5,68 32.5,69.6 C36.4,70 37.2,65.5 34.6,60.8 C32.6,58 29,56.2 25,55.6 Z"/></g>
+      <g id="o-female"><use class="o-body" href="#o-b"/><path class="o-body" d="M39.5,33 C42.5,28 45.6,24.4 49.6,23 C48.8,26.4 49.4,30 51.6,33.2 Z"/><use href="#o-marks"/><path class="o-body" d="M21.5,56 C22.5,60 25.5,64.6 30,65.8 C33,66 33.4,62.8 31.6,59.8 C30,57.6 27.5,56.2 25,55.6 Z"/></g>
+      <g id="o-person"><circle cx="0" cy="-99" r="9"/><path d="M-13,-86 C-13,-90 13,-90 13,-86 L15,-44 L9,-44 L8,-70 L7,-2 C7,1 1,1 1,-2 L0,-40 L-1,-2 C-1,1 -7,1 -7,-2 L-8,-70 L-9,-44 L-15,-44 Z"/></g>
+    </defs>
+    <path class="o-rule" d="M20,34 H608 M20,26 V42 M608,26 V42"/>
+    <text class="o-t" x="20" y="18">Largest reported <tspan class="o-s">32 ft (9.8 m)</tspan></text>
+    <g transform="translate(20,52) scale(4.26)"><use href="#o-male"/></g>
+    <g class="o-person" transform="translate(560,306)"><use href="#o-person"/></g>
+    <text class="o-t" x="20" y="366">Adult male</text><text class="o-s" x="20" y="390">23 ft (7.1 m)</text>
+    <text class="o-t" x="620" y="366" text-anchor="end">Person</text><text class="o-s" x="620" y="390" text-anchor="end">6 ft (1.8 m)</text>
+    <g transform="translate(20,386) scale(3.78)"><use href="#o-female"/></g>
+    <g transform="translate(452,525) scale(1.44)"><use href="#o-female"/></g>
+    <text class="o-t" x="20" y="656">Adult female</text><text class="o-s" x="20" y="680">21 ft (6.3 m)</text>
+    <text class="o-t" x="452" y="656">Newborn</text><text class="o-s" x="452" y="680">8 ft (2.4 m)</text>
+  </svg>
+  <figcaption>Drawn to scale: typical adults, a newborn and a 6-foot (1.8 m) person. Drawing: Marine Life Wonders. Compare other whales in the <a href="/tools/whale-size-comparison/">whale size comparison</a>.</figcaption>
+</figure>
+<p class="source-note">Sources: <a href="https://repository.library.noaa.gov/view/noaa/65253">Groskreutz and others, Endangered Species Research (2019)</a>; <a href="https://academic.oup.com/jmammal/article/88/1/43/1072541">Pitman and others, Journal of Mammalogy (2007)</a>; <a href="https://repository.library.noaa.gov/view/noaa/63292">Durban and others, Marine Ecology Progress Series (2021)</a>; <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, killer whale</a>.</p>
+
+<h2 id="appearance">What does an orca look like?</h2>
+<p>An orca is black above and white below, with a white oval patch behind each eye and a gray saddle patch behind the dorsal fin.</p>
+<ul class="orca-points">
+  <li><strong>Dorsal fin.</strong> Pointed and up to 6 feet (1.8 m) tall on an adult male, the height of the person in the drawing. Under 3 feet (0.9 m) and curved on females and young. A male's fin starts to shoot up at 11 to 15 years old.</li>
+  <li><strong>Eye patch.</strong> It sits above and behind the eye, not over it, and its shape differs from whale to whale.</li>
+  <li><strong>Saddle patch.</strong> It often differs between a whale's left and right sides. With the nicks on the fin it works like a fingerprint, which is how researchers have told individual orcas apart in photographs since Michael Bigg began doing it in the early 1970s.</li>
+  <li><strong>Tail.</strong> The flukes have pointed tips and a notch in the middle, and are white or pale gray underneath.</li>
+  <li><strong>Teeth.</strong> 10 to 14 on each side of each jaw, 40 to 56 in all, each up to 5 inches (13 cm) long.</li>
+</ul>
+<p>Young calves have yellowish markings where adults have white.</p>
+<p class="source-note">Sources: <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/northern-southern-killer-whales-2018.html">Fisheries and Oceans Canada recovery strategy (2018)</a>; <a href="https://swfsc-publications.fisheries.noaa.gov/publications/CR/2011/2011Durban2.pdf">Durban and Deecke, NOAA (2011)</a>.</p>
+
+<h2 id="types">How many types of orca are there?</h2>
+<p>Scientists recognize at least 10 forms of orca, called ecotypes, which differ in size, markings, food and calls and do not mix socially even where they share the same water.</p>
+<div class="table-scroll">
+<table class="facts orca-types">
+  <thead><tr><th scope="col">Type</th><th scope="col">Where</th><th scope="col">Main food</th><th scope="col">How to tell</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Resident</th><td>North Pacific coasts</td><td>Fish, mainly Chinook and chum salmon</td><td>Rounded fin tip. Saddle often "open", with a wedge of black cut into it</td></tr>
+    <tr><th scope="row">Bigg's (transient)</th><td>North Pacific coasts</td><td>Seals, sea lions, porpoises, other whales</td><td>Pointed, wide-based fin. Solid saddle. Groups of two to six</td></tr>
+    <tr><th scope="row">Offshore</th><td>North Pacific, mostly 9 miles (15 km) or more from land</td><td>Fish, including sharks</td><td>Rounded fin, often nicked. Teeth worn flat. Large groups</td></tr>
+    <tr><th scope="row">Antarctic type A</th><td>Ice-free water around Antarctica</td><td>Minke whales</td><td>Large and plainly black and white</td></tr>
+    <tr><th scope="row">Type B1 (pack ice)</th><td>Antarctic pack ice</td><td>Seals</td><td>Gray and white with a dark cape. Very large eye patch</td></tr>
+    <tr><th scope="row">Type B2 (Gerlache)</th><td>Antarctic Peninsula</td><td>Penguins and probably fish</td><td>Colored like B1 but smaller. Groups average 36</td></tr>
+    <tr><th scope="row">Type C (Ross Sea)</th><td>Pack ice off East Antarctica</td><td>Antarctic toothfish</td><td>One of the smallest. Narrow eye patch slanting forward</td></tr>
+    <tr><th scope="row">Type D (subantarctic)</th><td>Subantarctic waters all round the globe</td><td>Little known. Takes toothfish from fishing lines</td><td>Tiny eye patch. Rounded head</td></tr>
+    <tr><th scope="row">North Atlantic types 1 and 2</th><td>Northeast Atlantic</td><td>Type 1: herring and mackerel. Type 2: other whales</td><td>Type 2 is larger, with an eye patch that slopes back</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Types A, B and C were described in 2003. Type D was first known from 17 whales that stranded in New Zealand in 1955, and by 2017 there were only 30 confirmed sightings at sea. The North Atlantic types were proposed in 2009 and, according to NOAA scientists writing in 2024, need further study.</p>
+<p>Officially all remain one species. In 2024 a team led by NOAA's Phillip Morin argued that residents and Bigg's orcas are species of their own, <em>Orcinus ater</em> and <em>Orcinus rectipinnus</em>. The Society for Marine Mammalogy's taxonomy committee voted, and NOAA reports that the proposal fell narrowly short of the two-thirds needed. For now the committee lists both as subspecies.</p>
+<p class="source-note">Sources: <a href="https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf">NOAA poster of orca forms</a>; <a href="https://journal.iwc.int/index.php/jcrm/article/view/813">Pitman and Ensor (2003)</a>; <a href="https://repository.library.noaa.gov/view/noaa/62513">Durban and others (2017)</a>; <a href="https://repository.library.noaa.gov/view/noaa/54368">Pitman and others on type D</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10966402/">Morin and others, Royal Society Open Science (2024)</a>; <a href="https://www.frontiersin.org/articles/10.3389/fmars.2024.1460314/full">Barry and others, Frontiers in Marine Science (2024)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/new-research-reveals-full-diversity-killer-whales-two-species-come-view-pacific-coast">NOAA Fisheries on the species vote</a>.</p>
+
+<h2 id="range">Where do orcas live?</h2>
+<p>Orcas live in every ocean, from the Arctic to the Antarctic, and are most common near coasts in cold, productive water.</p>
+<p>In the northeast Atlantic they are most common off Iceland, western Norway and the Faroe Islands, and range south to the Canary Islands and the western Mediterranean. Around Britain and Ireland, the Sea Watch Foundation says, most sightings come from northern and western Scotland and western Ireland, mainly from May to September and usually of fewer than 10 animals. Photographs have matched at least 20 of the orcas seen around Orkney and Shetland to Iceland or the Faroes.</p>
+<p>Two far smaller groups live farther south: the West Coast Community of western Britain and Ireland, and the orcas that hunt bluefin tuna around the Strait of Gibraltar.</p>
+<p class="source-note">Sources: <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Killer-Whale.pdf">Sea Watch Foundation fact sheet (2021)</a>; <a href="https://www.hwdt.org/west-coast-community-catalogue">Hebridean Whale and Dolphin Trust, West Coast Community</a>; <a href="https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/biodiversidad-marina/orcas/informe-taller-orcas-miteco-en.pdf">Iberian orca workshop report (2024)</a>.</p>
+
+<h2 id="diet">What do orcas eat, and how do they hunt?</h2>
+<p>As a species orcas eat fish, squid, seabirds, seals, sharks and other whales, but each population keeps to a narrow menu that it learns from its family. For Southern Residents, Chinook salmon is about half the diet in fall and nearly all of it in spring. One model puts a whale's needs at about 12 Chinook, or 225 pounds (102 kg), a day.</p>
+<p>They hunt as a team, and the method depends on the prey:</p>
+<ul class="orca-points">
+  <li><strong>Herring.</strong> Norwegian orcas herd a school into a tight ball, then stun the fish with tail slaps.</li>
+  <li><strong>Seals on ice.</strong> Pack ice orcas swim side by side at a floe, and the wave they raise washes the seal off.</li>
+  <li><strong>Seal pups on beaches.</strong> At the Crozet Islands and in Patagonia, orcas slide onto the shore to grab pups, a skill young whales learn from old females.</li>
+  <li><strong>Sharks.</strong> Off California and South Africa, orcas have killed white sharks and eaten the liver, and the other sharks left for weeks or months.</li>
+  <li><strong>Seals and porpoises.</strong> Bigg's orcas hunt in silence and listen for prey that could otherwise hear them coming.</li>
+</ul>
+<p>Orcas cruise at 3 to 6 mph (5 to 10 km/h) and can sprint at 25 mph (40 km/h). The deepest recorded dive is 3,566 feet (1,087 m), by an orca taking toothfish from fishing lines off South Georgia. Nothing hunts them: NOAA's recovery plan says orcas have no predators other than humans.</p>
+<p class="source-note">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, killer whale</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0247031">Hanson and others, PLOS ONE (2021)</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0270523">Couture and others, PLOS ONE (2022)</a>; <a href="https://journals.biologists.com/jeb/article/203/2/283/8508/Killer-Whales-Orcinus-Orca-Feeding-On-Schooling">Domenici and others, Journal of Experimental Biology (2000)</a>; <a href="https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf">NOAA poster of orca forms</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6575568/">Busson and others, PNAS (2019)</a>; <a href="https://academic.oup.com/jmammal/article-abstract/66/1/181/845830">Lopez and Lopez, Journal of Mammalogy (1985)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6467992/">Jorgensen and others, Scientific Reports (2019)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10078210/">Towner and others, Ecology (2023)</a>; <a href="https://academic.oup.com/icesjms/article/76/1/298/5088211">Towers and others, ICES Journal of Marine Science (2019)</a>; <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>.</p>
+
+<h2 id="pods">How do orca pods work?</h2>
+<p>A group of orcas is called a pod, and it is a family built around mothers. The basic unit is the matriline: a female, her sons and daughters, and her daughters' young, as many as five generations together. Among residents, neither sons nor daughters ever leave. Related matrilines form a pod, and pods that share calls form a clan. Bigg's orcas are looser, and their young often move away.</p>
+<p>Old females lead. In a study of resident orcas, females past breeding age swam at the front on the salmon grounds, most of all in years when salmon were scarce.</p>
+<p>After feeding, residents often rest: the whales line up side by side, slow to about 2 mph (3 km/h) or stop, and dive and surface together. Spyhops, breaches and tail slaps are seen most among young whales and may be a kind of play.</p>
+<p>Orcas make three kinds of sound: whistles, echolocation clicks and pulsed calls. The clicks are short bursts of ultrasound, used mainly to find the way and pick out prey. The pulsed calls, which sound to us like squeaks and screams, keep a group in touch when its members are out of sight. Each resident pod has a dialect of 7 to 17 call types that a calf learns from its mother and keeps for life. Bigg's orcas use four to six calls and share none with residents. Harbor seals can tell: in playback tests they reacted strongly to the calls of mammal-eating orcas and ignored the familiar calls of local fish-eaters.</p>
+<figure class="orca-sound" id="calls">
+  <figcaption><strong>Hear it:</strong> resident orcas calling, recorded underwater near the mouth of Glacier Bay, Alaska (1 minute 25 seconds).</figcaption>
+  <audio controls preload="none" src="/audio/orca-resident-calls.mp3"></audio>
+  <p class="source-note orca-credit">Recording: <a href="https://www.nps.gov/glba/learn/nature/soundclips.htm">National Park Service, Glacier Bay National Park and Preserve</a> / C. Gabriele.</p>
+</figure>
+<p class="source-note">Sources: <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/northern-southern-killer-whales-2018.html">Fisheries and Oceans Canada recovery strategy (2018)</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/25754636/">Brent and others, Current Biology (2015)</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/12432391/">Deecke and others, Nature (2002)</a>.</p>
+
+<h2 id="life">How long do orcas live?</h2>
+<p>Female orcas live about 50 years on average and males about 30, in the Pacific Northwest populations where every whale has been followed since the 1970s. The oldest females are thought to reach 80 to 90 and the oldest males 60 to 70, though a 2025 study found 73 Northern Residents were 3.5 years younger, on average, than had been thought.</p>
+<p>A female has her first surviving calf at about 15. Pregnancy lasts about 17 months, one calf is born at a time, and it nurses, underwater or at the surface, for at least a year. Calves come about five years apart, so a female raises about five. An estimated 37 to 50 percent die in their first six months, though NOAA notes the figure may be too high. In 2018 a Southern Resident mother, J35, carried her dead newborn for about 17 days, and at the end of 2024 she was seen carrying another. NOAA Fisheries describes it as grieving.</p>
+<p>Females stop breeding at about 40 and can live for decades more. Menopause is known in humans and in five toothed whales: orcas, short-finned pilot whales, false killer whales, belugas and narwhals. In orcas the benefit shows in the grandchildren. A calf whose maternal grandmother had died in the past two years faced 4.5 times the risk of dying, and the gap was widest when salmon were scarce.</p>
+<p class="source-note">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, killer whale</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/northern-southern-killer-whales-2018.html">Fisheries and Oceans Canada recovery strategy (2018)</a>; <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11890658/">Bateman and others, Ecology and Evolution (2025)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10954554/">Ellis and others, Nature (2024)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6936675/">Nattrass and others, PNAS (2019)</a>; <a href="https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/southern-resident-killer-whale-recovery-j50-and-j35">NOAA Fisheries on J35 (2018)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/southern-resident-killer-whale-calf-dies-days-after-birth-second-newborn-appears">NOAA Fisheries on J35 (2025)</a>.</p>
+
+<h2 id="numbers">How many orcas are left, and are they endangered?</h2>
+<p>About 50,000 orcas are alive worldwide, NOAA Fisheries estimates, and the species as a whole is not listed as endangered. The IUCN Red List rates it Data Deficient, because one species cannot be assessed properly while scientists are unsure whether it is one species or several. Small populations are counted whale by whale from photographs, and several are in trouble:</p>
+<div class="table-scroll">
+<table class="facts orca-counts">
+  <thead><tr><th scope="col">Population</th><th scope="col">Latest count</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Southern Residents (Washington and British Columbia)</th><td>76 on 1 July 2026, in pods J, K and L</td><td>Endangered in the US since 2005 and in Canada since 2003</td></tr>
+    <tr><th scope="row">Northern Residents (British Columbia)</th><td>345 in 2023</td><td>Threatened in Canada</td></tr>
+    <tr><th scope="row">AT1 transients (Prince William Sound, Alaska)</th><td>Six or seven, down from 22 before the 1989 <i>Exxon Valdez</i> oil spill</td><td>Depleted under US law since 2004. No surviving calves since the spill</td></tr>
+    <tr><th scope="row">Strait of Gibraltar</th><td>37 in 2023</td><td>Critically Endangered on the IUCN Red List</td></tr>
+    <tr><th scope="row">West Coast Community (Britain and Ireland)</th><td>Two known, the males John Coe and Aquarius, reported as recently as March 2026</td><td>No calf ever recorded</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="source-note">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, killer whale</a>; <a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN Cetacean Specialist Group status table</a>; <a href="https://www.whaleresearch.com/orca-population">Center for Whale Research census</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/action-plans/northern-southern-resident-killer-whales-2026.html">Fisheries and Oceans Canada progress report (2026)</a>; <a href="https://evostc.state.ak.us/status-of-restoration/killer-whales/">Exxon Valdez Oil Spill Trustee Council</a>; <a href="https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/biodiversidad-marina/orcas/informe-taller-orcas-miteco-en.pdf">Iberian orca workshop report (2024)</a>; <a href="https://www.hwdt.org/west-coast-community-catalogue">Hebridean Whale and Dolphin Trust</a>; <a href="https://www.hwdt.org/news/festivefinswintersightings">Hebridean Whale and Dolphin Trust sightings summary (March 2026)</a>.</p>
+
+<h2 id="people">Are orcas dangerous to people?</h2>
+<p>No wild orca is known to have killed a person. A US safety tribunal that reviewed the record in 2012 added that, as far as it could tell, every known injury to a person had happened in a pool. That is no reason to go close: the <a href="#watching">distance rules</a> cover kayaks and paddleboards as well as motor boats.</p>
+<h3 id="iberia">The boat encounters off Spain and Portugal</h3>
+<p>Since May 2020 a few orcas off Spain and Portugal have been ramming the rudders of sailing boats, sometimes breaking them. A workshop called by the two governments counted at least 673 encounters up to February 2024, involving 15 identified whales, and six vessels had sunk. A typical encounter lasts 25 minutes. The scientists concluded that the behavior looks more like a fad or play than aggression, and asked that it not be called an attack. Spain's advice, restated in 2026, is not to stop: head for the coast or shallower water and call the rescue service on VHF channel 16. Portugal's protocol, as described at the workshop, was to stop instead, so check current guidance before you sail.</p>
+<h3 id="captivity">Orcas in captivity</h3>
+<p>Four people have died in pools with captive orcas, according to the same tribunal and a later appeals court, though in one case the judge found too little evidence to say the whale was the cause. From 1962 to 1977, 275 to 307 orcas were caught in Washington and British Columbia: most were released or escaped, 55 went to aquariums and 12 or 13 died. SeaWorld stopped breeding orcas in 2016. California banned keeping and breeding them that year, apart from whales already there, Canada followed in 2019, and a French law bans it from December 2026.</p>
+<p>Studies disagree about how captive orcas fare. One, of 201 whales worldwide, found a median survival of 6.1 years in captivity and called that poor beside wild whales. Another, by SeaWorld staff, found no difference in yearly survival between the company's whales and wild residents after 2000.</p>
+<p>The drooping fin common on captive orcas is not a disease. NOAA's recovery plan says it most likely comes from a permanent change in the fin's collagen, and that it is rare in the wild, where it usually follows an injury.</p>
+<p class="source-note">Sources: <a href="https://www.oshrc.gov/wp-content/uploads/SeaWorld_of_Florida_LLC_No.10-1705.txt">Occupational Safety and Health Review Commission decision (2012)</a>; <a href="https://media.cadc.uscourts.gov/opinions/docs/2014/04/12-1375-1487925.pdf">US Court of Appeals, D.C. Circuit (2014)</a>; <a href="https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/biodiversidad-marina/orcas/informe-taller-orcas-miteco-en.pdf">Iberian orca workshop report (2024)</a>; <a href="https://www.miteco.gob.es/es/prensa/ultimas-noticias/2026/marzo/-disminuyen-en-espana-las-interacciones-con-orcas--excepto-en-el.html">Spanish environment ministry (April 2026)</a>; <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="https://www.sec.gov/Archives/edgar/data/1564902/000156459016014951/seas-ex991_6.htm">SeaWorld statement filed with the SEC (2016)</a>; <a href="https://www.leginfo.ca.gov/pub/15-16/bill/sen/sb_0801-0850/sb_839_bill_20160913_chaptered.htm">California Senate Bill 839 (2016)</a>; <a href="https://www.parl.ca/legisinfo/en/bill/42-1/S-203">Parliament of Canada, Bill S-203 (2019)</a>; <a href="https://www.ecologie.gouv.fr/politiques-publiques/faune-sauvage-captive">French ecology ministry</a>; <a href="https://api.crossref.org/works/10.1111/mms.12225">Jett and Ventre, Marine Mammal Science (2015), abstract</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4668992/">Robeck and others, Journal of Mammalogy (2015)</a>.</p>
+
+<h2 id="threats">What threatens orcas, and what helps?</h2>
+<p>The main threats are too little food, chemical pollution and noise from boats, and the Southern Residents face all three at once.</p>
+<ul class="orca-points">
+  <li><strong>Food.</strong> Residents die at higher rates in years when Chinook salmon are scarce.</li>
+  <li><strong>Pollution.</strong> PCBs, long-banned industrial chemicals, build up in blubber and pass to calves in milk. In marine mammals they are linked to weakened immune systems and failed breeding. Lulu, a West Coast Community female found dead on the Scottish island of Tiree in 2016, carried more than 950 milligrams per kilogram of blubber fat, about 80 times the accepted toxicity threshold for marine mammals, and had never had a calf. One model predicts that PCBs threaten the long-term survival of more than half the world's orca populations.</li>
+  <li><strong>Noise.</strong> Orcas call louder as engine noise rises, and they catch fewer salmon as nearby boats speed up.</li>
+  <li><strong>Oil and fishing gear.</strong> One spill can cripple a small group, as the AT1 whales show, and Lulu died tangled in the rope of a shellfish pot.</li>
+</ul>
+<p>What helps: restoring the rivers where salmon spawn, closing some salmon fisheries where the whales feed, slowing ships, keeping boats at a legal distance and destroying old PCB stocks under the Stockholm Convention.</p>
+<p class="source-note">Sources: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2817236/">Ford and others, Biology Letters (2010)</a>; <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="https://hwdt.org/news/2017/lulu-pcbs">Scottish Marine Animal Stranding Scheme on Lulu (2017)</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/30262502/">Desforges and others, Science (2018)</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/19173379/">Holt and others (2009)</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/34333339/">Holt and others (2021)</a>; <a href="https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/saving-southern-resident-killer-whales">NOAA Fisheries, saving the Southern Residents</a>; <a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/mammals-mammiferes/whales-baleines/srkw-measures-mesures-ers-eng.html">Fisheries and Oceans Canada, 2026 measures</a>; <a href="https://www.pops.int/Implementation/IndustrialPOPs/PCBs/Overview/tabid/273/Default.aspx">Stockholm Convention, PCBs</a>.</p>
+
+<h2 id="sightings">When are orcas seen? Sightings by month</h2>
+<p>Around Seattle and Vancouver, orcas were photographed in every month of the year, most often in September. The charts count orca sightings posted to <a href="https://www.inaturalist.org/">iNaturalist</a> on three of the four coasts in our <a href="/tools/what-could-i-see/">What could I see?</a> tool. The fourth, Cape Cod and the Gulf of Maine, had none.</p>
+<div class="orca-charts">
+  {% for c in seenOrca %}{% if c.total %}
+  <figure class="seen-year">
+    {{ chart(c, "Orca sightings, " + c.name, seenPage.months, seenPage.letters) }}
+    <figcaption><strong>{{ c.name }}:</strong> {{ c.total | num }} orca records. <a href="/tools/what-could-i-see/?coast={{ c.id }}">What else is there this month</a></figcaption>
+  </figure>
+  {% endif %}{% endfor %}
+</div>
+<p>These counts show where people with cameras were looking, not how many orcas there are. Nine records for all of Scotland is too few to show a season.</p>
+<p class="source-note">Source: iNaturalist research-grade records under open licenses, saved on {{ seenPage.fetched | longDate }}. The tool explains the limits.</p>
+
+<h2 id="identify">How to tell what you saw</h2>
+<p>Start with the fin.</p>
+<ul class="orca-points">
+  <li><strong>Male or female?</strong> A straight, pointed fin as tall as a person belongs to an adult male. A shorter, curved fin could be a female or a young male, so those cannot be told apart at a glance.</li>
+  <li><strong>Which type?</strong> In the Pacific Northwest, a saddle patch with a wedge of black cut into it means a resident. A pointed fin, a solid saddle and a small, quiet group suggest Bigg's, but many residents have solid saddles too.</li>
+  <li><strong>Or something else?</strong> {{ seenGuide.animals["41521"].mix.pacific }} From far off, NOAA adds, false killer whales can also pass for female and young orcas.</li>
+</ul>
+<p class="source-note">Sources: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10966402/">Morin and others (2024)</a>; <a href="https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf">NOAA poster of orca forms</a>; <a href="https://repository.library.noaa.gov/view/noaa/15975">NOAA recovery plan (2008)</a>; <a href="https://www.fisheries.noaa.gov/species/dalls-porpoise">NOAA Fisheries, Dall's porpoise</a>; <a href="https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Rissos-Dolphin.pdf">Sea Watch Foundation, Risso's dolphin</a>.</p>
+
+<h2 id="watching">Where to watch from land, and how to report a sighting</h2>
+<p>You can see orcas without a boat, and NOAA Fisheries recommends it, because fewer boats mean less underwater noise.</p>
+<ul class="orca-points">
+  <li><strong>Washington.</strong> {{ seenGuide.coasts["salish-sea"].shore }} The National Park Service adds Cattle Point, at the island's southern tip, where seals and sea lions draw Bigg's orcas.</li>
+  <li><strong>Scotland.</strong> Around Orkney and Shetland, orcas come closer to shore between May and August to chase seals, the Sea Watch Foundation says. Its free Orca Watch, nine days of shore watching based at John o' Groats, next runs from 29 May to 6 June 2027.</li>
+</ul>
+<p><strong>On the water, the distances are law.</strong> In Washington, boats, kayaks and paddleboards must stay 1,000 yards (914 m) from Southern Residents and 200 yards (183 m) from other orcas. Canada's Pacific rule is 1,000 meters (1,094 yards), made permanent in December 2026, and 200 meters (219 yards). In Scotland it is an offence to disturb or harass any whale or dolphin, and the watching code's rule of thumb is 100 meters (109 yards) from whales, or 200 to 400 meters (219 to 437 yards) from animals that are feeding, travelling or with calves. If you go by boat, ask the operator whether it follows Be Whale Wise in the Pacific Northwest or the watching code in Scotland.</p>
+<p><strong>To report what you saw:</strong></p>
+<ul class="orca-points">
+  <li><strong>Washington.</strong> Southern Resident sightings: (866) 672-2638. Boats too close: NOAA's enforcement line, (800) 853-1964. Stranded or injured animals: (866) 767-6114.</li>
+  <li><strong>Scotland.</strong> The Hebridean Whale and Dolphin Trust's free <a href="https://www.hwdt.org/whale-track">Whale Track</a> app on the west coast, or the Sea Watch Foundation's <a href="https://www.seawatchfoundation.org.uk/report-a-sighting/">SeaWatcher</a> app anywhere in the UK. Live strandings: British Divers Marine Life Rescue, 01825 765546.</li>
+</ul>
+<p>Our guide to <a href="/conservation/found-a-stranded-animal/">finding a stranded animal</a> covers other coasts.</p>
+<p class="source-note">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, killer whale</a>; <a href="https://parks.wa.gov/find-parks/state-parks/lime-kiln-point-state-park">Washington State Parks, Lime Kiln Point</a>; <a href="https://www.nps.gov/sajh/planyourvisit/upload/Land-Based-Whale-Watching-Guide-for-San-Juan-Island-accessible.pdf">National Park Service, land-based whale watching on San Juan Island</a>; <a href="https://www.seawatchfoundation.org.uk/orca-watch/">Sea Watch Foundation, Orca Watch</a>; <a href="https://wdfw.wa.gov/species-habitats/at-risk/species-recovery/orca/regulations">Washington Department of Fish and Wildlife</a>; <a href="https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html">Fisheries and Oceans Canada, watching marine wildlife</a>; <a href="https://www.canada.ca/en/fisheries-oceans/news/2026/12/canada-strengthens-protections-for-southern-resident-killer-whales-1000-metre-approach-distance-in-effect-permanently.html">Fisheries and Oceans Canada (December 2026)</a>; <a href="https://www.legislation.gov.uk/asp/2004/6/schedule/6">Nature Conservation (Scotland) Act 2004</a>; <a href="https://www.nature.scot/professional-advice/land-and-sea-management/managing-coasts-and-seas/scottish-marine-wildlife-watching-code">NatureScot, Scottish Marine Wildlife Watching Code</a>; <a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances">NOAA Fisheries, viewing guidelines</a>; <a href="https://www.fisheries.noaa.gov/west-coast/marine-mammal-protection/west-coast-marine-mammal-stranding-network">NOAA Fisheries, West Coast stranding network</a>; <a href="https://strandings.org/report/">Scottish Marine Animal Stranding Scheme</a>.</p>
+
+<h2 id="springer">Springer: the orphan who went home</h2>
+<div class="orca-story">
+<p>In January 2002 a young orca turned up alone in Puget Sound, between West Seattle and Vashon Island, and began hanging around the ferries. She was about a year and a half old, underweight, with worms and a skin rash.</p>
+<p>Nobody knew whose calf she was until researchers lowered a hydrophone. Her calls were not those of any local pod. They belonged to A pod of the Northern Residents, from the waters off northern Vancouver Island. Photographs confirmed her as A73, whose mother was presumed dead.</p>
+<p>NOAA caught her on 13 June 2002, weighing 1,240 pounds (562 kg) and 11 feet (3.4 m) long. For a month she lived in a net pen at Manchester, Washington, eating live salmon with as little human contact as possible, and gained 112 pounds (51 kg). On 13 July a donated catamaran carried her north for 10 hours to Dong Chong Bay on Hanson Island. The next afternoon her relatives swam past, the gate was raised and she swam out. Less than a day after arriving she was with her pod again.</p>
+<p>She came back with them the next summer. In July 2013 she was seen with her first calf, Spirit, and in 2017 she had a second, Storm. NOAA's most recent logged sighting, on 21 July 2022, has all three near Telegraph Cove. The agency calls her the first orca calf to be rescued, rehabilitated and released. It was her dialect that told the rescuers where to take her.</p>
+</div>
+<p class="source-note">Sources: <a href="https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/orphan-killer-whale-a73-springer">NOAA Fisheries, orphan killer whale A73 (Springer)</a>; <a href="https://www.fisheries.noaa.gov/s3//2024-09/springer-teacher-2-3.pdf">NOAA, Saving Springer (2012)</a>; <a href="https://www.noaa.gov/stories/saving-springer-part-3-moment-of-truth-as-orphaned-orca-goes-home">NOAA, Saving Springer, part 3 (2017)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/springer-a73-back-now-mother-two-calves">NOAA Fisheries (2022)</a>.</p>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers the biology, intelligence and conservation of whales, dolphins, seals and more.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, {{ sp.name }}</a>; <a href="https://www.whaleresearch.com/orca-population">Center for Whale Research census</a>{% if sp.iucnSrc %}; IUCN status: <a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>{% endif %}.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above names the sources it draws on. The full list is here. Where sources disagree, the text says so.</p>
+<p class="sources-group">Agencies and official records</p>
+<ul class="sources">
+  <li><a href="{{ sp.noaa }}">NOAA Fisheries: killer whale species profile</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/15975">National Marine Fisheries Service (2008). Recovery Plan for Southern Resident Killer Whales</a></li>
+  <li><a href="https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf">NOAA Southwest Fisheries Science Center: poster of killer whale ecotypes and forms (text by R. L. Pitman)</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/new-research-reveals-full-diversity-killer-whales-two-species-come-view-pacific-coast">NOAA Fisheries (2024, updated 2026): two species come into view on the Pacific coast, with the taxonomy committee vote</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/lost-skulls-and-latin-how-scientists-chose-names-newly-identified-killer-whale-species">NOAA Fisheries (2024): how scientists chose names for newly identified killer whale species</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/dalls-porpoise">NOAA Fisheries: Dall's porpoise species profile</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/it-dolphin-or-porpoise">NOAA Fisheries (2026): is it a dolphin or a porpoise?</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/saving-southern-resident-killer-whales">NOAA Fisheries: saving the Southern Resident killer whales</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/orphan-killer-whale-a73-springer">NOAA Fisheries: orphan killer whale A73 (Springer)</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/s3//2024-09/springer-teacher-2-3.pdf">NOAA (2012): Saving Springer, a curriculum with the rescue timeline</a></li>
+  <li><a href="https://www.noaa.gov/stories/saving-springer-part-3-moment-of-truth-as-orphaned-orca-goes-home">NOAA (2017): Saving Springer, part 3</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/springer-a73-back-now-mother-two-calves">NOAA Fisheries (2022): Springer (A73) is back, now a mother of two calves</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/southern-resident-killer-whale-recovery-j50-and-j35">NOAA Fisheries: Southern Resident killer whale recovery, J50 and J35 response</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/southern-resident-killer-whale-calf-dies-days-after-birth-second-newborn-appears">NOAA Fisheries (14 January 2025): Southern Resident calf dies days after birth</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances">NOAA Fisheries: marine life viewing guidelines and distances</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/west-coast/marine-mammal-protection/west-coast-marine-mammal-stranding-network">NOAA Fisheries: West Coast Marine Mammal Stranding Network</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/northern-southern-killer-whales-2018.html">Fisheries and Oceans Canada (2018). Recovery Strategy for the Northern and Southern Resident Killer Whales</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/action-plans/northern-southern-resident-killer-whales-2026.html">Fisheries and Oceans Canada (2026). Northern and Southern Resident Killer Whales: progress on the action plan, 2017 to 2024</a></li>
+  <li><a href="https://www.pac.dfo-mpo.gc.ca/fm-gp/mammals-mammiferes/whales-baleines/srkw-measures-mesures-ers-eng.html">Fisheries and Oceans Canada: 2026 measures to protect Southern Resident killer whales</a></li>
+  <li><a href="https://www.canada.ca/en/fisheries-oceans/news/2026/12/canada-strengthens-protections-for-southern-resident-killer-whales-1000-metre-approach-distance-in-effect-permanently.html">Fisheries and Oceans Canada (7 December 2026): 1,000-metre approach distance in effect permanently</a></li>
+  <li><a href="https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html">Fisheries and Oceans Canada: watching marine wildlife</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/killer-whale-2023.html">COSEWIC (2023). Assessment and status report on the Killer Whale in Canada</a></li>
+  <li><a href="https://wdfw.wa.gov/species-habitats/at-risk/species-recovery/orca/regulations">Washington Department of Fish and Wildlife: killer whale regulations for boaters</a></li>
+  <li><a href="https://parks.wa.gov/find-parks/state-parks/lime-kiln-point-state-park">Washington State Parks: Lime Kiln Point State Park</a></li>
+  <li><a href="https://www.nps.gov/sajh/planyourvisit/upload/Land-Based-Whale-Watching-Guide-for-San-Juan-Island-accessible.pdf">National Park Service, San Juan Island National Historical Park: land-based whale watching guide</a></li>
+  <li><a href="https://www.nps.gov/glba/learn/nature/soundclips.htm">National Park Service, Glacier Bay National Park and Preserve: underwater sounds recorded in Glacier Bay</a></li>
+  <li><a href="https://evostc.state.ak.us/status-of-restoration/killer-whales/">Exxon Valdez Oil Spill Trustee Council: killer whales</a></li>
+  <li><a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN SSC Cetacean Specialist Group: Red List status of cetaceans (updated October 2025)</a></li>
+  <li><a href="https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/biodiversidad-marina/orcas/informe-taller-orcas-miteco-en.pdf">Workshop report (2024). Interactions between Iberian killer whales and vessels: management recommendations. Governments of Spain and Portugal</a></li>
+  <li><a href="https://www.miteco.gob.es/es/prensa/ultimas-noticias/2026/marzo/-disminuyen-en-espana-las-interacciones-con-orcas--excepto-en-el.html">Spanish Ministry for the Ecological Transition (1 April 2026): advice to vessels on orca interactions, in Spanish</a></li>
+  <li><a href="https://www.oshrc.gov/wp-content/uploads/SeaWorld_of_Florida_LLC_No.10-1705.txt">Occupational Safety and Health Review Commission (2012). Secretary of Labor v. SeaWorld of Florida, docket 10-1705</a></li>
+  <li><a href="https://media.cadc.uscourts.gov/opinions/docs/2014/04/12-1375-1487925.pdf">US Court of Appeals, D.C. Circuit (2014). SeaWorld of Florida v. Perez, no. 12-1375</a></li>
+  <li><a href="https://www.sec.gov/Archives/edgar/data/1564902/000156459016014951/seas-ex991_6.htm">SeaWorld Entertainment (17 March 2016): statement filed with the US Securities and Exchange Commission</a></li>
+  <li><a href="https://www.leginfo.ca.gov/pub/15-16/bill/sen/sb_0801-0850/sb_839_bill_20160913_chaptered.htm">California Senate Bill 839 (2016), the California Orca Protection Act</a></li>
+  <li><a href="https://www.parl.ca/legisinfo/en/bill/42-1/S-203">Parliament of Canada: Bill S-203, Ending the Captivity of Whales and Dolphins Act (2019)</a></li>
+  <li><a href="https://www.ecologie.gouv.fr/politiques-publiques/faune-sauvage-captive">French Ministry for Ecological Transition: captive wild animals, in French</a></li>
+  <li><a href="https://www.legislation.gov.uk/asp/2004/6/schedule/6">Nature Conservation (Scotland) Act 2004, schedule 6</a></li>
+  <li><a href="https://www.nature.scot/professional-advice/land-and-sea-management/managing-coasts-and-seas/scottish-marine-wildlife-watching-code">NatureScot: Scottish Marine Wildlife Watching Code</a></li>
+  <li><a href="https://www.pops.int/Implementation/IndustrialPOPs/PCBs/Overview/tabid/273/Default.aspx">Stockholm Convention Secretariat: PCBs overview</a></li>
+</ul>
+<p class="sources-group">Long-running research groups</p>
+<ul class="sources">
+  <li><a href="https://www.whaleresearch.com/orca-population">Center for Whale Research: Southern Resident population census (1 July 2026)</a></li>
+  <li><a href="https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Killer-Whale.pdf">Sea Watch Foundation (2021). Killer whale species fact sheet</a></li>
+  <li><a href="https://www.seawatchfoundation.org.uk/orca-watch/">Sea Watch Foundation: Orca Watch</a></li>
+  <li><a href="https://www.hwdt.org/news/festivefinswintersightings">Hebridean Whale and Dolphin Trust (12 March 2026): winter sightings summary</a></li>
+  <li><a href="https://www.hwdt.org/west-coast-community-catalogue">Hebridean Whale and Dolphin Trust: West Coast Community catalogue</a></li>
+  <li><a href="https://hwdt.org/news/2017/lulu-pcbs">Scottish Marine Animal Stranding Scheme (2017): findings on the killer whale Lulu, published by the Hebridean Whale and Dolphin Trust</a></li>
+  <li><a href="https://strandings.org/report/">Scottish Marine Animal Stranding Scheme: report a stranding</a></li>
+  <li><a href="https://www.hwdt.org/whale-track">Hebridean Whale and Dolphin Trust: Whale Track</a></li>
+  <li><a href="https://www.seawatchfoundation.org.uk/report-a-sighting/">Sea Watch Foundation: report a sighting</a></li>
+  <li><a href="https://www.seawatchfoundation.org.uk/wp-content/uploads/2025/10/Rissos-Dolphin.pdf">Sea Watch Foundation (2020). Risso's dolphin species fact sheet</a></li>
+  <li><a href="https://www.inaturalist.org/">iNaturalist: research-grade observations under CC0 and CC BY licenses, for the monthly charts</a></li>
+</ul>
+<p class="sources-group">Journal papers</p>
+<ul class="sources">
+  <li><a href="https://www.frontiersin.org/articles/10.3389/fmars.2024.1460314/full">Barry and others (2024). Killer whales in the Gulf of Mexico and North Atlantic off the Southeastern United States. Frontiers in Marine Science 11</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11890658/">Bateman and others (2025). Ecology and Evolution 15(3): e70981. Revised ages for Northern Residents</a></li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/25754636/">Brent and others (2015). Current Biology 25(6): 746-750. Old females lead when salmon are scarce (abstract)</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6575568/">Busson and others (2019). PNAS 116(24): 11812-11817. Crozet orcas, including beach hunting passed on by old females</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0270523">Couture and others (2022). PLOS ONE 17(6): e0270523. How much Chinook a Southern Resident needs</a></li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/12432391/">Deecke, Slater and Ford (2002). Nature 420: 171-173. Harbor seals tell orca calls apart (abstract)</a></li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/30262502/">Desforges and others (2018). Predicting global killer whale population collapse from PCB pollution. Science 361: 1373-1376 (abstract)</a></li>
+  <li><a href="https://journals.biologists.com/jeb/article/203/2/283/8508/Killer-Whales-Orcinus-Orca-Feeding-On-Schooling">Domenici and others (2000). Journal of Experimental Biology 203(2): 283-294. Orcas stunning herring with tail slaps</a></li>
+  <li><a href="https://swfsc-publications.fisheries.noaa.gov/publications/CR/2011/2011Durban2.pdf">Durban and Deecke (2011). How do we study killer whales? Whalewatcher, a society magazine, hosted by NOAA</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/62513">Durban and others (2017). Morphological and ecological evidence for two sympatric forms of Type B killer whale around the Antarctic Peninsula. Polar Biology 40: 231-236</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/63292">Durban and others (2021). Size and body condition of sympatric killer whale ecotypes around the Antarctic Peninsula. Marine Ecology Progress Series 677: 209-217</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10954554/">Ellis and others (2024). Nature 627: 579-585. Menopause in toothed whales</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2817236/">Ford and others (2010). Biology Letters 6(1): 139-142. Resident survival and Chinook salmon</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/65253">Groskreutz and others (2019). Endangered Species Research 40: 183-188. Drone measurements of Northern Residents</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0247031">Hanson and others (2021). PLOS ONE 16(3): e0247031. Seasonal diet of Southern Residents</a></li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/19173379/">Holt and others (2009). Journal of the Acoustical Society of America 125(1): EL27-EL32. Orcas call louder in vessel noise (abstract)</a></li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/34333339/">Holt and others (2021). Marine Environmental Research 170: 105429. Vessel speed and prey capture (abstract)</a></li>
+  <li><a href="https://api.crossref.org/works/10.1111/mms.12225">Jett and Ventre (2015). Captive killer whale (Orcinus orca) survival. Marine Mammal Science (abstract)</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6467992/">Jorgensen and others (2019). Scientific Reports 9: 6153. White sharks leave after orcas arrive, California</a></li>
+  <li><a href="https://academic.oup.com/jmammal/article-abstract/66/1/181/845830">Lopez and Lopez (1985). Killer whales (Orcinus orca) of Patagonia, and their behavior of intentional stranding while hunting nearshore. Journal of Mammalogy 66(1): 181-183 (title and citation only)</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10966402/">Morin and others (2024). Revised taxonomy of eastern North Pacific killer whales (Orcinus orca): Bigg's and resident ecotypes deserve species status. Royal Society Open Science 11(3): 231368</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6936675/">Nattrass and others (2019). PNAS 116(52): 26669-26673. Grandmothers and the survival of grandcalves</a></li>
+  <li><a href="https://journal.iwc.int/index.php/jcrm/article/view/813">Pitman and Ensor (2003). Three forms of killer whales (Orcinus orca) in Antarctic waters. Journal of Cetacean Research and Management 5(2) (abstract)</a></li>
+  <li><a href="https://academic.oup.com/jmammal/article/88/1/43/1072541">Pitman and others (2007). A dwarf form of killer whale in Antarctica. Journal of Mammalogy 88(1): 43-48 (abstract)</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/54368">Pitman and others. Enigmatic megafauna: type D killer whale in the Southern Ocean. Ecology, author manuscript hosted by NOAA</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4668992/">Robeck and others (2015). Journal of Mammalogy 96(5). Survival of SeaWorld's orcas compared with wild residents, by SeaWorld staff</a></li>
+  <li><a href="https://academic.oup.com/icesjms/article/76/1/298/5088211">Towers and others (2019). ICES Journal of Marine Science 76(1): 298-311. The 1,087-meter dive (abstract)</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10078210/">Towner and others (2023). Ecology 104(1): e3875. Orcas killing white sharks, South Africa</a></li>
+</ul>
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>

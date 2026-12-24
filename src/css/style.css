@@ -766,3 +766,58 @@ a.term:hover { color: var(--sea); }
   .plan-lines { margin-top: .8rem !important; }
   .plan-foot { font-size: 8.5pt; color: #444; border-top: 1px solid #999; padding-top: .35rem; margin-top: .8rem !important; }
 }
+
+/* Long animal pages (the orca): contents list, scale drawing, types table, monthly charts, story */
+.toc { background: var(--foam); border-radius: var(--radius); padding: 1.1rem 1.4rem 1.2rem; margin: 0 0 2.4rem; }
+.toc-head { margin: 0 0 .5rem; font-weight: 600; color: var(--deep); }
+.toc ol { margin: 0; padding-left: 1.3rem; columns: 2; column-gap: 2.2rem; font-size: .97rem; }
+.toc li { margin: 0 0 .3rem; break-inside: avoid; }
+.toc a { display: inline-block; padding: .12rem 0; }
+.orca-scale { margin: 1.6rem 0 1.2rem; }
+.orca-scale svg { display: block; width: 100%; max-width: 640px; height: auto; background: var(--foam); border-radius: var(--radius); }
+.orca-scale figcaption { font-size: .88rem; line-height: 1.45; color: var(--muted); margin-top: .6rem; }
+.orca-scale .o-body { fill: #12222f; }
+.orca-scale .o-white { fill: #fff; }
+.orca-scale .o-saddle { fill: #9aa7b0; }
+.orca-scale .o-person { fill: var(--sea); }
+.orca-scale .o-rule { fill: none; stroke: var(--deep); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.orca-scale text { font-family: var(--sans); font-size: 21px; fill: var(--muted); }
+.orca-scale .o-t { font-weight: 600; fill: var(--abyss); }
+.orca-scale .o-s { font-weight: 400; fill: var(--muted); }
+.orca-points { padding-left: 1.2rem; }
+.orca-points li { margin-bottom: .6rem; }
+.orca-types { min-width: 620px; font-size: .95rem; }
+.orca-types tbody th { width: 21%; }
+.orca-counts tbody th { width: 36%; }
+.orca-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem 1.6rem; margin: 1.2rem 0; }
+.orca-charts .seen-year { margin: 0; }
+.orca-sound { margin: 1.2rem 0; background: var(--foam); border-radius: var(--radius); padding: .9rem 1.1rem; }
+.orca-sound figcaption { font-size: .95rem; }
+.orca-sound audio { display: block; width: 100%; max-width: 460px; height: 40px; margin-top: .5rem; }
+.orca-story { border-left: 4px solid var(--coral); padding-left: 1.2rem; }
+.sources-group { margin: 1.4rem 0 .3rem; font-weight: 600; color: var(--deep); }
+@media (max-width: 760px) {
+  .toc { padding: 1rem 1.1rem; }
+  .toc ol { columns: 1; }
+  .toc a { padding: .32rem 0; }
+  .orca-scale text { font-size: 25px; }
+}
+/* On phones each row of the two orca tables becomes a small labelled block */
+@media (max-width: 640px) {
+  .orca-types, .orca-counts { min-width: 0; display: block; }
+  .orca-types thead, .orca-counts thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .orca-types tbody, .orca-counts tbody { display: block; }
+  .orca-types tr, .orca-counts tr { display: block; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .orca-types tr:last-child, .orca-counts tr:last-child { border-bottom: 0; }
+  .orca-types tbody th, .orca-types td, .orca-counts tbody th, .orca-counts td { display: block; width: auto; padding: .12rem 0; border: 0; }
+  .orca-types tbody th, .orca-counts tbody th { font-size: 1.05rem; margin-bottom: .15rem; }
+  .orca-types td::before, .orca-counts td::before { font-weight: 600; color: var(--deep); }
+  .orca-types td:nth-child(2)::before { content: "Where: "; }
+  .orca-types td:nth-child(3)::before { content: "Main food: "; }
+  .orca-types td:nth-child(4)::before { content: "How to tell: "; }
+  .orca-counts td:nth-child(2)::before { content: "Latest count: "; }
+  .orca-counts td:nth-child(3)::before { content: "Status: "; }
+}
+@media print {
+  .toc, .orca-sound { display: none; }
+}

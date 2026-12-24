@@ -50,5 +50,16 @@ export default function () {
     };
   });
 
-  return { fetched: seen.fetched, limits: guide.limits, months: MONTHS, letters: MONTHS.map((m) => m[0]), coasts };
+  // The same totals by animal, for animal pages: byAnimal[taxonId] lists every coast, with zeros where there are no records.
+  const byAnimal = {};
+  for (const id of Object.keys(guide.animals)) {
+    byAnimal[id] = seen.coasts.map((c) => {
+      const s = c.species.find((x) => String(x.taxonId) === id);
+      const months = s ? s.months : MONTHS.map(() => 0);
+      const total = s ? s.total : 0;
+      return { id: c.id, name: c.name, months, total, max: Math.max(...months, 1), few: total < fewBelow, coastTotal: c.total };
+    });
+  }
+
+  return { fetched: seen.fetched, limits: guide.limits, months: MONTHS, letters: MONTHS.map((m) => m[0]), coasts, byAnimal };
 }

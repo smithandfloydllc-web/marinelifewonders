@@ -250,7 +250,9 @@ export default function (eleventyConfig) {
       webpage.publisher = { '@id': org['@id'] };
       webpage.about = { '@type': 'Thing', name: s.name, alternateName: s.sci, sameAs: s.wiki };
       webpage.citation = [s.noaa];
-      graph.push(author, {
+      graph.push(author);
+      // A profile without a visible FAQ list must not claim one in its structured data.
+      if (s.faq && s.faq.length) graph.push({
         '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': webpage['@id'] },
         mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
       });

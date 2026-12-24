@@ -33,6 +33,10 @@ eleventyComputed:
 
   <div class="species-grid">
     <div class="species-main">
+      {#- A profile with "custom": true in species.json has its own body in src/_includes/species-{slug}.njk. -#}
+      {%- if sp.custom %}
+      {% include "species-" + sp.slug + ".njk" %}
+      {%- else %}
       <h2 class="sheet">Quick facts</h2>
       <table class="facts sheet">
         <tbody>
@@ -69,6 +73,7 @@ eleventyComputed:
       </ul>
       {% include "page-tools.njk" %}
       <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      {%- endif %}
     </div>
     <aside class="species-side">
       <p class="side-head">More marine mammals</p>

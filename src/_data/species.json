@@ -1,7 +1,9 @@
 [
  {
   "slug": "orca",
+  "custom": true,
   "modified": "2026-12-24",
+  "reviewed": "2026-12-24",
   "name": "Orca",
   "alt": "killer whale",
   "sci": "Orcinus orca",
@@ -9,8 +11,8 @@
   "noaa": "https://www.fisheries.noaa.gov/species/killer-whale",
   "group": "Toothed whale (dolphin family)",
   "title": "Orca (Killer Whale): Size, Diet, Pods and Status",
-  "description": "The orca is the largest member of the dolphin family: up to 32 feet and 11 tons. Its diet, pods, ecotypes, lifespan and conservation status, with sources.",
-  "lead": "The orca (Orcinus orca), also called the killer whale, is the largest member of the dolphin family. Adults reach up to 32 feet and 11 tons, live in tight family groups called pods, and are found in every ocean, most commonly in colder waters.",
+  "description": "Orca facts with sources: size with a scale drawing, the types, range, diet, pods, lifespan and numbers, plus monthly sightings and how to watch from land.",
+  "lead": "The orca (Orcinus orca), also called the killer whale, is the largest member of the dolphin family. Adults reach up to 32 feet (9.8 m) and 11 tons, live in tight family groups called pods, and are found in every ocean, most commonly in colder waters.",
   "facts": [
    [
     "Scientific name",
@@ -46,50 +48,11 @@
    ],
    [
     "US Endangered Species Act",
-    "Southern Resident population listed as endangered (74 whales in the July 2025 census)"
+    "Southern Resident population listed as endangered (76 whales in the July 2026 census)"
    ]
   ],
-  "sections": [
-   {
-    "h": "Is an orca a whale or a dolphin?",
-    "p": [
-     "Both names are fair, but scientifically the orca is a dolphin. It belongs to the family Delphinidae, the oceanic dolphins, and NOAA Fisheries describes it as the largest member of that family. All dolphins are toothed whales, which is why the older name \"killer whale\" stuck."
-    ]
-   },
-   {
-    "h": "What orcas eat: ecotypes",
-    "p": [
-     "Orcas are not one diet but several. In the North Pacific, scientists recognize three ecotypes. Residents eat fish, mainly salmon. Transients hunt marine mammals and squid. Offshores eat fish, including sharks.",
-     "These differences are a large part of why the IUCN lists the orca as Data Deficient: many scientists think some ecotypes may be separate species, which makes a single global assessment hard."
-    ]
-   },
-   {
-    "h": "Pods and communication",
-    "p": [
-     "Orcas are highly social. A pod is a group of maternally related whales, usually a few to 20 or more members. Pods communicate with clicks, whistles and pulsed calls, and they hunt cooperatively."
-    ]
-   },
-   {
-    "h": "Threats",
-    "p": [
-     "NOAA Fisheries lists chemical contaminants, disturbance from vessel traffic and noise, entanglement in fishing gear, shortages of prey, and oil spills. The endangered Southern Resident population of the Pacific Northwest eats mainly salmon, so a shortage of salmon is a direct threat to it."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "How big do orcas get?",
-    "Up to about 32 feet long and 11 tons, according to NOAA Fisheries."
-   ],
-   [
-    "How long do orcas live?",
-    "Females average about 50 years and can reach at least 90. Males average about 30 years and can reach at least 60."
-   ],
-   [
-    "Are orcas endangered?",
-    "Not as a species: the IUCN lists the orca as Data Deficient. In the US, the Southern Resident population is listed as endangered under the Endangered Species Act."
-   ]
-  ],
+  "sections": [],
+  "faq": [],
   "iucnSrc": [
    "IUCN Red List: Orcinus orca (assessed 2017)",
    "https://www.iucnredlist.org/species/15421/50368125"
