@@ -4,8 +4,9 @@ kind: page
 pageType: CollectionPage
 title: "Interactive Ocean Tools"
 metaTitle: "Interactive Ocean Tools, Calculators and Quizzes | Marine Life Wonders"
-description: "Free interactive ocean tools: whale size comparison, Ocean Depth Explorer, pressure calculator, sea turtle identifier, a when-and-where-to-see calendar, animal comparison and a whale quiz, all built on sourced figures."
+description: "Free interactive ocean tools: whale size comparison, Ocean Depth Explorer, pressure calculator, sea turtle identifier, a when-and-where-to-see calendar, a what-could-I-see guide by coast and month, animal comparison and a whale quiz, all built on sourced figures."
 permalink: /tools/
+modified: 2026-12-24
 ---
 {% from "pic.njk" import pic, credit %}
 <div class="wrap">
@@ -54,6 +55,13 @@ permalink: /tools/
       <span class="tool-more">Find what is in season <span aria-hidden="true">→</span></span>
     </a>
     <p class="tool-credit">{{ credit(photos["humpback-whale"]) }}</p></li>
+    <li><a href="/tools/what-could-i-see/">
+      {{ pic("gray-whale", photos["gray-whale"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
+      <span class="tool-name">What could I see?</span>
+      <span class="tool-text">Pick one of four coasts and a month to see which whales and dolphins people have recorded there, how to tell each one from a boat, and what it gets confused with.</span>
+      <span class="tool-more">See what has been recorded <span aria-hidden="true">→</span></span>
+    </a>
+    <p class="tool-credit">{{ credit(photos["gray-whale"]) }}</p></li>
     <li><a href="/tools/sea-turtle-identifier/">
       {{ pic("hawksbill-sea-turtle", photos["hawksbill-sea-turtle"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
       <span class="tool-name">Sea turtle identifier</span>

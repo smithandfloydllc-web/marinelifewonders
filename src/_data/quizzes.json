@@ -12,15 +12,15 @@
       "why": "The orca belongs to the family Delphinidae, the oceanic dolphins, and is the largest member of that family."
     },
     {
-      "q": "How big can an adult orca get?",
+      "q": "About how long is a typical adult male orca?",
       "options": [
-        "Up to 32 feet and 11 tons",
-        "Up to 16 feet and 2 tons",
-        "Up to 60 feet and 40 tons",
-        "Up to 110 feet and 150 tons"
+        "About 23 feet (7.1 m)",
+        "About 12 feet (3.7 m)",
+        "About 45 feet (13.7 m)",
+        "About 80 feet (24.4 m)"
       ],
       "answer": 0,
-      "why": "Adult orcas reach up to 32 feet and 11 tons."
+      "why": "Adult males measured by drone averaged about 23 feet (7.1 m), and females about 21 feet (6.3 m). The largest orca reported was 32 feet (9.8 m)."
     },
     {
       "q": "What do resident orcas in the North Pacific mainly eat?",

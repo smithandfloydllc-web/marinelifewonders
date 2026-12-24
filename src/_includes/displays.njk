@@ -1,0 +1,148 @@
+{#- Data displays for animal pages. Each macro takes its numbers from src/_data/animalDisplays.json, keyed by the
+    animal's slug, so any animal page can use them:  {% from "displays.njk" import glance, bars %}  {{ glance(d.glance) }}
+    Every number and label is real text. The bars, dots and bands only repeat what the text beside them says.
+    Styles: the "Data displays" block in src/css/style.css. -#}
+
+{#- Small line icons, 58 by 46. -#}
+{% macro icon(name) -%}
+<svg class="oc-icon" viewBox="0 0 58 46" aria-hidden="true" focusable="false">
+{%- if name == "herring" -%}
+<circle cx="23" cy="23" r="19" stroke-dasharray="2 5.5"/><path d="M9 15c4-5 9-5 13 0-4 5-9 5-13 0Zm13 0 5-4v8ZM16 24c4-5 9-5 13 0-4 5-9 5-13 0Zm13 0 5-4v8ZM9 33c4-5 9-5 13 0-4 5-9 5-13 0Zm13 0 5-4v8Z"/><path d="m47 13 7-5M48 23h8M47 33l7 5"/>
+{%- elif name == "floe" -%}
+<path d="M21 30h35l-3 5-6 3-7-1-7 3-7-4Z"/><path d="m26 30-3-4m3 4c2-5 8-8 14-7 3 0 5 2 7 2 0-3 2-5 4-5s3 2 3 4c0 3-2 5-4 6"/><path d="M3 38c0-14 7-24 17-24-5 3-6 9-2 14"/><path d="M2 43c3-3 6-3 9 0s6 3 9 0"/>
+{%- elif name == "beach" -%}
+<path d="M2 41h19l35-16"/><path d="M3 37c5-9 16-14 27-12 4 1 7 3 8 6 0 2-2 3-4 4l-13 6"/><path d="m15 27 2-14 9 12"/><path d="M29 29.5h4"/><path d="M43 31c0-4 3-7 7-7 1-2 3-2 4-1 2 1 2 3 1 4"/>
+{%- elif name == "shark" -%}
+<path d="M3 25c9-7 22-9 34-5l5 2 12-12-4 13 4 9-11-6c-4 2-9 3-14 3-11 0-20-1-26-4Z"/><path d="m22 19 5-11 5 11M20 29l3 9 6-8M13 21v6m4-7v8"/><path d="M8 23.5v.5"/>
+{%- elif name == "quiet" -%}
+<path d="M10 17v12h8l11 9V8l-11 9Z"/><path d="m38 17 12 12m0-12L38 29"/>
+{%- elif name == "food" -%}
+<path d="M5 23c9-10 25-10 34 0-9 10-25 10-34 0Zm34 0 12-8v16Z"/><path d="M14 21v.5"/>
+{%- elif name == "drop" -%}
+<path d="M29 5c8 10 13 17 13 24a13 13 0 0 1-26 0c0-7 5-14 13-24Z"/><path d="M22 30a7 7 0 0 0 7 7"/>
+{%- elif name == "noise" -%}
+<path d="M4 20h32l-6 10H10Z"/><path d="M13 20v-8h11v8"/><path d="M42 21c3 3 3 7 0 10m5-15c6 6 6 14 0 20"/><path d="M3 40c4-3 8-3 12 0s8 3 12 0 8-3 12 0"/>
+{%- elif name == "net" -%}
+<path d="M6 8 52 34M6 20l38 22M6 32l18 10M22 6l30 16M40 6l12 6M52 8 6 34M52 20 14 42M52 32 34 42M36 6 6 22M18 6 6 12"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+
+{#- 1. A dark band of headline figures. d: { title, items: [{ label, value, unit?, note? }] } -#}
+{% macro glance(d, id) %}
+<section class="oc-glance-wrap"{% if id %} aria-labelledby="{{ id }}"{% endif %}>
+  <h2 class="oc-glance-head"{% if id %} id="{{ id }}"{% endif %}>{{ d.title }}</h2>
+  <dl class="oc-glance">
+    {% for i in d.items %}<div><dt>{{ i.label }}</dt><dd class="oc-fig">{{ i.value }}{% if i.unit %} <small>{{ i.unit }}</small>{% endif %}</dd>{% if i.note %}<dd class="oc-sub">{{ i.note }}</dd>{% endif %}</div>
+    {% endfor %}
+  </dl>
+</section>
+{% endmacro %}
+
+{#- 2. Types in groups. d: { name, groups: [{ group, types: [{ name, eats, tell, where? }] }] }
+    Each type is a details element: open cards on wide screens, and one open at a time on phones
+    (the script at the end of the page gives them a shared name there). -#}
+{% macro types(d) %}
+<div class="oc-types">
+  {% for g in d.groups %}
+  <section>
+    <h3 class="oc-group">{{ g.group }}</h3>
+    <ul>
+      {% for t in g.types %}<li><details class="oc-type" open data-fold="narrow" data-fold-name="{{ d.name }}">
+        <summary><h4>{{ t.name }}</h4><span class="oc-eats"><span>Eats</span> {{ t.eats }}</span></summary>
+        <p>{{ t.tell }}</p>{% if t.where %}<p class="oc-where">{{ t.where }}</p>{% endif %}
+      </details></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{#- 3. A day's food, one fish drawn for each one eaten. d: { count, headline, note } -#}
+{% macro dayFood(d) %}
+<figure class="oc-day">
+  <div aria-hidden="true">{% for n in range(0, d.count) %}<svg viewBox="0 0 44 18" focusable="false"><path d="M1 9C8 1 22 0 32 8l10-6-3 7 3 7-10-6C22 18 8 17 1 9Z"/></svg>{% endfor %}</div>
+  <figcaption><b>{{ d.headline }}</b><span>{{ d.note }}</span></figcaption>
+</figure>
+{% endmacro %}
+
+{#- 4. Cards with an icon. list: [{ icon, prey, where, how }] -#}
+{% macro hunts(list) %}
+<ul class="oc-hunts">
+  {% for h in list %}<li>{{ icon(h.icon) }}<h3>{{ h.prey }}</h3><p class="oc-where">{{ h.where }}</p><p>{{ h.how }}</p></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{#- 5. Depth, to scale. d: { title, maxFt, marks: [{ ft, label, text?, hit? }], note? } -#}
+{% macro depth(d) %}
+<figure class="oc-deep">
+  <figcaption><b>{{ d.title }}</b><span>To scale</span></figcaption>
+  <div class="oc-water"><i class="oc-line"></i>
+    {% for m in d.marks %}<p style="top:{{ (m.ft / d.maxFt * 100) | round(1) }}%"{% if m.hit %} class="hit"{% endif %}><b>{{ m.label }}</b>{% if m.text %} <span>{{ m.text }}</span>{% endif %}</p>
+    {% endfor %}
+  </div>
+  {% if d.note %}<p class="oc-deep-note">{{ d.note }}</p>{% endif %}
+</figure>
+{% endmacro %}
+
+{#- 6. Life stages on one scale of years. d: { axisMax, ticks, tracks: [{ name, stages: [{ label, from, to, kind }], average, points: [{ age, text }] }] } -#}
+{% macro life(d) %}
+<div class="oc-lives">
+  {% for t in d.tracks %}
+  <div class="oc-life">
+    <h3>{{ t.name }}</h3>
+    <div class="oc-track">
+      {% for s in t.stages %}<span class="{{ s.kind }}" style="left:{{ (s.from / d.axisMax * 100) | round(2) }}%;width:{{ ((s.to - s.from) / d.axisMax * 100) | round(2) }}%">{{ s.label }}<span class="sr-only">, {{ "birth" if s.from == 0 else s.from }} to {{ s.to }} years</span></span>{% endfor %}
+      <em style="left:{{ (t.average / d.axisMax * 100) | round(2) }}%"><b>{{ t.average }}</b> average</em>
+    </div>
+    <ul>
+      {% for p in t.points %}<li><b>{{ p.age }}</b> {{ p.text }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  <p class="oc-axis" aria-hidden="true">{% for k in d.ticks %}<span style="{% if loop.last %}right:0{% else %}left:{{ (k / d.axisMax * 100) | round(2) }}%{% endif %}"{% if not loop.first and not loop.last %} class="mid"{% endif %}>{% if loop.first %}Birth{% elif loop.last %}{{ k }} years{% else %}{{ k }}{% endif %}</span>{% endfor %}</p>
+</div>
+{% endmacro %}
+
+{#- 7. Populations, one dot for each animal. list: [{ count, maybe?, num, name, place, status }] -#}
+{% macro populations(list, noun) %}
+<p class="oc-key"><i></i> One dot is one {{ noun }}.{% for p in list %}{% if p.maybe %} <i class="maybe"></i> A hollow dot means the count is uncertain.{% endif %}{% endfor %}</p>
+<ul class="oc-pops">
+  {% for p in list %}<li>
+    <div class="oc-pop-head"><b class="oc-num">{{ p.num }}</b><div><h3>{{ p.name }}</h3><p>{{ p.place }}</p></div></div>
+    <span class="oc-dots" aria-hidden="true">{% for n in range(0, p.count) %}<i></i>{% endfor %}{% if p.maybe %}{% for n in range(0, p.maybe) %}<i class="maybe"></i>{% endfor %}{% endif %}</span>
+    <p class="oc-status">{{ p.status }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{#- 8. A row of figures. items: [{ value, label }] -#}
+{% macro figureRow(items) %}
+<dl class="oc-row">
+  {% for i in items %}<div><dt>{{ i.label }}</dt><dd>{{ i.value }}</dd></div>
+  {% endfor %}
+</dl>
+{% endmacro %}
+
+{#- 9. Bars to one scale. d: { max, rows: [{ who, tag?, value, text }] } -#}
+{% macro bars(d) %}
+<ul class="oc-dist">
+  {% for r in d.rows %}<li><span class="oc-lab">{{ r.who }}{% if r.tag %}<small>{{ r.tag }}</small>{% endif %}</span><span class="oc-bar" aria-hidden="true"><i style="width:{{ (r.value / d.max * 100) | round(1) }}%"></i></span><b>{{ r.text }}</b></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{#- 10. Threats, each paired with what helps. list: [{ icon, name, harm, helps }] -#}
+{% macro threats(list) %}
+<ul class="oc-threats">
+  {% for t in list %}<li>
+    <div class="oc-threat">{{ icon(t.icon) }}<h3>{{ t.name }}</h3><p>{{ t.harm }}</p></div>
+    <p class="oc-helps"><b>What helps</b> {{ t.helps }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}

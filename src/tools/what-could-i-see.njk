@@ -6,18 +6,15 @@ title: "What Could I See? Whales and Dolphins Recorded by Coast and Month"
 metaTitle: "What Could I See? Whales and Dolphins by Coast and Month | Marine Life Wonders"
 description: "Pick a coast and a month to see which whales and dolphins people have recorded there, what each one looks like from a boat, and what it gets confused with."
 permalink: /tools/what-could-i-see/
-noindex: true
 modified: 2026-12-24
 ---
-{# Not yet approved for search engines: noindex above also keeps it out of sitemap.xml, and data-pagefind-ignore below keeps it
-   out of the site's own search. Leave it out of the menus and the tools list until it is approved.
-   A link can set the coast and the month: /tools/what-could-i-see/?coast=salish-sea&month=9 (month is 1 to 12, or "all").
+{# A link can set the coast and the month: /tools/what-could-i-see/?coast=salish-sea&month=9 (month is 1 to 12, or "all").
    Coast ids are in src/_data/seen.json. With no month in the link the page opens on the visitor's current month.
    The counts come from src/_data/seen.json, which scripts/fetch-seen.mjs writes. The notes on each animal are in src/_data/seenGuide.json. #}
 {%- from "pic.njk" import pic, credit -%}
 {%- from "seen-chart.njk" import chart -%}
 {%- set sp = seenPage -%}
-<div class="wrap" data-pagefind-ignore>
+<div class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › What could I see?</nav>
   <p class="eyebrow">Interactive</p>

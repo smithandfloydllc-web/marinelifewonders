@@ -24,7 +24,7 @@ A page can set its own `modified: YYYY-MM-DD` in its front matter. The sitemap t
 
 ## "What could I see?" tool
 
-`/tools/what-could-i-see/` is not yet approved for search engines. It is `noindex`, left out of `sitemap.xml`, the site search, the menus and the tools list. Keep it that way until it is approved.
+`/tools/what-could-i-see/` is public: it is in `sitemap.xml` and the site search, and it is linked from the tools page, the marine mammals page, the homepage and the orca page.
 
 A link can set the coast and the month: `/tools/what-could-i-see/?coast=salish-sea&month=9`. `coast` is an id from `src/_data/seen.json` (`salish-sea`, `monterey-bay`, `cape-cod`, `scotland`) and `month` is 1 to 12, or `all`. With no month in the link the page opens on the visitor's current month.
 
@@ -33,9 +33,22 @@ A link can set the coast and the month: `/tools/what-could-i-see/?coast=salish-s
 | Monthly totals from iNaturalist (do not edit by hand) | `src/_data/seen.json`, written by `node scripts/fetch-seen.mjs` |
 | Coasts and their map boxes | the `coasts` list in `scripts/fetch-seen.mjs` |
 | Our notes on each animal and coast, with sources | `src/_data/seenGuide.json` |
-| Sound clips (NOAA Fisheries, Northeast Fisheries Science Center, plus one National Park Service clip on the orca page) | `src/audio/` |
+| Sound clips (NOAA Fisheries, Northeast Fisheries Science Center, plus one National Park Service clip on the orca page, trimmed to its first 56 seconds; the page says so) | `src/audio/` |
 
 The script counts research-grade observations licensed CC0 or CC BY and follows iNaturalist's API recommended practices: about one request a second, 78 requests a run. Visitors' browsers never call iNaturalist. A new animal that reaches five records on a coast needs an entry in `seenGuide.json`, or the build stops and says which one.
+
+## Data displays on animal pages
+
+The orca page shows its figures as displays: an "at a glance" band, types by ocean, a day's food, hunting methods, a to-scale dive, life stages, populations as dots, a row of figures, bars to one scale, and threats with what helps. They are reusable, so another animal can have them without new code.
+
+| What | Where |
+| --- | --- |
+| The numbers and labels, keyed by the animal's slug | `src/_data/animalDisplays.json` |
+| The displays (Nunjucks macros, one for each kind) | `src/_includes/displays.njk` |
+| Their styles | the "Data displays" block in `src/css/style.css` |
+| The orca drawing (male, female, calf) | `src/_includes/orca-art.njk` |
+
+An animal with a `glance` entry shows that band under its photo in place of the three key figures, with no other change. The other displays are placed by hand in a custom page body such as `src/_includes/species-orca.njk`: `{% from "displays.njk" import bars %}` then `{{ bars(animalDisplays[sp.slug].distances) }}`. Check every number against the page's sources before adding it. Every figure is real text, and the bars and dots only repeat it, so keep the text when changing a display.
 
 ## Commands
 

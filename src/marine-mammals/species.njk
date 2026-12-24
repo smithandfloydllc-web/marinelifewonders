@@ -14,6 +14,7 @@ eleventyComputed:
   modified: "{{ sp.modified }}"
 ---
 {% from "pic.njk" import pic, thumb, headPhoto %}
+{% from "displays.njk" import glance %}
 {% set b = books | bookBySlug("marine-mammals") %}
 <article class="wrap species">
   <header class="page-head{% if photos[sp.slug] %} page-head--photo{% endif %}">
@@ -26,10 +27,15 @@ eleventyComputed:
   {% if photos[sp.slug] %}{{ headPhoto(sp.slug, photos[sp.slug]) }}{% endif %}
   </header>
 
+  {#- An animal with a "glance" entry in src/_data/animalDisplays.json shows that band here in place of the three key figures. -#}
+  {%- if animalDisplays[sp.slug] and animalDisplays[sp.slug].glance %}
+  {{ glance(animalDisplays[sp.slug].glance, "at-a-glance") }}
+  {%- else %}
   <dl class="key-stats">
     {% for k in sp.facts | keyStats %}<div><dt>{{ k.label }}</dt><dd><strong>{{ k.value }}</strong>{% if k.note %}<span>{{ k.note }}</span>{% endif %}</dd></div>
     {% endfor %}
   </dl>
+  {%- endif %}
 
   <div class="species-grid">
     <div class="species-main">

@@ -1,0 +1,135 @@
+{
+  "orca": {
+    "glance": {
+      "title": "Orcas at a glance",
+      "items": [
+        { "label": "Typical male", "value": "23", "unit": "ft", "note": "7.1 meters" },
+        { "label": "Top speed", "value": "25", "unit": "mph", "note": "40 km/h. Sources differ" },
+        { "label": "Deepest dive", "value": "3,566", "unit": "ft", "note": "1,087 meters" },
+        { "label": "Alive today", "value": "50,000", "note": "a NOAA estimate" }
+      ]
+    },
+    "types": {
+      "name": "orca-type",
+      "groups": [
+        {
+          "group": "North Pacific",
+          "types": [
+            { "name": "Resident", "eats": "Fish, mainly Chinook and chum salmon", "tell": "Rounded fin tip. Saddle often cut by a wedge of black" },
+            { "name": "Bigg's (transient)", "eats": "Seals, sea lions, porpoises, other whales", "tell": "Pointed, wide-based fin. Solid saddle. Groups of two to six" },
+            { "name": "Offshore", "eats": "Fish, including sharks", "tell": "Rounded fin, often nicked. Teeth worn flat. Large groups", "where": "Mostly 9 miles (15 km) or more from land" }
+          ]
+        },
+        {
+          "group": "Antarctic",
+          "types": [
+            { "name": "Type A", "eats": "Minke whales", "tell": "Large and plainly black and white", "where": "Ice-free water" },
+            { "name": "Type B1 (pack ice)", "eats": "Seals", "tell": "Gray and white with a dark cape. Very large eye patch", "where": "Pack ice" },
+            { "name": "Type B2 (Gerlache)", "eats": "Penguins and probably fish", "tell": "Colored like B1 but smaller. Groups average 36", "where": "Antarctic Peninsula" },
+            { "name": "Type C (Ross Sea)", "eats": "Antarctic toothfish", "tell": "One of the smallest. Narrow eye patch slanting forward", "where": "Pack ice off East Antarctica" },
+            { "name": "Type D (subantarctic)", "eats": "Little known. Takes toothfish from fishing lines", "tell": "Tiny eye patch. Rounded head", "where": "Subantarctic waters, all round the globe" }
+          ]
+        },
+        {
+          "group": "North Atlantic",
+          "types": [
+            { "name": "Type 1", "eats": "Herring and mackerel", "tell": "The smaller of the two. Teeth often worn" },
+            { "name": "Type 2", "eats": "Other whales", "tell": "Larger, with an eye patch that slopes back" }
+          ]
+        }
+      ]
+    },
+    "dayFood": {
+      "count": 12,
+      "headline": "12 Chinook salmon a day",
+      "note": "About 225 pounds (102 kg). One model's estimate for a Southern Resident."
+    },
+    "hunts": [
+      { "icon": "herring", "prey": "Herring", "where": "Norway", "how": "Herd a school into a tight ball, then stun the fish with tail slaps." },
+      { "icon": "floe", "prey": "Seals on ice", "where": "Antarctic pack ice", "how": "Swim side by side at a floe so the wave they raise washes the seal off." },
+      { "icon": "beach", "prey": "Seal pups", "where": "Patagonia and the Crozet Islands", "how": "Slide up the beach to grab them. The young learn it from old females." },
+      { "icon": "shark", "prey": "White sharks", "where": "California and South Africa", "how": "Kill them and eat the liver. Other sharks then stay away for weeks or months." },
+      { "icon": "quiet", "prey": "Seals and porpoises", "where": "North Pacific, Bigg's orcas", "how": "Hunt in silence and listen, because the prey could hear them coming." }
+    ],
+    "depth": {
+      "title": "How deep can an orca dive?",
+      "maxFt": 3566,
+      "marks": [
+        { "ft": 0, "label": "Surface" },
+        { "ft": 660, "label": "660 ft (200 m)", "text": "Sunlight fades out" },
+        { "ft": 1454, "label": "1,454 ft (443 m)", "text": "The height of the Empire State Building" },
+        { "ft": 3300, "label": "3,300 ft (1,000 m)", "text": "No sunlight at all" },
+        { "ft": 3566, "label": "3,566 ft (1,087 m)", "text": "Deepest orca dive", "hit": true }
+      ],
+      "note": "Recorded from an orca taking toothfish from fishing lines off South Georgia."
+    },
+    "life": {
+      "axisMax": 90,
+      "ticks": [0, 30, 60, 90],
+      "tracks": [
+        {
+          "name": "Female",
+          "stages": [
+            { "label": "Young", "from": 0, "to": 15, "kind": "g" },
+            { "label": "Raising calves", "from": 15, "to": 40, "kind": "c" },
+            { "label": "Later life", "from": 40, "to": 90, "kind": "l" }
+          ],
+          "average": 50,
+          "points": [
+            { "age": "15", "text": "First surviving calf, on average" },
+            { "age": "40", "text": "Stops breeding, at about this age" },
+            { "age": "80 to 90", "text": "The oldest females" }
+          ]
+        },
+        {
+          "name": "Male",
+          "stages": [
+            { "label": "Young", "from": 0, "to": 15, "kind": "g" },
+            { "label": "Adult", "from": 15, "to": 70, "kind": "c" }
+          ],
+          "average": 30,
+          "points": [
+            { "age": "11 to 15", "text": "The tall fin starts to grow" },
+            { "age": "60 to 70", "text": "The oldest males" }
+          ]
+        }
+      ]
+    },
+    "populations": [
+      { "count": 345, "num": "345", "name": "Northern Residents", "place": "British Columbia, 2023", "status": "Threatened in Canada" },
+      { "count": 76, "num": "76", "name": "Southern Residents", "place": "Washington and British Columbia, July 2026", "status": "Endangered in the US since 2005 and in Canada since 2003. Pods J, K and L" },
+      { "count": 37, "num": "37", "name": "Strait of Gibraltar orcas", "place": "Spain and Portugal, 2023", "status": "Critically Endangered on the IUCN Red List" },
+      { "count": 6, "maybe": 1, "num": "6 or 7", "name": "AT1 transients", "place": "Prince William Sound, Alaska", "status": "Depleted under US law since 2004. 22 before the 1989 Exxon Valdez oil spill, and no surviving calf since" },
+      { "count": 2, "num": "2", "name": "West Coast Community", "place": "Britain and Ireland, reported March 2026", "status": "Two old males, John Coe and Aquarius. No calf ever recorded" }
+    ],
+    "iberia": [
+      { "value": "673", "label": "or more encounters, May 2020 to February 2024" },
+      { "value": "15", "label": "orcas identified" },
+      { "value": "6", "label": "vessels sunk" },
+      { "value": "25", "label": "minutes, on average" }
+    ],
+    "distances": {
+      "max": 1000,
+      "rows": [
+        { "who": "Southern Residents, Canada", "tag": "Law", "value": 1000, "text": "1,094 yards (1,000 m)" },
+        { "who": "Southern Residents, Washington", "tag": "Law", "value": 914, "text": "1,000 yards (914 m)" },
+        { "who": "Other orcas, Canada", "tag": "Law", "value": 200, "text": "219 yards (200 m)" },
+        { "who": "Other orcas, Washington", "tag": "Law", "value": 183, "text": "200 yards (183 m)" },
+        { "who": "Any whale, Scotland", "tag": "Code", "value": 100, "text": "109 yards (100 m), or 219 to 437 yards (200 to 400 m) if feeding, travelling or with calves" }
+      ]
+    },
+    "threats": [
+      { "icon": "food", "name": "Too little food", "harm": "Residents die at higher rates in years when Chinook salmon are scarce.", "helps": "Restoring the rivers where salmon spawn, and closing some salmon fisheries where the whales feed." },
+      { "icon": "drop", "name": "Chemical pollution", "harm": "PCBs, long-banned industrial chemicals, build up in blubber and pass to calves in milk. In marine mammals they are linked to weakened immune systems and failed breeding.", "helps": "Destroying old PCB stocks under the Stockholm Convention." },
+      { "icon": "noise", "name": "Noise from boats", "harm": "Orcas call louder as engine noise rises, and they catch fewer salmon as nearby boats speed up.", "helps": "Slowing ships, and keeping boats at the legal distance." },
+      { "icon": "net", "name": "Oil and fishing gear", "harm": "One spill can cripple a small group, as the AT1 whales show. Lulu, a West Coast Community female, died tangled in the rope of a shellfish pot.", "helps": "Preventing spills, and plans for keeping whales away from spilled oil." }
+    ],
+    "pcb": {
+      "max": 950,
+      "rows": [
+        { "who": "Toxicity threshold for marine mammals", "value": 11, "text": "11 mg per kg of blubber fat" },
+        { "who": "Lulu, found dead on Tiree, Scotland, in 2016", "value": 950, "text": "More than 950 mg per kg, about 80 times the threshold" }
+      ]
+    }
+  }
+}
