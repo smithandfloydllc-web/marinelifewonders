@@ -6,6 +6,7 @@ title: "Ocean Pressure Calculator: Water Pressure at Any Depth"
 metaTitle: "Ocean Pressure Calculator: Water Pressure at Any Depth | Marine Life Wonders"
 description: "Enter any ocean depth in meters or feet and get the water pressure in atmospheres, psi and bar, the ocean zone it falls in, and what lives there. Uses NOAA's rule of thumb."
 permalink: /tools/ocean-pressure-calculator/
+modified: 2026-12-24
 ---
 {%- set marks = [
   [0, "The surface", "One atmosphere: the weight of the air above you."],
@@ -18,6 +19,9 @@ permalink: /tools/ocean-pressure-calculator/
   [6000, "Hadal zone begins", "The ocean trenches."],
   [10935, "Challenger Deep", "The deepest known point in the ocean."]
 ] -%}
+{#- Round depths in feet for the "Water pressure by depth" table. The figures use the calculator's own rule and rounding. -#}
+{%- set feetMarks = [33, 100, 500, 1000, 2000, 5000, 10000, 20000, 35876] -%}
+{%- set calcUrl = "/tools/ocean-pressure-calculator/" -%}
 <div class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Ocean pressure calculator</nav>
@@ -51,7 +55,29 @@ permalink: /tools/ocean-pressure-calculator/
 
   <div class="species-grid">
     <div class="species-main">
-      <h2>Pressure at key depths</h2>
+      <h2>Water pressure by depth</h2>
+      <div class="table-scroll">
+      <table class="facts facts--figures">
+        <thead><tr><th scope="col">Depth (ft)</th><th scope="col">Depth (m)</th><th scope="col"><abbr title="pounds per square inch">psi</abbr></th><th scope="col"><abbr title="atmospheres">atm</abbr></th><th scope="col">bar</th></tr></thead>
+        <tbody>
+          {% for ft in feetMarks %}{% set m = ft * 0.3048 %}{% set a = m | atm %}<tr><th scope="row">{{ ft | num }}</th><td>{{ m | num(0 if m >= 100 else 1) }}</td><td>{{ (a * 14.696) | num }}</td><td>{{ a | num(0 if a >= 100 else 1) }}</td><td>{{ (a * 1.01325) | num(0 if a >= 100 else 1) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Pressure is in pounds per square inch (psi), atmospheres (atm) and bar. Worked out with the same rule as the calculator: one atmosphere at the surface, plus one more for every 33 feet (10.06 meters) of seawater (<a href="https://oceanservice.noaa.gov/facts/pressure.html">NOAA Ocean Service, water pressure</a>). The figures include the air pressing on the surface. One atmosphere is 14.696 psi or 1.01325 bar (<a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9">NIST, Guide to the SI, pressure conversion factors</a>). The last row, 35,876 feet, is the <a href="/deep-sea/challenger-deep/">Challenger Deep</a>.</p>
+
+      {% set a1 = (1000 * 0.3048) | atm %}
+      <h2 id="pressure-at-1000-feet">What is the water pressure at 1,000 feet?</h2>
+      <p><strong>About {{ (a1 * 14.696) | num }} pounds per square inch (psi).</strong> At 1,000 feet (305 meters) the pressure is about {{ a1 | num(1) }} atmospheres, or {{ (a1 * 1.01325) | num(1) }} bar. That is roughly 31 times the pressure of the air at sea level.</p>
+      <p>Northern elephant seals dive this deep. They go down to about 1,000 to 2,500 feet (305 to 762 meters) for 20 to 30 minutes at a time (<a href="https://www.fisheries.noaa.gov/species/northern-elephant-seal">NOAA Fisheries, northern elephant seal</a>). For people it is close to the limit: the deepest scuba dive on record reached 332.35 meters (1,090 feet) in the Red Sea in 2014 (<a href="https://www.guinnessworldrecords.com/world-records/deepest-scuba-dive-(male)">Guinness World Records</a>). <a href="{{ calcUrl }}?depth=1000&amp;unit=ft#calc">Open the calculator at 1,000 feet</a>.</p>
+
+      {% set a2 = (2000 * 0.3048) | atm %}
+      <h2 id="pressure-at-2000-feet">What is the water pressure at 2,000 feet?</h2>
+      <p><strong>About {{ (a2 * 14.696) | num }} pounds per square inch (psi).</strong> At 2,000 feet (610 meters) the pressure is about {{ a2 | num(1) }} atmospheres, or {{ (a2 * 1.01325) | num(1) }} bar, close to twice the pressure at 1,000 feet.</p>
+      <p>Sperm whales hunt here. Their deep dives routinely reach 2,000 feet (610 meters) and can last 45 minutes (<a href="https://www.fisheries.noaa.gov/species/sperm-whale">NOAA Fisheries, sperm whale</a>; see our <a href="/marine-mammals/sperm-whale/">sperm whale profile</a>). It is dim down there. Significant sunlight rarely reaches past 200 meters (660 feet), a third of this depth (<a href="https://oceanservice.noaa.gov/facts/light_travel.html">NOAA Ocean Service, light in the ocean</a>). <a href="{{ calcUrl }}?depth=2000&amp;unit=ft#calc">Open the calculator at 2,000 feet</a>.</p>
+
+      <h2>Pressure at ocean landmarks</h2>
       <div class="table-scroll">
       <table class="facts">
         <thead><tr><th scope="col">Depth</th><th scope="col">What is there</th><th scope="col">Pressure</th></tr></thead>
@@ -65,6 +91,7 @@ permalink: /tools/ocean-pressure-calculator/
 
       <h2>How the calculator works</h2>
       <p>At the surface, the air above presses down with one atmosphere, about 14.7 pounds on every square inch. NOAA's rule of thumb is that each 33 feet (10.06 meters) of seawater adds one more atmosphere. So the calculator divides the depth by 10.06 meters and adds one for the air.</p>
+      <p>You can link straight to a depth. Add the depth and the unit to the page address, as in <a href="{{ calcUrl }}?depth=2000&amp;unit=ft#calc">?depth=2000&amp;unit=ft</a> for 2,000 feet or <a href="{{ calcUrl }}?depth=610&amp;unit=m#calc">?depth=610&amp;unit=m</a> for 610 meters. The address also updates as you type, so you can copy it to share a result.</p>
       <p>This is an estimate. Real pressure also depends on the water's temperature and saltiness and on latitude, so measured values differ slightly, especially at great depth.</p>
 
       <h2>Why pressure matters to ocean life</h2>
@@ -101,15 +128,44 @@ permalink: /tools/ocean-pressure-calculator/
     $("calc-zone").textContent = zone[1];
     $("calc-note").textContent = m > MAX ? "That is deeper than the Challenger Deep (10,935 m), the deepest known point in the ocean. " : zone[2];
   }
-  input.addEventListener("input", update);
+  // The field accepts depths down to 11,000 m, whichever unit is showing.
+  function limit() { input.max = unit() === "ft" ? Math.round(11000 / 0.3048) : 11000; }
+  // A link can open the calculator at a set depth: ?depth=2000&unit=ft (unit is m or ft; m if left out).
+  // The canonical link in the page head always points to the plain address.
+  function fromQuery(query) {
+    var q = new URLSearchParams(query), raw = q.get("depth"), d = raw === null || raw.trim() === "" ? NaN : Number(raw);
+    if (!isFinite(d) || d < 0) return false;
+    document.querySelector('input[name="cunit"][value="' + (q.get("unit") === "ft" ? "ft" : "m") + '"]').checked = true;
+    input.value = d;
+    limit(); update();
+    return true;
+  }
+  // Keep the address in step with the calculator, so it can be copied and shared.
+  function share() {
+    var v = parseFloat(input.value);
+    if (!window.history || !history.replaceState || !isFinite(v) || v < 0) return;
+    history.replaceState(null, "", location.pathname + "?depth=" + v + "&unit=" + unit());
+  }
+  input.addEventListener("input", function () { update(); share(); });
   document.querySelectorAll('input[name="cunit"]').forEach(function (r) {
     r.addEventListener("change", function () {
       var v = parseFloat(input.value);
       if (isFinite(v)) input.value = Math.round(r.value === "ft" ? v / 0.3048 : v * 0.3048);
-      update();
+      limit(); update(); share();
     });
   });
   $("calc-form").addEventListener("submit", function (e) { e.preventDefault(); });
-  update();
+  // Links on this page to a set depth update the calculator in place.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="depth="]');
+    if (!a || a.pathname !== location.pathname || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    if (!fromQuery(a.search)) return;
+    e.preventDefault();
+    share();
+    calc.scrollIntoView({ block: "start" });
+    input.focus({ preventScroll: true });
+  });
+  limit();
+  if (!fromQuery(location.search)) update();
 })();
 </script>

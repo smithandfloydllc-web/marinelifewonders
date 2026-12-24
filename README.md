@@ -20,7 +20,7 @@ redirects www, http:// and deepseaguide.com).
 - `updated` is the date of the last real content review. It drives the "Last reviewed" lines and the citations. Change it only after a real review.
 - `modified` is the date pages last changed. It is the `lastmod` of every page in `sitemap.xml`. Update it only when pages really change, not on every deploy.
 
-A page can set its own `modified: YYYY-MM-DD` in its front matter. The sitemap then uses that date for the page in place of the site-wide one.
+A page can set its own `modified: YYYY-MM-DD` in its front matter. The sitemap then uses that date for the page in place of the site-wide one. An animal profile sets it with a `"modified"` field on its entry in `src/_data/species.json`.
 
 ## "What could I see?" prototype
 
