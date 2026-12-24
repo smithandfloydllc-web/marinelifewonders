@@ -894,8 +894,9 @@ a.term:hover { color: var(--sea); }
 
 /* 7. Populations, one dot for each animal */
 .oc-key { font-size: .95rem; color: var(--muted); margin: 0 0 .8rem; }
+.oc-key .maybe { margin-left: .6rem; }
 .oc-key i, .oc-dots i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--sea); }
-.oc-dots .maybe { background: none; border: 1.5px solid var(--sea); box-sizing: border-box; }
+.oc-dots .maybe, .oc-key .maybe { background: none; border: 1.5px solid var(--sea); box-sizing: border-box; }
 .oc-pops { margin-bottom: 1rem; }
 .oc-pops > li { border-top: 1px solid var(--line); padding: 1.1rem 0; }
 .oc-pop-head { display: flex; gap: 1rem; align-items: center; }

@@ -33,7 +33,7 @@ A link can set the coast and the month: `/tools/what-could-i-see/?coast=salish-s
 | Monthly totals from iNaturalist (do not edit by hand) | `src/_data/seen.json`, written by `node scripts/fetch-seen.mjs` |
 | Coasts and their map boxes | the `coasts` list in `scripts/fetch-seen.mjs` |
 | Our notes on each animal and coast, with sources | `src/_data/seenGuide.json` |
-| Sound clips (NOAA Fisheries, Northeast Fisheries Science Center, plus one National Park Service clip on the orca page, trimmed to its first 56 seconds; the page says so) | `src/audio/` |
+| Sound clips (NOAA Fisheries, Northeast Fisheries Science Center, plus one National Park Service clip on the orca page, trimmed to its first 56 seconds with a one-second fade-out; the page says so) | `src/audio/` |
 
 The script counts research-grade observations licensed CC0 or CC BY and follows iNaturalist's API recommended practices: about one request a second, 78 requests a run. Visitors' browsers never call iNaturalist. A new animal that reaches five records on a coast needs an entry in `seenGuide.json`, or the build stops and says which one.
 
