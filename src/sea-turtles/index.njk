@@ -34,7 +34,7 @@ permalink: /sea-turtles/
       <h2>Sea turtle profiles</h2>
       <ul class="photo-cards">
         {% for a in [] | animalList(turtles) %}
-        <li><a href="{{ a.url }}">{% if photos[a.slug] %}{{ pic(a.slug, photos[a.slug], "(min-width: 760px) 380px, 100vw", false, true) }}{% else %}<span class="photo-none">{% include "emblem.njk" %}</span>{% endif %}<span class="inh-name">{{ a.name }}</span><em class="inh-sci">{{ a.sci }}</em><span class="inh-status">{% if a.slug == "leatherback-sea-turtle" %}up to {% endif %}{{ a.maxFt }} ft {% if a.slug == "flatback-sea-turtle" %}shell{% else %}long{% endif %}{% if a.statusLabel %} · {{ a.statusLabel }}{% endif %}</span></a></li>
+        <li><a href="{{ a.url }}">{% if photos[a.slug] %}{{ pic(a.slug, photos[a.slug], "(min-width: 760px) 380px, 100vw", false, true) }}{% else %}<span class="photo-none">{% include "emblem.njk" %}</span>{% endif %}<span class="inh-name">{{ a.name }}</span><em class="inh-sci">{{ a.sci }}</em><span class="inh-status">{{ a.maxFt }} ft {% if a.ftNote %}nose to tail{% elif a.slug == "flatback-sea-turtle" %}shell{% else %}long{% endif %}{% if a.statusLabel %} · {{ a.statusLabel }}{% endif %}</span></a></li>
         {% endfor %}
       </ul>
 

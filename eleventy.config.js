@@ -174,6 +174,8 @@ export default function (eleventyConfig) {
     return {
       slug: s.slug, name: s.name, sci: s.sci, group: s.group, url, type, facts: s.facts,
       maxFt: maxFeet(s.facts),
+      // Set where the length is not a maximum, or is measured another way: "typical adult, nose to tail".
+      ftNote: s.lengthNote || '',
       status: iucn ? iucn.split(' (')[0] : 'Not assessed here',
       statusLabel: statusLabel(s.facts),
     };

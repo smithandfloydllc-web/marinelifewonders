@@ -291,31 +291,31 @@
     "heaviest": {
       "max": 914,
       "rows": [
-        { "who": "Leatherback", "tag": "Heaviest ever weighed", "value": 914, "text": "2,016 lb (914 kg)" },
-        { "who": "Leatherback", "tag": "Average weighed", "value": 390, "text": "860 lb (390 kg)" },
-        { "who": "Galápagos giant tortoise", "tag": "Largest tortoise. Heaviest in one measured group", "value": 327, "text": "721 lb (327 kg)" },
-        { "who": "Aldabra giant tortoise", "tag": "A large male", "value": 250, "text": "550 lb (250 kg)" },
-        { "who": "Green turtle", "tag": "Largest hard-shelled sea turtle", "value": 181, "text": "400 lb (181 kg)" },
-        { "who": "Loggerhead", "tag": "Sea turtle", "value": 159, "text": "350 lb (159 kg)" },
-        { "who": "Alligator snapping turtle", "tag": "Freshwater. A large male", "value": 113, "text": "249 lb (113 kg)" },
-        { "who": "Yangtze giant softshell", "tag": "Freshwater. One weighed in 2020", "value": 86, "text": "190 lb (86 kg)" }
+        { "who": "Leatherback", "sub": "Heaviest ever weighed", "value": 914, "text": "2,016 lb (914 kg)" },
+        { "who": "Leatherback", "sub": "Average of weighed adults", "value": 390, "text": "860 lb (390 kg)" },
+        { "who": "Galápagos giant tortoise", "sub": "Tortoise. Heaviest in one measured group", "value": 327, "text": "721 lb (327 kg)" },
+        { "who": "Aldabra giant tortoise", "sub": "Tortoise. A large male", "value": 250, "text": "550 lb (250 kg)" },
+        { "who": "Green turtle", "sub": "Sea turtle. Top of the adult range", "value": 181, "text": "400 lb (181 kg)" },
+        { "who": "Loggerhead", "sub": "Sea turtle. Top of the adult range", "value": 159, "text": "350 lb (159 kg)" },
+        { "who": "Alligator snapping turtle", "sub": "Freshwater. A large male", "value": 113, "text": "249 lb (113 kg)" },
+        { "who": "Yangtze giant softshell", "sub": "Freshwater. One weighed in 2020", "value": 86, "text": "190 lb (86 kg)" }
       ]
     },
     "everShell": {
       "max": 2.4,
       "rows": [
-        { "who": "Stupendemys", "tag": "Extinct river turtle", "value": 2.4, "text": "7 ft 10 in (2.40 m)" },
-        { "who": "Leatherback", "tag": "Longest shell reported", "value": 2.13, "text": "7 ft (2.13 m)" },
-        { "who": "Archelon", "tag": "Extinct sea turtle, largest skeleton", "value": 1.98, "text": "6 ft 6 in (1.98 m)" },
-        { "who": "Leatherback", "tag": "Typical nesting female", "value": 1.55, "text": "5 ft 1 in (1.55 m)" }
+        { "who": "Stupendemys", "sub": "Extinct river turtle", "value": 2.4, "text": "7 ft 10 in (2.40 m)" },
+        { "who": "Leatherback", "sub": "Longest shell reported", "value": 2.13, "text": "7 ft (2.13 m)" },
+        { "who": "Archelon", "sub": "Extinct sea turtle, largest skeleton", "value": 1.98, "text": "6 ft 6 in (1.98 m)" },
+        { "who": "Leatherback", "sub": "Typical nesting female", "value": 1.55, "text": "5 ft 1 in (1.55 m)" }
       ]
     },
     "everWeight": {
       "max": 1145,
       "rows": [
-        { "who": "Stupendemys", "tag": "Estimated from its shell", "value": 1145, "text": "2,524 lb (1,145 kg)" },
-        { "who": "Leatherback", "tag": "The Harlech turtle, weighed", "value": 914, "text": "2,016 lb (914 kg)" },
-        { "who": "Archelon", "tag": "Estimated from its shell", "value": 652, "text": "1,437 lb (652 kg)" }
+        { "who": "Stupendemys", "sub": "Estimated from its shell", "value": 1145, "text": "2,524 lb (1,145 kg)" },
+        { "who": "Leatherback", "sub": "The Harlech turtle, weighed", "value": 914, "text": "2,016 lb (914 kg)" },
+        { "who": "Archelon", "sub": "Estimated from its shell", "value": 652, "text": "1,437 lb (652 kg)" }
       ]
     },
     "nesting": [

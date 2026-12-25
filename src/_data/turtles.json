@@ -206,6 +206,7 @@
  {
   "slug": "leatherback-sea-turtle",
   "custom": true,
+  "lengthNote": "typical adult, nose to tail",
   "modified": "2026-12-24",
   "reviewed": "2026-12-24",
   "name": "Leatherback sea turtle",
@@ -231,11 +232,15 @@
    ],
    [
     "Length",
-    "Typical adult about 6.5 feet (2 m) from nose to tail; shell about 5 feet (1.5 m). Record: 9.5 feet (2.9 m)"
+    "Typical adult about 6.5 feet (2 m) from nose to tail; shell about 5 feet (1.5 m)"
    ],
    [
     "Weight",
-    "Typical adult 750 to 1,000 pounds (340 to 454 kg). Record: 2,016 pounds (914 kg), Wales, 1988"
+    "Typical adult 750 to 1,000 pounds (340 to 454 kg)"
+   ],
+   [
+    "Largest on record",
+    "9 ft 6 in (2.9 m) from nose to tail and 2,016 pounds (914 kg), Wales, 1988"
    ],
    [
     "Hatchling",
@@ -591,6 +596,7 @@
  },
  {
   "slug": "flatback-sea-turtle",
+  "modified": "2026-12-24",
   "name": "Flatback sea turtle",
   "sci": "Natator depressus",
   "wiki": "https://en.wikipedia.org/wiki/Flatback_sea_turtle",
@@ -621,7 +627,7 @@
    ],
    [
     "Length",
-    "Shell about 3 feet (0.9 m)"
+    "Shell about 3 feet (0.9 m); the largest reach 1 m (39 in)"
    ],
    [
     "Eggs per nest",

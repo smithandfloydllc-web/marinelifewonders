@@ -135,7 +135,7 @@
 {#- 9. Bars to one scale. d: { max, rows: [{ who, tag?, value, text }] } -#}
 {% macro bars(d) %}
 <ul class="oc-dist">
-  {% for r in d.rows %}<li><span class="oc-lab">{{ r.who }}{% if r.tag %}<small>{{ r.tag }}</small>{% endif %}</span><span class="oc-bar" aria-hidden="true"><i style="width:{{ (r.value / d.max * 100) | round(1) }}%"></i></span><b>{{ r.text }}</b></li>
+  {% for r in d.rows %}<li><span class="oc-lab">{{ r.who }}{% if r.tag %}<small>{{ r.tag }}</small>{% endif %}{% if r.sub %}<span class="oc-sub">{{ r.sub }}</span>{% endif %}</span><span class="oc-bar" aria-hidden="true"><i style="width:{{ (r.value / d.max * 100) | round(1) }}%"></i></span><b>{{ r.text }}</b></li>
   {% endfor %}
 </ul>
 {% endmacro %}

@@ -11,6 +11,7 @@ eleventyComputed:
   title: "{{ g.title | safe }}"
   metaTitle: "{{ g.title | safe }} | Marine Life Wonders"
   description: "{{ g.description | safe }}"
+  modified: "{{ g.modified }}"
 ---
 {% set b = books | bookBySlug("marine-conservation") %}
 <article class="wrap">
@@ -33,6 +34,7 @@ eleventyComputed:
         </table>
       </div>
       <p class="source-note">These are United States numbers, checked against the agencies' own pages on December 21, 2026.{% if g.callNote %} {{ g.callNote }}{% endif %} If a person is in danger, call 911.</p>
+      {% if g.elsewhere %}<p>{{ g.elsewhere | safe }}</p>{% endif %}
 
       <h2>{{ g.doH or "What to do" }}</h2>
       <ol class="steps">

@@ -1,5 +1,6 @@
 ---
 layout: base.njk
+modified: 2026-12-24
 kind: page
 pageType: WebApplication
 title: "Compare Two Marine Animals Side by Side"
@@ -81,7 +82,8 @@ permalink: /tools/compare-animals/
     else if (x.maxFt && y.maxFt && x.maxFt !== y.maxFt) {
       var big = x.maxFt > y.maxFt ? x : y, small = big === x ? y : x, ratio = big.maxFt / small.maxFt;
       var lc = function (n) { return /^Kemp/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); };
-      s.textContent = "At maximum length, the " + lc(big.name) + " (" + big.maxFt + " ft) is about " + (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + " times as long as the " + lc(small.name) + " (" + small.maxFt + " ft).";
+      var len = function (o) { return o.maxFt + " ft" + (o.ftNote ? ", " + o.ftNote : ""); };
+      s.textContent = (big.ftNote || small.ftNote ? "By length, the " : "At maximum length, the ") + lc(big.name) + " (" + len(big) + ") is about " + (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + " times as long as the " + lc(small.name) + " (" + len(small) + ").";
     } else s.textContent = "";
     history.replaceState(null, "", "?a=" + x.slug + "&b=" + y.slug);
   }
