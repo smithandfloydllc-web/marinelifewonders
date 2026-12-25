@@ -71,7 +71,7 @@ permalink: /marine-life-a-z/
   </form>
   <div class="table-scroll">
   <table class="facts finder" id="finder-table">
-    <thead><tr><th scope="col">Animal</th><th scope="col">Type</th><th scope="col">Max length</th><th scope="col">IUCN status</th></tr></thead>
+    <thead><tr><th scope="col">Animal</th><th scope="col">Type</th><th scope="col">Length</th><th scope="col">IUCN status</th></tr></thead>
     <tbody>
       {% for s in animals %}<tr data-name="{{ (s.name + ' ' + s.sci) | lower }}" data-type="{{ s.type }}" data-status="{{ s.status }}" data-ft="{{ s.maxFt }}"><th scope="row"><span class="finder-animal">{% if photos[s.slug] %}{{ thumb(s.slug, photos[s.slug]) }}{% else %}<span class="thumb"></span>{% endif %}<span><a href="{{ s.url }}">{{ s.name }}</a><br><em>{{ s.sci }}</em></span></span></th><td>{{ s.type }}<br><span class="finder-group">{{ s.group }}</span></td><td>{{ s.maxFt }} ft<br><span class="finder-group">{{ (s.maxFt * 0.3048) | num(1) }} m{% if s.ftNote %}<br>{{ s.ftNote }}{% endif %}</span></td><td>{{ s.status }}</td></tr>
       {% endfor %}

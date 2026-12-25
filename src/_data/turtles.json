@@ -280,6 +280,7 @@
  },
  {
   "slug": "hawksbill-sea-turtle",
+  "modified": "2026-12-24",
   "name": "Hawksbill sea turtle",
   "sci": "Eretmochelys imbricata",
   "wiki": "https://en.wikipedia.org/wiki/Hawksbill_sea_turtle",
@@ -304,6 +305,10 @@
    [
     "Length",
     "2 to 3.5 feet (about 0.6 to 1.1 m)"
+   ],
+   [
+    "Shell length",
+    "2 to 3 feet (about 0.6 to 0.9 m)"
    ],
    [
     "Weight",
@@ -338,7 +343,7 @@
    {
     "h": "The beak and the shell",
     "p": [
-     "Hawksbills have a tapered head and a narrow, pointed beak shaped like a hawk's, with a V-shaped lower jaw. Their shell is mottled amber, orange, red, yellow, black and brown, with overlapping scutes and a serrated back edge. That shell is the reason for much of their decline."
+     "Hawksbills have a tapered head and a narrow, pointed beak shaped like a hawk's, with a V-shaped lower jaw. Their shell is mottled amber, orange, red, yellow, black and brown, with overlapping scutes and a serrated back edge. NOAA Fisheries gives the shell as 2 to 3 feet (0.6 to 0.9 m) long. That shell is the reason for much of their decline."
     ]
    },
    {
@@ -363,7 +368,7 @@
   "faq": [
    [
     "How big do hawksbill sea turtles get?",
-    "Adults are 2 to 3.5 feet long and weigh 100 to 150 pounds, according to NOAA Fisheries."
+    "Adults are 2 to 3.5 feet long and weigh 100 to 150 pounds, according to NOAA Fisheries. It gives the shell as 2 to 3 feet long."
    ],
    [
     "What do hawksbill sea turtles eat?",
