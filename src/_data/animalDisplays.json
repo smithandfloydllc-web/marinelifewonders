@@ -265,5 +265,102 @@
       { "key": "fin", "name": "Fin whale", "tell": "Dark gray, white right lower lip", "blow": "A tall cone, 15 to 20 ft (4.6 to 6.1 m).", "back": "The fin, up to 24 in (61 cm), shows soon after the blow.", "tail": "Does not show its tail." },
       { "key": "humpback", "name": "Humpback whale", "tell": "Black, with a hump under the fin", "blow": "Low and bushy, 8 to 10 ft (2.4 to 3.1 m), wide for its height.", "back": "A small fin on a hump, clearest as the back arches to dive.", "tail": "Throws its flukes high. They can be 18 ft (5.5 m) across." }
     ]
+  },
+  "leatherback-sea-turtle": {
+    "glance": {
+      "title": "Leatherbacks at a glance",
+      "items": [
+        { "label": "Typical adult", "value": "6½", "unit": "ft", "note": "2 meters, nose to tail" },
+        { "label": "Average weight", "value": "860", "unit": "lb", "note": "390 kilograms" },
+        { "label": "Heaviest weighed", "value": "2,016", "unit": "lb", "note": "914 kg, Wales, 1988" },
+        { "label": "Deepest dive", "value": "4,199", "unit": "ft", "note": "1,280 meters" }
+      ]
+    },
+    "you": { "totalM": 2, "totalFt": "6 ft 7 in", "recordM": 2.9, "recordFt": "9 ft 6 in", "cm": 170, "feet": 5, "inches": 7 },
+    "sizes": [
+      { "who": "Hatchling", "length": "2.2 to 2.6 in (55 to 65 mm)", "kind": "Shell", "weight": "1.4 to 1.8 oz (40 to 50 g)" },
+      { "who": "Typical adult", "length": "About 6 ft 7 in (2 m)", "kind": "Whole animal, nose to tail", "weight": "750 to 1,000 lb (340 to 454 kg)" },
+      { "who": "Nesting females", "note": "Atlantic and Indian oceans", "length": "About 4 ft 11 in to 5 ft 3 in (150 to 160 cm)", "kind": "Shell, over the curve", "weight": "550 to 1,100 lb (250 to 500 kg)" },
+      { "who": "Nesting females", "note": "Eastern Pacific", "length": "About 4 ft 7 in to 4 ft 11 in (140 to 150 cm)", "kind": "Shell, over the curve", "weight": "No separate figure found" },
+      { "who": "182 nesting females weighed", "note": "French Guiana", "length": "Not given here", "kind": "", "weight": "Average 859 lb (390 kg). Lightest 608 lb (276 kg), heaviest 1,251 lb (567 kg)" },
+      { "who": "23 turtles weighed at sea", "note": "Nova Scotia, Canada", "length": "Average 4 ft 10 in (148 cm)", "kind": "Shell, over the curve", "weight": "Average 866 lb (393 kg). Lightest 423 lb (192 kg), heaviest 1,411 lb (640 kg)" },
+      { "who": "Heaviest females", "note": "South Africa and Nova Scotia", "length": "Not given here", "kind": "", "weight": "1,424 lb (646 kg) and 1,411 lb (640 kg)" },
+      { "who": "The Harlech turtle, a male", "note": "Wales, 1988. The heaviest and longest on record", "length": "9 ft 6 in (2.9 m). Shell 5 ft 3 in (159 cm)", "kind": "Whole animal and shell, both over the curve", "weight": "2,016 lb (914 kg)" },
+      { "who": "Longest shell reported", "note": "A dead male on a beach at Karachi, Pakistan, 1988", "length": "7 ft (2.13 m)", "kind": "Shell", "weight": "Not weighed" }
+    ],
+    "heaviest": {
+      "max": 914,
+      "rows": [
+        { "who": "Leatherback", "tag": "Heaviest ever weighed", "value": 914, "text": "2,016 lb (914 kg)" },
+        { "who": "Leatherback", "tag": "Average weighed", "value": 390, "text": "860 lb (390 kg)" },
+        { "who": "Galápagos giant tortoise", "tag": "Largest tortoise. Heaviest in one measured group", "value": 327, "text": "721 lb (327 kg)" },
+        { "who": "Aldabra giant tortoise", "tag": "A large male", "value": 250, "text": "550 lb (250 kg)" },
+        { "who": "Green turtle", "tag": "Largest hard-shelled sea turtle", "value": 181, "text": "400 lb (181 kg)" },
+        { "who": "Loggerhead", "tag": "Sea turtle", "value": 159, "text": "350 lb (159 kg)" },
+        { "who": "Alligator snapping turtle", "tag": "Freshwater. A large male", "value": 113, "text": "249 lb (113 kg)" },
+        { "who": "Yangtze giant softshell", "tag": "Freshwater. One weighed in 2020", "value": 86, "text": "190 lb (86 kg)" }
+      ]
+    },
+    "everShell": {
+      "max": 2.4,
+      "rows": [
+        { "who": "Stupendemys", "tag": "Extinct river turtle", "value": 2.4, "text": "7 ft 10 in (2.40 m)" },
+        { "who": "Leatherback", "tag": "Longest shell reported", "value": 2.13, "text": "7 ft (2.13 m)" },
+        { "who": "Archelon", "tag": "Extinct sea turtle, largest skeleton", "value": 1.98, "text": "6 ft 6 in (1.98 m)" },
+        { "who": "Leatherback", "tag": "Typical nesting female", "value": 1.55, "text": "5 ft 1 in (1.55 m)" }
+      ]
+    },
+    "everWeight": {
+      "max": 1145,
+      "rows": [
+        { "who": "Stupendemys", "tag": "Estimated from its shell", "value": 1145, "text": "2,524 lb (1,145 kg)" },
+        { "who": "Leatherback", "tag": "The Harlech turtle, weighed", "value": 914, "text": "2,016 lb (914 kg)" },
+        { "who": "Archelon", "tag": "Estimated from its shell", "value": 652, "text": "1,437 lb (652 kg)" }
+      ]
+    },
+    "nesting": [
+      { "place": "Florida, Atlantic coast", "country": "United States", "on": "001111100000", "months": "March to July", "note": "Most nests are in Martin, Palm Beach and St. Lucie counties. Florida's permitted turtle walks are for loggerheads, not leatherbacks." },
+      { "place": "Sandy Point, St. Croix", "country": "US Virgin Islands", "on": "000111110000", "months": "About mid-April to August", "note": "The wildlife refuge closes its beach to visitors in these months to protect the nests." },
+      { "place": "Matura, Fishing Pond and Grande Riviere", "country": "Trinidad", "on": "001111110000", "months": "1 March to 31 August", "note": "In the season nobody may enter these beaches without a government permit." },
+      { "place": "Playa Grande, Las Baulas National Marine Park", "country": "Costa Rica, Pacific coast", "on": "110000000111", "months": "October to February", "note": "Guided watching runs from 20 October to 15 February." },
+      { "place": "Gabon", "country": "Central Africa, Atlantic coast", "on": "111000001111", "months": "September to March", "note": "The season given by a satellite tracking study." },
+      { "place": "iSimangaliso Wetland Park", "country": "South Africa", "on": "111000000111", "months": "Mid-October to mid-March", "note": "The season of the park's nightly beach patrols." },
+      { "place": "Bird's Head Peninsula, Papua", "country": "Indonesia", "on": "111222222111", "months": "All year, most from April to September", "note": "About 72% of nests are laid from April to September. Remote research beaches, with no public watching program that we could find." }
+    ],
+    "feeding": [
+      { "place": "Nova Scotia and Atlantic Canada", "country": "Canada", "on": "000001111100", "months": "June to October", "note": "Leatherbacks come here to feed on jellyfish." },
+      { "place": "Off California", "country": "United States", "on": "000000011110", "months": "Mid-August to mid-November", "note": "A large area of sea is closed to drift gillnets in these months to protect feeding leatherbacks." }
+    ],
+    "britain": [
+      { "place": "All records", "on": "111112222211", "months": "Every month, most from June to October", "note": "August has the tallest bar in the paper's chart, then July and September." },
+      { "place": "Seen alive", "on": "000011111110", "months": "May to November only", "note": "No living leatherback was recorded from December to April." },
+      { "place": "Found dead", "on": "111111112211", "months": "Every month, most in September and October", "note": "Dead turtles can drift for a long time before they wash ashore." }
+    ],
+    "depth": {
+      "title": "How deep does a leatherback dive?",
+      "maxFt": 4199,
+      "marks": [
+        { "ft": 0, "label": "Surface" },
+        { "ft": 984, "label": "984 ft (300 m)", "text": "99.6% of 26,146 recorded dives were shallower than this" },
+        { "ft": 4199, "label": "4,199 ft (1,280 m)", "text": "Deepest dive in a scientific paper", "hit": true }
+      ],
+      "note": "From satellite tags. The longest dive on record, 86.5 minutes, went to 3,891 feet (1,186 m). NOAA rounds the deepest dive to nearly 4,000 feet."
+    },
+    "regions": [
+      { "name": "Northwest Atlantic", "note": "Florida, the Caribbean, the Guianas", "females": "20,659", "iucn": "Endangered (2019)" },
+      { "name": "Southeast Atlantic", "note": "Gabon", "females": "9,198", "iucn": "Data Deficient (2013)" },
+      { "name": "West Pacific", "note": "Papua, Indonesia", "females": "1,277", "iucn": "Critically Endangered (2013)" },
+      { "name": "East Pacific", "note": "Mexico, Costa Rica", "females": "755", "iucn": "Critically Endangered (2013)" },
+      { "name": "Southwest Indian Ocean", "note": "South Africa, Mozambique", "females": "149", "iucn": "Critically Endangered (2013)" },
+      { "name": "Northeast Indian Ocean", "note": "Malaysia's nesting is gone", "females": "109", "iucn": "Data Deficient (2013)" },
+      { "name": "Southwest Atlantic", "note": "Brazil", "females": "27", "iucn": "Critically Endangered (2013)" }
+    ],
+    "threats": [
+      { "icon": "net", "name": "Fishing gear", "harm": "Leatherbacks are caught by accident in gillnets, trawls and longlines, and in the ropes of pots and traps. Gillnets off Trinidad alone kill an estimated 1,000 adults a year.", "helps": "Since 2003, US shrimp trawls must carry escape hatches big enough for a leatherback. In Hawaii's swordfish longline fishery, new hooks and bait cut the rate of leatherback catches by 84%." },
+      { "icon": "harpoon", "name": "Eggs and turtles taken", "harm": "In Malaysia nearly every egg was taken for decades, and nests fell from 10,155 in 1956 to 37 in 1995. Some communities still hunt leatherbacks.", "helps": "Guarded beaches, and work with the communities that hunt. One program in Indonesia's Kei Islands cut the traditional catch by 86%." },
+      { "icon": "beach", "name": "Beaches and hotter sand", "harm": "Lights on a beach turn nesting females away and lead hatchlings the wrong way. Dogs and wild pigs dig up nests. Warmer sand gives more female hatchlings, and above about 32°C (90°F) eggs may die.", "helps": "Dark beaches and protected nests. On the main beach in Papua, the share of nests raided by pigs fell from 29% to 5%." },
+      { "icon": "drop", "name": "Plastic", "harm": "A floating bag can pass for a jellyfish. Plastic was reported in 34% of 408 leatherback autopsies from 1885 to 2007, and it can block the gut.", "helps": "Keeping bags and balloons out of the sea." },
+      { "icon": "ship", "name": "Boats", "harm": "About 190 leatherbacks were killed by vessel strikes in US Atlantic and Gulf waters from 2008 to 2017, a count the agencies call too low.", "helps": "Slower boats and a sharp lookout where turtles feed at the surface." }
+    ]
   }
 }

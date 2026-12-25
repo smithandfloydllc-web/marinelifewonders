@@ -150,3 +150,17 @@
   {% endfor %}
 </ul>
 {% endmacro %}
+
+{#- 11. Months by place. rows: [{ place, on, months, note? }]. on is twelve characters, January to December:
+    0 for no, 1 for in season, 2 for the peak. months says the same in words, so the strip only repeats it:
+    a season cell is filled, and a peak cell is darker and underlined. -#}
+{% macro monthRows(rows, heads) %}
+{%- set letters = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"] -%}
+<table class="oc-months">
+  <thead><tr><th scope="col">{{ heads[0] or "Where" }}</th><th scope="col">{{ heads[1] or "Months" }}</th><th scope="col">{{ heads[2] or "Notes" }}</th></tr></thead>
+  <tbody>
+    {% for r in rows %}<tr><th scope="row">{{ r.place }}{% if r.country %}<small>{{ r.country }}</small>{% endif %}</th><td><span class="oc-strip" aria-hidden="true">{% for ch in r.on %}<i class="m{{ ch }}">{{ letters[loop.index0] }}</i>{% endfor %}</span><span class="oc-when">{{ r.months }}</span></td><td>{{ r.note | safe }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}

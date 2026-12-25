@@ -6,11 +6,12 @@ base: /sea-turtles/
 title: "Types of Sea Turtles: All 7 Species, Size, Diet and Status"
 metaTitle: "Types of Sea Turtles: All 7 Species Compared | Marine Life Wonders"
 description: "There are seven species of sea turtles: green, loggerhead, leatherback, hawksbill, Kemp's ridley, olive ridley and flatback. Size, diet and conservation status for each, with sources."
+modified: 2026-12-24
 aboutName: "Sea turtle"
 aboutWiki: "https://en.wikipedia.org/wiki/Sea_turtle"
 faq:
   - ["How many types of sea turtles are there?", "Seven: the green, loggerhead, leatherback, hawksbill, Kemp's ridley, olive ridley and flatback sea turtles. Six of them are found in US waters; the flatback breeds only in Australia and feeds as far as Indonesia and Papua New Guinea."]
-  - ["What is the largest sea turtle?", "The leatherback, at 5 to 6 feet long and 750 to 1,000 pounds. It is the largest turtle of any kind."]
+  - ["What is the largest sea turtle?", "The leatherback. A typical adult is about 6 and a half feet (2 m) from nose to tail and weighs 750 to 1,000 pounds (340 to 454 kg). It is the largest turtle of any kind."]
   - ["What is the smallest sea turtle?", "Kemp's ridley, at about 2 feet long and 70 to 100 pounds."]
   - ["Are all sea turtles endangered?", "No longer all of them. On the IUCN Red List, the hawksbill and Kemp's ridley are Critically Endangered, the leatherback, loggerhead and olive ridley are Vulnerable, the flatback is Data Deficient, and the green turtle moved to Least Concern in 2025. Several of these assessments are old and marked as needing an update. All six species found in the US are protected under the Endangered Species Act."]
 permalink: /sea-turtles/
@@ -33,7 +34,7 @@ permalink: /sea-turtles/
       <h2>Sea turtle profiles</h2>
       <ul class="photo-cards">
         {% for a in [] | animalList(turtles) %}
-        <li><a href="{{ a.url }}">{% if photos[a.slug] %}{{ pic(a.slug, photos[a.slug], "(min-width: 760px) 380px, 100vw", false, true) }}{% else %}<span class="photo-none">{% include "emblem.njk" %}</span>{% endif %}<span class="inh-name">{{ a.name }}</span><em class="inh-sci">{{ a.sci }}</em><span class="inh-status">{{ a.maxFt }} ft {% if a.slug == "flatback-sea-turtle" %}shell{% else %}long{% endif %}{% if a.statusLabel %} · {{ a.statusLabel }}{% endif %}</span></a></li>
+        <li><a href="{{ a.url }}">{% if photos[a.slug] %}{{ pic(a.slug, photos[a.slug], "(min-width: 760px) 380px, 100vw", false, true) }}{% else %}<span class="photo-none">{% include "emblem.njk" %}</span>{% endif %}<span class="inh-name">{{ a.name }}</span><em class="inh-sci">{{ a.sci }}</em><span class="inh-status">{% if a.slug == "leatherback-sea-turtle" %}up to {% endif %}{{ a.maxFt }} ft {% if a.slug == "flatback-sea-turtle" %}shell{% else %}long{% endif %}{% if a.statusLabel %} · {{ a.statusLabel }}{% endif %}</span></a></li>
         {% endfor %}
       </ul>
 
@@ -42,7 +43,7 @@ permalink: /sea-turtles/
       <table class="facts">
         <thead><tr><th scope="col">Species</th><th scope="col">Adult size</th><th scope="col">Main food</th><th scope="col">IUCN status</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a href="/sea-turtles/leatherback-sea-turtle/">Leatherback</a><br><em>Dermochelys coriacea</em></th><td>5–6 ft; 750–1,000 lb</td><td>Jellyfish, salps</td><td><a href="https://www.iucnredlist.org/species/6494/43526147">Vulnerable</a> (2013)</td></tr>
+          <tr><th scope="row"><a href="/sea-turtles/leatherback-sea-turtle/">Leatherback</a><br><em>Dermochelys coriacea</em></th><td>About 6.5 ft nose to tail (shell 5–6 ft); 750–1,000 lb</td><td>Jellyfish, salps</td><td><a href="https://www.iucnredlist.org/species/6494/43526147">Vulnerable</a> (2013)</td></tr>
           <tr><th scope="row"><a href="/sea-turtles/green-sea-turtle/">Green</a><br><em>Chelonia mydas</em></th><td>3–4 ft; 250–400 lb</td><td>Algae, seagrasses</td><td><a href="https://iucn.org/press-release/202510/arctic-seals-threatened-climate-change-birds-decline-globally-iucn-red-list">Least Concern</a> (2025)</td></tr>
           <tr><th scope="row"><a href="/sea-turtles/loggerhead-sea-turtle/">Loggerhead</a><br><em>Caretta caretta</em></th><td>2.5–3.5 ft; 200–350 lb</td><td>Whelks, conch, crabs</td><td><a href="https://www.iucnredlist.org/species/3897/119333622">Vulnerable</a> (2015)</td></tr>
           <tr><th scope="row"><a href="/sea-turtles/hawksbill-sea-turtle/">Hawksbill</a><br><em>Eretmochelys imbricata</em></th><td>2–3.5 ft; 100–150 lb</td><td>Sea sponges</td><td><a href="https://www.iucnredlist.org/species/8005/12881238">Critically Endangered</a> (2008)</td></tr>
@@ -52,7 +53,7 @@ permalink: /sea-turtles/
         </tbody>
       </table>
       </div>
-      <p class="source-note">Sizes and diets: NOAA Fisheries species pages (<a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a>, <a href="https://www.fisheries.noaa.gov/species/olive-ridley-turtle">olive ridley</a> and the other four species); flatback from <a href="https://www.dcceew.gov.au/environment/marine/marine-species/marine-turtles/flatback">Australia's Department of Climate Change, Energy, the Environment and Water</a>. IUCN statuses link to each species' page on the IUCN Red List, with the year of the assessment; the green turtle's 2025 change is from the <a href="https://iucn.org/press-release/202510/arctic-seals-threatened-climate-change-birds-decline-globally-iucn-red-list">IUCN's announcement</a>. The Red List marks several of these assessments as needing an update.</p>
+      <p class="source-note">Sizes and diets: NOAA Fisheries species pages; the leatherback's nose-to-tail length is from the <a href="https://library.dbca.wa.gov.au/FullTextFiles/070964.pdf">US Fish and Wildlife Service synopsis (2012)</a> (NOAA pages: <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a>, <a href="https://www.fisheries.noaa.gov/species/olive-ridley-turtle">olive ridley</a> and the other four species); flatback from <a href="https://www.dcceew.gov.au/environment/marine/marine-species/marine-turtles/flatback">Australia's Department of Climate Change, Energy, the Environment and Water</a>. IUCN statuses link to each species' page on the IUCN Red List, with the year of the assessment; the green turtle's 2025 change is from the <a href="https://iucn.org/press-release/202510/arctic-seals-threatened-climate-change-birds-decline-globally-iucn-red-list">IUCN's announcement</a>. The Red List marks several of these assessments as needing an update.</p>
 
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>

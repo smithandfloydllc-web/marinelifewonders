@@ -1,0 +1,470 @@
+{#- The leatherback page body. Included by src/sea-turtles/species.njk because the leatherback has "custom": true in
+    turtles.json. It follows the animal page recipe in the README and leads with size: how big, the record and why
+    its weight is printed three ways, then what a visitor can see, where and when, what to do on finding one, the
+    Harlech turtle, and the common questions, each answered once. Each section's sources fold behind a "Sources"
+    link, the long tables fold behind "Table:" labels, and the full source list is at the end.
+    Weights are in pounds and kilograms, because this animal weighs less than a tonne.
+    Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("leatherback-sea-turtle").
+    Drawings: src/_includes/turtle-art.njk (turtles from above, the height tool, the surface view, the tracks). -#}
+{% from "displays.njk" import depth, bars, threats, monthRows %}
+{% from "turtle-art.njk" import leatherback, hardTurtle, leatherbackSurface, track, youBesideTurtle, youTurtleScript %}
+{% from "whale-art.njk" import standing %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set d = animalDisplays[sp.slug] %}
+<details class="toc" open data-fold="narrow">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">
+  <ol>
+    <li><a href="#size">How big it is</a></li>
+    <li><a href="#you">You beside a leatherback</a></li>
+    <li><a href="#seven">All seven sea turtles to scale</a></li>
+    <li><a href="#record">The record and its three weights</a></li>
+    <li><a href="#biggest">The biggest turtles alive</a></li>
+    <li><a href="#ever">Was any turtle ever bigger?</a></li>
+    <li><a href="#identify">What you would see at sea</a></li>
+    <li><a href="#tracks">Tracks on a beach</a></li>
+    <li><a href="#watching">Where and when to look</a></li>
+    <li><a href="#night">Rules for watching at night</a></li>
+    <li><a href="#britain">Britain and Ireland</a></li>
+    <li><a href="#found">If you find one, alive or dead</a></li>
+    <li><a href="#story">The Harlech turtle</a></li>
+    <li><a href="#what">What it is, and is it a tortoise?</a></li>
+    <li><a href="#diet">Food</a></li>
+    <li><a href="#predators">What hunts it</a></li>
+    <li><a href="#life">Lifespan, eggs and young</a></li>
+    <li><a href="#diving">Diving, travel and speed</a></li>
+    <li><a href="#range">Where it lives</a></li>
+    <li><a href="#facts">Facts people do not expect</a></li>
+    <li><a href="#numbers">Is it endangered?</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+</details>
+
+<h2 id="size">How big is a leatherback sea turtle?</h2>
+<p>A typical adult leatherback is about 6 and a half feet (2 m) long from nose to tail and weighs 750 to 1,000 pounds (340 to 454 kg). Its shell alone is about 5 feet (1.5 m) long. The longest and heaviest ever measured, a male found dead in Wales in 1988, was 9 feet 6 inches (2.9 m) from nose to tail and weighed 2,016 pounds (914 kg). In US tons of 2,000 pounds, that is just over one ton.</p>
+<p>Weighed turtles bear out the typical figure. Nesting females weighed in French Guiana averaged 859 pounds (390 kg), and turtles caught and weighed at sea off Nova Scotia averaged 866 pounds (393 kg).</p>
+<p>Check what any leatherback length measures. Scientists measure the shell, usually over its curve, and the head, neck and tail come on top of that. NOAA gives adults as 5 to 6 feet long without saying which, and that matches shell lengths measured elsewhere.</p>
+
+<h3 id="you">You beside a leatherback</h3>
+{{ youBesideTurtle(d.you) }}
+{{ youTurtleScript() }}
+
+<h3 id="seven">All seven sea turtles to one scale</h3>
+<figure class="scale-art scale-art--seven">
+  <svg viewBox="-0.1 -2.6 7.8 5.02" role="img" aria-label="Scale drawing of the seven sea turtles seen from above and turned head up, with a person 5 feet 7 inches tall for scale. Top row: leatherback with a 6 foot shell, far larger than the rest, then green turtle with a 4 foot shell and loggerhead with a 3 foot 6 inch shell. Bottom row: flatback 3 feet 3 inches, hawksbill 3 feet, olive ridley 2 feet 6 inches and Kemp's ridley 2 feet.">
+    <path class="sc-ground" d="M-0.1,0 H7.7 M-0.1,1.75 H7.7"/>
+    {{ standing("translate(0.45,0) scale(0.017)") }}
+    <text class="sc-lab" x="0.45" y="0.27" text-anchor="middle">Person</text>
+    {{ leatherback("translate(2.5,-1.926) rotate(90) scale(0.018)") }}
+    <text class="sc-lab" x="2.5" y="0.27" text-anchor="middle">Leatherback</text>
+    {{ hardTurtle("green", "translate(5.03,-1.254) rotate(90) scale(0.012)") }}
+    <text class="sc-lab" x="5.03" y="0.27" text-anchor="middle">Green</text>
+    {{ hardTurtle("loggerhead", "translate(6.83,-1.118) rotate(90) scale(0.0107)") }}
+    <text class="sc-lab" x="6.83" y="0.27" text-anchor="middle">Loggerhead</text>
+    {{ hardTurtle("flatback", "translate(1.1,0.705) rotate(90) scale(0.01)") }}
+    <text class="sc-lab" x="1.1" y="2.02" text-anchor="middle">Flatback</text>
+    {{ hardTurtle("hawksbill", "translate(2.9,0.799) rotate(90) scale(0.0091)") }}
+    <text class="sc-lab" x="2.9" y="2.02" text-anchor="middle">Hawksbill</text>
+    {{ hardTurtle("olive", "translate(4.7,0.956) rotate(90) scale(0.0076)") }}
+    <text class="sc-lab" x="4.7" y="2.02" text-anchor="middle">Olive<tspan x="4.7" dy="1.1em">ridley</tspan></text>
+    {{ hardTurtle("kemps", "translate(6.5,1.113) rotate(90) scale(0.0061)") }}
+    <text class="sc-lab" x="6.5" y="2.02" text-anchor="middle">Kemp's<tspan x="6.5" dy="1.1em">ridley</tspan></text>
+  </svg>
+  <figcaption>All to one scale, seen from above. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>Each shell is drawn at the top of its adult range, from 6 feet (1.8 m) for the leatherback to 2 feet (0.61 m) for the Kemp's ridley. Only the hawksbill and flatback sources say that their length is the shell, so the drawing treats all seven as shell lengths.</p>
+<details class="more-fold">
+  <summary>Table: the seven sea turtles by length and weight</summary>
+  <table class="size-table">
+    <thead><tr><th scope="col">Sea turtle</th><th scope="col">Length drawn</th><th scope="col">Adult weight</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Leatherback</th><td data-l="Length drawn">6 ft (1.8 m)</td><td data-l="Adult weight">750 to 1,000 lb (340 to 454 kg)</td></tr>
+      <tr><th scope="row">Green turtle</th><td data-l="Length drawn">4 ft (1.2 m)</td><td data-l="Adult weight">250 to 400 lb (113 to 181 kg)</td></tr>
+      <tr><th scope="row">Loggerhead</th><td data-l="Length drawn">3 ft 6 in (1.07 m)</td><td data-l="Adult weight">200 to 350 lb (91 to 159 kg)</td></tr>
+      <tr><th scope="row">Flatback</th><td data-l="Length drawn">3 ft 3 in (1 m)</td><td data-l="Adult weight">Up to 220 lb (100 kg)</td></tr>
+      <tr><th scope="row">Hawksbill</th><td data-l="Length drawn">3 ft (0.91 m)</td><td data-l="Adult weight">100 to 150 lb (45 to 68 kg)</td></tr>
+      <tr><th scope="row">Olive ridley</th><td data-l="Length drawn">2 ft 6 in (0.76 m)</td><td data-l="Adult weight">Up to 100 lb (45 kg)</td></tr>
+      <tr><th scope="row">Kemp's ridley</th><td data-l="Length drawn">2 ft (0.61 m)</td><td data-l="Adult weight">70 to 100 lb (32 to 45 kg)</td></tr>
+    </tbody>
+  </table>
+  <p class="oc-caption">The person in the drawing is 5 ft 7 in (1.7 m) tall.</p>
+</details>
+
+<h3 id="record">Why the record turtle has three different weights</h3>
+<p>The Harlech turtle was weighed once, on a crane, at 18 hundredweight. That is 2,016 pounds, the figure we follow, and it converts to 914 kg.</p>
+<ul class="orca-points">
+  <li><strong>916 kg.</strong> The original scientific report, by Peter Morgan of the National Museum of Wales (1989), prints "916 kg" beside the 2,016 pounds. Most later papers copied it.</li>
+  <li><strong>914 kg and 916 kg.</strong> The museum now gives 914 kg on one of its pages and 916 kg on another.</li>
+  <li><strong>961.1 kg.</strong> Guinness World Records gives 961.1 kg (2,120 lb). That figure appears in none of the original reports.</li>
+</ul>
+<p>Its length is the whole animal: 9 feet 6 inches (2.9 m) from nose to tail tip over the curve of the back. Its shell was 5 feet 3 inches (159 cm), ordinary for an adult.</p>
+<p>A 2015 review of ocean giants accepted the weight as the heaviest on record but called it a possible outlier: other leatherbacks with a shell that long weigh about a third as much.</p>
+<details class="more-fold">
+  <summary>Table: typical and record sizes</summary>
+  <table class="size-table">
+    <thead><tr><th scope="col">Which leatherbacks</th><th scope="col">Length</th><th scope="col">What was measured</th><th scope="col">Weight</th></tr></thead>
+    <tbody>
+      {% for r in d.sizes %}<tr><th scope="row">{{ r.who }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</th><td data-l="Length">{{ r.length }}</td><td data-l="Measured">{{ r.kind or "Weight only" }}</td><td data-l="Weight">{{ r.weight }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</details>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, leatherback turtle</a>; <a href="https://library.dbca.wa.gov.au/FullTextFiles/070964.pdf">US Fish and Wildlife Service synopsis (Eckert and others, 2012)</a>; <a href="https://www.int-res.com/articles/meps2006/318/m318p255.pdf">Georges and Fossette (2006)</a>, French Guiana weights; <a href="https://www.int-res.com/articles/meps2007/337/m337p245.pdf">James and others (2007)</a>, Nova Scotia weights; <a href="https://repository.library.noaa.gov/view/noaa/5891/noaa_5891_DS1.pdf">Morgan (1989)</a>, the original report on the Harlech turtle; <a href="http://www.seaturtle.org/mtn/archives/mtn43/mtn43p2.shtml">Eckert and Luginbuhl (1988)</a>, the first note; <a href="https://museum.wales/articles/1009/The-largest-turtle-in-the-world">Amgueddfa Cymru, Museum Wales, article</a> and <a href="https://museum.wales/cardiff/natural-history/">gallery page</a>; <a href="https://www.guinnessworldrecords.com/world-records/largest-chelonian">Guinness World Records</a>; <a href="https://peerj.com/articles/715/">McClain and others (2015)</a>; <a href="http://www.seaturtle.org/mtn/archives/mtn47/mtn47p14.shtml">Firdous (1989)</a>, the Karachi shell. Other sea turtles: NOAA Fisheries pages for the <a href="https://www.fisheries.noaa.gov/species/green-turtle">green</a>, <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>, <a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">hawksbill</a>, <a href="https://www.fisheries.noaa.gov/species/olive-ridley-turtle">olive ridley</a> and <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a>; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/turtles/species/flatback-turtle">Queensland Government, flatback turtle</a>; <a href="https://flatbacks.dbca.wa.gov.au/flatback-turtles">Government of Western Australia, flatback turtles</a>.</p></details>
+
+<h2 id="biggest">Which turtle is the biggest in the world?</h2>
+<p>The leatherback is the biggest turtle alive, on land or in water. The record leatherback weighed nearly three times as much as the heaviest giant tortoise in a measured group.</p>
+{{ bars(d.heaviest) }}
+<p class="oc-caption">Bars are drawn to scale. The top bar is one record animal, and the others are large adults.</p>
+<p><strong>The largest tortoise</strong> is a giant tortoise from the Galápagos or Aldabra, and which is larger is not settled. The heaviest Galápagos tortoise in one published set of measurements weighed 721 pounds (327 kg). The Smithsonian's National Zoo gives 550 pounds (250 kg) for a large Aldabra male.</p>
+<p><strong>The largest freshwater turtle</strong> is usually said to be the Yangtze giant softshell. The only confirmed weighing we found is 190 pounds (86 kg), in Vietnam in 2020. The often-repeated 550 pounds (250 kg) comes from the label on a mounted turtle in a Hanoi temple. The alligator snapping turtle of the United States has a heavier published weight, 249 pounds (113 kg).</p>
+
+<h3 id="ever">Was any turtle ever bigger?</h3>
+<p>Yes. At least two extinct turtles were bigger: Archelon, a sea turtle from the age of the dinosaurs, and Stupendemys, a river turtle of South America that died out more than 5 million years ago.</p>
+<h3 class="oc-caption-head">Shell length</h3>
+{{ bars(d.everShell) }}
+<p class="oc-caption">Stupendemys had the longest shell of any turtle known. The Archelon bar is the largest skeleton, in Vienna, as measured in 2024; an older figure for it is 7 ft 3 in (2.20 m).</p>
+<h3 class="oc-caption-head">Weight</h3>
+{{ bars(d.everWeight) }}
+<p class="oc-caption">Only the leatherback was weighed. The two fossil weights are estimates worked out from shell length.</p>
+<ul class="orca-points">
+  <li><strong>Archelon was longer.</strong> The first skeleton found, now at Yale, measures 11 feet (3.4 m) from beak to tail and 15 feet (4.58 m) across the front flippers. The Harlech leatherback was about 9 feet (2.7 m) across.</li>
+  <li><strong>Archelon's weight is disputed.</strong> London's Natural History Museum says 2.2 to 3.2 tonnes (4,850 to 7,050 lb) but gives no method. The only published estimate we found is the 1,437 pounds (652 kg) in the chart.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5709378">Chiari and others (2017)</a>, Galápagos tortoises; <a href="https://nationalzoo.si.edu/animals/aldabra-tortoise">Smithsonian's National Zoo, Aldabra tortoise</a>; <a href="https://www.fws.gov/species/alligator-snapping-turtle-macrochelys-temminckii">US Fish and Wildlife Service, alligator snapping turtle</a>; <a href="https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/15641/Worlds-Most-Endangered-Turtle-Gets-Some-Good-News-In-2020.aspx">Wildlife Conservation Society (2020)</a>; <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_4_Nos1-4(2001-2005)/Pritchard_2001a.pdf">Pritchard (2001)</a>, softshell sizes; <a href="https://zenodo.org/records/1450158">Wieland (1909)</a>, the Yale Archelon; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11557996">Hermanson and Evers (2024)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7015691">Cadena and others (2020)</a>, Stupendemys; <a href="https://www.nhm.ac.uk/discover/giant-prehistoric-turtles.html">Natural History Museum, London</a>. Sea turtle weights: NOAA Fisheries.</p></details>
+
+<h2 id="identify">What does a leatherback look like at sea?</h2>
+<p>At the surface a leatherback shows as a long, dark, ridged back with a large head in front. No other sea turtle has ridges in place of shell plates.</p>
+<figure class="scale-art">
+  {{ leatherbackSurface("Side view of a leatherback at the surface, head to the left. The top of the head and the ridged back, about 5 feet or 1.5 meters long, are above the water line. The long front flipper, the belly and the hind flippers are below it.") }}
+  <figcaption>What shows above the water, and what does not. The shell here is 5 ft 1 in (1.55 m) long. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="orca-points">
+  <li><strong>Seven ridges.</strong> Five run along the top of the back and one along each side, from the shoulders to a point at the rear.</li>
+  <li><strong>Skin, not plates.</strong> The back is black or slate, flecked with pale spots.</li>
+  <li><strong>A pink spot.</strong> Each adult has a pale pink patch on top of the head, different on every turtle.</li>
+  <li><strong>Very long front flippers.</strong> They are more than half as long as the shell and have no claws.</li>
+  <li><strong>Head up to swallow.</strong> A feeding leatherback lifts its head again and again as it gets a jellyfish down.</li>
+</ul>
+<p>From a distance it is easy to take one for something else. A leatherback off Pembrokeshire, Wales, in 1960 was first reported as an upturned dinghy with barnacles on it.</p>
+<p>Give a turtle at sea room. NOAA asks for at least 50 yards (46 m), and Canada's fisheries department for at least 50 m (164 ft).</p>
+
+<h3 id="tracks">Tracks on a beach</h3>
+<p>A leatherback's track is about 6 and a half feet (2 m) wide, far wider than any other sea turtle's.</p>
+<figure class="tracks-fig">
+  <ul class="tracks">
+    <li>{{ track("leatherback", "Leatherback track seen from above, filling most of a panel 8 feet 6 inches wide. Long flipper slashes lie in matching pairs either side of a ridged centre with a thin straight tail line dotted with points.") }}<b>Leatherback</b><span>6 ft 5 in (196 cm)</span></li>
+    <li>{{ track("green", "Green turtle track to the same scale, about three fifths as wide. Flipper slashes lie in matching pairs either side of a thin straight tail line dotted with points.") }}<b>Green turtle</b><span>3 ft 11 in (119 cm)</span></li>
+    <li>{{ track("loggerhead", "Loggerhead track to the same scale, about half as wide as the leatherback's. Comma-shaped flipper marks alternate left and right, and the centre is smooth and wavy with no tail line.") }}<b>Loggerhead</b><span>3 ft 1 in (94 cm)</span></li>
+  </ul>
+  <figcaption>Three tracks to one scale, the turtle crawling up the page. Each panel is 8 ft 6 in (2.6 m) wide, and the bar marks the average width measured in Florida. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="orca-points">
+  <li><strong>Leatherback.</strong> Both front flippers move together, so the marks sit in matching pairs. A thin straight line from the tail runs down the middle, broken by points where the tail tip dug in. The crawl often curves or circles, and the nest site is a broad patch of thrown sand.</li>
+  <li><strong>Green turtle.</strong> The same paired marks and tail line, at about three fifths of the width.</li>
+  <li><strong>Loggerhead.</strong> The flippers move in turn, so comma-shaped marks alternate left and right. The middle is smooth and wavy, usually with no tail line.</li>
+</ul>
+<p>Guides differ on the widths. Florida's handbook measured leatherback tracks of 175 to 214 cm (5 ft 9 in to 7 ft), and the manual of the IUCN's turtle specialists gives 150 to 230 cm (4 ft 11 in to 7 ft 7 in).</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, leatherback turtle</a>; <a href="https://library.dbca.wa.gov.au/FullTextFiles/070964.pdf">US Fish and Wildlife Service synopsis (2012)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1559844/">James, Myers and Ottensmeyer (2005)</a>, behavior at the surface; <a href="https://glasgownaturalhistory.org.uk/gn28_3/O'Reilly_etal_barnacles.pdf">O'Reilly and others (2025)</a>, the 1960 sighting; <a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances">NOAA viewing distances</a>; <a href="https://dfo-mpo.gc.ca/species-especes/seaturtles-tortuesmarines/faq-eng.html">Fisheries and Oceans Canada, sea turtles</a>. Tracks: <a href="https://myfwc.com/media/02rnu3ea/fwc-mtconservationhandbook.pdf">Florida Fish and Wildlife Conservation Commission, Marine Turtle Conservation Handbook (2016)</a>; <a href="https://myfwc.com/media/11936/crawlidentificationguidelines.pdf">the same agency's crawl identification guide</a>; <a href="https://iucn-mtsg.org/s/06-taxonomy-external-morphology-and-species-identification.pdf">Pritchard and Mortimer (1999), IUCN/SSC Marine Turtle Specialist Group manual</a>; <a href="https://www.nps.gov/ever/learn/nature/seaturtles.htm">US National Park Service, Everglades</a>.</p></details>
+
+<h2 id="watching">Where and when can you see a leatherback?</h2>
+<p>Leatherbacks nest at night on tropical beaches, each with its own season, and feed in cool seas such as those off Canada, Britain and Ireland in summer and autumn.</p>
+{{ monthRows(d.nesting, ["Nesting beach", "Months", "Notes"]) }}
+<p class="oc-months-key"><i></i> In season <i class="m2"></i> Most nests</p>
+<p>Eggs take about two months to hatch, so hatchlings appear about two months behind the nesting season.</p>
+{{ monthRows(d.feeding, ["Feeding waters", "Months", "Notes"]) }}
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, leatherback turtle</a>; Florida Fish and Wildlife Conservation Commission, <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/leatherback/">leatherback nesting</a>, <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/statewide/">2025 statewide totals</a> and <a href="https://myfwc.com/wildlifehabitats/wildlife/sea-turtle/where-to-view/">where to view sea turtles</a>; <a href="https://www.fws.gov/refuge/sandy-point">US Fish and Wildlife Service, Sandy Point National Wildlife Refuge</a>; <a href="https://agriculture.gov.tt/?p=13803">Trinidad and Tobago Ministry of Agriculture, Land and Fisheries, turtle nesting season notice</a>; <a href="https://www.sinac.go.cr/ES/ac/act/pnmlb/Paginas/default.aspx">SINAC, Las Baulas National Marine Park (in Spanish)</a>; <a href="https://www.cambridge.org/core/journals/oryx/article/satellite-tracking-highlights-difficulties-in-the-design-of-effective-protected-areas-for-critically-endangered-leatherback-turtles-dermochelys-coriacea-during-the-internesting-period/FAFBBD27EEDA6F47A90FB49B572DF94A">Witt and others (2008)</a>, Gabon; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0063525">Nel, Punt and Hughes (2013)</a>, South Africa; <a href="https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/CR/2013/2013Tapilatu.pdf">Tapilatu and others (2013)</a>, Papua; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/leatherback-sea-turtle-atlantic-2022.html">COSEWIC (2022)</a>, Atlantic Canada; <a href="https://www.fisheries.noaa.gov/feature-story/pacific-leatherback-turtles-west-coast-disappearing-new-survey-shows">NOAA Fisheries, Pacific leatherbacks off the West Coast</a>.</p></details>
+
+<h3 id="night">Rules for watching a nesting turtle at night</h3>
+<ol class="steps">
+  <li><strong>Go with a permitted guide.</strong> NOAA's advice is to join an organized turtle watch. At Las Baulas in Costa Rica every visitor goes with an authorized local guide, in groups of up to 15.</li>
+  <li><strong>Use no light.</strong> No torches, phone screens or camera flash.</li>
+  <li><strong>Stay back, and behind her.</strong> NOAA asks for 50 yards (46 m). Florida's wildlife agency warns that people within 50 feet (15 m) can make a female give up and go back to the sea. Go closer only when a guide says so, and never from the front.</li>
+  <li><strong>Keep quiet and keep your hands off.</strong> Do not touch the turtle, her eggs or the hatchlings. Let hatchlings crawl to the water on their own.</li>
+  <li><strong>Know that it is the law.</strong> Harassing a sea turtle is illegal under the US Endangered Species Act, and in Florida disturbing a turtle, its nest or its eggs is a felony. Trinidad's penalties run to a fine of TT$100,000 and two years in prison.</li>
+</ol>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, leatherback turtle</a>; <a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances">NOAA viewing guidelines and distances</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/florida/faq/">Florida Fish and Wildlife Conservation Commission, sea turtle questions</a>; <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0300-0399/0379/Sections/0379.2431.html">Florida Statutes 379.2431, Marine Turtle Protection Act</a>; <a href="https://faolex.fao.org/docs/pdf/cos220173.pdf">Costa Rica, public use regulation for Las Baulas National Marine Park (in Spanish)</a>; <a href="https://agriculture.gov.tt/?p=13803">Trinidad and Tobago Ministry of Agriculture, Land and Fisheries</a>.</p></details>
+
+<h3 id="britain">Leatherbacks around Britain and Ireland</h3>
+<p>Leatherbacks are seen around Britain and Ireland mainly from June to October, with the most in August. They are the only sea turtle that visits these waters regularly. The turtle database for the two countries holds 1,683 leatherback records from 1910 to 2018, about eight in ten of them living turtles.</p>
+{{ monthRows(d.britain, ["Leatherback records", "Months", "Notes"]) }}
+<p class="oc-months-key"><i></i> Recorded <i class="m2"></i> Most records</p>
+<p class="oc-caption">Redrawn from Figure 3c of <a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell, Penrose, Witt and Godley (2020)</a>, "Long-term insights into marine turtle sightings, strandings and captures around the UK and Ireland (1910 to 2018)", Journal of the Marine Biological Association of the United Kingdom 100: 869 to 877, used under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license. The figure gives each month's share of 1,646 records and prints no counts, so the months are shown without numbers.</p>
+<ul class="orca-points">
+  <li><strong>Where.</strong> More than nine in ten records (93.4%) come from west-facing coasts, the English Channel and all around Ireland, the Irish Sea included.</li>
+  <li><strong>Why.</strong> Jellyfish. In the Irish Sea the turtles gather where barrel jellyfish do: Carmarthen Bay, Tremadog Bay, off Rosslare and in the Solway Firth.</li>
+  <li><strong>Fewer reports.</strong> Records peaked in the 1990s and have fallen since, though less reporting may be part of the reason.</li>
+  <li><strong>Rope.</strong> Of 135 leatherbacks caught in fishing gear, 67 were in the ropes of pots and creels.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell and others (2020)</a>; <a href="https://www.ucc.ie/en/media/research/planforbio/pdfs/jellyfish_turtles.pdf">Houghton and others (2006)</a>, jellyfish and turtles in the Irish Sea; <a href="https://www.int-res.com/abstracts/esr/v4/n1-2/p23-31">Doyle and others (2008)</a>, turtles tagged off Ireland; <a href="https://assets.publishing.service.gov.uk/media/623357f28fa8f504a6d54c7a/Appendix_1a_6_-_Marine_reptiles.pdf">UK Government, Offshore Energy Strategic Environmental Assessment, marine reptiles</a>; <a href="https://strandings.com/annual-reports/">Marine Environmental Monitoring, annual turtle reports</a>.</p></details>
+
+<h3 id="found">What should you do if you find a leatherback, alive or dead?</h3>
+<p>Keep back, note the exact place and time, take a photo, and phone the stranding line for the coast you are on. Report a dead turtle too, because each one is measured and recorded. You will be asked whether it is alive, how big it is, and whether it is injured, tangled or tagged.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">Where you are</th><th scope="col">Who to contact</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">United States, Maine to Virginia</th><td data-l="Contact">NOAA's stranding and entanglement hotline, (866) 755-6622</td></tr>
+    <tr><th scope="row">United States, Southeast</th><td data-l="Contact">NOAA's sea turtle stranding line, (844) 732-8785</td></tr>
+    <tr><th scope="row">Florida</th><td data-l="Contact">The state's Wildlife Alert line, 1-888-404-3922, open 24 hours</td></tr>
+    <tr><th scope="row">US West Coast</th><td data-l="Contact">NOAA's West Coast stranding hotline, (866) 767-6114</td></tr>
+    <tr><th scope="row">Hawaii</th><td data-l="Contact">NOAA's hotline, (888) 256-9840</td></tr>
+    <tr><th scope="row">UK, a living turtle</th><td data-l="Contact">British Divers Marine Life Rescue, 01825 765546, open 24 hours. This covers Northern Ireland too</td></tr>
+    <tr><th scope="row">England and Wales, a dead turtle</th><td data-l="Contact">The UK strandings program, 0800 652 0333</td></tr>
+    <tr><th scope="row">Scotland, a dead turtle</th><td data-l="Contact">The Scottish strandings scheme, call or text 07979 245893</td></tr>
+    <tr><th scope="row">Northern Ireland, a dead turtle</th><td data-l="Contact">The environment department, marine.wildlife@daera-ni.gov.uk</td></tr>
+    <tr><th scope="row">Ireland, a living turtle</th><td data-l="Contact">The Irish Whale and Dolphin Group's live stranding hotline, (097) 28118</td></tr>
+    <tr><th scope="row">Ireland, a dead turtle or a sighting</th><td data-l="Contact">Report it to the same group at <a href="https://report.iwdg.ie/">report.iwdg.ie</a> or in its app</td></tr>
+  </tbody>
+</table>
+<p>Report a sighting at sea as well. In the UK the Marine Conservation Society collects them through <a href="https://www.mcsuk.org/what-you-can-do/volunteering/wildlife-sightings/turtle-sighting/">its turtle sighting form</a>, and in Ireland the National Biodiversity Data Centre has <a href="https://records.biodiversityireland.ie/record/sea-turtles">a sea turtle form</a>.</p>
+<p>The advice on a living turtle differs by country.</p>
+<ul class="orca-points">
+  <li><strong>United States.</strong> If a turtle is tangled in gear at sea, do not try to free it or cut the line that anchors it. Call the hotline, or the Coast Guard on VHF channel 16, and stay nearby.</li>
+  <li><strong>UK and Ireland.</strong> Ring the rescue line first. The UK and Irish Turtle Code says several people may drag an uninjured leatherback back to the sea by the shell, never by the flippers. A hard-shelled turtle must not be put back. At sea, the code asks people to free a tangled turtle if they can and never to haul a leatherback aboard.</li>
+</ul>
+<p>Leatherbacks are protected by law in all three countries.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fisheries.noaa.gov/report">NOAA Fisheries, report a stranded or injured marine animal</a>; <a href="https://www.fisheries.noaa.gov/new-england-mid-atlantic/marine-life-distress/sea-turtle-disentanglement-network">NOAA Fisheries, sea turtle disentanglement network</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/mortality/contact/">Florida Fish and Wildlife Conservation Commission, report a sea turtle</a>; <a href="https://bdmlr.org.uk/what-to-do-if">British Divers Marine Life Rescue</a>; <a href="https://www.daera-ni.gov.uk/articles/other-marine-animals-sharks-marine-turtles-jellyfish">DAERA Northern Ireland, marine turtles</a>; <a href="https://ukstrandings.org/">UK Cetacean Strandings Investigation Programme</a>; <a href="https://strandings.org/report/">Scottish Marine Animal Stranding Scheme</a>; <a href="https://strandings.com/wp-content/uploads/2025/11/UK-Turtle-Code.pdf">UK and Irish Turtle Code (2025)</a>; <a href="https://iwdg.ie/iwdg-2023-strandings-summary-report/">Irish Whale and Dolphin Group, 2023 strandings summary</a> and <a href="https://iwdg.ie/live-strandings/">live strandings</a>; <a href="https://www.legislation.gov.uk/uksi/2017/1012/schedule/2">UK Conservation of Habitats and Species Regulations 2017, Schedule 2</a>; <a href="https://www.irishstatutebook.ie/eli/1990/si/112/made/en/print">Ireland, Statutory Instrument 112 of 1990</a>. Numbers were checked on these pages on 24 December 2026.</p></details>
+
+<h2 id="story">The Harlech turtle</h2>
+<p>On 23 September 1988 a dead leatherback was found on the beach at Harlech in north-west Wales, below the castle. It was a male, and it had died the afternoon before, tangled in whelk fishing lines about four miles off Porthmadog. The fishermen cut it loose, and the tide brought it in.</p>
+<p>A weighing crane lifted it about 36 hours after it died. A warden who was there later recalled the crane's overload alarm going off. Peter Morgan of the National Museum of Wales measured it and published the figures the next year. No heavier turtle has been weighed since.</p>
+<p>In its gut was a sheet of plastic about 9 inches by 6 (23 by 15 cm), squeezed into a ball. Rope and plastic are still two of the main dangers to leatherbacks. The turtle is on display at National Museum Cardiff.</p>
+<p class="myth"><b>Was it 100 years old?</b> No evidence says so. The museum gives its age as about 100, and so does London's Natural History Museum. The original reports say only that bones were kept in the hope of working out its age, and no age was ever published. The oldest leatherback aged from growth rings in bone was 43.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://repository.library.noaa.gov/view/noaa/5891/noaa_5891_DS1.pdf">Morgan (1989)</a>, in the proceedings of the Ninth Annual Workshop on Sea Turtle Conservation and Biology, pages 119 to 120; <a href="http://www.seaturtle.org/mtn/archives/mtn48/mtn48p1.shtml">Davenport and others (1990)</a>; <a href="https://www.peoplescollection.wales/items/1561976">People's Collection Wales, the warden's account</a>; <a href="https://museum.wales/articles/1009/The-largest-turtle-in-the-world">Amgueddfa Cymru, Museum Wales</a>; <a href="https://www.nhm.ac.uk/discover/sea-turtles-serene-marine-marvels.html">Natural History Museum, London</a>; <a href="https://www.int-res.com/articles/esr2009/8/n008p165.pdf">Avens and others (2009)</a>, ages from bone; <a href="https://library.dbca.wa.gov.au/FullTextFiles/070964.pdf">US Fish and Wildlife Service synopsis (2012)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries</a>.</p></details>
+
+<h2 id="what">What is a leatherback, and is it a tortoise?</h2>
+<p>A leatherback is a sea turtle, the only living member of its family, and it is not a tortoise. Tortoises are land turtles of another family, with round feet made for walking. Like every sea turtle, a leatherback breathes air, lays its eggs on land and cannot pull its head or flippers into its shell.</p>
+<p>Its name describes it. <i>Dermochelys coriacea</i> joins the Greek for skin and turtle with the Latin for leathery. In place of hard plates, its shell is tough skin over a mosaic of thousands of small bones, in a layer up to 1.4 inches (36 mm) thick. The family branched off from the other sea turtles 100 to 150 million years ago.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.marinespecies.org/aphia.php?p=taxdetails&amp;id=137209">World Register of Marine Species</a>; <a href="https://reptile-database.reptarium.cz/species?genus=Dermochelys&amp;species=coriacea">The Reptile Database</a>, on the name; <a href="https://library.dbca.wa.gov.au/FullTextFiles/070964.pdf">US Fish and Wildlife Service synopsis (2012)</a>; <a href="https://repository.library.noaa.gov/view/noaa/25629">NOAA Fisheries and US Fish and Wildlife Service status review (2020)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, leatherback turtle</a>; <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">NOAA Fisheries, loggerhead turtle</a>; <a href="https://animals.sandiegozoo.org/animals/turtle-and-tortoise">San Diego Zoo Wildlife Alliance, turtle and tortoise</a>.</p></details>
+
+<h3 id="diet">What does a leatherback eat?</h3>
+<p>Jellyfish, almost entirely, along with salps and other soft, jelly-like animals of the open sea. Around Britain and Ireland that means barrel, lion's mane and compass jellyfish.</p>
+<p>Jellyfish are mostly water, so a leatherback needs a great many. Cameras fixed to turtles feeding off Nova Scotia pointed to about 261 jellyfish a day, weighing 728 pounds (330 kg), or roughly three quarters of the turtle's own weight. That is an estimate scaled up from about two hours of video per turtle.</p>
+<p>The throat is lined with backward-pointing spines up to 3 inches (8 cm) long, which hold slippery prey in.</p>
+
+<h3 id="predators">What hunts a leatherback?</h3>
+<p>Few animals can kill an adult: orcas, large sharks and, on some nesting beaches, jaguars and crocodiles.</p>
+<ul class="orca-points">
+  <li><strong>Sharks.</strong> At St. Croix, up to 70% of nesting females carry injuries, many of them consistent with shark bites.</li>
+  <li><strong>Orcas.</strong> Attacks on adults are on record from the Caribbean and California.</li>
+  <li><strong>Jaguars.</strong> They killed three nesting females at Tortuguero, Costa Rica, between 1998 and 2005.</li>
+  <li><strong>Eggs and hatchlings</strong> have many more enemies: ants, ghost crabs, vultures, dogs, wild pigs and mongooses on the beach, and fish in the shallows.</li>
+</ul>
+
+<h3 id="life">How long do leatherbacks live, and how do they breed?</h3>
+<p>Nobody knows how long a leatherback lives. NOAA estimates 45 to 50 years or more, and the oldest one aged from its bones was 43.</p>
+<ul class="orca-points">
+  <li><strong>Growing up.</strong> NOAA gives the age of first breeding as 9 to 20 years on average. Recent studies of bone point to 17 to 20.</li>
+  <li><strong>Nesting.</strong> A female nests every 2 to 4 years. In a nesting season she lays 5 to 7 clutches, about 9 or 10 days apart.</li>
+  <li><strong>Eggs.</strong> A clutch holds about 60 to 100 eggs, depending on the ocean, plus smaller eggs with no yolk whose purpose is unknown.</li>
+  <li><strong>Hatching.</strong> Eggs hatch after about 60 days. In a natural nest about half hatch. Nests warmer than about 29.5°C (85°F) produce mostly females.</li>
+  <li><strong>Hatchlings</strong> are 2.2 to 2.6 inches (55 to 65 mm) long, black with white stripes along the ridges.</li>
+  <li><strong>Males</strong> never come back to land.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, leatherback turtle</a>; <a href="https://library.dbca.wa.gov.au/FullTextFiles/070964.pdf">US Fish and Wildlife Service synopsis (2012)</a>; <a href="https://repository.library.noaa.gov/view/noaa/25629">status review (2020)</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0033259">Heaslip and others (2012)</a>, feeding off Nova Scotia; <a href="https://europepmc.org/article/MED/28235909">Davenport (2017)</a>, on feeding rates; <a href="https://www.seaturtlestatus.org/articles/faq-what-are-the-natural-predators-of-sea-turtles">State of the World's Sea Turtles, natural predators</a>; <a href="https://www.int-res.com/articles/esr2009/8/n008p165.pdf">Avens and others (2009)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/leatherback-sea-turtle-2012.html">COSEWIC (2012)</a>.</p></details>
+
+<h3 id="diving">How deep do leatherbacks dive, and how far do they travel?</h3>
+<p>The deepest leatherback dive in a scientific paper reached 4,199 feet (1,280 m), deeper than any other reptile is known to go. Nearly all dives are far shallower.</p>
+{{ depth(d.depth) }}
+<p>The record belongs to a male tagged off south-west Ireland in 2006, which made the dive south-west of Cape Verde. In 2024 The Nature Conservancy reported a female from the Solomon Islands at 4,409 feet (1,344 m), a dive not yet in a journal. Why they dive so deep is not settled. One idea is that they are checking how far down the jellyfish are.</p>
+<p><strong>Travel.</strong> Leatherbacks that nest in Papua cross the Pacific to feed off the US West Coast, a trip of nearly 7,000 miles (11,300 km) that takes 10 to 12 months. One female was tracked for 12,774 miles (20,558 km) over 647 days. That is often quoted as one crossing, but it was the trip out and part of the way back.</p>
+<p><strong>Speed.</strong> Leatherbacks cruise at 1.3 to 1.9 mph (2 to 3 km/h), and the fastest speeds measured are 4.3 to 6.3 mph (6.8 to 10.1 km/h). The often-quoted 22 mph (35 km/h) has no measurement behind it that we could find.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.int-res.com/abstracts/esr/v4/n1-2/p23-31">Doyle and others (2008)</a>, the deepest dive; <a href="https://europepmc.org/article/MED/18689410">Houghton and others (2008)</a>, 26,146 dives; <a href="https://www.cambridge.org/core/journals/marine-biodiversity-records/article/abs/prolonged-deep-dives-by-the-leatherback-turtle-dermochelys-coriacea-pushing-their-aerobic-dive-limits/1F9A243B906193C9823299F7F337156A">López-Mendilaharsu and others (2009)</a>, the longest dive; <a href="https://blog.nature.org/2024/05/26/meet-the-leatherback-a-giant-deep-diving-migrant-of-the-open-seas/">The Nature Conservancy (2024)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries</a>; <a href="https://www.seaturtlestatus.org/articles/2008/1/29/pacific-leatherback-sets-long-distance-record">Dutton, Benson and Hitipeuw (2008), State of the World's Sea Turtles report</a>, the long track; <a href="https://doi.org/10.1890/ES11-00053.1">Benson and others (2011)</a>; <a href="https://europepmc.org/article/MED/12409495">Eckert (2002)</a>, swimming speed; <a href="https://library.dbca.wa.gov.au/FullTextFiles/070964.pdf">US Fish and Wildlife Service synopsis (2012)</a>.</p></details>
+
+<h3 id="range">Where do leatherbacks live?</h3>
+<p>Leatherbacks live in the Atlantic, Pacific and Indian oceans and range more widely than any other reptile. They have been recorded from 71° north, off northern Norway, to 47° south, off New Zealand.</p>
+<p>They nest on tropical and subtropical beaches on every continent except Europe and Antarctica, and travel to cooler seas to feed. The two largest nesting populations left are in Trinidad and in Gabon.</p>
+
+<h3 id="facts">Five facts people do not expect</h3>
+<ul class="orca-points">
+  <li><strong>The pink spot may be a skylight.</strong> The skull is thin beneath it, over a gland that senses light. Researchers suggest, without proof so far, that it tells the turtle when the days are shortening.</li>
+  <li><strong>It cries salt.</strong> Glands behind the eyes pump out the salt from a diet of jellyfish. In a turtle of about 1,000 pounds (450 kg) they weigh 1.4 pounds (0.6 kg).</li>
+  <li><strong>Its eggs are the heaviest of any reptile's</strong>, at 2.5 to 3 ounces (72 to 84 g).</li>
+  <li><strong>Hatchlings drink the sea.</strong> They gain about a fifth of their weight on entering the water, mostly by swallowing seawater.</li>
+  <li><strong>It keeps itself warm.</strong> Turtles caught off Nova Scotia were about 8°C (15°F) warmer than the sea around them, and one dived into water of 0.4°C (33°F). The sudden chills that stun loggerheads and green turtles have never been recorded stunning a leatherback.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, leatherback turtle</a>; <a href="https://library.dbca.wa.gov.au/FullTextFiles/070964.pdf">US Fish and Wildlife Service synopsis (2012)</a>; <a href="https://repository.library.noaa.gov/view/noaa/25629">status review (2020)</a>; <a href="https://georgehbalazs.com/wp-content/uploads/2020/06/Pineal-JEMBE-paper-on-line.pdf">Davenport and others (2014)</a>, the pink spot; <a href="https://europepmc.org/article/MED/28235909">Davenport (2017)</a>, salt glands; <a href="https://doi.org/10.1139/z04-110">James and Mrosovsky (2004)</a>, body temperature; <a href="https://europepmc.org/article/MED/19684207">Davenport and others (2009)</a>, cold dives.</p></details>
+
+<h2 id="numbers">Are leatherbacks endangered, and how many are left?</h2>
+<p>Yes. The United States has listed the leatherback as endangered since 1970, and a 2020 review found all seven of its populations at high risk of extinction. The IUCN Red List rates the species Vulnerable worldwide, in an assessment from 2013 that it marks as needing an update.</p>
+<p>Nobody has a full count. The 2020 review added up about 32,000 nesting females on the beaches that are watched every year, an index and not a census. The IUCN's 2013 figure was about 54,000 nests a year worldwide, down 40% in three turtle generations.</p>
+<ul class="orca-points">
+  <li><strong>The Pacific is worst.</strong> Nesting has fallen by about 97% in the eastern Pacific and 83% in the western Pacific. The number feeding off California has dropped from about 128 a year to about 55.</li>
+  <li><strong>The Atlantic is no longer safe.</strong> The IUCN rated the northwest Atlantic population Least Concern in 2013 and Endangered in 2019, after nests fell by about 60%.</li>
+  <li><strong>Florida is a bright spot.</strong> It counted 2,012 leatherback nests in 2025, and counts on its index beaches rose from 2018 to 2025.</li>
+</ul>
+<details class="more-fold">
+  <summary>Table: the seven populations</summary>
+  <table class="size-table">
+    <thead><tr><th scope="col">Population</th><th scope="col">Nesting females counted</th><th scope="col">IUCN Red List</th></tr></thead>
+    <tbody>
+      {% for r in d.regions %}<tr><th scope="row">{{ r.name }}<small>{{ r.note }}</small></th><td data-l="Nesting females counted">{{ r.females }}</td><td data-l="IUCN Red List">{{ r.iucn }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="oc-caption">Nesting females are the index from the 2020 US status review: the females using the beaches that are monitored, not every female alive.</p>
+</details>
+
+<h3 id="threats">What threatens leatherbacks, and what helps?</h3>
+<p>Fishing gear is the main threat.</p>
+{{ threats(d.threats) }}
+<p>International trade in leatherbacks has been banned since 1977. Since a large area off the US West Coast began closing to drift gillnets each autumn, leatherback catches there have fallen from 10 to 25 a year to fewer than 2.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.iucnSrc[1] }}">IUCN Red List (2013)</a>; <a href="https://www.iucnredlist.org/species/46967827/184748440">IUCN Red List, northwest Atlantic subpopulation (2019)</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2020-08-10/html/2020-16277.htm">NOAA Fisheries and US Fish and Wildlife Service, 12-month finding (2020)</a>; <a href="https://repository.library.noaa.gov/view/noaa/25629">status review (2020)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, leatherback turtle</a>; <a href="https://www.fisheries.noaa.gov/feature-story/pacific-leatherback-turtles-west-coast-disappearing-new-survey-shows">NOAA Fisheries, Pacific leatherbacks off the West Coast</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/statewide/">Florida Fish and Wildlife Conservation Commission, nesting totals</a>; <a href="https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/CR/2013/2013Tapilatu.pdf">Tapilatu and others (2013)</a>; <a href="https://chelonian.org/wp-content/uploads/file/CCB%20Vol%202%20No%202%20(1996)/Chan_and_Liew_1996.pdf">Chan and Liew (1996)</a>, Malaysia; <a href="https://europepmc.org/article/MED/19135688">Mrosovsky, Ryan and James (2009)</a>, plastic; <a href="https://www.fisheries.noaa.gov/action/turtle-excluder-device-opening-final-rule">NOAA Fisheries, turtle excluder device rule (2003)</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2017.00260/full">Swimmer and others (2017)</a>, longline rules; <a href="https://www.speciesplus.net/species#/taxon_concepts/4062/legal">Species+, CITES listing</a>.</p></details>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers how sea turtles live, navigate and return to the beaches where they hatched, the threats they face, and practical ways anyone can help.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, {{ sp.name }}</a>; <a href="https://library.dbca.wa.gov.au/FullTextFiles/070964.pdf">US Fish and Wildlife Service synopsis (2012)</a>; <a href="https://repository.library.noaa.gov/view/noaa/5891/noaa_5891_DS1.pdf">Morgan (1989)</a>; <a href="https://www.int-res.com/abstracts/esr/v4/n1-2/p23-31">Doyle and others (2008)</a>; <a href="https://www.cambridge.org/core/journals/marine-biodiversity-records/article/abs/prolonged-deep-dives-by-the-leatherback-turtle-dermochelys-coriacea-pushing-their-aerobic-dive-limits/1F9A243B906193C9823299F7F337156A">López-Mendilaharsu and others (2009)</a>; <a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
+{#- all-sources:start (written by a script from the section sources; keep the count in the summary right) -#}
+<details class="src-fold src-all"><summary>Show all 95 sources</summary>
+<p class="sources-group">Agencies, museums and official records</p>
+<ul class="sources">
+  <li><a href="{{ sp.noaa }}">NOAA Fisheries: leatherback turtle species profile</a></li>
+  <li><a href="https://library.dbca.wa.gov.au/FullTextFiles/070964.pdf">Eckert, Wallace, Frazier, Eckert and Pritchard (2012). Synopsis of the biological data on the leatherback sea turtle. US Fish and Wildlife Service, Biological Technical Publication BTP-R4015-2012</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/25629">NOAA Fisheries and US Fish and Wildlife Service (2020). Endangered Species Act status review of the leatherback turtle</a></li>
+  <li><a href="https://www.govinfo.gov/content/pkg/FR-2020-08-10/html/2020-16277.htm">NOAA Fisheries and US Fish and Wildlife Service (2020). 12-month finding on the leatherback turtle, 85 Federal Register 48332</a></li>
+  <li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a></li>
+  <li><a href="https://www.iucnredlist.org/species/46967827/184748440">IUCN Red List: Dermochelys coriacea, northwest Atlantic Ocean subpopulation (assessed 2019)</a></li>
+  <li><a href="https://www.speciesplus.net/species#/taxon_concepts/4062/legal">Species+ (UNEP-WCMC and the CITES Secretariat): Dermochelys coriacea, CITES Appendix I</a></li>
+  <li><a href="https://www.marinespecies.org/aphia.php?p=taxdetails&amp;id=137209">World Register of Marine Species: Dermochelys coriacea (Vandelli, 1761)</a></li>
+  <li><a href="https://reptile-database.reptarium.cz/species?genus=Dermochelys&amp;species=coriacea">The Reptile Database: Dermochelys coriacea</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances">NOAA Fisheries: marine life viewing guidelines and distances</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/report">NOAA Fisheries: report a stranded or injured marine animal</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/new-england-mid-atlantic/marine-life-distress/sea-turtle-disentanglement-network">NOAA Fisheries: sea turtle disentanglement network</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/pacific-leatherback-turtles-west-coast-disappearing-new-survey-shows">NOAA Fisheries: Pacific leatherback turtles off the West Coast are disappearing, new survey shows</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/action/turtle-excluder-device-opening-final-rule">NOAA Fisheries: turtle excluder device opening, final rule (2003)</a></li>
+  <li><a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/leatherback/">Florida Fish and Wildlife Conservation Commission: leatherback nesting in Florida</a></li>
+  <li><a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/statewide/">Florida Fish and Wildlife Conservation Commission: statewide nesting totals</a></li>
+  <li><a href="https://myfwc.com/wildlifehabitats/wildlife/sea-turtle/where-to-view/">Florida Fish and Wildlife Conservation Commission: where to view sea turtles</a></li>
+  <li><a href="https://myfwc.com/research/wildlife/sea-turtles/florida/faq/">Florida Fish and Wildlife Conservation Commission: sea turtle frequently asked questions</a></li>
+  <li><a href="https://myfwc.com/research/wildlife/sea-turtles/mortality/contact/">Florida Fish and Wildlife Conservation Commission: report a sick, injured or dead sea turtle</a></li>
+  <li><a href="https://myfwc.com/media/02rnu3ea/fwc-mtconservationhandbook.pdf">Florida Fish and Wildlife Conservation Commission (2016). Marine Turtle Conservation Handbook</a></li>
+  <li><a href="https://myfwc.com/media/11936/crawlidentificationguidelines.pdf">Florida Fish and Wildlife Conservation Commission: nesting beach surveys, crawl identification</a></li>
+  <li><a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0300-0399/0379/Sections/0379.2431.html">Florida Statutes, section 379.2431: Marine Turtle Protection Act</a></li>
+  <li><a href="https://www.fws.gov/refuge/sandy-point">US Fish and Wildlife Service: Sandy Point National Wildlife Refuge</a></li>
+  <li><a href="https://www.nps.gov/ever/learn/nature/seaturtles.htm">US National Park Service, Everglades National Park: sea turtles</a></li>
+  <li><a href="https://agriculture.gov.tt/?p=13803">Trinidad and Tobago Ministry of Agriculture, Land and Fisheries: turtle nesting season notice</a></li>
+  <li><a href="https://www.sinac.go.cr/ES/ac/act/pnmlb/Paginas/default.aspx">SINAC, Costa Rica: Las Baulas National Marine Park (in Spanish)</a></li>
+  <li><a href="https://faolex.fao.org/docs/pdf/cos220173.pdf">Costa Rica: public use regulation for Las Baulas National Marine Park (in Spanish), on FAOLEX</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/leatherback-sea-turtle-atlantic-2022.html">COSEWIC (2022). Assessment and status report on the leatherback sea turtle, Atlantic population. Government of Canada</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/leatherback-sea-turtle-2012.html">COSEWIC (2012). Assessment and status report on the leatherback sea turtle in Canada. Government of Canada</a></li>
+  <li><a href="https://dfo-mpo.gc.ca/species-especes/seaturtles-tortuesmarines/faq-eng.html">Fisheries and Oceans Canada: sea turtles, frequently asked questions</a></li>
+  <li><a href="https://assets.publishing.service.gov.uk/media/623357f28fa8f504a6d54c7a/Appendix_1a_6_-_Marine_reptiles.pdf">UK Government: Offshore Energy Strategic Environmental Assessment 4, Appendix 1a.6, marine reptiles</a></li>
+  <li><a href="https://www.legislation.gov.uk/uksi/2017/1012/schedule/2">UK: Conservation of Habitats and Species Regulations 2017, Schedule 2</a></li>
+  <li><a href="https://www.irishstatutebook.ie/eli/1990/si/112/made/en/print">Ireland: Statutory Instrument No. 112 of 1990, Wildlife Act 1976 (Protection of Wild Animals) Regulations</a></li>
+  <li><a href="https://www.daera-ni.gov.uk/articles/other-marine-animals-sharks-marine-turtles-jellyfish">Department of Agriculture, Environment and Rural Affairs, Northern Ireland: sharks, marine turtles and jellyfish</a></li>
+  <li><a href="https://bdmlr.org.uk/what-to-do-if">British Divers Marine Life Rescue: what to do if you find a stranded animal</a></li>
+  <li><a href="https://ukstrandings.org/">UK Cetacean Strandings Investigation Programme</a></li>
+  <li><a href="https://strandings.org/report/">Scottish Marine Animal Stranding Scheme: report a stranding</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/2025/11/UK-Turtle-Code.pdf">Marine Environmental Monitoring and partners (2025). The United Kingdom and Irish Turtle Code</a></li>
+  <li><a href="https://strandings.com/annual-reports/">Marine Environmental Monitoring: British and Irish marine turtle strandings and sightings, annual reports</a></li>
+  <li><a href="https://iwdg.ie/iwdg-2023-strandings-summary-report/">Irish Whale and Dolphin Group: 2023 strandings summary report</a></li>
+  <li><a href="https://iwdg.ie/live-strandings/">Irish Whale and Dolphin Group: live strandings</a></li>
+  <li><a href="https://museum.wales/articles/1009/The-largest-turtle-in-the-world">Amgueddfa Cymru, Museum Wales: the largest turtle in the world</a></li>
+  <li><a href="https://museum.wales/cardiff/natural-history/">Amgueddfa Cymru, Museum Wales: National Museum Cardiff, natural history galleries</a></li>
+  <li><a href="https://www.peoplescollection.wales/items/1561976">People's Collection Wales: the warden's account of the Harlech turtle</a></li>
+  <li><a href="https://www.nhm.ac.uk/discover/sea-turtles-serene-marine-marvels.html">Natural History Museum, London: sea turtles</a></li>
+  <li><a href="https://www.guinnessworldrecords.com/world-records/largest-chelonian">Guinness World Records: largest chelonian, cited for the weight it prints</a></li>
+  <li><a href="https://blog.nature.org/2024/05/26/meet-the-leatherback-a-giant-deep-diving-migrant-of-the-open-seas/">The Nature Conservancy (2024). Meet the leatherback, with the 2023 dive report</a></li>
+  <li><a href="https://www.seaturtlestatus.org/articles/2008/1/29/pacific-leatherback-sets-long-distance-record">Dutton, Benson and Hitipeuw (2008). Pacific leatherback sets long-distance record. State of the World's Sea Turtles Report, volume 3</a></li>
+  <li><a href="https://www.seaturtlestatus.org/articles/faq-what-are-the-natural-predators-of-sea-turtles">State of the World's Sea Turtles Report: what are the natural predators of sea turtles?</a></li>
+  <li><a href="https://animals.sandiegozoo.org/animals/turtle-and-tortoise">San Diego Zoo Wildlife Alliance: turtle and tortoise</a></li>
+</ul>
+<p class="sources-group">Journal papers and scientific reports</p>
+<ul class="sources">
+  <li><a href="https://repository.library.noaa.gov/view/noaa/5891/noaa_5891_DS1.pdf">Morgan (1989). Occurrence of leatherback turtles in the British Isles in 1988, with reference to a record specimen. Proceedings of the Ninth Annual Workshop on Sea Turtle Conservation and Biology, NOAA Technical Memorandum NMFS-SEFC-232, pages 119 to 120</a></li>
+  <li><a href="http://www.seaturtle.org/mtn/archives/mtn43/mtn43p2.shtml">Eckert and Luginbuhl (1988). Death of a giant. Marine Turtle Newsletter 43</a></li>
+  <li><a href="http://www.seaturtle.org/mtn/archives/mtn48/mtn48p1.shtml">Davenport and others (1990). Metal and PCB concentrations in the Harlech leatherback. Marine Turtle Newsletter 48</a></li>
+  <li><a href="http://www.seaturtle.org/mtn/archives/mtn47/mtn47p14.shtml">Firdous (1989). Male leatherback strands in Karachi. Marine Turtle Newsletter 47</a></li>
+  <li><a href="https://peerj.com/articles/715/">McClain and others (2015). Sizing ocean giants. PeerJ</a></li>
+  <li><a href="https://www.int-res.com/articles/meps2006/318/m318p255.pdf">Georges and Fossette (2006). Estimating body mass in leatherback turtles. Marine Ecology Progress Series</a></li>
+  <li><a href="https://www.int-res.com/articles/meps2007/337/m337p245.pdf">James, Sherrill-Mix and Myers (2007). Population characteristics and seasonal migrations of leatherbacks at high latitudes. Marine Ecology Progress Series</a></li>
+  <li><a href="https://www.int-res.com/articles/esr2009/8/n008p165.pdf">Avens and others (2009). Use of skeletochronology to estimate age of leatherback sea turtles. Endangered Species Research</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1559844/">James, Myers and Ottensmeyer (2005). Behaviour of leatherback sea turtles during the migratory cycle. Proceedings of the Royal Society B</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0033259">Heaslip, Iverson, Bowen and James (2012). Jellyfish support high energy intake of leatherback sea turtles. PLOS ONE</a></li>
+  <li><a href="https://europepmc.org/article/MED/28235909">Davenport (2017). Crying a river: how much salt-laden jelly can a leatherback turtle really eat? Journal of Experimental Biology</a></li>
+  <li><a href="https://glasgownaturalhistory.org.uk/gn28_3/O'Reilly_etal_barnacles.pdf">O'Reilly, Penrose, Duncan and McCoy (2025). Additional records of barnacles from stranded turtles around the British Isles. The Glasgow Naturalist</a></li>
+  <li><a href="https://iucn-mtsg.org/s/06-taxonomy-external-morphology-and-species-identification.pdf">Pritchard and Mortimer (1999). Taxonomy, external morphology and species identification. IUCN/SSC Marine Turtle Specialist Group</a></li>
+  <li><a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell, Penrose, Witt and Godley (2020). Long-term insights into marine turtle sightings, strandings and captures around the UK and Ireland (1910 to 2018). Journal of the Marine Biological Association of the United Kingdom. CC BY 4.0</a></li>
+  <li><a href="https://www.ucc.ie/en/media/research/planforbio/pdfs/jellyfish_turtles.pdf">Houghton and others (2006). Jellyfish aggregations and leatherback turtle foraging patterns in a temperate coastal environment. Ecology</a></li>
+  <li><a href="https://www.int-res.com/abstracts/esr/v4/n1-2/p23-31">Doyle and others (2008). Leatherback turtles satellite-tagged in European waters. Endangered Species Research</a></li>
+  <li><a href="https://europepmc.org/article/MED/18689410">Houghton, Doyle, Davenport, Wilson and Hays (2008). The role of infrequent and extraordinary deep dives in leatherback turtles. Journal of Experimental Biology</a></li>
+  <li><a href="https://www.cambridge.org/core/journals/marine-biodiversity-records/article/abs/prolonged-deep-dives-by-the-leatherback-turtle-dermochelys-coriacea-pushing-their-aerobic-dive-limits/1F9A243B906193C9823299F7F337156A">López-Mendilaharsu, Rocha, Domingo, Wallace and Miller (2009). Prolonged deep dives by the leatherback turtle: pushing their aerobic dive limits. Marine Biodiversity Records 2, e35</a></li>
+  <li><a href="https://doi.org/10.1890/ES11-00053.1">Benson and others (2011). Large-scale movements and high-use areas of western Pacific leatherback turtles. Ecosphere</a></li>
+  <li><a href="https://europepmc.org/article/MED/12409495">Eckert (2002). Swim speed and movement patterns of gravid leatherback sea turtles at St Croix, US Virgin Islands. Journal of Experimental Biology</a></li>
+  <li><a href="https://doi.org/10.1139/z04-110">James and Mrosovsky (2004). Body temperatures of leatherback turtles in temperate waters off Nova Scotia, Canada. Canadian Journal of Zoology</a></li>
+  <li><a href="https://europepmc.org/article/MED/19684207">Davenport and others (2009). Fat head: an analysis of head and neck insulation in the leatherback turtle. Journal of Experimental Biology</a></li>
+  <li><a href="https://georgehbalazs.com/wp-content/uploads/2020/06/Pineal-JEMBE-paper-on-line.pdf">Davenport, Jones, Work and Balazs (2014). Pink spot, white spot: the pineal skylight of the leatherback turtle. Journal of Experimental Marine Biology and Ecology</a></li>
+  <li><a href="https://www.cambridge.org/core/journals/oryx/article/satellite-tracking-highlights-difficulties-in-the-design-of-effective-protected-areas-for-critically-endangered-leatherback-turtles-dermochelys-coriacea-during-the-internesting-period/FAFBBD27EEDA6F47A90FB49B572DF94A">Witt and others (2008). Satellite tracking highlights difficulties in the design of effective protected areas for leatherback turtles during the internesting period. Oryx</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0063525">Nel, Punt and Hughes (2013). Are coastal protected areas always effective in achieving population recovery? PLOS ONE</a></li>
+  <li><a href="https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/CR/2013/2013Tapilatu.pdf">Tapilatu and others (2013). Long-term decline of the western Pacific leatherback. Ecosphere</a></li>
+  <li><a href="https://chelonian.org/wp-content/uploads/file/CCB%20Vol%202%20No%202%20(1996)/Chan_and_Liew_1996.pdf">Chan and Liew (1996). Decline of the leatherback population in Terengganu, Malaysia, 1956 to 1995. Chelonian Conservation and Biology</a></li>
+  <li><a href="https://europepmc.org/article/MED/19135688">Mrosovsky, Ryan and James (2009). Leatherback turtles: the menace of plastic. Marine Pollution Bulletin</a></li>
+  <li><a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2017.00260/full">Swimmer and others (2017). Sea turtle bycatch mitigation in US longline fisheries. Frontiers in Marine Science</a></li>
+</ul>
+<p class="sources-group">For comparison: other turtles, living and extinct</p>
+<ul class="sources">
+  <li><a href="https://www.fisheries.noaa.gov/species/green-turtle">NOAA Fisheries: green turtle</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">NOAA Fisheries: loggerhead turtle</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">NOAA Fisheries: hawksbill turtle</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/olive-ridley-turtle">NOAA Fisheries: olive ridley turtle</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">NOAA Fisheries: Kemp's ridley turtle</a></li>
+  <li><a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/turtles/species/flatback-turtle">Queensland Government: flatback turtle</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/flatback-turtles">Government of Western Australia, North West Shelf Flatback Turtle Conservation Program: flatback turtles</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5709378">Chiari and others (2017). Self-righting potential and the evolution of shell shape in Galápagos tortoises. Scientific Reports</a></li>
+  <li><a href="https://nationalzoo.si.edu/animals/aldabra-tortoise">Smithsonian's National Zoo and Conservation Biology Institute: Aldabra tortoise</a></li>
+  <li><a href="https://www.fws.gov/species/alligator-snapping-turtle-macrochelys-temminckii">US Fish and Wildlife Service: alligator snapping turtle</a></li>
+  <li><a href="https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/15641/Worlds-Most-Endangered-Turtle-Gets-Some-Good-News-In-2020.aspx">Wildlife Conservation Society (2020). World's most endangered turtle gets some good news</a></li>
+  <li><a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_4_Nos1-4(2001-2005)/Pritchard_2001a.pdf">Pritchard (2001). Observations on body size, sympatry and niche divergence in softshell turtles. Chelonian Conservation and Biology</a></li>
+  <li><a href="https://zenodo.org/records/1450158">Wieland (1909). Revision of the Protostegidae. American Journal of Science</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11557996">Hermanson and Evers (2024). On the body size of fossil and living turtles, with a new measurement of the Vienna Archelon. Ecology and Evolution</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7015691">Cadena and others (2020). The anatomy, paleobiology and evolutionary relationships of the largest extinct side-necked turtle. Science Advances</a></li>
+  <li><a href="https://www.nhm.ac.uk/discover/giant-prehistoric-turtles.html">Natural History Museum, London: giant prehistoric turtles</a></li>
+</ul>
+</details>
+{#- all-sources:end -#}
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+<script>
+/* Folding. On phones the contents list starts closed; on wider screens it stays open.
+   Before printing, every folded list opens. Without this script everything is open. */
+(function () {
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+  var set = function () {
+    folds.forEach(function (el) {
+      var n = el.getAttribute("data-fold-name");
+      if (narrow.matches) { el.open = false; if (n) el.setAttribute("name", n); }
+      else { el.removeAttribute("name"); el.open = true; }
+    });
+  };
+  set();
+  if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+    if (s && !narrow.matches) e.preventDefault();
+  });
+  var shut = [];
+  window.addEventListener("beforeprint", function () {
+    shut = [].slice.call(document.querySelectorAll(".species-main details:not([open])"));
+    shut.forEach(function (el) { el.removeAttribute("name"); el.open = true; });
+  });
+  window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; set(); });
+})();
+</script>

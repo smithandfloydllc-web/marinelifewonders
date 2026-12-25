@@ -39,7 +39,7 @@ The script counts research-grade observations licensed CC0 or CC BY and follows 
 
 ## Animal page recipe
 
-Taken from the orca and blue whale pages. Later animal pages follow it. A page with `"custom": true` in `species.json` has its body in `src/_includes/species-{slug}.njk`.
+Taken from the orca and blue whale pages. Later animal pages follow it. A page with `"custom": true` in `species.json` (marine mammals) or `turtles.json` (sea turtles) has its body in `src/_includes/species-{slug}.njk`. The leatherback is the first sea turtle page built this way.
 
 **Order**
 
@@ -52,7 +52,7 @@ Taken from the orca and blue whale pages. Later animal pages follow it. A page w
 
 **Length**
 
-About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-whale` counts them: the page body with its folds closed, without the contents list, the drawings or the quiz. The blue whale page is 4,077 and the orca page 4,145.
+About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-whale` (or `leatherback-sea-turtle`) counts them: the page body with its folds closed, without the contents list, the drawings or the quiz. The blue whale page is 4,077 and the orca page 4,145. The leatherback page is 4,421: it also carries a Britain and Ireland section, beach tracks and a who-to-call table. The single letters in a month strip are not counted.
 
 - Fold each section's sources behind its "Sources" link (`details.src-fold`), and the full list at the end.
 - Fold long reference tables behind a label that says what is in them (`details.more-fold`, with a summary that starts "Table:"). The print script opens every fold.
@@ -74,6 +74,8 @@ Use a display where a figure is easier to see than to read: the glance band, bar
 
 - Feet and meters for lengths, miles and kilometers for distances.
 - Pounds and tonnes for weights. Add one sentence giving the animal's main weight in US tons, labeled as US tons, and use "tons" nowhere else. Before converting a source's "tons", check which ton it means: NOAA's are US tons of 2,000 pounds, and most journal papers mean metric tonnes even when they write "tons". If the source does not make it clear, leave the figure out.
+- For an animal that weighs less than a tonne, use pounds and kilograms instead, as the leatherback page does. Its one US tons sentence says the record turtle was just over one ton.
+- Say what every length measures. A turtle's length may be its shell or the whole animal, and sources often do not say which.
 - A figure that appears on more than one page must be the same on each. The blue whale's food is about 16 tonnes (35,000 pounds) on a feeding day everywhere, and NOAA's lower figure is mentioned only on the blue whale page.
 
 ## Data displays on animal pages
@@ -113,7 +115,27 @@ The blue whale page (`src/_includes/species-blue-whale.njk`) leads with size. It
 
 "You beside a blue whale" is a finished picture in the HTML, for a person 5 ft 7 in (170 cm) tall. The script only shows the height boxes and redraws the picture, so the page works without JavaScript. Nothing a visitor types is sent or stored. To give another animal the tool, add a `you` entry (`m`, `ft`, `name` and the default height) and call `{{ youBeside(d.you) }}{{ youScript() }}`; `blueWhale()` is the only animal it draws so far.
 
-The list of all sources at the foot of the blue whale page sits between two `all-sources` comments. Every link in a section's "Sources" line must also be in that list, and the number in "Show all N sources" must match.
+The list of all sources at the foot of the blue whale and leatherback pages sits between two `all-sources` comments. Every link in a section's "Sources" line must also be in that list, and the number in "Show all N sources" must match.
+
+## Turtle drawings, tracks and month strips
+
+The leatherback page (`src/_includes/species-leatherback-sea-turtle.njk`) leads with size and reuses the blue whale and orca displays. Its own drawings are in `src/_includes/turtle-art.njk`, each drawn in real units so that they share one scale.
+
+| What | Where |
+| --- | --- |
+| The leatherback and the six hard-shelled turtles seen from above (`leatherback`, `hardTurtle`) | `src/_includes/turtle-art.njk` |
+| A leatherback at the surface (`leatherbackSurface`) and beach tracks (`track`, with keys `leatherback`, `green`, `loggerhead`) | `src/_includes/turtle-art.njk` |
+| The turtle height tool (`youBesideTurtle`, `youTurtleScript`) | `src/_includes/turtle-art.njk` |
+| Months by place (`monthRows`) | `src/_includes/displays.njk` |
+| The numbers and labels (`you`, `sizes`, `heaviest`, `everShell`, `everWeight`, `nesting`, `feeding`, `britain`, `depth`, `regions`, `threats`) | `leatherback-sea-turtle` in `src/_data/animalDisplays.json` |
+| Styles | the turtle, track and month blocks in `src/css/style.css` |
+
+- The height tool shows a typical adult (2 m from nose to tail) with a dashed line at the longest on record. Like the blue whale tool, it is a finished picture in the HTML and works without JavaScript.
+- `monthRows` takes rows of `{ place, country, on, months, note }`. `on` is twelve characters, January to December: `0` is out of season, `1` in season and `2` the peak. The months are also written out in words, so nothing depends on color.
+- The Britain and Ireland strip is redrawn from Figure 3c of Botterell and others (2020), which is CC BY 4.0 and is credited under the strip. The paper prints each month as a share of records and gives no counts, so the strip shows the peak months without numbers.
+- The seven-turtle drawing uses the top of each species' adult range as a shell length. Only the hawksbill and flatback sources say that the length is the shell.
+- The leatherback's "Length" quick fact must keep a figure in feet, because the A to Z list, the sea turtles index and the compare tool read the largest "feet" figure from it.
+- The record turtle's weight is 2,016 pounds (914 kg) on every page, from the original report (Morgan, 1989). The deepest dive is 4,199 feet (1,280 m) on every page, from Doyle and others (2008).
 
 ## Commands
 

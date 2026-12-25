@@ -11,9 +11,11 @@ eleventyComputed:
   title: "{{ sp.title | safe }}"
   metaTitle: "{{ sp.title | safe }} | Marine Life Wonders"
   description: "{{ sp.description | safe }}"
+  modified: "{{ sp.modified }}"
 base: /sea-turtles/
 ---
 {% from "pic.njk" import pic, thumb, headPhoto %}
+{% from "displays.njk" import glance %}
 {% set b = books | bookBySlug("sea-turtles") %}
 <article class="wrap species">
   <header class="page-head{% if photos[sp.slug] %} page-head--photo{% endif %}">
@@ -26,13 +28,22 @@ base: /sea-turtles/
   {% if photos[sp.slug] %}{{ headPhoto(sp.slug, photos[sp.slug]) }}{% endif %}
   </header>
 
+  {#- An animal with a "glance" entry in src/_data/animalDisplays.json shows that band here in place of the key figures. -#}
+  {%- if animalDisplays[sp.slug] and animalDisplays[sp.slug].glance %}
+  {{ glance(animalDisplays[sp.slug].glance, "at-a-glance") }}
+  {%- else %}
   <dl class="key-stats">
     {% for k in sp.facts | keyStats %}<div><dt>{{ k.label }}</dt><dd><strong>{{ k.value }}</strong>{% if k.note %}<span>{{ k.note }}</span>{% endif %}</dd></div>
     {% endfor %}
   </dl>
+  {%- endif %}
 
   <div class="species-grid">
     <div class="species-main">
+      {#- A profile with "custom": true in turtles.json has its own body in src/_includes/species-{slug}.njk. -#}
+      {%- if sp.custom %}
+      {% include "species-" + sp.slug + ".njk" %}
+      {%- else %}
       <h2 class="sheet">Quick facts</h2>
       <table class="facts sheet">
         <tbody>
@@ -68,6 +79,7 @@ base: /sea-turtles/
       </ul>
       {% include "page-tools.njk" %}
       <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      {%- endif %}
     </div>
     <aside class="species-side">
       <p class="side-head">More sea turtles</p>

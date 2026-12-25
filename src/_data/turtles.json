@@ -205,6 +205,9 @@
  },
  {
   "slug": "leatherback-sea-turtle",
+  "custom": true,
+  "modified": "2026-12-24",
+  "reviewed": "2026-12-24",
   "name": "Leatherback sea turtle",
   "sci": "Dermochelys coriacea",
   "wiki": "https://en.wikipedia.org/wiki/Leatherback_sea_turtle",
@@ -214,9 +217,9 @@
    "https://www.iucnredlist.org/species/6494/43526147"
   ],
   "group": "Leatherback family",
-  "title": "Leatherback Sea Turtle: The Largest Turtle in the World",
-  "description": "The leatherback is the largest turtle on Earth: 5 to 6 feet long and up to 1,000 pounds, with a soft, leathery shell. It eats jellyfish, dives 4,000 feet and swims 10,000 miles a year.",
-  "lead": "The leatherback sea turtle (Dermochelys coriacea) is the largest turtle in the world: 5 to 6 feet long and 750 to 1,000 pounds. It is the only sea turtle without a hard shell, it lives almost entirely on jellyfish, and it travels farther than almost any other animal on Earth.",
+  "title": "Leatherback Sea Turtle: Size of the Biggest Turtle in the World",
+  "description": "The leatherback is the biggest turtle in the world: about 6.5 feet (2 m) and 750 to 1,000 pounds. See it to scale, plus the record turtle and its tracks.",
+  "lead": "The leatherback sea turtle (Dermochelys coriacea) is the biggest turtle in the world. A typical adult is about 6 and a half feet (2 m) from nose to tail and weighs 750 to 1,000 pounds (340 to 454 kg). The heaviest ever weighed, a male found in Wales in 1988, was 2,016 pounds (914 kg).",
   "facts": [
    [
     "Scientific name",
@@ -228,11 +231,15 @@
    ],
    [
     "Length",
-    "5 to 6 feet (about 1.5 to 1.8 m)"
+    "Typical adult about 6.5 feet (2 m) from nose to tail; shell about 5 feet (1.5 m). Record: 9.5 feet (2.9 m)"
    ],
    [
     "Weight",
-    "750 to 1,000 pounds"
+    "Typical adult 750 to 1,000 pounds (340 to 454 kg). Record: 2,016 pounds (914 kg), Wales, 1988"
+   ],
+   [
+    "Hatchling",
+    "2.2 to 2.6 inches (55 to 65 mm) long"
    ],
    [
     "Lifespan",
@@ -248,7 +255,7 @@
    ],
    [
     "Diving",
-    "To about 4,000 feet, for up to 85 minutes"
+    "Deepest recorded dive 4,199 feet (1,280 m); longest recorded dive 86.5 minutes"
    ],
    [
     "Range",
@@ -263,51 +270,8 @@
     "Endangered (listed 1970)"
    ]
   ],
-  "sections": [
-   {
-    "h": "A shell made of skin",
-    "p": [
-     "Instead of hard scutes, the leatherback's back is covered in mostly black, rubbery skin over a layer of small bones, with seven ridges running down its length to a blunt point. Its front flippers are longer, for its size, than any other sea turtle's. NOAA notes that the species has existed in its current form since the age of the dinosaurs."
-    ]
-   },
-   {
-    "h": "A jellyfish specialist",
-    "p": [
-     "Leatherbacks feed on soft-bodied open-ocean animals such as jellyfish and salps. Sharp-edged jaws with tooth-like points, and backward-pointing spines lining the mouth and throat, let them hold on to slippery prey. To find it they dive to about 4,000 feet, deeper than any other turtle, and can stay down for up to 85 minutes."
-    ]
-   },
-   {
-    "h": "Record-breaking travelers",
-    "p": [
-     "Some leatherbacks swim more than 10,000 miles a year between nesting beaches and feeding grounds. Western Pacific leatherbacks cross the entire Pacific, a trip of nearly 7,000 miles that takes 10 to 12 months. Females return to nest every 2 to 4 years, laying several clutches of around 100 eggs about 8 to 12 days apart."
-    ]
-   },
-   {
-    "h": "A species in trouble",
-    "p": [
-     "The global population has fallen by about 40 percent over the past three generations, and Pacific leatherbacks have fared far worse. Eastern Pacific nesting has dropped by more than 90 percent, and the largest Western Pacific nesting population by more than 80 percent. In Malaysia, nesting fell from about 10,000 nests in 1953 to fewer than two a year since 2003.",
-     "Bycatch in fishing gear is the main threat. Others are hunting of turtles and eggs, lost nesting beaches, vessel strikes, plastic and other debris they can swallow or get tangled in, and hotter sand that can kill eggs or skew hatchling sex ratios."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "How big is a leatherback sea turtle?",
-    "Adults are 5 to 6 feet long and weigh 750 to 1,000 pounds, making them the largest turtles in the world."
-   ],
-   [
-    "What do leatherback sea turtles eat?",
-    "Jellyfish and other soft-bodied prey such as salps. Spines in the mouth and throat help them hold on to it."
-   ],
-   [
-    "How deep can a leatherback dive?",
-    "To about 4,000 feet, deeper than any other turtle, and for up to 85 minutes."
-   ],
-   [
-    "Are leatherback sea turtles endangered?",
-    "The IUCN lists the species as Vulnerable worldwide, but Pacific populations have collapsed. In the US, the leatherback has been listed as endangered since 1970."
-   ]
-  ]
+  "sections": [],
+  "faq": []
  },
  {
   "slug": "hawksbill-sea-turtle",

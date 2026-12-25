@@ -66,13 +66,17 @@
     "id": "largest-turtle",
     "record": "Largest turtle",
     "holder": "Leatherback sea turtle",
-    "figure": "5 to 6 feet and 750 to 1,000 pounds",
+    "figure": "About 6.5 feet (2 m) and 750 to 1,000 pounds; the record is 2,016 pounds (914 kg)",
     "url": "/sea-turtles/leatherback-sea-turtle/",
-    "p": "Leatherbacks are the largest turtle in the world, on land or at sea.",
+    "p": "Leatherbacks are the largest turtle in the world, on land or at sea. A typical adult is about 6.5 feet (2 m) from nose to tail. The heaviest ever weighed, a male found dead in Wales in 1988, was 2,016 pounds (914 kg) and 9.5 feet (2.9 m) long.",
     "src": [
      [
       "NOAA Fisheries, leatherback turtle",
       "https://www.fisheries.noaa.gov/species/leatherback-turtle"
+     ],
+     [
+      "Morgan (1989), the original report on the record turtle",
+      "https://repository.library.noaa.gov/view/noaa/5891/noaa_5891_DS1.pdf"
      ]
     ]
    },
@@ -164,10 +168,18 @@
     "id": "deepest-turtle-dive",
     "record": "Deepest-diving turtle",
     "holder": "Leatherback sea turtle",
-    "figure": "About 4,000 feet, for up to 85 minutes",
+    "figure": "4,199 feet (1,280 m); the longest dive lasted 86.5 minutes",
     "url": "/sea-turtles/leatherback-sea-turtle/",
-    "p": "Leatherbacks dive to about 4,000 feet, deeper than any other turtle. NOAA Fisheries notes that this is deeper than most marine mammals go.",
+    "p": "The deepest leatherback dive in a scientific paper reached 4,199 feet (1,280 m), deeper than any other turtle. NOAA Fisheries rounds the figure to nearly 4,000 feet and notes that this is deeper than most marine mammals go.",
     "src": [
+     [
+      "Doyle and others (2008), Endangered Species Research",
+      "https://www.int-res.com/abstracts/esr/v4/n1-2/p23-31"
+     ],
+     [
+      "López-Mendilaharsu and others (2009), Marine Biodiversity Records",
+      "https://doi.org/10.1017/S1755267208000390"
+     ],
      [
       "NOAA Fisheries, leatherback turtle",
       "https://www.fisheries.noaa.gov/species/leatherback-turtle"

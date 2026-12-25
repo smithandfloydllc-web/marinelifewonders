@@ -281,15 +281,15 @@
   ],
   "/sea-turtles/leatherback-sea-turtle/": [
     {
-      "q": "How big is an adult leatherback, the largest turtle in the world?",
+      "q": "How much does a typical adult leatherback, the biggest turtle in the world, weigh?",
       "options": [
-        "2 to 3 feet long and 100 to 150 pounds",
-        "3 to 4 feet long and 250 to 400 pounds",
-        "5 to 6 feet long and 750 to 1,000 pounds",
-        "10 to 12 feet long and 3,000 to 4,000 pounds"
+        "100 to 150 pounds (45 to 68 kg)",
+        "250 to 400 pounds (113 to 181 kg)",
+        "750 to 1,000 pounds (340 to 454 kg)",
+        "3,000 to 4,000 pounds (1,360 to 1,810 kg)"
       ],
       "answer": 2,
-      "why": "The leatherback is the largest turtle in the world: 5 to 6 feet long and 750 to 1,000 pounds."
+      "why": "A typical adult weighs 750 to 1,000 pounds (340 to 454 kg) and is about 6 and a half feet (2 m) from nose to tail. The heaviest ever weighed, found in Wales in 1988, was 2,016 pounds (914 kg)."
     },
     {
       "q": "What covers a leatherback's back instead of a hard shell?",
@@ -615,7 +615,7 @@
         "Hawksbill"
       ],
       "answer": 0,
-      "why": "The leatherback is the largest, at 5 to 6 feet long and 750 to 1,000 pounds."
+      "why": "The leatherback is the largest. A typical adult is about 6 and a half feet (2 m) from nose to tail and weighs 750 to 1,000 pounds (340 to 454 kg)."
     },
     {
       "q": "Where do all sea turtles lay their eggs?",

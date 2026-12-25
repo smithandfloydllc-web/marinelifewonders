@@ -1,0 +1,173 @@
+{#- Turtle drawings for animal pages. Drawing: Marine Life Wonders.
+    Every turtle is seen from above with its head to the left, in units where the shell is 100 long: the front of
+    the shell is at x = 0, its rear tip at x = 100 and the midline is y = 0. Place one with a transform, so that
+    scale(shell length in meters / 100) draws it in meters. rotate(90) turns the head upward.
+      leatherback(transform)      teardrop shell with five ridges on top and one along each edge, long front flippers
+      hardTurtle(key, transform)  key: green, loggerhead, hawksbill, kemps, olive or flatback. Each has its own shell
+                                  outline, head size and number of side plates (costal scutes), as NOAA describes them.
+    Colors are in the "Turtle drawings" rules in src/css/style.css. -#}
+
+{% macro leatherback(transform, cls) %}
+<g class="tu tu-leatherback {{ cls }}"{% if transform %} transform="{{ transform }}"{% endif %}>
+  <path class="tu-skin" d="M5,-17 C4,-36 18,-60 43,-79 C47,-82 51,-79 49,-74 C42,-58 33,-41 25,-24 Z M5,17 C4,36 18,60 43,79 C47,82 51,79 49,74 C42,58 33,41 25,24 Z"/>
+  <path class="tu-skin" d="M78,-11 C84,-20 93,-26 101,-25 C104,-21 101,-12 94,-4 Z M78,11 C84,20 93,26 101,25 C104,21 101,12 94,4 Z M96,-2.2 L107,0 L96,2.2 Z"/>
+  <path class="tu-skin" d="M3,-9.5 C-3,-9.5 -8,-8.6 -12,-8 C-20,-7.4 -25,-3.4 -25,0 C-25,3.4 -20,7.4 -12,8 C-8,8.6 -3,9.5 3,9.5 Z"/>
+  <path class="tu-shell" d="M0,-11 C7,-23 19,-29.5 32,-29.5 C53,-29.5 79,-14 100,0 C79,14 53,29.5 32,29.5 C19,29.5 7,23 0,11 Q-2.6,0 0,-11 Z"/>
+  <path class="tu-ridge" d="M2,0 H97 M2.5,-7.5 C30,-11 62,-8 97,-.8 M2.5,7.5 C30,11 62,8 97,.8 M5,-17.5 C28,-21.5 62,-14.5 98,-1.4 M5,17.5 C28,21.5 62,14.5 98,1.4"/>
+  <path class="tu-fleck" d="M14,-4 h.1 M22,4.5 h.1 M30,-14.6 h.1 M38,3.6 h.1 M46,-4.2 h.1 M54,13 h.1 M26,14.6 h.1 M62,-4 h.1 M70,4.6 h.1 M44,-17 h.1 M18,-13 h.1 M34,17.6 h.1 M58,-11.6 h.1 M78,-3.4 h.1 M12,12.6 h.1 M50,7 h.1 M66,10.4 h.1 M-16,-3.6 h.1 M-9,4.6 h.1 M24,-44 h.1 M32,-55 h.1 M24,44 h.1 M32,55 h.1 M16,-32 h.1 M16,32 h.1 M90,-17 h.1 M90,17 h.1"/>
+  <ellipse class="tu-pink" cx="-13.5" cy="0" rx="2.3" ry="1.7"/>
+</g>
+{% endmacro %}
+
+{% macro hardTurtle(key, transform, cls) %}
+{%- set T = {
+  "green":      { "w": 39, "peak": 46, "tail": 0, "head": [7.4, 6.2, -11], "costals": 4 },
+  "loggerhead": { "w": 38, "peak": 30, "tail": 0, "head": [12, 10.5, -14], "costals": 5 },
+  "hawksbill":  { "w": 34, "peak": 38, "tail": 1, "head": [8.6, 5.4, -13], "costals": 4 },
+  "kemps":      { "w": 49, "peak": 50, "tail": 0, "head": [9.4, 8.2, -12], "costals": 5 },
+  "olive":      { "w": 45, "peak": 46, "tail": 0, "head": [9, 7.8, -12], "costals": 6 },
+  "flatback":   { "w": 40, "peak": 50, "tail": 0, "head": [8, 6.6, -11.5], "costals": 4 }
+}[key] -%}
+{%- set w = T.w -%}{%- set p = T.peak -%}
+{%- set shell = "M0,-" + (w * 0.3) + " C" + (p * 0.12) + ",-" + (w * 0.78) + " " + (p * 0.5) + ",-" + w + " " + p + ",-" + w + " C" + (p + (100 - p) * 0.56) + ",-" + w + " " + (p + (100 - p) * 0.9) + ",-" + (w * 0.5) + " 100,0 C" + (p + (100 - p) * 0.9) + "," + (w * 0.5) + " " + (p + (100 - p) * 0.56) + "," + w + " " + p + "," + w + " C" + (p * 0.5) + "," + w + " " + (p * 0.12) + "," + (w * 0.78) + " 0," + (w * 0.3) + " Q-2.4,0 0,-" + (w * 0.3) + " Z" -%}
+<g class="tu tu-{{ key }} {{ cls }}"{% if transform %} transform="{{ transform }}"{% endif %}>
+  {%- for s in [-1, 1] %}
+  <path class="tu-skin" d="M4,{{ s * w * 0.5 }} C2,{{ s * (w * 0.9 + 6) }} 14,{{ s * (w + 22) }} 36,{{ s * (w + 31) }} C40,{{ s * (w + 32) }} 42,{{ s * (w + 28) }} 39,{{ s * (w + 24) }} C31,{{ s * (w + 13) }} 25,{{ s * (w + 1) }} 21,{{ s * w * 0.8 }} Z M82,{{ s * w * 0.4 }} C87,{{ s * (w * 0.6 + 5) }} 97,{{ s * (w * 0.6 + 11) }} 106,{{ s * (w * 0.55 + 8) }} C108,{{ s * (w * 0.5 + 2) }} 104,{{ s * w * 0.3 }} 97,{{ s * w * 0.14 }} Z"/>
+  {%- endfor %}
+  <path class="tu-skin" d="M96,-2 L104.5,0 L96,2 Z"/>
+  <path class="tu-skin" d="M3,{{ -T.head[1] * 0.92 }} C{{ T.head[2] + 6 }},{{ -T.head[1] * 0.96 }} {{ T.head[2] }},{{ -T.head[1] }} {{ T.head[2] }},{{ -T.head[1] }} C{{ T.head[2] - T.head[0] * 0.7 }},{{ -T.head[1] }} {{ T.head[2] - T.head[0] }},{{ -T.head[1] * 0.5 }} {{ T.head[2] - T.head[0] }},0 C{{ T.head[2] - T.head[0] }},{{ T.head[1] * 0.5 }} {{ T.head[2] - T.head[0] * 0.7 }},{{ T.head[1] }} {{ T.head[2] }},{{ T.head[1] }} C{{ T.head[2] }},{{ T.head[1] }} {{ T.head[2] + 6 }},{{ T.head[1] * 0.96 }} 3,{{ T.head[1] * 0.92 }} Z"/>
+  {%- if T.tail %}{% for s in [-1, 1] %}{% for t in [0.34, 0.46, 0.58, 0.7, 0.82] %}{%- set u = 1 - t -%}{%- set x = u*u*u*p + 3*u*u*t*(p + (100 - p) * 0.56) + 3*u*t*t*(p + (100 - p) * 0.9) + t*t*t*100 -%}{%- set y = u*u*u*w + 3*u*u*t*w + 3*u*t*t*(w * 0.5) -%}
+  <path class="tu-shell" d="M{{ (x - 4) | round(1) }},{{ (s * (y - 3)) | round(1) }} L{{ (x + 4.6) | round(1) }},{{ (s * (y + 1.2)) | round(1) }} L{{ (x + 3) | round(1) }},{{ (s * (y - 5)) | round(1) }} Z"/>{% endfor %}{% endfor %}{% endif %}
+  <path class="tu-shell" d="{{ shell }}"/>
+  <path class="tu-seam" d="M9,{{ -w * 0.2 }} L24,{{ -w * 0.27 }} L42,{{ -w * 0.3 }} L60,{{ -w * 0.26 }} L76,{{ -w * 0.18 }} L90,0 L76,{{ w * 0.18 }} L60,{{ w * 0.26 }} L42,{{ w * 0.3 }} L24,{{ w * 0.27 }} L9,{{ w * 0.2 }} Z M24,{{ -w * 0.27 }} V{{ w * 0.27 }} M42,{{ -w * 0.3 }} V{{ w * 0.3 }} M60,{{ -w * 0.26 }} V{{ w * 0.26 }} M76,{{ -w * 0.18 }} V{{ w * 0.18 }}
+  {%- for s in [-1, 1] %}{% for i in range(1, T.costals) %}{%- set x = 9 + (81 * i / T.costals) -%} M{{ x | round(1) }},{{ (s * w * (0.2 + 0.1 * (1 - ((x - 45) / 45) * ((x - 45) / 45)))) | round(1) }} L{{ (x + (x - 45) * 0.12) | round(1) }},{{ (s * w * 0.93 * (1 - ((x - p) / 62) * ((x - p) / 62))) | round(1) }}{% endfor %}{% endfor %}"/>
+</g>
+{% endmacro %}
+
+{#- A leatherback at the surface, from the side, head to the left. Units are meters and the water line is y = 0.
+    The shell is 1.55 m long. What is under water is drawn too and tinted by the water, so the picture shows how
+    little of the animal a watcher sees. -#}
+{% macro leatherbackSurface(alt) %}
+<svg class="surf-art surf-leatherback" viewBox="-0.5 -0.62 3.2 1.72" role="img" aria-label="{{ alt }}">
+  <g transform="scale(0.01)">
+    <path class="s-body" d="M58,24 C62,44 84,70 118,84 C123,86 126,82 122,77 C108,62 96,44 88,24 Z"/>
+    <path class="s-body" d="M176,16 C186,26 198,32 208,30 C210,25 204,16 194,9 Z"/>
+    <path class="s-body" d="M3,-9 C4,-17 14,-22 26,-21 C36,-20 43,-14 48,-6 C60,-12 80,-15 100,-14 C132,-12 166,-2 200,10 L207,13 L199,15 C170,30 130,40 96,40 C76,40 58,34 46,24 C34,22 18,16 8,6 C4,2 2,-4 3,-9 Z"/>
+    <path class="s-ridge" d="M52,-7 C80,-11 120,-9 160,2 M50,8 C84,6 130,10 188,12 M56,22 C90,26 130,26 176,18"/>
+    <path class="s-eye" d="M14,-11 h.1"/>
+    <path class="s-fleck" d="M70,-4 h.1 M92,2 h.1 M112,-4 h.1 M130,4 h.1 M84,14 h.1 M106,16 h.1 M146,8 h.1 M26,-4 h.1 M36,6 h.1 M74,30 h.1 M120,30 h.1 M98,58 h.1 M88,44 h.1"/>
+    <path class="s-pink" d="M24,-20.4 h4"/>
+  </g>
+  <rect class="s-water" x="-0.5" y="0" width="3.2" height="1.1"/>
+  <path class="s-line" d="M-0.5,0 H2.7"/>
+</svg>
+{% endmacro %}
+
+{#- Tracks on a beach, seen from above, the turtle crawling up the panel. Units are meters and every panel is
+    2.6 m wide and 3.4 m tall, so panels shown at the same width are to the same scale.
+    key: "leatherback", "green" or "loggerhead". half is half the track's width, set from the average widths
+    measured in Florida and printed in the state wildlife agency's 2016 handbook: leatherback 196 cm, green
+    119 cm, loggerhead 94 cm. step is the distance between one flipper mark and the next on the same side, which
+    no guide gives, so it is drawn by eye. Leatherback and green turtles move both front flippers together, so
+    their marks sit in pairs with a thin straight tail line between them; a loggerhead moves them in turn, so its
+    comma-shaped marks alternate and the middle is smoothed and wavy with no tail line. -#}
+{% macro track(key, alt) %}
+{%- set T = {
+  "leatherback": { "half": 0.98, "step": 0.62, "inner": 0.36, "paired": 1, "tail": "points" },
+  "green":       { "half": 0.595, "step": 0.4, "inner": 0.22, "paired": 1, "tail": "points" },
+  "loggerhead":  { "half": 0.47, "step": 0.36, "inner": 0.15, "paired": 0, "tail": "" }
+}[key] -%}
+{%- set cx = 1.3 -%}{%- set h = T.half -%}{%- set n = (3.6 / T.step) | round(0, "ceil") | int -%}
+<svg class="track-art track-{{ key }}" viewBox="0 0 2.6 3.4" role="img" aria-label="{{ alt }}">
+  <rect class="t-sand" x="0" y="0" width="2.6" height="3.4"/>
+  <path class="t-drag" d="M{{ cx - T.inner }},0 V3.4 H{{ cx + T.inner }} V0 Z"/>
+  {%- for i in range(0, n) %}{% for s in [-1, 1] %}
+  {%- set y = (3.3 - i * T.step - (0 if (T.paired or s < 0) else T.step / 2)) -%}
+  {%- set w = h - T.inner -%}
+  {%- if key == "loggerhead" %}
+  <path class="t-mark" d="M{{ (cx + s * T.inner) | round(3) }},{{ (y + 0.02) | round(3) }} C{{ (cx + s * (T.inner + w * 0.3)) | round(3) }},{{ (y - 0.12) | round(3) }} {{ (cx + s * (T.inner + w * 0.95)) | round(3) }},{{ (y - 0.1) | round(3) }} {{ (cx + s * h) | round(3) }},{{ (y + 0.03) | round(3) }} C{{ (cx + s * (h + 0.01)) | round(3) }},{{ (y + 0.1) | round(3) }} {{ (cx + s * (T.inner + w * 0.72)) | round(3) }},{{ (y + 0.12) | round(3) }} {{ (cx + s * (T.inner + w * 0.62)) | round(3) }},{{ (y + 0.06) | round(3) }} C{{ (cx + s * (T.inner + w * 0.5)) | round(3) }},{{ (y - 0.01) | round(3) }} {{ (cx + s * (T.inner + w * 0.2)) | round(3) }},{{ (y + 0.02) | round(3) }} {{ (cx + s * T.inner) | round(3) }},{{ (y + 0.09) | round(3) }} Z"/>
+  {%- else %}
+  <path class="t-mark" d="M{{ (cx + s * T.inner) | round(3) }},{{ (y - 0.02) | round(3) }} C{{ (cx + s * (T.inner + w * 0.35)) | round(3) }},{{ (y - T.step * 0.2) | round(3) }} {{ (cx + s * (T.inner + w * 0.8)) | round(3) }},{{ (y - T.step * 0.12) | round(3) }} {{ (cx + s * h) | round(3) }},{{ (y + T.step * 0.24) | round(3) }} C{{ (cx + s * (T.inner + w * 0.75)) | round(3) }},{{ (y + T.step * 0.1) | round(3) }} {{ (cx + s * (T.inner + w * 0.4)) | round(3) }},{{ (y + T.step * 0.08) | round(3) }} {{ (cx + s * T.inner) | round(3) }},{{ (y + T.step * 0.2) | round(3) }} Z"/>
+  {%- endif %}
+  {%- endfor %}{% endfor %}
+  {%- if T.tail == "line" %}
+  <path class="t-tail" d="M{{ cx }},0 V3.4"/>
+  {%- elif T.tail == "points" %}
+  <path class="t-tail" d="M{{ cx }},0 V3.4"/>
+  <path class="t-point" d="{% for i in range(0, n) %}M{{ cx }},{{ (3.2 - i * T.step) | round(3) }} v.001 {% endfor %}"/>
+  {%- else %}
+  <path class="t-wave" d="M{{ cx }},3.4 {% for i in range(0, n * 2) %}q{{ 0.07 if i % 2 else -0.07 }},{{ -T.step / 4 }} 0,{{ -T.step / 2 }} {% endfor %}"/>
+  {%- endif %}
+  <path class="t-rule" d="M{{ cx - h }},.22 H{{ cx + h }} M{{ cx - h }},.14 V.3 M{{ cx + h }},.14 V.3"/>
+</svg>
+{% endmacro %}
+
+{#- You beside a leatherback. The turtle is seen from above and turned head up, standing on its tail beside a
+    person, so that its length reads against the person's height. A plain picture for a person of o.cm, which the
+    script in youTurtleScript() redraws when a visitor types their height.
+    o: { totalM, totalFt: a typical adult nose to tail; recordM, recordFt: the longest on record, nose to tail;
+         cm, feet, inches: the default person }. The drawing is 132 units from nose to tail tip for a shell of 100.
+    Without JavaScript the form stays hidden and the picture and sentence stand as they are. -#}
+{% macro youBesideTurtle(o) %}
+{%- from "whale-art.njk" import standing -%}
+{%- set k = o.totalM / 132 -%}
+{%- set h = o.cm / 100 -%}
+{%- set cx = (1.05 + 82 * k) | round(3) -%}
+{%- set wide = (cx + 82 * k + 0.25) | round(2) -%}
+{%- set diff = ((o.totalM - h) * 100) | round | int -%}
+<div class="you-tool" data-you-turtle data-total-m="{{ o.totalM }}" data-record-m="{{ o.recordM }}">
+  <fieldset class="you-form" hidden>
+    <legend class="you-title">Enter your height</legend>
+    <label>Feet <input type="number" inputmode="numeric" min="1" max="8" step="1" value="{{ o.feet }}" data-you-ft></label>
+    <label>Inches <input type="number" inputmode="numeric" min="0" max="11" step="1" value="{{ o.inches }}" data-you-in></label>
+    <span class="you-or">or</span>
+    <label>Centimeters <input type="number" inputmode="numeric" min="50" max="250" step="1" value="{{ o.cm }}" data-you-cm></label>
+  </fieldset>
+  <figure class="scale-art scale-art--m">
+    <svg viewBox="-0.15 {{ -(o.recordM + 0.5) | round(2) }} {{ wide + 0.15 }} {{ (o.recordM + 0.78) | round(2) }}" role="img" aria-labelledby="you-desc">
+      <title id="you-desc" data-you-alt>Scale drawing. A typical adult leatherback seen from above and turned head up, {{ o.totalFt }} or {{ o.totalM }} meters from nose to tail, beside a standing person {{ o.feet }} feet {{ o.inches }} inches or {{ o.cm }} centimeters tall. A dashed line above marks the longest on record, {{ o.recordFt }} or {{ o.recordM }} meters.</title>
+      <path class="sc-rule" d="M-0.15,{{ -o.recordM }} H{{ wide }}"/>
+      <text class="sc-lab" x="0" y="{{ (-o.recordM - 0.1) | round(2) }}">Longest on record: {{ o.recordFt }} ({{ o.recordM }} m)</text>
+      <path class="sc-tick" d="M{{ (cx - 82 * k) | round(3) }},{{ -o.totalM }} H{{ (cx + 82 * k) | round(3) }}"/>
+      <text class="sc-lab" x="{{ (cx + 82 * k) | round(3) }}" y="{{ (-o.totalM - 0.1) | round(2) }}" text-anchor="end">Typical adult: {{ o.totalFt }} ({{ o.totalM }} m)</text>
+      {{ leatherback("translate(" + cx + "," + ((-107 * k) | round(4)) + ") rotate(90) scale(" + (k | round(5)) + ")") }}
+      <path class="sc-ground" d="M-0.15,0 H{{ wide }}"/>
+      <g data-you-stand transform="translate(0.45,0) scale({{ h / 100 }})">{{ standing("") }}</g>
+      <text class="sc-lab" x="0.45" y="0.2" text-anchor="middle" data-you-lab>You: {{ o.feet }} ft {{ o.inches }} in</text>
+    </svg>
+    <figcaption>Drawn to scale. The turtle is seen from above and turned head up. Lengths are from nose to tail, measured over the curve of the back. Drawing: Marine Life Wonders.</figcaption>
+  </figure>
+  <p class="you-out" data-you-out aria-live="polite">At {{ o.feet }} ft {{ o.inches }} in ({{ o.cm }} cm), you are {{ (diff / 2.54) | round | int }} inches ({{ diff }} cm) shorter than a typical adult leatherback is long. The longest on record was {{ (o.recordM / h) | round(1) }} times your height.</p>
+</div>
+{% endmacro %}
+
+{#- The script for youBesideTurtle. Put it once, after the tool. -#}
+{% macro youTurtleScript() %}
+<script>
+/* Height tool. Reads the visitor's height, redraws the standing person to scale and rewrites the sentence.
+   Nothing is sent or stored. */
+(function () {
+  var box = document.querySelector("[data-you-turtle]"); if (!box) return;
+  var T = parseFloat(box.getAttribute("data-total-m")), R = parseFloat(box.getAttribute("data-record-m"));
+  var q = function (s) { return box.querySelector(s); };
+  var ft = q("[data-you-ft]"), inch = q("[data-you-in]"), cm = q("[data-you-cm]");
+  var stand = q("[data-you-stand]"), out = q("[data-you-out]"), lab = q("[data-you-lab]"), alt = q("[data-you-alt]");
+  var standAt = stand.getAttribute("transform").replace(/scale\([^)]*\)/, ""), alt0 = alt.textContent;
+  var draw = function (c, done) {
+    if (!(c >= 50 && c <= 250)) { if (done) out.textContent = "Enter a height between 50 and 250 centimeters (1 ft 8 in and 8 ft 2 in)."; return; }
+    var h = c / 100;
+    stand.setAttribute("transform", standAt + "scale(" + (h / 100).toFixed(5) + ")");
+    var total = Math.round(c / 2.54), f = Math.floor(total / 12), i2 = total % 12, tall = f + " ft " + i2 + " in (" + Math.round(c) + " cm)";
+    var d = Math.round(Math.abs(T - h) * 100), dIn = Math.round(d / 2.54), unit = dIn === 1 ? " inch (" : " inches (";
+    var first = d === 0 ? "you are as tall as a typical adult leatherback is long." : "you are " + dIn + unit + d + " cm) " + (h < T ? "shorter" : "taller") + " than a typical adult leatherback is long.";
+    lab.textContent = "You: " + f + " ft " + i2 + " in";
+    out.textContent = "At " + tall + ", " + first + " The longest on record was " + (R / h).toFixed(1).replace(/\.0$/, "") + " times your height.";
+    alt.textContent = alt0.replace(/beside a standing person .*? tall\./, "beside a standing person " + tall + " tall.");
+  };
+  var fromImperial = function (e) { var c = ((parseFloat(ft.value) || 0) * 12 + (parseFloat(inch.value) || 0)) * 2.54; cm.value = Math.round(c); draw(c, e.type === "change"); };
+  var fromMetric = function (e) { var c = parseFloat(cm.value); if (c >= 50 && c <= 250) { var t = Math.round(c / 2.54); ft.value = Math.floor(t / 12); inch.value = t % 12; } draw(c, e.type === "change"); };
+  ["input", "change"].forEach(function (t) { ft.addEventListener(t, fromImperial); inch.addEventListener(t, fromImperial); cm.addEventListener(t, fromMetric); });
+  q(".you-form").hidden = false;
+})();
+</script>
+{% endmacro %}

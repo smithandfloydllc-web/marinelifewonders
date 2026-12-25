@@ -1149,3 +1149,75 @@ a.term:hover { color: var(--sea); }
 .more-fold > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
 .more-fold > table { width: calc(100% - 2rem); }
 @media print { .more-fold { border: 0; } .more-fold > summary::after { content: none; } }
+
+/* Turtle drawings (src/_includes/turtle-art.njk): turtles from above, tracks, and the leatherback at sea */
+.scale-art .tu-shell { stroke: #12222f; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.scale-art .tu-skin { stroke: #12222f; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.scale-art .tu-seam { fill: none; stroke: #12222f; stroke-opacity: .55; stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.scale-art .tu-ridge { fill: none; stroke: #9fb3bf; stroke-width: 1.6px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.scale-art .tu-fleck { fill: none; stroke: #dfe8ec; stroke-width: 1.9; stroke-linecap: round; }
+.scale-art .tu-pink { fill: #f0a9b4; }
+.scale-art .tu-leatherback .tu-shell { fill: #26343f; }
+.scale-art .tu-leatherback .tu-skin { fill: #34444f; }
+.scale-art .tu-green .tu-shell { fill: #6f7046; } .scale-art .tu-green .tu-skin { fill: #8b8a62; }
+.scale-art .tu-loggerhead .tu-shell { fill: #9a5a34; } .scale-art .tu-loggerhead .tu-skin { fill: #c08a55; }
+.scale-art .tu-hawksbill .tu-shell { fill: #7a4a22; } .scale-art .tu-hawksbill .tu-skin { fill: #b08a4e; }
+.scale-art .tu-kemps .tu-shell { fill: #707a68; } .scale-art .tu-kemps .tu-skin { fill: #939c8a; }
+.scale-art .tu-olive .tu-shell { fill: #66704a; } .scale-art .tu-olive .tu-skin { fill: #8a916c; }
+.scale-art .tu-flatback .tu-shell { fill: #8d9276; } .scale-art .tu-flatback .tu-skin { fill: #a9ad92; }
+.surf-leatherback { background: var(--foam); border-radius: var(--radius); }
+.surf-leatherback .s-body { fill: #26343f; }
+.surf-leatherback .s-ridge { fill: none; stroke: #9fb3bf; stroke-width: 1.4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.surf-leatherback .s-fleck { fill: none; stroke: #dfe8ec; stroke-width: 2.4; stroke-linecap: round; }
+.surf-leatherback .s-eye { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+.surf-leatherback .s-pink { fill: none; stroke: #f0a9b4; stroke-width: 2.6; stroke-linecap: round; }
+.surf-leatherback .s-water { fill: var(--sea); fill-opacity: .5; }
+.surf-leatherback .s-line { fill: none; stroke: var(--deep); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+
+/* Months by place (displays.njk, monthRows) */
+.oc-months { width: 100%; border-collapse: collapse; margin: 1.2rem 0 .4rem; font-size: .98rem; }
+.oc-months th, .oc-months td { text-align: left; vertical-align: top; padding: .6rem .8rem .6rem 0; border-bottom: 1px solid var(--line); }
+.oc-months thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.oc-months tbody th { font-weight: 600; color: var(--abyss); width: 27%; }
+.oc-months tbody th small { display: block; font-weight: 400; font-size: .86rem; color: var(--muted); }
+.oc-months td:nth-child(2) { width: 15.5rem; }
+.oc-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; max-width: 15rem; margin-bottom: .25rem; }
+.oc-strip i { font-style: normal; font-size: .72rem; font-weight: 600; line-height: 1.5rem; text-align: center; border-radius: 3px; background: var(--foam); color: #6d828c; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.oc-strip .m1 { background: var(--sea); color: #fff; }
+.oc-strip .m2 { background: var(--abyss); color: #fff; box-shadow: inset 0 -3px 0 var(--glass); }
+.oc-when { display: block; font-weight: 600; color: var(--abyss); }
+.oc-months-key { font-size: .88rem; color: var(--muted); margin: .4rem 0 1.2rem; }
+.oc-months-key i { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 3px; vertical-align: -.2rem; margin: 0 .3rem 0 .6rem; background: var(--sea); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.oc-months-key i:first-child { margin-left: 0; }
+.oc-months-key i.m2 { background: var(--abyss); box-shadow: inset 0 -3px 0 var(--glass); }
+@media (max-width: 640px) {
+  .oc-months thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .oc-months tr { display: block; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .oc-months th, .oc-months td { display: block; border: 0; padding: 0; width: auto; }
+  .oc-months tbody th { width: auto; margin-bottom: .3rem; }
+  .oc-months td:nth-child(2) { width: auto; margin-bottom: .2rem; }
+  .oc-strip { max-width: 20rem; }
+}
+.track-art { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.track-art .t-sand { fill: #efe3cc; }
+.track-art .t-drag { fill: #e6d7ba; }
+.track-art .t-mark { fill: #cdb78e; stroke: #8f7748; stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.track-art .t-tail { fill: none; stroke: #7d6638; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.track-art .t-point { fill: none; stroke: #7d6638; stroke-width: 5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.track-art .t-wave { fill: none; stroke: #b9a274; stroke-width: 1.5px; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
+.track-art .t-rule { fill: none; stroke: var(--deep); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.scale-art--m .sc-lab { font-size: .12px; }
+.scale-art .sc-tick { fill: none; stroke: var(--deep); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+@media (max-width: 640px) { .scale-art--m .sc-lab { font-size: .155px; } }
+/* Seven sea turtles to one scale, and three tracks side by side */
+.scale-art--seven .sc-lab { font-size: .19px; }
+@media (max-width: 640px) { .scale-art--seven .sc-lab { font-size: .27px; } }
+.tracks-fig { margin: 1.4rem 0 1.2rem; }
+.tracks-fig figcaption { font-size: .88rem; line-height: 1.45; color: var(--muted); margin-top: .6rem; }
+.tracks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.tracks li { margin: 0; font-size: .9rem; line-height: 1.35; color: var(--abyss); }
+.tracks li b { display: block; margin-top: .4rem; }
+.tracks li span { display: block; color: var(--muted); }
+
+/* A sub-heading that follows a folded source list needs its own space above */
+.src-fold + h3 { margin-top: 2rem; }
