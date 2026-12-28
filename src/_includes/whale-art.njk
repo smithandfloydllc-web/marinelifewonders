@@ -117,13 +117,13 @@
 {%- set n = (o.m / h) | round(0, "floor") | int -%}
 {%- set exact = (o.m / h) | round(1) -%}
 <div class="you-tool" data-you data-whale-m="{{ o.m }}" data-whale-name="{{ o.name }}">
-  <fieldset class="you-form" hidden>
-    <legend class="you-title">Enter your height</legend>
+  <div class="you-form" role="group" aria-labelledby="you-title-yw" hidden>
+    <p class="you-title" id="you-title-yw">Your height</p>
     <label>Feet <input type="number" inputmode="numeric" min="1" max="8" step="1" value="{{ o.feet }}" data-you-ft></label>
     <label>Inches <input type="number" inputmode="numeric" min="0" max="11" step="1" value="{{ o.inches }}" data-you-in></label>
     <span class="you-or">or</span>
     <label>Centimeters <input type="number" inputmode="numeric" min="50" max="250" step="1" value="{{ o.cm }}" data-you-cm></label>
-  </fieldset>
+  </div>
   <figure class="scale-art">
     <svg viewBox="-1 -2.6 {{ o.m + 4.4 }} {{ (floor + 6.6) | round(2) }}" role="img" aria-labelledby="you-desc">
       <title id="you-desc" data-you-alt>Scale drawing. {{ o.name | capitalize }}, {{ o.ft }} feet or {{ o.m }} meters long, beside a standing person {{ o.feet }} feet {{ o.inches }} inches or {{ o.cm }} centimeters tall. Below, {{ n }} people of that height lie head to toe along the whale's length.</title>

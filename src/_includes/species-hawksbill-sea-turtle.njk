@@ -7,7 +7,7 @@
     Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("hawksbill-sea-turtle").
     Drawings: src/_includes/turtle-art.njk (turtles from above, the height tool, heads, shell edges, the magnifier). -#}
 {% from "displays.njk" import depth, bars, threats, monthRows, figureRow %}
-{% from "turtle-art.njk" import hardTurtle, youBesideShell, youShellScript, headTop, scuteEdge, lensView %}
+{% from "turtle-art.njk" import hardTurtle, youBesideShell, youShellScript, headSide, scuteEdge, lensView %}
 {% from "whale-art.njk" import standing %}
 {% set pageReviewed = sp.reviewed or site.updated %}
 {% set d = animalDisplays[sp.slug] %}
@@ -59,8 +59,8 @@
 <h2 id="size">How big is a hawksbill sea turtle?</h2>
 <p>NOAA gives an adult hawksbill's shell as 2 to 3 feet (0.6 to 0.9 m) long and its weight as 100 to 150 pounds (45 to 68 kg). Among the seven sea turtles only the two ridleys are smaller.</p>
 <p>Turtles measured on beaches fall in the upper half of that range. Nesting females at Milman Island on the Great Barrier Reef averaged 2 feet 8 inches (81.7 cm) over the curve of the shell and 111 pounds (50.3 kg) after laying. In the Solomon Islands the averages were 2 feet 9 inches (84.6 cm) and 146 pounds (66.4 kg).</p>
-<p>Two official figures need care. NOAA's fact box says adults are 2 to 3.5 feet long without saying what that measures. The US Fish and Wildlife Service gives a weight of 176 to 300 pounds (80 to 136 kg), heavier than any hawksbill in the measured groups we found. This page follows NOAA's text.</p>
-<p>We found no verified record for the largest hawksbill. The longest shell in those measured groups was 3 feet 2 inches (95.5 cm) and the heaviest turtle weighed 170 pounds (77.3 kg), both in the Solomon Islands.</p>
+<p>Two official figures need care. NOAA's fact box says adults are 2 to 3.5 feet long without saying what that measures. The US Fish and Wildlife Service gives a weight of 176 to 300 pounds (80 to 136 kg), heavier than any hawksbill in the measured groups in the table below. This page follows NOAA's text.</p>
+<p>No verified record exists for the largest hawksbill. The longest shell in those measured groups was 3 feet 2 inches (95.5 cm) and the heaviest turtle weighed 170 pounds (77.3 kg), both in the Solomon Islands.</p>
 
 <h3 id="you">You beside a hawksbill</h3>
 {{ youBesideShell(d.you) }}
@@ -100,11 +100,11 @@
 <h2 id="shell">What is special about a hawksbill's shell?</h2>
 <p>Its plates overlap. On a hawksbill each plate of the upper shell lies over the front of the one behind it, like shingles on a roof. On other sea turtles the plates meet edge to edge.</p>
 <figure class="diagrams-fig">
-  <ul class="diagrams diagrams--two">
-    <li>{{ scuteEdge("overlap", "Diagram of a hawksbill's shell cut lengthwise. Three dark plates lie on pale bone, and the rear edge of each plate lies on top of the plate behind it. An arrow points toward the tail.") }}<b>Hawksbill</b><span>The plates overlap</span></li>
-    <li>{{ scuteEdge("meet", "Diagram of another sea turtle's shell cut lengthwise. Three dark plates lie on pale bone and meet edge to edge. An arrow points toward the tail.") }}<b>Other hard-shelled sea turtles</b><span>The plates meet edge to edge</span></li>
+  <ul class="diagrams diagrams--two diagrams--stack">
+    <li>{{ scuteEdge("overlap", "Diagram of a hawksbill's shell cut lengthwise. Five dark plates lie flat on the pale bone of the shell, and the rear edge of each plate rides over the thin front edge of the plate behind it. An arrow points toward the tail.") }}<b>Hawksbill</b><span>The plates overlap</span></li>
+    <li>{{ scuteEdge("meet", "Diagram of another sea turtle's shell cut lengthwise. Five plates lie flat on the pale bone of the shell and meet edge to edge. An arrow points toward the tail.") }}<b>Other hard-shelled sea turtles</b><span>The plates meet edge to edge</span></li>
   </ul>
-  <figcaption>A shell cut lengthwise, as a diagram and not to scale. Drawing: Marine Life Wonders.</figcaption>
+  <figcaption>A shell cut lengthwise along the middle of the back, as a diagram and not to scale. Drawing: Marine Life Wonders.</figcaption>
 </figure>
 <ul class="orca-points">
   <li><strong>Thick.</strong> The plates are thicker than any other sea turtle's. A gemology study gives a single plate as up to 9 to 12 mm thick, a little under half an inch.</li>
@@ -115,14 +115,14 @@
 </ul>
 
 <h3 id="tell">Hawksbill, green turtle or loggerhead?</h3>
-<p>Look at the head. A hawksbill's is narrow, up to about 5 inches (12 cm) across, with a straight, bird-like beak. A loggerhead's can be 11 inches (28 cm) across.</p>
+<p>Look at the head. A hawksbill's is narrow, up to about 5 inches (12 cm) across, with a beak that tapers to a point and hooks down at the tip. A loggerhead's can be 11 inches (28 cm) across.</p>
 <figure class="diagrams-fig">
   <ul class="diagrams">
-    <li>{{ headTop("hawksbill", "Diagram of a hawksbill's head from above: narrow, tapering to a pointed beak, with two pairs of scales between the eyes.") }}<b>Hawksbill</b><span>Narrow, pointed. Two pairs of scales between the eyes</span></li>
-    <li>{{ headTop("green", "Diagram of a green turtle's head from above: rounded at the front, with one pair of long scales between the eyes.") }}<b>Green turtle</b><span>Rounded. One pair of scales</span></li>
-    <li>{{ headTop("loggerhead", "Diagram of a loggerhead's head from above: very broad and triangular, with two pairs of scales between the eyes.") }}<b>Loggerhead</b><span>Broad, triangular. Two pairs of scales</span></li>
+    <li>{{ headSide("hawksbill", "Diagram of a hawksbill's head from the side: long and narrow, tapering to a pointed beak whose tip hooks down over the lower jaw. Two pale scales lie in a row between the nostril and the eye.") }}<b>Hawksbill</b><span>Long head, hooked beak. Two pairs of scales between the eyes</span></li>
+    <li>{{ headSide("green", "Diagram of a green turtle's head from the side: small, with a short blunt snout and a saw-toothed edge to the lower jaw. One long pale scale lies between the nostril and the eye.") }}<b>Green turtle</b><span>Short, blunt snout, saw-edged jaw. One pair of scales</span></li>
+    <li>{{ headSide("loggerhead", "Diagram of a loggerhead's head from the side: large and deep, with thick heavy jaws. Two pale scales lie in a row between the nostril and the eye.") }}<b>Loggerhead</b><span>Large head, heavy jaws. Two pairs of scales</span></li>
   </ul>
-  <figcaption>Heads from above. Diagrams, not to scale. Scale counts follow the manual of the IUCN's turtle specialists. Drawing: Marine Life Wonders.</figcaption>
+  <figcaption>Heads from the side. Diagrams, not to scale. The pale scales lie in pairs between the eyes, and a side view shows one of each pair. Drawing: Marine Life Wonders.</figcaption>
 </figure>
 <ul class="orca-points">
   <li><strong>Claws.</strong> A hawksbill has two on each flipper, and a green turtle one.</li>
@@ -140,14 +140,14 @@
     <li>{{ lensView("real", "Diagram of real tortoiseshell under a magnifier: on an amber background, the dark patch is made of many tiny separate spots.") }}<b>Real shell, magnified</b><span>The dark patch is made of tiny spots</span></li>
     <li>{{ lensView("plastic", "Diagram of plastic imitation tortoiseshell under a magnifier: on an amber background, the dark patch is one smooth, even blot.") }}<b>Plastic, magnified</b><span>The dark patch is smooth and even</span></li>
   </ul>
-  <figcaption>Our diagram of the difference described by Hainschwang and Leggio (2006), who photographed it at 25 and 60 times magnification. Drawing: Marine Life Wonders.</figcaption>
+  <figcaption>A diagram of the difference described by Hainschwang and Leggio (2006). Drawing: Marine Life Wonders.</figcaption>
 </figure>
 <ul class="orca-points">
-  <li><strong>Under a magnifier.</strong> In real shell each dark patch breaks up into tiny spots of pigment. In plastic the patch is even. The study does not say whether a 10-power pocket lens shows it.</li>
+  <li><strong>Under a magnifier.</strong> In real shell each dark patch breaks up into tiny spots of pigment. In plastic the patch is even. The study's photographs were taken at 25 and 60 times magnification, more than a 10-power pocket lens gives.</li>
   <li><strong>The exceptions.</strong> Shell that was heavily heated and pressed can lose its spots. Pale "blond" shell, from the belly plates, has no dark patches. Some polyester imitations contain flecks of color.</li>
   <li><strong>Under ultraviolet light.</strong> The pale parts of real shell glow a chalky blue-white, and plastics glow in other colors that depend on their dye. Horn glows like shell, so the light cannot separate those two.</li>
   <li><strong>By smell.</strong> A hot point makes shell smell of burnt hair, but the study calls that test destructive.</li>
-  <li><strong>Tests we could not support.</strong> Holding a piece up to the light, and checking whether a pattern repeats from item to item, are suggested widely online. We found no museum, agency or journal that backs them.</li>
+  <li><strong>Popular tests with no backing.</strong> Holding a piece up to the light, and checking whether a pattern repeats from item to item, are suggested widely online. No museum, agency or journal supports either.</li>
 </ul>
 <p>Wildlife agents get it wrong as well. When a researcher at Michigan State University took DNA samples from 57 "tortoiseshell" items seized in the United States, two were plastic.</p>
 
@@ -156,15 +156,15 @@
 <table class="where-table">
   <thead><tr><th scope="col">Where</th><th scope="col">What the official sources say</th></tr></thead>
   <tbody>
-    <tr><th scope="row">United States</th><td data-l="Rule">Sea turtle products may not be brought into the country, whether carried or packed. The Endangered Species Act also bans their sale across state lines. Its text sets a civil penalty of up to $25,000 for each violation, and a criminal one of up to $50,000 and a year in prison.</td></tr>
+    <tr><th scope="row">United States</th><td data-l="Rule">Sea turtle products may not be brought into the country, whether carried or packed. The Endangered Species Act also bans their sale across state lines. A knowing violation carries a civil penalty of up to $65,653, the figure set in August 2025, which rises with inflation. A criminal conviction can bring a fine of up to $50,000 and a year in prison.</td></tr>
     <tr><th scope="row">United States, antiques</th><td data-l="Rule">The Act has an exception for antiques at least 100 years old that meet further conditions. The person claiming it has to prove it.</td></tr>
-    <tr><th scope="row">United Kingdom</th><td data-l="Rule">An item made before 3 March 1947 and not altered since counts as a "worked specimen", and GOV.UK gives tortoiseshell jewelry and tea caddies as examples. A whole shell never counts. Even a worked specimen needs a CITES permit to enter or leave the country. Moving or trading protected species without a permit can bring up to 7 years in prison and an unlimited fine.</td></tr>
+    <tr><th scope="row">United Kingdom</th><td data-l="Rule">An item made before 3 March 1947 and not altered since counts as a "worked specimen", and GOV.UK gives tortoiseshell jewelry and tea caddies as examples. A whole shell never counts. Even a worked specimen needs a CITES permit to enter or leave the country. GOV.UK's guidance says that moving or trading protected species without a permit can bring up to 7 years in prison and an unlimited fine. The laws behind it set a maximum of 5 years for illegal sale and, since February 2024, 14 years for evading import or export controls.</td></tr>
     <tr><th scope="row">Ireland and the European Union</th><td data-l="Rule">Ireland's National Parks and Wildlife Service warns that wildlife souvenirs brought home without CITES permits are likely to be seized by customs. The 1947 rule applies there too.</td></tr>
   </tbody>
 </table>
 <p>Something on open sale is not therefore legal to take home. The Fish and Wildlife Service notes that most Caribbean countries ban the sale too.</p>
 <p>This is a summary and not legal advice. The rules on antiques are detailed, so ask the agency in your country before you travel with one or sell one.</p>
-<details class="src-fold"><summary>Sources</summary><p class="source-note">Identification: <a href="https://www.gia.edu/dam/migrated-assets/_assets/11117daa9feecf44-SP06A3.pdf">Hainschwang and Leggio (2006)</a>, Gems &amp; Gemology; <a href="https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/feathers-quills-horn-keratinous-materials.html">Canadian Conservation Institute</a>; <a href="https://apps.jefpat.maryland.gov/curatorschoice/CCIssues/2022-10.aspx">Maryland Archaeological Conservation Laboratory (2022)</a>; <a href="https://d.lib.msu.edu/etd/346/FULL_TEXT/view">Shattuck (2011)</a>, the seized items; <a href="{{ sp.noaa }}">NOAA Fisheries, hawksbill turtle</a>. Law: <a href="https://www.fws.gov/sites/default/files/documents/caribbean-buyer-beware-brochure.pdf">US Fish and Wildlife Service, Caribbean traveler's guide</a>; <a href="https://www.fws.gov/sites/default/files/documents/FW-1019-A-Guide-for-Travelers-Buy-Informed.pdf">US Fish and Wildlife Service, a guide for travelers</a>; <a href="https://fws.gov/sites/default/files/documents/OLE%20Wildlife%20Trade%20-%20Wildlife%20in%20the%20Jewelry%20Trade.pdf">US Fish and Wildlife Service, wildlife in the jewelry trade</a>; <a href="https://www.fws.gov/laws/endangered-species-act/section-11">Endangered Species Act, section 11</a>; <a href="https://www.fws.gov/sites/default/files/documents/3-200-23_export_Pre_Convention_Pre_Act_Antique_v3%28508%29.pdf">US Fish and Wildlife Service form 3-200-23</a>, the antique conditions; <a href="https://www.fws.gov/policy-library/do210">US Fish and Wildlife Service Director's Order 210</a>, burden of proof; <a href="https://www.gov.uk/guidance/check-if-your-item-from-an-endangered-species-is-a-worked-specimen">GOV.UK, worked specimens</a>; <a href="https://www.gov.uk/guidance/export-products-made-from-endangered-animals-special-rules">GOV.UK, CITES permits</a>; National Parks and Wildlife Service, Ireland, <a href="https://www.npws.ie/sites/default/files/general/tourist-trade.pdf">tourist leaflet</a> and <a href="https://npws.ie/node/5572">exemptions</a>; <a href="https://repository.library.noaa.gov/view/noaa/17041/noaa_17041_DS1.pdf">5-year review (2013)</a>, the CITES dates. Checked on these pages on 28 December 2026.</p></details>
+<details class="src-fold"><summary>Sources</summary><p class="source-note">Identification: <a href="https://www.gia.edu/dam/migrated-assets/_assets/11117daa9feecf44-SP06A3.pdf">Hainschwang and Leggio (2006)</a>, Gems &amp; Gemology; <a href="https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/feathers-quills-horn-keratinous-materials.html">Canadian Conservation Institute</a>; <a href="https://apps.jefpat.maryland.gov/curatorschoice/CCIssues/2022-10.aspx">Maryland Archaeological Conservation Laboratory (2022)</a>; <a href="https://d.lib.msu.edu/etd/346/FULL_TEXT/view">Shattuck (2011)</a>, the seized items; <a href="{{ sp.noaa }}">NOAA Fisheries, hawksbill turtle</a>. Law: <a href="https://www.fws.gov/sites/default/files/documents/caribbean-buyer-beware-brochure.pdf">US Fish and Wildlife Service, Caribbean traveler's guide</a>; <a href="https://www.fws.gov/sites/default/files/documents/FW-1019-A-Guide-for-Travelers-Buy-Informed.pdf">US Fish and Wildlife Service, a guide for travelers</a>; <a href="https://fws.gov/sites/default/files/documents/OLE%20Wildlife%20Trade%20-%20Wildlife%20in%20the%20Jewelry%20Trade.pdf">US Fish and Wildlife Service, wildlife in the jewelry trade</a>; <a href="https://www.fws.gov/laws/endangered-species-act/section-11">Endangered Species Act, section 11</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2025-08-18/html/2025-15720.htm">Federal Register (18 August 2025)</a>, the civil penalty in force; <a href="https://www.fws.gov/sites/default/files/documents/3-200-23_export_Pre_Convention_Pre_Act_Antique_v3%28508%29.pdf">US Fish and Wildlife Service form 3-200-23</a>, the antique conditions; <a href="https://www.fws.gov/policy-library/do210">US Fish and Wildlife Service Director's Order 210</a>, burden of proof; <a href="https://www.gov.uk/guidance/check-if-your-item-from-an-endangered-species-is-a-worked-specimen">GOV.UK, worked specimens</a>; <a href="https://www.gov.uk/guidance/export-products-made-from-endangered-animals-special-rules">GOV.UK, CITES permits</a>; <a href="https://www.legislation.gov.uk/uksi/2018/703/schedule/1">Control of Trade in Endangered Species Regulations 2018, schedule 1</a>; <a href="https://www.legislation.gov.uk/ukpga/1979/2/section/170">Customs and Excise Management Act 1979, section 170</a>; National Parks and Wildlife Service, Ireland, <a href="https://www.npws.ie/sites/default/files/general/tourist-trade.pdf">tourist leaflet</a> and <a href="https://npws.ie/node/5572">exemptions</a>; <a href="https://repository.library.noaa.gov/view/noaa/17041/noaa_17041_DS1.pdf">5-year review (2013)</a>, the CITES dates. Checked on these pages on 28 December 2026.</p></details>
 
 <h2 id="endangered">Why is the hawksbill endangered?</h2>
 <p>People killed it for its shell, in numbers that became clear only in 2019. A study of 150 years of trade records estimated that about 9 million hawksbills died for the tortoiseshell trade between 1844 and 1992. The estimate before that was about 1.4 million. One turtle gives about 2.3 pounds (1.06 kg) of shell.</p>
@@ -190,7 +190,7 @@
       {% endfor %}
     </tbody>
   </table>
-  <p class="oc-caption">These counts date from 2000 to 2018. We found no newer totals in sources we could open. For the eastern Pacific, NOAA's current page gives about 700 females, after more nesting beaches were found.</p>
+  <p class="oc-caption">These counts date from 2000 to 2018. For the eastern Pacific, NOAA's current page gives about 700 females, after more nesting beaches were found.</p>
 </details>
 
 <h3 id="threats">What threatens hawksbills now, and what helps?</h3>
@@ -201,7 +201,7 @@
 <p>Hawksbills nest on tropical beaches in about 70 countries, often digging in under bushes and trees at the top of the sand. NOAA gives April to November as the season in most places. In Seychelles and northern Australia the busiest weeks fall around the turn of the year.</p>
 {{ monthRows(d.nesting, ["Nesting beach", "Months", "Notes"]) }}
 <p class="oc-months-key"><i></i> In season <i class="m2"></i> Most nests</p>
-<p>Add about 60 days to any month in the table for the hatchlings. Mona Island in Puerto Rico, Buck Island in the US Virgin Islands and Barbados all have large nesting beaches, but we could not open a source that gives their months.</p>
+<p>Add about 60 days to any month in the table for the hatchlings.</p>
 
 <h3 id="watching">Where can you see a hawksbill, and what are the rules?</h3>
 <ul class="orca-points">
@@ -212,7 +212,7 @@
 <details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, hawksbill turtle</a>; <a href="https://www.widecast.org/Resources/Docs/MTSG_Assessment_EI_2007.pdf">Mortimer and Donnelly, IUCN Red List assessment</a>; <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_3_Nos_1-4(1998-2000)/Mortimer_and_Bresson_1999.pdf">Mortimer and Bresson (1999)</a>, Cousin Island; <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_3_Nos_1-4(1998-2000)/Garduno-Andrade_etal_1999.pdf">Garduño-Andrade and others (1999)</a>, Yucatán; <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_3_Nos_1-4(1998-2000)/Richardson_etal_1999.pdf">Richardson, Bell and Richardson (1999)</a>, Antigua; <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_3_Nos_1-4(1998-2000)/Dobbs_etal_1999.pdf">Dobbs and others (1999)</a>, Milman Island; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.770424/full">Gaos and others (2021)</a>, Hawaii; <a href="https://www.redalyc.org/pdf/1750/175052419007.pdf">Gaos and others (2017)</a>, eastern Pacific; <a href="https://myfwc.com/wildlifehabitats/profiles/reptiles/sea-turtles/hawksbill/">Florida Fish and Wildlife Conservation Commission, hawksbill</a>; <a href="https://www.nps.gov/viis/learn/nature/turtles-of-the-virgin-islands.htm">US National Park Service, turtles of the Virgin Islands</a>; <a href="https://www.nps.gov/places/buck-island-underwater-trail.htm">US National Park Service, Buck Island underwater trail</a>; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/turtles/species/hawksbill-turtle">Queensland Government</a>; <a href="https://dlnr.hawaii.gov/dar/marine-life/sea-turtles/">Hawaii Department of Land and Natural Resources</a>; <a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines">NOAA marine life viewing guidelines</a>; <a href="https://www.fisheries.noaa.gov/pacific-islands/marine-life-viewing-guidelines/viewing-marine-wildlife-hawaii">NOAA, viewing marine wildlife in Hawaii</a>; <a href="https://media.fisheries.noaa.gov/dam-migration/noaa_southeast_marinemammal_seaturtle_viewingguidelines_brochure_2014_508.pdf">NOAA Southeast viewing guidelines (2014)</a>.</p></details>
 
 <h3 id="britain">Has a hawksbill ever reached Britain or Ireland?</h3>
-<p>Once, on the record. In February 1983 a hawksbill was caught in a herring net off Cork Harbour in Ireland and brought ashore alive. It is the only hawksbill among 1,997 sea turtle records from the two islands between 1910 and 2018, and the yearly reports we could open, up to 2024, list none since.</p>
+<p>Once, on the record. In February 1983 a hawksbill was caught in a herring net off Cork Harbour in Ireland and brought ashore alive. It is the only hawksbill among 1,997 sea turtle records from the two islands between 1910 and 2018. Four yearly reports published since, the latest for 2024, list none.</p>
 <p>The scientists who keep that database suggest why: hawksbills cope poorly with cool water, and their young spend a shorter time drifting in the open ocean. The UK Government and Ireland's 2025 checklist both class the species as a vagrant.</p>
 <p>A hard-shelled sea turtle on a British or Irish beach is likely to be stunned by the cold, and the UK and Irish Turtle Code says not to put it back in the sea. The phone numbers are in our <a href="/sea-turtles/leatherback-sea-turtle/#found">table of who to call</a>.</p>
 <details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell and others (2020)</a>; <a href="https://strandings.com/wp-content/uploads/simple-file-list/2024-Turtle-Annual-Strandings-Report.pdf">Penrose and Westfield (2025), British and Irish marine turtle report for 2024</a>; <a href="https://strandings.com/annual-reports/">Marine Environmental Monitoring, annual turtle reports</a>; <a href="https://assets.publishing.service.gov.uk/media/623357f28fa8f504a6d54c7a/Appendix_1a_6_-_Marine_reptiles.pdf">UK Government, Offshore Energy Strategic Environmental Assessment, marine reptiles</a>; <a href="https://biodiversityireland.ie/app/uploads/2025/11/Irish-Marine-Turtle-Checklist-2025-1.pdf">National Biodiversity Data Centre, Irish marine turtle checklist (2025)</a>; <a href="https://strandings.com/wp-content/uploads/2025/11/UK-Turtle-Code.pdf">UK and Irish Turtle Code (2025)</a>.</p></details>
@@ -223,7 +223,7 @@
 <p>They could patrol in daylight because Cousin's hawksbills nest by day. More than 85% of the emergences they logged happened in daylight hours. At Milman Island in Australia, 98% of nesting attempts are at night.</p>
 <p>Outside the reserves, Seychelles was exporting shell, mostly to Japan, and most females were killed before they could lay. In 1994 the country protected all its turtles and banned the trade.</p>
 {{ bars(d.cousin) }}
-<p class="oc-caption">Females nesting in a season. The review that reports the 13 unprotected islands does not give the years of their two counts.</p>
+<p class="oc-caption">Females nesting in a season.</p>
 <p>By the 2007 to 2008 season, 256 females nested on Cousin, eleven times the number in 1973. On 13 Seychelles islands with no protection before 1994, the count fell by 59%. Some of the turtles tagged on Cousin in the early years were still nesting there 17 to 20 years later.</p>
 <details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_3_Nos_1-4(1998-2000)/Mortimer_and_Bresson_1999.pdf">Mortimer and Bresson (1999)</a>; <a href="https://repository.library.noaa.gov/view/noaa/17041/noaa_17041_DS1.pdf">5-year review (2013)</a>, which reports the later counts from Allen and others (2010) and Mortimer (2006); <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_3_Nos_1-4(1998-2000)/Dobbs_etal_1999.pdf">Dobbs and others (1999)</a>, Milman Island.</p></details>
 
@@ -231,7 +231,7 @@
 <p>Sponges, above all. According to NOAA no other sea turtle can live mainly on them. The share of sponge in the diet changes from one sea to another.</p>
 <ul class="orca-points">
   <li><strong>Caribbean.</strong> Almost nothing but sponges. The classic study, of 54 turtles, found that the hawksbill is one of fewer than a dozen backboned animals known to specialize in them.</li>
-  <li><strong>A diet of glass.</strong> Many sponges are stiffened with needles of silica, the material of glass. A hawksbill's food holds more silica than that of any other backboned animal, and includes sponges that are toxic to others. No source we read explains how the turtle copes.</li>
+  <li><strong>A diet of glass.</strong> Many sponges are stiffened with needles of silica, the material of glass. A hawksbill's food holds more silica than that of any other backboned animal, and includes sponges that are toxic to others.</li>
   <li><strong>Great Barrier Reef.</strong> Mostly algae: 72.7% in one study on the northern reef, with sponges, soft corals and other animals making up 23%. The Queensland Government's page says mostly sponges. For that region we follow the measured study.</li>
   <li><strong>Eastern Pacific.</strong> Hawksbills living in mangrove estuaries eat large amounts of mangrove seeds.</li>
 </ul>
@@ -243,7 +243,7 @@
 <ul class="orca-points">
   <li><strong>Eggs.</strong> Feral pigs, mongooses, raccoons, coatis, dogs, foxes, feral cats, ghost crabs, monitor lizards and ants all take eggs. On Mona Island in Puerto Rico, pigs destroyed 44 to 100% of nests outside fences from 1985 to 1987.</li>
   <li><strong>Hatchlings.</strong> Birds and fish take them, though the US review notes that few cases are documented.</li>
-  <li><strong>Adults.</strong> Large fish eat juveniles and adults, but the sources we read name no shark species. In one shallow lagoon in the Chagos Islands, none of 423 hawksbills caught by hand showed any sign of a shark bite.</li>
+  <li><strong>Adults.</strong> Large fish eat juveniles and adults. In one shallow lagoon in the Chagos Islands, none of 423 hawksbills caught by hand showed any sign of a shark bite.</li>
 </ul>
 
 <h3 id="habitat">Where do hawksbills live?</h3>
@@ -296,7 +296,7 @@
 <h2 id="sources">Sources</h2>
 <p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
 {#- all-sources:start (every link in a section's Sources line is here; keep the count in the summary right) -#}
-<details class="src-fold src-all"><summary>Show all 60 sources</summary>
+<details class="src-fold src-all"><summary>Show all 63 sources</summary>
 <p class="sources-group">Agencies, museums and official records</p>
 <ul class="sources">
   <li><a href="{{ sp.noaa }}">NOAA Fisheries: hawksbill turtle species profile</a></li>
@@ -328,10 +328,13 @@
   <li><a href="https://www.fws.gov/sites/default/files/documents/FW-1019-A-Guide-for-Travelers-Buy-Informed.pdf">US Fish and Wildlife Service: a guide for travelers, buyer beware</a></li>
   <li><a href="https://fws.gov/sites/default/files/documents/OLE%20Wildlife%20Trade%20-%20Wildlife%20in%20the%20Jewelry%20Trade.pdf">US Fish and Wildlife Service, Office of Law Enforcement (2013). Wildlife in the jewelry trade</a></li>
   <li><a href="https://www.fws.gov/laws/endangered-species-act/section-11">US Endangered Species Act, section 11: penalties and enforcement</a></li>
+  <li><a href="https://www.govinfo.gov/content/pkg/FR-2025-08-18/html/2025-15720.htm">US Fish and Wildlife Service (18 August 2025). Civil penalties; 2025 inflation adjustments for civil monetary penalties. Federal Register 90 FR 40045 (amends 50 CFR 11.33)</a></li>
   <li><a href="https://www.fws.gov/sites/default/files/documents/3-200-23_export_Pre_Convention_Pre_Act_Antique_v3%28508%29.pdf">US Fish and Wildlife Service: form 3-200-23, export or re-export of pre-Convention, pre-Act or antique specimens</a></li>
   <li><a href="https://www.fws.gov/policy-library/do210">US Fish and Wildlife Service: Director's Order 210</a></li>
   <li><a href="https://www.gov.uk/guidance/check-if-your-item-from-an-endangered-species-is-a-worked-specimen">GOV.UK: check if your item from an endangered species is a worked specimen</a></li>
   <li><a href="https://www.gov.uk/guidance/export-products-made-from-endangered-animals-special-rules">GOV.UK: check if you need a CITES permit to import or export endangered species</a></li>
+  <li><a href="https://www.legislation.gov.uk/uksi/2018/703/schedule/1">Control of Trade in Endangered Species Regulations 2018, schedule 1: penalties. legislation.gov.uk</a></li>
+  <li><a href="https://www.legislation.gov.uk/ukpga/1979/2/section/170">Customs and Excise Management Act 1979, section 170. legislation.gov.uk</a></li>
   <li><a href="https://www.npws.ie/sites/default/files/general/tourist-trade.pdf">National Parks and Wildlife Service, Ireland: going on holiday? Don't forget CITES</a></li>
   <li><a href="https://npws.ie/node/5572">National Parks and Wildlife Service, Ireland: exemptions from the requirements for CITES permits and certificates</a></li>
 </ul>

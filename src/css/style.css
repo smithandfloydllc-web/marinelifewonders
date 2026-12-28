@@ -1007,10 +1007,13 @@ a.term:hover { color: var(--sea); }
   .oc-type > p:last-child { padding-bottom: .9rem; }
 }
 @media (max-width: 640px) {
-  .oc-glance { grid-template-columns: 1fr 1fr; gap: 1.3rem 0; }
+  .oc-glance { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.3rem 0; }
   .oc-glance > div { padding: 0 .9rem; }
   .oc-glance > div:nth-child(odd) { border-left: 0; }
   .oc-glance .oc-fig { font-size: clamp(1.7rem, 8.4vw, 2.15rem); white-space: nowrap; }
+  /* A band with a long figure such as "100–150 lb" (displays.njk sets the class) is set a little smaller, so the figure and its unit stay inside the box. */
+  .oc-glance--tight > div { padding: 0 .75rem; }
+  .oc-glance--tight .oc-fig { font-size: clamp(1.4rem, 7vw, 2.15rem); }
   .oc-day { grid-template-columns: 1fr; gap: 1rem; }
   .oc-day > div { grid-template-columns: repeat(6, 1fr); gap: .7rem .6rem; }
   .oc-hunts li { flex-basis: 100%; display: grid; grid-template-columns: 68px 1fr; column-gap: 1rem; }
@@ -1224,7 +1227,7 @@ a.term:hover { color: var(--sea); }
 .scale-art .sc-tick { fill: none; stroke: var(--deep); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 /* The height tool for a hard-shelled turtle (youBesideShell): a smaller drawing, so smaller labels */
 .scale-art--s { max-width: 34rem; }
-/* Head and scute diagrams (turtle-art.njk: headTop, scuteEdge), shown in a row of labeled panels */
+/* Head and shell plate diagrams (turtle-art.njk: headSide, scuteEdge), shown in a row of labeled panels */
 .diagrams { list-style: none; margin: 1.4rem 0 .4rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
 .diagrams--two { grid-template-columns: repeat(2, 1fr); }
 .diagrams li { margin: 0; font-size: .92rem; line-height: 1.4; color: var(--abyss); }
@@ -1233,16 +1236,23 @@ a.term:hover { color: var(--sea); }
 .diagrams-fig { margin: 1.4rem 0 1.2rem; }
 .diagrams-fig figcaption { font-size: .88rem; line-height: 1.45; color: var(--muted); margin-top: .6rem; }
 .head-art, .scute-art { display: block; width: 100%; height: auto; background: var(--foam); border-radius: var(--radius); }
-.head-art .h-skin { stroke: #12222f; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.head-hawksbill .h-skin { fill: #b08a4e; } .head-green .h-skin { fill: #8b8a62; } .head-loggerhead .h-skin { fill: #c08a55; }
-.head-art .h-scale { fill: #f4e3b5; stroke: #12222f; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.head-art .h-extra { fill: #e9c46a; }
-.head-art .h-seam { fill: none; stroke: #12222f; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-.head-art .h-eye { fill: #12222f; }
-.head-art .h-nose { fill: none; stroke: #12222f; stroke-width: 3px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.scute-art .sc-bone { fill: #d9cdb6; stroke: #8f7748; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.head-hawksbill .h-skin { fill: #b9955a; } .head-green .h-skin { fill: #8f8f68; } .head-loggerhead .h-skin { fill: #c48f5a; }
+.head-art .h-out { fill: none; stroke: #12222f; stroke-width: 1.6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.head-art .h-seam { fill: none; stroke: #12222f; stroke-opacity: .5; stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.head-art .h-fold { fill: none; stroke: #12222f; stroke-opacity: .28; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.head-art .h-scale { fill: #f6e7bd; stroke: #12222f; stroke-width: 1.3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.head-art .h-beak { stroke: #12222f; stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.head-hawksbill .h-beak { fill: #6f5630; } .head-green .h-beak { fill: #5e5f42; } .head-loggerhead .h-beak { fill: #8a5d33; }
+.head-art .h-mouth { fill: none; stroke: #12222f; stroke-width: 1.6px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.head-art .h-teeth { fill: none; stroke: #12222f; stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.head-art .h-lid { stroke: #12222f; stroke-width: 1.3px; vector-effect: non-scaling-stroke; }
+.head-hawksbill .h-lid { fill: #8f6f3c; } .head-green .h-lid { fill: #6c6d4c; } .head-loggerhead .h-lid { fill: #9c6c3f; }
+.head-art .h-eye, .head-art .h-nose { fill: #12222f; }
+.head-art .h-glint { fill: #fff; }
+.scute-art .sc-bone { fill: #e3d8c2; stroke: #8f7748; stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .scute-art .sc-plate { fill: #7a4a22; stroke: #12222f; stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .scute-meet .sc-plate { fill: #6f7046; }
+.scute-art .sc-lead { fill: none; stroke: var(--deep); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .lens-art { display: block; width: 100%; height: auto; max-width: 15rem; margin: 0 auto; }
 .lens-art .l-amber { fill: #e8b964; }
 .lens-art .l-dot { fill: none; stroke: #4a2a12; stroke-width: 2.6; stroke-linecap: round; }
@@ -1252,6 +1262,8 @@ a.term:hover { color: var(--sea); }
 .scute-art .sc-dir { font-family: var(--sans); font-size: 8px; font-weight: 600; fill: var(--abyss); }
 .scute-art .sc-arrow { fill: none; stroke: var(--deep); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 @media (max-width: 520px) { .diagrams { gap: .5rem; } .diagrams li { font-size: .84rem; } }
+/* The shell plate diagrams carry small labels, so on a phone they stack and stay readable. */
+@media (max-width: 640px) { .diagrams--stack { grid-template-columns: 1fr; gap: .9rem; } }
 .scale-art--s .sc-lab { font-size: .085px; }
 @media (max-width: 640px) { .scale-art--s .sc-lab { font-size: .105px; } }
 @media (max-width: 640px) { .scale-art--m .sc-lab { font-size: .155px; } }

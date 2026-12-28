@@ -43,7 +43,7 @@ Taken from the orca and blue whale pages. Later animal pages follow it. A page w
 
 **Order**
 
-1. The lead, in one or two sentences: what the animal is and what it is known for. Do not describe the page.
+1. The lead, in one or two sentences: what the animal is and what it is known for. Do not describe the page. The scientific name is in italics. The species templates do that for the lead, wherever the name stands in brackets; in the body use `<em>` or `<i>`.
 2. The "at a glance" band: four figures, each on one line.
 3. The question people ask most, as the first heading, with the answer in its first sentence. For the blue whale that is size, with the height tool and the scale drawings. For the orca it is "whale or dolphin?".
 4. What a visitor cannot get elsewhere, in this order: what you would see (drawings), a real recording, where and when to look (months by place, one sentence linking to the "What could I see?" tool, boat distances, who to report to), then one true, sourced story.
@@ -56,7 +56,8 @@ About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-wh
 
 - Fold each section's sources behind its "Sources" link (`details.src-fold`), and the full list at the end.
 - Fold long reference tables behind a label that says what is in them (`details.more-fold`, with a summary that starts "Table:"). The print script opens every fold.
-- Keep details only a specialist would want in the research notes, not on the page.
+- Keep details only a specialist would want in the research notes (`RESEARCH-NOTES.md`), not on the page.
+- Keep research remarks off the page: "we could not open", "our source gives", "no source we read" and the like go in `RESEARCH-NOTES.md`. Keep a remark only when it helps the reader, such as "no verified record exists" or "you cannot be sure by eye". Where we have nothing useful to say, say nothing.
 - State each fact once. A display may repeat a figure from the sentence beside it. Nothing else should.
 
 **Displays**
@@ -68,6 +69,7 @@ Use a display where a figure is easier to see than to read: the glance band, bar
 - Say who said it ("NOAA says", "the IUCN says") only when sources disagree or the claim is surprising. The Sources links cover the rest.
 - When sources disagree, give both figures and say which the page follows.
 - When no source supports a popular claim, say so plainly.
+- Before giving any legal penalty, check the current inflation-adjusted figure. US civil penalties are raised most years: 50 CFR 11.33 for the Fish and Wildlife Service and 15 CFR 6.3 for NOAA. Say which year's table the figure comes from, and do not give a ticket price or a fee, because those go out of date. Link to the park or agency instead.
 - No em dashes and no stock phrases.
 
 **Units**
@@ -172,17 +174,20 @@ The hawksbill and loggerhead pages (`src/_includes/species-hawksbill-sea-turtle.
 | What | Where |
 | --- | --- |
 | The shell height tool (`youBesideShell`, `youShellScript`) | `src/_includes/turtle-art.njk` |
-| Heads seen from above (`headTop`: `hawksbill`, `green`, `loggerhead`) | `src/_includes/turtle-art.njk` |
-| Shell plates in cross-section (`scuteEdge`: `overlap`, `meet`) and tortoiseshell under a magnifier (`lensView`: `real`, `plastic`) | `src/_includes/turtle-art.njk` |
+| Heads seen from the side (`headSide`: `hawksbill`, `green`, `loggerhead`) | `src/_includes/turtle-art.njk` |
+| Shell plates cut lengthwise (`scuteEdge`: `overlap`, `meet`) and tortoiseshell under a magnifier (`lensView`: `real`, `plastic`) | `src/_includes/turtle-art.njk` |
 | The numbers and labels (`you`, `sizes`, `nesting`, `breeding`, `depth`, `threats`, and per page `exporters`, `cousin`, `counts`, `counties`, `nests`, `life`) | the animal's slug in `src/_data/animalDisplays.json` |
 | Styles | `.scale-art--s`, `.diagrams`, `.head-art`, `.scute-art` and `.lens-art` in `src/css/style.css` |
 
 - `youBesideShell` compares a person with a shell, not a whole animal, because sources give shell lengths for these species. Its `you` entry takes `key`, `shellM`, `recordM`, their labels, and the default person. The turtle is turned head up with the rear tip of its shell level with the person's feet.
 - A scale drawing that includes the standing person needs a viewBox that starts at about -1.85, because the person is 1.7 m tall.
-- The head, plate and magnifier drawings are diagrams and say so in their captions. They are not to scale.
+- The head, plate and magnifier drawings are diagrams and say so in their captions. They are not to scale. They are drawn from written descriptions (NOAA Fisheries and the IUCN turtle specialists' manual), never traced. The plate paths in `scuteEdge` were generated so that every plate lies on the bone and touches its neighbours with no gap; change them as a set. Add `diagrams--stack` to a pair of diagrams that carry small labels, so that they stack on a phone.
+- In a height drawing no label or line may cross the animal. In `youBesideShell` the dashed record line starts to the right of the head, its label sits at the right edge, and the shell's length is written under the turtle.
+- Every height tool uses the same box as the whale size tool: a padded `div.you-form` with `role="group"` and its "Your height" label inside as `p.you-title`. Do not use a `fieldset` with a `legend`, which puts the label on the border.
+- A glance band with a figure longer than nine characters, such as "100–150 lb", gets the class `oc-glance--tight` from the macro and is set slightly smaller on a phone, so that the figure and its unit stay inside the box.
 - In the `life` display the `average` marker is optional. Leave it out when no source gives an average lifespan, as on the loggerhead page. A stage's `kind` is `g`, `c` or `l`.
 - The loggerhead's Length quick fact repeats NOAA's 2.5 to 3.5 feet and says that NOAA does not say what it measures. The measured shell average, 3 feet (92 cm), is a separate fact, and the height tool uses it.
-- The hawksbill page is 3,988 words on show and the loggerhead page 3,969.
+- The hawksbill page is 3,956 words on show and the loggerhead page 3,892.
 
 ## Commands
 

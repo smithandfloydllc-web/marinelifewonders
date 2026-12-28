@@ -40,7 +40,8 @@
 {% macro glance(d, id) %}
 <section class="oc-glance-wrap"{% if id %} aria-labelledby="{{ id }}"{% endif %}>
   <h2 class="oc-glance-head"{% if id %} id="{{ id }}"{% endif %}>{{ d.title }}</h2>
-  <dl class="oc-glance">
+  {%- set long = [] -%}{%- for i in d.items %}{% if (i.value ~ " " ~ (i.unit or "")) | trim | length > 9 %}{% set _ = long.push(1) %}{% endif %}{% endfor %}
+  <dl class="oc-glance{% if long.length %} oc-glance--tight{% endif %}">
     {% for i in d.items %}<div><dt>{{ i.label }}</dt><dd class="oc-fig">{{ i.value }}{% if i.unit %} <small>{{ i.unit }}</small>{% endif %}</dd>{% if i.note %}<dd class="oc-sub">{{ i.note }}</dd>{% endif %}</div>
     {% endfor %}
   </dl>

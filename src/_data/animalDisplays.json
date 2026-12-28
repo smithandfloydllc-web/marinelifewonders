@@ -373,7 +373,7 @@
         { "label": "IUCN Red List", "value": "Critical", "note": "Critically Endangered" }
       ]
     },
-    "you": { "key": "hawksbill", "name": "hawksbill", "shellM": 0.82, "shellFt": "2 ft 8 in", "shellText": "0.82 m", "recordM": 0.955, "recordFt": "3 ft 2 in", "recordText": "95.5 cm", "recordLab": "Largest measured", "recordSay": "the largest we found a measurement for", "cm": 170, "feet": 5, "inches": 7 },
+    "you": { "key": "hawksbill", "name": "hawksbill", "shellM": 0.82, "shellFt": "2 ft 8 in", "shellText": "0.82 m", "recordM": 0.955, "recordFt": "3 ft 2 in", "recordText": "95.5 cm", "recordLab": "Largest measured", "recordSay": "the largest measured", "cm": 170, "feet": 5, "inches": 7 },
     "sizes": [
       { "who": "Hatchling", "length": "1.5 to 1.7 in (3.9 to 4.2 cm)", "kind": "Shell, in a straight line", "weight": "About half an ounce (13 g)" },
       { "who": "Adult, as NOAA gives it", "length": "2 to 3 ft (0.6 to 0.9 m)", "kind": "Shell. Straight or curved is not stated", "weight": "100 to 150 lb (45 to 68 kg)" },
@@ -414,8 +414,7 @@
         { "ft": 26, "label": "26 ft (8 m)", "text": "Average daytime dive of young hawksbills in the Cayman Islands" },
         { "ft": 65, "label": "65 ft (20 m)", "text": "Hawksbills are seldom seen in water deeper than this" },
         { "ft": 295, "label": "295 ft (90 m)", "text": "The deepest dives in the Cayman study went past this", "hit": true }
-      ],
-      "note": "The Cayman figures are reported in a 2018 review of reef sponges. We could not open the tracking study itself."
+      ]
     },
     "nesting": [
       { "place": "Cousin Island", "country": "Seychelles", "on": "211000001122", "months": "September to March, most from late October to late January", "note": "By day. 256 females nested in the 2007 to 2008 season." },
@@ -423,7 +422,7 @@
       { "place": "Yucatán Peninsula", "country": "Mexico", "on": "000122222000", "months": "April to September, most from May", "note": "2,672 nests a year from 2001 to 2006." },
       { "place": "Jumby Bay, Antigua", "country": "Antigua and Barbuda", "on": "000001111110", "months": "Mid-June to mid-November", "note": "The months the beach is patrolled. A few turtles nest outside them. 22 to 38 females a season from 1987 to 1997." },
       { "place": "Hawaii", "country": "United States", "on": "000111221111", "months": "April to December, most in July and August", "note": "Mostly the south coast of Hawaii Island. About 14 females a year." },
-      { "place": "Nicaragua and El Salvador", "country": "Eastern Pacific", "on": "000002200000", "months": "Most in June and July", "note": "Inside mangrove estuaries. Our source gives the busiest months only." },
+      { "place": "Nicaragua and El Salvador", "country": "Eastern Pacific", "on": "000002200000", "months": "Most in June and July", "note": "Inside mangrove estuaries." },
       { "place": "Florida", "country": "United States", "on": "000001110000", "months": "June to August", "note": "Rare. Mainly the southeast coast." }
     ],
     "counts": [
@@ -499,7 +498,7 @@
       { "place": "Zakynthos", "country": "Greece", "on": "000012210000", "months": "Late May to August. June and July hold 91% of nests", "note": "More than 2,300 nests in 2024, by the Greek government's count." },
       { "place": "Masirah Island", "country": "Oman", "on": "000011111000", "months": "May to September", "note": "In some years the first nests come in mid to late April. About 55,000 nests a year from 2008 to 2016." },
       { "place": "Maio Island", "country": "Cape Verde", "on": "000001121110", "months": "Early June to early November, most in August", "note": "7,937 nests in 2019." },
-      { "place": "Japan", "country": "All North Pacific nesting", "on": "000111111000", "months": "April to September", "note": "Hatchlings from July to September. Our source names no busiest month." },
+      { "place": "Japan", "country": "All North Pacific nesting", "on": "000111111000", "months": "April to September", "note": "Hatchlings from July to September." },
       { "place": "Southern Queensland", "country": "Australia", "on": "111000000011", "months": "November to March", "note": "Nesting turtles are best seen from November to January, and hatchlings from mid-January to late March." },
       { "place": "Maputaland", "country": "South Africa", "on": "211000000122", "months": "Mid-October to mid-March, most from November to January", "note": "Nests on the 13 km (8 mile) index beach rose from about 250 a year to more than 1,700." },
       { "place": "Bahia and Espirito Santo", "country": "Brazil", "on": "110000001121", "months": "September to February, most in November", "note": "Bahia holds about 55% of Brazil's loggerhead nests." }
@@ -538,13 +537,12 @@
         { "ft": 177, "label": "177 ft (54 m)", "text": "The deepest average dive in a review of tracking studies" },
         { "ft": 525, "label": "525 ft (160 m)", "text": "Deepest dive by adult females tracked in the Gulf of Mexico" },
         { "ft": 1115, "label": "1,115 ft (340 m)", "text": "Deepest reported, by a young loggerhead off Japan", "hit": true }
-      ],
-      "note": "The record is reported as more than 340 m in a 2019 paper. We could not open the study that measured it."
+      ]
     },
     "threats": [
       { "icon": "net", "name": "Fishing gear", "harm": "The main threat worldwide. Before escape hatches were required, shrimp trawls off the southeastern US were estimated to kill 5,000 to 50,000 loggerheads a year.", "helps": "Turtle excluder devices in trawls, and circle hooks with fish bait on longlines. After the 2004 hook rules, loggerhead catch rates fell 61% in the US Atlantic fleet and 95% off Hawaii." },
       { "icon": "beach", "name": "Lights on the beach", "harm": "Hatchlings crawl toward the brightest horizon. In Florida counties surveyed in 1993 and 1994, lights led hatchlings astray at about 10 to 30% of nests.", "helps": "Lights off, shielded or turned away from the beach in nesting season." },
-      { "icon": "food", "name": "Raided nests", "harm": "On a beach with no protection, raccoons can destroy up to 96% of nests.", "helps": "Managing predators on nesting beaches." },
+      { "icon": "food", "name": "Raided nests", "harm": "Raccoons, feral hogs, foxes and ghost crabs dig up eggs on beaches with no protection.", "helps": "Managing predators on nesting beaches." },
       { "icon": "floe", "name": "Sudden cold", "harm": "Below about 8 to 10°C (46 to 50°F) a loggerhead can no longer swim or dive, and it washes ashore.", "helps": "Stranding networks. Of 194 cold-stunned loggerheads taken in by the New England Aquarium from 2008 to 2016, about 87% survived." },
       { "icon": "drop", "name": "Plastic", "harm": "Young loggerheads feed at the surface, where plastic floats. It was in the stomachs of 35% of 52 examined from the central North Pacific.", "helps": "Less plastic reaching the sea." }
     ]

@@ -23,7 +23,8 @@ base: /sea-turtles/
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sea-turtles/">Sea turtles</a> › {{ sp.name }}</nav>
   <p class="eyebrow">{{ sp.group }}</p>
   <h1>{{ sp.name }}</h1>
-  <p class="lead">{{ sp.lead }}</p>
+  {%- set leadParts = sp.lead.split("(" + sp.sci + ")") %}
+  <p class="lead">{{ leadParts[0] }}{% if leadParts.length > 1 %}(<em>{{ sp.sci }}</em>){{ leadParts[1] }}{% endif %}</p>
   </div>
   {% if photos[sp.slug] %}{{ headPhoto(sp.slug, photos[sp.slug]) }}{% endif %}
   </header>

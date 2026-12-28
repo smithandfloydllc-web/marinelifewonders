@@ -22,7 +22,8 @@ eleventyComputed:
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › {{ sp.name }}</nav>
   <p class="eyebrow">{{ sp.group }}</p>
   <h1>{{ sp.name }}{% if sp.alt %} <span class="nowrap">({{ sp.alt | title }})</span>{% endif %}</h1>
-  <p class="lead">{{ sp.lead }}</p>
+  {%- set leadParts = sp.lead.split("(" + sp.sci + ")") %}
+  <p class="lead">{{ leadParts[0] }}{% if leadParts.length > 1 %}(<em>{{ sp.sci }}</em>){{ leadParts[1] }}{% endif %}</p>
   </div>
   {% if photos[sp.slug] %}{{ headPhoto(sp.slug, photos[sp.slug]) }}{% endif %}
   </header>
