@@ -114,7 +114,7 @@
         "It is the largest baleen whale"
       ],
       "answer": 0,
-      "why": "The sperm whale is the largest of the toothed whales, with males reaching about 52 feet and 45 tons."
+      "why": "The sperm whale is the largest of the toothed whales, with males about 52 feet (16 m) long and 99,000 pounds (45 tonnes)."
     },
     {
       "q": "How deep do sperm whales routinely dive?",
@@ -145,11 +145,11 @@
       "options": [
         "White",
         "Pale blue",
-        "Dark gray",
+        "Brown or gray",
         "Black and white"
       ],
       "answer": 2,
-      "why": "Belugas are born dark gray and turn white as they mature."
+      "why": "Belugas are born brown or gray and turn white between about 8 and 20 years old."
     },
     {
       "q": "Why are belugas nicknamed the canaries of the sea?",

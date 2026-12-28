@@ -152,7 +152,7 @@
         { "who": "Southern right whale", "value": 80, "text": "176,000 lb (80 tonnes)" },
         { "who": "Fin whale", "value": 73, "text": "160,000 lb (73 tonnes)" },
         { "who": "North Atlantic right whale", "value": 64, "text": "140,000 lb (64 tonnes)" },
-        { "who": "Sperm whale", "value": 41, "text": "90,000 lb (41 tonnes)" },
+        { "who": "Sperm whale", "value": 57, "text": "126,000 lb (57 tonnes)" },
         { "who": "Humpback whale", "value": 36, "text": "80,000 lb (36 tonnes)" },
         { "who": "African bush elephant, the largest animal on land", "value": 6, "text": "13,200 lb (6 tonnes), an average bull" }
       ]
@@ -721,6 +721,209 @@
       { "icon": "food", "name": "Lost seagrass", "harm": "Starvation killed most of the 1,255 manatees lost on the Atlantic coast from late 2020 to spring 2022. Florida has less than half the seagrass it had in the 1950s.", "helps": "Cleaner water, so that seagrass can grow back. Parts of Mosquito Lagoon have recovered strongly." },
       { "icon": "drop", "name": "Red tide", "harm": "Blooms of toxic algae poison manatees. The worst year, 2018, killed at least 288. A bloom in southwest Florida killed 50 in 2025." },
       { "icon": "seawall", "name": "Flood gates and locks", "harm": "Water-control gates and canal locks killed 17 manatees in 2024, the second highest year on record, and 16 by 11 December 2026." }
+    ]
+  },
+  "beluga-whale": {
+    "glance": {
+      "title": "Beluga whales at a glance",
+      "items": [
+        {"label": "Turns white by age", "value": "8 to 20", "note": "Calves are born brown or gray"},
+        {"label": "Adult male", "value": "14", "unit": "ft", "note": "4.3 meters. Females are about 12 feet (3.6 m)"},
+        {"label": "Lifespan", "value": "Up to 90", "note": "years, by NOAA"},
+        {"label": "Deepest dive", "value": "4,593", "unit": "ft", "note": "1,400 meters, by a tagged male"}
+      ]
+    },
+    "you": {
+      "m": 4.3,
+      "ft": 14,
+      "name": "a 14-foot beluga",
+      "noun": "beluga",
+      "cm": 170,
+      "feet": 5,
+      "inches": 7
+    },
+    "stages": [
+      {"cls": "bl-newborn", "name": "Newborn", "text": "Brown or slate gray, sometimes mottled.", "alt": "A newborn beluga, drawn gray-brown"},
+      {"cls": "bl-young", "name": "First years", "text": "Dark blue-gray, to about age 2.", "alt": "A young beluga, drawn dark blue-gray"},
+      {"cls": "bl-gray", "name": "Growing up", "text": "Paler gray each year. Many females have calves at this stage.", "alt": "An older young beluga, drawn pale gray"},
+      {"cls": "", "name": "Adult", "text": "White all over.", "alt": "An adult beluga, drawn white"}
+    ],
+    "white": {
+      "max": 25,
+      "ticks": [0, 5, 10, 15, 20, 25],
+      "rows": [
+        {"who": "Alaska", "sub": "state wildlife agency", "from": 8, "to": 10, "text": "8 to 10 years"},
+        {"who": "Cook Inlet, Alaska", "sub": "some females keep gray to 21", "from": 9, "to": 21, "text": "about 9, up to 21"},
+        {"who": "St. Lawrence, Quebec", "sub": "whale research group", "from": 12, "to": 16, "text": "12 to 16 years"},
+        {"who": "St. Lawrence, Quebec", "sub": "Canada's status report", "from": 10, "to": 20, "text": "10 to 20 years"},
+        {"who": "Females", "sub": "North Atlantic commission", "from": 14, "text": "after 14 years"},
+        {"who": "Males", "sub": "North Atlantic commission", "from": 18, "text": "after 18 years"}
+      ]
+    },
+    "calls": [
+      {"name": "Whistle", "like": "A clear, narrow tone that rises, falls or trills", "use": "Heard most when belugas are lively together"},
+      {"name": "Pulsed call", "like": "Pulses so fast they blur into a buzz, creak or scream", "use": "Social. The meaning is not known"},
+      {"name": "Combined call", "like": "Two sounds at once, or back to back", "use": "Not known"},
+      {"name": "Contact call", "like": "A chainsaw or a creaky, rusty door", "use": "Holds mother and calf, or a group, together. It may say who is calling"},
+      {"name": "Newborn's call", "like": "A simple, quiet train of pulses", "use": "Keeps contact with the mother"},
+      {"name": "Clicks", "like": "Short clicks in a fast series", "use": "Echolocation: finding the way and finding food"}
+    ],
+    "reach": {
+      "max": 6700,
+      "rows": [
+        {"who": "Adult", "sub": "no boats", "value": 6700, "text": "4.2 miles (6.7 km)"},
+        {"who": "Adult", "sub": "summer boats", "value": 2900, "text": "1.8 miles (2.9 km)"},
+        {"who": "Newborn", "sub": "no boats", "value": 360, "text": "1,180 ft (360 m)"},
+        {"who": "Newborn", "sub": "summer boats", "value": 170, "text": "560 ft (170 m)"}
+      ]
+    },
+    "watching": [
+      {"place": "Beluga Point, near Anchorage", "country": "Alaska", "on": "000000110000", "months": "Mid-July through August", "note": "From shore, when salmon are running."},
+      {"place": "Bird Point and upper Turnagain Arm", "country": "Alaska", "on": "001110001110", "months": "Spring and fall", "note": "From shore, on a rising tide."},
+      {"place": "Kenai River mouth", "country": "Alaska", "on": "112221112221", "months": "Any month. Best in spring and fall", "note": "From the bluffs. Scarce in the busy summer salmon season."},
+      {"place": "Baie Sainte-Marguerite, Saguenay", "country": "Quebec", "on": "000001110000", "months": "Summer", "note": "From a lookout on land, just over 1.2 miles (2 km) on foot. The bay is closed to boats from June 21 to September 21."},
+      {"place": "St. Lawrence Estuary", "country": "Quebec", "on": "111111111111", "months": "All year", "note": "Calves are born mostly in July and August."},
+      {"place": "Churchill River", "country": "Manitoba", "on": "000001111000", "months": "June to September", "note": "From shore, boat or kayak. About 3,000 use the river mouth."},
+      {"place": "Mackenzie Estuary", "country": "Northwest Territories", "on": "000000100000", "months": "July", "note": "Thousands gather in the warm shallows, where Inuvialuit families also hunt them."},
+      {"place": "Cunningham Inlet, Somerset Island", "country": "Nunavut", "on": "000000110000", "months": "Mid-July to mid-August", "note": "Remote. An older study counted up to 1,750 here."},
+      {"place": "Svalbard", "country": "Norway", "on": "001111111110", "months": "March to November", "note": "Often close to the west coast settlements."}
+    ],
+    "dive": {
+      "title": "How deep a beluga dives",
+      "maxFt": 4700,
+      "marks": [
+        {"ft": 60, "label": "20 to 100 ft", "text": "(6 to 30 m) most feeding dives along Alaska's coast"},
+        {"ft": 820, "label": "650 to 980 ft", "text": "(200 to 300 m) common in the open Arctic"},
+        {"ft": 1969, "label": "1,969 ft", "text": "(600 m) belugas trained by the US Navy"},
+        {"ft": 2953, "label": "Over 2,950 ft", "text": "(900 m) now and then"},
+        {"ft": 4593, "label": "4,593 ft", "text": "(1,400 m) the deepest recorded", "hit": true}
+      ]
+    },
+    "stocks": {
+      "max": 54473,
+      "rows": [
+        {"who": "Western Hudson Bay", "sub": "2015", "value": 54473, "text": "54,473"},
+        {"who": "Eastern Beaufort Sea", "sub": "2019", "value": 38451, "text": "38,451"},
+        {"who": "High Arctic and Baffin Bay", "sub": "1996", "value": 21213, "text": "21,213"},
+        {"who": "Eastern Bering Sea", "sub": "2022", "value": 13313, "text": "13,313"},
+        {"who": "Eastern Chukchi Sea", "sub": "2017", "value": 13305, "text": "13,305"},
+        {"who": "James Bay", "sub": "2024", "value": 11455, "text": "11,455"},
+        {"who": "St. Lawrence Estuary", "sub": "2022", "value": 1850, "text": "1,850"},
+        {"who": "Bristol Bay", "sub": "2022", "value": 1669, "text": "1,669"},
+        {"who": "Eastern Hudson Bay", "sub": "2024", "value": 1491, "text": "1,491"},
+        {"who": "Cumberland Sound", "sub": "2017", "value": 1381, "text": "1,381"},
+        {"who": "Svalbard", "sub": "2018", "value": 549, "text": "549"},
+        {"who": "Cook Inlet", "sub": "2022", "value": 331, "text": "331"}
+      ]
+    },
+    "calves": [
+      {"value": "6 to 14", "unit": "years", "label": "females mature, males a little later"},
+      {"value": "15", "unit": "months", "label": "pregnancy, about"},
+      {"value": "2", "unit": "years", "label": "a calf nurses, at least"},
+      {"value": "2 to 3", "unit": "years", "label": "between calves"}
+    ],
+    "threats": [
+      {"icon": "noise", "name": "Noise", "harm": "Belugas depend on sound, and ships drown it. In Cook Inlet a commercial ship within about 11 miles (17 km) partly masks all seven of the commonest calls.", "helps": "Quiet places. Since Baie Sainte-Marguerite was closed to boats in summer, the share of time with a boat there has dropped from 40% to under 5%."},
+      {"icon": "harpoon", "name": "Hunting", "harm": "Overhunting cut most Canadian populations. Quebec paid a bounty on 2,233 belugas between 1932 and 1938. Today a few small populations are still hunted faster than they can recover.", "helps": "Limits agreed with Indigenous communities, who hunt belugas for food. The St. Lawrence hunt has been banned since 1979, and the last Cook Inlet whales were taken in 2005."},
+      {"icon": "drop", "name": "Pollution", "harm": "St. Lawrence belugas have had abnormally high rates of cancer, and chemical pollution may be part of the cause.", "helps": "Cancers there have become rarer. That may be why the population grew a little between 2010 and 2018."},
+      {"icon": "heat", "name": "Shrinking ice", "harm": "Less sea ice lets in killer whales, ships and new diseases."},
+      {"icon": "net", "name": "Capture", "harm": "In 2018 at least 90 belugas and 11 killer whales were caught and held in pens in Russia's Srednyaya Bay.", "helps": "Quotas. Russia set its capture quota for 2019 at zero. The surviving whales were let go, many of them far from home."}
+    ]
+  },
+  "sperm-whale": {
+    "glance": {
+      "title": "Sperm whales at a glance",
+      "items": [
+        {"label": "Adult male", "value": "52", "unit": "ft", "note": "16 meters. Females are about 36 feet (11 m)"},
+        {"label": "Food a day, big male", "value": "3,470", "unit": "lb", "note": "about 1.6 tonnes, by estimate"},
+        {"label": "Deepest tagged dive", "value": "6,109", "unit": "ft", "note": "1,862 meters, off Norway"},
+        {"label": "Alive today", "value": "845,000", "note": "about, from 1.95 million in 1710"}
+      ]
+    },
+    "you": {"m": 16, "ft": 52, "name": "a 52-foot sperm whale", "noun": "whale", "cm": 170, "feet": 5, "inches": 7},
+    "food": [
+      {"value": "990", "unit": "lb", "label": "(450 kg) a day for a female, about"},
+      {"value": "3,470", "unit": "lb", "label": "(1.6 tonnes) a day for a big male, about"}
+    ],
+    "prey": {
+      "max": 100,
+      "rows": [
+        {"who": "Robust clubhook squid", "value": 72, "text": "72%"},
+        {"who": "Boreopacific armhook squid", "value": 66.2, "text": "66%"},
+        {"who": "Vampire squid", "value": 27.4, "text": "27%"},
+        {"who": "Giant squid", "value": 7, "text": "7%"}
+      ]
+    },
+    "clicks": [
+      {"name": "Usual click", "alt": "Ten evenly spaced lines", "at": [1, 11, 21, 31, 41, 51, 61, 71, 81, 91], "text": "About one a second. Long-range sonar, for finding squid."},
+      {"name": "Creak", "alt": "A solid block, because the lines are too close to tell apart", "full": true, "text": "Up to about 50 a second, too close to draw. Close-range sonar, for the catch."},
+      {"name": "Coda", "alt": "Two single lines, then three close together", "at": [36, 43, 50, 52.5, 55], "text": "A set rhythm, used between whales. The spacing here is approximate."},
+      {"name": "Slow click", "alt": "Two lines seven seconds apart", "at": [12, 82], "text": "One every 5 to 10 seconds, by males only. It may carry 37 miles (60 km) or more. Its meaning is not known."}
+    ],
+    "surface": {
+      "blow": "Bushy and usually under 8 feet (2.4 m). It leans forward and to the left, unlike any other big whale's.",
+      "back": "A low rounded hump with a row of knuckles behind it, on wrinkled skin.",
+      "tail": "Broad triangular flukes, lifted high as the whale drops almost straight down."
+    },
+    "where": [
+      {"place": "Kaikoura", "country": "New Zealand", "on": "111111111111", "months": "All year", "note": "Males, close to shore over a deep canyon. Fewer than there were 30 years ago."},
+      {"place": "Andenes", "country": "Norway", "on": "111111111111", "months": "All year", "note": "Males. More different whales pass through in winter, but each stays longer in summer."},
+      {"place": "Azores", "country": "Portugal", "on": "111112222111", "months": "All year. Peak June to September", "note": "Mothers and young, with some big males."},
+      {"place": "Madeira", "country": "Portugal", "on": "111111111111", "months": "All year", "note": "Mothers and young."},
+      {"place": "Canary Islands", "country": "Spain", "on": "111111111111", "months": "All year", "note": "Mostly females and young."},
+      {"place": "Ligurian Sea", "country": "Italy and France", "on": "000001111000", "months": "June to September", "note": "Mostly males."},
+      {"place": "Gulf of Alaska", "country": "United States", "on": "111112221111", "months": "All year. Commonest in summer", "note": "Males. Some have learned to take fish off fishing lines."}
+    ],
+    "whaling": {
+      "max": 294947,
+      "rows": [
+        {"who": "1900s", "value": 305, "text": "305"},
+        {"who": "1910s", "value": 7571, "text": "7,571"},
+        {"who": "1920s", "value": 14121, "text": "14,121"},
+        {"who": "1930s", "value": 33333, "text": "33,333"},
+        {"who": "1940s", "value": 56554, "text": "56,554"},
+        {"who": "1950s", "value": 161089, "text": "161,089"},
+        {"who": "1960s", "value": 294947, "text": "294,947"},
+        {"who": "1970s", "value": 182164, "text": "182,164"},
+        {"who": "1980s", "value": 5839, "text": "5,839"}
+      ]
+    },
+    "life": {
+      "axisMax": 80,
+      "ticks": [0, 20, 40, 60, 80],
+      "tracks": [
+        {
+          "name": "Female",
+          "stages": [
+            {"label": "Young", "from": 0, "to": 9, "kind": "g"},
+            {"label": "Adult", "from": 9, "to": 70, "kind": "c"}
+          ],
+          "points": [
+            {"age": "2", "text": "Usually weaned about now, though some still nurse at times as teenagers."},
+            {"age": "9", "text": "Can have a calf. Pregnancy lasts 14 to 16 months, and calves come five to seven years apart."},
+            {"age": "30", "text": "Full grown."}
+          ]
+        },
+        {
+          "name": "Male",
+          "stages": [
+            {"label": "Family", "from": 0, "to": 10, "kind": "g"},
+            {"label": "Bachelors", "from": 10, "to": 27, "kind": "l"},
+            {"label": "Breeding", "from": 27, "to": 70, "kind": "c"}
+          ],
+          "points": [
+            {"age": "4 to 21", "text": "Leaves the family."},
+            {"age": "Late 20s", "text": "Starts to breed, long after he is able to."},
+            {"age": "50", "text": "Full grown."}
+          ]
+        }
+      ]
+    },
+    "threats": [
+      {"icon": "ship", "name": "Ships", "harm": "A whale resting at the surface is easy to hit. In Greece 13 of 24 stranded sperm whales examined had been struck by ships.", "helps": "Moving the route. Shifting the lanes off western Greece a little would cut the risk there by about 70%. Some of the largest shipping companies now go around, by choice."},
+      {"icon": "net", "name": "Fishing gear", "harm": "Drift nets drowned them by the dozen in the Mediterranean: 64 off Italy alone between 1986 and 2000."},
+      {"icon": "drop", "name": "Oil", "harm": "The Deepwater Horizon spill of 2010 is thought to have shrunk the Gulf of Mexico population by up to 7%."},
+      {"icon": "noise", "name": "Noise and rubbish", "harm": "Noise gets in the way of an animal that hunts and talks by sound. Litter turns up in their stomachs, 9 of 22 in one group.", "helps": "Safe areas. Dominica's reserve comes with rules for a ship corridor."}
     ]
   }
 }

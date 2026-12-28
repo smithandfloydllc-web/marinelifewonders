@@ -925,6 +925,23 @@ a.term:hover { color: var(--sea); }
 .oc-hunts li { flex: 1 1 210px; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem 1.1rem; font-size: .95rem; line-height: 1.45; }
 .oc-hunts h3 { margin-top: .3rem; }
 .oc-hunts .oc-where { margin: .1rem 0 .4rem; }
+.oc-ranges { margin: 1.3rem 0 1.5rem; }
+.oc-ranges ul { list-style: none; margin: 0; padding: 0; }
+.oc-ranges li { display: grid; grid-template-columns: 13rem 1fr 8.5rem; gap: .9rem; align-items: center; margin: 0; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.oc-ranges li b { font-size: .95rem; }
+.oc-ranges .oc-lab { font-size: .95rem; line-height: 1.35; }
+.oc-ranges .oc-sub { display: block; font-size: .84rem; color: var(--muted); }
+.oc-range { position: relative; height: 14px; border-radius: 7px; background: var(--foam); }
+.oc-range i { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--sea); }
+.oc-range i.at { width: 14px; margin-left: -7px; background: var(--coral); }
+.oc-range, .oc-range i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.oc-range-axis { position: relative; height: 1.4rem; margin: .3rem 9.4rem 0 13.9rem; font-size: .84rem; color: var(--muted); }
+.oc-range-axis span { position: absolute; transform: translateX(-50%); }
+@media (max-width: 600px) {
+  .oc-ranges li { grid-template-columns: 1fr auto; gap: .35rem .8rem; }
+  .oc-range { grid-column: 1 / -1; grid-row: 2; }
+  .oc-range-axis { margin: .3rem 0 0; }
+}
 .oc-threats { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1.4rem; }
 .oc-threats li { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: .95rem; line-height: 1.45; }
 .oc-threat { flex: 1; padding: 1rem 1.1rem 1.1rem; }
@@ -1075,6 +1092,8 @@ a.term:hover { color: var(--sea); }
 .surf-fin .s-body { fill: #3f4c57; }
 .surf-fin .s-jaw, .surf-art .s-white { fill: #fff; }
 .surf-humpback .s-body { fill: #1b2730; }
+.surf-sperm .s-body { fill: #666c71; }
+.surf-sperm .s-wrinkle { fill: none; stroke: #4d5257; stroke-width: .12; stroke-linecap: round; }
 
 /* Size section on long animal pages (the blue whale): height tool, herd, body parts, surface guide */
 .scale-art .sc-lab { font-size: 1.15px; font-weight: 600; fill: var(--abyss); }
@@ -1330,6 +1349,15 @@ a.term:hover { color: var(--sea); }
 .ws-minke-whale .ws-b { fill: #46535d; }
 .ws-sperm-whale .ws-b { fill: #666c71; }
 .ws-beluga-whale .ws-b { fill: #f7f9f9; }
+/* Beluga color stages (the beluga page). The outline is the same; only the fill changes. */
+.bl-newborn .ws-beluga-whale .ws-b { fill: #8f8178; }
+.bl-young .ws-beluga-whale .ws-b { fill: #66757f; }
+.bl-gray .ws-beluga-whale .ws-b { fill: #b3bec4; }
+.bl-stages { list-style: none; margin: 1.3rem 0 .4rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.bl-stages li { margin: 0; font-size: .92rem; line-height: 1.4; }
+.bl-stages .scale-art { margin: 0 0 .5rem; }
+.bl-stages b { display: block; color: var(--abyss); }
+@media (max-width: 760px) { .bl-stages { grid-template-columns: 1fr 1fr; } }
 .ws-narwhal .ws-b { fill: #c3cbd0; } .ws-narwhal .ws-blotch { stroke: #4a5761; stroke-width: 1.1; }
 .ws-pilot-whale .ws-b { fill: #1c242b; } .ws-pilot-whale .ws-p { fill: #8d979e; } .ws-pilot-whale .ws-l { stroke: #7f8a92; }
 .ws-cuviers-beaked-whale .ws-b { fill: #8b7462; } .ws-cuviers-beaked-whale .ws-p { fill: #d8cdbf; }
@@ -1400,3 +1428,40 @@ a.term:hover { color: var(--sea); }
   .ws-table tbody th small, .ws-table td small { display: inline; margin-left: .35rem; }
 }
 @media print { .ws-controls, .ws-pick2, .ws-presets { display: none; } }
+
+/* Sperm whale page: the giant squid, the head cutaway, the dive to scale and ten seconds of clicking. */
+.scale-art .sq { fill: #b4553f; stroke: #5e2418; stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.scale-art .sq-a { fill: none; stroke: #b4553f; stroke-linecap: round; }
+.scale-art .sq-f { fill: #cf7d66; stroke: #5e2418; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.scale-art .sq-e { fill: #fff; stroke: #5e2418; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.scale-art .sq-p { fill: #13222f; }
+.spm-skin { fill: #5f6b76; stroke: #13222f; stroke-width: .22; }
+.spm-jaw { fill: #5f6b76; stroke: #13222f; stroke-width: .22; }
+.spm-tooth, .spm-bone { fill: #fbfaf5; stroke: #13222f; stroke-width: .16; }
+.spm-oil { fill: #f6e7b4; stroke: #a88a35; stroke-width: .16; }
+.spm-junk { fill: #efd08c; stroke: #a88a35; stroke-width: .16; }
+.spm-lens { fill: none; stroke: #a88a35; stroke-width: .16; }
+.spm-brain { fill: #e08d79; stroke: #13222f; stroke-width: .14; }
+.spm-air { fill: #fff; stroke: #137784; stroke-width: .2; }
+.spm-lips { fill: none; stroke: #13222f; stroke-width: .5; stroke-linecap: round; }
+.spm-path { fill: none; stroke: #13222f; stroke-width: .34; stroke-dasharray: .9 .5; }
+.spm-arrow { fill: #13222f; }
+.spm-n { fill: #071d2b; }
+.scale-art .spm-t { fill: #fff; font: 700 1.6px var(--sans, sans-serif); text-anchor: middle; }
+.sw-dive .sw-time text { font-size: 3.1px; font-weight: 600; }
+.sw-dive .sw-w { font-size: 3.1px; font-weight: 600; fill: #fff; }
+.sw-zone { fill: #fff; opacity: .13; }
+.sw-line { fill: none; stroke: #bfe3e6; stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.sw-line--deep { stroke: #ffb59a; }
+.sw-dive .sw-w--deep { fill: #ffd3c2; }
+.sw-path { fill: none; stroke: #ffd98a; stroke-width: 2.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sw-clicks { list-style: none; margin: 1rem 0 .4rem; padding: 0; }
+.sw-clicks li { display: grid; grid-template-columns: 7rem 1fr; gap: .2rem 1rem; align-items: center; margin: 0; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.sw-clicks svg { display: block; width: 100%; height: 26px; background: var(--foam); border-radius: 4px; }
+.sw-clicks rect { fill: var(--abyss); }
+.sw-clicks span { grid-column: 2; font-size: .95rem; }
+@media (max-width: 760px) {
+  .sw-clicks li { grid-template-columns: 1fr; }
+  .sw-clicks span { grid-column: 1; }
+  .sw-dive .sw-time text, .sw-dive .sw-w { font-size: 4.1px; }
+}

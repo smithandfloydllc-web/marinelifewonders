@@ -169,3 +169,15 @@
   </tbody>
 </table>
 {% endmacro %}
+
+{#- 12. Ranges on one scale, one row for each source or group. d: { max, unit, ticks, rows: [{ who, sub?, from, to?, text }] }.
+    A row with no "to" is drawn as a mark at "from". -#}
+{% macro ranges(d) %}
+<div class="oc-ranges">
+<ul>
+  {% for r in d.rows %}<li><span class="oc-lab">{{ r.who }}{% if r.sub %}<span class="oc-sub">{{ r.sub }}</span>{% endif %}</span><span class="oc-range" aria-hidden="true"><i{% if not r.to %} class="at"{% endif %} style="left:{{ (r.from / d.max * 100) | round(2) }}%{% if r.to %};width:{{ ((r.to - r.from) / d.max * 100) | round(2) }}%{% endif %}"></i></span><b>{{ r.text }}</b></li>
+  {% endfor %}
+</ul>
+<p class="oc-range-axis" aria-hidden="true">{% for k in d.ticks %}<span style="left:{{ (k / d.max * 100) | round(2) }}%">{{ k }}</span>{% endfor %}</p>
+</div>
+{% endmacro %}

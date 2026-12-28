@@ -1,0 +1,475 @@
+{#- The sperm whale page body. Included by src/marine-mammals/species.njk because the sperm whale has "custom": true in
+    species.json. It follows the animal page recipe in the README and leads with what it eats and how much, then its
+    size and the biggest on record, the head, the dive, clicks and families, where and when to see one, Britain and
+    Ireland, numbers, a birth watched off Dominica in 2023, lifespan and threats. Each section's sources fold behind a
+    "Sources" link and the full source list is at the end. Weights are in pounds and tonnes, or kilograms under a tonne.
+    Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("sperm-whale").
+    Drawings: the sperm whale from the whale size tool (src/_data/whaleShapes.js), the surface panels in whale-art.njk,
+    and three made for this page: the giant squid (.sq-), the head cutaway (.spm-) and the dive to scale (.sw-). -#}
+{% from "displays.njk" import bars, threats, monthRows, figureRow, life %}
+{% from "whale-art.njk" import standing, youBesideShape, youScript, wsShape, surface %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set d = animalDisplays[sp.slug] %}
+{% set sw = whaleShapes["sperm-whale"] %}
+{#- A giant squid 12 m from tail fin to tentacle tips, tail to the right. Mantle 1.9 m, the rest arms and two tentacles. -#}
+{% set giantSquid %}<g>
+<path class="sq-a" stroke-width=".07" d="M9.4,.02 C7,-.35 5,.35 2.6,-.05 M9.4,.12 C7,.5 5,-.1 2.2,.4"/>
+<path class="sq" d="M2.7,-.05 C2,-.32 1,-.3 0,-.12 C1,.1 2,.16 2.7,.02 Z M2.3,.38 C1.6,.18 .7,.2 -.1,.42 C.7,.62 1.6,.62 2.3,.46 Z"/>
+<path class="sq" d="M9.6,-.2 C8.4,-.62 7.4,-.5 6.2,-.72 C7.4,-.36 8.4,-.38 9.6,-.02 Z M9.6,-.1 C8.4,-.32 7.6,-.1 6.4,-.24 C7.6,.06 8.4,-.02 9.6,.1 Z M9.6,.05 C8.6,.1 7.8,.36 6.6,.3 C7.8,.56 8.6,.36 9.6,.22 Z M9.6,.12 C8.6,.4 7.6,.72 6.3,.78 C7.6,.92 8.8,.62 9.6,.34 Z"/>
+<path class="sq" d="M9.4,-.18 C9.7,-.3 10,-.3 10.2,-.26 L10.2,.38 C10,.42 9.7,.42 9.4,.32 Z"/>
+<path class="sq-f" d="M11.3,-.24 C11.6,-.5 11.9,-.42 12,.06 C11.9,.54 11.6,.62 11.3,.36 Z"/>
+<path class="sq" d="M10.1,-.3 C10.8,-.4 11.5,-.26 12,.06 C11.5,.38 10.8,.52 10.1,.42 C10,.2 10,-.1 10.1,-.3 Z"/>
+<circle class="sq-e" cx="9.8" cy="0" r=".13"/><circle class="sq-p" cx="9.8" cy="0" r=".07"/>
+</g>{% endset %}
+<details class="toc" open data-fold="narrow">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">
+  <ol>
+    <li><a href="#eats">What they eat, and how much</a></li>
+    <li><a href="#giant-squid">Sperm whales and giant squid</a></li>
+    <li><a href="#size">The largest toothed animal</a></li>
+    <li><a href="#record">The biggest ever recorded</a></li>
+    <li><a href="#you">You beside a sperm whale</a></li>
+    <li><a href="#head">Inside the head</a></li>
+    <li><a href="#dive">How deep they dive</a></li>
+    <li><a href="#clicks">Clicks, codas and clans</a></li>
+    <li><a href="#where">Where they live</a></li>
+    <li><a href="#see">Where and when to see one</a></li>
+    <li><a href="#britain">Britain and Ireland</a></li>
+    <li><a href="#numbers">How many are left</a></li>
+    <li><a href="#endangered">Are they endangered?</a></li>
+    <li><a href="#story">The birth of a whale</a></li>
+    <li><a href="#life">Lifespan and sleep</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#ambergris">Ambergris</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+</details>
+
+<h2 id="eats">What do sperm whales eat, and how much?</h2>
+<p>Squid, for the most part, along with fish, sharks and skates. More than 55 kinds of squid and octopus have turned up in their stomachs. NOAA puts the amount at 3 to 3.5% of the whale's own weight every day.</p>
+{{ figureRow(d.food) }}
+<p class="oc-caption">Worked out from stomach size, not from watching meals: 3% of a 15-tonne female and 3.5% of a 45-tonne male. An average of seven other methods comes to about 1,200 pounds (550 kg) a day.</p>
+<p>Most of the squid are small, a few hundred grams each. So a day's food is hundreds of animals, caught one at a time in the dark.</p>
+<h3 id="stomachs">What 157 stomachs held</h3>
+<p>US government biologists sorted the beaks of squid and octopus from 157 sperm whales landed at a California whaling station. Beaks do not digest, so they pile up and leave a record.</p>
+{{ bars(d.prey) }}
+<p class="oc-caption">Share of the 157 whales that held each kind. Four of at least 24 kinds are shown.</p>
+<h3 id="menu">The menu changes with the place</h3>
+<ul class="orca-points">
+  <li><strong>Iceland.</strong> Mostly fish. Of 221 big males, 87% held fish and 68% squid.</li>
+  <li><strong>Antarctica.</strong> Colossal squid. They are 14% of the beaks but, being so heavy, an estimated 77% of the food.</li>
+  <li><strong>Galápagos.</strong> Smaller squid. One group of them made up 62% of the beaks in droppings.</li>
+  <li><strong>Gulf of Alaska.</strong> Sablefish and halibut, some of it taken straight off fishing lines.</li>
+</ul>
+<h3 id="giant-squid">Do sperm whales fight giant squid?</h3>
+<p>They eat them. Off California 11 of the 157 whales held giant squid, one squid each. The heads of big males carry round scars, thought to be left by the hooks and suckers of large squid. But the evidence is beaks and scars. The epic underwater fight is a guess at what goes on between the two.</p>
+<figure class="scale-art scale-art--auto" style="--lab: .62px">
+  <svg viewBox="-0.5 -1.1 17.6 9.3" role="img" aria-label="Scale drawing. Top: an adult male sperm whale 52 feet or 16 meters long. Below it, a giant squid 43 feet or 13 meters long from its tail fin to the tips of its two long tentacles, and a person 5 feet 7 inches or 1.7 meters tall.">
+    {{ wsShape(sw, "gs-w", 0, -0.7, 16) }}
+    <text class="sc-lab" x="0" y="4.75">Male sperm whale</text>
+    <g transform="translate(0,6.35) scale(1.083)">{{ giantSquid | safe }}</g>
+    <text class="sc-lab" x="0" y="7.95">Giant squid</text>
+    {{ standing("translate(15.9,7.2) scale(0.017)") }}
+    <text class="sc-lab" x="16.8" y="7.95" text-anchor="end">Person</text>
+  </svg>
+  <figcaption>All to one scale. The squid is the largest New Zealand's national museum accepts, 43 ft (13 m) from tail to tentacle tips. Without the two long tentacles it is about 16 ft (5 m). Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>The colossal squid was known from whales before it was known from the sea. It was first described from the arms of two found in a sperm whale's stomach.</p>
+<h3 id="suction">How it catches a meal</h3>
+<p>By suction. The tongue sits far back in the throat and pulls like a piston. The big teeth are not needed: whales with badly bent lower jaws have been caught in good health. Some prey still has to be run down. Whales tagged off Japan broke into sprints of up to 18 miles per hour (29 km/h), though a third of their dives held no chase at all.</p>
+<p>A stomach can hold an astonishing number of beaks. Thirteen young males that stranded in Germany in 2016 had 55,150 between them.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, sperm whale</a>; <a href="https://publications.gc.ca/collections/collection_2022/eccc/cw66/CW66-913-1996-eng.pdf">Reeves and Whitehead, Canadian status report (1996)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2982231">Lavery and others (2010)</a>; <a href="https://spo.nmfs.noaa.gov/Technical%20Report/tr83opt.pdf">Fiscus and others (1989)</a>; <a href="https://nammco.no/sperm-whale/">North Atlantic Marine Mammal Commission, sperm whale</a>; <a href="https://collections.tepapa.govt.nz/topic/588">Te Papa, colossal squid</a>; <a href="https://www.fisheries.noaa.gov/s3/2026-04/sperm_whale_northpacific_apr2026.pdf">NOAA stock report, North Pacific (2024)</a>; <a href="https://collections.tepapa.govt.nz/topic/1240">Te Papa, giant squid</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10439401">Werth and Crompton (2023)</a>; <a href="https://tepapa.govt.nz/about/touring-exhibitions/whales-tohora/whale-lab/sperm-whale-skeletons">Te Papa, sperm whale skeletons</a>; <a href="https://icrwhale.org/pdf/SC013211-212.pdf">Nasu (1958)</a>; <a href="https://int-res.com/abstracts/meps/v444/p289-301">Aoki and others (2012)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6080757">IJsseldijk and others (2018)</a>; <a href="https://www.fao.org/docrep/pdf/009/ac479e/ac479e23.pdf">FAO, squid names</a>; <a href="https://apps-afsc.fisheries.noaa.gov/refm/docs/2015/GOAsquid.pdf">NOAA, Gulf of Alaska squid (2015)</a>.</p></details>
+
+<h2 id="size">Is the sperm whale the largest toothed animal?</h2>
+<p>Yes, of everything alive today. A typical male is about 52 feet (16 m) long and weighs around 99,000 pounds (45 tonnes). Females are far smaller, about 36 feet (11 m) and 33,000 pounds (15 tonnes). No other whale has such a gap between the sexes.</p>
+<p>A newborn is about 13 feet (4 m) long and weighs around a tonne (2,200 pounds).</p>
+<p>It once had a rival. <em>Livyatan</em>, an extinct whale from Peru, was 43 to 52 feet (13 to 16 m) long, with teeth 14 inches (36 cm) long.</p>
+<h3 id="record">What is the biggest sperm whale ever recorded?</h3>
+<ul class="orca-points">
+  <li><strong>59 feet (18 m) and 126,000 pounds (57 tonnes).</strong> The top size for a male in NOAA's recovery plan, which says males grow to "more than" that length.</li>
+  <li><strong>58 feet 5 inches (17.8 m).</strong> A male whose whole skeleton belongs to New Zealand's national museum, Te Papa.</li>
+  <li><strong>79 feet (24 m).</strong> A male caught in the South Pacific in 1933, the longest in a 2015 study of ocean giants. The next eight on its list run from 68 to 75 feet (20.8 to 22.9 m).</li>
+  <li><strong>85 feet (26 m).</strong> The whale that sank the ship <em>Essex</em> in 1820, judged by eye from the deck. Nobody measured it.</li>
+</ul>
+<p class="myth"><b>Which should you trust?</b> For a very big male, 59 feet. That is the maximum biologists usually give, and Te Papa has a skeleton to match. The 79-foot figure is an old catch record that nobody can measure again.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, sperm whale</a>; <a href="https://www.fisheries.noaa.gov/feature-story/sperm-whales-revealing-mysteries-deep">NOAA Fisheries, sperm whale feature</a>; <a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/26297/1/Glarou_2022_MMS_Estimating_body_mass_CC.pdf">Glarou and others (2022)</a>; <a href="https://mammal.org.uk/british-mammals/sperm-whales">The Mammal Society, sperm whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/15976">NOAA recovery plan (2010)</a>; <a href="https://publications.gc.ca/collections/collection_2022/eccc/cw66/CW66-913-1996-eng.pdf">Reeves and Whitehead, Canadian status report (1996)</a>; <a href="https://www.depts.ttu.edu/nsrl/mammals-of-texas-online-edition/Accounts_Cetacea/Physeter_macrocephalus.php">The Mammals of Texas, sperm whale</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4824896">Panagiotopoulou and others (2016)</a>; <a href="https://www.nyit.edu/medicine/college-of-osteopathic-medicine/anatomy/evolution-of-dolphins-and-whales/cetacean-family-tree/evolution-of-dolphins-and-whaleslivyatan-melvillei/">New York Institute of Technology, Livyatan</a>; <a href="https://tepapa.govt.nz/about/touring-exhibitions/whales-tohora/whale-lab/sperm-whale-skeletons">Te Papa, sperm whale skeletons</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4304853/">McClain and others (2015)</a>; <a href="https://carrier.biology.utah.edu/Dave's%20PDF/spermwhales.pdf">Carrier and others (2002)</a>.</p></details>
+
+<h3 id="you">You beside a sperm whale</h3>
+{{ youBesideShape(d.you, sw) }}
+{{ youScript() }}
+
+<h3 id="scale">Male, female and newborn</h3>
+<figure class="scale-art scale-art--auto" style="--lab: .72px">
+  <svg viewBox="-0.5 -1.1 21 10.9" role="img" aria-label="Scale drawing in two rows. Top: an adult male sperm whale 52 feet or 16 meters long, and a person 5 feet 7 inches or 1.7 meters tall. Bottom: an adult female 36 feet or 11 meters long and a newborn calf 13 feet or 4 meters long.">
+    {{ wsShape(sw, "sc-m", 0, -0.7, 16) }}
+    <path class="sc-ground" d="M-0.5,4 H20.5 M-0.5,8.55 H20.5"/>
+    <text class="sc-lab" x="0" y="4.95">Adult male</text>
+    {{ standing("translate(18.6,4) scale(0.017)") }}
+    <text class="sc-lab" x="17.4" y="4.95">Person</text>
+    {{ wsShape(sw, "sc-f", 0, 5.35, 11) }}
+    <text class="sc-lab" x="0" y="9.45">Adult female</text>
+    {{ wsShape(sw, "sc-n", 13.4, 7.35, 4) }}
+    <text class="sc-lab" x="13.4" y="9.45">Newborn</text>
+  </svg>
+  <figcaption>All to one scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="scale-key">
+  <li><b>Adult male</b> 52 ft (16 m)</li>
+  <li><b>Adult female</b> 36 ft (11 m)</li>
+  <li><b>Newborn</b> 13 ft (4 m)</li>
+  <li><b>Person</b> 5 ft 7 in (1.7 m)</li>
+</ul>
+
+<h2 id="head">What is inside a sperm whale's head?</h2>
+<p>A sound machine. The head is about a third of the whale's length, and most of it is two huge stores of oil and fat. The upper one is the spermaceti organ, which can hold about 500 gallons (1,900 liters). Below it lies the junk, a stack of fatty lenses.</p>
+<figure class="scale-art spm-head">
+  <svg viewBox="-6.4 4.4 44 25.6" role="img" aria-label="Simplified cutaway of a sperm whale's head, facing left. A dashed line starts at the front of the head, runs back through the upper oil-filled organ, turns at an air sac in front of the skull, and comes forward through the lower organ and out of the snout. Numbers one to four mark the steps and five marks the brain.">
+    <path class="spm-jaw" d="M4.6,23.3 C10,25.2 18,25.9 24.6,25.4 C27,25.2 28.6,25.6 29.4,27 C27.6,28.2 25.4,28.2 23,28 C17,27.6 10.6,26.6 5.2,24.7 C4.1,24.3 3.9,23.5 4.6,23.3 Z"/>
+    <path class="spm-tooth" d="M6.4,23.9 l.5,-1.2 l.5,1.5 Z M8.6,24.5 l.5,-1.2 l.5,1.4 Z M10.8,24.9 l.5,-1.2 l.5,1.4 Z M13,25.2 l.5,-1.2 l.5,1.3 Z M15.2,25.4 l.5,-1.2 l.5,1.3 Z M17.4,25.5 l.5,-1.2 l.5,1.3 Z"/>
+    <path class="spm-skin" d="M0,14 C0.2,10.6 2,8.4 5,8 C14,7.4 26,7.4 36,7.8 C42,8 48,8.6 52,9.2 L52,31 L36,30.4 C32,29.8 28.6,28.4 26.4,25 C18,24.6 9,23.4 3,21.6 C1.2,20 0.2,17.4 0,14 Z"/>
+    <path class="spm-bone" d="M7,21.9 C13,22.7 19,23.2 24.4,23.4 C27.4,23.8 30,23.6 31.4,22.2 C33.4,20.2 33.6,16.6 32.4,13.6 C31.4,11 29.4,9.4 27,9 C26.4,8.9 26,9.4 26.2,10 C27,12.6 26.8,16 25.2,18.4 C24.2,20 22.4,20.8 20,21 C15,21.3 11,21.3 7,21.1 Z"/>
+    <path class="spm-brain" d="M28.6,15.4 C29,13.8 31.2,13.4 32,14.8 C32.6,16.2 32,17.8 30.6,18 C29.2,18.2 28.2,17 28.6,15.4 Z"/>
+    <path class="spm-junk" d="M1.6,16.2 C6,16.8 15,17 23.8,16.2 C23.6,18.4 21.6,19.9 18,20.2 C13,20.6 8,20.6 4.6,20.4 C2.8,19.6 1.9,18 1.6,16.2 Z"/>
+    <path class="spm-lens" d="M6,16.8 V20.4 M9,16.9 V20.5 M12,17 V20.5 M15,17 V20.4 M18,16.9 V20.1 M21,16.6 V19.3"/>
+    <path class="spm-oil" d="M3.2,12.6 C3.6,10.6 6,9.7 9,9.5 C14,9.2 20,9.3 24.4,10 C25.2,11.8 25.2,13.8 24.4,15.4 C18,16.1 10,16.1 5,15.4 C3.7,14.9 3,13.8 3.2,12.6 Z"/>
+    <path class="spm-air" d="M25,9.9 C25.9,11.8 25.9,14.4 24.7,16.4 C24.4,16.9 25.2,17.2 25.6,16.6 C26.8,14.6 26.8,11.8 25.9,9.8 C25.6,9.3 24.8,9.4 25,9.9 Z"/>
+    <path class="spm-lips" d="M1.7,11.3 L3.2,12 M1.7,12.8 L3.2,12.1"/>
+    <path class="spm-path" d="M4,12.4 H23.2"/><path class="spm-arrow" d="M23,11.5 L24.9,12.4 L23,13.3 Z"/>
+    <path class="spm-path" d="M24.3,13.4 C24.6,16 23.6,18.3 20,18.5 H-3.2"/><path class="spm-arrow" d="M-3,17.5 L-5.4,18.5 L-3,19.5 Z"/>
+    <circle class="spm-n" cx="-1.7" cy="9.6" r="1.35"/><text class="spm-t" x="-1.7" y="10.2">1</text>
+    <circle class="spm-n" cx="13.5" cy="12.4" r="1.35"/><text class="spm-t" x="13.5" y="13">2</text>
+    <circle class="spm-n" cx="27.6" cy="11.4" r="1.35"/><text class="spm-t" x="27.6" y="12">3</text>
+    <circle class="spm-n" cx="13.5" cy="18.5" r="1.35"/><text class="spm-t" x="13.5" y="19.1">4</text>
+    <circle class="spm-n" cx="30.4" cy="15.8" r="1.35"/><text class="spm-t" x="30.4" y="16.4">5</text>
+  </svg>
+  <figcaption>Simplified, not a dissection guide. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ol class="orca-points">
+  <li><strong>The click starts</strong> at the front of the head, under the blowhole.</li>
+  <li><strong>It runs backward</strong> through the spermaceti organ.</li>
+  <li><strong>It bounces</strong> off an air sac that lies against the skull.</li>
+  <li><strong>It comes forward</strong> through the junk, which focuses it into a beam, and out into the sea.</li>
+  <li><strong>The brain</strong> sits behind all of this. It weighs up to 20 pounds (9 kg), five times as much as yours. The biggest killer whale brains weigh about the same.</li>
+</ol>
+<p>Spermaceti is a liquid that turns white and waxy in air. Whalers thought it looked like semen, and the name stuck. It made fine lamp oil and candles, and whalers went to sea for it.</p>
+<p>Some scientists think the head is a battering ram as well. Between 2020 and 2022 drones filmed sperm whales butting heads off the Azores and the Balearic Islands, the first time it was recorded. The surprise was who did it: young whales, not the big bulls.</p>
+<h3 id="looks">What a sperm whale looks like</h3>
+<p>Dark gray, with skin as wrinkled as a prune behind the head. The lower jaw is thin and set far back, with 18 to 26 large teeth on each side. The upper teeth hardly ever break through the gum. The lining of the mouth is often bright white. The single blowhole is at the front of the head on the left, a place no other living whale has it.</p>
+<p>White sperm whales are real. Mocha Dick, an albino known for attacking whaling ships, was in print in 1839 and helped inspire Herman Melville's <em>Moby-Dick</em>.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, sperm whale</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4824896">Panagiotopoulou and others (2016)</a>; <a href="https://nammco.no/sperm-whale/">North Atlantic Marine Mammal Commission, sperm whale</a>; <a href="https://www.fisheries.noaa.gov/feature-story/sperm-whales-revealing-mysteries-deep">NOAA Fisheries, sperm whale feature</a>; <a href="https://journalpub.escholarship.org/uclapsych_ijcp/article/5384/galley/3238/download">Cozzi and others (2016)</a>; <a href="https://carrier.biology.utah.edu/Dave's%20PDF/spermwhales.pdf">Carrier and others (2002)</a>; <a href="https://news.st-andrews.ac.uk/archive/moby-dick-ship-sinking-sperm-whales-caught-headbutting-on-camera/">University of St Andrews (2026)</a>; <a href="https://whalingmuseum.org/?p=2595">New Bedford Whaling Museum</a>; <a href="https://oceanservice.noaa.gov/facts/mobydick.html">NOAA Ocean Service, Moby Dick</a>.</p></details>
+
+<h2 id="dive">How deep can a sperm whale dive?</h2>
+<p>The deepest on record is 6,109 feet (1,862 m), logged by a tag stuck to a male off northern Norway. Most dives are about a third of that: NOAA gives 2,000 feet (610 m) for around 45 minutes. Here is one dive at true depth.</p>
+<figure class="scale-art scale-art--auto sw-dive" style="--lab: 3.1px">
+  <svg viewBox="-2 -9 104 77" role="img" aria-label="A dive drawn with depth to scale and time across the page. The whale goes down for about 6 minutes, hunts between 1,640 and 2,625 feet or 500 and 800 meters until about minute 35, and is back at the surface at about minute 45, where it breathes for 9 minutes. A line far below marks the deepest tagged dive, 6,109 feet or 1,862 meters.">
+    <defs><linearGradient id="sw-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a97"/><stop offset=".12" stop-color="#12566b"/><stop offset=".4" stop-color="#0b2b40"/><stop offset="1" stop-color="#061521"/></linearGradient></defs>
+    <rect x="-2" y="0" width="104" height="68" fill="url(#sw-sea)"/>
+    <g class="sw-time"><text x="0" y="-3">0</text><text x="18.5" y="-3" text-anchor="middle">10</text><text x="37" y="-3" text-anchor="middle">20</text><text x="55.6" y="-3" text-anchor="middle">30</text><text x="74.1" y="-3" text-anchor="middle">40</text><text x="100" y="-3" text-anchor="end">54 min</text></g>
+    <rect class="sw-zone" x="-2" y="16.67" width="104" height="10"/>
+    <path class="sw-path" d="M0,0 L11.1,21.6 L15,19.4 L19,24 L23,20.4 L28,25.6 L33,21.2 L38,23.8 L43,18.6 L48,24.4 L53,21 L58,25 L64.8,23.2 L83.3,0 H100"/>
+    <path class="sw-line" d="M-2,6.67 H102"/>
+    <text class="sw-w" x="20" y="10.8">Lungs collapse by</text><text class="sw-w" x="20" y="15.8">650 ft (200 m)</text>
+    <text class="sw-w" x="0" y="32">Hunting: 1,640 to 2,625 ft (500 to 800 m)</text>
+    <path class="sw-line sw-line--deep" d="M-2,62.07 H102"/>
+    <text class="sw-w sw-w--deep" x="0" y="59.8">Deepest tagged: 6,109 ft (1,862 m)</text>
+  </svg>
+  <figcaption>Depth is to scale. The timing joins several studies: 6 minutes down, about half an hour of hunting, 10 minutes up, then 9 minutes at the surface. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="orca-points">
+  <li><strong>The longest dive.</strong> 112 minutes, by a male tagged off Alaska in 2013.</li>
+  <li><strong>The deepest clue without a tag.</strong> A whale found wrapped in a telegraph cable 620 fathoms down, about 3,700 feet (1,130 m), reported in 1957.</li>
+  <li><strong>The 10,000-foot story.</strong> It rests on bottom-living sharks found in the stomachs of whales caught over very deep water. No tag has shown a dive near that.</li>
+</ul>
+<h3 id="cope">How it survives the trip</h3>
+<p>Its lungs fold flat, which stops more gas from entering the blood. Its muscles hold so much oxygen that they look almost black. Then it pays the debt back with about 45 breaths before going down again.</p>
+<p>It is not immune to the bends. Woods Hole scientists found patches of dead bone in 16 museum skeletons, some more than a century old, and nitrogen bubbles are the likely cause.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, sperm whale</a>; <a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/9156/1/Johnson_2016_SR_ChasingBuzzing_CC.pdf">Fais and others, hunting (2016)</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1394687/full">Wild and others (2024)</a>; <a href="https://tethys.pnnl.gov/publications/whales-entangled-deep-sea-cables">Heezen (1957), abstract</a>; <a href="https://www.cetaces.org/wp-content/uploads/2009/07/Drouot04_feed-am.pdf">Drouot and others (2004)</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.914397/full">Oliveira and others (2022)</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr464/mfr46410.pdf">NOAA species review (1984)</a>; <a href="https://www.nhm.ac.uk/discover/secrets-of-deep-diving-whales.html">Natural History Museum, deep-diving whales</a>; <a href="https://www.whoi.edu/press-room/news-release/cumulative-sperm-whale-bone-damage-and-the-bends">Woods Hole Oceanographic Institution (2004)</a>; <a href="https://www.whoi.edu/oceanus/feature/even-sperm-whales-get-the-bends/?id=4720">Woods Hole Oceanographic Institution (2005)</a>.</p></details>
+
+<h2 id="clicks">Why do sperm whales click?</h2>
+<p>To find food, and to talk. The clicks are the most powerful sounds made by any animal, up to 236 decibels on the underwater scale. That scale starts from a different point from the one used in air, so it cannot be set beside a jet engine.</p>
+<h3 id="ten">Ten seconds of clicking</h3>
+<ul class="sw-clicks">
+  {%- for c in d.clicks %}
+  <li><b>{{ c.name }}</b>
+    <svg viewBox="0 0 100 9" role="img" aria-label="{{ c.alt }}" preserveAspectRatio="none">{% if c.full %}<rect x="0" y="0" width="100" height="9"/>{% else %}{% for x in c.at %}<rect x="{{ x }}" y="0" width=".7" height="9"/>{% endfor %}{% endif %}</svg>
+    <span>{{ c.text }}</span></li>
+  {%- endfor %}
+</ul>
+<p class="oc-caption">Each strip is 10 seconds long and each line is one click.</p>
+<p>The creak is the attack. As the whale closes on a squid it clicks faster and faster, because the echoes come back sooner. A tagged whale makes about 17 to 25 of these runs in a dive.</p>
+<p class="myth"><b>Do the clicks stun squid?</b> No. Tags show that the whale turns its volume down as it gets within a body length. What reaches the squid is more than ten times too weak to stun it.</p>
+<p><strong>Hear it:</strong> NOAA has a clip of sperm whale clicks on its <a href="https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals">Sounds in the Ocean page</a>, and a short film of <a href="https://videos.fisheries.noaa.gov/detail/video/6398004075112/sperm-whale-codas">whales trading codas</a>.</p>
+<h3 id="codas">Codas and clans</h3>
+<p>A coda is a short pattern of 3 to 40 clicks, a little like Morse code. Mothers, daughters and aunts trade them at the surface. In the eastern Caribbean the favorite goes click, click, click-click-click.</p>
+<p>Calves learn the family's codas, and families that share a set belong to one clan. The Pacific has at least seven clans. Two may use the same water and still keep apart.</p>
+<p>Computers have now sorted out the rhythm and tempo of thousands of codas, and a 2026 study heard something like vowels in them. Nobody knows what any coda means.</p>
+<h3 id="families">Life in a family</h3>
+<p>A family is about a dozen females and their young. Daughters stay for life. While mothers dive, others remain above with the calves, and a calf may be nursed by a female who is not its mother. Sons leave between the ages of 4 and 21, first for bachelor groups. The biggest bulls are mostly alone.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://marinebioacoustics.com/files/2002/Madsen_et_al_2002b.pdf">Madsen and others (2002)</a>; <a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/9156/1/Johnson_2016_SR_ChasingBuzzing_CC.pdf">Fais and others, hunting (2016)</a>; <a href="https://www.whoi.edu/oceanus/feature/run-deep-but-not-silent/">Woods Hole Oceanographic Institution, clicks (2005)</a>; <a href="https://bio.au.dk/en/about-biology/news-and-events/show/artikel/verdens-kraftigste-clickbait">Aarhus University (2026)</a>; <a href="https://www.fisheries.noaa.gov/science-blog/diving-deep-sperm-whale-clicks">NOAA Fisheries, sperm whale clicks</a>; <a href="https://www.cetaces.org/wp-content/uploads/2009/07/Drouot04_feed-am.pdf">Drouot and others (2004)</a>; <a href="https://misclab.umeoce.maine.edu/boss/classes/SMS_598_2005/PDFs/AnnexD%5B1%5D.pdf">Chapman and Ellis (1998)</a>; <a href="https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals">NOAA Fisheries, Sounds in the Ocean</a>; <a href="https://videos.fisheries.noaa.gov/detail/video/6398004075112/sperm-whale-codas">NOAA Fisheries, codas film</a>; <a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/9852/1/Johnson_2016_JASA_SpermWhaleCodas_FinalPubVersion.pdf">Oliveira and others (2016)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4929901">Gero and others (2016)</a>; <a href="https://news.oregonstate.edu/news/sperm-whales-use-distinct-vocalizations-identify-different-whale-clans-new-research-finds">Oregon State University (2022)</a>; <a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/25424/1/Vachon_2022_RSOS_Ocean_nomads_CC.pdf">Vachon and others (2022)</a>; <a href="https://news.mit.edu/2024/csail-ceti-explores-sperm-whale-alphabet-0507">Massachusetts Institute of Technology (2024)</a>; <a href="https://escholarship.org/content/qt19c6597p/qt19c6597p.pdf">Beguš and others (2026)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, sperm whale</a>; <a href="https://publications.gc.ca/collections/collection_2022/eccc/cw66/CW66-913-1996-eng.pdf">Reeves and Whitehead, Canadian status report (1996)</a>; <a href="https://nammco.no/sperm-whale/">North Atlantic Marine Mammal Commission, sperm whale</a>.</p></details>
+
+<h2 id="where">Where do sperm whales live?</h2>
+<p>In every ocean, from the equator to the edge of the polar ice. Only the killer whale ranges as widely. They keep to deep water, mostly beyond the 3,300-foot (1,000 m) line.</p>
+<p>The sexes live apart for much of their lives. Mothers and young stay in warm seas, roughly between 45° north and 45° south. Males move to colder water as they grow, and only the big ones reach the ice. Twelve males tagged off Arctic Norway were followed south, 2,500 to 4,900 miles (4,000 to 8,000 km) in about 40 days.</p>
+<ul class="scale-key">
+  <li><b>US East Coast</b> 5,895 whales (2021)</li>
+  <li><b>Hawaii</b> 5,707 (2017)</li>
+  <li><b>California, Oregon and Washington</b> 2,606 (2018)</li>
+  <li><b>Northern Gulf of Mexico</b> 1,180 (2017 to 2018)</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, sperm whale</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9663694">Whitehead and Shin (2022)</a>; <a href="https://publications.gc.ca/collections/collection_2022/eccc/cw66/CW66-913-1996-eng.pdf">Reeves and Whitehead, Canadian status report (1996)</a>; <a href="https://mammal.org.uk/british-mammals/sperm-whales">The Mammal Society, sperm whale</a>; <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11885442/">Lydersen and others (2025)</a>; <a href="https://fisheries.noaa.gov/s3/2024-12/2023-sar-sperm-whale-na.pdf">NOAA stock report, North Atlantic (2023)</a>; <a href="https://media.fisheries.noaa.gov/2021-08/2020-Pacific-SARS-SpermwhaleHI.pdf">NOAA stock report, Hawaii (2020)</a>; <a href="https://fisheries.noaa.gov/s3/2024-12/2023-sar-sperm-whale-CAORWA.pdf">NOAA stock report, US West Coast (2023)</a>; <a href="https://media.fisheries.noaa.gov/2021-07/f2020_AtlGmexSARs_GMexSpermWhale2.pdf?null">NOAA stock report, Gulf of Mexico (2020)</a>.</p></details>
+
+<h2 id="see">Where and when can you see a sperm whale?</h2>
+<p>Go where deep water comes close to land. In several of these places the whales are there in every month.</p>
+{{ monthRows(d.where, ["Place", "Months", "What to know"]) }}
+<p class="oc-caption">Shaded months are the season each source gives. The darkest are its best months.</p>
+<p>Dominica, in the Caribbean, is known for its families. In 2025 its parliament passed a law for the first sperm whale reserve, about 475 square miles (1,231 sq km) off the west coast. It bans unregulated swims with the whales. For other animals by month, try <a href="/tools/what-could-i-see/">What could I see?</a></p>
+<h3 id="surface">What you see from a boat</h3>
+<div class="surf-guide surf-guide--one">
+<table>
+  <thead><tr><th scope="col">The blow</th><th scope="col">The back and hump</th><th scope="col">The dive</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>{{ surface("sperm", "blow", "Sperm whale: the blow", "0 -6.4 12.2 7.8") }}<span>{{ d.surface.blow }}</span></td>
+      <td>{{ surface("sperm", "back", "Sperm whale: the back and hump", "5.6 -6.4 12.2 7.8") }}<span>{{ d.surface.back }}</span></td>
+      <td>{{ surface("sperm", "tail", "Sperm whale: the dive", "6.9 -6.4 12.2 7.8") }}<span>{{ d.surface.tail }}</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="oc-caption">Each panel shows 40 feet (12 m) of sea. Drawings: Marine Life Wonders.</p>
+<p>After a long dive it lies on the surface like a log for about 10 minutes, puffing every 12 to 18 seconds. When the tail goes up, wait. It should be back in roughly three quarters of an hour, often more than a mile away.</p>
+<h3 id="distance">How close can a boat go?</h3>
+<ul class="orca-points">
+  <li><strong>United States.</strong> NOAA advises 100 yards (91 m) and no more than 30 minutes.</li>
+  <li><strong>New Zealand.</strong> 50 m (165 ft), or 200 m (655 ft) from a mother with a calf. No swimming with them.</li>
+  <li><strong>Azores.</strong> 50 m (165 ft), slowing to 4 knots from 400 m (1,310 ft) out. No swimming with them.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://agris.fao.org/search/en/records/65dfedbd4c5aef494fe6d28f">Sagnol and others (2015), abstract</a>; <a href="https://dxcprod.doc.govt.nz/globalassets/documents/conservation/native-animals/marine-mammals/guerra-et-al-2020-changes-in-habitat-use-kaikoura-sperm-whales-post-earthquake.pdf">Guerra and others (2020)</a>; <a href="https://www.doc.govt.nz/documents/science-and-technical/srs52.pdf">New Zealand Department of Conservation (1992)</a>; <a href="https://www.doc.govt.nz/nature/native-animals/marine-mammals/sharing-our-coasts-with-marine-mammals/">New Zealand Department of Conservation, watching rules</a>; <a href="https://www.frontiersin.org/articles/10.3389/fmars.2022.1021635/full">Ferreira and others (2022)</a>; <a href="https://faolex.fao.org/docs/pdf/por22958.pdf">Azores whale-watching law (1999)</a>; <a href="https://whalesafari.no/assets/research/rapporter/marine-mammal-science---2024---morange---seasonal-changes-in-the-feeding-aggregation-structure-of-male-sperm-whales-.pdf">Morange and others (2024)</a>; <a href="https://www.fisheries.noaa.gov/s3/2026-04/sperm_whale_northpacific_apr2026.pdf">NOAA stock report, North Pacific (2024)</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1394687/full">Wild and others (2024)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4801403">Fais and others, Canary Islands (2016)</a>; <a href="https://media.fisheries.noaa.gov/2021-07/f2020_AtlGmexSARs_GMexSpermWhale2.pdf?null">NOAA stock report, Gulf of Mexico (2020)</a>; <a href="https://www.int-res.com/articles/esr2023/52/n052p163.pdf">Thompson and others (2023)</a>; <a href="https://journal.iwc.int/index.php/jcrm/article/download/352/388/4367">Ascheri and Fontanesi (2023)</a>; <a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/25424/1/Vachon_2022_RSOS_Ocean_nomads_CC.pdf">Vachon and others (2022)</a>; <a href="https://pressroomopm.gov.dm/dominica-parliament-approves-historic-bill-to-establish-worlds-first-sperm-whale-reserve/">Government of Dominica (2025)</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf">NOAA identification guide (1976)</a>; <a href="https://www.adfg.alaska.gov/index.cfm?adfg=spermwhale.main">Alaska Department of Fish and Game, sperm whale</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, sperm whale</a>; <a href="https://www.cetaces.org/wp-content/uploads/2009/07/Drouot04_feed-am.pdf">Drouot and others (2004)</a>.</p></details>
+
+<h2 id="britain">Are there sperm whales around Britain and Ireland?</h2>
+<p>Yes, but far out. Listening equipment picked up enough clicks to put about 380 sperm whales in the deep water west of Ireland. The thickest gathering was some 220 miles (350 km) off County Kerry. From land they are a rare sight: the Hebrides get only a few reports a year.</p>
+<p>Now and then some take a wrong turn into the North Sea. Its southern part is less than 130 feet (40 m) deep, no place for a deep-sea hunter. Early in 2016, 30 young males stranded in five countries within six weeks, six of them in England. Nothing showed they had been ill, and why they went in is still not known.</p>
+<ul class="orca-points">
+  <li><strong>Scotland.</strong> 36 stranded between 2011 and 2018. One that came ashore on Harris in 2019 had 220 pounds (100 kg) of litter in its stomach, though that was not shown to have killed it.</li>
+  <li><strong>Wales.</strong> A female died at Porth Neigwl in May 2023, only the fourth female known to have stranded in the UK in a century.</li>
+  <li><strong>Ireland.</strong> 104 strandings on record by March 2025, now two or three a year.</li>
+</ul>
+<h3 id="stranded">If you find one on a beach</h3>
+<p>Keep your distance, keep dogs away and ring at once. Do not try to push it back. Refloating a sperm whale almost never works.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">Where you are</th><th scope="col">Who to contact</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">England, Scotland, Wales or Northern Ireland, alive</th><td data-l="Contact">British Divers Marine Life Rescue, <a class="tel" href="tel:+441825765546">01825 765546</a>, at any hour</td></tr>
+    <tr><th scope="row">England or Wales, dead</th><td data-l="Contact">The strandings program, <a class="tel" href="tel:+448006520333">0800 652 0333</a></td></tr>
+    <tr><th scope="row">Scotland, dead</th><td data-l="Contact">The Scottish strandings scheme, call or text <a class="tel" href="tel:+447979245893">07979 245893</a></td></tr>
+    <tr><th scope="row">Northern Ireland, dead</th><td data-l="Contact">The Marine Wildlife Team, <a class="tel" href="mailto:marine.wildlife@daera-ni.gov.uk">marine.wildlife@daera-ni.gov.uk</a></td></tr>
+    <tr><th scope="row">Ireland, alive or dead</th><td data-l="Contact">The Irish Whale and Dolphin Group, <a class="tel" href="tel:+3539728118">(097) 28118</a> for a live one, or <a href="https://iwdg.ie/report-a-stranding/">its report page</a></td></tr>
+  </tbody>
+</table>
+<p>It is an offence in all four UK nations to disturb a whale on purpose. In England, Wales and Scotland being reckless about it counts too.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://iwdg.ie/?p=46199">Irish Whale and Dolphin Group (2020)</a>; <a href="https://hwdt.org/sperm-whale">Hebridean Whale and Dolphin Trust, sperm whale</a>; <a href="https://hwdt.org/news/scotlands-cetaceans">Hebridean Whale and Dolphin Trust</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6080757">IJsseldijk and others (2018)</a>; <a href="https://marine.gov.scot/sma/assessment/case-study-scottish-marine-animal-stranding-scheme">Scotland's Marine Assessment (2020)</a>; <a href="https://bdmlr.org.uk/?p=8716">British Divers Marine Life Rescue (2023)</a>; <a href="https://iwdg.ie/?p=97381">Irish Whale and Dolphin Group (2025)</a>; <a href="https://bdmlr.org.uk/animal/sperm-whale">British Divers Marine Life Rescue, sperm whale</a>; <a href="https://nhm.ac.uk/take-part/monitor-and-encourage-nature/uk-whale-and-dolphin-strandings.html">Natural History Museum, strandings</a>; <a href="https://strandings.org/smass/report/">Scottish strandings scheme</a>; <a href="https://www.daera-ni.gov.uk/articles/cetaceans-whales-dolphins-and-porpoises">Northern Ireland environment department</a>; <a href="https://iwdg.ie/report-a-stranding/">Irish Whale and Dolphin Group, report a stranding</a>; <a href="https://www.legislation.gov.uk/ukpga/1981/69/section/9">Wildlife and Countryside Act 1981, section 9</a>; <a href="https://www.nature.scot/node/1936910">NatureScot</a>; <a href="https://www.legislation.gov.uk/uksi/1994/2716/regulation/39">1994 Regulations, regulation 39 (Scotland)</a>.</p></details>
+
+<h2 id="numbers">How many sperm whales are left?</h2>
+<p>About 845,000, by a 2022 study. That is less than half of the 1.95 million it puts in the sea in 1710, before whalers began on them. The range is wide, from about 480,000 to 1.15 million.</p>
+<p class="myth"><b>Why do so many pages say 360,000?</b> That was the best estimate in 2002, by one of the same authors. The new figure is higher mostly because it allows better for whales missed under water. The population has not doubled. The study has it growing by 1% a year at most.</p>
+<h3 id="whaling">What whaling took</h3>
+<p>Whalers killed some 300,000 between 1712 and 1899, for oil. Then came engines, and the next century took 761,523. Only the fin whale lost more.</p>
+{{ bars(d.whaling) }}
+<p class="oc-caption">Sperm whales killed in each decade, both halves of the world together. Another 5,600 Soviet catches have no decade recorded. NOAA scientists think the North Pacific part is too low.</p>
+<p>A worldwide halt to commercial whaling came in 1986. Japan caught 48 more between 2000 and 2009.</p>
+<h3 id="endangered">Are sperm whales endangered?</h3>
+<p>The IUCN checked again in 2025 and kept them at Vulnerable, one step short of Endangered. In the Mediterranean, where a 2018 survey found about 2,700, they are Endangered. The United States has listed them as endangered since 1970.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9663694">Whitehead and Shin (2022)</a>; <a href="https://int-res.com/abstracts/meps/v242/p295-304">Whitehead (2002)</a>; <a href="https://apps-afsc.fisheries.noaa.gov/Quarterly/ond2014/OND2014-Feature.pdf">Clapham and Ivashchenko (2014)</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr764/mfr7643.pdf">Rocha and others (2014)</a>; <a href="https://www.fisheries.noaa.gov/s3/2026-04/sperm_whale_northpacific_apr2026.pdf">NOAA stock report, North Pacific (2024)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, sperm whale</a>; <a href="{{ sp.iucnSrc[1] }}">IUCN Cetacean Specialist Group (2025)</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1164026/full">Boisseau and others (2024)</a>.</p></details>
+
+<h2 id="story">The birth of a whale</h2>
+<div class="orca-story">
+  <p>On the morning of 8 July 2023, scientists off Dominica came upon a family they knew well, 11 whales called Unit A. The animals were packed together, hardly moving. At 11:12 a pair of tiny flukes appeared under a female named Rounder.</p>
+  <p>For half an hour the others stayed close, diving under her belly up. At a quarter to twelve the calf was out. A newborn sperm whale sinks. Within a minute the adults had it up on their heads, and they went on lifting it, taking turns, for three hours. At times it was almost clear of the water.</p>
+  <p>Rounder's mother was beside her, and so was Rounder's daughter. But females who were no relation took their turns as well. When a crowd of pilot whales pushed in and one rammed an adult, the family swung open their jaws and jerked their heads at them until they went.</p>
+  <p>At 1:39 in the afternoon the first whale lifted her tail and went back to work. The microphones had caught 5,731 codas. Only one birth had been described by scientists in the 60 years before.</p>
+  <p>Then the family was gone. It was a year before the team met the calf again, on 25 July 2024, swimming with its half-sister and a young aunt.</p>
+</div>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://escholarship.org/content/qt8mt8q6xm/qt8mt8q6xm.pdf">Aluma and others (2026)</a>; <a href="https://seas.harvard.edu/news/studies-documenting-rare-sperm-whale-birth-and-ancient-cooperative-care-released">Harvard University (2026)</a>.</p></details>
+
+<h2 id="life">How long do sperm whales live?</h2>
+<p>Sixty years or more. NOAA says up to 60, and other sources run to 70 and beyond. It is a slow life at every step.</p>
+{{ life(d.life) }}
+<h3 id="sleep">They sleep standing up</h3>
+<p>Now and then a group of sperm whales hangs in the water like posts, upright and still, noses near the surface. They are asleep. Tags on 59 whales showed them resting this way for only 7% of the time, mostly between 6 pm and midnight. That may be the least sleep of any wild mammal.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, sperm whale</a>; <a href="https://nammco.no/sperm-whale/">North Atlantic Marine Mammal Commission, sperm whale</a>; <a href="https://mammal.org.uk/british-mammals/sperm-whales">The Mammal Society, sperm whale</a>; <a href="https://whalingmuseum.org/?p=2595">New Bedford Whaling Museum</a>; <a href="https://publications.gc.ca/collections/collection_2022/eccc/cw66/CW66-913-1996-eng.pdf">Reeves and Whitehead, Canadian status report (1996)</a>; <a href="https://fisheries.noaa.gov/s3/2024-12/2023-sar-sperm-whale-na.pdf">NOAA stock report, North Atlantic (2023)</a>; <a href="https://news.st-andrews.ac.uk/archive/drifting-off-to-sleep/">University of St Andrews (2008)</a>.</p></details>
+
+<h2 id="threats">What threatens sperm whales, and what helps?</h2>
+{{ threats(d.threats) }}
+<h3 id="orcas">Heads together, tails out</h3>
+<p>Killer whales are their main natural enemy. A family under attack makes a ring called a marguerite, French for daisy: heads in the middle, tails out like petals, the young and the hurt inside. It does not always work. In October 1997 about 35 killer whales worked on nine sperm whales off central California for four hours. They killed one and badly wounded the rest.</p>
+<h3 id="ambergris">What is ambergris?</h3>
+<p>A waxy lump that forms around squid beaks in the gut of a few sperm whales, fewer than one in 20. It washes up on beaches and has been prized by perfume makers for centuries. In the United States it is illegal to collect, keep or sell it. In Britain the Natural History Museum says picking it up is legal, because the rules treat it as waste.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, sperm whale</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6392247">Frantzis and others (2019)</a>; <a href="https://accobams.org/wp-content/uploads/2024/11/SC16.Inf18_Update-on-reducing-the-risk-of-ship-strikes-of-endangered-sperm-whales-in-the-Hellenic-Trench.pdf">IFAW and OceanCare (2024)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4801403">Fais and others, Canary Islands (2016)</a>; <a href="https://journal.iwc.int/index.php/jcrm/article/download/618/342">Carrillo and Ritter (2010)</a>; <a href="https://journal.iwc.int/index.php/jcrm/article/download/647/371/4347">Pace and others (2008)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6080757">IJsseldijk and others (2018)</a>; <a href="https://media.fisheries.noaa.gov/2021-07/f2020_AtlGmexSARs_GMexSpermWhale2.pdf?null">NOAA stock report, Gulf of Mexico (2020)</a>; <a href="https://www.adfg.alaska.gov/index.cfm?adfg=spermwhale.main">Alaska Department of Fish and Game, sperm whale</a>; <a href="https://digitalcommons.unl.edu/usdeptcommercepub/507">Pitman and others (2001)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/sperm-whales-revealing-mysteries-deep">NOAA Fisheries, sperm whale feature</a>; <a href="https://pressroomopm.gov.dm/dominica-parliament-approves-historic-bill-to-establish-worlds-first-sperm-whale-reserve/">Government of Dominica (2025)</a>; <a href="https://www.fisheries.noaa.gov/national/permits/protected-species-parts">NOAA Fisheries, protected species parts</a>; <a href="https://www.nhm.ac.uk/discover/what-is-ambergris.html">Natural History Museum, ambergris</a>.</p></details>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} is a guide to the whales, dolphins, seals and other mammals of the sea: how they live, how they think and how they are protected.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, sperm whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/15976">NOAA recovery plan (2010)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/sperm-whales-revealing-mysteries-deep">NOAA Fisheries, sperm whale feature</a>; <a href="https://www.depts.ttu.edu/nsrl/mammals-of-texas-online-edition/Accounts_Cetacea/Physeter_macrocephalus.php">The Mammals of Texas, sperm whale</a>; <a href="https://nammco.no/sperm-whale/">North Atlantic Marine Mammal Commission, sperm whale</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9663694">Whitehead and Shin (2022)</a>; <a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/9156/1/Johnson_2016_SR_ChasingBuzzing_CC.pdf">Fais and others, hunting (2016)</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1394687/full">Wild and others (2024)</a>; <a href="{{ sp.iucnSrc[1] }}">IUCN Cetacean Specialist Group (2025)</a>.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
+{#- all-sources:start (every link in a section's Sources line is here; keep the count in the summary right) -#}
+<details class="src-fold src-all"><summary>Show all 98 sources</summary>
+<p class="sources-group">Agencies and official reports</p>
+<ul class="sources">
+  <li><a href="https://www.adfg.alaska.gov/index.cfm?adfg=spermwhale.main">Alaska Department of Fish and Game. Sperm Whale Species Profile</a></li>
+  <li><a href="https://apps-afsc.fisheries.noaa.gov/Quarterly/ond2014/OND2014-Feature.pdf">Clapham, P.J. and Ivashchenko, Y.V. 2014. Reconstructing sperm whale catches in the North Pacific. AFSC Quarterly Report, Oct-Dec 2014. NOAA Alaska Fisheries Science Center</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/Technical%20Report/tr83opt.pdf">Fiscus, C.H., Rice, D.W. and Wolman, A.A. 1989. Cephalopods from the stomachs of sperm whales taken off California. NOAA Technical Report NMFS 83</a></li>
+  <li><a href="https://www.fao.org/docrep/pdf/009/ac479e/ac479e23.pdf">Food and Agriculture Organization of the United Nations. Cephalopods of the world: squid names</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr464/mfr46410.pdf">Gosho ME, Rice DW, Breiwick JM (1984). The Sperm Whale, Physeter macrocephalus. Marine Fisheries Review 46(4), US National Marine Fisheries Service</a></li>
+  <li><a href="{{ sp.iucnSrc[1] }}">IUCN SSC Cetacean Specialist Group. 13 Nov 2025. Red List Updates Published for Sperm Whales and Lahille's Bottlenose Dolphins</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/15976">National Marine Fisheries Service (2010). Final recovery plan for the sperm whale (Physeter macrocephalus)</a></li>
+  <li><a href="https://apps-afsc.fisheries.noaa.gov/refm/docs/2015/GOAsquid.pdf">NOAA Alaska Fisheries Science Center (2015). Assessment of the squid stock complex in the Gulf of Alaska</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/science-blog/diving-deep-sperm-whale-clicks">NOAA Fisheries Science Blog. Diving Deep into Sperm Whale Clicks (2025 survey)</a></li>
+  <li><a href="https://videos.fisheries.noaa.gov/detail/video/6398004075112/sperm-whale-codas">NOAA Fisheries Video Gallery. Sperm Whale Codas</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals">NOAA Fisheries, Northeast Fisheries Science Center, Passive Acoustics Branch. Sounds in the Ocean: Mammals</a></li>
+  <li><a href="https://media.fisheries.noaa.gov/2021-08/2020-Pacific-SARS-SpermwhaleHI.pdf">NOAA Fisheries. 2020 stock assessment report: Sperm whale, Hawaii stock (published 2021)</a></li>
+  <li><a href="https://media.fisheries.noaa.gov/2021-07/f2020_AtlGmexSARs_GMexSpermWhale2.pdf?null">NOAA Fisheries. 2020 stock assessment report: Sperm whale, Northern Gulf of Mexico stock (published 2021)</a></li>
+  <li><a href="https://fisheries.noaa.gov/s3/2024-12/2023-sar-sperm-whale-CAORWA.pdf">NOAA Fisheries. 2023 stock assessment report: Sperm whale, California/Oregon/Washington stock (published 2024)</a></li>
+  <li><a href="https://fisheries.noaa.gov/s3/2024-12/2023-sar-sperm-whale-na.pdf">NOAA Fisheries. 2023 stock assessment report: Sperm whale, North Atlantic stock (published 2024)</a></li>
+  <li><a href="{{ sp.noaa }}">NOAA Fisheries. Sperm Whale, species page</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/sperm-whales-revealing-mysteries-deep">NOAA Fisheries. Sperm Whales: Revealing the Mysteries of the Deep (feature)</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/national/permits/protected-species-parts">NOAA Fisheries. What to Do With Body Parts of Endangered Species (protected species parts)</a></li>
+  <li><a href="https://oceanservice.noaa.gov/facts/mobydick.html">NOAA National Ocean Service. Was Moby Dick a real whale?</a></li>
+  <li><a href="https://nammco.no/sperm-whale/">North Atlantic Marine Mammal Commission (NAMMCO). Sperm whale</a></li>
+  <li><a href="https://pressroomopm.gov.dm/dominica-parliament-approves-historic-bill-to-establish-worlds-first-sperm-whale-reserve/">Office of the Prime Minister, Commonwealth of Dominica. October 2025. Dominica Parliament Approves Historic Bill to Establish World's First Sperm Whale Reserve</a></li>
+  <li><a href="https://publications.gc.ca/collections/collection_2022/eccc/cw66/CW66-913-1996-eng.pdf">Reeves, R.R. and Whitehead, H. 1996. Status report on the sperm whale, Physeter macrocephalus, in Canada. Committee on the Status of Endangered Wildlife in Canada</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr764/mfr7643.pdf">Rocha, R.C. Jr, Clapham, P.J. and Ivashchenko, Y.V. 2014. Emptying the Oceans: A Summary of Industrial Whaling Catches in the 20th Century. Marine Fisheries Review 76(4):37-48</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf">US National Marine Fisheries Service (1976). NOAA Technical Report NMFS CIRC-396, identification guide to whales, dolphins and porpoises of the western North Atlantic, pages 57-60</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/s3/2026-04/sperm_whale_northpacific_apr2026.pdf">Young, N.C. and others. 2026. Alaska Marine Mammal Stock Assessments, 2024: Sperm whale, North Pacific stock. NOAA-TM-AFSC-503</a></li>
+</ul>
+<p class="sources-group">Where and when to see sperm whales</p>
+<ul class="sources">
+  <li><a href="https://journal.iwc.int/index.php/jcrm/article/download/352/388/4367">Ascheri D, Fontanesi E (2023). New records of sperm whale social units in the Pelagos Sanctuary, Mediterranean Sea. Journal of Cetacean Research and Management 24</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4801403">Fais, A., Lewis, T.P., Zitterbart, D.P., Alvarez, O., Tejedor, A. and Aguilar Soto, N. 2016. Abundance and Distribution of Sperm Whales in the Canary Islands. PLoS ONE 11(3):e0150660</a></li>
+  <li><a href="https://www.frontiersin.org/articles/10.3389/fmars.2022.1021635/full">Ferreira R, Steiner L, Martín V, and others (2022). Unraveling site fidelity and residency patterns of sperm whales in the insular oceanic waters of Macaronesia. Frontiers in Marine Science 9: 1021635</a></li>
+  <li><a href="https://www.doc.govt.nz/documents/science-and-technical/srs52.pdf">Gordon J, Leaper R, Hartley FG, Chappell O (1992). Effects of whale-watching vessels on the surface and underwater acoustic behaviour of sperm whales off Kaikoura, New Zealand. Science &amp; Research Series 52, New Zealand Department of Conservation</a></li>
+  <li><a href="https://whalesafari.no/assets/research/rapporter/marine-mammal-science---2024---morange---seasonal-changes-in-the-feeding-aggregation-structure-of-male-sperm-whales-.pdf">Morange Z, Similä T, Rikardsen AH, Blanchet M-A (2024). Seasonal changes in the feeding aggregation structure of male sperm whales (Physeter macrocephalus) in Northern Norway. Marine Mammal Science. doi 10.1111/mms.13219</a></li>
+  <li><a href="https://www.doc.govt.nz/nature/native-animals/marine-mammals/sharing-our-coasts-with-marine-mammals/">New Zealand Department of Conservation. Sharing our coasts with marine mammals</a></li>
+  <li><a href="https://faolex.fao.org/docs/pdf/por22958.pdf">Região Autónoma dos Açores. Decreto Legislativo Regional 9/99/A (1999), on watching cetaceans</a></li>
+  <li><a href="https://agris.fao.org/search/en/records/65dfedbd4c5aef494fe6d28f">Sagnol O, Richter C, Reitsma F, Field LH (2015). Estimating sperm whale (Physeter macrocephalus) daily abundance from a shore-based survey within the Kaikoura submarine canyon, New Zealand. New Zealand Journal of Marine and Freshwater Research 49: 41</a></li>
+  <li><a href="https://www.int-res.com/articles/esr2023/52/n052p163.pdf">Thompson KF, Webber T, Karantzas L, Gordon J, Frantzis A (2023). Summer and winter surveys of deep waters of the Hellenic Trench, Greece. Endangered Species Research 52: 163-176</a></li>
+</ul>
+<p class="sources-group">Britain and Ireland</p>
+<ul class="sources">
+  <li><a href="https://bdmlr.org.uk/?p=8716">British Divers Marine Life Rescue (12 May 2023). Multiple whale strandings around UK</a></li>
+  <li><a href="https://bdmlr.org.uk/animal/sperm-whale">British Divers Marine Life Rescue. Sperm whale</a></li>
+  <li><a href="https://hwdt.org/news/scotlands-cetaceans">Hebridean Whale and Dolphin Trust. Biodiversity beneath the waves: 24 cetaceans of Scotland</a></li>
+  <li><a href="https://hwdt.org/sperm-whale">Hebridean Whale and Dolphin Trust. Sperm Whale (species page)</a></li>
+  <li><a href="https://iwdg.ie/?p=46199">Irish Whale and Dolphin Group (10 December 2020). High numbers of sperm whales detected acoustically in the deep waters of offshore Ireland</a></li>
+  <li><a href="https://iwdg.ie/?p=97381">Irish Whale and Dolphin Group (18 March 2025). Sperm Whale Stranding</a></li>
+  <li><a href="https://iwdg.ie/report-a-stranding/">Irish Whale and Dolphin Group. Report a stranding</a></li>
+  <li><a href="https://nhm.ac.uk/take-part/monitor-and-encourage-nature/uk-whale-and-dolphin-strandings.html">Natural History Museum, London. UK whale and dolphin strandings</a></li>
+  <li><a href="https://www.nature.scot/node/1936910">NatureScot. Protected species: dolphins, whales and porpoises</a></li>
+  <li><a href="https://www.daera-ni.gov.uk/articles/cetaceans-whales-dolphins-and-porpoises">Northern Ireland Department of Agriculture, Environment and Rural Affairs. Cetaceans (whales, dolphins and porpoises)</a></li>
+  <li><a href="https://marine.gov.scot/sma/assessment/case-study-scottish-marine-animal-stranding-scheme">Scottish Government, Scotland's Marine Assessment 2020. Case study: Scottish Marine Animal Stranding Scheme</a></li>
+  <li><a href="https://strandings.org/smass/report/">Scottish Marine Animal Stranding Scheme. Report a stranding</a></li>
+  <li><a href="https://www.legislation.gov.uk/uksi/1994/2716/regulation/39">The Conservation (Natural Habitats, &amp;c.) Regulations 1994, regulation 39, as it applies in Scotland</a></li>
+  <li><a href="https://www.legislation.gov.uk/ukpga/1981/69/section/9">Wildlife and Countryside Act 1981, section 9. legislation.gov.uk</a></li>
+</ul>
+<p class="sources-group">Research papers</p>
+<ul class="sources">
+  <li><a href="https://escholarship.org/content/qt8mt8q6xm/qt8mt8q6xm.pdf">Aluma and others (2026). Paper on the birth of a sperm whale in Unit A off Dominica, 8 July 2023. Scientific Reports 16: 9206. doi 10.1038/s41598-025-27438-3</a></li>
+  <li><a href="https://int-res.com/abstracts/meps/v444/p289-301">Aoki, K. and others. 2012. Active hunting by deep-diving sperm whales: 3D dive profiles and maneuvers during bursts of speed. Marine Ecology Progress Series 444:289-301</a></li>
+  <li><a href="https://escholarship.org/content/qt19c6597p/qt19c6597p.pdf">Beguš G, Dąbkowski M, Sprouse RL, and others (2026). The phonology of sperm whale coda vowels. Proceedings of the Royal Society B 293(2069). doi 10.1098/rspb.2025.2994</a></li>
+  <li><a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1164026/full">Boisseau, O., Reid, J. and others. 2024. Acoustic estimates of sperm whale abundance in the Mediterranean Sea as part of the ACCOBAMS Survey Initiative. Frontiers in Marine Science 11:1164026</a></li>
+  <li><a href="https://carrier.biology.utah.edu/Dave's%20PDF/spermwhales.pdf">Carrier, D.R., Deban, S.M. and Otterstrom, J. 2002. The face that sank the Essex: potential function of the spermaceti organ in aggression. Journal of Experimental Biology 205:1755-1763</a></li>
+  <li><a href="https://journal.iwc.int/index.php/jcrm/article/download/618/342">Carrillo, M. and Ritter, F. 2010. Increasing numbers of ship strikes in the Canary Islands: proposals for immediate action to reduce risk of vessel-whale collisions. Journal of Cetacean Research and Management 11(2):131-138</a></li>
+  <li><a href="https://misclab.umeoce.maine.edu/boss/classes/SMS_598_2005/PDFs/AnnexD%5B1%5D.pdf">Chapman DMF, Ellis DD (1998). The elusive decibel: thoughts on sonars and marine mammals. Canadian Acoustics 26(2): 29-31 (Canada's Defence Research Establishment Atlantic)</a></li>
+  <li><a href="https://journalpub.escholarship.org/uclapsych_ijcp/article/5384/galley/3238/download">Cozzi, B., Mazzariol, S., Podesta, M., Zotti, A. and Huggenberger, S. 2016. An Unparalleled Sexual Dimorphism of Sperm Whale Encephalization. International Journal of Comparative Psychology 29</a></li>
+  <li><a href="https://www.cetaces.org/wp-content/uploads/2009/07/Drouot04_feed-am.pdf">Drouot V, Gannier A, Goold JC (2004). Diving and Feeding Behaviour of Sperm Whales (Physeter macrocephalus) in the Northwestern Mediterranean Sea. Aquatic Mammals 30(3): 419-426</a></li>
+  <li><a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/9156/1/Johnson_2016_SR_ChasingBuzzing_CC.pdf">Fais A, Johnson M, Wilson M, Aguilar Soto N, Madsen PT (2016). Sperm whale predator-prey interactions involve chasing and buzzing, but no acoustic stunning. Scientific Reports 6: 28562</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6392247">Frantzis, A., Leaper, R., Alexiadou, P., Prospathopoulos, A. and Lekkas, D. 2019. Shipping routes through core habitat of endangered sperm whales along the Hellenic Trench, Greece: Can we reduce collision risks? PLoS ONE 14(2):e0212016</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4929901">Gero, S., Bottcher, A., Whitehead, H. and Madsen, P.T. 2016. Socially segregated, sympatric sperm whale clans in the Atlantic Ocean. Royal Society Open Science 3(6):160061</a></li>
+  <li><a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/26297/1/Glarou_2022_MMS_Estimating_body_mass_CC.pdf">Glarou, M. and others. 2022. Estimating body mass of sperm whales from aerial photographs. Marine Mammal Science</a></li>
+  <li><a href="https://dxcprod.doc.govt.nz/globalassets/documents/conservation/native-animals/marine-mammals/guerra-et-al-2020-changes-in-habitat-use-kaikoura-sperm-whales-post-earthquake.pdf">Guerra M, Dawson S, Sabadel A, and others (2020). Changes in habitat use by a deep-diving predator in response to a coastal earthquake. Deep-Sea Research Part I 158: 103226</a></li>
+  <li><a href="https://tethys.pnnl.gov/publications/whales-entangled-deep-sea-cables">Heezen BC (1957). Whales entangled in deep sea cables. Deep Sea Research 4: 105-114</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6080757">IJsseldijk, L.L. and others. 2018. Beached bachelors: An extensive study on the largest recorded sperm whale mortality event in the North Sea. PLoS ONE 13(8):e0201221</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2982231">Lavery, T.J. and others. 2010. Iron defecation by sperm whales stimulates carbon export in the Southern Ocean. Proceedings of the Royal Society B 277:3527-3531</a></li>
+  <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11885442/">Lydersen, C. and others. 2025. Migration to breeding areas by male sperm whales from the Northeast Atlantic Arctic. Scientific Reports 15:7861</a></li>
+  <li><a href="https://marinebioacoustics.com/files/2002/Madsen_et_al_2002b.pdf">Madsen PT, Wahlberg M, Møhl B (2002). Male sperm whale (Physeter macrocephalus) acoustics in a high-latitude habitat: implications for echolocation and communication. Behavioral Ecology and Sociobiology 53: 31-41</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4304853/">McClain and others (2015). Sizing ocean giants: patterns of intraspecific size variation in marine megafauna. PeerJ 3: e715</a></li>
+  <li><a href="https://icrwhale.org/pdf/SC013211-212.pdf">Nasu, K. 1958. Deformed lower jaw of sperm whale. Scientific Reports of the Whales Research Institute 13:211-212</a></li>
+  <li><a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.914397/full">Oliveira C, Pérez-Jorge S, Prieto R, Cascão I, Wensveen PJ, Silva MA (2022). Exposure to whale watching vessels affects dive ascents and resting behavior in sperm whales. Frontiers in Marine Science 9: 914397</a></li>
+  <li><a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/9852/1/Johnson_2016_JASA_SpermWhaleCodas_FinalPubVersion.pdf">Oliveira C, Wahlberg M, Silva MA, and others (2016). Sperm whale codas may encode individuality as well as clan identity. Journal of the Acoustical Society of America</a></li>
+  <li><a href="https://journal.iwc.int/index.php/jcrm/article/download/647/371/4347">Pace, D.S., Miragliuolo, A. and Mussi, B. 2008. Behaviour of a social unit of sperm whales entangled in a driftnet off Capo Palinuro (Southern Tyrrhenian Sea, Italy). Journal of Cetacean Research and Management 10(2):131-135</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4824896">Panagiotopoulou, O. and others. 2016. Architecture of the sperm whale forehead facilitates ramming combat. PeerJ 4:e1895</a></li>
+  <li><a href="https://digitalcommons.unl.edu/usdeptcommercepub/507">Pitman, R.L., Ballance, L.T. and others. 2001. Killer Whale Predation on Sperm Whales: Observations and Implications. Marine Mammal Science 17(3):494-507</a></li>
+  <li><a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/25424/1/Vachon_2022_RSOS_Ocean_nomads_CC.pdf">Vachon F, Hersh TA, Rendell L, Gero S, Whitehead H (2022). Ocean nomads or island specialists? Culturally driven habitat partitioning contrasts in scale between geographically isolated sperm whale populations. Royal Society Open Science 9: 211737</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10439401">Werth, A.J. and Crompton, A.W. 2023. Cetacean tongue mobility and function: A comparative review. Journal of Anatomy 243(3):343-373</a></li>
+  <li><a href="https://int-res.com/abstracts/meps/v242/p295-304">Whitehead, H. 2002. Estimates of the current global population size and historical trajectory for sperm whales. Marine Ecology Progress Series 242:295-304</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9663694">Whitehead, H. and Shin, M. 2022. Current global population size, post-whaling trend and historical trajectory of sperm whales. Scientific Reports 12:19468</a></li>
+  <li><a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1394687/full">Wild LA, Mueter FJ, Straley JM, Andrews RD (2024). Movement and diving behavior of satellite-tagged male sperm whales in the Gulf of Alaska. Frontiers in Marine Science 11: 1394687</a></li>
+</ul>
+<p class="sources-group">Museums, universities and charities</p>
+<ul class="sources">
+  <li><a href="https://bio.au.dk/en/about-biology/news-and-events/show/artikel/verdens-kraftigste-clickbait">Aarhus University, Department of Biology (5 August 2026). The world's most powerful clickbait? University news page about a 2026 study of male slow clicks</a></li>
+  <li><a href="https://seas.harvard.edu/news/studies-documenting-rare-sperm-whale-birth-and-ancient-cooperative-care-released">Harvard John A. Paulson School of Engineering and Applied Sciences (27 March 2026). Studies documenting rare sperm whale birth and ancient cooperative care released</a></li>
+  <li><a href="https://news.mit.edu/2024/csail-ceti-explores-sperm-whale-alphabet-0507">Massachusetts Institute of Technology, MIT News (7 May 2024). Exploring the mysterious alphabet of sperm whales</a></li>
+  <li><a href="https://collections.tepapa.govt.nz/topic/588">Museum of New Zealand Te Papa Tongarewa, Collections Online. Colossal squid, Mesonychoteuthis hamiltoni</a></li>
+  <li><a href="https://collections.tepapa.govt.nz/topic/1240">Museum of New Zealand Te Papa Tongarewa, Collections Online. Giant squid, Architeuthis dux</a></li>
+  <li><a href="https://tepapa.govt.nz/about/touring-exhibitions/whales-tohora/whale-lab/sperm-whale-skeletons">Museum of New Zealand Te Papa Tongarewa. Sperm whale skeletons</a></li>
+  <li><a href="https://www.nhm.ac.uk/discover/secrets-of-deep-diving-whales.html">Natural History Museum, London. Secrets of the deepest diving whales</a></li>
+  <li><a href="https://www.nhm.ac.uk/discover/what-is-ambergris.html">Natural History Museum, London. What is ambergris?</a></li>
+  <li><a href="https://whalingmuseum.org/?p=2595">New Bedford Whaling Museum. Sperm Whales and Monodonts</a></li>
+  <li><a href="https://www.nyit.edu/medicine/college-of-osteopathic-medicine/anatomy/evolution-of-dolphins-and-whales/cetacean-family-tree/evolution-of-dolphins-and-whaleslivyatan-melvillei/">New York Institute of Technology, College of Osteopathic Medicine. Livyatan melvillei</a></li>
+  <li><a href="https://news.oregonstate.edu/news/sperm-whales-use-distinct-vocalizations-identify-different-whale-clans-new-research-finds">Oregon State University (15 September 2022). Sperm whales use distinct vocalizations to identify different whale clans, new research finds</a></li>
+  <li><a href="https://www.depts.ttu.edu/nsrl/mammals-of-texas-online-edition/Accounts_Cetacea/Physeter_macrocephalus.php">Texas Tech University, Natural Science Research Laboratory. The Mammals of Texas, online edition: Sperm Whale</a></li>
+  <li><a href="https://mammal.org.uk/british-mammals/sperm-whales">The Mammal Society (Britain and Ireland). Sperm Whale</a></li>
+  <li><a href="https://news.st-andrews.ac.uk/archive/drifting-off-to-sleep/">University of St Andrews. 20 Feb 2008. Drifting off to sleep</a></li>
+  <li><a href="https://news.st-andrews.ac.uk/archive/moby-dick-ship-sinking-sperm-whales-caught-headbutting-on-camera/">University of St Andrews. 23 March 2026. Moby Dick "ship sinking" sperm whales caught headbutting on camera</a></li>
+  <li><a href="https://www.whoi.edu/press-room/news-release/cumulative-sperm-whale-bone-damage-and-the-bends">Woods Hole Oceanographic Institution (30 December 2004). Cumulative Sperm Whale Bone Damage and the Bends</a></li>
+  <li><a href="https://www.whoi.edu/oceanus/feature/run-deep-but-not-silent/">Woods Hole Oceanographic Institution, Oceanus (16 March 2005). Run Deep, But Not Silent</a></li>
+  <li><a href="https://www.whoi.edu/oceanus/feature/even-sperm-whales-get-the-bends/?id=4720">Woods Hole Oceanographic Institution, Oceanus (5 April 2005). Even Sperm Whales Get the Bends</a></li>
+  <li><a href="https://accobams.org/wp-content/uploads/2024/11/SC16.Inf18_Update-on-reducing-the-risk-of-ship-strikes-of-endangered-sperm-whales-in-the-Hellenic-Trench.pdf">Xydias, A. and Entrup, N. (IFAW and OceanCare). 2024. Update on reducing the risk of ship strikes of endangered sperm whales in the Hellenic Trench. ACCOBAMS-SC16/2024/Inf18</a></li>
+</ul>
+</details>
+{#- all-sources:end -#}
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+<script>
+/* Folding. On phones the contents list starts closed; on wider screens it stays open.
+   Before printing, every folded list opens. Without this script everything is open. */
+(function () {
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+  var set = function () {
+    folds.forEach(function (el) {
+      var n = el.getAttribute("data-fold-name");
+      if (narrow.matches) { el.open = false; if (n) el.setAttribute("name", n); }
+      else { el.removeAttribute("name"); el.open = true; }
+    });
+  };
+  set();
+  if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+    if (s && !narrow.matches) e.preventDefault();
+  });
+  var shut = [];
+  window.addEventListener("beforeprint", function () {
+    shut = [].slice.call(document.querySelectorAll(".species-main details:not([open])"));
+    shut.forEach(function (el) { el.removeAttribute("name"); el.open = true; });
+  });
+  window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; set(); });
+})();
+</script>

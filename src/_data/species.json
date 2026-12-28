@@ -61,7 +61,7 @@
  {
   "slug": "blue-whale",
   "custom": true,
-  "modified": "2026-12-24",
+  "modified": "2026-12-28",
   "reviewed": "2026-12-24",
   "name": "Blue whale",
   "sci": "Balaenoptera musculus",
@@ -200,15 +200,17 @@
  },
  {
   "slug": "sperm-whale",
-  "modified": "2026-12-24",
+  "custom": true,
+  "reviewed": "2026-12-28",
+  "modified": "2026-12-28",
   "name": "Sperm whale",
   "sci": "Physeter macrocephalus",
   "wiki": "https://en.wikipedia.org/wiki/Sperm_whale",
   "noaa": "https://www.fisheries.noaa.gov/species/sperm-whale",
   "group": "Toothed whale",
-  "title": "Sperm Whale: Largest Toothed Whale, Deep Dives, Diet and Status",
-  "description": "The sperm whale is the largest toothed whale: males reach 52 feet and 45 tons, diving to 2,000 feet for squid. Size, diet, dives, lifespan and status, with sources.",
-  "lead": "The sperm whale (Physeter macrocephalus) is the largest of the toothed whales. Males reach about 52 feet and 45 tons, females about 40 feet and 15 tons, and both routinely dive to around 2,000 feet to hunt squid in the dark.",
+  "title": "Sperm Whale: Diet, Size, Dives, Clicks and Numbers",
+  "description": "Sperm whales eat mostly squid, up to about 3,470 pounds a day. See how big they get, how deep they dive, how they click, how many are left and where to see one.",
+  "lead": "The sperm whale (Physeter macrocephalus) is the largest animal with teeth. It hunts squid in the dark, thousands of feet down, finding them with the loudest clicks any animal makes.",
   "facts": [
    [
     "Scientific name",
@@ -216,91 +218,73 @@
    ],
    [
     "Group",
-    "Toothed whale; the largest of them"
+    "Toothed whale, the largest of them"
    ],
    [
     "Length",
-    "About 40 feet (females) to 52 feet (males)"
+    "Females about 36 feet (11 m), males about 52 feet (16 m), snout to tail. The biggest males pass 59 feet (18 m)"
    ],
    [
     "Weight",
-    "About 15 tons (females) to 45 tons (males)"
+    "Females about 33,000 pounds (15 tonnes), males about 99,000 pounds (45 tonnes). Up to 126,000 pounds (57 tonnes)"
+   ],
+   [
+    "Newborn",
+    "About 13 feet (4 m) and 2,200 pounds (1 tonne)"
+   ],
+   [
+    "Teeth",
+    "18 to 26 on each side of the lower jaw"
    ],
    [
     "Lifespan",
-    "Up to 60 years"
+    "60 years or more"
    ],
    [
     "Diet",
-    "Squid, sharks, skates and fish; about 3 to 3.5% of body weight a day"
+    "Squid, sharks, skates and fish, 3 to 3.5% of its weight a day"
    ],
    [
     "Dives",
-    "Routinely to 2,000 feet, lasting up to 45 minutes"
+    "Usually about 2,000 feet (610 m) for 45 minutes. The deepest tagged is 6,109 feet (1,862 m), the longest 112 minutes"
    ],
    [
     "Range",
-    "All deep oceans, from the equator to the edge of the polar pack ice"
+    "Every ocean, from the equator to the edge of the polar ice"
+   ],
+   [
+    "Population",
+    "About 845,000 (2022)"
    ],
    [
     "IUCN Red List",
-    "Vulnerable (assessed 2008)"
+    "Vulnerable (assessed 2025). Endangered in the Mediterranean"
    ],
    [
     "US Endangered Species Act",
-    "Endangered throughout its range"
+    "Endangered, listed in 1970"
    ]
   ],
-  "sections": [
-   {
-    "h": "Deep divers",
-    "p": [
-     "Sperm whales hunt far below the reach of sunlight. NOAA Fisheries says their deep dives routinely reach 2,000 feet and can last 45 minutes, followed by several minutes of rest at the surface. At those depths they find prey by echolocation, not sight. See the <a href=\"/books/deep-sea-exploration/\">Deep Sea Exploration</a> book for what lives down there."
-    ]
-   },
-   {
-    "h": "What sperm whales eat",
-    "p": [
-     "Mostly squid, along with sharks, skates and fish. A sperm whale eats about 3 to 3.5 percent of its body weight each day."
-    ]
-   },
-   {
-    "h": "Status and threats",
-    "p": [
-     "Sperm whales were heavily hunted by commercial whalers. The IUCN lists them as Vulnerable, in an assessment from 2008 that the Red List marks as needing an update, and they are endangered under the US Endangered Species Act. Current threats include entanglement in fishing gear, marine debris, ocean noise, oil spills and contaminants, vessel strikes and changing ocean conditions."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "What is the largest toothed whale?",
-    "The sperm whale. Males reach about 52 feet and 45 tons."
-   ],
-   [
-    "How deep do sperm whales dive?",
-    "Their deep dives routinely reach about 2,000 feet and can last 45 minutes, according to NOAA Fisheries."
-   ],
-   [
-    "Are sperm whales endangered?",
-    "The IUCN lists the sperm whale as Vulnerable. Under the US Endangered Species Act it is listed as endangered throughout its range."
-   ]
-  ],
+  "sections": [],
+  "faq": [],
   "iucnSrc": [
-   "IUCN Red List: Physeter macrocephalus (assessed 2008)",
-   "https://www.iucnredlist.org/species/41755/160983555"
+   "IUCN Cetacean Specialist Group (2025)",
+   "https://iucn-csg.org/red-list-updates-published-for-sperm-whales-and-lahilles-bottlenose-dolphins/"
   ]
  },
  {
   "slug": "beluga-whale",
-  "modified": "2026-12-24",
+  "custom": true,
+  "reviewed": "2026-12-28",
+  "modified": "2026-12-28",
   "name": "Beluga whale",
   "sci": "Delphinapterus leucas",
   "wiki": "https://en.wikipedia.org/wiki/Beluga_whale",
   "noaa": "https://www.fisheries.noaa.gov/species/beluga-whale",
   "group": "Toothed whale",
-  "title": "Beluga Whale: Size, Sounds, Color and Status",
-  "description": "Beluga whales grow up to 16 feet, live up to 90 years and are nicknamed canaries of the sea for their whistles and chirps. Size, diet, range and status, with sources.",
-  "lead": "The beluga whale (Delphinapterus leucas) is a small, white toothed whale of Arctic and subarctic seas. Belugas grow up to 16 feet, can live up to 90 years, and make so many whistles, squeals and chirps that they are nicknamed the canaries of the sea.",
+  "title": "Beluga Whale: Color, Size, Calls and Where to See One",
+  "description": "Belugas are born gray and turn white between about 8 and 20 years old. Their size, calls, teeth, echolocation, lifespan and numbers, and where to see one.",
+  "lead": "The beluga whale (Delphinapterus leucas) is a small toothed whale of the Arctic. It is born gray and turns white as it grows up. It makes so many squeals, whistles and creaks that sailors called it the sea canary.",
   "facts": [
    [
     "Scientific name",
@@ -308,66 +292,62 @@
    ],
    [
     "Group",
-    "Toothed whale"
+    "Toothed whale, in the same family as the narwhal"
+   ],
+   [
+    "Color",
+    "Born brown or gray, white by about 8 to 20 years old"
    ],
    [
     "Length",
-    "Up to 16 feet (about 4.9 m)"
+    "Females about 12 feet (3.6 m), males about 14 feet (4.3 m), snout to tail. Up to 16 feet (4.9 m)"
    ],
    [
     "Weight",
-    "Average 3,150 pounds"
+    "Average 3,150 pounds (1.4 tonnes) by NOAA. Up to about 4,200 pounds (1.9 tonnes)"
+   ],
+   [
+    "Newborn",
+    "About 5 feet (1.5 m) and 170 pounds (78 kg)"
+   ],
+   [
+    "Teeth",
+    "32 to 40"
    ],
    [
     "Lifespan",
-    "Up to 90 years"
-   ],
-   [
-    "Range",
-    "Arctic and subarctic waters; in the US, off Alaska"
+    "Up to 90 years, by NOAA"
    ],
    [
     "Diet",
-    "Fish such as salmon, cod, herring and flatfish, plus octopus, squid, crabs and shrimp"
+    "Fish such as cod, capelin, herring, smelt and salmon, plus squid, crabs and shrimp"
+   ],
+   [
+    "Deepest dive",
+    "4,593 feet (1,400 m)"
+   ],
+   [
+    "Range",
+    "Arctic and subarctic seas"
+   ],
+   [
+    "Population",
+    "At least 200,000, in 21 populations"
+   ],
+   [
+    "IUCN Red List",
+    "Least Concern (assessed 2017). Cook Inlet belugas are Critically Endangered"
    ],
    [
     "US Endangered Species Act",
     "Cook Inlet population listed as endangered (2008)"
    ]
   ],
-  "sections": [
-   {
-    "h": "Why belugas are white",
-    "p": [
-     "Belugas are born dark gray and turn white as they mature. Some populations also shed their outer layer of skin every summer."
-    ]
-   },
-   {
-    "h": "Canaries of the sea",
-    "p": [
-     "Belugas are among the most vocal whales. They whistle, squeal, moo, chirp and click, which is how they earned the nickname canaries of the sea."
-    ]
-   },
-   {
-    "h": "The Cook Inlet belugas",
-    "p": [
-     "One small population lives only in Cook Inlet, Alaska. It fell by nearly 80 percent, from about 1,300 whales in 1979 to 279 in 2018, and was listed as endangered in 2008. NOAA Fisheries' latest estimate is 331. Threats include climate change, contaminants, disease, habitat damage, ocean noise and shortages of prey."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "How big is a beluga whale?",
-    "Up to 16 feet long, with an average weight of about 3,150 pounds."
-   ],
-   [
-    "Why are beluga whales white?",
-    "They are born dark gray and turn white as they mature."
-   ],
-   [
-    "Are beluga whales endangered?",
-    "The Cook Inlet population in Alaska is listed as endangered under the US Endangered Species Act; NOAA Fisheries' latest estimate is 331 whales."
-   ]
+  "sections": [],
+  "faq": [],
+  "iucnSrc": [
+   "IUCN Cetacean Specialist Group, Red List status",
+   "https://iucn-csg.org/red-list-status-of-cetaceans/"
   ]
  },
  {

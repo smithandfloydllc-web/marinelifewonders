@@ -70,9 +70,42 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **North Atlantic catalogue.** Allied Whale's pages say more than 11,000 in one place and almost 13,000 in another. The page says "more than 11,000".
 - **Song range.** 20 miles (status review) against about 50 miles (National Park Service). Both are on the page.
 - **Read through a second source.** Miklosovic and others 2004 (through Duke University's release); Allen and others 2013 (through the University of St Andrews release); Garland and others 2011 (through the University of Queensland release and Garland and McGregor 2020); Wiley and others 2011 (abstract only). Payne and McVay 1971 was refused and is not cited.
-- **Not used because of the source rule.** Segre and others 2020 was read at PubMed Central after eLife served a browser check, and four abstracts were read at Europe PMC after PubMed served a browser check. Whether an official second host of the same open paper counts as working around a refusal is the owner's call. Until then nothing on the page rests on them. They would add breaching energetics and three abstracts already covered by other sources.
+- **Second hosts.** Segre and others 2020 (PubMed Central) and four abstracts (Europe PMC) may now be used under the README's source rule. They were left out all the same: breaching energetics and points already covered by other sources would add nothing a reader needs.
 - **Not confirmed, so left out.** Roger Payne's recordings as the humpback song on the Voyager record (NASA's pages refused); season months for Tonga, New Caledonia, Ecuador, Panama, Mozambique and Silver Bank itself; sightings in Shetland, the Firth of Forth, Norfolk and Northumberland; Scotland's watching code (refused); humpback-only totals for Happywhale; the whale "Salt" after 2011.
-- **UK law.** The page says disturbing a whale is an offence in England and Wales and gives no penalty, because a current figure could not be confirmed. US rules are given as NOAA's pages state them; the regulation text was not read.
+- **UK law.** The page covers all four nations: the Wildlife and Countryside Act 1981 (England and Wales), the 1994 Habitats Regulations and NatureScot (Scotland), and the environment department (Northern Ireland). It gives no penalty, because a current figure could not be confirmed. Northern Ireland's page gives an email address for a dead animal and no phone number. US rules are given as NOAA's pages state them; the regulation text was not read.
 - **Recordings.** The page plays NOAA Fisheries' humpback clip, which was already on the site for "What could I see?" (an earlier note here said none was hosted, which was wrong). NOAA's file name is `Meno-song-NOAA-PAGroup-13-humpback-clip.mp3`, so NOAA itself labels it song. Its website policy says US government information is not under copyright in the United States and asks for the credit "Courtesy: National Oceanic and Atmospheric Administration" (https://www.fisheries.noaa.gov/website-policies-and-disclaimers). The page does not say where or when it was recorded.
 - **Tail drawings.** The raised tail and the 1 to 5 color scale are diagrams drawn from the National Park Service's and Stellwagen Bank's written descriptions and Rosenbaum and others (1995). Nothing was traced. The humpback outline is the whale size tool's.
 - **Refused.** iwc.int species page, iucnredlist.org, two noaa.gov education pages, dcceew.gov.au, science.org, cell.com, academic.oup.com, Smithsonian pages, amnh.org, voyager.jpl.nasa.gov, dosits.org, the Library of Congress registry list, the St Andrews research portal, a 2026 Glacier Bay resource brief on home.nps.gov.
+
+## Beluga whale
+
+- **Age it turns white.** Sources run from 6 to 20 years. The page charts them and says 8 to 20 for most. The Canadian booklet's 6 to 8 is left out because it counts two tooth layers a year, which later work rejected.
+- **Why it turns white.** No source tests it. The page says how the pigment fades and gives the ideas as ideas.
+- **Size.** NOAA's largest is 16 feet. The North Atlantic commission says 5.5 m, and older reports go higher with no whale named. The page follows NOAA, as the size tool does.
+- **Weight.** NOAA's 3,150-pound average is heavier than Canadian and Alaskan averages, so the page does not pair it with the 14-foot male. The 4,200-pound maximum is from COSEWIC's 2004 report. NOAA's Cook Inlet recovery plan gives 3,307 pounds for males there.
+- **Lifespan.** 90 is NOAA's figure. Most studies found their oldest at 45 to 60. The page gives both.
+- **St. Lawrence numbers.** 900 (2012) and 1,850 (2022) come from different methods. The population did not double, and the page says so.
+- **Bering Sea.** The 2024 survey gave 7,917, but its authors advise using 13,313 (2022). The page does.
+- **Penalties.** Only Canada's $100,000 is given, checked on 28 December 2026. No current US figure was confirmed.
+- **Not confirmed, so left out.** Food per day; top sprint speed; the greatest range of its echolocation; how old the nickname is; when the Thames whale was last seen in 2019; whether the St. Lawrence narwhal has been seen since August 2022.
+- **Recording.** Not hosted. NOAA has a clear one: `Dele-multisound-NOAA-Castellote-01-beluga-clip.mp3` on its Sounds in the Ocean page, under the same policy as the humpback clip.
+- **Refused.** PubMed Central (Ridgway 2012, browser check), dosits.org, Canada's Marine Mammal Regulations page, pla.co.uk, npr.org, npolar.no, sepaq.com.
+
+## Sperm whale
+
+- **Length.** Female: NOAA's own pages say 40, 35 and 36 feet. The page follows 36 feet (11 m), as four other sources do. Male: 52 feet (16 m).
+- **Weight.** NOAA's 15 and 45 "tons" match 15,000 and 45,000 kg in Glarou and others (2022), so they are read as tonnes: 33,000 and 99,000 pounds. The blue whale page's bar said 90,000 pounds, which read them as US tons. It now shows the 126,000-pound maximum, like the other bars there.
+- **Biggest.** 24 m (79 feet) was checked in McClain and others (2015) at Europe PMC: a male caught in the South Pacific in 1933, with eight more from 20.8 to 22.9 m. The page follows 18 m (59 feet) as the usual maximum. The 26 m *Essex* whale was judged by eye.
+- **Food per day.** 990 and 3,470 pounds are our sums from the 3% and 3.5% rates in the 1996 Canadian report, which come from stomach size. Another average is 1,200 pounds a day.
+- **Deepest dive.** 1,862 m is the bottom of a depth range in Fais and others (2016). The deepest single dated dive is 1,848 m (Wild and others 2024). The Watwood tag averages were read second-hand and are not used.
+- **The dive drawing.** No source gives one dive minute by minute. It joins Drouot and others (2004) for the timing and feeding depth and Oliveira and others (2022) for the climb. The caption says so.
+- **Loudness.** 236 decibels is the top of Madsen and others (2002), rms. Another study gives 235 peak to peak, a different measure.
+- **Numbers.** 845,000 (2022) replaces the 360,000 of 2002. The IUCN re-assessed the species in 2025.
+- **Whaling by decade.** Added up from the two tables in Rocha and others (2014).
+- **Andenes.** The 2024 paper is open access under a Creative Commons licence and was read at the whale-watching company's site, after the university's address failed.
+- **Homepage and ocean zones.** Both implied that sperm whales hunt at 4,000 m. They now say the upper part of the midnight zone.
+- **Not confirmed, so left out.** Best months for Dominica, Sri Lanka, Ogasawara and Iceland; Dominica's swim permits and distances; Norway's whale-watching rules (the government site refused); current US penalties; UK-wide stranding totals; any click hurting a person; anyone seeing a fight with a giant squid.
+- **Read through a second source.** Sharma and others 2024 (MIT's news page); Miller and others 2008 (St Andrews release); Heezen 1957 and Pitman and others 2001 (abstracts).
+- **Recording.** Not hosted. NOAA has a clear one: `Phma-clicks-NOAA-PAGroup-01-sperm-clip.mp3` on its Sounds in the Ocean page, under the same policy as the humpback clip.
+- **Drawings.** The squid, the head cutaway and the dive are drawn from written descriptions. Nothing was traced. The spacing inside the coda strip is approximate and says so.
+- **Refused.** peerj.com, iwc.int, dosits.org, core.ac.uk, royalsocietypublishing.org, journals.biologists.com, several Smithsonian pages, amnh.org, the Azores government's tourism pages, regjeringen.no.

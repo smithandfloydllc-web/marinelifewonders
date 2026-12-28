@@ -1,0 +1,385 @@
+{#- The beluga whale page body. Included by src/marine-mammals/species.njk because the beluga has "custom": true in
+    species.json. It follows the animal page recipe in the README and leads with color and why it changes, then size,
+    what kind of whale it is, its calls, echolocation, teeth, where and when to see one, Britain and Ireland (with the
+    Thames beluga of 2018), the narwhal that joined the belugas, food, speed and depth, numbers, lifespan and threats.
+    Each section's sources fold behind a "Sources" link and the full source list is at the end. Weights are in pounds
+    and tonnes, or kilograms under a tonne.
+    Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("beluga-whale").
+    Drawings: the beluga from the whale size tool (src/_data/whaleShapes.js). The four color stages use the same
+    outline; the ".bl-" rules in style.css change only the fill. -#}
+{% from "displays.njk" import bars, threats, monthRows, figureRow, depth, ranges %}
+{% from "whale-art.njk" import standing, youBesideShape, youScript, wsShape %}
+{% from "orca-art.njk" import orca %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set d = animalDisplays[sp.slug] %}
+{% set bl = whaleShapes["beluga-whale"] %}
+<details class="toc" open data-fold="narrow">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">
+  <ol>
+    <li><a href="#color">Color, and why it changes</a></li>
+    <li><a href="#size">Size and weight</a></li>
+    <li><a href="#you">You beside a beluga</a></li>
+    <li><a href="#what">What kind of whale it is</a></li>
+    <li><a href="#calls">The sea canary's calls</a></li>
+    <li><a href="#echolocation">Echolocation</a></li>
+    <li><a href="#teeth">Teeth</a></li>
+    <li><a href="#see">Where and when to see one</a></li>
+    <li><a href="#britain">Britain and Ireland</a></li>
+    <li><a href="#thames">The Thames beluga, 2018</a></li>
+    <li><a href="#story">The narwhal that joined in</a></li>
+    <li><a href="#eats">What belugas eat</a></li>
+    <li><a href="#speed">Speed and depth</a></li>
+    <li><a href="#range">Range and numbers</a></li>
+    <li><a href="#endangered">Are belugas endangered?</a></li>
+    <li><a href="#life">Lifespan and calves</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+</details>
+
+<h2 id="color">Why are beluga whales white, and when do they change?</h2>
+<p>A beluga loses its color as it grows up. A calf is born brown or gray because its outer skin is full of melanin, the pigment that darkens human skin. The pigment fades year by year until, in a white adult, there is none left.</p>
+<ul class="bl-stages">
+  {% for s in d.stages %}<li><div class="scale-art {{ s.cls }}"><svg viewBox="-3 -3 106 33" role="img" aria-label="{{ s.alt }}">{{ wsShape(bl, "st" ~ loop.index, 0, 0, 100) }}</svg></div><b>{{ s.name }}</b>{{ s.text }}</li>
+  {% endfor %}
+</ul>
+<p class="oc-caption">All four are drawn the same size to compare color. A newborn is really about a third as long as an adult male. Drawings: Marine Life Wonders.</p>
+<h3 id="age-white">At what age does a beluga turn white?</h3>
+<p>Somewhere between 8 and 20 for most. The answer depends on the population, the sex and how the whale's age was worked out.</p>
+{{ ranges(d.white) }}
+<p>White is not quite the same as grown up. Most females can breed while they are still pale gray. Males turn white first and mature afterward.</p>
+<h3 id="why-white">What is the white for?</h3>
+<p>Nobody has shown it. The usual idea is camouflage: a white whale is harder for a polar bear or a killer whale to pick out among ice. A dark calf may be hidden in another way, since gray is harder to see in the water than white. One researcher who studies beluga expressions suspects the opposite of hiding: white may help belugas see each other in dim Arctic water. They are not albinos. A calf has plenty of pigment.</p>
+<h3 id="yellow">Why do some look yellow?</h3>
+<p>That is old skin. In summer many belugas crowd into river mouths and rub themselves on gravel until the worn, yellowed layer comes off. The rivers they pick can be 50 to 64°F (10 to 18°C), far warmer than the sea they live in, and the warmth seems to speed new skin along. In Alaska skin grows about 100 times faster than usual during the July molt. It is not universal: eight years of photographs from Cook Inlet show no obvious molt.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://baleinesendirect.org/en/?p=58101">Whales Online, why baby belugas are born brownish-grey</a>; <a href="https://baleinesendirect.org/en/discover/the-species-of-the-st-lawrence/the-13-species/beluga/">Whales Online, beluga</a>; <a href="https://baleinesendirect.org/en/?p=56180">Whales Online, do albino whales exist?</a>; <a href="https://nammco.no/beluga/">North Atlantic Marine Mammal Commission, beluga</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/beluga-whale-2024.html">Fisheries and Oceans Canada, Cumberland Sound recovery strategy (2024)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-st-lawrence-estuary-2014.html">COSEWIC, St. Lawrence Estuary report (2014)</a>; <a href="https://www.fisheries.noaa.gov/s3//dam-migration/the-endangered-beluga-whales-of-cook-inlet-alaska-508.pdf">Shelden, NOAA (2011)</a>; <a href="https://adfg.alaska.gov/static/education/wns/beluga_whale.pdf">Alaska Department of Fish and Game, beluga whale</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, beluga whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/54371/noaa_54371_DS1.pdf">Pitman and others (2020)</a>; <a href="https://repository.library.noaa.gov/view/noaa/15979/noaa_15979_DS1.pdf">NOAA recovery plan, Cook Inlet (2016)</a>; <a href="https://web.uri.edu/cels/?p=19453">University of Rhode Island (2024)</a>.</p></details>
+
+<h2 id="size">How big is a beluga whale?</h2>
+<p>Small, for a whale. In most places that have been measured, adult females average about 12 feet (3.6 m) from snout to tail and males about 14 feet (4.2 to 4.3 m). NOAA gives 16 feet (4.9 m) as the most.</p>
+<p>Weight varies more. NOAA gives an average of 3,150 pounds (1.4 tonnes), while adults in Canada's Cumberland Sound weigh 1,750 to 2,200 pounds (800 to 1,000 kg). A Canadian government report puts the top weight at about 4,200 pounds (1.9 tonnes). A newborn is about 5 feet (1.5 m) long and weighs around 170 pounds (78 kg).</p>
+<p class="myth"><b>Do any reach 20 feet?</b> Alaska's wildlife agency says belugas over 20 feet (6.1 m) have occasionally been recorded elsewhere, and Cook Inlet hunters have reported 20-footers. No measured whale of that size is named. The longest one measured is a Greenland male of 18 feet 9 inches (5.7 m) from a 1930 study, and later catches there held nothing close to it.</p>
+<h3 id="you">You beside a beluga</h3>
+{{ youBesideShape(d.you, bl) }}
+{{ youScript() }}
+<h3 id="scale">Male, female, newborn and killer whale</h3>
+<figure class="scale-art scale-art--auto" style="--lab: .4px">
+  <svg viewBox="-0.3 -4.9 11.7 8.8" role="img" aria-label="Scale drawing in two rows. Top: an adult male killer whale 23 feet or 7.1 meters long beside a person 5 feet 7 inches or 1.7 meters tall. Bottom: an adult male beluga 14 feet or 4.3 meters long, an adult female 12 feet or 3.6 meters long, and a gray newborn 5 feet or 1.5 meters long.">
+    <path class="sc-ground" d="M-0.3,0 H11.4 M-0.3,2.95 H11.4"/>
+    {{ orca("bl-o", "male", "translate(0,-5.36) scale(0.071)") }}
+    <text class="sc-lab" x="0" y="0.6">Killer whale, a predator</text>
+    {{ standing("translate(8.8,0) scale(0.017)") }}
+    <text class="sc-lab" x="8.8" y="0.6" text-anchor="middle">Person</text>
+    {{ wsShape(bl, "sc-m", 0, 1.68, 4.3) }}
+    <text class="sc-lab" x="0" y="3.55">Male</text>
+    {{ wsShape(bl, "sc-f", 4.85, 1.87, 3.6) }}
+    <text class="sc-lab" x="4.85" y="3.55">Female</text>
+    <g class="bl-newborn">{{ wsShape(bl, "sc-n", 9.1, 2.43, 1.5) }}</g>
+    <text class="sc-lab" x="9.1" y="3.55">Newborn</text>
+  </svg>
+  <figcaption>All to one scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="scale-key">
+  <li><b>Killer whale, adult male</b> 23 ft (7.1 m)</li>
+  <li><b>Person</b> 5 ft 7 in (1.7 m)</li>
+  <li><b>Beluga, adult male</b> 14 ft (4.3 m)</li>
+  <li><b>Beluga, adult female</b> 12 ft (3.6 m)</li>
+  <li><b>Newborn beluga</b> 5 ft (1.5 m)</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/beluga-whale-2024.html">Fisheries and Oceans Canada, Cumberland Sound recovery strategy (2024)</a>; <a href="https://repository.library.noaa.gov/view/noaa/15979/noaa_15979_DS1.pdf">NOAA recovery plan, Cook Inlet (2016)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-st-lawrence-estuary-2014.html">COSEWIC, St. Lawrence Estuary report (2014)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-2020.html">COSEWIC status report (2020)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale/chapter-5.html">COSEWIC update report (2004)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, beluga whale</a>; <a href="https://nammco.no/beluga/">North Atlantic Marine Mammal Commission, beluga</a>; <a href="https://adfg.alaska.gov/static/education/wns/beluga_whale.pdf">Alaska Department of Fish and Game, beluga whale</a>; <a href="https://www.fisheries.noaa.gov/s3//dam-migration/vos-cib-age-growth2003-akr.pdf">Vos (2003)</a>; <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/111449.pdf">Vladykov (1944)</a>; <a href="https://waves-vagues.dfo-mpo.gc.ca/Library/119072.pdf">Smith, St. Aubin and Geraci (1990)</a>.</p></details>
+
+<h2 id="what">What kind of whale is a beluga?</h2>
+<p>A toothed whale, and one of only two living members of its family. The other is the narwhal. The two can even breed: a skull from West Greenland proved to be the son of a narwhal mother and a beluga father.</p>
+<p>The name comes from the Russian for "white". The scientific name says two things about the animal. <em>Delphinapterus</em> means "dolphin without a fin", and <em>leucas</em> also means white.</p>
+<ul class="orca-points">
+  <li><strong>No back fin.</strong> A tough low ridge stands in for it. A fin sheds heat, which is no help in cold water, and the ridge may help to break thin ice.</li>
+  <li><strong>A neck that turns.</strong> The neck bones are not fused, so a beluga can look up, down and to the side.</li>
+  <li><strong>A forehead that changes shape.</strong> A beluga can reshape its melon, the rounded forehead, and move its lips. Researchers logged about 2,500 such shapes among four aquarium belugas and think they are signals. What looks like a smile is one of them, not proof of a good mood.</li>
+  <li><strong>Thick fat.</strong> Blubber can be 40% of its weight and 6 inches (15 cm) deep.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-2020.html">COSEWIC status report (2020)</a>; <a href="https://www.fisheries.noaa.gov/resource/document/endangered-beluga-whales-cook-inlet-alaska">NOAA Fisheries, the endangered belugas of Cook Inlet</a>; <a href="https://communities.springernature.com/posts/the-crown-not-the-root-on-teeth-and-dentition-in-narluga-the-hybrid-son-of-a-narwhal-mum-and-a-beluga-dad">Lorenzen, University of Copenhagen (2019)</a>; <a href="https://baleinesendirect.org/en/belugas-whales-suited-for-winter/">Whales Online, whales suited for winter</a>; <a href="https://nammco.no/beluga/">North Atlantic Marine Mammal Commission, beluga</a>; <a href="https://web.uri.edu/cels/?p=19453">University of Rhode Island (2024)</a>; <a href="https://iwdg.ie/cms_files/wp-content/uploads/2019/04/Beluga-whale-profile.pdf">Irish Whale and Dolphin Group, beluga profile</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, beluga whale</a>.</p></details>
+
+<h2 id="calls">Why is the beluga called the sea canary?</h2>
+<p>Because it hardly ever shuts up. The squeals and chirps carry through the hull of a boat, and sailors gave it the name long ago. Not every sound is sweet. The call that matters most to a lost beluga is closer to a chainsaw.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">Sound</th><th scope="col">What it is like</th><th scope="col">What it seems to do</th></tr></thead>
+  <tbody>
+    {% for r in d.calls %}<tr><th scope="row">{{ r.name }}</th><td>{{ r.like }}</td><td>{{ r.use }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>In Cook Inlet, Alaska, researchers sorted the calls into 41 types and found 18 of them in no other population studied. The sounds slide into one another, so a count depends partly on who is sorting. Svalbard's belugas are the odd ones out. They are quiet most of the time, perhaps to avoid killer whales.</p>
+<p><strong>Hear it:</strong> NOAA plays a clip of belugas on its <a href="https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals">Sounds in the Ocean page</a>. From mid-July to early September, <a href="https://polarbearsinternational.org/news-media/articles/belugas-whales-churchill-river-summer">live cameras at Churchill</a> carry underwater sound as well.</p>
+<h3 id="contact">The call that says "I'm here"</h3>
+<p>At Cunningham Inlet in the Canadian Arctic, belugas are sometimes cut off in a river pool when the tide drops. Contact calls were 10% of the free herd's calls and 61% of the calls from trapped whales. The trapped whales never used more kinds of the call than there were animals in the pool, an early hint that each beluga may have its own.</p>
+<h3 id="boats">What a boat takes away</h3>
+<p>A newborn's call is about 20 decibels quieter than an adult's. Researchers in the St. Lawrence worked out how far each would carry, with and without the summer boats.</p>
+{{ bars(d.reach) }}
+<p class="oc-caption">Middle value of the modeled range. The study was made at Baie Sainte-Marguerite, Quebec.</p>
+<h3 id="noc">The beluga that sounded human</h3>
+<p>At a US Navy facility in San Diego, a diver once surfaced to ask, "Who told me to get out?" The voice was a captive beluga called NOC. He had dropped his pitch several octaves below normal by inflating a pouch in his blowhole. The scientists called it vocal learning, and added that he was no match for a parrot.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, beluga whale</a>; <a href="https://polarresearch.net/index.php/polar/article/download/5509/13728?inline=1">Lydersen and Kovacs (2021)</a>; <a href="https://uk.whales.org/whales-dolphins/species-guide/beluga-whale/">Whale and Dolphin Conservation, beluga</a>; <a href="https://www.raincoast.org/2022/09/investigating-individual-distinctiveness-in-the-calls-of-wild-belugas/">Raincoast Conservation Foundation (2022)</a>; <a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/7874/1/garland2015jacousticsocam3054.pdf">Garland and others (2015)</a>; <a href="https://mspace.lib.umanitoba.ca/handle/1993/4189">Chmelnitsky (2010)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/vocal-repertoire-cook-inlet-beluga-whales-documented-first-time">NOAA Fisheries, Cook Inlet calls (2023)</a>; <a href="https://polarresearch.net/index.php/polar/article/view/5521/13734">Vergara and others (2021)</a>; <a href="https://utmsi.utexas.edu/science-and-the-sea/print-article/seeking-answers-to-whale-speech/">University of Texas Marine Science Institute</a>; <a href="https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals">NOAA Fisheries, Sounds in the Ocean</a>; <a href="https://polarbearsinternational.org/news-media/articles/belugas-whales-churchill-river-summer">Polar Bears International, Churchill beluga boat</a>; <a href="https://polarbearsinternational.org/news-media/articles/beluga-whale-season-churchill-preparation">Polar Bears International, beluga season</a>; <a href="https://www.smithsonianmag.com/science-nature/story-one-whale-who-tried-bridge-linguistic-divide-between-animals-humans-180951437/">Smithsonian magazine</a>.</p></details>
+
+<h2 id="echolocation">How does a beluga's echolocation work?</h2>
+<p>It sends out fast trains of clicks and listens for what bounces back. The melon in its forehead gathers the clicks into a beam only about 6.5 degrees wide, measured in one trained whale. A tight beam should help a whale find its way under ice.</p>
+<p>In tests belugas picked out targets in noise and clutter better than bottlenose dolphins did. They also tried something the dolphins did not, bouncing sound off the water's surface to find the target. Seven wild belugas tested in Bristol Bay, Alaska, all heard well up to at least 128 kilohertz, far above anything a person can hear.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://repository.library.noaa.gov/view/noaa/15979/noaa_15979_DS1.pdf">NOAA recovery plan, Cook Inlet (2016)</a>; <a href="https://waves-vagues.dfo-mpo.gc.ca/Library/119072.pdf">Smith, St. Aubin and Geraci (1990)</a>; <a href="https://www2.whoi.edu/site/amooney/wp-content/uploads/sites/31/2018/01/Castellote_Mooney_etal_2014_JEB_185105.pdf">Castellote and others (2014)</a>.</p></details>
+
+<h2 id="teeth">Do belugas have teeth?</h2>
+<p>Yes, 32 to 40 of them, simple pegs split evenly between the jaws. They grip and do not chew. A beluga swallows its prey whole, and by old age the teeth are worn or broken.</p>
+<p>Teeth also give its age, because they add layers like a tree. For decades biologists argued whether a beluga lays down one layer a year or two, a question that halves or doubles every age in the books. One a year is now the accepted answer.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, beluga whale</a>; <a href="https://adfg.alaska.gov/static/education/wns/beluga_whale.pdf">Alaska Department of Fish and Game, beluga whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/15979/noaa_15979_DS1.pdf">NOAA recovery plan, Cook Inlet (2016)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-2020.html">COSEWIC status report (2020)</a>; <a href="https://journal.iwc.int/index.php/jcrm/article/download/550/275/4238">Brodie and others (2013)</a>.</p></details>
+
+<h2 id="see">Where and when can you see belugas?</h2>
+<p>Go to a river mouth in summer. Belugas return to the same estuaries each year, close enough to land that several of the best places need no boat.</p>
+{{ monthRows(d.watching, ["Place", "Months", "What to know"]) }}
+<p class="oc-caption">Shaded months are the season each source gives. The darkest are its best months.</p>
+<p>Around Anchorage, go with the tide. Belugas are often off Bird Point from a couple of hours before high water. Stay off the mudflats, which are dangerous.</p>
+<h3 id="distance">How close can you get?</h3>
+<ul class="orca-points">
+  <li><strong>Cook Inlet, Alaska.</strong> 100 yards (91 m) at least, for 30 minutes at most. No swimming with them.</li>
+  <li><strong>St. Lawrence and Saguenay, Quebec.</strong> 400 m (1,300 ft). If one surfaces closer, boats and kayaks keep moving until they are clear.</li>
+  <li><strong>Churchill, Manitoba.</strong> 50 m (165 ft) in the narrow parts of the river, 100 m (330 ft) elsewhere. The whales often swim up to boats by themselves.</li>
+  <li><strong>Anywhere in Canada.</strong> 200 m (655 ft) from whales that are resting or have a calf. Fines run as high as $100,000.</li>
+</ul>
+<p>Hurt or dead belugas: in Alaska call (877) 925-7773, day or night. In Quebec call 1-877-722-5346.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.adfg.alaska.gov/index.cfm?adfg=viewinglocations.belugapoint">Alaska Department of Fish and Game, Beluga Point</a>; <a href="https://www.fisheries.noaa.gov/s3//2024-09/2024BelugasCountStationInformationandDirections.pdf">NOAA, Belugas Count! viewing stations (2024)</a>; <a href="https://www.uaf.edu/news/belugas-absent-from-kenai-river-during-peak-fishing-season.php">University of Alaska Fairbanks</a>; <a href="https://parks.canada.ca/amnc-nmca/qc/saguenay/securite-safety/faune">Parks Canada, Saguenay-St. Lawrence wildlife safety</a>; <a href="https://parcmarin.qc.ca/visiter-visit/en/quoi-faire-what-to-do/parc-national-du-fjord-du-saguenay-baie-sainte-marguerite-2/">Saguenay-St. Lawrence Marine Park, Baie Sainte-Marguerite</a>; <a href="https://parcmarin.qc.ca/?p=2733">Saguenay-St. Lawrence Marine Park, boating rules</a>; <a href="https://www.frontiersin.org/articles/10.3389/fmars.2022.837425/full">Ausen and others (2022)</a>; <a href="https://www.frontiersin.org/articles/10.3389/fmars.2022.891003/full">Westdal and others (2023)</a>; <a href="https://tidsskrift.dk/meddrgroenland_biosci/article/download/142546/186218/311008">Smith and others (1994)</a>; <a href="https://dfo-mpo.gc.ca/oceans/mpa-zpm/tarium-niryutait/index-eng.html">Fisheries and Oceans Canada, Tarium Niryutait</a>; <a href="https://pubs.aina.ucalgary.ca/arctic/Arctic66-3-247.pdf">Harwood and others (2013)</a>; <a href="https://polarresearch.net/index.php/polar/article/download/5509/13728?inline=1">Lydersen and Kovacs (2021)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, beluga whale</a>; <a href="https://www.fisheries.noaa.gov/alaska/marine-life-viewing-guidelines/alaska-marine-mammal-viewing-guidelines-and-regulations">NOAA Fisheries, Alaska viewing rules</a>; <a href="https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html">Fisheries and Oceans Canada, approach distances</a>; <a href="https://www.fisheries.noaa.gov/alaska/endangered-species-conservation/help-belugas">NOAA Fisheries, help belugas</a>; <a href="https://www.qc.dfo-mpo.gc.ca/en/dead-or-distress-marine-mammals">Fisheries and Oceans Canada, Quebec</a>.</p></details>
+
+<h2 id="britain">Are belugas ever seen in Britain or Ireland?</h2>
+<p>Now and then, as strays from the Arctic. The Natural History Museum counts about 10 between the 18th century and the 1930s. By 2015 the Sea Watch Foundation had 10 more since 1964, mostly in northern Scotland and northern England. Ireland has six records in all.</p>
+<ul class="orca-points">
+  <li><strong>July 2015, County Antrim.</strong> One within meters of the shore at Dunseverick, the first photographed in Irish waters. A month later two turned up off Northumberland.</li>
+  <li><strong>December 2015, south-west of Ireland.</strong> Three together, seen from a survey plane 230 miles (370 km) out.</li>
+  <li><strong>January 2024, Shetland.</strong> One off Hillswick.</li>
+  <li><strong>October 2026, Donegal Bay.</strong> One filmed by drone in the shallows at Fintra. Beluga researchers in Quebec who watched the film thought it was too thin.</li>
+</ul>
+<p>A beluga that looks well needs space, not help. Stay at least 330 feet (100 m) off, as the watching codes ask, and send the sighting to the <a href="https://www.seawatchfoundation.org.uk/report-a-sighting/">Sea Watch Foundation</a> or the <a href="https://iwdg.ie/report-a-sighting/">Irish Whale and Dolphin Group</a>. Chasing or disturbing one is against the law in England, Scotland, Wales and Northern Ireland alike.</p>
+<p>If a whale is stranded or in trouble:</p>
+<ul class="orca-points">
+  <li><strong>Alive, anywhere in the UK.</strong> British Divers Marine Life Rescue, <a class="tel" href="tel:+441825765546">01825 765546</a>.</li>
+  <li><strong>Dead, England or Wales.</strong> The strandings program, <a class="tel" href="tel:+448006520333">0800 652 0333</a>.</li>
+  <li><strong>Dead, Scotland.</strong> The Scottish strandings scheme, call or text <a class="tel" href="tel:+447979245893">07979 245893</a>.</li>
+  <li><strong>Dead, Northern Ireland.</strong> The Marine Wildlife Team, <a href="mailto:marine.wildlife@daera-ni.gov.uk">marine.wildlife@daera-ni.gov.uk</a>.</li>
+  <li><strong>Ireland.</strong> The Irish Whale and Dolphin Group, <a class="tel" href="tel:+3539728118">(097) 28118</a>.</li>
+</ul>
+<h3 id="thames">The Thames beluga, 2018</h3>
+<p>On 25 September 2018 an ornithologist spotted something white in the Thames near Gravesend, in Kent. It was a beluga, the most southerly ever recorded in the UK. It fed around the moored barges, showing itself for three or four seconds and then vanishing for 10 or 15 minutes. The newspapers called it Benny.</p>
+<p>What Gravesend did was mostly nothing, on purpose. Rescuers stood by and kept their boats away. The port told ships to stay out of the area. The town put off its November fireworks on the river, which were expected to draw 15,000 people, because disturbing a whale is against the law.</p>
+<p>The whale was still there, apparently healthy, on 12 December. The Natural History Museum says it returned to the sea in 2019, and that it never got as far as London. Where it went next is not known.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.nhm.ac.uk/discover/news/2022/august/concerns-grow-for-beluga-whale-swimming-frances-river-seine.html">Natural History Museum, London (2022)</a>; <a href="https://iwdg.ie/?p=23507">Irish Whale and Dolphin Group (2015)</a>; <a href="https://iwdg.ie/rare-sighting-of-a-beluga-in-donegal-bay-sat-17th-oct-2026/">Irish Whale and Dolphin Group (2026)</a>; <a href="https://orbi.uliege.be/bitstream/2268/227709/1/Haelters%20et%20al.%2c%202018.pdf">Haelters and others (2018)</a>; <a href="https://oceancare.org/en/?p=117300">OceanCare (2024)</a>; <a href="https://bdmlr.org.uk/">British Divers Marine Life Rescue</a>; <a href="https://iwdg.ie/report-a-stranding/">Irish Whale and Dolphin Group, report a stranding</a>; <a href="https://nhm.ac.uk/take-part/monitor-and-encourage-nature/uk-whale-and-dolphin-strandings.html">Natural History Museum, strandings</a>; <a href="https://strandings.org/smass/report/">Scottish strandings scheme</a>; <a href="https://www.daera-ni.gov.uk/articles/cetaceans-whales-dolphins-and-porpoises">Northern Ireland environment department</a>; <a href="https://www.daera-ni.gov.uk/sites/default/files/2026-08/Marine%20Disturbance%20Leaflet%20final.pdf">Northern Ireland environment department, disturbance guide (2026)</a>; <a href="https://www.legislation.gov.uk/ukpga/1981/69/section/9">Wildlife and Countryside Act 1981, section 9</a>; <a href="https://www.nature.scot/node/1936910">NatureScot</a>; <a href="https://phys.org/news/2018-09-arctic-beluga-whale-thames-estuary.pdf">AFP news report (26 September 2018)</a>; <a href="https://www.theguardian.com/environment/2018/oct/19/benny-the-beluga-whale-forces-firework-display-postponement">The Guardian (19 October 2018)</a>; <a href="https://www.theguardian.com/uk-news/2018/nov/23/savour-the-whale-struggling-gravesend-enjoys-a-beluga-boom">The Guardian (23 November 2018)</a>; <a href="https://news.yahoo.com/benny-beluga-facing-christmas-thames-far-home-123315770.html">Reuters news report (13 December 2018)</a>.</p></details>
+
+<h2 id="story">The narwhal that joined the belugas</h2>
+<div class="orca-story">
+  <p>At half past six on the evening of 29 July 2016, two researchers met 60 to 80 belugas off Trois-Pistoles, Quebec, and saw a darker animal among the white ones. It had a spiral tusk about 16 inches (40 cm) long. It was a young narwhal, far south of the Arctic water where narwhals live.</p>
+  <p>They watched for over an hour. The narwhal stayed with the group and did what the belugas did, down to blowing bubbles. The adults took no notice. One young gray beluga came over for a look.</p>
+  <p>It might have been a one-day wonder. But in August 2017 a photograph from a whale-watching boat matched the same animal, back among the belugas at the mouth of the Saguenay. In July 2018 a drone was filming a group when the narwhal surfaced in the picture, in the thick of about ten young males who were busy socializing.</p>
+  <p>It was seen every summer after that, and in August 2022 it was there for a seventh year. Why it came south is not known. The team that found it has wondered whether it might one day father a calf there, half narwhal and half beluga.</p>
+</div>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://baleinesendirect.org/en/narwhal-on-the-run/">Whales Online (2016)</a>; <a href="https://baleinesendirect.org/en/narwhal-still-amongst-st-lawrence-belugas">Whales Online (2017)</a>; <a href="https://baleinesendirect.org/en/with-the-belugas-and-a-narwhal/">Whales Online (2018)</a>; <a href="https://baleinesendirect.org/en/?p=58885">Whales Online (2022)</a>.</p></details>
+
+<h2 id="eats">What do belugas eat?</h2>
+<p>Mostly fish, and which fish depends on where they are.</p>
+<ul class="orca-points">
+  <li><strong>Canadian Arctic and Svalbard.</strong> Arctic cod, also called polar cod, above all.</li>
+  <li><strong>Hudson Bay.</strong> More capelin.</li>
+  <li><strong>St. Lawrence.</strong> Capelin, herring, smelt and sand lance.</li>
+  <li><strong>Bristol Bay, Alaska.</strong> Smelt and salmon as they run up the rivers.</li>
+</ul>
+<p>A beluga sucks its meal in. Its pull, measured in trained animals, was 4.5 times as strong as a Pacific white-sided dolphin's, about on a par with a walrus. In captivity a beluga eats about 22 to 33 pounds (10 to 15 kg) of food a day.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-2020.html">COSEWIC status report (2020)</a>; <a href="https://nammco.no/beluga/">North Atlantic Marine Mammal Commission, beluga</a>; <a href="https://baleinesendirect.org/en/discover/the-species-of-the-st-lawrence/the-13-species/beluga/">Whales Online, beluga</a>; <a href="https://waves-vagues.dfo-mpo.gc.ca/Library/119072.pdf">Smith, St. Aubin and Geraci (1990)</a>; <a href="https://sicb.org/?p=28609">Kane and Marshall, conference abstract</a>; <a href="https://waves-vagues.dfo-mpo.gc.ca/Library/40724773.pdf">Breton and Smith, Fisheries and Oceans Canada</a>.</p></details>
+
+<h2 id="speed">How fast and how deep can a beluga swim?</h2>
+<p>It is a slow, steady swimmer that usually does 1 to 6 miles per hour (1 to 10 km/h). It can hold more than 12 miles per hour (20 km/h) for half an hour, and it can swim backward. Depth is where it surprises people.</p>
+{{ depth(d.dive) }}
+<p>The deepest dive took 22.5 minutes. The longest took 32.5 minutes and went only a third as deep. Both were by males tagged in the Beaufort Sea.</p>
+<h3 id="ice">Life under the ice</h3>
+<p>Belugas travel through sea more than 90% covered by ice, surfacing in the cracks. If the cracks close, they are trapped at a shrinking hole, where hunger, suffocation or a polar bear can kill them. Close to 3,000 died that way in nine freeze-ups in one Greenland bay between 1970 and 1990.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://repository.library.noaa.gov/view/noaa/15979/noaa_15979_DS1.pdf">NOAA recovery plan, Cook Inlet (2016)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-2020.html">COSEWIC status report (2020)</a>; <a href="https://www.frontiersin.org/articles/10.3389/fmars.2021.715412">Storrie and others (2022)</a>; <a href="https://www.washington.edu/news/2016/02/12/rare-beluga-data-show-whales-dive-to-maximize-meals">University of Washington (2016)</a>; <a href="https://adfg.alaska.gov/static/education/wns/beluga_whale.pdf">Alaska Department of Fish and Game, beluga whale</a>; <a href="https://waves-vagues.dfo-mpo.gc.ca/Library/40724773.pdf">Breton and Smith, Fisheries and Oceans Canada</a>; <a href="https://nammco.no/beluga/">North Atlantic Marine Mammal Commission, beluga</a>.</p></details>
+
+<h2 id="range">Where do belugas live, and how many are there?</h2>
+<p>All around the Arctic, and just south of it: Alaska, Canada, Greenland, Svalbard and Russia. There are at least 200,000. They live in 21 separate populations, some huge and some down to a few hundred.</p>
+{{ bars(d.stocks) }}
+<p class="oc-caption">The newest estimate for each of 12 populations, with its year. Russian waters are not shown.</p>
+<p>Some populations travel over 1,500 miles (2,500 km) between the Bering and Beaufort seas. Others, such as Cook Inlet's, stay put all year. Strays go farther: a beluga seen in Puget Sound, near Seattle, in October 2021 had probably come around Alaska from the Beaufort Sea. In 1993 four swam far up the Yukon River to Fort Yukon.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://nammco.no/beluga/">North Atlantic Marine Mammal Commission, beluga</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/mfr813-41.pdf">Hobbs and others (2019)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-2020.html">COSEWIC status report (2020)</a>; <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41290343.pdf">Marcoux and others (2025)</a>; <a href="https://library.oarcloud.noaa.gov/noaa_documents.lib/NMFS/AFSC/TM_AFSC/TM_NMFS_AFSC_510.pdf">Conn and others, NOAA (2026)</a>; <a href="https://www.fisheries.noaa.gov/s3/2026-04/beluga_whale_easternchukchisea_apr2026.pdf">NOAA stock assessment, Eastern Chukchi Sea (2026)</a>; <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41302898.pdf">Sauvé and others (2025)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/action-plans/beluga-2025-final.html">Fisheries and Oceans Canada, St. Lawrence action plan (2025)</a>; <a href="https://www.fisheries.noaa.gov/s3/2026-04/beluga-whale-delphinapterus-leucas-bristol-bay-stock.pdf">NOAA stock assessment, Bristol Bay (2026)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/beluga-whale-2024.html">Fisheries and Oceans Canada, Cumberland Sound recovery strategy (2024)</a>; <a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/19740/1/Vacqui_Garcia_2020_ESR_First_CC.pdf">Vacquié-Garcia and others (2020)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/new-abundance-estimate-endangered-cook-inlet-beluga-whales">NOAA Fisheries, Cook Inlet estimate (2023)</a>; <a href="https://www.nps.gov/articles/aps-17-1-9.htm">Hauser and others (2018)</a>; <a href="https://www.mmc.gov/priority-topics/species-of-concern/cook-inlet-beluga-whale/">US Marine Mammal Commission, Cook Inlet</a>; <a href="https://www.fisheries.noaa.gov/feature-story/genetic-analysis-shows-beluga-whale-puget-sound-likely-arrived-arctic-waters">NOAA Fisheries, Puget Sound beluga (2021)</a>; <a href="https://adfg.alaska.gov/static/education/wns/beluga_whale.pdf">Alaska Department of Fish and Game, beluga whale</a>.</p></details>
+
+<h2 id="endangered">Are beluga whales endangered?</h2>
+<p>As a species, no. The IUCN lists the beluga as Least Concern. Some populations are in real trouble.</p>
+<ul class="orca-points">
+  <li><strong>Cook Inlet, Alaska.</strong> Endangered under US law since 2008. It fell from about 1,300 whales in 1979 to 279 in 2018. The latest estimate, from 2022, is 331, and the numbers are not clearly rising or falling. The IUCN rates this group Critically Endangered.</li>
+  <li><strong>St. Lawrence Estuary, Quebec.</strong> Endangered under Canadian law. There were 12,400 to 17,400 in 1865 and about 1,850 in 2022. An older figure of about 900 came from a method that missed more of the whales under water, so the population has not doubled.</li>
+  <li><strong>Ungava Bay and Cumberland Sound.</strong> Canada's scientists rated both Endangered in 2020.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, beluga whale</a>; <a href="https://www.fisheries.noaa.gov/feature-story/new-abundance-estimate-endangered-cook-inlet-beluga-whales">NOAA Fisheries, Cook Inlet estimate (2023)</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/mfr813-41.pdf">Hobbs and others (2019)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/action-plans/beluga-2025-final.html">Fisheries and Oceans Canada, St. Lawrence action plan (2025)</a>; <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41194093.pdf">Fisheries and Oceans Canada, St. Lawrence numbers (2023)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-2020.html">COSEWIC status report (2020)</a>.</p></details>
+
+<h2 id="life">How long do belugas live?</h2>
+<p>Up to 90 years, says NOAA. The oldest on record had 80 layers in its teeth, and worn teeth lose layers, so 80 is a minimum. Most studies find their oldest whales at 45 to 60.</p>
+{{ figureRow(d.calves) }}
+<p>Females may live on for years after their last calf. Very few mammals have a menopause, and a 2018 study added belugas and narwhals to the list. It is not a fixed rule: one 70-year-old in Alaska was about to give birth.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, beluga whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/15979/noaa_15979_DS1.pdf">NOAA recovery plan, Cook Inlet (2016)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-2020.html">COSEWIC status report (2020)</a>; <a href="https://eprints.whiterose.ac.uk/133466/8/s41598_018_31047_8.pdf">Ellis and others (2018)</a>.</p></details>
+
+<h2 id="threats">What threatens belugas, and what helps?</h2>
+<p>In nature, killer whales and polar bears hunt them. A bear was once seen to pounce from a floe and kill two young ones. People cause the rest.</p>
+{{ threats(d.threats) }}
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-2020.html">COSEWIC status report (2020)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-st-lawrence-estuary-2014.html">COSEWIC, St. Lawrence Estuary report (2014)</a>; <a href="https://repository.library.noaa.gov/view/noaa/15979/noaa_15979_DS1.pdf">NOAA recovery plan, Cook Inlet (2016)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/vocal-repertoire-cook-inlet-beluga-whales-documented-first-time">NOAA Fisheries, Cook Inlet calls (2023)</a>; <a href="https://parcmarin.qc.ca/?p=2733">Saguenay-St. Lawrence Marine Park, boating rules</a>; <a href="https://parcmarin.qc.ca/?p=3491">Saguenay-St. Lawrence Marine Park, research at Baie Sainte-Marguerite</a>; <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41194093.pdf">Fisheries and Oceans Canada, St. Lawrence numbers (2023)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/action-plans/beluga-2025-final.html">Fisheries and Oceans Canada, St. Lawrence action plan (2025)</a>; <a href="https://www.cms.int/cami/sites/default/files/document/cms_scc-sc5_inf.5_wdc-report-on-live-captures_e.pdf">Whale and Dolphin Conservation (2021)</a>.</p></details>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} is a guide to the whales, dolphins, seals and other mammals of the sea: how they live, how they think and how they are protected.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, beluga whale</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/beluga-whale-2024.html">Fisheries and Oceans Canada, Cumberland Sound recovery strategy (2024)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-st-lawrence-estuary-2014.html">COSEWIC, St. Lawrence Estuary report (2014)</a>; <a href="https://nammco.no/beluga/">North Atlantic Marine Mammal Commission, beluga</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-2020.html">COSEWIC status report (2020)</a>; <a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
+{#- all-sources:start (every link in a section's Sources line is here; keep the count in the summary right) -#}
+<details class="src-fold src-all"><summary>Show all 92 sources</summary>
+<p class="sources-group">Agencies and official reports</p>
+<ul class="sources">
+  <li><a href="https://nammco.no/beluga/">NAMMCO (North Atlantic Marine Mammal Commission), updated 2024. Beluga, species page</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/beluga-whale-2024.html">Fisheries and Oceans Canada, 2024. Recovery Strategy for the Beluga Whale (Delphinapterus leucas), Cumberland Sound population, in Canada [Proposed]. Government of Canada</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-st-lawrence-estuary-2014.html">COSEWIC, 2014. COSEWIC assessment and status report on the Beluga Whale Delphinapterus leucas, St. Lawrence Estuary population, in Canada. Government of Canada</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/s3//dam-migration/the-endangered-beluga-whales-of-cook-inlet-alaska-508.pdf">Shelden, K., 2011. The Endangered Beluga Whales of Cook Inlet, Alaska. NOAA AFSC Quarterly Report, January-March 2011</a></li>
+  <li><a href="https://adfg.alaska.gov/static/education/wns/beluga_whale.pdf">Citta, J. and Lowry, L., revised 2008. Beluga Whale. Wildlife Notebook Series, Alaska Department of Fish and Game</a></li>
+  <li><a href="{{ sp.noaa }}">NOAA Fisheries: beluga whale (Delphinapterus leucas) species page</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/15979/noaa_15979_DS1.pdf">National Marine Fisheries Service, 2016. Recovery Plan for the Cook Inlet Beluga Whale (Delphinapterus leucas). NOAA</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale-2020.html">COSEWIC, 2020. COSEWIC assessment and status report on the Beluga Whale Delphinapterus leucas (Arctic and Hudson Bay populations) in Canada. Government of Canada</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/beluga-whale/chapter-5.html">COSEWIC (2004). Assessment and update status report on the beluga whale Delphinapterus leucas in Canada, chapter 5. Government of Canada</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/s3//dam-migration/vos-cib-age-growth2003-akr.pdf">Vos, D.J., 2003. Cook Inlet beluga age and growth. Master's thesis, Alaska Pacific University</a></li>
+  <li><a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/111449.pdf">Vladykov, V.D., 1944. Studies of aquatic mammals III: hunting, biology and economic value of the white whale or beluga of the St. Lawrence River and Gulf. Department of Fisheries, Quebec. Read in the 1981 English translation, Canadian Translation of Fisheries and Aquatic Sciences 4739</a></li>
+  <li><a href="https://waves-vagues.dfo-mpo.gc.ca/Library/119072.pdf">Smith, T.G., St. Aubin, D.J. and Geraci, J.R. (editors), 1990. Advances in research on the beluga whale, Delphinapterus leucas. Canadian Bulletin of Fisheries and Aquatic Sciences 224</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/resource/document/endangered-beluga-whales-cook-inlet-alaska">NOAA Fisheries, Alaska. The Endangered Beluga Whales of Cook Inlet, Alaska</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/vocal-repertoire-cook-inlet-beluga-whales-documented-first-time">NOAA Fisheries, feature story on the Cook Inlet beluga vocal repertoire (2023)</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals">NOAA Fisheries, Sounds in the Ocean: Mammals</a></li>
+  <li><a href="https://waves-vagues.dfo-mpo.gc.ca/Library/40724773.pdf">Breton, M. and Smith, T.G., about 1990. The Beluga. Underwater World series, Fisheries and Oceans Canada</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/mfr813-41.pdf">Hobbs, R.C. and others, 2019. Global Review of the Conservation Status of Monodontid Stocks. Marine Fisheries Review 81(3-4):1-53</a></li>
+  <li><a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41290343.pdf">Marcoux, M., Mayette, A., Ferguson, M., Hornby, C.A. and Loseto, L.L., 2025. Beluga whale abundance estimate from aerial surveys of the eastern Beaufort Sea population in 2019. CSAS Research Document 2025/006</a></li>
+  <li><a href="https://library.oarcloud.noaa.gov/noaa_documents.lib/NMFS/AFSC/TM_AFSC/TM_NMFS_AFSC_510.pdf">Conn, P.B., Shelden, K.E.W., Brower, A.A., Christman, C.L. and Goetz, K.T., 2026. Abundance and Distribution of Eastern Bering Sea Belugas from 2024 Aerial Line-Transect Surveys. NOAA Technical Memorandum NMFS-AFSC-510</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/s3/2026-04/beluga_whale_easternchukchisea_apr2026.pdf">Young, N.C. and others, 2026. Beluga whale: Eastern Chukchi Sea stock assessment. NOAA-TM-AFSC-503</a></li>
+  <li><a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41302898.pdf">Sauvé, C., Mosnier, A. and Gosselin, J.-F., 2025. Abundance estimates for beluga in James Bay and the Belcher Islands-eastern Hudson Bay area in summer 2024. CSAS Research Document 2025/053</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/action-plans/beluga-2025-final.html">Fisheries and Oceans Canada, 2025. Action Plan for the Beluga Whale (Delphinapterus leucas), St. Lawrence Estuary population, in Canada [Final]. Government of Canada</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/s3/2026-04/beluga-whale-delphinapterus-leucas-bristol-bay-stock.pdf">Young, N.C. and others, 2026. Beluga whale: Bristol Bay stock assessment. NOAA-TM-AFSC-503</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/new-abundance-estimate-endangered-cook-inlet-beluga-whales">NOAA Fisheries, 15 June 2023. New Abundance Estimate for Endangered Cook Inlet Beluga Whales. Feature story</a></li>
+  <li><a href="https://www.mmc.gov/priority-topics/species-of-concern/cook-inlet-beluga-whale/">Marine Mammal Commission. Cook Inlet Beluga Whale. US government</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/genetic-analysis-shows-beluga-whale-puget-sound-likely-arrived-arctic-waters">NOAA Fisheries, 25 October 2021. Genetic analysis shows beluga whale in Puget Sound likely arrived from Arctic waters. Feature story</a></li>
+  <li><a href="{{ sp.iucnSrc[1] }}">IUCN Species Survival Commission, Cetacean Specialist Group: Red List status of cetaceans</a></li>
+  <li><a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41194093.pdf">Fisheries and Oceans Canada, 2023. Abundance and population trajectory of St. Lawrence Estuary beluga. CSAS Science Advisory Report 2023/024</a></li>
+</ul>
+<p class="sources-group">Where and when to see belugas</p>
+<ul class="sources">
+  <li><a href="https://polarresearch.net/index.php/polar/article/download/5509/13728?inline=1">Lydersen C, Kovacs KM (2021), A review of the ecology and status of white whales in Svalbard, Polar Research 40, 5509</a></li>
+  <li><a href="https://polarbearsinternational.org/news-media/articles/belugas-whales-churchill-river-summer">Polar Bears International: the Churchill Beluga Boat</a></li>
+  <li><a href="https://polarbearsinternational.org/news-media/articles/beluga-whale-season-churchill-preparation">Polar Bears International, Prepping for Beluga Season</a></li>
+  <li><a href="https://www.adfg.alaska.gov/index.cfm?adfg=viewinglocations.belugapoint">Alaska Department of Fish and Game, Beluga Point viewing location</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/s3//2024-09/2024BelugasCountStationInformationandDirections.pdf">NOAA Fisheries and partners, Belugas Count! 2024 station information and directions</a></li>
+  <li><a href="https://www.uaf.edu/news/belugas-absent-from-kenai-river-during-peak-fishing-season.php">University of Alaska Fairbanks, Belugas absent from Kenai River during peak fishing season</a></li>
+  <li><a href="https://parks.canada.ca/amnc-nmca/qc/saguenay/securite-safety/faune">Parks Canada, Saguenay-St. Lawrence Marine Park, wildlife safety page</a></li>
+  <li><a href="https://parcmarin.qc.ca/visiter-visit/en/quoi-faire-what-to-do/parc-national-du-fjord-du-saguenay-baie-sainte-marguerite-2/">Saguenay-St. Lawrence Marine Park, Baie Sainte-Marguerite visitor page</a></li>
+  <li><a href="https://parcmarin.qc.ca/?p=2733">Saguenay-St. Lawrence Marine Park, navigation rules page</a></li>
+  <li><a href="https://www.frontiersin.org/articles/10.3389/fmars.2022.837425/full">Ausen EL, Marcoux M, Chan WS, Barber DG (2022), Beluga response to personal watercraft and motorized whale watching vessels in the Churchill River estuary, Frontiers in Marine Science 9:837425</a></li>
+  <li><a href="https://www.frontiersin.org/articles/10.3389/fmars.2022.891003/full">Westdal and others (2023), Churchill belugas and whale-watching vessels, Frontiers in Marine Science, 891003</a></li>
+  <li><a href="https://tidsskrift.dk/meddrgroenland_biosci/article/download/142546/186218/311008">Smith TG, Hammill MO, Martin AR (1994), Herd composition and behaviour of white whales in two Canadian arctic estuaries, Meddelelser om Gronland, Bioscience 39:175-184</a></li>
+  <li><a href="https://dfo-mpo.gc.ca/oceans/mpa-zpm/tarium-niryutait/index-eng.html">Fisheries and Oceans Canada, Tarium Niryutait Marine Protected Area</a></li>
+  <li><a href="https://pubs.aina.ucalgary.ca/arctic/Arctic66-3-247.pdf">Harwood and others (2013), offshore beluga aerial surveys, Arctic 66(3):247</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/alaska/marine-life-viewing-guidelines/alaska-marine-mammal-viewing-guidelines-and-regulations">NOAA Fisheries, Alaska Marine Mammal Viewing Guidelines and Regulations</a></li>
+  <li><a href="https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html">Fisheries and Oceans Canada, watching marine wildlife: approach distances</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/alaska/endangered-species-conservation/help-belugas">NOAA Fisheries, Help Belugas (Cook Inlet)</a></li>
+  <li><a href="https://www.qc.dfo-mpo.gc.ca/en/dead-or-distress-marine-mammals">Fisheries and Oceans Canada, Quebec Region, dead or distressed marine mammals</a></li>
+  <li><a href="https://parcmarin.qc.ca/?p=3491">Saguenay-St. Lawrence Marine Park, research at Baie Sainte-Marguerite</a></li>
+</ul>
+<p class="sources-group">Britain and Ireland</p>
+<ul class="sources">
+  <li><a href="https://iwdg.ie/cms_files/wp-content/uploads/2019/04/Beluga-whale-profile.pdf">Irish Whale and Dolphin Group (IWDG), 2015. Beluga Whale, species profile</a></li>
+  <li><a href="https://www.nhm.ac.uk/discover/news/2022/august/concerns-grow-for-beluga-whale-swimming-frances-river-seine.html">Natural History Museum, London (Ashworth J), 5 August 2022, updated 10 August 2022</a></li>
+  <li><a href="https://iwdg.ie/?p=23507">Irish Whale and Dolphin Group (IWDG), First images and 3rd only sighting record of a beluga whale in Irish waters, 31 July 2015</a></li>
+  <li><a href="https://iwdg.ie/rare-sighting-of-a-beluga-in-donegal-bay-sat-17th-oct-2026/">IWDG, Rare sighting of a Beluga in Donegal Bay, updated 23 October 2026</a></li>
+  <li><a href="https://orbi.uliege.be/bitstream/2268/227709/1/Haelters%20et%20al.%2c%202018.pdf">Haelters J and others (2018), New Extralimital Record of a Narwhal in Europe, Aquatic Mammals 44(1)</a></li>
+  <li><a href="https://oceancare.org/en/?p=117300">OceanCare, Out of Habitat Beluga Spotted in Shetland, January 2024</a></li>
+  <li><a href="https://bdmlr.org.uk/">British Divers Marine Life Rescue, home page</a></li>
+  <li><a href="https://iwdg.ie/report-a-stranding/">IWDG, Report a stranding</a></li>
+  <li><a href="https://nhm.ac.uk/take-part/monitor-and-encourage-nature/uk-whale-and-dolphin-strandings.html">Natural History Museum, London. UK whale and dolphin strandings</a></li>
+  <li><a href="https://strandings.org/smass/report/">Scottish Marine Animal Stranding Scheme. Report a stranding</a></li>
+  <li><a href="https://www.daera-ni.gov.uk/articles/cetaceans-whales-dolphins-and-porpoises">Northern Ireland Department of Agriculture, Environment and Rural Affairs. Cetaceans (whales, dolphins and porpoises)</a></li>
+  <li><a href="https://www.daera-ni.gov.uk/sites/default/files/2026-08/Marine%20Disturbance%20Leaflet%20final.pdf">Northern Ireland Department of Agriculture, Environment and Rural Affairs (2026). Avoiding marine wildlife disturbance: a guide to animal behaviour and best practice</a></li>
+  <li><a href="https://www.legislation.gov.uk/ukpga/1981/69/section/9">Wildlife and Countryside Act 1981, section 9. legislation.gov.uk</a></li>
+  <li><a href="https://www.nature.scot/node/1936910">NatureScot. Protected species: dolphins, whales and porpoises</a></li>
+  <li><a href="https://phys.org/news/2018-09-arctic-beluga-whale-thames-estuary.pdf">AFP, 26 September 2018, on phys.org</a></li>
+  <li><a href="https://www.theguardian.com/environment/2018/oct/19/benny-the-beluga-whale-forces-firework-display-postponement">The Guardian, 19 October 2018</a></li>
+  <li><a href="https://www.theguardian.com/uk-news/2018/nov/23/savour-the-whale-struggling-gravesend-enjoys-a-beluga-boom">The Guardian, 23 November 2018</a></li>
+  <li><a href="https://news.yahoo.com/benny-beluga-facing-christmas-thames-far-home-123315770.html">Reuters (Faulconbridge G), 13 December 2018, on Yahoo News</a></li>
+</ul>
+<p class="sources-group">Research papers</p>
+<ul class="sources">
+  <li><a href="https://repository.library.noaa.gov/view/noaa/54371/noaa_54371_DS1.pdf">Pitman, R.L., Durban, J.W., Joyce, T., Fearnbach, H., Panigada, S. and Lauriano, G., 2020. Skin in the game: Epidermal molt as a driver of long-distance migration in whales. Marine Mammal Science 36, doi 10.1111/mms.12661</a></li>
+  <li><a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/7874/1/garland2015jacousticsocam3054.pdf">Garland EC, Castellote M, Berchok CL (2015), Beluga whale vocalizations and call classification from the eastern Beaufort Sea population, J. Acoust. Soc. Am. 137(6):3054-3067</a></li>
+  <li><a href="https://mspace.lib.umanitoba.ca/handle/1993/4189">Chmelnitsky EG (2010), Beluga whale vocalizations and their relation to behaviour in the Churchill River, thesis, University of Manitoba</a></li>
+  <li><a href="https://polarresearch.net/index.php/polar/article/view/5521/13734">Vergara V, Wood J, Lesage V, Ames A, Mikus MA, Michaud R (2021), Can you hear me?, Polar Research 40, 5521 (CC BY-NC 4.0)</a></li>
+  <li><a href="https://www2.whoi.edu/site/amooney/wp-content/uploads/sites/31/2018/01/Castellote_Mooney_etal_2014_JEB_185105.pdf">Castellote, M., Mooney, T.A., Quakenbush, L., Hobbs, R., Goertz, C. and Gaglione, E., 2014. Baseline hearing abilities and variability in wild beluga whales. Journal of Experimental Biology 217:1682-1691</a></li>
+  <li><a href="https://journal.iwc.int/index.php/jcrm/article/download/550/275/4238">Brodie, P., Ramirez, K. and Haulena, M., 2013. Growth and maturity of belugas in Cumberland Sound, Canada, and in captivity: evidence for two growth layer groups per year in teeth. Journal of Cetacean Research and Management 13(1):1-18</a></li>
+  <li><a href="https://sicb.org/?p=28609">Kane, E.A. and Marshall, C.D. Comparative feeding performance in odontocetes. Meeting abstract P1.102, Society for Integrative and Comparative Biology</a></li>
+  <li><a href="https://www.frontiersin.org/articles/10.3389/fmars.2021.715412">Storrie, L. and others, 2022. Year-round dive characteristics of male beluga whales from the eastern Beaufort Sea population. Frontiers in Marine Science 8:715412</a></li>
+  <li><a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/19740/1/Vacqui_Garcia_2020_ESR_First_CC.pdf">Vacquié-Garcia, J. and others, 2020. Abundance estimate for Svalbard's white whales. Endangered Species Research 41:253-263</a></li>
+  <li><a href="https://www.nps.gov/articles/aps-17-1-9.htm">Hauser, D.D.W. and others, 2018. Seasonal Sea Ice and Arctic Migrations of the Beluga Whale. Alaska Park Science 17(1), US National Park Service</a></li>
+  <li><a href="https://eprints.whiterose.ac.uk/133466/8/s41598_018_31047_8.pdf">Ellis, S., Franks, D.W., Nattrass, S. and others, 2018. Analyses of ovarian activity reveal repeated evolution of post-reproductive lifespans in toothed whales. Scientific Reports 8:12833</a></li>
+</ul>
+<p class="sources-group">Universities, museums, charities and news</p>
+<ul class="sources">
+  <li><a href="https://baleinesendirect.org/en/?p=58101">Remili, A. (site dates show 2021 and 2022). Why baby belugas are born brownish-grey. GREMM, Baleines en direct (Whales Online)</a></li>
+  <li><a href="https://baleinesendirect.org/en/discover/the-species-of-the-st-lawrence/the-13-species/beluga/">GREMM, Baleines en direct (Whales Online), no date. Beluga, species page</a></li>
+  <li><a href="https://baleinesendirect.org/en/?p=56180">Guillet-Beaulieu, E., 2021. Do albino whales exist? GREMM, Baleines en direct (Whales Online)</a></li>
+  <li><a href="https://web.uri.edu/cels/?p=19453">University of Rhode Island, 28 July 2024. News story on J. Richard's study of beluga melon shapes</a></li>
+  <li><a href="https://communities.springernature.com/posts/the-crown-not-the-root-on-teeth-and-dentition-in-narluga-the-hybrid-son-of-a-narwhal-mum-and-a-beluga-dad">Lorenzen, E. (University of Copenhagen), 12 July 2019. The crown, not the root! On teeth and dentition in Narluga. Post by an author of the 2019 Scientific Reports paper, on the publisher's research site</a></li>
+  <li><a href="https://baleinesendirect.org/en/belugas-whales-suited-for-winter/">GREMM, Baleines en direct (Whales Online), 2020. Belugas: whales suited for winter</a></li>
+  <li><a href="https://uk.whales.org/whales-dolphins/species-guide/beluga-whale/">Whale and Dolphin Conservation, beluga species guide</a></li>
+  <li><a href="https://www.raincoast.org/2022/09/investigating-individual-distinctiveness-in-the-calls-of-wild-belugas/">Raincoast Conservation Foundation, Investigating individual distinctiveness in the calls of wild belugas, September 2022</a></li>
+  <li><a href="https://utmsi.utexas.edu/science-and-the-sea/print-article/seeking-answers-to-whale-speech/">University of Texas Marine Science Institute, Seeking Answers to Whale Speech</a></li>
+  <li><a href="https://www.smithsonianmag.com/science-nature/story-one-whale-who-tried-bridge-linguistic-divide-between-animals-humans-180951437/">Smithsonian magazine, The Story of One Whale Who Tried to Bridge the Linguistic Divide</a></li>
+  <li><a href="https://baleinesendirect.org/en/narwhal-on-the-run/">GREMM (Baleines en direct), Narwhal on the Run, updated 10 August 2016</a></li>
+  <li><a href="https://baleinesendirect.org/en/narwhal-still-amongst-st-lawrence-belugas">GREMM, Narwhal Still Amongst St. Lawrence Belugas, 2017</a></li>
+  <li><a href="https://baleinesendirect.org/en/with-the-belugas-and-a-narwhal/">GREMM, With the Belugas... And a Narwhal!, 2018</a></li>
+  <li><a href="https://baleinesendirect.org/en/?p=58885">GREMM, observations of the week, August 2022</a></li>
+  <li><a href="https://www.washington.edu/news/2016/02/12/rare-beluga-data-show-whales-dive-to-maximize-meals">University of Washington News, 12 February 2016. Rare beluga data show whales dive to maximize meals</a></li>
+  <li><a href="https://www.cms.int/cami/sites/default/files/document/cms_scc-sc5_inf.5_wdc-report-on-live-captures_e.pdf">Whale and Dolphin Conservation (WDC), 2021. Recent and ongoing captures: an update from WDC, October 2017 to June 2021. UNEP/CMS/ScC-SC5/Inf.5</a></li>
+</ul>
+</details>
+{#- all-sources:end -#}
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+<script>
+/* Folding. On phones the contents list starts closed; on wider screens it stays open.
+   Before printing, every folded list opens. Without this script everything is open. */
+(function () {
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+  var set = function () {
+    folds.forEach(function (el) {
+      var n = el.getAttribute("data-fold-name");
+      if (narrow.matches) { el.open = false; if (n) el.setAttribute("name", n); }
+      else { el.removeAttribute("name"); el.open = true; }
+    });
+  };
+  set();
+  if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+    if (s && !narrow.matches) e.preventDefault();
+  });
+  var shut = [];
+  window.addEventListener("beforeprint", function () {
+    shut = [].slice.call(document.querySelectorAll(".species-main details:not([open])"));
+    shut.forEach(function (el) { el.removeAttribute("name"); el.open = true; });
+  });
+  window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; set(); });
+})();
+</script>

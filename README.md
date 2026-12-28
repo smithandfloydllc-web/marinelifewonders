@@ -212,7 +212,25 @@ The manatee and humpback pages (`src/_includes/species-manatee.njk`, `species-hu
 - In the `life` display a stage too narrow for its label on a phone is given the class `tight` by the macro and its label is hidden there, not cut short. The list under the track still says what the stage is.
 - The humpback page reuses the blue whale page's surface panels (`animalDisplays["blue-whale"].surface[2]`), so the blow height is the same on both.
 - The manatee has no Britain and Ireland section, because it is not recorded there. Say nothing where there is nothing to say.
-- The manatee page is 3,997 words on show and the humpback page 3,997.
+- The manatee page is 3,997 words on show and the humpback page 4,068.
+
+### Beluga and sperm whale pages
+
+The beluga and sperm whale pages (`src/_includes/species-beluga-whale.njk`, `species-sperm-whale.njk`) also reuse the size tool's outlines.
+
+| What | Where |
+| --- | --- |
+| Ranges from several sources on one scale (`ranges`), for the age a beluga turns white | `src/_includes/displays.njk`, styled by `.oc-range` |
+| The beluga's four color stages: one outline, filled a different color by the `.bl-` rules | the page and `src/css/style.css` |
+| The sperm whale's surface panels (`surface`, key `sperm`) | `src/_includes/whale-art.njk` |
+| The giant squid (`.sq-`), the head cutaway (`.spm-`), the dive to scale (`.sw-dive`) and ten seconds of clicking (`.sw-clicks`) | drawn in the sperm whale page itself |
+| The numbers and labels | `beluga-whale` and `sperm-whale` in `src/_data/animalDisplays.json` |
+
+- In a number box (`figureRow`), put a short figure in `value` and its unit in `unit`. The unit is set small on the same line. Never put a phrase such as "Up to 8 hours" in `value`: say "at most" in the label.
+- `surface` takes an optional view box. A page about one whale zooms in to 40 feet of sea and leaves out the "Whale" column.
+- In the sperm whale's dive drawing, 1 unit down is 30 m and 1.85 units across is one minute.
+- Britain and Ireland sections cover England, Scotland, Wales, Northern Ireland and Ireland: the law, who to call for a live animal, and who to call for a dead one.
+- The beluga page is 3,709 words on show and the sperm whale page 3,821.
 
 ## Commands
 
