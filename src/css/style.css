@@ -1235,3 +1235,96 @@ a.term:hover { color: var(--sea); }
 
 /* A sub-heading that follows a folded source list needs its own space above */
 .src-fold + h3 { margin-top: 2rem; }
+
+/* Whale size comparison (src/tools/whale-size-comparison.njk; drawings in src/_data/whaleShapes.js and
+   src/_includes/whale-shapes.njk). The drawings are kept once in the page and reused, so their colors are set
+   here without a parent class. */
+.ws-defs { position: absolute; }
+.ws-b { fill: #55626c; }
+.ws-p { fill: #dfe7ea; }
+.ws-shade { fill: #000; fill-opacity: .08; }
+.ws-e { fill: none; stroke: #12222f; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ws-l { fill: none; stroke: #12222f; stroke-width: .3; stroke-linecap: round; }
+.ws-eye { fill: none; stroke: #12222f; stroke-width: .8; stroke-linecap: round; }
+.ws-pleat { fill: none; stroke: #93a3ad; stroke-width: .26; stroke-linecap: round; }
+.ws-knob { fill: none; stroke: #5d6b76; stroke-width: 1; stroke-linecap: round; }
+.ws-callus { fill: #d9d3c4; }
+.ws-blotch { fill: none; stroke: #b9c2c7; stroke-width: 1; stroke-linecap: round; }
+.ws-band { fill: #fff; }
+.ws-wrinkle { fill: none; stroke: #4d5257; stroke-width: .3; stroke-linecap: round; }
+.ws-jaw { fill: #e9ecec; stroke: #12222f; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.ws-tusk { fill: #efe6cf; stroke: #12222f; stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ws-saddle { fill: #59636b; }
+.ws-scar { fill: none; stroke: #d9cdbf; stroke-width: .3; stroke-linecap: round; }
+.ws-gill { fill: none; stroke: #e3e9ec; stroke-width: .7; stroke-linecap: round; }
+.ws-fin-whale .ws-b { fill: #4b5964; }
+.ws-sei-whale .ws-b { fill: #55636e; }
+.ws-humpback-whale .ws-b { fill: #27313a; } .ws-humpback-whale .ws-p { fill: #eef2f3; }
+.ws-bowhead-whale .ws-b { fill: #20272d; } .ws-bowhead-whale .ws-p { fill: #f2f4f4; } .ws-bowhead-whale .ws-l { stroke: #7f8a92; }
+.ws-right-whale .ws-b { fill: #262c32; } .ws-right-whale .ws-l { stroke: #7f8a92; }
+.ws-gray-whale .ws-b { fill: #77828a; }
+.ws-minke-whale .ws-b { fill: #46535d; }
+.ws-sperm-whale .ws-b { fill: #666c71; }
+.ws-beluga-whale .ws-b { fill: #f7f9f9; }
+.ws-narwhal .ws-b { fill: #c3cbd0; } .ws-narwhal .ws-blotch { stroke: #4a5761; stroke-width: 1.1; }
+.ws-pilot-whale .ws-b { fill: #1c242b; } .ws-pilot-whale .ws-p { fill: #8d979e; } .ws-pilot-whale .ws-l { stroke: #7f8a92; }
+.ws-cuviers-beaked-whale .ws-b { fill: #8b7462; } .ws-cuviers-beaked-whale .ws-p { fill: #d8cdbf; }
+.ws-dwarf-sperm-whale .ws-b { fill: #5f6f7b; }
+.ws-manatee .ws-b { fill: #8b9497; }
+/* The blue whale, the orca and the person, when reused from the art includes. */
+.bw .bw-body { fill: #4d7389; } .bw .bw-belly { fill: #86a7b8; }
+.bw .bw-pleat { fill: none; stroke: #4d7389; stroke-width: .28; stroke-linecap: round; }
+.bw .bw-mottle { fill: none; stroke: #7396aa; stroke-width: .9; stroke-linecap: round; }
+.bw .bw-line { fill: none; stroke: #1f3d4f; stroke-width: .3; stroke-linecap: round; }
+.bw .bw-eye { fill: none; stroke: #12222f; stroke-width: .8; stroke-linecap: round; }
+.bw .bw-edge { fill: none; stroke: #1f3d4f; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.orca-fig .o-body { fill: #12222f; } .orca-fig .o-white { fill: #fff; } .orca-fig .o-saddle { fill: #a9b4bb; }
+.orca-fig .o-edge { fill: none; stroke: #12222f; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#ws-person .sc-person { fill: var(--sea); }
+/* The tool itself: rows of drawings to one scale, the pickers, and the comparison of two. */
+.ws-tool { margin: 1.4rem 0 2.2rem; }
+.ws-tool > h2 { margin-top: 0; }
+.ws-h { font-size: 1.25rem; margin: 0 0 .6rem; }
+.ws-status { font-size: .95rem; color: var(--muted); margin: 0 0 .6rem; }
+.ws-chart { list-style: none; margin: 0; max-width: 940px; padding: .6rem 1rem .8rem; background: var(--foam); border-radius: var(--radius); }
+.ws-chart li { margin: 0; padding: .55rem 0 .6rem; border-bottom: 1px solid #cddfde; }
+.ws-chart li:last-child { border-bottom: 0; }
+.ws-name { margin: 0 0 .2rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; font-size: 1rem; line-height: 1.35; color: var(--abyss); }
+.ws-name span { color: var(--muted); font-size: .93rem; }
+.ws-name .ws-tag { border: 1px solid var(--deep); border-radius: 999px; padding: 0 .5rem; font-size: .78rem; color: var(--deep); white-space: nowrap; }
+.ws-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ws-controls { margin: 0 0 .9rem; border: 2px solid var(--deep); border-radius: var(--radius); background: #fff; }
+.ws-controls[hidden], .ws-pick2[hidden] { display: none; }
+.ws-controls > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 48px; padding: .6rem 1rem; font-weight: 700; color: var(--abyss); }
+.ws-controls > summary::-webkit-details-marker { display: none; }
+.ws-controls > summary::after { content: "Show +"; flex: none; font-size: .9rem; font-weight: 600; color: var(--sea); }
+.ws-controls[open] > summary::after { content: "Hide \2212"; }
+.ws-controls[open] > summary { border-bottom: 1px solid var(--line); }
+.ws-controls > summary:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+.ws-controls fieldset { border: 0; margin: .9rem 1rem; padding: 0; min-width: 0; }
+.ws-controls legend { font-weight: 700; color: var(--abyss); padding: 0; margin-bottom: .45rem; }
+.ws-picks, .ws-mode { display: flex; flex-wrap: wrap; gap: .45rem; }
+.ws-picks legend, .ws-mode legend { flex: 1 0 100%; }
+.ws-picks label, .ws-mode label { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .2rem .85rem .2rem .65rem; border: 1px solid var(--sand-strong); border-radius: 999px; font-size: .95rem; background: #fff; cursor: pointer; }
+.ws-picks input, .ws-mode input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--sea); }
+.ws-picks label:has(input:checked), .ws-mode label:has(input:checked) { border-color: var(--deep); background: var(--foam); }
+.ws-picks small { color: var(--muted); }
+.ws-controls .you-form { margin: .9rem 1rem 1rem; }
+.ws-pick2 { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; margin: 0 0 .8rem; }
+.ws-pick2 label { display: grid; gap: .25rem; flex: 1 1 200px; font-size: .88rem; font-weight: 600; color: var(--deep); }
+.ws-pick2 select { font: 400 1.05rem var(--sans); color: var(--abyss); background: #fff; border: 2px solid var(--deep); border-radius: 8px; min-height: 48px; padding: .4rem .6rem; width: 100%; }
+.ws-presets { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.ws-presets a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .95rem; border: 2px solid var(--sea); border-radius: 999px; font-size: .95rem; font-weight: 600; text-decoration: none; background: #fff; }
+.ws-presets a:hover { background: var(--foam); }
+.ws-lines p { margin: 0 0 .35rem; font-size: 1rem; line-height: 1.5; }
+.ws-lines p:first-child { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.25; color: var(--abyss); margin-bottom: .6rem; }
+.ws-lines { margin-bottom: 1rem; max-width: 760px; }
+.ws-table td small { display: block; }
+.ws-table td:last-child { font-size: .9rem; }
+.ws-table tbody th { width: 20%; }
+@media (max-width: 760px) {
+  .ws-chart { padding: .4rem .7rem .6rem; }
+  .ws-table tbody th { width: auto; font-size: 1.08rem; }
+  .ws-table tbody th small, .ws-table td small { display: inline; margin-left: .35rem; }
+}
+@media print { .ws-controls, .ws-pick2, .ws-presets { display: none; } }

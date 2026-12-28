@@ -53,7 +53,7 @@ eleventyComputed:
       <p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
       <p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ site.updated | longDate }}</p>
 
-      {% if sp.group | lower | contains("whale") %}<p>See the {{ sp.name | lower }} drawn to scale beside other whales and a 6-foot (1.8-meter) person in the <a href="/tools/whale-size-comparison/">whale size comparison</a>.</p>{% endif %}
+      {% if whaleTool.byId[sp.slug] %}<p>See the {{ sp.name | lower }} drawn to scale beside {% if sp.group | lower | contains("whale") %}other whales{% else %}the whales{% endif %} and a person in the <a href="/tools/whale-size-comparison/">whale size comparison</a>.</p>{% endif %}
 
       {% for s in sp.sections %}
       <h2>{{ s.h }}</h2>

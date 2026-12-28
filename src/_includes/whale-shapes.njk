@@ -1,0 +1,15 @@
+{#- The drawings for the whale size comparison tool, kept once in the page and reused with <use href="#ws-...">.
+    Every drawing is 100 units long, so "scale(length in meters / 100)" puts it to scale. The new drawings and each
+    drawing's frame are in src/_data/whaleShapes.js; the blue whale, the orca and the person come from the art includes.
+    Put this once, before the first drawing that uses it. -#}
+{% from "whale-art.njk" import blueWhale, standing %}
+{% from "orca-art.njk" import orca %}
+<svg class="ws-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="ws-blue-whale">{{ blueWhale("ws", "") }}</g>
+    <g id="ws-orca">{{ orca("ws", "male", "") }}</g>
+    <g id="ws-person">{{ standing("") }}</g>
+    {% for id, s in whaleShapes %}{% if s.svg %}<g id="ws-{{ id }}">{{ s.svg | safe }}</g>
+    {% endif %}{% endfor %}
+  </defs>
+</svg>
