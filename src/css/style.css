@@ -1209,6 +1209,38 @@ a.term:hover { color: var(--sea); }
 .track-art .t-rule { fill: none; stroke: var(--deep); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 .scale-art--m .sc-lab { font-size: .12px; }
 .scale-art .sc-tick { fill: none; stroke: var(--deep); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+/* The height tool for a hard-shelled turtle (youBesideShell): a smaller drawing, so smaller labels */
+.scale-art--s { max-width: 34rem; }
+/* Head and scute diagrams (turtle-art.njk: headTop, scuteEdge), shown in a row of labeled panels */
+.diagrams { list-style: none; margin: 1.4rem 0 .4rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.diagrams--two { grid-template-columns: repeat(2, 1fr); }
+.diagrams li { margin: 0; font-size: .92rem; line-height: 1.4; color: var(--abyss); }
+.diagrams li b { display: block; margin-top: .45rem; }
+.diagrams li span { display: block; color: var(--muted); }
+.diagrams-fig { margin: 1.4rem 0 1.2rem; }
+.diagrams-fig figcaption { font-size: .88rem; line-height: 1.45; color: var(--muted); margin-top: .6rem; }
+.head-art, .scute-art { display: block; width: 100%; height: auto; background: var(--foam); border-radius: var(--radius); }
+.head-art .h-skin { stroke: #12222f; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.head-hawksbill .h-skin { fill: #b08a4e; } .head-green .h-skin { fill: #8b8a62; } .head-loggerhead .h-skin { fill: #c08a55; }
+.head-art .h-scale { fill: #f4e3b5; stroke: #12222f; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.head-art .h-extra { fill: #e9c46a; }
+.head-art .h-seam { fill: none; stroke: #12222f; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.head-art .h-eye { fill: #12222f; }
+.head-art .h-nose { fill: none; stroke: #12222f; stroke-width: 3px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.scute-art .sc-bone { fill: #d9cdb6; stroke: #8f7748; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.scute-art .sc-plate { fill: #7a4a22; stroke: #12222f; stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.scute-meet .sc-plate { fill: #6f7046; }
+.lens-art { display: block; width: 100%; height: auto; max-width: 15rem; margin: 0 auto; }
+.lens-art .l-amber { fill: #e8b964; }
+.lens-art .l-dot { fill: none; stroke: #4a2a12; stroke-width: 2.6; stroke-linecap: round; }
+.lens-art .l-far { stroke-width: 1.8; stroke-opacity: .55; }
+.lens-art .l-blot { fill: #5a3418; }
+.lens-art .l-rim { fill: none; stroke: #12222f; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.scute-art .sc-dir { font-family: var(--sans); font-size: 8px; font-weight: 600; fill: var(--abyss); }
+.scute-art .sc-arrow { fill: none; stroke: var(--deep); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+@media (max-width: 520px) { .diagrams { gap: .5rem; } .diagrams li { font-size: .84rem; } }
+.scale-art--s .sc-lab { font-size: .085px; }
+@media (max-width: 640px) { .scale-art--s .sc-lab { font-size: .105px; } }
 @media (max-width: 640px) { .scale-art--m .sc-lab { font-size: .155px; } }
 /* Seven sea turtles to one scale, and three tracks side by side */
 .scale-art--seven .sc-lab { font-size: .19px; }

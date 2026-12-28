@@ -362,5 +362,191 @@
       { "icon": "drop", "name": "Plastic", "harm": "A floating bag can pass for a jellyfish. Plastic was reported in 34% of 408 leatherback autopsies from 1885 to 2007, and it can block the gut.", "helps": "Keeping bags and balloons out of the sea." },
       { "icon": "ship", "name": "Boats", "harm": "About 190 leatherbacks were killed by vessel strikes in US Atlantic and Gulf waters from 2008 to 2017, a count the agencies call too low.", "helps": "Slower boats and a sharp lookout where turtles feed at the surface." }
     ]
+  },
+  "hawksbill-sea-turtle": {
+    "glance": {
+      "title": "Hawksbills at a glance",
+      "items": [
+        { "label": "Typical shell", "value": "2 ft 8 in", "note": "82 cm, nesting females" },
+        { "label": "Adult weight", "value": "100–150", "unit": "lb", "note": "45 to 68 kilograms" },
+        { "label": "Killed for their shell", "value": "9 million", "note": "an estimate, 1844 to 1992" },
+        { "label": "IUCN Red List", "value": "Critical", "note": "Critically Endangered" }
+      ]
+    },
+    "you": { "key": "hawksbill", "name": "hawksbill", "shellM": 0.82, "shellFt": "2 ft 8 in", "shellText": "0.82 m", "recordM": 0.955, "recordFt": "3 ft 2 in", "recordText": "95.5 cm", "recordLab": "Largest measured", "recordSay": "the largest we found a measurement for", "cm": 170, "feet": 5, "inches": 7 },
+    "sizes": [
+      { "who": "Hatchling", "length": "1.5 to 1.7 in (3.9 to 4.2 cm)", "kind": "Shell, in a straight line", "weight": "About half an ounce (13 g)" },
+      { "who": "Adult, as NOAA gives it", "length": "2 to 3 ft (0.6 to 0.9 m)", "kind": "Shell. Straight or curved is not stated", "weight": "100 to 150 lb (45 to 68 kg)" },
+      { "who": "Nesting females", "note": "Milman Island, Great Barrier Reef, 1991", "length": "Average 2 ft 8 in (81.7 cm)", "kind": "Shell, over the curve", "weight": "Average 111 lb (50.3 kg), after laying" },
+      { "who": "22 nesting females", "note": "Campbell Island, Torres Strait", "length": "Average 2 ft 9 in (83.2 cm). Longest 3 ft (92.5 cm)", "kind": "Shell, over the curve", "weight": "Average 114 lb (51.6 kg). Heaviest 150 lb (68 kg)" },
+      { "who": "43 nesting females", "note": "Solomon Islands", "length": "Average 2 ft 9 in (84.6 cm). Longest 3 ft 2 in (95.5 cm)", "kind": "Shell, over the curve", "weight": "Average 146 lb (66.4 kg). Heaviest 170 lb (77.3 kg)" }
+    ],
+    "exporters": {
+      "max": 28.1,
+      "rows": [
+        { "who": "Indonesia", "value": 28.1, "text": "28.1%" },
+        { "who": "Fiji", "value": 13.1, "text": "13.1%" },
+        { "who": "Thailand", "value": 8.5, "text": "8.5%" },
+        { "who": "India", "value": 5.8, "text": "5.8%" },
+        { "who": "Philippines", "value": 5.7, "text": "5.7%" }
+      ]
+    },
+    "cousin": {
+      "max": 536,
+      "rows": [
+        { "who": "Cousin Island", "sub": "A reserve since 1968. Females nesting in 1973", "value": 23, "text": "23" },
+        { "who": "Cousin Island", "sub": "Females nesting in the 2007 to 2008 season", "value": 256, "text": "256" },
+        { "who": "13 islands unprotected before 1994", "sub": "Females nesting, earlier count", "value": 536, "text": "536" },
+        { "who": "13 islands unprotected before 1994", "sub": "Females nesting, later count", "value": 220, "text": "220" }
+      ]
+    },
+    "breeding": [
+      { "value": "3 to 5", "label": "nests in a season" },
+      { "value": "2 weeks", "label": "between nests" },
+      { "value": "130 to 160", "label": "eggs in a nest" },
+      { "value": "60 days", "label": "to hatch, about" }
+    ],
+    "depth": {
+      "title": "How deep does a hawksbill dive?",
+      "maxFt": 295,
+      "marks": [
+        { "ft": 0, "label": "Surface" },
+        { "ft": 26, "label": "26 ft (8 m)", "text": "Average daytime dive of young hawksbills in the Cayman Islands" },
+        { "ft": 65, "label": "65 ft (20 m)", "text": "Hawksbills are seldom seen in water deeper than this" },
+        { "ft": 295, "label": "295 ft (90 m)", "text": "The deepest dives in the Cayman study went past this", "hit": true }
+      ],
+      "note": "The Cayman figures are reported in a 2018 review of reef sponges. We could not open the tracking study itself."
+    },
+    "nesting": [
+      { "place": "Cousin Island", "country": "Seychelles", "on": "211000001122", "months": "September to March, most from late October to late January", "note": "By day. 256 females nested in the 2007 to 2008 season." },
+      { "place": "Milman Island, Great Barrier Reef", "country": "Australia", "on": "221111111111", "months": "All year, most in late January and early February", "note": "At night. Northern Queensland and Torres Strait held about 4,000 nesting females a year in 2000." },
+      { "place": "Yucatán Peninsula", "country": "Mexico", "on": "000122222000", "months": "April to September, most from May", "note": "2,672 nests a year from 2001 to 2006." },
+      { "place": "Jumby Bay, Antigua", "country": "Antigua and Barbuda", "on": "000001111110", "months": "Mid-June to mid-November", "note": "The months the beach is patrolled. A few turtles nest outside them. 22 to 38 females a season from 1987 to 1997." },
+      { "place": "Hawaii", "country": "United States", "on": "000111221111", "months": "April to December, most in July and August", "note": "Mostly the south coast of Hawaii Island. About 14 females a year." },
+      { "place": "Nicaragua and El Salvador", "country": "Eastern Pacific", "on": "000002200000", "months": "Most in June and July", "note": "Inside mangrove estuaries. Our source gives the busiest months only." },
+      { "place": "Florida", "country": "United States", "on": "000001110000", "months": "June to August", "note": "Rare. Mainly the southeast coast." }
+    ],
+    "counts": [
+      { "place": "Northern Queensland and Torres Strait", "note": "Australia", "count": "About 4,000 females a year", "when": "2000" },
+      { "place": "Yucatán Peninsula", "note": "Mexico", "count": "2,672 nests a year", "when": "2001 to 2006" },
+      { "place": "Barbados", "count": "493 and 458 females", "when": "2008 and 2009" },
+      { "place": "Mona Island", "note": "Puerto Rico", "count": "280 to 467 females a year", "when": "2011" },
+      { "place": "Cousin Island", "note": "Seychelles", "count": "256 females", "when": "2007 to 2008" },
+      { "place": "Buck Island", "note": "US Virgin Islands", "count": "56 females a year", "when": "2006" },
+      { "place": "Hawaii", "count": "About 14 females a year", "when": "Average, 1988 to 2018" },
+      { "place": "Eastern Pacific, Mexico to Peru", "count": "About 300 females a year", "when": "2013 review" }
+    ],
+    "threats": [
+      { "icon": "harpoon", "name": "The shell trade", "harm": "Legal trade between countries ended when Japan stopped importing at the close of 1992. Illegal trade goes on, and a 2021 paper reports hawksbill products on sale in nearly 50 countries.", "helps": "Not buying it, at home or abroad. The US Fish and Wildlife Service's rule for travelers: when in doubt, don't buy." },
+      { "icon": "beach", "name": "Eggs taken, beaches cleared", "harm": "People take close to 100% of the eggs laid in parts of Southeast Asia. Hawksbills nest under bushes and trees, so clearing a beach removes the nesting site.", "helps": "Guarded beaches, as on Cousin Island, and leaving the plants at the top of the beach in place." },
+      { "icon": "net", "name": "Nets and lost gear", "harm": "Young hawksbills made up 47% of the turtles found tangled in abandoned nets and debris in northern Australia.", "helps": "Clearing abandoned nets from the sea and the shore." },
+      { "icon": "food", "name": "Dying reefs", "harm": "Hawksbills find food and shelter on coral reefs, and reefs are being lost. Coral bleaching is one cause the turtle specialists name.", "helps": "Protecting the reefs where hawksbills feed." }
+    ]
+  },
+  "loggerhead-sea-turtle": {
+    "glance": {
+      "title": "Loggerheads at a glance",
+      "items": [
+        { "label": "Typical shell", "value": "3", "unit": "ft", "note": "92 cm, southeastern US" },
+        { "label": "Adult weight", "value": "200–350", "unit": "lb", "note": "91 to 159 kilograms" },
+        { "label": "First nest", "value": "35", "unit": "years", "note": "the age a female matures, about" },
+        { "label": "Florida nests, 2025", "value": "100,951", "note": "the state's count" }
+      ]
+    },
+    "you": { "key": "loggerhead", "name": "loggerhead", "shellM": 0.92, "shellFt": "3 ft", "shellText": "0.92 m", "recordM": 1.23, "recordFt": "4 ft", "recordText": "1.23 m", "recordLab": "Longest reported", "recordSay": "the longest reported", "cm": 170, "feet": 5, "inches": 7 },
+    "sizes": [
+      { "who": "Hatchling", "length": "1.8 in (45 mm)", "kind": "Shell, in a straight line", "weight": "0.7 oz (20 g)" },
+      { "who": "Young turtles found in Britain and Ireland", "note": "86 measured, 1910 to 2018", "length": "Average 11.7 in (29.6 cm). From 4 in to 2 ft 9 in (11 to 85 cm)", "kind": "Shell, in a straight line", "weight": "Not given" },
+      { "who": "Adult, as NOAA gives it", "length": "2.5 to 3.5 ft (0.8 to 1.1 m)", "kind": "Not stated", "weight": "200 to 350 lb (91 to 159 kg)" },
+      { "who": "Adults", "note": "Southeastern United States", "length": "Average about 3 ft (92 cm)", "kind": "Shell, in a straight line", "weight": "Average about 256 lb (116 kg)" },
+      { "who": "Females at first breeding", "note": "Northwest Atlantic", "length": "Average just under 3 ft (90.5 cm). From 2 ft 6 in to 3 ft 4 in (75.0 to 101.3 cm)", "kind": "Shell, in a straight line", "weight": "Not given" },
+      { "who": "Nesting females", "note": "Mediterranean", "length": "Average 2 ft 7 in (79.1 cm)", "kind": "Shell, over the curve", "weight": "Not given" },
+      { "who": "Largest reported", "note": "From a reference work. No date or place given", "length": "4 ft (1.23 m)", "kind": "Shell. Straight or curved is not stated", "weight": "Up to 992 lb (450 kg)" }
+    ],
+    "florida": {
+      "max": 134930,
+      "rows": [
+        { "who": "2021", "value": 96666, "text": "96,666 nests" },
+        { "who": "2022", "value": 116765, "text": "116,765 nests" },
+        { "who": "2023", "value": 134930, "text": "134,930 nests" },
+        { "who": "2024", "value": 110339, "text": "110,339 nests" },
+        { "who": "2025", "value": 100951, "text": "100,951 nests" }
+      ]
+    },
+    "nests": {
+      "max": 100951,
+      "rows": [
+        { "who": "Florida", "sub": "United States. Counted in 2025", "value": 100951, "text": "100,951" },
+        { "who": "Masirah Island", "sub": "Oman. Average for 2008 to 2016", "value": 55202, "text": "55,202" },
+        { "who": "Mediterranean", "sub": "All monitored beaches. Recent yearly average", "value": 8179, "text": "8,179" },
+        { "who": "Maio Island", "sub": "Cape Verde. Counted in 2019", "value": 7937, "text": "7,937" }
+      ]
+    },
+    "counties": {
+      "max": 25614,
+      "rows": [
+        { "who": "Palm Beach", "sub": "Atlantic coast", "value": 25614, "text": "25,614" },
+        { "who": "Brevard", "sub": "Atlantic coast. Holds most of the Archie Carr refuge", "value": 22716, "text": "22,716" },
+        { "who": "Martin", "sub": "Atlantic coast", "value": 11985, "text": "11,985" },
+        { "who": "Sarasota", "sub": "Gulf coast, and the busiest county there", "value": 8197, "text": "8,197" },
+        { "who": "St. Lucie", "sub": "Atlantic coast", "value": 7346, "text": "7,346" },
+        { "who": "Indian River", "sub": "Atlantic coast", "value": 6630, "text": "6,630" }
+      ]
+    },
+    "nesting": [
+      { "place": "Florida", "country": "United States", "on": "000112211000", "months": "April to September, most in June and July", "note": "100,951 nests in 2025. Hatching from late June to early November." },
+      { "place": "South Carolina", "country": "United States", "on": "000011110000", "months": "Mid-May to mid-August", "note": "Hatching from July to October." },
+      { "place": "Zakynthos", "country": "Greece", "on": "000012210000", "months": "Late May to August. June and July hold 91% of nests", "note": "More than 2,300 nests in 2024, by the Greek government's count." },
+      { "place": "Masirah Island", "country": "Oman", "on": "000011111000", "months": "May to September", "note": "In some years the first nests come in mid to late April. About 55,000 nests a year from 2008 to 2016." },
+      { "place": "Maio Island", "country": "Cape Verde", "on": "000001121110", "months": "Early June to early November, most in August", "note": "7,937 nests in 2019." },
+      { "place": "Japan", "country": "All North Pacific nesting", "on": "000111111000", "months": "April to September", "note": "Hatchlings from July to September. Our source names no busiest month." },
+      { "place": "Southern Queensland", "country": "Australia", "on": "111000000011", "months": "November to March", "note": "Nesting turtles are best seen from November to January, and hatchlings from mid-January to late March." },
+      { "place": "Maputaland", "country": "South Africa", "on": "211000000122", "months": "Mid-October to mid-March, most from November to January", "note": "Nests on the 13 km (8 mile) index beach rose from about 250 a year to more than 1,700." },
+      { "place": "Bahia and Espirito Santo", "country": "Brazil", "on": "110000001121", "months": "September to February, most in November", "note": "Bahia holds about 55% of Brazil's loggerhead nests." }
+    ],
+    "breeding": [
+      { "value": "2 to 3 years", "label": "between nesting seasons" },
+      { "value": "3 to 5", "label": "nests in a season" },
+      { "value": "About 100", "label": "eggs in a nest" },
+      { "value": "55 to 60 days", "label": "to hatch in Florida" }
+    ],
+    "life": {
+      "axisMax": 80,
+      "ticks": [0, 20, 40, 60, 80],
+      "tracks": [
+        {
+          "name": "A female loggerhead, northwest Atlantic",
+          "stages": [
+            { "label": "Open ocean", "from": 0, "to": 11, "kind": "g" },
+            { "label": "Coast", "from": 11, "to": 35, "kind": "c" },
+            { "label": "Adult", "from": 35, "to": 80, "kind": "l" }
+          ],
+          "points": [
+            { "age": "0", "text": "Hatches at 1.8 inches (45 mm) and swims offshore for 20 to 30 hours without stopping." },
+            { "age": "7 to 15", "text": "Leaves the open ocean for coastal water. The bar is drawn at 11." },
+            { "age": "About 35", "text": "First nests. One study puts the average at 36 to 38 and the earliest at 22 and a half." },
+            { "age": "70 to 80 or more", "text": "NOAA's estimate of a full life. No wild loggerhead's age has been measured that high." }
+          ]
+        }
+      ]
+    },
+    "depth": {
+      "title": "How deep does a loggerhead dive?",
+      "maxFt": 1115,
+      "marks": [
+        { "ft": 0, "label": "Surface" },
+        { "ft": 177, "label": "177 ft (54 m)", "text": "The deepest average dive in a review of tracking studies" },
+        { "ft": 525, "label": "525 ft (160 m)", "text": "Deepest dive by adult females tracked in the Gulf of Mexico" },
+        { "ft": 1115, "label": "1,115 ft (340 m)", "text": "Deepest reported, by a young loggerhead off Japan", "hit": true }
+      ],
+      "note": "The record is reported as more than 340 m in a 2019 paper. We could not open the study that measured it."
+    },
+    "threats": [
+      { "icon": "net", "name": "Fishing gear", "harm": "The main threat worldwide. Before escape hatches were required, shrimp trawls off the southeastern US were estimated to kill 5,000 to 50,000 loggerheads a year.", "helps": "Turtle excluder devices in trawls, and circle hooks with fish bait on longlines. After the 2004 hook rules, loggerhead catch rates fell 61% in the US Atlantic fleet and 95% off Hawaii." },
+      { "icon": "beach", "name": "Lights on the beach", "harm": "Hatchlings crawl toward the brightest horizon. In Florida counties surveyed in 1993 and 1994, lights led hatchlings astray at about 10 to 30% of nests.", "helps": "Lights off, shielded or turned away from the beach in nesting season." },
+      { "icon": "food", "name": "Raided nests", "harm": "On a beach with no protection, raccoons can destroy up to 96% of nests.", "helps": "Managing predators on nesting beaches." },
+      { "icon": "floe", "name": "Sudden cold", "harm": "Below about 8 to 10°C (46 to 50°F) a loggerhead can no longer swim or dive, and it washes ashore.", "helps": "Stranding networks. Of 194 cold-stunned loggerheads taken in by the New England Aquarium from 2008 to 2016, about 87% survived." },
+      { "icon": "drop", "name": "Plastic", "harm": "Young loggerheads feed at the surface, where plastic floats. It was in the stomachs of 35% of 52 examined from the central North Pacific.", "helps": "Less plastic reaching the sea." }
+    ]
   }
 }

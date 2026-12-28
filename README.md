@@ -139,6 +139,25 @@ The leatherback page (`src/_includes/species-leatherback-sea-turtle.njk`) leads 
 - Every phone number in the who-to-call table is a `tel:` link with the class `tel`, which also keeps the number on one line. The US numbers match the sea turtle stranding guide, which links back to this table for UK and Irish readers.
 - The record turtle's weight is 2,016 pounds (914 kg) on every page, from the original report (Morgan, 1989). The deepest dive is 4,199 feet (1,280 m) on every page, from Doyle and others (2008).
 
+### Hard-shelled turtle pages
+
+The hawksbill and loggerhead pages (`src/_includes/species-hawksbill-sea-turtle.njk`, `species-loggerhead-sea-turtle.njk`) follow the same recipe with these additions. The plan for the remaining animal pages, and which are done, is in `ANIMAL-PLAN.md`.
+
+| What | Where |
+| --- | --- |
+| The shell height tool (`youBesideShell`, `youShellScript`) | `src/_includes/turtle-art.njk` |
+| Heads seen from above (`headTop`: `hawksbill`, `green`, `loggerhead`) | `src/_includes/turtle-art.njk` |
+| Shell plates in cross-section (`scuteEdge`: `overlap`, `meet`) and tortoiseshell under a magnifier (`lensView`: `real`, `plastic`) | `src/_includes/turtle-art.njk` |
+| The numbers and labels (`you`, `sizes`, `nesting`, `breeding`, `depth`, `threats`, and per page `exporters`, `cousin`, `counts`, `counties`, `nests`, `life`) | the animal's slug in `src/_data/animalDisplays.json` |
+| Styles | `.scale-art--s`, `.diagrams`, `.head-art`, `.scute-art` and `.lens-art` in `src/css/style.css` |
+
+- `youBesideShell` compares a person with a shell, not a whole animal, because sources give shell lengths for these species. Its `you` entry takes `key`, `shellM`, `recordM`, their labels, and the default person. The turtle is turned head up with the rear tip of its shell level with the person's feet.
+- A scale drawing that includes the standing person needs a viewBox that starts at about -1.85, because the person is 1.7 m tall.
+- The head, plate and magnifier drawings are diagrams and say so in their captions. They are not to scale.
+- In the `life` display the `average` marker is optional. Leave it out when no source gives an average lifespan, as on the loggerhead page. A stage's `kind` is `g`, `c` or `l`.
+- The loggerhead's Length quick fact repeats NOAA's 2.5 to 3.5 feet and says that NOAA does not say what it measures. The measured shell average, 3 feet (92 cm), is a separate fact, and the height tool uses it.
+- The hawksbill page is 3,988 words on show and the loggerhead page 3,969.
+
 ## Commands
 
 ```

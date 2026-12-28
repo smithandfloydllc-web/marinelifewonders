@@ -1,0 +1,376 @@
+{#- The loggerhead page body. Included by src/sea-turtles/species.njk because the loggerhead has "custom": true in
+    turtles.json. It follows the animal page recipe in the README and leads with size and weight, then how to
+    recognize one and its tracks, the nesting season by place, Florida's beaches and rules, the Mediterranean's,
+    Britain and Ireland, the story of Adelita, and the common questions, each answered once.
+    Each section's sources fold behind a "Sources" link, the long table folds behind a "Table:" label, and the full
+    source list is at the end. Weights are in pounds and kilograms, because this animal weighs less than a tonne.
+    Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("loggerhead-sea-turtle").
+    Drawings: src/_includes/turtle-art.njk (the turtle from above, the height tool, the tracks). -#}
+{% from "displays.njk" import depth, bars, threats, monthRows, figureRow, life %}
+{% from "turtle-art.njk" import hardTurtle, youBesideShell, youShellScript, track %}
+{% from "whale-art.njk" import standing %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set d = animalDisplays[sp.slug] %}
+<details class="toc" open data-fold="narrow">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">
+  <ol>
+    <li><a href="#size">Size and weight</a></li>
+    <li><a href="#you">You beside a loggerhead</a></li>
+    <li><a href="#scale">From hatchling to adult</a></li>
+    <li><a href="#looks">What it looks like</a></li>
+    <li><a href="#tracks">Its tracks on a beach</a></li>
+    <li><a href="#nesting">Nesting season</a></li>
+    <li><a href="#incubation">How long eggs take to hatch</a></li>
+    <li><a href="#florida">Florida's nesting beaches</a></li>
+    <li><a href="#walks">Watching a loggerhead nest</a></li>
+    <li><a href="#rules">Rules on a Florida beach</a></li>
+    <li><a href="#mediterranean">The Mediterranean</a></li>
+    <li><a href="#britain">Britain and Ireland</a></li>
+    <li><a href="#story">Adelita crosses the Pacific</a></li>
+    <li><a href="#diet">What it eats</a></li>
+    <li><a href="#lifespan">Lifespan</a></li>
+    <li><a href="#numbers">How many are left</a></li>
+    <li><a href="#where">Where it lives</a></li>
+    <li><a href="#predators">Predators</a></li>
+    <li><a href="#freshwater">Fresh water</a></li>
+    <li><a href="#diving">Diving</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+</details>
+
+<h2 id="size">How big is a loggerhead sea turtle, and how much does it weigh?</h2>
+<p>An adult loggerhead is 2.5 to 3.5 feet (0.8 to 1.1 m) long and weighs 200 to 350 pounds (91 to 159 kg). Those are NOAA's figures, and NOAA does not say what the length measures. Adults measured in the southeastern United States average about 3 feet (92 cm) in a straight line along the shell and about 256 pounds (116 kg).</p>
+<p>Size changes from sea to sea. Females nesting in the Mediterranean average 2 feet 7 inches (79.1 cm), and that is taken over the curve of the shell, which gives a longer reading than a straight line does.</p>
+<p class="myth"><b>Is the loggerhead the largest hard-shelled sea turtle?</b> Sources disagree. NOAA Fisheries gives that title to the green turtle, whose adults it puts at 3 to 4 feet and 250 to 400 pounds. A NOAA marine sanctuaries page and one standard reference work give it to the loggerhead. On typical size the green turtle is the larger, and this site follows NOAA Fisheries.</p>
+<p>We found no verified record for the largest loggerhead. A reference work hosted by a Dutch museum says shells reach 4 feet (1.23 m) and that weights up to 992 pounds (450 kg) have been recorded, but it gives no date, place or name. A figure of about 1,190 pounds (540 kg) also circulates. It was worked out from the width of a skull in a university collection, and no turtle was weighed.</p>
+
+<h3 id="you">You beside a loggerhead</h3>
+{{ youBesideShell(d.you) }}
+{{ youShellScript() }}
+
+<h3 id="scale">A loggerhead from hatchling to adult</h3>
+<figure class="scale-art scale-art--seven">
+  <svg viewBox="-0.1 -1.85 7.0 2.35" role="img" aria-label="Scale drawing of four loggerheads seen from above and turned head up, beside a person 5 feet 7 inches tall. From left: a hatchling 1.8 inches long, no bigger than a speck at this scale; a young turtle of 11.7 inches, the average size found in Britain and Ireland; an average adult with a 3 foot shell; and the longest shell reported, 4 feet.">
+    <path class="sc-ground" d="M-0.1,0 H6.9"/>
+    {{ standing("translate(0.55,0) scale(0.017)") }}
+    <text class="sc-lab" x="0.55" y="0.27" text-anchor="middle">Person</text>
+    {{ hardTurtle("loggerhead", "translate(1.93,-0.047) rotate(90) scale(0.00045)") }}
+    <text class="sc-lab" x="1.93" y="0.27" text-anchor="middle">Hatchling</text>
+    {{ hardTurtle("loggerhead", "translate(3.2,-0.309) rotate(90) scale(0.00296)") }}
+    <text class="sc-lab" x="3.2" y="0.27" text-anchor="middle">Young</text>
+    {{ hardTurtle("loggerhead", "translate(4.35,-0.961) rotate(90) scale(0.0092)") }}
+    <text class="sc-lab" x="4.35" y="0.27" text-anchor="middle">Adult</text>
+    {{ hardTurtle("loggerhead", "translate(5.95,-1.285) rotate(90) scale(0.0123)") }}
+    <text class="sc-lab" x="5.95" y="0.27" text-anchor="middle">Longest</text>
+  </svg>
+  <figcaption>One loggerhead at four sizes, to one scale and seen from above: a hatchling, a young turtle, an average adult and the longest shell reported. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>A hatchling's shell is 1.8 inches (45 mm) long, and the animal weighs 0.7 ounces (20 g). The average adult weighs about 5,800 times as much. The young turtle in the drawing is 11.7 inches (29.6 cm) long, the average for loggerheads found in Britain and Ireland.</p>
+<details class="more-fold">
+  <summary>Table: loggerhead sizes, from hatchling to the largest reported</summary>
+  <table class="size-table">
+    <thead><tr><th scope="col">Which loggerheads</th><th scope="col">Length</th><th scope="col">What was measured</th><th scope="col">Weight</th></tr></thead>
+    <tbody>
+      {% for r in d.sizes %}<tr><th scope="row">{{ r.who }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</th><td data-l="Length">{{ r.length }}</td><td data-l="Measured">{{ r.kind }}</td><td data-l="Weight">{{ r.weight }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</details>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, loggerhead turtle</a>; <a href="https://repository.library.noaa.gov/view/noaa/3720/noaa_3720_DS1.pdf">Recovery plan for the northwest Atlantic loggerhead (2008)</a>, measured adults and hatchlings; <a href="https://www.fisheries.noaa.gov/s3//2023-03/Signed_5YrReview_NWAtlantic_Loggerhead.pdf">NOAA Fisheries and US Fish and Wildlife Service 5-year review (2023)</a>; <a href="https://www.int-res.com/articles/esr2018/36/n036p229.pdf">Casale and others (2018)</a>, the Mediterranean; <a href="https://www.fisheries.noaa.gov/species/green-turtle">NOAA Fisheries, green turtle</a>; <a href="https://sanctuaries.noaa.gov/magazine/5/grays-reef/">NOAA Office of National Marine Sanctuaries, Gray's Reef</a>; <a href="https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7975">Turtles of the World, hosted by Naturalis Biodiversity Center</a>; <a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell and others (2020)</a>, Britain and Ireland.</p></details>
+
+<h2 id="looks">What does a loggerhead look like?</h2>
+<ul class="orca-points">
+  <li><strong>The head.</strong> It gives the turtle its name. A loggerhead's head can be 11 inches (28 cm) across, and the jaws behind it crack whelks and conch.</li>
+  <li><strong>The shell.</strong> Reddish-brown, with five large plates down each side. A green turtle and a hawksbill have four.</li>
+  <li><strong>The flippers.</strong> Two claws on each.</li>
+  <li><strong>The passengers.</strong> More than 100 species have been found living on loggerheads that nest in Georgia. When scientists sampled the shells of 24 nesting females in Florida in 2018, they counted 810,753 tiny animals, an average of about 33,800 on each turtle.</li>
+</ul>
+
+<h3 id="tracks">How do you recognize a loggerhead's tracks?</h3>
+<p>By the flipper marks. A loggerhead moves one front flipper and then the other, so the marks alternate left and right. Nothing drags down the middle.</p>
+<figure class="tracks-fig">
+  <ul class="tracks">
+    <li>{{ track("loggerhead", "Loggerhead track seen from above. Comma-shaped flipper marks alternate left and right, and the centre is smooth and wavy with no tail line.") }}<b>Loggerhead</b><span>3 ft 1 in (94 cm)</span></li>
+    <li>{{ track("green", "Green turtle track to the same scale, about a quarter wider. Flipper slashes lie in matching pairs either side of a thin straight tail line dotted with points.") }}<b>Green turtle</b><span>3 ft 11 in (119 cm)</span></li>
+  </ul>
+  <figcaption>Two tracks to one scale, the turtle crawling up the page. Each panel is 8 ft 6 in (2.6 m) wide, and the bar marks the average width measured in Florida. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="orca-points">
+  <li><strong>Width.</strong> From 28 to 49 inches (70 to 124 cm) in Florida.</li>
+  <li><strong>The green turtle's track.</strong> Wider, with both front flippers moving together and a line down the middle where the tail dragged.</li>
+  <li><strong>A track is not always a nest.</strong> In 2025 Florida's surveyors logged 162,408 loggerhead crawls that ended with no eggs laid, against 100,951 nests.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, loggerhead turtle</a>; <a href="https://iucn-mtsg.org/s/06-taxonomy-external-morphology-and-species-identification.pdf">Pritchard and Mortimer (1999), IUCN/SSC Marine Turtle Specialist Group manual</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/loggerhead/">Florida Fish and Wildlife Conservation Commission (FWC), loggerhead nesting in Florida</a>; <a href="https://accstr.ufl.edu/wp-content/uploads/sites/419/Pfaller_et_al_Biodiversity_Notes_2006.pdf">Pfaller and others (2006)</a>; <a href="https://www.mdpi.com/1424-2818/12/5/203">Ingels and others (2020)</a>, animals on the shell; <a href="https://myfwc.com/media/3133/fwc-mtconservationhandbook.pdf">FWC Marine Turtle Conservation Handbook</a>, tracks; <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/statewide/">FWC statewide nesting totals, 2025</a>.</p></details>
+
+<h2 id="nesting">When is loggerhead nesting season?</h2>
+<p>In the United States it runs from April through September, and most nests are dug in June and July. South of the equator the season falls in the southern summer, from about September to March.</p>
+{{ monthRows(d.nesting, ["Nesting beach", "Months", "Notes"]) }}
+<p class="oc-months-key"><i></i> In season <i class="m2"></i> Most nests</p>
+
+<h3 id="incubation">How long do loggerhead eggs take to hatch?</h3>
+<p>About two months. The US Fish and Wildlife Service gives a range of 42 to 75 days, and 55 to 60 days for most nests in Florida.</p>
+{{ figureRow(d.breeding) }}
+<ul class="orca-points">
+  <li><strong>Warm sand is faster.</strong> Between 26 and 32°C (79 and 90°F), each extra degree Celsius takes about 5 days off. The Mediterranean extremes are 36 days in Calabria, Italy, and 89 days on Zakynthos.</li>
+  <li><strong>Warm sand also makes females.</strong> At about 29°C (84°F) a nest gives equal numbers of each sex, and above that more females. Estimates for the main Mediterranean beaches run from 60 to 99% female.</li>
+  <li><strong>Leaving the nest.</strong> Hatchlings come out almost always at night. Once in the sea they swim for 20 to 30 hours without stopping.</li>
+  <li><strong>The mother.</strong> By NOAA's figures she nests every 2 to 3 years and lays 3 to 5 clutches about two weeks apart, each of about 100 eggs. Florida's measured average is 114.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fws.gov/species/loggerhead-sea-turtle-caretta-caretta">US Fish and Wildlife Service, loggerhead sea turtle</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, loggerhead turtle</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/loggerhead/">FWC, loggerhead nesting in Florida</a>; <a href="https://repository.library.noaa.gov/view/noaa/3720/noaa_3720_DS1.pdf">Recovery plan (2008)</a>; <a href="https://www.dnr.sc.gov/marine/turtles/cc.htm">South Carolina Department of Natural Resources, loggerhead</a>; <a href="https://www.int-res.com/articles/esr2018/36/n036p229.pdf">Casale and others (2018)</a>; <a href="https://www.seaturtle.org/mtn/archives/mtn131/mtn131p2.shtml">Margaritoulis and others (2011)</a>, Zakynthos; <a href="https://rm.coe.int/files50-2024-greece-laganas-bay-zakynthos-govt-report-2781-2555-2138-1/1680b1521f">Government of Greece, report to the Bern Convention (2024)</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00666/full">Willson and others (2020)</a> and <a href="https://herpconbio.org/Volume_13/Issue_1/Tucker_etal_2018.pdf">Tucker and others (2018)</a>, Masirah; <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F99FC198F6A3DA630998AE95F2F3E69D/S0030605320001180a.pdf/globally-important-refuge-for-the-loggerhead-sea-turtle-maio-island-cabo-verde.pdf">Patino-Martinez and others (2022)</a>, Maio; <a href="https://repository.library.noaa.gov/view/noaa/23687/noaa_23687_DS1.pdf">North Pacific 5-year review (2020)</a>, Japan; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/turtles/biology-research-conservation">Queensland Government, marine turtles</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0063525">Nel, Punt and Hughes (2013)</a> and <a href="https://open.uct.ac.za/bitstreams/70edd8ec-8f7c-4eb5-b4af-752a6cb7b448/download">Wright, University of Cape Town thesis</a>, South Africa; <a href="https://www.int-res.com/articles/esr2007/3/n003p133.pdf">Marcovaldi and Chaloupka (2007)</a>, Brazil.</p></details>
+
+<h2 id="florida">Where do loggerheads nest in Florida?</h2>
+<p>On both coasts, but mostly the Atlantic. Florida holds about 90% of the nests of the northwest Atlantic loggerheads, which the state's wildlife agency calls the largest nesting group in the world. In 2025 it counted 100,951 nests, and 83,044 of them were on the east coast.</p>
+<h3 class="oc-caption-head">The six busiest counties in 2025</h3>
+{{ bars(d.counties) }}
+<p class="oc-caption">Loggerhead nests counted in 2025, from the state's survey of 822 miles (1,323 km) of beach.</p>
+<p>The best-known stretch is the Archie Carr National Wildlife Refuge, 20.5 miles (33 km) of shore between Melbourne Beach and Wabasso Beach. The US Fish and Wildlife Service calls it the most significant area for loggerhead nesting in the world.</p>
+
+<h3 id="walks">How can you watch a loggerhead nest?</h3>
+<p>Join a turtle walk run under a state permit. Walking up to a nesting turtle on your own breaks the rules below.</p>
+<ul class="orca-points">
+  <li><strong>What happens.</strong> A talk away from the beach comes first. Then a guide finds a loggerhead and brings the group over once she has started to lay.</li>
+  <li><strong>When.</strong> At night in June and July. The walks are for loggerheads only.</li>
+  <li><strong>Limits.</strong> No more than 40 people, and nobody closer than about 3 feet (1 m) to her rear.</li>
+  <li><strong>Who runs them.</strong> The state's viewing page lists the permitted hosts. They include Sebastian Inlet State Park, the Barrier Island Center in the Archie Carr refuge, and Canaveral National Seashore.</li>
+  <li><strong>An example.</strong> In 2026 Canaveral ran walks on most Friday and Saturday nights in June and July, from 8 p.m. to midnight. They cost $25 for adults and $10 for children under 16, needed a reservation, and took nobody younger than 8.</li>
+</ul>
+
+<h3 id="rules">What are the rules on a Florida nesting beach?</h3>
+<ul class="orca-points">
+  <li><strong>Keep back 50 feet (15 m)</strong> from a nesting turtle. Any closer and she may return to the sea without laying.</li>
+  <li><strong>No lights.</strong> That means flashlights, phone screens, camera flashes and video lights.</li>
+  <li><strong>Clear the sand before sunset.</strong> Take chairs and other beach furniture away and fill in any holes. Both can block or trap nesting females and hatchlings.</li>
+  <li><strong>Leave hatchlings alone.</strong> Watch from a distance and let them crawl to the water. If they are heading for a road or a parking lot, call the number below.</li>
+  <li><strong>Darken the beachfront.</strong> Hatchlings crawl toward the brightest direction, which on a dark beach is the open horizon. The state's biologists call the belief that they need a full moon a myth.</li>
+  <li><strong>The law.</strong> Under Florida's Marine Turtle Protection Act, taking, disturbing or harassing a sea turtle, a hatchling, its eggs or its nest is a third degree felony, and there is an added penalty of $100 for each egg. The federal Endangered Species Act sets a civil penalty of up to $25,000 and a criminal one of up to $50,000 and a year in prison.</li>
+  <li><strong>Who to call.</strong> Florida's Wildlife Alert line is (888) 404-3922, or *FWC from a mobile phone. Use it for a turtle that is injured, stranded or dead, or for anyone disturbing a nest.</li>
+</ul>
+<p>Beach lighting rules are set by each county or city, and we did not check them one by one. This is a summary and not legal advice. Our guide to <a href="/conservation/stranded-or-nesting-sea-turtle/">a stranded or nesting sea turtle</a> covers other states.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/loggerhead/">FWC, loggerhead nesting in Florida</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/statewide/">FWC statewide nesting totals, 2025</a>; <a href="https://www.fws.gov/locations/archie-carr-national-wildlife-refuge">US Fish and Wildlife Service, Archie Carr National Wildlife Refuge</a>; <a href="https://www.fws.gov/sites/default/files/documents/Archie_Carr_CCP.pdf">Archie Carr refuge conservation plan (2008)</a>; <a href="https://myfwc.com/wildlifehabitats/wildlife/sea-turtle/where-to-view/">FWC, sea turtle viewing opportunities</a>; <a href="https://myfwc.com/media/3133/fwc-mtconservationhandbook.pdf">FWC Marine Turtle Conservation Handbook</a>, the walk rules; <a href="https://www.nps.gov/cana/learn/news/2026-turtle-watch-programs.htm">US National Park Service, Canaveral turtle watch programs (2026)</a>; <a href="https://myfwc.com/media/4cqjtdue/seaturtle-sharethebeach-rackcard.pdf">FWC, Share the Beach card</a>; <a href="https://myfwc.com/news/all-news/sea-turtles-0326/">FWC news release (March 2026)</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/florida/faq/">FWC sea turtle questions and answers</a>; <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0300-0399/0379/Sections/0379.2431.html">Florida Statutes, section 379.2431</a>; <a href="https://www.fws.gov/laws/endangered-species-act/section-11">Endangered Species Act, section 11</a>; <a href="https://myfwc.com/wildlifehabitats/wildlife/sea-turtle/">FWC sea turtle program</a>, the phone numbers. Checked on these pages on 28 December 2026.</p></details>
+
+<h2 id="mediterranean">Where do loggerheads nest in the Mediterranean?</h2>
+<p>Mostly in four countries. Greece, Turkey, Libya and Cyprus hold more than 96% of the clutches. Monitored beaches record about 8,179 a year, and the scientists who added them up call that a minimum. Unmonitored beaches are left out, and most of Libya's sandy coast has never been surveyed.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">Where</th><th scope="col">Nests, and the rules for visitors</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Zakynthos, Greece</th><td data-l="Notes">Laganas Bay had 824 to 1,370 nests a year between 2003 and 2009, and more than 2,300 in 2024 by the Greek government's count. A national marine park since 1999. The nesting beaches are closed from sundown to 7 a.m., and Sekania beach is closed at all hours. From 1 May to 31 October no boats may enter zone A of the bay, zones B and C have a speed limit of 6 knots, and anchoring is banned in zone B. Three beaches have caps on visitors: Gerakas 350, Daphni 100 and Marathonissi 200.</td></tr>
+    <tr><th scope="row">Kyparissia Bay, Greece</th><td data-l="Notes">Now the busier of the two Greek sites. The conservation group ARCHELON recorded about 6,700 nests in 2024 and 5,200 in 2025. We could not open an official page of visitor rules.</td></tr>
+    <tr><th scope="row">Lara and Toxeftra, Cyprus</th><td data-l="Notes">Protected since 1989. From 1 June to 30 September no umbrellas, sunbeds, tents or caravans are allowed, nobody may stay from an hour before sunset until sunrise, and vehicles, boats and anchoring are banned.</td></tr>
+    <tr><th scope="row">Belek and Dalyan, Turkey</th><td data-l="Notes">Belek averaged 638 nests a year from 2000 and Dalyan 269. Both rose from the years before. We found no visitor rules for them in sources we could open.</td></tr>
+  </tbody>
+</table>
+<p>The Zakynthos and Cyprus rules come from reports filed with the Council of Europe, because the marine park's own website would not open for us. Check locally before you go.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.int-res.com/articles/esr2018/36/n036p229.pdf">Casale and others (2018)</a>; <a href="https://www.seaturtle.org/mtn/archives/mtn131/mtn131p2.shtml">Margaritoulis and others (2011)</a>; <a href="https://www.seaturtle.org/mtn/archives/mtn93/mtn93p5.shtml">Dimopoulos (2001)</a>, the marine park; Bern Convention files: <a href="https://rm.coe.int/files50-2024-greece-laganas-bay-zakynthos-govt-report-2781-2555-2138-1/1680b1521f">Government of Greece (2024)</a>, <a href="https://rm.coe.int/files80-2024-greece-laganas-bay-zakynthos-archelon-report/1680b27025">ARCHELON (2024)</a>, <a href="https://rm.coe.int/files-2010-05-greece-thines-kiparissias-feb-2026-comp-2775-1330-7667-1/48802ab85e">MEDASSET on Kyparissia (2026)</a> and <a href="https://rm.coe.int/open-file-akamas-peninsula-cyprus-government-report/16809f6c9a">Government of Cyprus (2020)</a>.</p></details>
+
+<h2 id="britain">Do loggerheads reach Britain and Ireland?</h2>
+<p>Yes, and more often than any other hard-shelled sea turtle. The database for the two islands holds 240 loggerhead records from 1910 to 2018: 199 strandings, 35 sightings at sea and 6 turtles caught in fishing gear.</p>
+<ul class="orca-points">
+  <li><strong>They are young.</strong> The 86 that were measured averaged 11.7 inches (29.6 cm) along the shell. A female is close to 3 feet long before she breeds.</li>
+  <li><strong>They come in winter.</strong> Most records fall between November and March.</li>
+  <li><strong>They land in the west.</strong> In all, 89% were on western coasts or along the English Channel.</li>
+  <li><strong>They are lost.</strong> The scientists who keep the records think these are juveniles from beaches in the northwest Atlantic, carried across by currents, and that many arrive stunned by cold.</li>
+  <li><strong>Recent years.</strong> 28 loggerheads were reported in 2023, 15 in 2024 and 34 in 2025.</li>
+</ul>
+<p>If you find one, do not put it back in the sea. The group that keeps the database says hard-shelled turtles cannot survive in these waters. For a live turtle in the UK, its page gives the British Divers Marine Life Rescue line, 01825 765546. Numbers for Ireland and for dead turtles are in the table on our <a href="/sea-turtles/leatherback-sea-turtle/#found">leatherback page</a>.</p>
+<p>Some go home by warship. In September 2024 HMS Medway carried six loggerheads, nursed back to health in Cornwall and Wales, to the Azores and released them. One, named Gordon, was found dead in northern Spain about six weeks later. In 2025 the Irish Navy helped release five more from an aquarium in Dingle.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell and others (2020)</a>; British and Irish marine turtle reports for <a href="https://strandings.com/wp-content/uploads/simple-file-list/2023-Turtle-Annual-Strandings-Report.pdf">2023</a>, <a href="https://strandings.com/wp-content/uploads/simple-file-list/2024-Turtle-Annual-Strandings-Report.pdf">2024</a> and <a href="https://strandings.com/wp-content/uploads/simple-file-list/2025-Turtle-Annual-Strandings-Report.pdf">2025</a>; <a href="https://strandings.com/turtle-information/">Marine Environmental Monitoring, turtle information</a>; <a href="https://www.royalnavy.mod.uk/news/2024/september/28/20240927-royal-navy-helps-return-rare-turtles-to-their-original-habitat">Royal Navy news (September 2024)</a>.</p></details>
+
+<h2 id="story">Adelita crosses the Pacific</h2>
+<p>In October 1986, sport fishermen in Bahía de los Ángeles, on Mexico's Baja California peninsula, caught a small loggerhead. Its shell was 11.8 inches (29.9 cm) long and it weighed 9 pounds (4 kg). It went to a sea turtle research station in the town and stayed for ten years.</p>
+<p>Loggerheads off Baja were a puzzle. Young ones fed there, yet the nearest known nesting beaches were in Japan and Australia, more than 6,000 miles (10,000 km) away. In 1995 a genetic study showed where they came from. Of 60 loggerheads sampled in the open North Pacific and off Baja, 57 matched the nesting beaches of Japan. The captive turtle was one of them.</p>
+<p>On 10 August 1996 the researchers glued a satellite transmitter to her shell and let her go about a mile off the Pacific coast of Baja. She was 2 feet 9 inches (83.4 cm) long by then and weighed 209 pounds (95 kg). A University of Arizona newspaper later gave her name as Adelita.</p>
+<p>She swam west for 368 days, at an average of 0.8 miles an hour (1.3 km/h). The track ran 7,153 miles (11,512 km) and ended in August 1997 at Isohama, a small fishing port in northeastern Japan. On the last day the signal moved directly toward the port, and the researchers think fishermen may have caught her at sea.</p>
+<p>The scientists described it as the first detailed record of a loggerhead's return across the Pacific. They added a caution: after ten years in a tank, her timing may not match a wild turtle's.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.cec.org/files/sem/20231030/aaa033.pdf">Nichols and others (2000)</a>, Bulletin of Marine Science, in a copy filed with the Commission for Environmental Cooperation; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC42035/">Bowen and others (1995)</a>, the genetic study; <a href="https://wc.arizona.edu/papers/93/46/09_1_m.html">Arizona Daily Wildcat (26 November 1999)</a>, the name; <a href="https://www.fisheries.noaa.gov/west-coast/science-data/loggerhead-turtle-research">NOAA Fisheries, loggerhead turtle research</a>.</p></details>
+
+<h2 id="diet">What does a loggerhead eat?</h2>
+<p>Animals with shells, for most of its life. Loggerheads are carnivores, and NOAA says they take plants only now and then. The menu changes as the turtle grows.</p>
+<ul class="orca-points">
+  <li><strong>Hatchlings off Florida.</strong> Tiny animals living in drifting seaweed.</li>
+  <li><strong>Young turtles in the open ocean.</strong> Jellyfish, salps and other floating animals. In the stomachs of 52 loggerheads from the central North Pacific, the commonest items were a floating sea snail, found in 75%, a small crab and goose barnacles. Plastic was in 35%.</li>
+  <li><strong>Older juveniles and adults near the coast.</strong> Mollusks, crabs and other crustaceans, and horseshoe crabs.</li>
+</ul>
+
+<h3 id="lifespan">How long does a loggerhead live?</h3>
+<p>Nobody has measured it. NOAA's species page estimates 70 to 80 years or more. A 2020 estimate, reported in a US government review, is lower at about 63 years.</p>
+{{ life(d.life) }}
+<p>The age of first breeding is firmer. NOAA gives about 35 years, and a study of northwest Atlantic females put the average at 36 to 38. Mediterranean loggerheads start younger, at about 25.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, loggerhead turtle</a>; <a href="https://repository.library.noaa.gov/view/noaa/3720/noaa_3720_DS1.pdf">Recovery plan (2008)</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2005/1031/park.pdf">Parker, Cooke and Balazs (2005)</a>, stomach contents; <a href="https://www.fisheries.noaa.gov/s3//2023-03/Signed_5YrReview_NWAtlantic_Loggerhead.pdf">5-year review (2023)</a>, age and lifespan; <a href="https://www.int-res.com/articles/esr2018/36/n036p229.pdf">Casale and others (2018)</a>.</p></details>
+
+<h3 id="numbers">How many loggerheads are left?</h3>
+<p>There is no world count. Nests are counted instead, and a female lays several in a year, so nests are not turtles. The IUCN has listed the species as Vulnerable since 2015.</p>
+{{ bars(d.nests) }}
+<p class="oc-caption">Nests a year at four of the main nesting grounds. The years differ, so read this as a rough comparison.</p>
+<ul class="orca-points">
+  <li><strong>Florida.</strong> Counts on the state's index beaches fell to a low in 2007 and reached a record in 2023. Over the whole record from 1989 to 2025 the state calls the trend stable.</li>
+  <li><strong>Oman.</strong> On one 5.6 mile (9 km) stretch of Masirah Island, tracks fell by 79% between 1985 to 1996 and 2008 to 2016.</li>
+  <li><strong>Japan.</strong> All North Pacific loggerheads hatch there. About 8,700 females nested in 2015.</li>
+  <li><strong>Ten populations.</strong> The IUCN rates three of them Critically Endangered and four Least Concern. The United States lists nine, five as endangered and four as threatened.</li>
+</ul>
+
+<h3 id="where">Where do loggerheads live?</h3>
+<p>In temperate and tropical water in every ocean. In the Atlantic they range from Newfoundland to Argentina, and in the eastern Pacific they have been reported from Alaska to Chile.</p>
+<ul class="orca-points">
+  <li><strong>The early years.</strong> Hatchlings head for the open ocean and, by NOAA's account, stay 7 to 15 years. Seventeen young turtles tracked by satellite from Florida traveled from 124 miles (200 km) to more than 2,670 miles (4,300 km).</li>
+  <li><strong>Then the coast.</strong> Older turtles move to bays, lagoons, salt marshes and river mouths.</li>
+  <li><strong>Finding the way.</strong> In laboratory pools, Florida hatchlings turned in different directions when the magnetic field around them was changed to copy distant parts of the Atlantic. The directions they chose would have kept them inside the ocean's circling current.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://iucn-mtsg.org/updates/2015-loggerhead-redlist-assessments">IUCN/SSC Marine Turtle Specialist Group, 2015 assessments</a> and its <a href="https://www.iucn-mtsg.org/statuses">list of statuses</a>; <a href="{{ sp.iucnSrc[1] }}">IUCN Red List (2015)</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/statewide/">FWC statewide nesting totals, 2025</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/beach-survey-totals/">FWC index beach totals, 1989 to 2025</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00666/full">Willson and others (2020)</a>; <a href="https://www.int-res.com/articles/esr2018/36/n036p229.pdf">Casale and others (2018)</a>; <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F99FC198F6A3DA630998AE95F2F3E69D/S0030605320001180a.pdf/globally-important-refuge-for-the-loggerhead-sea-turtle-maio-island-cabo-verde.pdf">Patino-Martinez and others (2022)</a>; <a href="https://repository.library.noaa.gov/view/noaa/23687/noaa_23687_DS1.pdf">North Pacific 5-year review (2020)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, loggerhead turtle</a>; <a href="https://www.fws.gov/species/loggerhead-sea-turtle-caretta-caretta">US Fish and Wildlife Service</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3953841/">Mansfield and others (2014)</a>, the tracked young; <a href="https://repository.library.noaa.gov/view/noaa/3720/noaa_3720_DS1.pdf">Recovery plan (2008)</a>; <a href="https://oceanweb.sites.oasis.unc.edu/www.unc.edu/depts/oceanweb/turtles/regionalfields.html">Lohmann Lab, University of North Carolina</a>, the magnetic experiments.</p></details>
+
+<h3 id="predators">What eats a loggerhead?</h3>
+<ul class="orca-points">
+  <li><strong>Eggs and hatchlings on the beach.</strong> In the southeastern United States the commonest raiders are ghost crabs, raccoons, feral hogs, foxes, coyotes, armadillos and fire ants. On a beach with no protection, raccoons can destroy up to 96% of nests.</li>
+  <li><strong>Hatchlings in the water.</strong> Fish took 5 of 74 hatchlings followed through their first two hours at sea off Florida.</li>
+  <li><strong>Adults.</strong> Tiger sharks and bull sharks, and white sharks have been reported too. In Shark Bay, Western Australia, 58% of 36 male loggerheads carried shark bite scars. Green turtles there were bitten less often, and the study found them faster and better at turning.</li>
+</ul>
+
+<h3 id="freshwater">Can a loggerhead live in fresh water?</h3>
+<p>No source we could open says it can, and none reports a loggerhead living in a river or a lake. This is what the sources do say.</p>
+<ul class="orca-points">
+  <li><strong>It visits brackish water.</strong> Loggerheads use estuaries and the mouths of large rivers, where fresh and salt water mix.</li>
+  <li><strong>It is built for salt.</strong> Sea turtles get water from their food and shed extra salt through glands near the eyes.</li>
+  <li><strong>Short stays do no harm.</strong> Wildlife carers in New South Wales put rescued sea turtles in fresh water on purpose, to rehydrate them. The barnacles and other riders on the shell die and fall away.</li>
+</ul>
+
+<h3 id="diving">How deep does a loggerhead dive?</h3>
+<p>Usually not deep at all. Young loggerheads near the Azores spent 75% of their time in the top 16 feet (5 m).</p>
+{{ depth(d.depth) }}
+<p>The long dives come in winter. One loggerhead resting in cold water off Greece stayed down for 6 hours 50 minutes. Its dives ended with short trips to the surface, so the scientists concluded that sea turtles do not hibernate under water, as was once believed.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://repository.library.noaa.gov/view/noaa/3720/noaa_3720_DS1.pdf">Recovery plan (2008)</a>; <a href="https://www.sfu.ca/biology/faculty/dill/publications/81-XN9KE13FCFXVV215.pdf">Heithaus, Frid and Dill (2002)</a>, Shark Bay; <a href="https://www.fws.gov/species/loggerhead-sea-turtle-caretta-caretta">US Fish and Wildlife Service</a>; <a href="https://www.floridamuseum.ufl.edu/earth-systems/blog/tell-me-about-sea-turtle-adaptations/">Florida Museum of Natural History, sea turtle adaptations</a>; <a href="https://www.environment.nsw.gov.au/sites/default/files/rescued-sea-turtles-treatment-care-guidelines-210143.pdf">New South Wales Government, care of rescued sea turtles</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6685635/">Iverson and others (2019)</a>, dive depths; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1629053/">Hochscheid, Bentivegna and Hays (2005)</a>, winter dives.</p></details>
+
+<h3 id="threats">What threatens loggerheads, and what helps?</h3>
+{{ threats(d.threats) }}
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, loggerhead turtle</a>; <a href="https://repository.library.noaa.gov/view/noaa/3720/noaa_3720_DS1.pdf">Recovery plan (2008)</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2017.00260/full">Swimmer and others (2017)</a>, hooks; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2005/1031/park.pdf">Parker, Cooke and Balazs (2005)</a>, plastic.</p></details>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers how sea turtles live, navigate and return to the beaches where they hatched, the threats they face, and practical ways anyone can help.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, {{ sp.name }}</a>; <a href="https://www.fws.gov/species/loggerhead-sea-turtle-caretta-caretta">US Fish and Wildlife Service</a>; <a href="https://repository.library.noaa.gov/view/noaa/3720/noaa_3720_DS1.pdf">Recovery plan (2008)</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/statewide/">FWC statewide nesting totals, 2025</a>; <a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
+{#- all-sources:start (every link in a section's Sources line is here; keep the count in the summary right) -#}
+<details class="src-fold src-all"><summary>Show all 62 sources</summary>
+<p class="sources-group">Agencies and official records</p>
+<ul class="sources">
+  <li><a href="{{ sp.noaa }}">NOAA Fisheries: loggerhead turtle species profile</a></li>
+  <li><a href="https://www.fws.gov/species/loggerhead-sea-turtle-caretta-caretta">US Fish and Wildlife Service: loggerhead sea turtle</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/3720/noaa_3720_DS1.pdf">National Marine Fisheries Service and US Fish and Wildlife Service (2008). Recovery plan for the northwest Atlantic population of the loggerhead sea turtle, second revision</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/s3//2023-03/Signed_5YrReview_NWAtlantic_Loggerhead.pdf">National Marine Fisheries Service and US Fish and Wildlife Service (2023). Loggerhead sea turtle, Northwest Atlantic Ocean population: 5-year review</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/23687/noaa_23687_DS1.pdf">National Marine Fisheries Service and US Fish and Wildlife Service (2020). Loggerhead sea turtle, North Pacific Ocean population: 5-year review</a></li>
+  <li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a></li>
+  <li><a href="https://iucn-mtsg.org/updates/2015-loggerhead-redlist-assessments">IUCN/SSC Marine Turtle Specialist Group (2015). New loggerhead Red List assessments published</a></li>
+  <li><a href="https://www.iucn-mtsg.org/statuses">IUCN/SSC Marine Turtle Specialist Group: Red List assessments by population</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/green-turtle">NOAA Fisheries: green turtle</a></li>
+  <li><a href="https://sanctuaries.noaa.gov/magazine/5/grays-reef/">NOAA Office of National Marine Sanctuaries: Gray's Reef, Earth Is Blue magazine</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/west-coast/science-data/loggerhead-turtle-research">NOAA Fisheries, West Coast: loggerhead turtle research</a></li>
+  <li><a href="https://www.dnr.sc.gov/marine/turtles/cc.htm">South Carolina Department of Natural Resources, Marine Turtle Conservation Program: loggerhead sea turtle</a></li>
+  <li><a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/turtles/biology-research-conservation">Queensland Government: marine turtle biology, research and conservation</a></li>
+  <li><a href="https://www.environment.nsw.gov.au/sites/default/files/rescued-sea-turtles-treatment-care-guidelines-210143.pdf">New South Wales Government: guidelines for the initial treatment and care of rescued sea turtles</a></li>
+  <li><a href="https://www.floridamuseum.ufl.edu/earth-systems/blog/tell-me-about-sea-turtle-adaptations/">Florida Museum of Natural History, Thompson Earth Systems Institute: sea turtle adaptations</a></li>
+  <li><a href="https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7975">Ernst, Altenburg and Barbour. Turtles of the World: Caretta caretta. Hosted by Naturalis Biodiversity Center</a></li>
+  <li><a href="https://iucn-mtsg.org/s/06-taxonomy-external-morphology-and-species-identification.pdf">Pritchard and Mortimer (1999). Taxonomy, external morphology and species identification. In Research and Management Techniques for the Conservation of Sea Turtles, IUCN/SSC Marine Turtle Specialist Group</a></li>
+</ul>
+<p class="sources-group">Florida: counts, beaches and rules</p>
+<ul class="sources">
+  <li><a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/loggerhead/">Florida Fish and Wildlife Conservation Commission: loggerhead nesting in Florida</a></li>
+  <li><a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/statewide/">Florida Fish and Wildlife Conservation Commission: 2025 statewide nesting totals</a></li>
+  <li><a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/beach-survey-totals/">Florida Fish and Wildlife Conservation Commission: index nesting beach survey totals, 1989 to 2025</a></li>
+  <li><a href="https://myfwc.com/media/3133/fwc-mtconservationhandbook.pdf">Florida Fish and Wildlife Conservation Commission (2016). Marine turtle conservation handbook</a></li>
+  <li><a href="https://myfwc.com/wildlifehabitats/wildlife/sea-turtle/where-to-view/">Florida Fish and Wildlife Conservation Commission: sea turtle viewing opportunities</a></li>
+  <li><a href="https://myfwc.com/media/4cqjtdue/seaturtle-sharethebeach-rackcard.pdf">Florida Fish and Wildlife Conservation Commission: Florida sea turtles, share the beach</a></li>
+  <li><a href="https://myfwc.com/news/all-news/sea-turtles-0326/">Florida Fish and Wildlife Conservation Commission (17 March 2026). FWC shares tips to protect nesting sea turtles</a></li>
+  <li><a href="https://myfwc.com/research/wildlife/sea-turtles/florida/faq/">Florida Fish and Wildlife Conservation Commission: sea turtle FAQ</a></li>
+  <li><a href="https://myfwc.com/wildlifehabitats/wildlife/sea-turtle/">Florida Fish and Wildlife Conservation Commission: sea turtle program</a></li>
+  <li><a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0300-0399/0379/Sections/0379.2431.html">Florida Statutes, section 379.2431: marine animals, regulation (Marine Turtle Protection Act)</a></li>
+  <li><a href="https://www.fws.gov/laws/endangered-species-act/section-11">US Endangered Species Act, section 11: penalties and enforcement</a></li>
+  <li><a href="https://www.fws.gov/locations/archie-carr-national-wildlife-refuge">US Fish and Wildlife Service: Archie Carr National Wildlife Refuge</a></li>
+  <li><a href="https://www.fws.gov/sites/default/files/documents/Archie_Carr_CCP.pdf">US Fish and Wildlife Service (2008). Archie Carr National Wildlife Refuge comprehensive conservation plan</a></li>
+  <li><a href="https://www.nps.gov/cana/learn/news/2026-turtle-watch-programs.htm">US National Park Service (12 May 2026). Canaveral National Seashore opens reservations for 2026 turtle watch programs</a></li>
+</ul>
+<p class="sources-group">The Mediterranean</p>
+<ul class="sources">
+  <li><a href="https://www.int-res.com/articles/esr2018/36/n036p229.pdf">Casale and others (2018). Mediterranean sea turtles: current knowledge and priorities for conservation and research. Endangered Species Research 36: 229 to 267</a></li>
+  <li><a href="https://www.seaturtle.org/mtn/archives/mtn131/mtn131p2.shtml">Margaritoulis, Rees, Dean and Riggall (2011). Reproductive data of loggerhead turtles in Laganas Bay, Zakynthos Island, Greece, 2003 to 2009. Marine Turtle Newsletter 131</a></li>
+  <li><a href="https://www.seaturtle.org/mtn/archives/mtn93/mtn93p5.shtml">Dimopoulos (2001). The National Marine Park of Zakynthos: a refuge for the loggerhead turtle in the Mediterranean. Marine Turtle Newsletter 93</a></li>
+  <li><a href="https://rm.coe.int/files50-2024-greece-laganas-bay-zakynthos-govt-report-2781-2555-2138-1/1680b1521f">Government of Greece (2024). Laganas Bay, Zakynthos: report to the Standing Committee of the Bern Convention, T-PVS/Files(2024)50</a></li>
+  <li><a href="https://rm.coe.int/files80-2024-greece-laganas-bay-zakynthos-archelon-report/1680b27025">ARCHELON (2024). Laganas Bay, Zakynthos: report to the Standing Committee of the Bern Convention, T-PVS/Files(2024)80</a></li>
+  <li><a href="https://rm.coe.int/files-2010-05-greece-thines-kiparissias-feb-2026-comp-2775-1330-7667-1/48802ab85e">MEDASSET (2026). Threats to marine turtles in Thines Kiparissias: complainant report to the Bern Convention</a></li>
+  <li><a href="https://rm.coe.int/open-file-akamas-peninsula-cyprus-government-report/16809f6c9a">Government of Cyprus (2020). Akamas Peninsula: report to the Standing Committee of the Bern Convention, T-PVS/Files(2020)60</a></li>
+</ul>
+<p class="sources-group">Britain and Ireland</p>
+<ul class="sources">
+  <li><a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell, Penrose, Witt and Godley (2020). Long-term insights into marine turtle sightings, strandings and captures around the UK and Ireland (1910 to 2018). Journal of the Marine Biological Association of the United Kingdom 100: 869 to 877</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2023-Turtle-Annual-Strandings-Report.pdf">Penrose and Westfield. British and Irish marine turtle strandings and sightings annual report 2023. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2024-Turtle-Annual-Strandings-Report.pdf">Penrose and Westfield. British and Irish marine turtle strandings and sightings annual report 2024. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2025-Turtle-Annual-Strandings-Report.pdf">Penrose and Westfield. British and Irish marine turtle strandings and sightings annual report 2025. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/turtle-information/">Marine Environmental Monitoring: turtle information</a></li>
+  <li><a href="https://www.royalnavy.mod.uk/news/2024/september/28/20240927-royal-navy-helps-return-rare-turtles-to-their-original-habitat">Royal Navy (28 September 2024). Royal Navy helps return rare turtles to their original habitat</a></li>
+</ul>
+<p class="sources-group">Research papers</p>
+<ul class="sources">
+  <li><a href="https://www.cec.org/files/sem/20231030/aaa033.pdf">Nichols, Resendiz, Seminoff and Resendiz (2000). Transpacific migration of a loggerhead turtle monitored by satellite telemetry. Bulletin of Marine Science 67: 937 to 947</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC42035/">Bowen and others (1995). Trans-Pacific migrations of the loggerhead turtle (Caretta caretta) demonstrated with mitochondrial DNA markers. Proceedings of the National Academy of Sciences 92: 3731 to 3734</a></li>
+  <li><a href="https://wc.arizona.edu/papers/93/46/09_1_m.html">Arizona Daily Wildcat (26 November 1999). UA researcher tracks migrating sea turtles</a></li>
+  <li><a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00666/full">Willson and others (2020). Evaluating the long-term trend and management of a globally important loggerhead population nesting on Masirah Island, Sultanate of Oman. Frontiers in Marine Science 7: 666</a></li>
+  <li><a href="https://herpconbio.org/Volume_13/Issue_1/Tucker_etal_2018.pdf">Tucker and others (2018). Revised clutch frequency estimates for Masirah Island loggerhead turtles. Herpetological Conservation and Biology 13: 158 to 166</a></li>
+  <li><a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F99FC198F6A3DA630998AE95F2F3E69D/S0030605320001180a.pdf/globally-important-refuge-for-the-loggerhead-sea-turtle-maio-island-cabo-verde.pdf">Patino-Martinez and others (2022). Globally important refuge for the loggerhead sea turtle: Maio Island, Cabo Verde. Oryx 56: 54 to 62</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0063525">Nel, Punt and Hughes (2013). Are coastal protected areas always effective in achieving population recovery for nesting sea turtles? PLOS ONE 8: e63525</a></li>
+  <li><a href="https://open.uct.ac.za/bitstreams/70edd8ec-8f7c-4eb5-b4af-752a6cb7b448/download">Wright. Loggerhead and leatherback nesting activity along the Maputaland coast, South Africa. Master's thesis, University of Cape Town</a></li>
+  <li><a href="https://www.int-res.com/articles/esr2007/3/n003p133.pdf">Marcovaldi and Chaloupka (2007). Conservation status of the loggerhead sea turtle in Brazil: an encouraging outlook. Endangered Species Research 3: 133 to 143</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2005/1031/park.pdf">Parker, Cooke and Balazs (2005). Diet of oceanic loggerhead sea turtles (Caretta caretta) in the central North Pacific. Fishery Bulletin 103: 142 to 152</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3953841/">Mansfield and others (2014). First satellite tracks of neonate sea turtles redefine the 'lost years' oceanic niche. Proceedings of the Royal Society B</a></li>
+  <li><a href="https://oceanweb.sites.oasis.unc.edu/www.unc.edu/depts/oceanweb/turtles/regionalfields.html">Lohmann Lab, University of North Carolina at Chapel Hill: regional magnetic fields as navigational markers for sea turtles</a></li>
+  <li><a href="https://www.sfu.ca/biology/faculty/dill/publications/81-XN9KE13FCFXVV215.pdf">Heithaus, Frid and Dill (2002). Shark-inflicted injury frequencies, escape ability, and habitat use of green and loggerhead turtles. Marine Biology 140: 229 to 236</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6685635/">Iverson and others (2019). Loggerhead sea turtle (Caretta caretta) diving changes with productivity, behavioral mode, and sea surface temperature. PLOS ONE 14: e0220372</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1629053/">Hochscheid, Bentivegna and Hays (2005). First records of dive durations for a hibernating sea turtle. Biology Letters 1: 82 to 86</a></li>
+  <li><a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2017.00260/full">Swimmer and others (2017). Sea turtle bycatch mitigation in US longline fisheries. Frontiers in Marine Science 4: 260</a></li>
+  <li><a href="https://accstr.ufl.edu/wp-content/uploads/sites/419/Pfaller_et_al_Biodiversity_Notes_2006.pdf">Pfaller and others (2006). Distribution patterns of epibionts on the carapace of loggerhead turtles, Caretta caretta. JMBA2 Biodiversity Records</a></li>
+  <li><a href="https://www.mdpi.com/1424-2818/12/5/203">Ingels and others (2020). Meiofauna life on loggerhead sea turtles: diversely structured abundance and biodiversity hotspots that challenge the meiofauna paradox. Diversity 12: 203</a></li>
+</ul>
+</details>
+{#- all-sources:end -#}
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+<script>
+/* Folding. On phones the contents list starts closed; on wider screens it stays open.
+   Before printing, every folded list opens. Without this script everything is open. */
+(function () {
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+  var set = function () {
+    folds.forEach(function (el) {
+      var n = el.getAttribute("data-fold-name");
+      if (narrow.matches) { el.open = false; if (n) el.setAttribute("name", n); }
+      else { el.removeAttribute("name"); el.open = true; }
+    });
+  };
+  set();
+  if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+    if (s && !narrow.matches) e.preventDefault();
+  });
+  var shut = [];
+  window.addEventListener("beforeprint", function () {
+    shut = [].slice.call(document.querySelectorAll(".species-main details:not([open])"));
+    shut.forEach(function (el) { el.removeAttribute("name"); el.open = true; });
+  });
+  window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; set(); });
+})();
+</script>

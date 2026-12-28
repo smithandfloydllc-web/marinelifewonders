@@ -103,6 +103,9 @@
  },
  {
   "slug": "loggerhead-sea-turtle",
+  "custom": true,
+  "modified": "2026-12-28",
+  "reviewed": "2026-12-28",
   "name": "Loggerhead sea turtle",
   "sci": "Caretta caretta",
   "wiki": "https://en.wikipedia.org/wiki/Loggerhead_sea_turtle",
@@ -112,9 +115,9 @@
    "https://www.iucnredlist.org/species/3897/119333622"
   ],
   "group": "Hard-shelled sea turtle",
-  "title": "Loggerhead Sea Turtle: Size, Diet, Nesting and Status",
-  "description": "The loggerhead is the most common sea turtle nesting in the US: 2.5 to 3.5 feet long, up to 350 pounds, with a huge head and crushing jaws. Diet, nesting and status, with sources.",
-  "lead": "The loggerhead sea turtle (Caretta caretta) is named for its large head and powerful jaws, which crush shellfish. Adults are 2.5 to 3.5 feet long and weigh 200 to 350 pounds, and loggerheads are the most common sea turtle nesting in the United States.",
+  "title": "Loggerhead Sea Turtle: Size, Weight, Diet, Lifespan and Nesting",
+  "description": "How big is a loggerhead sea turtle? About 3 feet along the shell and 200 to 350 pounds. Plus what it eats, how long it lives, nesting season and Florida's beach rules.",
+  "lead": "The loggerhead sea turtle (Caretta caretta) is 2.5 to 3.5 feet (0.8 to 1.1 m) long and weighs 200 to 350 pounds (91 to 159 kg). It is named for its large head, whose jaws crush shellfish, and it is the most common sea turtle nesting in the United States.",
   "facts": [
    [
     "Scientific name",
@@ -126,11 +129,23 @@
    ],
    [
     "Length",
-    "2.5 to 3.5 feet (about 0.8 to 1.1 m)"
+    "2.5 to 3.5 feet (about 0.8 to 1.1 m); NOAA does not say what this measures"
+   ],
+   [
+    "Shell length",
+    "Adults in the southeastern US average about 3 feet (92 cm), in a straight line"
    ],
    [
     "Weight",
-    "200 to 350 pounds"
+    "200 to 350 pounds (91 to 159 kg)"
+   ],
+   [
+    "Largest reported",
+    "Shell 4 feet (1.23 m); 992 pounds (450 kg). No verified record"
+   ],
+   [
+    "Hatchling",
+    "Shell 1.8 inches (45 mm); 0.7 ounces (20 g)"
    ],
    [
     "Lifespan",
@@ -142,7 +157,19 @@
    ],
    [
     "Diet",
-    "Mostly bottom-dwelling invertebrates: whelks, conch, crabs, horseshoe crabs"
+    "Mollusks, crabs and horseshoe crabs near the coast; jellyfish and other floating animals when young"
+   ],
+   [
+    "Nesting",
+    "Every 2 to 3 years; 3 to 5 nests of about 100 eggs; April to September in the US"
+   ],
+   [
+    "Incubation",
+    "About two months; 42 to 75 days"
+   ],
+   [
+    "Florida nests",
+    "100,951 counted in 2025"
    ],
    [
     "Range",
@@ -157,51 +184,7 @@
     "9 populations listed: 5 endangered, 4 threatened"
    ]
   ],
-  "sections": [
-   {
-    "h": "A head built for shellfish",
-    "p": [
-     "The loggerhead's oversized head holds the muscles for jaws strong enough to crush hard-shelled prey. Coastal juveniles and adults eat mostly bottom-dwelling invertebrates such as whelks, conch, crabs and horseshoe crabs. Adults have a slightly heart-shaped, reddish-brown shell and a pale yellow underside."
-    ]
-   },
-   {
-    "h": "Years at sea, then the coast",
-    "p": [
-     "Loggerhead hatchlings and juveniles spend their first 7 to 15 years in the open ocean, where they eat floating food, sometimes including plastic. They then move to coastal waters for another decade or more before they mature. Some journeys are enormous: Pacific loggerheads that hatch in Japan and Australia have been satellite-tracked to feeding grounds off Baja California, Peru and Chile, nearly 8,000 miles away."
-    ]
-   },
-   {
-    "h": "Nesting in the United States",
-    "p": [
-     "More loggerheads nest in the US than any other sea turtle: well over 100,000 nests a year, along the beaches of Florida, Georgia, South Carolina, North Carolina and the Gulf coast. Females lay three to five nests a season, about two weeks apart, with roughly 100 eggs in each. Only two nesting groups in the world exceed 10,000 females a year: peninsular Florida and Oman.",
-     "In loggerhead nests, the temperature of the sand decides the hatchlings' sex: cooler nests produce males and warmer nests produce females."
-    ]
-   },
-   {
-    "h": "Threats",
-    "p": [
-     "Bycatch in fishing gear is the greatest continuing threat. Others include hunting of turtles and eggs, coastal development and beachfront lighting, vessel strikes, marine debris and hotter, eroding beaches. Some populations have fallen sharply: the North Pacific population, which nests only in Japan, has declined 50 to 90 percent over the last 60 years, and South Pacific nesting females have dropped from about 3,500 a year in 1977 to around 500."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "How big do loggerhead sea turtles get?",
-    "Adults are 2.5 to 3.5 feet long and weigh 200 to 350 pounds, according to NOAA Fisheries."
-   ],
-   [
-    "Why are they called loggerheads?",
-    "For their unusually large heads, which hold the jaw muscles they use to crush shellfish."
-   ],
-   [
-    "Are loggerhead sea turtles endangered?",
-    "The IUCN lists the loggerhead as Vulnerable. Under the US Endangered Species Act, five of its nine populations are endangered and four are threatened."
-   ],
-   [
-    "Where do loggerheads nest in the US?",
-    "Mainly in Florida, plus Georgia, South Carolina, North Carolina and the Gulf coast. US beaches see more than 100,000 loggerhead nests a year."
-   ]
-  ]
+  "faq": []
  },
  {
   "slug": "leatherback-sea-turtle",
@@ -280,7 +263,9 @@
  },
  {
   "slug": "hawksbill-sea-turtle",
-  "modified": "2026-12-24",
+  "custom": true,
+  "modified": "2026-12-28",
+  "reviewed": "2026-12-28",
   "name": "Hawksbill sea turtle",
   "sci": "Eretmochelys imbricata",
   "wiki": "https://en.wikipedia.org/wiki/Hawksbill_sea_turtle",
@@ -290,9 +275,9 @@
    "https://www.iucnredlist.org/species/8005/12881238"
   ],
   "group": "Hard-shelled sea turtle",
-  "title": "Hawksbill Sea Turtle: Size, Diet, Shell and Status",
-  "description": "The hawksbill is a critically endangered coral reef turtle with a hawk-like beak: 2 to 3.5 feet long, 100 to 150 pounds, living mainly on sponges. Diet, nesting and threats, with sources.",
-  "lead": "The hawksbill sea turtle (Eretmochelys imbricata) is a coral reef turtle with a narrow, hawk-like beak and a beautifully patterned shell. Adults are 2 to 3.5 feet long and weigh 100 to 150 pounds. The IUCN lists it as Critically Endangered.",
+  "title": "Hawksbill Sea Turtle Facts: Size, Shell, Diet and Why It Is Endangered",
+  "description": "Hawksbill sea turtle facts: a shell of 2 to 3 feet, 100 to 150 pounds, a diet of sponges, and why it is Critically Endangered. Plus how to spot real tortoiseshell.",
+  "lead": "The hawksbill sea turtle (Eretmochelys imbricata) is a small tropical sea turtle with a hooked beak and a shell of overlapping plates. Its shell is 2 to 3 feet (0.6 to 0.9 m) long and it weighs 100 to 150 pounds (45 to 68 kg). It eats mainly sponges, and it is Critically Endangered because of the trade in its shell.",
   "facts": [
    [
     "Scientific name",
@@ -304,15 +289,23 @@
    ],
    [
     "Length",
-    "2 to 3.5 feet (about 0.6 to 1.1 m)"
+    "2 to 3.5 feet (about 0.6 to 1.1 m); NOAA does not say what this measures"
    ],
    [
     "Shell length",
-    "2 to 3 feet (about 0.6 to 0.9 m)"
+    "2 to 3 feet (0.6 to 0.9 m); nesting females average 2 ft 8 in (82 cm)"
    ],
    [
     "Weight",
-    "100 to 150 pounds"
+    "100 to 150 pounds (45 to 68 kg)"
+   ],
+   [
+    "Largest measured",
+    "Shell 3 ft 2 in (95.5 cm); 170 pounds (77.3 kg). No verified record"
+   ],
+   [
+    "Hatchling",
+    "Shell 1.5 to 1.7 inches (3.9 to 4.2 cm); about half an ounce (13 g)"
    ],
    [
     "Lifespan",
@@ -327,8 +320,16 @@
     "Mainly sea sponges; also algae, corals, mollusks, crustaceans and jellyfish"
    ],
    [
+    "Nesting",
+    "3 to 5 nests in a season, about 130 to 160 eggs each, every 1 to 5 years"
+   ],
+   [
     "Range",
     "Tropical and subtropical Atlantic, Pacific and Indian oceans, mainly on coral reefs"
+   ],
+   [
+    "Killed for the shell trade",
+    "About 9 million between 1844 and 1992 (an estimate)"
    ],
    [
     "IUCN Red List",
@@ -339,50 +340,7 @@
     "Endangered (listed 1970)"
    ]
   ],
-  "sections": [
-   {
-    "h": "The beak and the shell",
-    "p": [
-     "Hawksbills have a tapered head and a narrow, pointed beak shaped like a hawk's, with a V-shaped lower jaw. Their shell is mottled amber, orange, red, yellow, black and brown, with overlapping scutes and a serrated back edge. NOAA Fisheries gives the shell as 2 to 3 feet (0.6 to 0.9 m) long. That shell is the reason for much of their decline."
-    ]
-   },
-   {
-    "h": "A sponge-eater on the reef",
-    "p": [
-     "Hawksbills spend roughly their first 1 to 5 years in the open sea, then settle in nearshore habitats, especially healthy coral reefs. NOAA Fisheries calls them the only sea turtle that can survive on a diet made up mainly of sponges. They also eat algae, corals, mollusks, crustaceans, sea urchins, small fish and jellyfish, and in Hawaii, where sponges are scarce, they eat whatever is available."
-    ]
-   },
-   {
-    "h": "Nesting",
-    "p": [
-     "Females nest every 1 to 5 years, usually on small, isolated pocket beaches, laying three to five nests a season with about 130 to 160 eggs in each. The largest nesting populations are in Australia and the Solomon Islands. In the US, 500 to 1,000 nests are laid each year on Mona Island, Puerto Rico, while only 10 to 25 females nest in Hawaii."
-    ]
-   },
-   {
-    "h": "Threats",
-    "p": [
-     "Hawksbill shell, sold as \"tortoiseshell,\" has long been carved into jewelry and trinkets, and illegal hunting continues in many places. International trade in sea turtle products is banned under CITES Appendix I. The species also faces bycatch, loss of nesting beaches and coral reef habitat, egg predation, vessel strikes, debris and changing ocean conditions."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "How big do hawksbill sea turtles get?",
-    "Adults are 2 to 3.5 feet long and weigh 100 to 150 pounds, according to NOAA Fisheries. It gives the shell as 2 to 3 feet long."
-   ],
-   [
-    "What do hawksbill sea turtles eat?",
-    "Mainly sea sponges. They are the only sea turtle that can live on a diet made up mostly of sponges, though they also eat algae, corals, mollusks and other invertebrates."
-   ],
-   [
-    "Why are hawksbills critically endangered?",
-    "Mostly because of hunting for their shell, sold as tortoiseshell, along with bycatch and the loss of nesting beaches and coral reefs."
-   ],
-   [
-    "Where do hawksbills live?",
-    "In tropical and subtropical waters of the Atlantic, Pacific and Indian oceans, mainly around coral reefs."
-   ]
-  ]
+  "faq": []
  },
  {
   "slug": "kemps-ridley-sea-turtle",

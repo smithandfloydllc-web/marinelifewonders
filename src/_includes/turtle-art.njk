@@ -171,3 +171,136 @@
 })();
 </script>
 {% endmacro %}
+
+{#- You beside a hard-shelled turtle. The turtle is seen from above and turned head up, with the rear tip of its
+    shell level with the person's feet, so that the shell's length reads against the person's height. A bracket
+    marks the shell, and a dashed line marks the largest shell on record.
+    o: { key: a hardTurtle key; name: "hawksbill"; shellM, shellFt, shellText: a typical adult's shell;
+         recordM, recordFt, recordText: the largest shell we can source; recordLab: its label on the drawing
+         ("Largest measured"); recordSay: the same in a sentence ("the largest we found a measurement for");
+         cm, feet, inches: the default person }.
+    Without JavaScript the form stays hidden and the picture and sentence stand as they are. -#}
+{% macro youBesideShell(o) %}
+{%- from "whale-art.njk" import standing -%}
+{%- set k = o.shellM / 100 -%}
+{%- set h = o.cm / 100 -%}
+{%- set cx = (1.2 + 82 * k) | round(3) -%}
+{%- set wide = (cx + 82 * k + 0.2) | round(2) -%}
+{%- set top = ((o.recordM if o.recordM > h else h) + 0.32) | round(2) -%}
+<div class="you-tool" data-you-shell data-shell-m="{{ o.shellM }}" data-record-m="{{ o.recordM }}" data-name="{{ o.name }}" data-wide="{{ wide }}" data-say="{{ o.recordSay }}">
+  <fieldset class="you-form" hidden>
+    <legend class="you-title">Enter your height</legend>
+    <label>Feet <input type="number" inputmode="numeric" min="1" max="8" step="1" value="{{ o.feet }}" data-you-ft></label>
+    <label>Inches <input type="number" inputmode="numeric" min="0" max="11" step="1" value="{{ o.inches }}" data-you-in></label>
+    <span class="you-or">or</span>
+    <label>Centimeters <input type="number" inputmode="numeric" min="50" max="250" step="1" value="{{ o.cm }}" data-you-cm></label>
+  </fieldset>
+  <figure class="scale-art scale-art--s">
+    <svg viewBox="-0.15 {{ -top }} {{ wide + 0.15 }} {{ (top + 0.3) | round(2) }}" role="img" aria-labelledby="you-desc" data-you-svg>
+      <title id="you-desc" data-you-alt>Scale drawing. A typical adult {{ o.name }} seen from above and turned head up, its shell {{ o.shellFt }} or {{ o.shellText }} long, beside a standing person {{ o.feet }} feet {{ o.inches }} inches or {{ o.cm }} centimeters tall. A dashed line marks {{ o.recordSay }}, {{ o.recordFt }} or {{ o.recordText }}.</title>
+      <path class="sc-rule" d="M0.9,{{ -o.recordM }} H{{ wide }}"/>
+      <text class="sc-lab" x="{{ wide }}" y="{{ (-o.recordM - 0.05) | round(2) }}" text-anchor="end">{{ o.recordLab }}: {{ o.recordFt }} ({{ o.recordText }})</text>
+      {{ hardTurtle(o.key, "translate(" + cx + "," + ((-100 * k) | round(4)) + ") rotate(90) scale(" + (k | round(5)) + ")") }}
+      <path class="sc-tick" d="M0.98,0 V{{ -o.shellM }} M0.92,0 H1.04 M0.92,{{ -o.shellM }} H1.04"/>
+      <text class="sc-lab" x="0.95" y="{{ (-o.shellM / 2) | round(3) }}" text-anchor="middle" transform="rotate(-90 0.95 {{ (-o.shellM / 2) | round(3) }})" dy="-0.05">Shell: {{ o.shellFt }} ({{ o.shellText }})</text>
+      <path class="sc-ground" d="M-0.15,0 H0.86"/>
+      <g data-you-stand transform="translate(0.4,0) scale({{ h / 100 }})">{{ standing("") }}</g>
+      <text class="sc-lab" x="0.4" y="0.17" text-anchor="middle" data-you-lab>You: {{ o.feet }} ft {{ o.inches }} in</text>
+    </svg>
+    <figcaption>Drawn to scale. The turtle is seen from above and turned head up, and the rear tip of its shell is level with your feet. Lengths are of the shell, not the whole animal. Drawing: Marine Life Wonders.</figcaption>
+  </figure>
+  <p class="you-out" data-you-out aria-live="polite">At {{ o.feet }} ft {{ o.inches }} in ({{ o.cm }} cm), you are {{ (h / o.shellM) | round(1) }} times as tall as a typical adult {{ o.name }}'s shell is long. Stood on end, that shell would come {{ (o.shellM / h * 100) | round | int }}% of the way up you, and {{ o.recordSay }} {{ (o.recordM / h * 100) | round | int }}%.</p>
+</div>
+{% endmacro %}
+
+{#- The script for youBesideShell. Put it once, after the tool. -#}
+{% macro youShellScript() %}
+<script>
+/* Height tool. Reads the visitor's height, redraws the standing person to scale and rewrites the sentence.
+   Nothing is sent or stored. */
+(function () {
+  var box = document.querySelector("[data-you-shell]"); if (!box) return;
+  var S = parseFloat(box.getAttribute("data-shell-m")), R = parseFloat(box.getAttribute("data-record-m")), W = parseFloat(box.getAttribute("data-wide")), name = box.getAttribute("data-name"), say = box.getAttribute("data-say");
+  var q = function (s) { return box.querySelector(s); };
+  var ft = q("[data-you-ft]"), inch = q("[data-you-in]"), cm = q("[data-you-cm]"), svg = q("[data-you-svg]");
+  var stand = q("[data-you-stand]"), out = q("[data-you-out]"), lab = q("[data-you-lab]"), alt = q("[data-you-alt]");
+  var standAt = stand.getAttribute("transform").replace(/scale\([^)]*\)/, ""), alt0 = alt.textContent;
+  var draw = function (c, done) {
+    if (!(c >= 50 && c <= 250)) { if (done) out.textContent = "Enter a height between 50 and 250 centimeters (1 ft 8 in and 8 ft 2 in)."; return; }
+    var h = c / 100, top = Math.max(R, h) + 0.32;
+    stand.setAttribute("transform", standAt + "scale(" + (h / 100).toFixed(5) + ")");
+    svg.setAttribute("viewBox", "-0.15 " + (-top).toFixed(2) + " " + (W + 0.15).toFixed(2) + " " + (top + 0.3).toFixed(2));
+    var total = Math.round(c / 2.54), f = Math.floor(total / 12), i2 = total % 12, tall = f + " ft " + i2 + " in (" + Math.round(c) + " cm)";
+    var times = (h / S).toFixed(1).replace(/\.0$/, "");
+    var first = h >= S ? "you are " + times + " times as tall as a typical adult " + name + "'s shell is long." : "you are shorter than a typical adult " + name + "'s shell is long.";
+    lab.textContent = "You: " + f + " ft " + i2 + " in";
+    out.textContent = "At " + tall + ", " + first + " Stood on end, that shell would come " + Math.round(S / h * 100) + "% of the way up you, and " + say + " " + Math.round(R / h * 100) + "%.";
+    alt.textContent = alt0.replace(/beside a standing person .*? tall\./, "beside a standing person " + tall + " tall.");
+  };
+  var fromImperial = function (e) { var c = ((parseFloat(ft.value) || 0) * 12 + (parseFloat(inch.value) || 0)) * 2.54; cm.value = Math.round(c); draw(c, e.type === "change"); };
+  var fromMetric = function (e) { var c = parseFloat(cm.value); if (c >= 50 && c <= 250) { var t = Math.round(c / 2.54); ft.value = Math.floor(t / 12); inch.value = t % 12; } draw(c, e.type === "change"); };
+  ["input", "change"].forEach(function (t) { ft.addEventListener(t, fromImperial); inch.addEventListener(t, fromImperial); cm.addEventListener(t, fromMetric); });
+  q(".you-form").hidden = false;
+})();
+</script>
+{% endmacro %}
+
+{#- A sea turtle's head seen from above, snout up, as a diagram and not to scale. It shows the two things a
+    field guide asks about: the shape of the snout and the scales between the eyes (prefrontals), which are
+    tinted. key: "hawksbill" (narrow head, pointed beak, two pairs), "green" (short round snout, one pair) or
+    "loggerhead" (broad heavy head, two pairs, often with a small extra scale between them).
+    Scale counts follow Pritchard and Mortimer (1999), the IUCN/SSC Marine Turtle Specialist Group manual. -#}
+{% macro headTop(key, alt) %}
+{%- set H = {
+  "hawksbill":  { "out": "M50,4 C52,10 55,17 60,25 C68,38 74,56 73,76 C72,96 62,114 50,116 C38,114 28,96 27,76 C26,56 32,38 40,25 C45,17 48,10 50,4 Z", "ex": 21, "ey": 52, "x0": 38, "x1": 62, "y0": 30, "y1": 60, "pairs": 2 },
+  "green":      { "out": "M50,24 C62,24 72,34 76,50 C80,68 78,90 70,104 C64,112 56,116 50,116 C44,116 36,112 30,104 C22,90 20,68 24,50 C28,34 38,24 50,24 Z", "ex": 26, "ey": 54, "x0": 36, "x1": 64, "y0": 34, "y1": 62, "pairs": 1 },
+  "loggerhead": { "out": "M50,13 C62,13 74,20 82,36 C90,52 92,80 86,98 C80,112 64,118 50,118 C36,118 20,112 14,98 C8,80 10,52 18,36 C26,20 38,13 50,13 Z", "ex": 31, "ey": 54, "x0": 33, "x1": 67, "y0": 30, "y1": 64, "pairs": 2 }
+}[key] -%}
+{%- set mid = (H.y0 + H.y1) / 2 -%}
+<svg class="head-art head-{{ key }}" viewBox="0 0 100 122" role="img" aria-label="{{ alt }}">
+  <path class="h-skin" d="{{ H.out }}"/>
+  <path class="h-scale" d="M{{ H.x0 }},{{ H.y0 + 3 }} Q50,{{ H.y0 - 4 }} {{ H.x1 }},{{ H.y0 + 3 }} L{{ H.x1 + 2 }},{{ H.y1 }} Q50,{{ H.y1 + 5 }} {{ H.x0 - 2 }},{{ H.y1 }} Z"/>
+  <path class="h-seam" d="M50,{{ H.y0 - 0.5 }} V{{ H.y1 + 2.5 }}{% if H.pairs == 2 %} M{{ H.x0 - 1 }},{{ mid }} H{{ H.x1 + 1 }}{% endif %}"/>
+  {%- if key == "loggerhead" %}
+  <path class="h-scale h-extra" d="M50,{{ mid - 6 }} L55,{{ mid }} L50,{{ mid + 6 }} L45,{{ mid }} Z"/>
+  {%- endif %}
+  <ellipse class="h-eye" cx="{{ 50 - H.ex }}" cy="{{ H.ey }}" rx="3.4" ry="5"/>
+  <ellipse class="h-eye" cx="{{ 50 + H.ex }}" cy="{{ H.ey }}" rx="3.4" ry="5"/>
+  <path class="h-nose" d="M47,{{ H.y0 - 8 }} v.1 M53,{{ H.y0 - 8 }} v.1"/>
+</svg>
+{% endmacro %}
+
+{#- Scutes in cross-section, as a diagram and not to scale: the hawksbill's overlap like roof shingles, with the
+    free edge pointing to the rear, and another sea turtle's meet edge to edge. kind: "overlap" or "meet". -#}
+{% macro scuteEdge(kind, alt) %}
+<svg class="scute-art scute-{{ kind }}" viewBox="0 0 200 70" role="img" aria-label="{{ alt }}">
+  <path class="sc-bone" d="M8,56 C60,40 140,40 192,56 L192,64 C140,50 60,50 8,64 Z"/>
+  {%- for i in range(0, 5) %}
+  {%- set x = 10 + i * 36 -%}{%- set x2 = x + (46 if kind == "overlap" else 36) -%}
+  {%- set y = 55.5 - 11.2 * (1 - ((x - 100) / 92) * ((x - 100) / 92)) -%}
+  {%- set y2 = 55.5 - 11.2 * (1 - ((x2 - 100) / 92) * ((x2 - 100) / 92)) - (6 if kind == "overlap" and i < 4 else 0) %}
+  <path class="sc-plate" d="M{{ x }},{{ y | round(1) }} L{{ (x2 if x2 < 190 else 190) }},{{ y2 | round(1) }} L{{ (x2 if x2 < 190 else 190) }},{{ (y2 - 5) | round(1) }} L{{ x }},{{ (y - 5) | round(1) }} Z"/>
+  {%- endfor %}
+  <path class="sc-arrow" d="M150,12 H184 M178,7 L184,12 L178,17"/>
+  <text class="sc-dir" x="146" y="15.5" text-anchor="end">Toward the tail</text>
+</svg>
+{% endmacro %}
+
+{#- Tortoiseshell under a magnifier, as a diagram: in real shell a dark patch is made of tiny spots of pigment;
+    in a plastic imitation the patch is smooth and even. After the description in Hainschwang and Leggio (2006),
+    Gems & Gemology 42: 36 to 52. Redrawn, not copied. kind: "real" or "plastic". -#}
+{% macro lensView(kind, alt) %}
+<svg class="lens-art lens-{{ kind }}" viewBox="0 0 120 120" role="img" aria-label="{{ alt }}">
+  <clipPath id="lens-{{ kind }}"><circle cx="60" cy="60" r="52"/></clipPath>
+  <circle class="l-amber" cx="60" cy="60" r="52"/>
+  <g clip-path="url(#lens-{{ kind }})">
+  {%- if kind == "real" %}
+    <path class="l-dot" d="{% for i in range(0, 230) %}{%- set x = 22 + (i * 47) % 71 + ((i * 13) % 7) * 0.6 -%}{%- set y = 34 + (i * 29) % 61 + ((i * 17) % 5) * 0.7 -%}{%- set dx = (x - 58) / 38 -%}{%- set dy = (y - 66) / 31 -%}{% if dx * dx + dy * dy < 1 %}M{{ x | round(1) }},{{ y | round(1) }} v.01 {% endif %}{% endfor %}"/>
+    <path class="l-dot l-far" d="{% for i in range(0, 26) %}M{{ (14 + (i * 53) % 92) }},{{ (12 + (i * 31) % 22) }} v.01 {% endfor %}"/>
+  {%- else %}
+    <path class="l-blot" d="M22,62 C20,40 44,30 62,36 C82,30 100,48 96,68 C100,90 78,104 60,98 C40,106 20,88 22,62 Z"/>
+  {%- endif %}
+  </g>
+  <circle class="l-rim" cx="60" cy="60" r="52"/>
+</svg>
+{% endmacro %}
