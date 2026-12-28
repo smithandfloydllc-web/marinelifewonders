@@ -11,6 +11,8 @@ permalink: /start-here/
 ---
 {% from "pic.njk" import headPhoto %}
 {% set b = books | bookBySlug("marine-biology") %}
+{#- Every figure on this page was read at its source on this date. -#}
+{% set pageReviewed = "2026-12-28" %}
 <article class="wrap">
   <header class="page-head page-head--photo">
   <div class="page-head-text">
@@ -100,7 +102,7 @@ permalink: /start-here/
         <li><a href="/books/marine-conservation/"><cite>Marine Conservation</cite></a>: what threatens the ocean and what works to protect it</li>
       </ol>
       <p>Want more after that? See our <a href="/marine-biology/best-books/">marine biology reading guide</a>, from Rachel Carson to college textbooks.</p>
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">On this page</p>

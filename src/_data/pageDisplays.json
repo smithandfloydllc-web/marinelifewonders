@@ -1,0 +1,45 @@
+{
+  "ocean-pollution": {
+    "plastic": [
+      { "value": "19–23", "label": "million tonnes of plastic waste entered lakes, rivers and seas in 2016" },
+      { "value": "75–199", "label": "million tonnes of plastic are in the ocean now" },
+      { "value": "79,000", "label": "tonnes of plastic, at least, float in the Great Pacific Garbage Patch" },
+      { "value": "46%", "label": "of that patch's plastic, at least, is fishing nets, by weight" }
+    ],
+    "deadZone": {
+      "max": 4402,
+      "rows": [
+        { "who": "2026 dead zone", "tag": "Measured", "sub": "The second smallest in 40 years of surveys", "value": 1332, "text": "1,332 sq mi (3,450 sq km)" },
+        { "who": "2025 dead zone", "tag": "Measured", "value": 4402, "text": "4,402 sq mi (11,400 sq km)" },
+        { "who": "Five-year average", "value": 3745, "text": "3,745 sq mi (9,700 sq km)" },
+        { "who": "Task force goal", "tag": "Goal", "sub": "For the five-year average, by 2035", "value": 1900, "text": "Under 1,900 sq mi (5,000 sq km)" }
+      ]
+    },
+    "habitats": [
+      {
+        "icon": "net",
+        "name": "Bottom trawling",
+        "harm": "A bottom trawl is a net towed along the seafloor. On sand, mud and gravel, one pass removes 6% to 41% of seabed animal life, depending on the gear, and recovery takes a median of 1.9 to 6.4 years. Deep-sea coral can be reduced to rubble and may not grow back for hundreds of years, if ever.",
+        "helps": "Closing areas to gear that touches the seafloor. One protected area off the US East Coast, set up in 2016, covers more than 38,000 square miles (about 98,000 square kilometers)."
+      },
+      {
+        "icon": "seawall",
+        "name": "Coastal building",
+        "harm": "Seawalls and other shoreline armor can eliminate habitat by stopping beaches and wetlands from moving inland. The coastal watersheds of the lower 48 US states lost about 80,000 acres (32,000 hectares) of wetlands a year from 2004 to 2009. The world had a net loss of 284,000 hectares (about 700,000 acres) of mangroves between 2000 and 2020.",
+        "helps": "Living shorelines, which hold a shore in place with plants, sand, rock or oyster shells where a concrete seawall would otherwise go."
+      },
+      {
+        "icon": "drop",
+        "name": "Pollution",
+        "harm": "Nutrient runoff turns living seabed into dead zones, which NOAA calls biological deserts. Seagrass meadows have lost 29% of their known area since records began in 1879, and falling water quality was the most common cause where one was known.",
+        "helps": "Keeping nutrients on the farm: fertilizer and manure applied in the right amount at the right time, cover crops on bare fields, and trees, shrubs and grasses planted along fields that border water."
+      },
+      {
+        "icon": "heat",
+        "name": "Warming",
+        "harm": "Water that is too warm makes corals expel the algae living in their tissues and turn white, which is called bleaching. From January 2023 to September 2025, bleaching-level heat stress reached about 84% of the world's reef area. Northern California lost more than 90% of its bull kelp canopy along more than 350 kilometers (about 220 miles) of coast after ocean warming from 2014 to 2017, a sea star die-off and a boom in sea urchins.",
+        "helps": "Cutting greenhouse gases helps reefs most in the long term. In the short term, less polluted runoff and less overfishing give a reef a better chance of surviving a bleaching event."
+      }
+    ]
+  }
+}
