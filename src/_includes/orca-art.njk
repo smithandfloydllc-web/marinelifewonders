@@ -1,5 +1,8 @@
 {#- The orca drawing. One body, 100 units long from snout to tail tips, so "scale(n)" sets the length in units.
-    kind: "male" (tall straight fin, big flipper), "female" (shorter curved fin) or "calf" (yellowish patches).
+    kind: "male" (tall straight fin, big flipper), "female" (shorter curved fin), "calf" (yellowish patches) or
+    "longest" (the size tool's male, drawn at up to 32 feet: its fin is 17.6 units tall, so that at 32 feet (9.8 m)
+    it stands 5.7 feet (1.7 m), inside the 6 feet (1.8 m) NOAA gives as the tallest. The "male" fin is 25 units
+    and is right only for a male of about 23 feet (7 m)).
     uid must be unique on the page: it names the clip that keeps the white and gray patches inside the body.
     Drawing: Marine Life Wonders. Colors are in the "Orca drawing" rules in src/css/style.css. -#}
 {% macro orca(uid, kind, transform) %}
@@ -7,6 +10,7 @@
 <g class="orca-fig orca-fig--{{ kind }}"{% if transform %} transform="{{ transform }}"{% endif %}>
   <clipPath id="orca-clip-{{ uid }}"><path d="{{ body }}"/></clipPath>
   {% if kind == "male" %}<path class="o-body" d="M37,36.9 C39.6,29 42.8,19 44.7,11.8 C45,10.4 46.4,10.4 46.7,11.9 C47.9,19 49.6,28.6 51.2,36.6 Z"/>
+  {% elif kind == "longest" %}<path class="o-body" d="M38.8,36.8 C40.8,31 43.2,24.6 44.8,19.2 C45.1,18 46.4,18 46.7,19.2 C47.6,24.4 49,30.8 50.4,36.6 Z"/>
   {% elif kind == "female" %}<path class="o-body" d="M38.5,36.7 C41.4,31.4 45.4,25.8 50.6,23 C49.4,27 49.8,31.8 52.6,36.6 Z"/>
   {% else %}<path class="o-body" d="M40,36.7 C42.6,33 45.6,30 49.6,28.6 C48.8,31.4 49.4,34.2 51.4,36.6 Z"/>{% endif %}
   <path class="o-body" d="{{ body }}"/>
@@ -15,7 +19,7 @@
     <path class="o-white" d="M9.8,48.6 C10.8,46.4 13.8,45 17,45.4 C16.6,47.4 13.6,49.1 9.8,48.6 Z"/>
     <path class="o-saddle" d="M50.2,35 C56,35.4 62,36.6 67,39.9 C62,41.8 55.5,41.6 51,39.6 C50.2,38.4 50,36.6 50.2,35 Z"/>
   </g>
-  {% if kind == "male" %}<path class="o-body" d="M19.6,58.4 C19.8,63.4 23.2,69.6 28.6,71.6 C32.4,72.6 34,69.4 32.4,65.2 C31,61.9 28,59.8 24.4,59 Z"/>
+  {% if kind == "male" or kind == "longest" %}<path class="o-body" d="M19.6,58.4 C19.8,63.4 23.2,69.6 28.6,71.6 C32.4,72.6 34,69.4 32.4,65.2 C31,61.9 28,59.8 24.4,59 Z"/>
   {% else %}<path class="o-body" d="M20,58.6 C20.4,62.2 22.8,66.4 26.6,67.6 C29.2,68.2 30,65.6 28.8,63 C27.8,61 25.8,59.8 23.6,59.2 Z"/>{% endif %}
   <path class="o-edge" d="{{ body }}"/>
 </g>

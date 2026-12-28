@@ -13,6 +13,8 @@ modified: 2026-12-28
     visitor changes something. Drawings: src/_includes/whale-shapes.njk. See "Whale size comparison tool" in the README. -#}
 {%- set w = whaleTool -%}
 {%- set busFeet = 40 -%}
+{#- Every figure on this page was checked against its source on this date. -#}
+{%- set pageReviewed = "2026-12-28" -%}
 <div class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › Whale size comparison</nav>
@@ -23,26 +25,30 @@ modified: 2026-12-28
   {% include "whale-shapes.njk" %}
   <section class="ws-tool" id="chart" aria-labelledby="chart-h">
     <h2 id="chart-h" class="ws-h">Whales to scale beside a person</h2>
-    <details class="ws-controls" id="ws-controls" hidden>
-      <summary>Choose the animals and enter your height</summary>
+    {#- The controls are shown open. On a phone only the list of animals starts folded (the page's script closes it),
+        so the height boxes are on screen without a tap. -#}
+    <div class="ws-controls" id="ws-controls" hidden>
+      <details class="ws-fold" id="ws-fold" open>
+      <summary>Choose the animals</summary>
       <fieldset class="ws-picks">
-        <legend>Show</legend>
+        <legend class="sr-only">Animals to show</legend>
         {% for a in w.animals %}<label><input type="checkbox" value="{{ a.id }}"{% if a.id in w.defaults %} checked{% endif %}> {{ a.name }}{% if a.tag %} <small>({{ a.tag | lower }})</small>{% endif %}</label>
         {% endfor %}
       </fieldset>
+      </details>
       <fieldset class="ws-mode">
         <legend>Draw each animal at its</legend>
         <label><input type="radio" name="ws-mode" value="typical"{% if w.mode == "typical" %} checked{% endif %}> Typical adult length</label>
         <label><input type="radio" name="ws-mode" value="max"{% if w.mode == "max" %} checked{% endif %}> Maximum length</label>
       </fieldset>
-      <fieldset class="you-form">
-        <legend class="you-title">Your height</legend>
+      <div class="you-form" role="group" aria-labelledby="ws-you">
+        <p class="you-title" id="ws-you">Your height</p>
         <label>Feet <input type="number" inputmode="numeric" min="1" max="8" step="1" value="{{ w.person.feet }}" id="ws-ft"></label>
         <label>Inches <input type="number" inputmode="numeric" min="0" max="11" step="1" value="{{ w.person.inches }}" id="ws-in"></label>
         <span class="you-or">or</span>
         <label>Centimeters <input type="number" inputmode="numeric" min="50" max="250" step="1" value="{{ w.person.cm }}" id="ws-cm"></label>
-      </fieldset>
-    </details>
+      </div>
+    </div>
     <p class="ws-status" id="ws-status" aria-live="polite">Showing {{ w.defaults | length }} of {{ w.animals | length }} animals, each at its {% if w.mode == "max" %}maximum length{% else %}typical adult length{% endif %}, all to one scale. The person is {{ w.tall }} tall.</p>
     <ol class="ws-chart" id="ws-chart">{{ w.chart | safe }}</ol>
     <p class="source-note">Drawings: Marine Life Wonders. Each length runs from the tip of the upper jaw to the notch of the tail. Every figure and its source is in the <a href="#size-table">size table</a>.</p>
@@ -59,7 +65,7 @@ modified: 2026-12-28
   <h3 id="sperm-or-blue">Is a sperm whale bigger than a blue whale?</h3>
   <p>No. Set maximum against maximum: male <a href="/marine-mammals/sperm-whale/">sperm whales</a> can reach more than 59 feet (18 m) and 126,000 pounds (57 tonnes), and the longest in whaling records was 79 feet (24 m). The largest blue whales reach about 110 feet (33.5 m) and more than 330,000 pounds (150 tonnes). Typical adults are as far apart: about 52 feet (16 m) for a male sperm whale and 75 feet (23 m) for an average blue whale. The sperm whale is the largest toothed whale (<a href="https://repository.library.noaa.gov/view/noaa/15976">NOAA recovery plan for the sperm whale, 2010</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4304853/">McClain and others, 2015</a>; <a href="https://www.fisheries.noaa.gov/species/sperm-whale">NOAA Fisheries, sperm whale</a>). See the <a href="?a=blue-whale&amp;b=sperm-whale#compare">two together</a>.</p>
   <h3 id="bigger-than-blue">Is any whale bigger than a blue whale?</h3>
-  <p>No living whale is. NOAA calls blue whales the largest animals ever to live. One fossil whale has challenged that by weight, not by length. <em>Perucetus colossus</em> was about 56 to 66 feet (17 to 20 m) long, and its describers estimated in 2023 that it weighed 187,000 to 750,000 pounds (85 to 340 tonnes). A 2024 reassessment put it at 132,000 to 251,000 pounds (60 to 114 tonnes) and concluded that it did not outweigh today's blue whales (<a href="https://www.nature.com/articles/s41586-023-06381-1">Bianucci and others, Nature, 2023</a>; <a href="https://peerj.com/articles/16978/">Motani and Pyenson, PeerJ, 2024</a>).</p>
+  <p>No living whale is. NOAA calls blue whales the largest animals ever to live. One fossil whale has challenged that by weight, not by length. <em>Perucetus colossus</em> was about 56 to 66 feet (17 to 20 m) long, and its describers estimated in 2023 that it weighed 187,000 to 750,000 pounds (85 to 340 tonnes). A 2024 reassessment put it at 132,000 to 251,000 pounds (60 to 114 tonnes) and concluded that it did not outweigh today's blue whales (<a href="https://www.nature.com/articles/s41586-023-06381-1">Bianucci and others, Nature, 2023</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10909350/">Motani and Pyenson, PeerJ, 2024</a>).</p>
   </div>
 
   <section class="ws-tool" id="compare" aria-labelledby="compare-h">
@@ -106,9 +112,9 @@ modified: 2026-12-28
   <p>The <a href="/marine-mammals/blue-whale/">blue whale page</a> has its heart, tongue and newborn calf.</p>
 
   <h2 id="how-whales-are-measured">How are whales measured?</h2>
-  <p>A whale's length is a straight line from the tip of its upper jaw to the notch between its tail flukes. The animal lies with its body straight, and the measure is held level with the body, not laid over the curve of the back (<a href="https://repository.library.noaa.gov/view/noaa/3354">Jefferson, Myrick and Chivers, NOAA Technical Memorandum NMFS-SWFSC-198, 1994</a>, a field guide for dolphins and small whales). A narwhal's tusk is not part of its length.</p>
+  <p>A whale's length is a straight line from the tip of its upper jaw to the notch between its tail flukes. The animal lies with its body straight, and the measure is held level with the body, not laid over the curve of the back (<a href="https://repository.library.noaa.gov/view/noaa/3354">Jefferson, Myrick and Chivers, NOAA Technical Memorandum NMFS-SWFSC-198, 1994</a>, a field guide for dolphins and small whales). The measure starts at the upper jaw, so the chart does not count a narwhal's tusk in its length.</p>
   <p>That works for a whale on a beach or a ship's deck. Living whales are measured from photographs, a method called photogrammetry: with the distance to the whale and the focal length of the lens known, the size of the whale in the picture gives its real length. NOAA Fisheries takes the pictures from land, boats, aircraft and drones (<a href="https://www.fisheries.noaa.gov/west-coast/science-data/photogrammetry">NOAA Fisheries, photogrammetry</a>).</p>
-  <p>Weights are less certain than lengths. No whole blue whale has ever been weighed, so the weight of a large whale is a sum of pieces or an estimate.</p>
+  <p>Weights are less certain than lengths. No whole blue whale has ever been weighed, so the weight of a large whale is a sum of pieces or an estimate (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4304853/">McClain and others, 2015</a>).</p>
 
   <h2 id="whale-vs-school-bus">How big is a whale compared with a school bus?</h2>
   <p>The longest blue whale is as long as nearly three school buses parked end to end. School buses come in many lengths. Washington state, for one, allows them up to 43 feet (13.1 m) (<a href="https://ospi.k12.wa.us/sites/default/files/2026-09/2026-state-bus-specification-manual.pdf">Washington Office of Superintendent of Public Instruction, 2026 school bus specifications</a>). The table uses a {{ busFeet }}-foot ({{ (busFeet * 0.3048) | num(1) }} m) bus.</p>
@@ -124,7 +130,7 @@ modified: 2026-12-28
   </div>
   {% include "go-deeper-mb.njk" %}
   {% include "page-tools.njk" %}
-  <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
+  <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time></p>
 </div>
 <script type="application/json" id="ws-data">{{ w.client | safe }}</script>
 <script>
@@ -168,6 +174,13 @@ modified: 2026-12-28
   function fromImperial() { var c = ((parseFloat(ft.value) || 0) * 12 + (parseFloat(inch.value) || 0)) * 2.54; cmBox.value = Math.round(c); setHeight(c); }
   function fromMetric() { var c = parseFloat(cmBox.value); if (c >= 50 && c <= 250) { var t = Math.round(c / 2.54); ft.value = Math.floor(t / 12); inch.value = t % 12; } setHeight(c); }
   ["input", "change"].forEach(function (t) { ft.addEventListener(t, fromImperial); inch.addEventListener(t, fromImperial); cmBox.addEventListener(t, fromMetric); });
+
+  /* The list of animals: open on a wide screen, where it cannot be folded away; folded to one line on a phone. */
+  var fold = $("ws-fold"), foldHead = fold.querySelector("summary"), wide = window.matchMedia("(min-width: 761px)");
+  function setFold() { fold.open = wide.matches; foldHead.tabIndex = wide.matches ? -1 : 0; }
+  foldHead.addEventListener("click", function (e) { if (wide.matches) e.preventDefault(); });
+  if (wide.addEventListener) wide.addEventListener("change", setFold); else if (wide.addListener) wide.addListener(setFold);
+  setFold();
 
   controls.hidden = false; $("ws-pick2").hidden = false;
   var q = /[?&]a=([a-z-]+)/.exec(location.search), q2 = /[?&]b=([a-z-]+)/.exec(location.search);

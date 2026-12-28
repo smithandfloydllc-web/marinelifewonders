@@ -1,7 +1,9 @@
 {#- Scale drawings for the size comparisons on animal pages. Drawing: Marine Life Wonders.
     Every figure faces left and is drawn in its own small unit space, then placed with a transform, so one
     drawing can be used at any scale:
-      blueWhale(uid, transform)   100 units long, snout at x = 0, back at about y = 4, belly at about y = 21
+      blueWhale(uid, transform)   100 units long, snout at x = 0, back at about y = 4, belly at about y = 21.
+                                  A true fourth argument (the size tool passes one) draws the back fin 1 unit tall:
+                                  13 inches (33 cm) on a 110-foot (33.5 m) whale, the most NOAA's 1976 guide gives
       elephant(transform)         100 units tall at the shoulder, feet on y = 0, about 126 units long
       sauropod(transform)         100 units long, feet on y = 0, head about 23 units up, front legs under the
                                   shoulder and hind legs under the hip, the far pair in a darker tone (the Field Museum cast of
@@ -11,8 +13,9 @@
     uid must be unique on the page (it names a clip path).
     Colors are in the "Scale drawings" rules in src/css/style.css. -#}
 
-{% macro blueWhale(uid, transform, cls) %}
-{%- set body = "M0,13 C3,10.6 8,8.8 13,7.4 C14.6,6.6 16.4,6 18,6.3 C24,5 31,4.4 38,4.5 C48,4.7 60,5.6 72,7.3 C73.6,6.4 75,6.2 76,6.5 C76.2,7.2 76.6,7.8 77.4,8.2 C84,9.4 90,10.6 93.4,11.3 C95.6,10 98,8.6 100,7.2 C99.6,9 98.8,10.8 98,12.2 C98.8,13.6 99.6,15.4 100,17.2 C97.8,16 95.6,14.6 93.4,13.4 C88,14.6 80,16.4 72,18 C62,20 50,21.4 38,21.5 C28,21.6 18,20.6 10,18.8 C5.6,17.8 1.6,15.6 0,13 Z" -%}
+{% macro blueWhale(uid, transform, cls, lowFin) %}
+{%- set fin = "C73.6,6.95 74.8,6.9 75.8,6.95 C76,7.4 76.6,7.9 77.4,8.2" if lowFin else "C73.6,6.4 75,6.2 76,6.5 C76.2,7.2 76.6,7.8 77.4,8.2" -%}
+{%- set body = "M0,13 C3,10.6 8,8.8 13,7.4 C14.6,6.6 16.4,6 18,6.3 C24,5 31,4.4 38,4.5 C48,4.7 60,5.6 72,7.3 " ~ fin ~ " C84,9.4 90,10.6 93.4,11.3 C95.6,10 98,8.6 100,7.2 C99.6,9 98.8,10.8 98,12.2 C98.8,13.6 99.6,15.4 100,17.2 C97.8,16 95.6,14.6 93.4,13.4 C88,14.6 80,16.4 72,18 C62,20 50,21.4 38,21.5 C28,21.6 18,20.6 10,18.8 C5.6,17.8 1.6,15.6 0,13 Z" -%}
 <g class="bw {{ cls }}"{% if transform %} transform="{{ transform }}"{% endif %}>
   <clipPath id="bw-clip-{{ uid }}"><path d="{{ body }}"/></clipPath>
   <path class="bw-body" d="{{ body }}"/>

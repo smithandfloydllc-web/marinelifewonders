@@ -6,8 +6,8 @@
 {% from "orca-art.njk" import orca %}
 <svg class="ws-defs" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
-    <g id="ws-blue-whale">{{ blueWhale("ws", "") }}</g>
-    <g id="ws-orca">{{ orca("ws", "male", "") }}</g>
+    <g id="ws-blue-whale">{{ blueWhale("ws", "", "", true) }}</g>
+    <g id="ws-orca">{{ orca("ws", "longest", "") }}</g>
     <g id="ws-person">{{ standing("") }}</g>
     {% for id, s in whaleShapes %}{% if s.svg %}<g id="ws-{{ id }}">{{ s.svg | safe }}</g>
     {% endif %}{% endfor %}
