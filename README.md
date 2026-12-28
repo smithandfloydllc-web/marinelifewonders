@@ -85,6 +85,7 @@ The orca page shows its figures as displays: an "at a glance" band, types by oce
 | What | Where |
 | --- | --- |
 | The numbers and labels, keyed by the animal's slug | `src/_data/animalDisplays.json` |
+| The same for a page that is not an animal (the ocean pollution page) | `src/_data/pageDisplays.json` |
 | The displays (Nunjucks macros, one for each kind) | `src/_includes/displays.njk` |
 | Their styles | the "Data displays" block in `src/css/style.css` |
 | The orca drawing (male, female, calf) | `src/_includes/orca-art.njk` |
