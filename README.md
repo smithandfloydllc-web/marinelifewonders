@@ -33,7 +33,7 @@ A link can set the coast and the month: `/tools/what-could-i-see/?coast=salish-s
 | Monthly totals from iNaturalist (do not edit by hand) | `src/_data/seen.json`, written by `node scripts/fetch-seen.mjs` |
 | Coasts and their map boxes | the `coasts` list in `scripts/fetch-seen.mjs` |
 | Our notes on each animal and coast, with sources | `src/_data/seenGuide.json` |
-| Sound clips (NOAA Fisheries, Northeast Fisheries Science Center, plus one National Park Service clip on the orca page, trimmed to its first 56 seconds with a one-second fade-out; the page says so; and one NOAA PMEL Acoustics Program clip on the blue whale page, `blue-whale-call.wav`, unedited, which NOAA sped up 10 times; the page says so and credits the program's page as it asks) | `src/audio/` |
+| Sound clips (NOAA Fisheries, Northeast Fisheries Science Center, which include the humpback song clip on the humpback page and in "What could I see?", `humpback-whale.mp3`, used under NOAA Fisheries' website policy; plus one National Park Service clip on the orca page, trimmed to its first 56 seconds with a one-second fade-out; the page says so; and one NOAA PMEL Acoustics Program clip on the blue whale page, `blue-whale-call.wav`, unedited, which NOAA sped up 10 times; the page says so and credits the program's page as it asks) | `src/audio/` |
 
 The script counts research-grade observations licensed CC0 or CC BY and follows iNaturalist's API recommended practices: about one request a second, 78 requests a run. Visitors' browsers never call iNaturalist. A new animal that reaches five records on a coast needs an entry in `seenGuide.json`, or the build stops and says which one.
 
@@ -59,6 +59,12 @@ About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-wh
 - Keep details only a specialist would want in the research notes (`RESEARCH-NOTES.md`), not on the page.
 - Keep research remarks off the page: "we could not open", "our source gives", "no source we read" and the like go in `RESEARCH-NOTES.md`. Keep a remark only when it helps the reader, such as "no verified record exists" or "you cannot be sure by eye". Where we have nothing useful to say, say nothing.
 - State each fact once. A display may repeat a figure from the sentence beside it. Nothing else should.
+
+**Sources**
+
+- Open and read every source. Never cite from memory, a search result or a snippet.
+- If a site refuses, use another source. An official second host of the same paper is fine: PubMed Central, Europe PMC, a university repository or the author's own page. Do not try to get past a browser check, and do not use a copy posted without permission.
+- Use a paper only where it adds something a reader would want.
 
 **Displays**
 

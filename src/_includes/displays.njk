@@ -132,7 +132,7 @@
 {#- 8. A row of figures. items: [{ value, label }] -#}
 {% macro figureRow(items) %}
 <dl class="oc-row">
-  {% for i in items %}<div><dt>{{ i.label }}</dt><dd>{{ i.value }}</dd></div>
+  {% for i in items %}<div><dt>{{ i.label }}</dt><dd>{{ i.value }}{% if i.unit %} <small>{{ i.unit }}</small>{% endif %}</dd></div>
   {% endfor %}
 </dl>
 {% endmacro %}

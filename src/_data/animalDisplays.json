@@ -193,7 +193,7 @@
     ],
     "feeding": [
       { "value": "10 to 22", "label": "tonnes a day (22,000 to 49,000 pounds): the range of the estimate" },
-      { "value": "14 million", "label": "kilocalories in a day's krill (58 million kilojoules)" },
+      { "value": "14", "unit": "million", "label": "kilocalories in a day's krill (58 million kilojoules)" },
       { "value": "90 to 120", "label": "days of heavy feeding supply about four fifths of the year's food" }
     ],
     "calves": [
@@ -369,7 +369,7 @@
       "items": [
         { "label": "Typical shell", "value": "2 ft 8 in", "note": "82 cm, nesting females" },
         { "label": "Adult weight", "value": "100–150", "unit": "lb", "note": "45 to 68 kilograms" },
-        { "label": "Killed for their shell", "value": "9 million", "note": "an estimate, 1844 to 1992" },
+        { "label": "Killed for their shell", "value": "9", "unit": "million", "note": "an estimate, 1844 to 1992" },
         { "label": "IUCN Red List", "value": "Critical", "note": "Critically Endangered" }
       ]
     },
@@ -402,9 +402,9 @@
     },
     "breeding": [
       { "value": "3 to 5", "label": "nests in a season" },
-      { "value": "2 weeks", "label": "between nests" },
+      { "value": "2", "unit": "weeks", "label": "between nests" },
       { "value": "130 to 160", "label": "eggs in a nest" },
-      { "value": "60 days", "label": "to hatch, about" }
+      { "value": "60", "unit": "days", "label": "to hatch, about" }
     ],
     "depth": {
       "title": "How deep does a hawksbill dive?",
@@ -504,10 +504,10 @@
       { "place": "Bahia and Espirito Santo", "country": "Brazil", "on": "110000001121", "months": "September to February, most in November", "note": "Bahia holds about 55% of Brazil's loggerhead nests." }
     ],
     "breeding": [
-      { "value": "2 to 3 years", "label": "between nesting seasons" },
+      { "value": "2 to 3", "unit": "years", "label": "between nesting seasons" },
       { "value": "3 to 5", "label": "nests in a season" },
       { "value": "About 100", "label": "eggs in a nest" },
-      { "value": "55 to 60 days", "label": "to hatch in Florida" }
+      { "value": "55 to 60", "unit": "days", "label": "to hatch in Florida" }
     ],
     "life": {
       "axisMax": 80,
@@ -603,7 +603,7 @@
         { "name": "Festus, whale 441",
           "stages": [
             { "label": "Unseen", "from": 0, "to": 22, "kind": "g" },
-            { "label": "Seen for 45 years", "from": 22, "to": 66, "kind": "c" }
+            { "label": "Seen for 44 years", "from": 22, "to": 66, "kind": "c" }
           ],
           "points": [
             { "age": "About 22", "text": "First seen, in 1972." },
@@ -612,10 +612,10 @@
       ]
     },
     "calves": [
-      { "value": "11 months", "label": "pregnancy" },
+      { "value": "11", "unit": "months", "label": "pregnancy" },
       { "value": "One", "label": "calf at a time" },
-      { "value": "Up to a year", "label": "a calf stays near its mother" },
-      { "value": "2 to 3 years", "label": "between calves, on average" }
+      { "value": "1", "unit": "year", "label": "a calf stays near its mother, at most" },
+      { "value": "2 to 3", "unit": "years", "label": "between calves, on average" }
     ],
     "threats": [
       { "icon": "net", "name": "Fishing gear", "harm": "In Southeast Alaska 71 to 78% of humpbacks carry scars from ropes and nets. In the Gulf of Maine about 12% pick up new ones each year, and fewer than one entanglement in ten is reported.", "helps": "Trained rescue teams. In 2017 one cut more than 800 feet (240 m) of cable from a young humpback off Maui. It was photographed seven years later, healthy." },
@@ -637,9 +637,9 @@
     "you": { "m": 3, "ft": 10, "name": "a 10-foot manatee", "noun": "manatee", "row": false, "cm": 170, "feet": 5, "inches": 7 },
     "feeding": [
       { "value": "4 to 9%", "label": "of its body weight eaten in a day" },
-      { "value": "Up to 8 hours", "label": "a day spent feeding" },
-      { "value": "3 to 10 ft", "label": "the depth it usually feeds in (1 to 3 m)" },
-      { "value": "0.4 in", "label": "a month: how fast new molars move forward (1 cm)" }
+      { "value": "8", "unit": "hours", "label": "a day spent feeding, at most" },
+      { "value": "3 to 10", "unit": "ft", "label": "the depth it usually feeds in (1 to 3 m)" },
+      { "value": "0.4", "unit": "in", "label": "a month: how fast new molars move forward (1 cm)" }
     ],
     "refuges": {
       "max": 48.5,
@@ -704,16 +704,16 @@
       ]
     },
     "breeding": [
-      { "value": "About 13 months", "label": "pregnancy" },
+      { "value": "13", "unit": "months", "label": "pregnancy, about" },
       { "value": "One", "label": "calf at a time. Twins are rare" },
-      { "value": "1 to 2 years", "label": "a calf stays with its mother" },
-      { "value": "2 to 2.5 years", "label": "between calves, and sometimes much longer" }
+      { "value": "1 to 2", "unit": "years", "label": "a calf stays with its mother" },
+      { "value": "2 to 2.5", "unit": "years", "label": "between calves, and sometimes much longer" }
     ],
     "breathing": [
-      { "value": "3 to 5 minutes", "label": "between breaths when active" },
-      { "value": "Up to 20 minutes", "label": "on one breath at rest" },
-      { "value": "15 mph", "label": "in a short burst (24 km/h). One Florida guide says up to 20" },
-      { "value": "3 to 5 mph", "label": "usual swimming speed (5 to 8 km/h)" }
+      { "value": "3 to 5", "unit": "minutes", "label": "between breaths when active" },
+      { "value": "20", "unit": "minutes", "label": "on one breath at rest, at most" },
+      { "value": "15", "unit": "mph", "label": "in a short burst (24 km/h). One Florida guide says up to 20" },
+      { "value": "3 to 5", "unit": "mph", "label": "usual swimming speed (5 to 8 km/h)" }
     ],
     "threats": [
       { "icon": "ship", "name": "Boats", "harm": "The commonest known cause of death: 78 to 104 a year in Florida from 2021 to 2025. Of 2,935 carcasses examined, about 96% of the adults carried boat scars, and one adult in four had been hit ten times or more.", "helps": "Speed zones, a lookout, polarized sunglasses, and 50 feet of room." },

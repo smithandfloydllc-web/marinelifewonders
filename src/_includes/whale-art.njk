@@ -71,8 +71,8 @@
 {#- What a watcher sees at the surface, one moment to a panel. Units are meters, the water line is y = 0, and every
     panel is 26 m wide and 13.5 m tall, so panels shown at the same width are to the same scale.
     key: "blue", "fin" or "humpback". moment: "blow", "back" or "tail". -#}
-{% macro surface(key, moment, alt) %}
-<svg class="surf-art surf-{{ key }}" viewBox="0 -11.4 26 13.6" role="img" aria-label="{{ alt }}">
+{% macro surface(key, moment, alt, box) %}
+<svg class="surf-art surf-{{ key }}" viewBox="{{ box or '0 -11.4 26 13.6' }}" role="img" aria-label="{{ alt }}">
 {%- if key == "blue" -%}
   {%- if moment == "blow" -%}
   <path class="s-blow" d="M6.75,-1.1 C6.3,-4 5.9,-7 6.05,-9.4 C6.15,-10.3 8.05,-10.3 8.15,-9.4 C8.3,-7 7.9,-4 7.45,-1.1 Z"/>

@@ -980,7 +980,8 @@ a.term:hover { color: var(--sea); }
 /* 8. A row of figures */
 .oc-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0 0 1.2rem; background: var(--foam); border-radius: var(--radius); padding: 1.2rem 1.4rem; }
 .oc-row > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.oc-row dd { font: 500 2.1rem/1.2 var(--serif); color: var(--abyss); }
+.oc-row dd { font: 500 2.1rem/1.2 var(--serif); color: var(--abyss); white-space: nowrap; }
+.oc-row dd small { font: 400 1rem var(--sans); }
 .oc-row dt { font-size: .92rem; line-height: 1.35; }
 
 /* 9. Bars, to scale */
@@ -1025,7 +1026,9 @@ a.term:hover { color: var(--sea); }
   .oc-deep { padding: 1.1rem 1.1rem 1.2rem; }
   .oc-water p, .oc-water p.hit { font-size: .92rem; }
   .oc-water p.hit { font-weight: 600; }
-  .oc-row { grid-template-columns: 1fr 1fr; }
+  .oc-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 1.1rem 1.1rem; }
+  .oc-row dd { font-size: 1.6rem; }
+  .oc-row dd small { font-size: .92rem; }
   .oc-dist li { grid-template-columns: 1fr; }
   .oc-dist b { grid-column: 1; }
   .oc-life ul { display: block; }
@@ -1332,6 +1335,7 @@ a.term:hover { color: var(--sea); }
 .ws-cuviers-beaked-whale .ws-b { fill: #8b7462; } .ws-cuviers-beaked-whale .ws-p { fill: #d8cdbf; }
 .ws-dwarf-sperm-whale .ws-b { fill: #5f6f7b; }
 .ws-manatee .ws-b { fill: #8b9497; }
+.ws-crease { fill: none; stroke: #6d777b; stroke-width: .32; stroke-linecap: round; }
 /* The blue whale, the orca and the person, when reused from the art includes. */
 .bw .bw-body { fill: #4d7389; } .bw .bw-belly { fill: #86a7b8; }
 .bw .bw-pleat { fill: none; stroke: #4d7389; stroke-width: .28; stroke-linecap: round; }
