@@ -279,7 +279,7 @@
    ],
    [
     "How big",
-    "About 242,000 described species; estimates of the total range up to 2.2 million",
+    "251,740 accepted species in the World Register of Marine Species on December 28, 2026; estimates of the total range up to 2.2 million",
     "A branch of the ocean sciences, overlapping with oceanography"
    ],
    [
@@ -292,13 +292,13 @@
    {
     "h": "Marine life: the subject",
     "p": [
-     "Marine life means all the plants, animals and other organisms that live in the salt water of seas and oceans. Scientists have described about 242,000 marine species, and estimates of the total range from 300,000 to 2.2 million (<a href=\"https://www.marinespecies.org/introduced/wiki/Number_of_marine_species\">World Register of Marine Species</a>). Browse the species on this site in our <a href=\"/marine-life-a-z/\">Marine life A–Z</a>."
+     "Marine life means all the plants, animals and other organisms that live in the salt water of seas and oceans. The <a href=\"https://www.marinespecies.org/\">World Register of Marine Species</a> listed 251,740 accepted marine species on December 28, 2026, and estimates of the total range from 300,000 to 2.2 million (<a href=\"https://www.coastalwiki.org/introduced/Number_of_marine_species\">Coastal Wiki</a>). Browse the species on this site in our <a href=\"/marine-life-a-z/\">Marine life A–Z</a>."
     ]
    },
    {
     "h": "Marine biology: the science",
     "p": [
-     "Marine biologists study the ocean's plants, animals and ecosystems (<a href=\"https://oceanservice.noaa.gov/education/tutorial_nautical_charts/nautical_charts05_difference.html\">NOAA</a>). Oceanography is the broader science of the ocean, which also covers its circulation, seafloor geology and chemistry (<a href=\"https://oceanservice.noaa.gov/facts/oceanographer.html\">NOAA Ocean Service</a>). Read our introduction: <a href=\"/marine-biology/\">marine biology, explained</a>."
+     "Marine biologists study life in the ocean. Some study a single kind of life, and others a whole ecosystem such as a coral reef (<a href=\"https://oceanexplorer.noaa.gov/explainers/careers/\">NOAA Ocean Exploration</a>). Oceanography is the broader science of the ocean, which also covers its circulation, seafloor geology and chemistry (<a href=\"https://oceanservice.noaa.gov/facts/oceanographer.html\">NOAA Ocean Service</a>). Read our introduction: <a href=\"/marine-biology/\">marine biology, explained</a>."
     ]
    },
    {
@@ -324,12 +324,16 @@
   ],
   "sources": [
    [
-    "World Register of Marine Species: Number of marine species",
-    "https://www.marinespecies.org/introduced/wiki/Number_of_marine_species"
+    "World Register of Marine Species: accepted marine species, checked December 28, 2026",
+    "https://www.marinespecies.org/"
    ],
    [
-    "NOAA: Biological oceanographers and marine biologists",
-    "https://oceanservice.noaa.gov/education/tutorial_nautical_charts/nautical_charts05_difference.html"
+    "Coastal Wiki: Number of marine species",
+    "https://www.coastalwiki.org/introduced/Number_of_marine_species"
+   ],
+   [
+    "NOAA Ocean Exploration: A Sea of Opportunities, See Yourself as an Ocean Explorer",
+    "https://oceanexplorer.noaa.gov/explainers/careers/"
    ],
    [
     "NOAA Ocean Service: What does an oceanographer do?",

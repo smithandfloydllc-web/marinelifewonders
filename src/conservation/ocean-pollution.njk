@@ -1,20 +1,25 @@
 ---
 layout: base.njk
 kind: article
-title: "Ocean Pollution: Plastic, Microplastics and Dead Zones"
-metaTitle: "Ocean Pollution: Plastic, Microplastics and Dead Zones | Marine Life Wonders"
-description: "Ocean pollution explained: how much plastic reaches the sea each year, what microplastics are, how nutrient runoff creates dead zones, and the latest official figures."
+title: "Ocean Pollution: Marine Debris, Plastic and Dead Zones"
+metaTitle: "Ocean Pollution: Marine Debris, Sources and Statistics | Marine Life Wonders"
+description: "Ocean pollution explained: what marine debris is, where the pollution comes from, how much plastic reaches the sea, how dead zones form, how habitats are destroyed and how it is all tracked."
 aboutName: "Marine pollution"
 aboutWiki: "https://en.wikipedia.org/wiki/Marine_pollution"
+modified: 2026-12-28
 faq:
-  - ["How much plastic ends up in the ocean each year?", "The UN Environment Programme estimates that 19–23 million tonnes of plastic waste leak into aquatic ecosystems (lakes, rivers and seas) every year, a figure projected to nearly triple by 2040 without action."]
+  - ["How much plastic ends up in the ocean each year?", "An estimated 19–23 million tonnes of plastic waste entered lakes, rivers and seas in 2016, about 11% of the plastic waste made that year. The UN Environment Programme projects that plastic entering aquatic ecosystems will nearly triple by 2040 without meaningful action."]
   - ["How much plastic is in the ocean?", "The UN Environment Programme estimates that 75–199 million tonnes of plastic are currently in the ocean."]
   - ["What are microplastics?", "Plastic pieces smaller than five millimeters, about the size of a pencil eraser. They come from larger plastic breaking down and from manufactured beads once added to products such as cleansers and toothpaste."]
   - ["What is a dead zone?", "An area of water with too little oxygen for most marine life, also called hypoxia. The main human cause is nutrient pollution: fertilizer and wastewater feed algae blooms, and when the algae die and decompose, they use up the oxygen."]
-  - ["How big is the Gulf of America dead zone?", "NOAA measured the 2026 Gulf of America (Gulf of Mexico) dead zone at about 1,332 square miles, the second smallest in 40 years of measurement. The five-year average is 3,745 square miles."]
+  - ["How big is the Gulf of America dead zone?", "NOAA measured the 2026 Gulf of America (Gulf of Mexico) dead zone at about 1,332 square miles (3,450 square kilometers), the second smallest in 40 years of measurement. The five-year average is 3,745 square miles (9,700 square kilometers)."]
 permalink: /conservation/ocean-pollution/
 ---
 {% from "pic.njk" import pic, thumb, headPhoto %}
+{% from "displays.njk" import figureRow, bars, threats %}
+{#- Every figure on this page was read again at its source on this date. -#}
+{% set pageReviewed = "2026-12-28" %}
+{% set d = pageDisplays["ocean-pollution"] %}
 {% set b = books | bookBySlug("marine-conservation") %}
 <article class="wrap">
   <header class="page-head page-head--photo">
@@ -22,18 +27,78 @@ permalink: /conservation/ocean-pollution/
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/conservation/">Marine conservation</a> › Ocean pollution</nav>
   <p class="eyebrow eyebrow--dark">Marine conservation</p>
   <h1>Ocean pollution</h1>
-  <p class="lead">Ocean pollution is anything people add to the sea that harms its life: plastic and other litter, lost fishing gear, chemicals, and the fertilizer runoff that starves water of oxygen. Plastic is the most visible. The UN Environment Programme estimates that 19–23 million tonnes of plastic waste leak into lakes, rivers and seas every year.</p>
+  <p class="lead">Ocean pollution is anything people add to the sea that harms its life: marine debris such as plastic and lost fishing gear, chemicals, and the fertilizer runoff that starves water of oxygen. Most of it starts on land.</p>
   </div>
   {{ headPhoto("derelict-nets", photos["derelict-nets"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">
-      <h2>Plastic</h2>
-      <p>According to the <a href="https://www.unep.org/topics/ocean-seas-and-coasts/ecosystem-degradation-pollution/plastic-pollution-and-marine-litter">UN Environment Programme</a>, 19–23 million tonnes of plastic waste enter aquatic ecosystems each year, and without action that flow could nearly triple by 2040. UNEP estimates that 75–199 million tonnes of plastic are already in the ocean.</p>
-      <p>NOAA's Marine Debris Program lists the main kinds of ocean litter as plastics, metals, rubber, paper, textiles, derelict fishing gear and derelict vessels, and singles out plastic items such as cigarette butts, bags and food wrappers, along with lost fishing gear, as among the most common harmful debris (<a href="https://marinedebris.noaa.gov/discover-issue/types-and-sources">NOAA Marine Debris Program</a>). Larger debris such as abandoned vessels can damage sensitive habitats.</p>
-      <p>Plastic reaches even the deepest place on Earth: a plastic bag was recorded at 10,898 meters in the Mariana Trench (<a href="/deep-sea/challenger-deep/">see Challenger Deep</a>).</p>
+      <details class="toc" open data-fold="narrow">
+        <summary>On this page</summary>
+        <nav aria-label="On this page">
+        <ol>
+          <li><a href="#marine-debris">What is marine debris?</a></li>
+          <li><a href="#statistics">Ocean pollution statistics</a></li>
+          <li><a href="#sources">Where it comes from</a></li>
+          <li><a href="#plastic">Plastic and microplastics</a></li>
+          <li><a href="#dead-zones">Dead zones</a></li>
+          <li><a href="#habitats">How habitats are destroyed</a></li>
+          <li><a href="#tracking">How it is tracked</a></li>
+          <li><a href="#solutions">What reduces it</a></li>
+        </ol>
+        </nav>
+      </details>
 
-      <h2>Microplastics</h2>
+      <h2 id="marine-debris">What is marine debris?</h2>
+      <p>Marine debris is solid, human-made material that ends up in the sea. The official US definition, written into law and used by NOAA, is:</p>
+      <blockquote class="defn">
+        <p>"any persistent solid material that is manufactured or processed and directly or indirectly, intentionally or unintentionally, disposed of or abandoned into the marine environment or the Great Lakes."</p>
+      </blockquote>
+      <p class="source-note">Sources: <a href="https://marinedebris.noaa.gov/discover-marine-debris/what-marine-debris">NOAA Marine Debris Program</a>; <a href="https://www.law.cornell.edu/uscode/text/33/1981">33 U.S.C. 1981</a>; <a href="https://www.govinfo.gov/content/pkg/CFR-2024-title15-vol3/xml/CFR-2024-title15-vol3-sec909-1.xml">15 CFR 909.1</a>. The three use the same words.</p>
+      <p>Each part of the definition matters. "Persistent" and "solid" mean things that last, so the term does not cover oil, sewage or fertilizer, which are ocean pollution of other kinds. "Intentionally or unintentionally" means a net lost in a storm counts as much as a bottle thrown overboard. It is also called marine litter (<a href="https://www.epa.gov/trash-free-waters/learn-about-aquatic-trash">EPA</a>).</p>
+      <p>NOAA lists the main kinds as plastics, metals, rubber, paper, textiles, derelict fishing gear and derelict vessels. Among the most common and harmful are plastic items such as cigarette butts, bags and food wrappers, along with lost fishing gear. Debris ranges from microplastics too small to see to abandoned vessels that can damage sensitive habitats (<a href="https://marinedebris.noaa.gov/discover-marine-debris/what-marine-debris">NOAA Marine Debris Program</a>).</p>
+
+      <h2 id="statistics">Ocean pollution statistics</h2>
+      <p>Four plastic totals come first. Most figures here are estimates from models, not direct measurements.</p>
+      {{ figureRow(d.plastic) }}
+      <p class="source-note">Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/32943526/">Borrelle and others, <cite>Science</cite>, 2020</a>; <a href="https://malaysia.un.org/sites/default/files/2022-02/POLSOLSum_1.pdf">UN Environment Programme, 2021 (PDF)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5864935/">Lebreton and others, <cite>Scientific Reports</cite>, 2018</a>. A tonne is a metric ton: 1,000 kilograms, or about 2,205 pounds.</p>
+      <details class="more-fold">
+      <summary>Table: what each figure counted, and when</summary>
+      <p>The table adds plastic from land, lost fishing gear and dead zones.</p>
+      <div class="table-scroll">
+      <table class="facts facts--stack">
+        <thead><tr><th scope="col">What was counted</th><th scope="col">Figure</th><th scope="col">Year and source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Share of one year's plastic waste that entered lakes, rivers and seas</th><td>About 11%</td><td>2016. <a href="https://pubmed.ncbi.nlm.nih.gov/32943526/">Borrelle and others, <cite>Science</cite>, 2020</a></td></tr>
+          <tr><th scope="row">Plastic waste entering the ocean from land in 192 coastal countries</th><td>4.8–12.7 million tonnes</td><td>2010. <a href="https://pubmed.ncbi.nlm.nih.gov/25678662/">Jambeck and others, <cite>Science</cite>, 2015</a></td></tr>
+          <tr><th scope="row">All the plastic now in the ocean</th><td>75–199 million tonnes</td><td>Published 2021, drawn from several earlier studies; no single year. <a href="https://malaysia.un.org/sites/default/files/2022-02/POLSOLSum_1.pdf">UN Environment Programme (PDF)</a></td></tr>
+          <tr><th scope="row">Plastic afloat in the Great Pacific Garbage Patch</th><td>At least 79,000 tonnes spread over 1.6 million square kilometers (about 620,000 square miles). At least 46% of the weight is fishing nets</td><td>Sampled in 2015 and 2016. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5864935/">Lebreton and others, <cite>Scientific Reports</cite>, 2018</a></td></tr>
+          <tr><th scope="row">Fishing gear lost to the ocean each year</th><td>Nearly 2% of all gear, including more than 25 million pots and traps</td><td>From 2019 interviews with 451 fishers in seven countries. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9555783/">Richardson and others, <cite>Science Advances</cite>, 2022</a></td></tr>
+          <tr><th scope="row">Coastal dead zones reported around the world</th><td>More than 400, covering more than 245,000 square kilometers (about 95,000 square miles)</td><td>Published 2008. <a href="https://pubmed.ncbi.nlm.nih.gov/18703733/">Diaz and Rosenberg, <cite>Science</cite>, 2008</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">The 2016 and 2010 figures are not a trend. One counts plastic reaching fresh water and the sea, the other only the sea, and each used its own method.</p>
+      </details>
+
+      <h2 id="sources">Where ocean pollution comes from</h2>
+      <p>Most ocean pollution begins on land. NOAA puts the share at 80%, though its page gives no year or method for that figure (<a href="https://oceanservice.noaa.gov/facts/pollution.html">NOAA Ocean Service</a>). The rest starts at sea.</p>
+      <h3>Land-based sources of marine pollution</h3>
+      <ul>
+        <li><strong>Runoff.</strong> Rain washes fertilizer, pesticides and soil off farms and building sites, and oil dripped by millions of vehicles off roads and parking lots. This is called nonpoint source pollution, and it comes from many small sources (<a href="https://oceanservice.noaa.gov/facts/pollution.html">NOAA Ocean Service</a>).</li>
+        <li><strong>Wastewater.</strong> Nutrients piped into rivers and coasts as wastewater feed the algae blooms behind <a href="#dead-zones">dead zones</a> (<a href="https://oceanservice.noaa.gov/facts/deadzone.html">NOAA Ocean Service</a>).</li>
+        <li><strong>Litter and dumping.</strong> Rain and wind carry street litter into storm drains, streams and rivers. Trash also blows out of overfilled bins, is dumped near water, or builds up where there is no regular collection (<a href="https://marinedebris.noaa.gov/where-does-marine-debris-come/land-based-marine-debris">NOAA Marine Debris Program</a>; <a href="https://www.epa.gov/trash-free-waters/learn-about-aquatic-trash">EPA</a>).</li>
+        <li><strong>The air.</strong> Some water pollution starts as air pollution that settles into waterways and the ocean (<a href="https://oceanservice.noaa.gov/facts/pollution.html">NOAA Ocean Service</a>).</li>
+      </ul>
+      <p>"Land-based sources" is also an official term. In 1995, governments meeting in Washington, D.C. adopted the Global Programme of Action for the Protection of the Marine Environment from Land-based Activities. It sorts the sources into nine groups: sewage, persistent organic pollutants, radioactive substances, heavy metals, oils, nutrients, sediment, litter, and the physical alteration and destruction of habitats (<a href="https://apps1.unep.org/resolutions/uploads/1995-gpa.pdf">UN Environment Programme, 1995 (PDF)</a>).</p>
+      <h3>Ocean-based sources</h3>
+      <p>Debris that starts at sea includes fishing gear lost or dumped from fishing boats, debris from fish farms, items that fall from offshore oil and gas platforms, trash dumped from cruise ships and containers that fall off cargo ships. Storms and other disasters add a third kind, disaster debris, which can include abandoned vessels and pieces of buildings (<a href="https://marinedebris.noaa.gov/where-does-marine-debris-come/ocean-based-marine-debris">NOAA Marine Debris Program, ocean-based debris</a>; <a href="https://marinedebris.noaa.gov/discover-marine-debris/where-does-marine-debris-come">where debris comes from</a>).</p>
+
+      <h2 id="plastic">Plastic</h2>
+      <p>Plastic is the largest part of the problem, and it is growing. Without meaningful action, the UN Environment Programme projects that the plastic entering aquatic ecosystems each year will nearly triple by 2040 (<a href="https://malaysia.un.org/sites/default/files/2022-02/POLSOLSum_1.pdf">UNEP, <cite>From Pollution to Solution</cite>, 2021 (PDF)</a>).</p>
+      <p>Plastic reaches even the deepest trench on Earth. In 1998 a Japanese research robot, <i>Kaikō</i>, saw a plastic bag at 10,898 meters (35,755 feet) in the Mariana Trench (<a href="https://repository.library.noaa.gov/view/noaa/66791/noaa_66791_DS1.pdf">Fuller and others, <cite>Marine Pollution Bulletin</cite>, 2024 (PDF)</a>). See <a href="/deep-sea/challenger-deep/">Challenger Deep</a>.</p>
+
+      <h3>Microplastics</h3>
       <p>NOAA defines microplastics as plastic pieces smaller than five millimeters, about the size of a pencil eraser. They come from two main sources: larger plastic debris that breaks into smaller and smaller pieces, and microbeads, tiny pieces of manufactured polyethylene that were added as exfoliants to some cleansers and toothpastes (<a href="https://oceanservice.noaa.gov/facts/microplastics.html">NOAA Ocean Service</a>).</p>
 
       <aside class="go-deeper">
@@ -42,36 +107,49 @@ permalink: /conservation/ocean-pollution/
         {% include "start-with-mb.njk" %}
       </aside>
 
-      <h2>Nutrient pollution and dead zones</h2>
+      <h2 id="dead-zones">Nutrient pollution and dead zones</h2>
       <p>Not all pollution is litter. A dead zone is an area where oxygen in the water drops too low for most marine life, a condition called hypoxia. NOAA identifies nutrient pollution as the main human cause: nitrogen and phosphorus from farm runoff and wastewater feed blooms of algae, and when the algae die and decompose, they use up the oxygen near the seabed (<a href="https://oceanservice.noaa.gov/facts/deadzone.html">NOAA Ocean Service</a>).</p>
-      <p>The northern Gulf of America (Gulf of Mexico) holds the second largest dead zone in the world, fed by the Mississippi and Atchafalaya rivers. Its size changes every summer:</p>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Measure</th><th scope="col">Size</th><th scope="col">Source</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">2026 dead zone</th><td>About 1,332 sq mi, the second smallest in 40 years</td><td><a href="https://coastalscience.noaa.gov/?p=123976">NOAA NCCOS</a></td></tr>
-          <tr><th scope="row">2025 dead zone</th><td>4,402 sq mi</td><td><a href="https://oceanservice.noaa.gov/facts/deadzone.html">NOAA Ocean Service</a></td></tr>
-          <tr><th scope="row">Five-year average</th><td>3,745 sq mi</td><td><a href="https://coastalscience.noaa.gov/?p=123976">NOAA NCCOS</a></td></tr>
-          <tr><th scope="row">Task force goal</th><td>Five-year average under 1,900 sq mi by 2035</td><td><a href="https://coastalscience.noaa.gov/?p=123976">NOAA NCCOS</a></td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p>The small 2026 zone was not a sign that the problem is solved. NOAA had forecast about 7,027 square miles; scientists attributed the difference to Tropical Storm Bertha, whose winds and waves mixed oxygen-rich surface water down to the bottom shortly before the survey.</p>
+      <p>The northern Gulf of America (Gulf of Mexico) holds the second largest dead zone in the world (<a href="https://oceanservice.noaa.gov/facts/deadzone.html">NOAA Ocean Service</a>). Nutrients from the basin of the Mississippi and Atchafalaya rivers feed it (<a href="https://www.epa.gov/ms-htf/mississippiatchafalaya-river-basin-marb">EPA</a>). Its size changes every summer:</p>
+      {{ bars(d.deadZone) }}
+      <p class="source-note">Bars are to one scale. NOAA gives the sizes in square miles, and the square kilometers are our conversions, except the goal, which the task force sets at 5,000 square kilometers. Sources: <a href="https://coastalscience.noaa.gov/news/noaa-partners-measure-smaller-than-anticipated-hypoxic-zone-in-gulf/">NOAA, 2026 measurement</a>; <a href="https://coastalscience.noaa.gov/news/below-average-summer-2025-dead-zone-measured-in-gulf/">NOAA, 2025 measurement</a>; <a href="https://www.epa.gov/ms-htf/hypoxia-task-force-action-plans-and-goal-framework">EPA, task force goal</a>.</p>
+      <p>The small 2026 zone was not a sign that the problem is solved. NOAA had forecast about 7,027 square miles (18,200 square kilometers). It says the zone it measured was smaller because Tropical Storm Bertha crossed the northern Gulf on the eve of the survey. The storm's winds and high waves mixed oxygen-rich surface water down to the seabed, and the survey did not capture the zone's full extent (<a href="https://www.noaa.gov/news-release/noaa-and-partners-find-smaller-than-anticipated-hypoxic-zone-in-gulf-of-america">NOAA</a>).</p>
 
-      <h2>What reduces ocean pollution</h2>
+      <h2 id="habitats">How are ocean habitats destroyed?</h2>
+      <p>Ocean habitats are destroyed in four main ways: fishing gear dragged across the seabed, building on the coast, pollution, and warming water. A 2019 global assessment by IPBES, the intergovernmental science body on biodiversity, found that about 66% of the marine environment has been significantly altered by human actions (<a href="https://www.ipbes.net/news/Media-Release-Global-Assessment">IPBES</a>).</p>
+      {{ threats(d.habitats) }}
+      <p>On nesting beaches, seawalls can also remove the dry sand sea turtles need: see the <a href="/sea-turtles/life-cycle/">sea turtle life cycle</a>. For fishing's other costs, see <a href="/conservation/overfishing/">overfishing</a>. For what the same carbon dioxide does to seawater, see <a href="/conservation/ocean-acidification/">ocean acidification</a>.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fisheries.noaa.gov/national/bycatch/fishing-gear-bottom-trawls">NOAA Fisheries, bottom trawls</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5547586/">Hiddink and others (2017)</a>; <a href="https://www.fisheries.noaa.gov/national/habitat-conservation/deep-sea-coral-habitat">NOAA Fisheries, deep-sea coral habitat</a>; <a href="https://www.fisheries.noaa.gov/feature-story/noaas-exploration-and-research-efforts-inform-management-decisions-deep-sea-coral">NOAA Fisheries, deep-sea coral protection area (2021)</a>; <a href="https://oceanservice.noaa.gov/facts/shoreline-armoring.html">NOAA Ocean Service, shoreline armoring</a>; <a href="https://www.epa.gov/wetlands/about-coastal-wetlands">EPA, coastal wetlands</a>; <a href="https://www.fao.org/forestry/mangrove/distribution/en">FAO, mangroves</a>; <a href="https://www.fisheries.noaa.gov/insight/understanding-living-shorelines">NOAA Fisheries, living shorelines</a>; <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">NOAA Fisheries, loggerhead turtle</a>; <a href="https://oceanservice.noaa.gov/facts/deadzone.html">NOAA Ocean Service, dead zones</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2707273/">Waycott and others (2009)</a>; <a href="https://www.epa.gov/nutrientpollution/sources-and-solutions-agriculture">EPA, nutrient pollution from agriculture</a>; <a href="https://oceanservice.noaa.gov/facts/coral_bleach.html">NOAA Ocean Service, coral bleaching</a>; <a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php">NOAA Coral Reef Watch</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6803666/">Rogers-Bennett and Catton (2019)</a>; <a href="https://oceanservice.noaa.gov/facts/reef-resilience.html">NOAA Ocean Service, reef recovery</a>.</p></details>
+
+      <h2 id="tracking">How ocean pollution is tracked</h2>
+      <p>No single instrument measures ocean pollution. Each kind has its own method.</p>
       <ul>
-        <li><strong>Stopping plastic at the source</strong>, before it reaches rivers and coasts. NOAA notes that the estimate of up to 23 million tonnes a year counts only plastic entering the water from land; lost gear and vessels come on top of that.</li>
-        <li><strong>Removing lost fishing gear</strong> and abandoned vessels, a focus of NOAA's Marine Debris Program.</li>
-        <li><strong>Cutting nutrient runoff</strong> from farms and wastewater in river basins, the goal of the Mississippi River/Gulf of America Hypoxia Task Force.</li>
+        <li><strong>Beach surveys.</strong> In NOAA's Marine Debris Monitoring and Assessment Project, volunteers survey a stretch of shoreline at least 100 meters (328 feet) long, monthly where they can. They count every item of at least 2.5 centimeters (1 inch) in four randomly chosen strips, each 5 meters (16 feet) wide, running from the back of the beach to the water's edge (<a href="https://marinedebris.noaa.gov/our-work/monitoring/marine-debris-monitoring-and-assessment-project">NOAA Marine Debris Program</a>; <a href="https://marinedebris.noaa.gov/during-survey-survey-protocol">survey protocol</a>).</li>
+        <li><strong>Shellfish.</strong> NOAA's Mussel Watch tests mussels, oysters and sediment as stand-ins for the water around them. It has run since 1986 and now samples more than 400 sites for nearly 600 chemical contaminants (<a href="https://coastalscience.noaa.gov/science-areas/pollution/mussel-watch/">NOAA NCCOS</a>).</li>
+        <li><strong>Ships.</strong> The Gulf dead zone has been measured by ship surveys since 1985. In 2026, scientists from Louisiana State University and the Louisiana Universities Marine Consortium mapped it from July 24 to 30, counting bottom water with 2 milligrams of oxygen per liter or less (<a href="https://www.noaa.gov/news-release/noaa-and-partners-find-smaller-than-anticipated-hypoxic-zone-in-gulf-of-america">NOAA</a>).</li>
+        <li><strong>Satellites.</strong> NOAA analysts find oil slicks in optical and radar satellite images and issue a Marine Pollution Surveillance Report for each one (<a href="https://www.fisheries.noaa.gov/inport/item/52380">NOAA</a>). It also maps algae blooms along the Gulf coast from European Sentinel-3 satellite images (<a href="https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-coast/texas-satellite-imagery/">NOAA NCCOS</a>).</li>
+        <li><strong>A world scorecard.</strong> UN Sustainable Development Goal indicator 14.1.1 follows two measures around the world: an index of coastal eutrophication, which means nutrient overload, and the density of plastic debris. The UN Environment Programme is responsible for it (<a href="https://unstats.un.org/sdgs/metadata/files/Metadata-14-01-01.pdf">UN Statistics Division (PDF)</a>).</li>
       </ul>
-      <p>See also: <a href="/conservation/ocean-acidification/">ocean acidification</a>, which is caused by carbon dioxide in the air rather than by anything dumped into the sea.</p>
+      <h3>How to track ocean pollution yourself</h3>
+      <ul>
+        <li><strong>Log what you find.</strong> The free Debris Tracker app began in 2010 as a joint project of the NOAA Marine Debris Program and the Southeast Atlantic Marine Debris Initiative, and the University of Georgia is still a partner. Its users had logged more than 5 million items by December 2021 (<a href="https://marinedebris.noaa.gov/partnerships/marine-debris-tracker">NOAA Marine Debris Program</a>; <a href="https://engineering.uga.edu/researchers-help-miami-fight-plastic-pollution/">University of Georgia</a>).</li>
+        <li><strong>Check your local water.</strong> The EPA's <a href="https://www.epa.gov/waterdata/hows-my-waterway">How's My Waterway</a> shows the condition of US waters by community, state and nation.</li>
+        <li><strong>See the data.</strong> NOAA's <a href="https://www.ncei.noaa.gov/products/microplastics">Marine Microplastics database</a> holds measurements from around the world and is free to use.</li>
+      </ul>
+
+      <h2 id="solutions">What reduces ocean pollution</h2>
+      <ul>
+        <li><strong>Stopping plastic at the source</strong>, before it reaches rivers and coasts.</li>
+        <li><strong>Removing lost fishing gear</strong> and abandoned vessels. NOAA's Marine Debris Program funds removal projects around the United States (<a href="https://marinedebris.noaa.gov/our-work/removal">NOAA Marine Debris Program</a>).</li>
+        <li><strong>Cutting nutrient runoff.</strong> The Mississippi River/Gulf of America Hypoxia Task Force works to cut nitrogen and phosphorus from all major sources in the rivers' basin (<a href="https://www.epa.gov/ms-htf/hypoxia-task-force-action-plans-and-goal-framework">EPA</a>).</li>
+      </ul>
+      <p>See also: <a href="/conservation/ocean-acidification/">ocean acidification</a>, which is caused by carbon dioxide in the air and not by anything dumped into the sea.</p>
 
       <h2>Frequently asked questions</h2>
       <dl class="faq">
         {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
       </dl>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "cons-side.njk" %}
   </div>

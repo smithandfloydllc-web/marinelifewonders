@@ -52,7 +52,7 @@ Taken from the orca and blue whale pages. Later animal pages follow it. A page w
 
 **Length**
 
-About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-whale` (or `leatherback-sea-turtle`) counts them: the page body with its folds closed, without the contents list, the drawings or the quiz. The blue whale page is 4,077 and the orca page 4,145. The leatherback page is 4,564: it also carries a Britain and Ireland section, beach tracks and a who-to-call table. The single letters in a month strip are not counted.
+About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-whale` (or `leatherback-sea-turtle`) counts them: the page body with its folds closed, without the contents list, the drawings or the quiz. The blue whale page is 4,102 and the orca page 4,145. The leatherback page is 4,564: it also carries a Britain and Ireland section, beach tracks and a who-to-call table. The single letters in a month strip are not counted.
 
 - Fold each section's sources behind its "Sources" link (`details.src-fold`), and the full list at the end.
 - Fold long reference tables behind a label that says what is in them (`details.more-fold`, with a summary that starts "Table:"). The print script opens every fold.
@@ -85,6 +85,7 @@ The orca page shows its figures as displays: an "at a glance" band, types by oce
 | What | Where |
 | --- | --- |
 | The numbers and labels, keyed by the animal's slug | `src/_data/animalDisplays.json` |
+| The same for a page that is not an animal (the ocean pollution page) | `src/_data/pageDisplays.json` |
 | The displays (Nunjucks macros, one for each kind) | `src/_includes/displays.njk` |
 | Their styles | the "Data displays" block in `src/css/style.css` |
 | The orca drawing (male, female, calf) | `src/_includes/orca-art.njk` |
@@ -116,6 +117,31 @@ The blue whale page (`src/_includes/species-blue-whale.njk`) leads with size. It
 "You beside a blue whale" is a finished picture in the HTML, for a person 5 ft 7 in (170 cm) tall. The script only shows the height boxes and redraws the picture, so the page works without JavaScript. Nothing a visitor types is sent or stored. To give another animal the tool, add a `you` entry (`m`, `ft`, `name` and the default height) and call `{{ youBeside(d.you) }}{{ youScript() }}`; `blueWhale()` is the only animal it draws so far.
 
 The list of all sources at the foot of the blue whale and leatherback pages sits between two `all-sources` comments. Every link in a section's "Sources" line must also be in that list, and the number in "Show all N sources" must match.
+
+## Whale size comparison tool
+
+`/tools/whale-size-comparison/` draws whales to one scale beside a person, compares any two, and lists every figure in a table.
+
+| What | Where |
+| --- | --- |
+| The figures and their sources, one entry for each animal | `src/_data/whaleSizes.json` |
+| The new side-view drawings and each drawing's frame | `src/_data/whaleShapes.js` |
+| The drawings as reusable `<use>` targets (the blue whale, orca and person come from the art includes) | `src/_includes/whale-shapes.njk` |
+| The code that builds the chart rows and the comparison sentences | `src/_includes/ws-render.js` |
+| The finished chart, first comparison and page data, built at build time | `src/_data/whaleTool.js` |
+| The page, its text and its script | `src/tools/whale-size-comparison.njk` |
+| Styles | the "Whale size comparison" block in `src/css/style.css` |
+
+- The chart and the first comparison are finished pictures in the HTML, so the page works without JavaScript. The build and the browser run the same `ws-render.js`, so the two cannot differ.
+- Every drawing is 100 units long, so `scale(length in meters / 100)` puts it to scale. Each row is its own SVG with the same width in meters, which keeps the rows to one scale and the names as real text.
+- An animal has up to three figures: `typical` (a typical adult length), `max` (a maximum length) and `weight` (a maximum weight). Leave one out when no reliable source gives it, and the page says "No reliable figure". The page never compares a typical figure with a maximum: the chart draws one kind at a time (maximums to begin with, because every animal has one), and the comparison sentences set maximum against maximum, then typical adult against typical adult.
+- `m` is the length the drawing uses. `text` replaces the printed figure when the source says "about" or "more than". A figure with `text` and no `m` is a range: it is printed, never drawn, and never used in a ratio. `who` says which adult a typical figure is for ("adult male"), and `note` is the small print under a maximum in the table. A maximum can carry a `who` too: the sperm whale's is "one whale caught in 1933", and it is printed beside the figure in the chart and in the comparison of two.
+- Every animal carries its sources in `src`. A figure that is the top of a range NOAA prints says so in its `note`.
+- A link can open a pair: `/tools/whale-size-comparison/?a=blue-whale&b=orca`. `a` and `b` are ids from `whaleSizes.json`. The canonical link stays on the plain address.
+- Figures that also appear on an animal page must match it. The blue whale, orca, humpback, sperm whale, beluga and manatee pages are the reference.
+- Fins and flippers are to scale as well as lengths. Each drawing's comment in `whaleShapes.js` gives the size it was drawn to and the source. The orca is the `longest` kind in `orca-art.njk`: its fin stays inside 6 feet (1.8 m) when the animal is drawn at 32 feet (9.8 m).
+- The controls are open. On a phone only the list of animals is folded (`details.ws-fold`, closed by the page's script below 761 px), so the height boxes show without a tap. The chart uses the full width; the comparison of two keeps a 940 px limit, because two small animals at full width would each fill the screen.
+- The dev server does not pick up a new data file until it is restarted.
 
 ## Turtle drawings, tracks and month strips
 
@@ -162,7 +188,7 @@ The hawksbill and loggerhead pages (`src/_includes/species-hawksbill-sea-turtle.
 
 ```
 npm run start     # local preview
-npm run check     # build + checks (one h1, title, description, valid JSON-LD, no broken internal links)
+npm run check     # build + checks (one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
 npm run deploy    # check + wrangler deploy, for a manual deploy
 ```
 
