@@ -213,8 +213,11 @@ export default function (eleventyConfig) {
       name: site.name, alternateName: site.tagline, url: `${site.url}/`,
       publisher: { '@id': org['@id'] }, inLanguage: 'en-US',
     };
+    // A book with its own page is identified there. One without is identified by its entry on
+    // /books/, which carries the matching id, so no structured data names a page that does not exist.
+    const bookId = (b) => (b.page ? `${site.url}/books/${b.slug}/#book` : `${site.url}/books/#${b.slug}`);
     const bookNode = (b) => ({
-      '@type': 'Book', '@id': `${site.url}/books/${b.slug}/#book`,
+      '@type': 'Book', '@id': bookId(b),
       name: `${b.title}: ${b.subtitle}`, author: { '@id': author['@id'] },
       publisher: { '@id': org['@id'] },
       ...(b.series ? { isPartOf: { '@id': series['@id'] } } : {}),
@@ -239,7 +242,7 @@ export default function (eleventyConfig) {
     if (data.kind === 'author') { webpage.mainEntity = { '@id': author['@id'] }; graph.push(author); }
     if (data.kind === 'about') { webpage.mainEntity = { '@id': org['@id'] }; }
     if (data.kind === 'series') {
-      series.hasPart = books.filter((b) => b.series).map((b) => ({ '@id': `${site.url}/books/${b.slug}/#book` }));
+      series.hasPart = books.filter((b) => b.series).map((b) => ({ '@id': bookId(b) }));
       webpage.mainEntity = { '@id': series['@id'] };
       graph.push(author, series, ...books.map(bookNode));
     }
@@ -284,7 +287,7 @@ export default function (eleventyConfig) {
       });
     }
     if (data.kind === 'book' && data.book) {
-      webpage.mainEntity = { '@id': `${site.url}/books/${data.book.slug}/#book` };
+      webpage.mainEntity = { '@id': bookId(data.book) };
       graph.push(author, bookNode(data.book));
       if (data.book.series) graph.push(series);
     }

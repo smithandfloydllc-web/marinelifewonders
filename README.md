@@ -143,7 +143,7 @@ The leatherback page (`src/_includes/species-leatherback-sea-turtle.njk`) leads 
 
 ```
 npm run start     # local preview
-npm run check     # build + checks (one h1, title, description, valid JSON-LD, no broken internal links)
+npm run check     # build + checks (one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
 npm run deploy    # check + wrangler deploy, for a manual deploy
 ```
 
