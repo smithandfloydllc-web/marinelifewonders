@@ -150,6 +150,27 @@ permalink: /conservation/ocean-pollution/
       </dl>
       {% include "page-tools.njk" %}
       <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <script>
+      /* Folding. On phones the contents list starts closed; on wider screens it stays open.
+         Before printing it opens. Without this script it is open. */
+      (function () {
+        var narrow = window.matchMedia("(max-width: 760px)");
+        var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+        var set = function () { folds.forEach(function (el) { el.open = !narrow.matches; }); };
+        set();
+        if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+        document.addEventListener("click", function (e) {
+          var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+          if (s && !narrow.matches) e.preventDefault();
+        });
+        var shut = [];
+        window.addEventListener("beforeprint", function () {
+          shut = folds.filter(function (el) { return !el.open; });
+          shut.forEach(function (el) { el.open = true; });
+        });
+        window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; });
+      })();
+      </script>
     </div>
     {% include "cons-side.njk" %}
   </div>

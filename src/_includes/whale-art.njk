@@ -2,8 +2,10 @@
     Every figure faces left and is drawn in its own small unit space, then placed with a transform, so one
     drawing can be used at any scale:
       blueWhale(uid, transform)   100 units long, snout at x = 0, back at about y = 4, belly at about y = 21.
-                                  A true fourth argument (the size tool passes one) draws the back fin 1 unit tall:
-                                  13 inches (33 cm) on a 110-foot (33.5 m) whale, the most NOAA's 1976 guide gives
+                                  A true fourth argument draws the back fin 1 unit tall: 13 inches (33 cm) on a
+                                  110-foot (33.5 m) whale, the most NOAA's 1976 guide gives. The size tool and every
+                                  drawing on the blue whale page pass one. No source read gives a calf's fin height,
+                                  so the calf keeps the adult's proportions
       elephant(transform)         100 units tall at the shoulder, feet on y = 0, about 126 units long
       sauropod(transform)         100 units long, feet on y = 0, head about 23 units up, front legs under the
                                   shoulder and hind legs under the hip, the far pair in a darker tone (the Field Museum cast of
@@ -129,7 +131,7 @@
       <title id="you-desc" data-you-alt>Scale drawing. {{ o.name | capitalize }}, {{ o.ft }} feet or {{ o.m }} meters long, beside a standing person {{ o.feet }} feet {{ o.inches }} inches or {{ o.cm }} centimeters tall. Below, {{ n }} people of that height lie head to toe along the whale's length.</title>
       <path class="sc-rule" d="M0,-.7 H{{ o.m }} M0,-1.2 V-.2 M{{ o.m }},-1.2 V-.2"/>
       <text class="sc-lab" x="0" y="-1.45">{{ o.ft }} ft ({{ o.m }} m)</text>
-      {{ blueWhale("you", "scale(" + s + ")") }}
+      {{ blueWhale("you", "scale(" + s + ")", "", true) }}
       <g data-you-stand transform="translate({{ o.m + 1.7 }},{{ floor }}) scale({{ h / 100 }})">{{ standing("") }}</g>
       <g data-you-row data-y="{{ (floor + 1.5) | round(2) }}">{% for i in range(0, n) %}<g transform="translate({{ (i * h) | round(3) }},{{ (floor + 1.5) | round(2) }}) rotate(90) scale({{ h / 100 }})">{{ standing("") }}</g>{% endfor %}</g>
       <text class="sc-lab" x="0" y="{{ (floor + 3.3) | round(2) }}" data-you-count>{{ n }} of you fit, head to toe</text>

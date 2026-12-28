@@ -48,7 +48,7 @@
   <svg viewBox="-0.8 -3.6 41 37.4" role="img" aria-label="Scale drawing in three rows. Top: a blue whale of average adult length, 75 feet or 23 meters, under a dashed line marking the longest in whaling records, 108 feet or 33 meters. Middle: the dinosaur Patagotitan, about 123 feet or 37.5 meters, longer than the whale, with a long neck and tail. Bottom: a London double-decker bus 37 feet or 11.2 meters long, an African elephant 10.5 feet or 3.2 meters tall at the shoulder, a male orca 23 feet or 7.1 meters long, and a person 5 feet 7 inches or 1.7 meters tall.">
     <path class="sc-rule" d="M0,-1 H33 M0,-1.6 V-.4 M33,-1.6 V-.4"/>
     <text class="sc-lab" x="0" y="-2.1">Longest in whaling records</text>
-    {{ blueWhale("cmp", "scale(0.23)") }}
+    {{ blueWhale("cmp", "scale(0.23)", "", true) }}
     <text class="sc-lab" x="0" y="7.6">Blue whale</text>
     <path class="sc-ground" d="M-0.8,20.4 H40.2 M-0.8,30.4 H40.2"/>
     {{ sauropod("translate(0,20.4) scale(0.375)") }}
@@ -106,7 +106,7 @@
   </li>
   <li>
     <figure class="scale-art scale-art--part"><svg viewBox="0 0 9.6 7.2" role="img" aria-label="Scale drawing. A newborn blue whale, 23 feet or 7 meters long, about four times the height of the standing person beside it.">
-      {{ blueWhale("calf", "translate(0.4,2.3) scale(0.07)") }}
+      {{ blueWhale("calf", "translate(0.4,2.3) scale(0.07)", "", true) }}
       {{ standing("translate(8.7,6.6) scale(0.017)") }}
       <path class="sc-ground" d="M0,6.6 H9.6"/>
     </svg></figure>
