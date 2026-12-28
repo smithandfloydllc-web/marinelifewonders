@@ -140,6 +140,59 @@
 </div>
 {% endmacro %}
 
+{#- One drawing from src/_data/whaleShapes.js, placed in a scale drawing. Every shape is 100 units long, so
+    "scale(length in meters / 100)" puts it to scale, and box[1] is the top of its frame. uid keeps the clip path's
+    id unique when a page shows the same animal twice. Call it as wsShape(whaleShapes["manatee"], "calf", x, y, meters):
+    the top left of the frame lands on x, y. -#}
+{% macro wsShape(shape, uid, x, y, m) %}
+<g transform="translate({{ x }},{{ (y - shape.box[1] * m / 100) | round(4) }}) scale({{ (m / 100) | round(5) }})">{{ shape.svg | replace("ws-clip-", "ws-clip-" + uid + "-") | safe }}</g>
+{% endmacro %}
+
+{#- You beside an animal from the whale size tool. The same tool as youBeside, for a drawing kept in
+    src/_data/whaleShapes.js. Call it with the page's `you` entry and the shape: youBesideShape(d.you, whaleShapes["humpback-whale"]).
+    o: { m, ft, name ("a typical adult humpback"), noun ("whale" or "manatee"), key (the shape's id), cm, feet, inches,
+    label? (text for the ruler, in place of "ft (m)") }. Everything is laid out in units of the animal's length, so a
+    10-foot manatee and a 48-foot whale get the same picture. The viewBox grows when the person is taller than the
+    animal is deep, and no label or line crosses the animal. Use youScript() after it, as for youBeside. -#}
+{% macro youBesideShape(o, shape) %}
+{%- set s = o.m / 100 -%}
+{%- set u = o.m / 23 -%}
+{%- set h = o.cm / 100 -%}
+{%- set floor = (shape.box[3] * s) | round(3) -%}
+{%- set n = (o.m / h) | round(0, "floor") | int -%}
+{%- set exact = (o.m / h) | round(1) -%}
+{%- set row = o.row != false -%}
+{%- set rowY = (floor + (1.5 * u if 1.5 * u > 0.45 + 0.6 * u else 0.45 + 0.6 * u)) | round(3) -%}
+{%- set textY = (rowY + (1.8 * u if 1.8 * u > 0.4 + 1.2 * u else 0.4 + 1.2 * u)) | round(3) -%}
+{%- set baseTop = (2.6 * u) | round(3) -%}
+{%- set top = ((h - floor + 0.9 * u) if (h - floor + 0.9 * u) > baseTop else baseTop) | round(3) -%}
+{%- set bottom = ((textY + 0.8 * u) if row else (floor + 1.1 * u)) | round(3) -%}
+{%- set standX = (o.m + 1.7 * u + (0.25 if u < 0.4 else 0)) | round(3) -%}
+{%- set wide = (standX + 1.7 * u + (0.4 if u < 0.4 else 0) + u) | round(3) -%}
+<div class="you-tool" data-you data-whale-m="{{ o.m }}" data-whale-name="{{ o.name }}" data-noun="{{ o.noun or 'whale' }}"{% if not row %} data-row="0"{% endif %} data-vb="{{ -u | round(3) }},{{ wide }},{{ bottom }},{{ baseTop }},{{ floor }},{{ (0.9 * u) | round(3) }}">
+  <div class="you-form" role="group" aria-labelledby="you-title-yw" hidden>
+    <p class="you-title" id="you-title-yw">Your height</p>
+    <label>Feet <input type="number" inputmode="numeric" min="1" max="8" step="1" value="{{ o.feet }}" data-you-ft></label>
+    <label>Inches <input type="number" inputmode="numeric" min="0" max="11" step="1" value="{{ o.inches }}" data-you-in></label>
+    <span class="you-or">or</span>
+    <label>Centimeters <input type="number" inputmode="numeric" min="50" max="250" step="1" value="{{ o.cm }}" data-you-cm></label>
+  </div>
+  <figure class="scale-art scale-art--auto" style="--lab: {{ (1.15 * u) | round(3) }}px">
+    <svg viewBox="{{ -u | round(3) }} {{ -top }} {{ (wide + u) | round(3) }} {{ (top + bottom) | round(3) }}" role="img" aria-labelledby="you-desc" data-you-svg>
+      <title id="you-desc" data-you-alt>Scale drawing. {{ o.name | capitalize }}, {{ o.ft }} feet or {{ o.m }} meters long, beside a standing person {{ o.feet }} feet {{ o.inches }} inches or {{ o.cm }} centimeters tall. {% if row %}Below, {{ n }} {{ "person" if n == 1 else "people" }} of that height {{ "lies" if n == 1 else "lie" }} head to toe along the {{ o.noun or "whale" }}'s length.{% endif %}</title>
+      <path class="sc-rule" d="M0,{{ (-0.7 * u) | round(3) }} H{{ o.m }} M0,{{ (-1.2 * u) | round(3) }} V{{ (-0.2 * u) | round(3) }} M{{ o.m }},{{ (-1.2 * u) | round(3) }} V{{ (-0.2 * u) | round(3) }}"/>
+      <text class="sc-lab" x="0" y="{{ (-1.45 * u) | round(3) }}">{{ o.label or (o.ft ~ " ft (" ~ o.m ~ " m)") }}</text>
+      {{ wsShape(shape, "you", 0, 0, o.m) }}
+      <g data-you-stand transform="translate({{ standX }},{{ floor }}) scale({{ h / 100 }})">{{ standing("") }}</g>
+      {% if row %}<g data-you-row data-y="{{ rowY }}">{% for i in range(0, n) %}<g transform="translate({{ (i * h) | round(3) }},{{ rowY }}) rotate(90) scale({{ h / 100 }})">{{ standing("") }}</g>{% endfor %}</g>
+      <text class="sc-lab" x="0" y="{{ textY }}" data-you-count>{{ n }} of you {{ "fits" if n == 1 else "fit" }}, head to toe</text>{% endif %}
+    </svg>
+    <figcaption>Drawn to scale. Drawing: Marine Life Wonders.</figcaption>
+  </figure>
+  <p class="you-out" data-you-out aria-live="polite">At {{ o.feet }} ft {{ o.inches }} in ({{ o.cm }} cm), {% if row %}{{ o.name }} is as long as {{ exact }} of you lying head to toe.{% else %}{{ o.name }} is {{ exact }} times as long as you are tall.{% endif %}</p>
+</div>
+{% endmacro %}
+
 {#- The script for youBeside. Put it once, after the tool. -#}
 {% macro youScript() %}
 <script>
@@ -147,21 +200,26 @@
    and rewrites the sentence. Nothing is sent or stored. */
 (function () {
   var box = document.querySelector("[data-you]"); if (!box) return;
-  var L = parseFloat(box.getAttribute("data-whale-m")), name = box.getAttribute("data-whale-name");
+  var L = parseFloat(box.getAttribute("data-whale-m")), name = box.getAttribute("data-whale-name"), noun = box.getAttribute("data-noun") || "whale";
+  var vb = (box.getAttribute("data-vb") || "").split(",").map(parseFloat), svg = box.querySelector("[data-you-svg]");
   var q = function (s) { return box.querySelector(s); };
   var ft = q("[data-you-ft]"), inch = q("[data-you-in]"), cm = q("[data-you-cm]");
   var stand = q("[data-you-stand]"), row = q("[data-you-row]"), out = q("[data-you-out]"), count = q("[data-you-count]"), alt = q("[data-you-alt]");
-  var figure = stand.innerHTML, y = row.getAttribute("data-y"), standAt = stand.getAttribute("transform").replace(/scale\([^)]*\)/, "");
+  var plain = box.getAttribute("data-row") === "0";
+  var figure = stand.innerHTML, y = row ? row.getAttribute("data-y") : 0, standAt = stand.getAttribute("transform").replace(/scale\([^)]*\)/, "");
   var draw = function (c, done) {
     if (!(c >= 50 && c <= 250)) { if (done) out.textContent = "Enter a height between 50 and 250 centimeters (1 ft 8 in and 8 ft 2 in)."; return; }
     var h = c / 100, n = Math.floor(L / h + 1e-9), k = (h / 100).toFixed(5), parts = "";
     for (var i = 0; i < n; i++) parts += '<g transform="translate(' + (i * h).toFixed(3) + "," + y + ") rotate(90) scale(" + k + ')">' + figure + "</g>";
-    row.innerHTML = parts;
+    if (row) row.innerHTML = parts;
     stand.setAttribute("transform", standAt + "scale(" + k + ")");
+    if (svg && vb.length === 6) { var top = Math.max(vb[3], h - vb[4] + vb[5]); svg.setAttribute("viewBox", vb[0] + " " + (-top).toFixed(3) + " " + (vb[1] - vb[0]).toFixed(3) + " " + (top + vb[2]).toFixed(3)); }
     var total = Math.round(c / 2.54), f = Math.floor(total / 12), i2 = total % 12, tall = f + " ft " + i2 + " in (" + Math.round(c) + " cm)";
-    count.textContent = n + " of you fit, head to toe";
-    out.textContent = "At " + tall + ", " + name + " is as long as " + (L / h).toFixed(1).replace(/\.0$/, "") + " of you lying head to toe.";
-    alt.textContent = "Scale drawing. " + name.charAt(0).toUpperCase() + name.slice(1) + " beside a standing person " + tall + " tall. Below, " + n + " people of that height lie head to toe along the whale's length.";
+    if (count) count.textContent = n + (n === 1 ? " of you fits, head to toe" : " of you fit, head to toe");
+    /* Head to toe, round down: 7.98 must not read "8 of you" beside a drawing that fits 7. */
+    var times = (plain ? L / h : Math.floor(L / h * 10 + 1e-9) / 10).toFixed(1).replace(/\.0$/, "");
+    out.textContent = "At " + tall + ", " + name + (plain ? " is " + times + " times as long as you are tall." : " is as long as " + times + " of you lying head to toe.");
+    alt.textContent = "Scale drawing. " + name.charAt(0).toUpperCase() + name.slice(1) + " beside a standing person " + tall + " tall." + (plain ? "" : " Below, " + n + (n === 1 ? " person of that height lies" : " people of that height lie") + " head to toe along the " + noun + "'s length.");
   };
   var fromImperial = function (e) { var c = ((parseFloat(ft.value) || 0) * 12 + (parseFloat(inch.value) || 0)) * 2.54; cm.value = Math.round(c); draw(c, e.type === "change"); };
   var fromMetric = function (e) { var c = parseFloat(cm.value); if (c >= 50 && c <= 250) { var t = Math.round(c / 2.54); ft.value = Math.floor(t / 12); inch.value = t % 12; } draw(c, e.type === "change"); };

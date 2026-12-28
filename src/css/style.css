@@ -955,6 +955,8 @@ a.term:hover { color: var(--sea); }
 .oc-track .c { background: var(--sea); color: #fff; }
 .oc-track .l { background: var(--deep); color: #fff; }
 .oc-track > span:last-of-type { border-right: 0; border-radius: 0 4px 4px 0; }
+/* A stage too narrow for its label on a phone: the label is left to the list below rather than cut short */
+@media (max-width: 600px) { .oc-track > span.tight { font-size: 0; } }
 .oc-track em { position: absolute; top: -1.75rem; bottom: -5px; font-style: normal; font-size: .9rem; line-height: 1.2; padding-left: .45rem; border-left: 3px solid var(--coral); white-space: nowrap; }
 .oc-life ul { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; font-size: .95rem; }
 .oc-life li b { color: var(--sea); }
@@ -1075,6 +1077,21 @@ a.term:hover { color: var(--sea); }
 .scale-art .sc-lab { font-size: 1.15px; font-weight: 600; fill: var(--abyss); }
 .scale-art .sc-sub { font-size: 1px; fill: var(--muted); }
 .scale-art--wide .sc-lab { font-size: 1.5px; }
+/* A scale drawing whose label size is set from the animal's length (youBesideShape in whale-art.njk). */
+.scale-art--auto .sc-lab { font-size: var(--lab, 1.15px); }
+@media (max-width: 600px) { .scale-art--auto .sc-lab { font-size: calc(var(--lab, 1.15px) * 1.22); } }
+/* Tail drawings on the humpback page: the underside of a raised tail, and the 1 to 5 color scale */
+.fluke-art .fk-dark { fill: #1b2730; }
+.fluke-art .fk-white { fill: #fff; }
+.fluke-art .fk-edge { fill: none; stroke: #12222f; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.fluke-art .fk-band { fill: none; stroke: #1b2730; stroke-width: 9; stroke-linejoin: round; }
+.fluke-art .fk-scar { fill: none; stroke-width: 1.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.fluke-art .fk-scar-d { stroke: #1b2730; }
+.fluke-art .fk-ring { fill: none; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.fluke-art .fk-water { fill: var(--sea); }
+.fluke-art .fk-num circle { fill: #fff; stroke: var(--deep); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.fluke-art .fk-num text, .fluke-art .fk-n { font-size: 6.6px; font-weight: 700; fill: var(--abyss); text-anchor: middle; }
+@media (max-width: 600px) { .fluke-art .fk-num circle { r: 6.2px; } .fluke-art .fk-num text, .fluke-art .fk-n { font-size: 8.4px; } }
 .scale-art--wide .sc-sub { font-size: 1.3px; }
 .scale-art--part .sc-lab { font-size: .2px; }
 .you-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem .9rem; margin: 0 0 .9rem; padding: .9rem 1.1rem; background: var(--foam); border-radius: var(--radius); }

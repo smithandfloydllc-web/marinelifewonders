@@ -95,13 +95,13 @@
     {
       "q": "How big does a humpback whale grow?",
       "options": [
-        "Up to about 16 feet and 2 tons",
-        "Up to about 32 feet and 11 tons",
-        "Up to about 60 feet and 40 tons",
-        "Up to about 110 feet and 165 tons"
+        "Up to about 16 feet and 4,000 pounds",
+        "Up to about 32 feet and 22,000 pounds",
+        "Up to about 60 feet and 80,000 pounds",
+        "Up to about 110 feet and 330,000 pounds"
       ],
       "answer": 2,
-      "why": "The humpback grows up to about 60 feet long and about 40 tons."
+      "why": "The humpback grows up to about 60 feet (18.3 m) long and about 80,000 pounds (36 tonnes)."
     }
   ],
   "/marine-mammals/sperm-whale/": [
@@ -184,7 +184,7 @@
         "Jellyfish"
       ],
       "answer": 1,
-      "why": "Manatees are herbivores that eat up to 10 percent of their body weight in plants each day."
+      "why": "Manatees are herbivores that eat 4 to 9 percent of their body weight in plants each day."
     },
     {
       "q": "Manatees cannot stay for long in water colder than what temperature?",

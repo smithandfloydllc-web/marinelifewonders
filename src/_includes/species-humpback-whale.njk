@@ -1,0 +1,450 @@
+{#- The humpback whale page body. Included by src/marine-mammals/species.njk because the humpback has
+    "custom": true in species.json. It follows the animal page recipe in the README and leads with size and
+    weight, then whether it is a fish, its adaptations, food, bubble nets, numbers, group names, range, where and
+    when to see one, Britain and Ireland, how a tail identifies a whale, how to send in a photo, the song, the
+    lifespan, the story of Festus, and the threats.
+    Each section's sources fold behind a "Sources" link and the full source list is at the end. Weights are in
+    pounds and tonnes; "tons" appears once, in the sentence that explains NOAA's figure.
+    Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("humpback-whale"). The
+    surface drawings and their captions are the humpback row of the blue whale page's guide, so the two pages
+    cannot drift apart.
+    Drawings: the humpback from the whale size tool (src/_data/whaleShapes.js), placed with wsShape and
+    youBesideShape in src/_includes/whale-art.njk. The tail drawings below are this page's own (fkBody is the
+    outline of a raised tail seen from behind, 200 units wide), colored by the ".fluke-art" rules in style.css. -#}
+{% from "displays.njk" import bars, threats, monthRows, figureRow, life %}
+{% from "whale-art.njk" import standing, bus, surface, youBesideShape, youScript, wsShape %}
+{% from "orca-art.njk" import orca %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set d = animalDisplays[sp.slug] %}
+{% set hw = whaleShapes["humpback-whale"] %}
+{% set hs = animalDisplays["blue-whale"].surface[2] %}
+{%- set fkBody = "M100,30 Q98,25 93,23.5 Q89.5,24.4 86,21.6 Q82,22.8 78,20.2 Q74,21.6 70,19 Q65.5,20.5 61,18 Q56.5,19.4 52,17 Q47,18.5 42,16 Q37,17.4 32,15 Q26,16.2 20,13.6 Q12,13.6 5,12 C14,30 58,48 86,70 C88,78 90,85 91,92 L109,92 C110,85 112,78 114,70 C142,48 186,30 195,12 Q188,13.6 180,13.6 Q174,16.2 168,15 Q163,17.4 158,16 Q153,18.5 148,17 Q143.5,19.4 139,18 Q134.5,20.5 130,19 Q126,21.6 122,20.2 Q118,22.8 114,21.6 Q110.5,24.4 107,23.5 Q102,25 100,30 Z" -%}
+{%- set fkLeft = "M22,17 C40,19 62,24 84,36 C90,44 84,56 74,56 C54,48 34,34 22,17 Z" -%}
+{%- set fkRight = "M178,17 C160,19 138,24 116,36 C110,44 116,56 126,56 C146,48 166,34 178,17 Z" -%}
+<details class="toc" open data-fold="narrow">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">
+  <ol>
+    <li><a href="#size">Size and weight</a></li>
+    <li><a href="#you">You beside a humpback</a></li>
+    <li><a href="#scale">Whale, calf, bus and orca</a></li>
+    <li><a href="#fish">Is it a fish?</a></li>
+    <li><a href="#adaptations">Adaptations</a></li>
+    <li><a href="#eats">What it eats</a></li>
+    <li><a href="#bubble">Bubble-net feeding</a></li>
+    <li><a href="#numbers">How many are left</a></li>
+    <li><a href="#pods">Pods and group names</a></li>
+    <li><a href="#range">Where humpbacks live</a></li>
+    <li><a href="#see">Where and when to see one</a></li>
+    <li><a href="#britain">Britain and Ireland</a></li>
+    <li><a href="#tail">How a tail identifies a whale</a></li>
+    <li><a href="#photo">Sending in your photo</a></li>
+    <li><a href="#song">The song</a></li>
+    <li><a href="#life">Lifespan and calves</a></li>
+    <li><a href="#story">Festus, whale 441</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+</details>
+
+<h2 id="size">How big is a humpback whale, and how much does it weigh?</h2>
+<p>Most adults are 46 to 49 feet (14 to 15 m) long from snout to tail. Females are the bigger sex, by 3 to 5 feet (1 to 1.5 m). An adult weighs about 75,000 pounds (34 tonnes) on average, the figure in Canada's 2022 status report.</p>
+<p class="myth"><b>Is the limit 60 feet or 56?</b> NOAA's species page says humpbacks reach about 60 feet (18.3 m). NOAA's 2015 status review and the Canadian report both put the longest on record at 16 to 17 m, which is 52 to 56 feet. This site follows the species page, as our <a href="/tools/whale-size-comparison/">whale size tool</a> does.</p>
+<p>The top weight is given two ways as well. NOAA says "about 40 tons", which in US tons of 2,000 pounds is 80,000 pounds (36 tonnes). The Canadian report gives a maximum of about 99,000 pounds (45 tonnes).</p>
+<p>A newborn is 13 to 16 feet (4 to 5 m) long and weighs about 2 tonnes (4,400 pounds). The flippers run to a third of the body's length, as much as 16 feet (5 m), and the tail can span 18 feet (5.5 m).</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, humpback whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/4883/noaa_4883_DS1.pdf">NOAA status review (2015)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/humpback-whale-2022.html">COSEWIC status report (2022)</a>; <a href="https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/native-animal-facts/marine-mammals/whales/humpback-whale">New South Wales Government, humpback whale</a>; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/whales">Queensland Government, whales</a>.</p></details>
+
+<h3 id="you">You beside a humpback</h3>
+{{ youBesideShape(d.you, hw) }}
+{{ youScript() }}
+
+<h3 id="scale">Whale, calf, bus and orca</h3>
+<figure class="scale-art scale-art--auto" style="--lab: .85px">
+  <svg viewBox="-0.6 -9.5 24.9 20.3" role="img" aria-label="Scale drawing in two rows. Top: a typical adult humpback whale 49 feet or 15 meters long, with flippers a third of its length, under a dashed line marking 60 feet or 18.3 meters, and beside it a newborn calf 14 feet or 4.3 meters long. Bottom: a London double-decker bus 37 feet or 11.2 meters long, a male orca 23 feet or 7.1 meters long, and a person 5 feet 7 inches or 1.7 meters tall.">
+    <path class="sc-rule" d="M0,-7.5 H18.3 M0,-7.95 V-7.05 M18.3,-7.95 V-7.05"/>
+    <text class="sc-lab" x="0" y="-8.35">NOAA's upper limit: about 60 ft (18.3 m)</text>
+    {{ wsShape(hw, "sc-a", 0, -5.55, 15) }}
+    <text class="sc-lab" x="0" y="1.15">Typical adult</text>
+    {{ wsShape(hw, "sc-c", 19.4, -1.591, 4.3) }}
+    <text class="sc-lab" x="19.4" y="1.15">Newborn</text>
+    <path class="sc-ground" d="M-0.6,0 H24.3 M-0.6,8.6 H24.3"/>
+    {{ bus(11.23, 4.42, "translate(0,8.6)") }}
+    <text class="sc-lab" x="0" y="9.75">Bus</text>
+    {{ orca("hb-o", "male", "translate(12.9,3.1) scale(0.071)") }}
+    <text class="sc-lab" x="12.9" y="9.75">Orca</text>
+    {{ standing("translate(22.6,8.6) scale(0.017)") }}
+    <text class="sc-lab" x="23.9" y="9.75" text-anchor="end">Person</text>
+  </svg>
+  <figcaption>All to one scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="scale-key">
+  <li><b>Typical adult humpback</b> drawn at 49 ft (15 m)</li>
+  <li><b>Newborn calf</b> drawn at 14 ft (4.3 m)</li>
+  <li><b>London double-decker bus</b> 36 ft 10 in (11.23 m)</li>
+  <li><b>Orca, adult male</b> 23 ft (7.1 m)</li>
+  <li><b>Person</b> 5 ft 7 in (1.7 m)</li>
+</ul>
+
+<h2 id="fish">Is a humpback whale a fish?</h2>
+<p>No. A humpback is a mammal, like every whale, dolphin and porpoise. Four things separate it from any fish.</p>
+<ul class="orca-points">
+  <li><strong>Lungs.</strong> A fish takes oxygen from the water with gills. A humpback holds its breath and comes up to breathe air.</li>
+  <li><strong>Warm blood.</strong> Like every mammal, it keeps its own body warm.</li>
+  <li><strong>Milk.</strong> A female gives birth to one live calf and nurses it for most of a year.</li>
+  <li><strong>Hair.</strong> Each knob on a humpback's head holds a single hair.</li>
+</ul>
+<p>It is a baleen whale of the rorqual family. The common name comes from the hump on its back, under the small dorsal fin. The scientific name describes the rest: <em>Megaptera</em> means "big-winged", for the flippers, and <em>novaeangliae</em> means "New England", where European whalers first met the species.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, humpback whale</a>; <a href="https://oceanservice.noaa.gov/facts/dolphin.html">NOAA National Ocean Service, are dolphins fish?</a>; <a href="https://repository.library.noaa.gov/view/noaa/4883/noaa_4883_DS1.pdf">NOAA status review (2015)</a>; <a href="https://www.nps.gov/places/humpback-whale.htm">National Park Service, Channel Islands</a>; <a href="https://www.nhm.ac.uk/discover/baleen-whales-filter-feeding-explained.html">Natural History Museum, London</a>.</p></details>
+
+<h2 id="adaptations">What adaptations does a humpback whale have?</h2>
+<h3 id="flippers">Flippers with bumps</h3>
+<p>Rounded knobs called tubercles line the front edge of each flipper. In 2004 engineers put two model flippers, each about 22 inches (56 cm) tall, in a wind tunnel at the US Naval Academy. One had the knobs and one was smooth. The knobbed one did better on every count:</p>
+{{ figureRow(d.flipper) }}
+<p>The knobs steer water into the hollows between them, where it rolls into swirls that add lift. That suits an animal that turns in tight circles to pen fish.</p>
+<h3 id="gulp">A throat that opens like a bag</h3>
+<p>Between 14 and 35 grooves run back along the throat to the navel or beyond. They let the throat balloon when the whale lunges. It takes in one vast mouthful, then tightens the pleats and pushes the water out with its tongue through several hundred baleen plates. The plates are keratin, the stuff of fingernails, and the prey stays behind them.</p>
+<h3 id="fat">Fat for a long fast</h3>
+<p>A humpback eats through the summer and fall and lives on its blubber in winter. Humpbacks caught by whalers in warm waters nearly always had empty stomachs. The Australian Antarctic Division says one may go without feeding for as much as 8 months of the year.</p>
+<h3 id="defense">Slow, so it fights</h3>
+<p>Killer whales are its main natural enemy, and unlike its faster relatives a humpback cannot outrun them. It hits back with flippers and flukes. The tooth scars are mostly picked up in a calf's first year. Off Mexico 26% of humpbacks photographed carried tooth scars on the tail.</p>
+<h3 id="surface">What you see from a boat</h3>
+<div class="surf-guide">
+<table>
+  <thead><tr><th scope="col">Whale</th><th scope="col">The blow</th><th scope="col">The back and fin</th><th scope="col">The dive</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">{{ hs.name }}<small>{{ hs.tell }}</small></th>
+      <td>{{ surface(hs.key, "blow", hs.name + ": the blow") }}<span>{{ hs.blow }}</span></td>
+      <td>{{ surface(hs.key, "back", hs.name + ": the back and fin") }}<span>{{ hs.back }}</span></td>
+      <td>{{ surface(hs.key, "tail", hs.name + ": the dive") }}<span>{{ hs.tail }}</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="oc-caption">Each drawing is 85 feet (26 m) wide. Drawings: Marine Life Wonders.</p>
+<p>Most dives are shallow. Of nearly 8,000 logged by tagged whales off New Caledonia, 88.5% stayed above 80 m (260 ft). The deepest reached 616 m (2,021 ft).</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://today.duke.edu/2004/05/design_0504.html">Duke University (2004)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/humpback-whale-2022.html">COSEWIC status report (2022)</a>; <a href="https://www.nps.gov/places/humpback-whale.htm">National Park Service, Channel Islands</a>; <a href="https://www.nhm.ac.uk/discover/baleen-whales-filter-feeding-explained.html">Natural History Museum, London</a>; <a href="https://repository.library.noaa.gov/view/noaa/4883/noaa_4883_DS1.pdf">NOAA status review (2015)</a>; <a href="https://www.antarctica.gov.au/about-antarctica/animals/whales/humpback-whale/">Australian Antarctic Division</a>; <a href="https://cascadiaresearch.org/wp-content/uploads/2015/12/Steiger-etal.2008.pdf">Steiger and others (2008)</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf">NOAA identification guide, western North Atlantic (1976)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7078318/">Derville and others (2020)</a>.</p></details>
+
+<h2 id="eats">What does a humpback whale eat?</h2>
+<p>Krill and small fish that swim in schools: herring, mackerel, sand lance, sardine, anchovy and capelin among them. South of the equator the diet is almost entirely Antarctic krill.</p>
+<p>Queensland's environment department puts the take at up to 2,000 kg (4,400 pounds) a day in the feeding season.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, humpback whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/4883/noaa_4883_DS1.pdf">NOAA status review (2015)</a>; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/whales">Queensland Government, whales</a>.</p></details>
+
+<h2 id="bubble">How does bubble-net feeding work?</h2>
+<p>The whale builds a fence out of air. The bubbles hold the prey in and crowd it together.</p>
+<ol class="orca-points">
+  <li><strong>Dive.</strong> One whale, or a group, goes down under the school.</li>
+  <li><strong>Circle.</strong> It swims in a ring or a rising spiral, letting air out of its blowholes as it turns.</li>
+  <li><strong>Close the net.</strong> The bubbles rise as a cylinder around the school.</li>
+  <li><strong>Lunge.</strong> The whales surge up through the middle with their mouths open.</li>
+</ol>
+<p>Tagged whales made their nets only in the top 20 m (65 ft) of water. One net off the northeastern United States was about 15 m (50 ft) across. Groups in the Gulf of Maine run from one whale to eight. In Alaska and British Columbia as many as 15 circle a school of herring. Each whale tends to keep its own place in the formation, and at least one gives a loud, nearly unbroken feeding call.</p>
+<p>Bubble nets have been recorded in Southeast Alaska, the Gulf of Maine, the Strait of Magellan and off the Antarctic Peninsula.</p>
+<h3 id="tricks">New tricks spread from whale to whale</h3>
+<ul class="orca-points">
+  <li><strong>Lobtail feeding.</strong> In 1980, after herring stocks fell, humpbacks in the Gulf of Maine were first seen smacking the water with the tail before diving to blow a net. By 2007 nearly 40% of that population had been seen doing it. It passed from whale to whale along their social ties, which the researchers call cultural transmission.</li>
+  <li><strong>Trap feeding.</strong> Off northeastern Vancouver Island a humpback holds still at the surface with its mouth open, often spinning in place or flicking fish in with a flipper. Two whales did it in 2011 and 16 by 2015.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://repository.library.noaa.gov/view/noaa/54009/noaa_54009_DS1.pdf">Mastick and others (2022)</a>; <a href="https://scholars.unh.edu/ccom/1099">Wiley and others (2011)</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/802/hain.pdf">Hain and others (1982)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, humpback whale</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/humpback-whale-2022.html">COSEWIC status report (2022)</a>; <a href="https://news.st-andrews.ac.uk/archive/whales-able-to-learn-from-others/">University of St Andrews (2013)</a>; <a href="https://mersociety.org/wp-content/uploads/2020/11/the-innovation-and-diffusion-of-22trap-f.ing-22-a-new-humpback-foraging-strategy.pdf">McMillan and others (2018)</a>.</p></details>
+
+<h2 id="numbers">How many humpback whales are left?</h2>
+<p>There is no current world count. A 2015 review of the world's baleen whales put the total above 110,000, with more than 80,000 of them in the Southern Hemisphere. The <abbr title="International Union for Conservation of Nature">IUCN</abbr> Red List rates the species Least Concern.</p>
+<p>That is a recovery. Industrial whalers killed 249,433 humpbacks between 1900 and 1999, and 215,848 of those died in the Southern Hemisphere. NOAA says most populations lost more than 95% of their whales.</p>
+<p>In the North Pacific, tail photographs taken by researchers and the public give a count year by year:</p>
+{{ bars(d.northPacific) }}
+<p class="oc-caption">Humpback whales in the North Pacific. Bars are drawn to scale.</p>
+<p>The fall after 2012 followed the marine heatwave of 2014 to 2016, which cut the whales' food. The whales that winter in Hawaii fell by 34% from their 2013 peak.</p>
+<h3 id="listed">Is the humpback whale endangered?</h3>
+<p>As a whole species, no. Since 2016 the United States has sorted humpbacks into 14 populations. Nine are off the endangered list. Four are still listed as endangered: Central America, the Western North Pacific, the Arabian Sea, and Cape Verde with Northwest Africa. The Mexico population is listed as threatened.</p>
+<p>The extremes are far apart. The Arabian Sea holds about 82 humpbacks by the last estimate, cut off from all others for some 70,000 years. Eastern Australia had about 25,000 in 2019 and was growing by nearly 11% a year.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://repository.library.noaa.gov/view/noaa/54855/noaa_54855_DS1.pdf">Thomas, Reeves and Brownell (2015)</a>; <a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>; <a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr764/mfr7643.pdf">Rocha, Clapham and Ivashchenko (2014)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, humpback whale</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10898971/">Cheeseman and others (2024)</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0114162">Pomilla and others (2014)</a>; <a href="https://news.uq.edu.au/2019-03-04-reaching-peak-whale">University of Queensland (2019)</a>.</p></details>
+
+<h2 id="pods">What is a group of humpback whales called?</h2>
+<p>A pod. A 2017 study in Glacier Bay, Alaska, defined a pod as one or more whales within two or three body lengths of each other, surfacing and diving in unison. Some kinds of group have names of their own.</p>
+<ul class="orca-points">
+  <li><strong>Competitive group.</strong> On the breeding grounds, two or more adults gather around one whale, taken to be a female. The male nearest her is the principal escort. The males strike one another and surface on top of each other. Off eastern Australia such groups averaged about six whales and ran from 3 to 16.</li>
+  <li><strong>Super-group.</strong> Off the west coast of South Africa, 20 to 200 humpbacks have been found feeding packed together.</li>
+</ul>
+<p>Most pods hold fewer than 10 whales and soon break up. The lasting tie is between a mother and her calf, and it ends after about a year. Southeast Alaska has an exception: some whales there have fed beside the same partners for decades, and the partners are not relatives.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://repository.library.noaa.gov/view/noaa/24326/noaa_24326_DS1.pdf">Gabriele and others (2017)</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.665186/full">Cusano and others (2021)</a>; <a href="https://repository.library.noaa.gov/view/noaa/4883/noaa_4883_DS1.pdf">NOAA status review (2015)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5332018/">Findlay and others (2017)</a>; <a href="https://www.nps.gov/glba/learn/nature/upload/Whale_Fact_Sheet_updated_April2018_508.pdf">National Park Service, Glacier Bay fact sheet (2018)</a>.</p></details>
+
+<h2 id="range">Where do humpback whales live?</h2>
+<p>In every major ocean. Humpbacks spend spring to fall feeding in cold, rich water. In winter they go to the tropics to mate and give birth in warm shallows, often near reefs or close to shore.</p>
+<ul class="orca-points">
+  <li><strong>North Pacific.</strong> At least four populations, wintering off Mexico, Central America, Hawaii and in the western Pacific. About 94% of the humpbacks that feed in Southeast Alaska winter in Hawaii.</li>
+  <li><strong>North Atlantic.</strong> Two populations feed from the Gulf of Maine across to Norway, and winter in the West Indies and around Cape Verde.</li>
+  <li><strong>Southern Hemisphere.</strong> Seven populations, all feeding in Antarctic or sub-Antarctic water.</li>
+  <li><strong>Arabian Sea.</strong> The one population that stays put, in subtropical water all year.</li>
+</ul>
+<h3 id="migration">How far does a humpback migrate?</h3>
+<p>Some populations swim about 5,000 miles (8,000 km) each way. The longest on record ran 5,160 miles (8,300 km), from Costa Rica to Antarctica. Seven whales made it, one of them a calf.</p>
+<p>From Alaska to Hawaii is about 3,000 miles (4,830 km). NOAA's species page says humpbacks can do it in as few as 28 days. NOAA's status review and the National Park Service both give 36 days, the figure this page follows.</p>
+<p>The widest gap between sightings of one humpback on two breeding grounds is 13,046 km (8,106 miles). A male photographed off Colombia in 2013 and 2017 was photographed again off Zanzibar in 2022, in a different ocean. Nobody knows the route he took.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, humpback whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/4883/noaa_4883_DS1.pdf">NOAA status review (2015)</a>; <a href="https://www.nps.gov/glba/learn/nature/upload/Whale_Fact_Sheet_updated_April2018_508.pdf">National Park Service, Glacier Bay fact sheet (2018)</a>; <a href="https://repository.library.noaa.gov/view/noaa/54855/noaa_54855_DS1.pdf">Thomas, Reeves and Brownell (2015)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11631461/">Kalashnikova and others (2024)</a>.</p></details>
+
+<h2 id="see">Where and when can you see humpback whales?</h2>
+<p>Pick the half of the year that suits the place: summer on a feeding ground, winter on a breeding ground.</p>
+{{ monthRows(d.watching, ["Place", "Months", "What the whales are doing"]) }}
+<p class="oc-caption">Shaded months are the season each source gives. The darkest are its peak.</p>
+<p>In Hawaii and Alaska federal law keeps everyone 100 yards (91 m) from a humpback, by sea or by land, and boats may not wait in a whale's path. Hawaii also bars aircraft from flying lower than 1,000 feet (300 m) over one. Everywhere else in US waters NOAA asks for the same 100 yards.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://hawaiihumpbackwhale.noaa.gov/">NOAA Hawaiian Islands Humpback Whale sanctuary</a>; <a href="https://hawaiihumpbackwhale.noaa.gov/visit/boating.html">Hawaii sanctuary, boating</a>; <a href="https://www.nps.gov/glba/learn/nature/whales.htm">National Park Service, Glacier Bay humpback whales</a>; <a href="https://stellwagen.noaa.gov/about/the-setting/seasons.html">NOAA Stellwagen Bank sanctuary, seasons</a>; <a href="https://stellwagen.noaa.gov/visit/whalewatching/">Stellwagen Bank sanctuary, whale watching</a>; <a href="https://montereybay.noaa.gov/visitor/seasons.html">NOAA Monterey Bay sanctuary, seasons</a>; <a href="https://sanctuaries.noaa.gov/news/press/2007/pr012607.html">NOAA (2007), sister sanctuaries</a>; <a href="https://www.nationalparks.nsw.gov.au/get-inspired/stories/whale-migration-the-facts">New South Wales National Parks, whale migration</a>; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/whale-watching">Queensland Government, whale watching</a>; <a href="https://www.dimar.mil.co/node/1491/printable/print">Dimar, Colombia's maritime authority</a>; <a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/28380/1/Kettemer_2023_RSOS_Artctic_humpback_whales_CC.pdf">Kettemer and others (2023)</a>; <a href="https://journal.iwc.int/index.php/jcrm/article/view/433">Klotz, Fernandez and Rasmussen (2017)</a>; <a href="https://www.frontiersin.org/articles/10.3389/fmars.2025.1604106/full">Blázquez and others (2025)</a>; <a href="https://iwdg.ie/?p=103755">Irish Whale and Dolphin Group (July 2026)</a>; <a href="https://www.cornwallwildlifetrust.org.uk/node/4566">Cornwall Wildlife Trust, humpback whales in Cornwall</a>; <a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines">NOAA Fisheries, marine life viewing guidelines</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, humpback whale</a>.</p></details>
+
+<h2 id="britain">Can you see humpback whales in Britain and Ireland?</h2>
+<p>Yes, and they are being seen more and more. Humpbacks pass on their way between breeding grounds off Africa and feeding grounds around Iceland and Norway, and some stop to feed.</p>
+<ul class="orca-points">
+  <li><strong>Ireland.</strong> The Irish catalogue, begun in 1999, held 140 humpbacks in January 2026. West Kerry is a good area in summer, and Donegal Bay gave almost 40% of the records in the 2025 to 2026 season. Sightings rose for a decade, then fell by almost 30% that season.</li>
+  <li><strong>Cornwall and the Isles of Scilly.</strong> A winter whale here, from December to March, with the most sightings in January and February.</li>
+  <li><strong>The Hebrides.</strong> Occasional, in any month. The winter of 2024 to 2025 brought 28 sightings, nearly all around Skye and Mallaig.</li>
+</ul>
+<p>Photographs show where these whales breed. By July 2026 ten Irish humpbacks had been matched to Cabo Verde, off West Africa, and five to the Caribbean.</p>
+<p>In England and Wales it is an offence to disturb a whale, whether on purpose or recklessly. England's watching code and Ireland's marine notice both say to stay at least 100 m (330 ft) away. Ireland adds a speed below 7 knots and no more than 30 minutes with the animals.</p>
+<ul class="orca-points">
+  <li><strong>A live stranded whale.</strong> In Britain call British Divers Marine Life Rescue on 01825 765546. In Ireland call the Irish Whale and Dolphin Group on (097) 28118.</li>
+  <li><strong>A dead one.</strong> In England and Wales call the strandings programme on 0800 652 0333. Our <a href="/conservation/found-a-stranded-animal/">stranded animal guide</a> has more.</li>
+  <li><strong>A sighting or a photograph.</strong> In Ireland email sightings@iwdg.ie. In Cornwall use the ORKS app. In the Hebrides report through Whale Track.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://hwdt.org/humpback-whale">Hebridean Whale and Dolphin Trust, humpback whale</a>; <a href="https://iwdg.ie/iwdg-whale-track-project-update-and-funding-opportunity-2026/">Irish Whale and Dolphin Group (2026)</a>; <a href="https://iwdg.ie/humpback-whale/">Irish Whale and Dolphin Group, humpback whale</a>; <a href="https://iwdg.ie/irelands-coastal-whale-trail/">Irish Whale and Dolphin Group, coastal whale trail</a>; <a href="https://iwdg.ie/?p=103755">Irish Whale and Dolphin Group (July 2026)</a>; <a href="https://www.frontiersin.org/articles/10.3389/fmars.2025.1604106/full">Blázquez and others (2025)</a>; <a href="https://www.cornwallwildlifetrust.org.uk/node/4566">Cornwall Wildlife Trust, humpback whales in Cornwall</a>; <a href="https://hwdt.org/news/whaleybusywinter2025">Hebridean Whale and Dolphin Trust (2025)</a>; <a href="https://www.legislation.gov.uk/ukpga/1981/69/section/9">Wildlife and Countryside Act 1981, section 9</a>; <a href="https://marinedevelopments.blog.gov.uk/2025/02/27/what-cornwalls-whale-sightings-mean-for-our-seas-and-how-to-watch-responsibly/">Marine Management Organisation (2025)</a>; <a href="https://iwdg.ie/?p=21950">Marine Notice No. 15 of 2005, as published by the Irish Whale and Dolphin Group</a>; <a href="https://bdmlr.org.uk/animal/humpback-whale">British Divers Marine Life Rescue, humpback whale</a>; <a href="https://iwdg.ie/report-a-stranding/">Irish Whale and Dolphin Group, report a stranding</a>; <a href="https://ukstrandings.org/">UK Cetacean Strandings Investigation Programme</a>; <a href="https://iwdg.ie/photo-identification/">Irish Whale and Dolphin Group, humpback catalogue</a>.</p></details>
+
+<h2 id="tail">How do tail markings identify a humpback whale?</h2>
+<p>A diving humpback lifts its tail clear of the water, underside toward anyone behind it. That underside is different on every whale. NOAA compares it to a fingerprint. A matcher reads four things.</p>
+<figure class="scale-art fluke-art">
+  <svg viewBox="-2 0 204 100" role="img" aria-label="Drawing of the underside of a humpback whale's raised tail, seen from behind, with four numbered features. One: the black and white pattern on each fluke. Two: the ragged rear edge. Three: the notch in the middle. Four: scars, drawn as dark lines on white skin and white rings on dark skin.">
+    <clipPath id="fk-clip"><path d="{{ fkBody }}"/></clipPath>
+    <path class="fk-dark" d="{{ fkBody }}"/>
+    <g clip-path="url(#fk-clip)">
+      <path class="fk-white" d="{{ fkLeft }}"/>
+      <path class="fk-white" d="M176,18 C160,20 140,26 122,38 C118,46 122,54 130,52 C150,44 166,32 176,18 Z"/>
+      <circle class="fk-dark" cx="74" cy="47" r="1.8"/><circle class="fk-dark" cx="70" cy="29" r="1.2"/><circle class="fk-dark" cx="140" cy="38" r="1.6"/>
+      <path class="fk-scar fk-scar-d" d="M34,23 l8.5,6.2 M37.6,22.2 l8.5,6.2 M41.2,21.4 l8.5,6.2"/>
+      <circle class="fk-ring" cx="105" cy="50" r="1.6"/><circle class="fk-ring" cx="96" cy="60" r="1.2"/><circle class="fk-ring" cx="101" cy="72" r="1.3"/><circle class="fk-ring" cx="184" cy="17.4" r="1.2"/>
+    </g>
+    <path class="fk-edge" d="{{ fkBody }}"/>
+    <rect class="fk-water" x="-2" y="88" width="204" height="12"/>
+    <g class="fk-num"><circle cx="58" cy="36" r="5"/><text x="58" y="38.4">1</text></g>
+    <g class="fk-num"><circle cx="146" cy="7.4" r="5"/><text x="146" y="9.8">2</text></g>
+    <g class="fk-num"><circle cx="100" cy="16.4" r="5"/><text x="100" y="18.8">3</text></g>
+    <g class="fk-num"><circle cx="114" cy="61" r="5"/><text x="114" y="63.4">4</text></g>
+  </svg>
+  <figcaption>The underside of a raised tail, seen from behind the whale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ol class="orca-points">
+  <li><strong>The pattern.</strong> How much of the tail is black, how much is white, and where.</li>
+  <li><strong>The rear edge.</strong> Ragged, and ragged in its own way.</li>
+  <li><strong>The notch.</strong> The size and shape of the gap between the two flukes.</li>
+  <li><strong>Scars.</strong> Nicks, the parallel tooth marks of killer whales, and the scars barnacles leave. They show white on dark skin and dark on white. Live barnacles do not count, because they come and go.</li>
+</ol>
+<p>Catalogue keepers first sort tails by color, on a scale that runs from 1, all white, to 5, all black.</p>
+<figure class="scale-art fluke-art fluke-art--row">
+  <svg viewBox="0 0 200 34" role="img" aria-label="Five tails in a row showing the color scale. Number 1 is all white. Number 2 is mostly white with a dark center and edge. Number 3 is about half white. Number 4 is mostly black with small white patches. Number 5 is all black.">
+    <clipPath id="fk-clip-s"><path d="{{ fkBody }}"/></clipPath>
+    {% for k in [1, 2, 3, 4, 5] %}<g transform="translate({{ (k - 1) * 40 + 1 }},1) scale(0.19)">
+      <path class="{{ 'fk-white' if k < 3 else 'fk-dark' }}" d="{{ fkBody }}"/>
+      <g clip-path="url(#fk-clip-s)">
+        {% if k == 2 %}<path class="fk-dark" d="M84,70 L100,28 L116,70 L110,94 L90,94 Z"/><path class="fk-band" d="M5,12 L20,13.6 L42,16 L61,18 L78,20.2 L93,23.5 L100,30 L107,23.5 L122,20.2 L139,18 L158,16 L180,13.6 L195,12"/>
+        {% elif k == 3 %}<path class="fk-white" d="{{ fkLeft }}"/><path class="fk-white" d="{{ fkRight }}"/>
+        {% elif k == 4 %}<path class="fk-white" d="M44,22 C56,25 68,31 78,40 C74,45 66,43 60,39 C54,34 48,29 44,22 Z M156,22 C144,25 132,31 122,40 C126,45 134,43 140,39 C146,34 152,29 156,22 Z"/>{% endif %}
+      </g>
+      <path class="fk-edge" d="{{ fkBody }}"/>
+    </g>
+    <text class="fk-n" x="{{ (k - 1) * 40 + 20 }}" y="28">{{ k }}</text>
+    {% endfor %}
+  </svg>
+  <figcaption>The color scale, from all white to all black. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>Oceans differ. Most North Pacific humpbacks have dark tails and most Australian ones have light tails.</p>
+<p class="myth"><b>Does the pattern last for life?</b> Not quite. It changes most between calf and adult, which is why calves in the Gulf of Maine usually go unnamed. In an adult, enough of the pattern and the rear edge lasts for a whale to be matched decades apart.</p>
+<p>Scientists have matched tails this way since the 1970s. In Glacier Bay a high school teacher, Charles Jurasz, began photographing tails in 1973. The North Atlantic catalogue opened in 1977 with 120 whales and now holds more than 11,000.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, humpback whale</a>; <a href="https://www.nps.gov/teachers/classrooms/mss-a-whale-of-a-tail.htm">National Park Service, a whale of a tail</a>; <a href="https://stellwagen.noaa.gov/visit/whalewatching/recognizing-humpbacks.html">NOAA Stellwagen Bank sanctuary, naming humpbacks</a>; <a href="https://www.int-res.com/articles/meps/124/m124p001.pdf">Rosenbaum and others (1995)</a>; <a href="https://cascadiaresearch.org/files/s42991-021-00180-9.pdf">Cheeseman and others (2022)</a>; <a href="https://cascadiaresearch.org/wp-content/uploads/2015/12/Steiger-etal.2008.pdf">Steiger and others (2008)</a>; <a href="https://www.coa.edu/academics/allied-whale/">College of the Atlantic, Allied Whale</a>; <a href="https://www.coa.edu/academics/allied-whale/research/">Allied Whale, research</a>; <a href="https://iwdg.ie/iwdg-whale-track-project-update-and-funding-opportunity-2026/">Irish Whale and Dolphin Group (2026)</a>.</p></details>
+
+<h2 id="photo">How do you send in a photo of a humpback's tail?</h2>
+<p>The usual route is <a href="https://happywhale.com/">Happywhale</a>, a site started in 2015 that takes tail photographs from anyone. Software proposes a match against the research catalogues and a person confirms it.</p>
+<ol class="orca-points">
+  <li><strong>Set your camera's clock</strong> before the trip, so every picture carries the right date and time.</li>
+  <li><strong>Catch the dive.</strong> Photograph the underside of the tail as it rises, and take plenty.</li>
+  <li><strong>Stay back.</strong> Use a zoom lens and <a href="#see">keep the legal distance</a>.</li>
+  <li><strong>Upload the full-size files.</strong> Do not crop or shrink them. Say where you went and the name of the boat. Exact coordinates help but are not essential.</li>
+  <li><strong>Give a name and an email address.</strong> Happywhale makes your account from them.</li>
+</ol>
+<p>You are told which whale you saw, and told again each time it turns up somewhere else. A match can take a few hours or much longer. With good pictures the matching is 97 to 99% accurate.</p>
+<p>The North Pacific counts <a href="#numbers">above</a> came from 46 organizations and 4,292 members of the public, who supplied about a third of the pictures.</p>
+<p>For North Atlantic whales you can also send tail photographs, with the date and place, to Allied Whale at the College of the Atlantic, which keeps that ocean's catalogue.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://happywhale.com/instructions">Happywhale, instructions</a>; <a href="https://happywhale.com/help">Happywhale, help</a>; <a href="https://happywhale.com/about">Happywhale, about</a>; <a href="https://www.fisheries.noaa.gov/feature-story/ai-sorts-public-photos-show-recovering-pacific-humpback-whales-hit-climate-ceiling">NOAA Fisheries (2024)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10290149/">Cheeseman and others (2023)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10898971/">Cheeseman and others (2024)</a>; <a href="https://www.coa.edu/academics/allied-whale/research/">Allied Whale, research</a>; <a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines">NOAA Fisheries, marine life viewing guidelines</a>.</p></details>
+
+<h2 id="song">Why do humpback whales sing?</h2>
+<p>Only males are thought to sing, mostly in winter on the breeding grounds, so the song has something to do with mating. Beyond that, biologists do not agree. It may draw females, settle matters between males, or both.</p>
+<p>It is called a song because it repeats. Single sounds build into phrases, a repeated phrase makes a theme, and the themes come round in a fixed order. One song lasts 5 to 30 minutes, and a male may sing it over and over for hours. NOAA's status review says the song carries 20 miles (30 km). The National Park Service says about 50 miles (80 km) in quiet water.</p>
+<p>All the males on one breeding ground sing roughly the same song, and it keeps changing. In the South Pacific, 11 song types began off eastern Australia and moved east from one population to the next, reaching French Polynesia about two years later. No dropped song has been heard again.</p>
+<p>To hear one, play the three clips recorded off Maui, Oahu and Molokai on <a href="https://sanctuaries.noaa.gov/news/feb21/eavesdropping-on-whales.html">NOAA's Hawaii sanctuary page</a>. The National Park Service has <a href="https://www.nps.gov/glba/learn/nature/soundclips.htm">song recorded in Glacier Bay</a>, where it has been heard only in the fall.</p>
+<p>A 1970 album of recordings by Frank Watlington, Roger Payne and others, <cite>Songs of the Humpback Whale</cite>, is now in the US National Recording Registry. The Library of Congress says it helped turn American opinion against whaling.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://sanctuaries.noaa.gov/news/sep22/mysteries-of-humpback-whale-song.html">NOAA sanctuaries (2022)</a>; <a href="https://media.fisheries.noaa.gov/dam-migration/draft_biological_report_hwch_092719_508.pdf">NOAA draft biological report (2019)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7550662/">Garland and McGregor (2020)</a>; <a href="https://repository.library.noaa.gov/view/noaa/4883/noaa_4883_DS1.pdf">NOAA status review (2015)</a>; <a href="https://www.nps.gov/glba/learn/nature/humpback-whale-fact-sheet.htm">National Park Service, Glacier Bay fact sheet</a>; <a href="https://news.uq.edu.au/2011-04-15-humpback-whales-spread-songs-across-pacific">University of Queensland (2011)</a>; <a href="https://sanctuaries.noaa.gov/news/feb21/eavesdropping-on-whales.html">NOAA sanctuaries (2021)</a>; <a href="https://www.nps.gov/glba/learn/nature/soundclips.htm">National Park Service, underwater sounds in Glacier Bay</a>; <a href="https://blogs.loc.gov/now-see-hear/2019/03/revisiting-the-national-recording-registry-non-music-recordings/">Library of Congress (2019)</a>.</p></details>
+
+<h2 id="life">How long does a humpback whale live?</h2>
+<p>NOAA says about 80 to 90 years. The National Park Service agrees a humpback can live that long but puts the average near 50. Age is read from the ear plug, a wax core that adds a layer each year.</p>
+{{ life(d.life) }}
+<h3 id="calves">Calves</h3>
+{{ figureRow(d.calves) }}
+<p>About 80% of North Pacific calves survive their first year. One Glacier Bay female was seen with 13 calves between 1984 and 2010.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, humpback whale</a>; <a href="https://www.nps.gov/articles/000/festuseulogy.htm">National Park Service, eulogy for a whale</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/humpback-whale-2022.html">COSEWIC status report (2022)</a>; <a href="https://www.nps.gov/glba/learn/nature/upload/Whale_Fact_Sheet_updated_April2018_508.pdf">National Park Service, Glacier Bay fact sheet (2018)</a>; <a href="https://repository.library.noaa.gov/view/noaa/24326/noaa_24326_DS1.pdf">Gabriele and others (2017)</a>; <a href="https://repository.library.noaa.gov/view/noaa/4883/noaa_4883_DS1.pdf">NOAA status review (2015)</a>.</p></details>
+
+<h2 id="story">Festus, whale 441</h2>
+<div class="orca-story">
+  <p>In 1972 the first whale researchers in Glacier Bay, Alaska, met a male humpback in Sitakaday Narrows with kelp hanging all over him. He was festooned with it, they said, and they called him Festus. In the catalogue he became number 441.</p>
+  <p>He was about 22 then, born around 1950, when humpbacks were still being hunted in the North Pacific. For the next 45 years researchers kept sighting him. He spent his summers in Alaska, most often in Glacier Bay and Icy Strait, and his winters in Hawaii, a round trip of more than 5,000 miles (8,000 km). He was seen off Maui and Kauai, once escorting a mother and her calf.</p>
+  <p>In June 2016 he was found dead in the park. He was emaciated, and the examination pointed to starvation. He died during the most extreme marine heatwave on record in the North Pacific.</p>
+  <p>His body held a record of his life. The layers of his ear plug gave his age, at least 66, and the hormones in them showed three calm decades from 1950 to 1980. One spike of stress matched 1999, the year a satellite tag failed to attach and left him with a chronic inflammation of the bone. His baleen recorded his last five years of feeding, and it showed extreme hunger.</p>
+</div>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.nps.gov/articles/000/festuseulogy.htm">National Park Service, eulogy for a whale</a>; <a href="https://www.nps.gov/glba/learn/nature/upload/Whale_Fact_Sheet_updated_April2018_508.pdf">National Park Service, Glacier Bay fact sheet (2018)</a>; <a href="https://repository.library.noaa.gov/view/noaa/24326/noaa_24326_DS1.pdf">Gabriele and others (2017)</a>.</p></details>
+
+<h2 id="threats">What threatens humpback whales, and what helps?</h2>
+{{ threats(d.threats) }}
+<p>Never try to free a tangled whale yourself. The numbers to call are in our <a href="/conservation/found-a-stranded-animal/">guide to stranded animals</a>.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, humpback whale</a>; <a href="https://www.fisheries.noaa.gov/alaska/marine-life-distress/large-whale-entanglements-alaska">NOAA Fisheries, large whale entanglements in Alaska</a>; <a href="https://www.nps.gov/glba/learn/nature/upload/Whale_Fact_Sheet_updated_April2018_508.pdf">National Park Service, Glacier Bay fact sheet (2018)</a>; <a href="https://repository.library.noaa.gov/view/noaa/4883/noaa_4883_DS1.pdf">NOAA status review (2015)</a>; <a href="https://sanctuaries.noaa.gov/news/2025/humpback-whale-recovery.html">NOAA sanctuaries (2025)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/humpback-whale-2022.html">COSEWIC status report (2022)</a>; <a href="https://www.fisheries.noaa.gov/national/marine-life-distress/2016-2026-humpback-whale-unusual-mortality-event-along-atlantic-coast">NOAA Fisheries, Atlantic humpback mortality event</a>; <a href="https://www.nps.gov/articles/000/festuseulogy.htm">National Park Service, eulogy for a whale</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10898971/">Cheeseman and others (2024)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/ai-sorts-public-photos-show-recovering-pacific-humpback-whales-hit-climate-ceiling">NOAA Fisheries (2024)</a>.</p></details>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} is a guide to the whales, dolphins, seals and other mammals of the sea: how they live, how they think and how they are protected.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, humpback whale</a>; <a href="https://repository.library.noaa.gov/view/noaa/4883/noaa_4883_DS1.pdf">NOAA status review (2015)</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/humpback-whale-2022.html">COSEWIC status report (2022)</a>; <a href="https://repository.library.noaa.gov/view/noaa/54855/noaa_54855_DS1.pdf">Thomas, Reeves and Brownell (2015)</a>; <a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
+{#- all-sources:start (every link in a section's Sources line is here; keep the count in the summary right) -#}
+<details class="src-fold src-all"><summary>Show all 80 sources</summary>
+<p class="sources-group">Agencies and official reports</p>
+<ul class="sources">
+  <li><a href="{{ sp.noaa }}">NOAA Fisheries: humpback whale (Megaptera novaeangliae) species page</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/4883/noaa_4883_DS1.pdf">Bettridge, S., Baker, C.S., Barlow, J., Clapham, P.J., Ford, M., Gouveia, D., Mattila, D.K., Pace, R.M. and others (2015). Status review of the humpback whale (Megaptera novaeangliae) under the Endangered Species Act. NOAA Technical Memorandum NMFS-SWFSC-540</a></li>
+  <li><a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/humpback-whale-2022.html">COSEWIC (2022). Assessment and status report on the humpback whale Megaptera novaeangliae, North Pacific population, in Canada. Committee on the Status of Endangered Wildlife in Canada, Ottawa</a></li>
+  <li><a href="{{ sp.iucnSrc[1] }}">Cooke, J.G. (2018). Megaptera novaeangliae. The IUCN Red List of Threatened Species 2018</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/national/marine-life-distress/2016-2026-humpback-whale-unusual-mortality-event-along-atlantic-coast">NOAA Fisheries: 2016 to 2026 humpback whale unusual mortality event along the Atlantic coast</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/alaska/marine-life-distress/large-whale-entanglements-alaska">NOAA Fisheries: large whale entanglements in Alaska</a></li>
+  <li><a href="https://media.fisheries.noaa.gov/dam-migration/draft_biological_report_hwch_092719_508.pdf">NOAA National Marine Fisheries Service (2019). Draft biological report for the proposed designation of critical habitat for humpback whales</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC396.pdf">Leatherwood, Caldwell and Winn (1976). Whales, dolphins and porpoises of the western North Atlantic: a guide to their identification. NOAA Technical Report NMFS CIRC-396</a></li>
+  <li><a href="https://oceanservice.noaa.gov/facts/dolphin.html">NOAA National Ocean Service: are dolphins fish?</a></li>
+  <li><a href="https://www.nps.gov/glba/learn/nature/upload/Whale_Fact_Sheet_updated_April2018_508.pdf">Gabriele, C., Neilson, J. and Taylor-Thomas, L. (2018). Glacier Bay and Icy Strait humpback whale fact sheet. US National Park Service</a></li>
+  <li><a href="https://www.nps.gov/glba/learn/nature/humpback-whale-fact-sheet.htm">US National Park Service, Glacier Bay: humpback whale fact sheet</a></li>
+  <li><a href="https://www.nps.gov/places/humpback-whale.htm">US National Park Service, Channel Islands National Park: humpback whale</a></li>
+  <li><a href="https://www.nps.gov/articles/000/festuseulogy.htm">US National Park Service (2022). Eulogy for a whale: Festus (#441)</a></li>
+  <li><a href="https://www.antarctica.gov.au/about-antarctica/animals/whales/humpback-whale/">Australian Antarctic Division: humpback whale</a></li>
+  <li><a href="https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/native-animal-facts/marine-mammals/whales/humpback-whale">New South Wales Government, Environment and Heritage: humpback whale</a></li>
+  <li><a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/whales">Queensland Government: whales (humpback)</a></li>
+  <li><a href="https://www.nhm.ac.uk/discover/baleen-whales-filter-feeding-explained.html">Natural History Museum, London: baleen whales, filter feeding explained</a></li>
+</ul>
+<p class="sources-group">Where and when to see humpbacks</p>
+<ul class="sources">
+  <li><a href="https://hawaiihumpbackwhale.noaa.gov/">NOAA: Hawaiian Islands Humpback Whale National Marine Sanctuary</a></li>
+  <li><a href="https://hawaiihumpbackwhale.noaa.gov/visit/boating.html">NOAA, Hawaiian Islands Humpback Whale National Marine Sanctuary: boating</a></li>
+  <li><a href="https://www.nps.gov/glba/learn/nature/whales.htm">US National Park Service, Glacier Bay: humpback whales</a></li>
+  <li><a href="https://stellwagen.noaa.gov/about/the-setting/seasons.html">NOAA, Stellwagen Bank National Marine Sanctuary: seasons</a></li>
+  <li><a href="https://stellwagen.noaa.gov/visit/whalewatching/">NOAA, Stellwagen Bank National Marine Sanctuary: whale watching</a></li>
+  <li><a href="https://montereybay.noaa.gov/visitor/seasons.html">NOAA, Monterey Bay National Marine Sanctuary: seasons in the sanctuary</a></li>
+  <li><a href="https://sanctuaries.noaa.gov/news/press/2007/pr012607.html">NOAA (January 2007). Sister sanctuaries to protect endangered whales at both ends of annual migration</a></li>
+  <li><a href="https://www.nationalparks.nsw.gov.au/get-inspired/stories/whale-migration-the-facts">New South Wales National Parks and Wildlife Service (2026). Whale migration: the facts</a></li>
+  <li><a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/whale-watching">Queensland Government: whale watching</a></li>
+  <li><a href="https://www.dimar.mil.co/node/1491/printable/print">Dimar, Dirección General Marítima, Colombia (16 July 2018). News release on the humpback whale season at Bahía Málaga</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines">NOAA Fisheries: marine life viewing guidelines</a></li>
+</ul>
+<p class="sources-group">Britain and Ireland</p>
+<ul class="sources">
+  <li><a href="https://iwdg.ie/humpback-whale/">Irish Whale and Dolphin Group: humpback whale</a></li>
+  <li><a href="https://iwdg.ie/photo-identification/">Irish Whale and Dolphin Group: Irish humpback whale catalogue</a></li>
+  <li><a href="https://iwdg.ie/iwdg-whale-track-project-update-and-funding-opportunity-2026/">Irish Whale and Dolphin Group (2026). Humpback catalogue and season update for 2025 to 2026</a></li>
+  <li><a href="https://iwdg.ie/?p=103755">Whooley, P., Irish Whale and Dolphin Group (2 July 2026). Humpback season 2026 update: a slow start</a></li>
+  <li><a href="https://iwdg.ie/irelands-coastal-whale-trail/">Irish Whale and Dolphin Group: Ireland's coastal whale trail</a></li>
+  <li><a href="https://iwdg.ie/?p=21950">Marine Notice No. 15 of 2005, guidelines for correct procedures when encountering whales and dolphins in Irish coastal waters, as published by the Irish Whale and Dolphin Group</a></li>
+  <li><a href="https://iwdg.ie/report-a-stranding/">Irish Whale and Dolphin Group: report a stranding</a></li>
+  <li><a href="https://www.cornwallwildlifetrust.org.uk/node/4566">Cornwall Wildlife Trust: humpback whales in Cornwall</a></li>
+  <li><a href="https://hwdt.org/humpback-whale">Hebridean Whale and Dolphin Trust: humpback whale</a></li>
+  <li><a href="https://hwdt.org/news/whaleybusywinter2025">Hebridean Whale and Dolphin Trust (16 April 2025). A 'whaley' busy winter: Whale Track summary</a></li>
+  <li><a href="https://www.legislation.gov.uk/ukpga/1981/69/section/9">Wildlife and Countryside Act 1981, section 9. legislation.gov.uk</a></li>
+  <li><a href="https://marinedevelopments.blog.gov.uk/2025/02/27/what-cornwalls-whale-sightings-mean-for-our-seas-and-how-to-watch-responsibly/">Marine Management Organisation (27 February 2025). What Cornwall's whale sightings mean for our seas, and how to watch responsibly</a></li>
+  <li><a href="https://bdmlr.org.uk/animal/humpback-whale">British Divers Marine Life Rescue: humpback whale</a></li>
+  <li><a href="https://ukstrandings.org/">UK Cetacean Strandings Investigation Programme</a></li>
+</ul>
+<p class="sources-group">Tails, photographs and song</p>
+<ul class="sources">
+  <li><a href="https://www.nps.gov/teachers/classrooms/mss-a-whale-of-a-tail.htm">US National Park Service (2017). A whale of a tail, lesson plan, Glacier Bay</a></li>
+  <li><a href="https://stellwagen.noaa.gov/visit/whalewatching/recognizing-humpbacks.html">NOAA, Stellwagen Bank National Marine Sanctuary: naming humpbacks</a></li>
+  <li><a href="https://www.coa.edu/academics/allied-whale/">College of the Atlantic: Allied Whale</a></li>
+  <li><a href="https://www.coa.edu/academics/allied-whale/research/">College of the Atlantic, Allied Whale: research</a></li>
+  <li><a href="https://happywhale.com/instructions">Happywhale: instructions</a></li>
+  <li><a href="https://happywhale.com/help">Happywhale: help</a></li>
+  <li><a href="https://happywhale.com/about">Happywhale: about</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/ai-sorts-public-photos-show-recovering-pacific-humpback-whales-hit-climate-ceiling">NOAA Fisheries (27 February 2024). AI sorts public photos to show recovering Pacific humpback whales hit climate ceiling</a></li>
+  <li><a href="https://sanctuaries.noaa.gov/news/sep22/mysteries-of-humpback-whale-song.html">NOAA Office of National Marine Sanctuaries (September 2022). Unraveling mysteries of humpback whale song</a></li>
+  <li><a href="https://sanctuaries.noaa.gov/news/feb21/eavesdropping-on-whales.html">NOAA Office of National Marine Sanctuaries (February 2021). Eavesdropping on whales</a></li>
+  <li><a href="https://www.nps.gov/glba/learn/nature/soundclips.htm">US National Park Service, Glacier Bay: underwater sounds recorded in Glacier Bay</a></li>
+  <li><a href="https://news.uq.edu.au/2011-04-15-humpback-whales-spread-songs-across-pacific">University of Queensland (15 April 2011). Humpback whales spread songs across Pacific</a></li>
+  <li><a href="https://blogs.loc.gov/now-see-hear/2019/03/revisiting-the-national-recording-registry-non-music-recordings/">Library of Congress (March 2019). Revisiting the National Recording Registry: non-music recordings</a></li>
+  <li><a href="https://sanctuaries.noaa.gov/news/2025/humpback-whale-recovery.html">NOAA Office of National Marine Sanctuaries (2025). A life on the line: a powerful humpback whale recovery</a></li>
+</ul>
+<p class="sources-group">Studies</p>
+<ul class="sources">
+  <li><a href="https://today.duke.edu/2004/05/design_0504.html">Duke University (11 May 2004). Mimicking humpback whale flippers may improve airplane wing design. Account of Miklosovic, Murray, Howle and Fish (2004), Physics of Fluids</a></li>
+  <li><a href="https://cascadiaresearch.org/wp-content/uploads/2015/12/Steiger-etal.2008.pdf">Steiger, G.H., Calambokidis, J., Straley, J.M., Herman, L.M., Cerchio, S., Salden, D.R. and others (2008). Geographic variation in killer whale attacks on humpback whales in the North Pacific: implications for predation pressure. Endangered Species Research 4: 247-256</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7078318/">Derville, S., Torres, L.G., Zerbini, A.N., Oremus, M. and Garrigue, C. (2020). Horizontal and vertical movements of humpback whales inform the use of critical pelagic habitats in the western South Pacific. Scientific Reports 10: 4871</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/54009/noaa_54009_DS1.pdf">Mastick, N.C., Wiley, D., Cade, D.E., Ware, C., Parks, S.E. and Friedlaender, A.S. (2022). The effect of group size on individual behavior of bubble-net feeding humpback whales in the southern Gulf of Maine. Marine Mammal Science. Author manuscript</a></li>
+  <li><a href="https://scholars.unh.edu/ccom/1099">Wiley, D.N., Ware, C., Bocconcelli, A., Cholewiak, D., Friedlaender, A.S., Thompson, M.A. and Weinrich, M. (2011). Underwater components of humpback whale bubble-net feeding behaviour. Behaviour 148(5): 575-602. Abstract</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/802/hain.pdf">Hain, J.H.W., Carter, G.R., Kraus, S.D., Mayo, C.A. and Winn, H.E. (1982). Feeding behavior of the humpback whale, Megaptera novaeangliae, in the western North Atlantic. Fishery Bulletin 80(2)</a></li>
+  <li><a href="https://news.st-andrews.ac.uk/archive/whales-able-to-learn-from-others/">University of St Andrews (25 April 2013). Whales able to learn from others. Account of Allen, Weinrich, Hoppitt and Rendell (2013), Science 340: 485-488</a></li>
+  <li><a href="https://mersociety.org/wp-content/uploads/2020/11/the-innovation-and-diffusion-of-22trap-f.ing-22-a-new-humpback-foraging-strategy.pdf">McMillan, C.J., Towers, J.R. and Hildering, J. (2018). The innovation and diffusion of "trap-feeding", a novel humpback whale foraging strategy. Marine Mammal Science, early view</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/54855/noaa_54855_DS1.pdf">Thomas, P.O., Reeves, R.R. and Brownell, R.L. Jr. (accepted 2015). Status of the world's baleen whales. Marine Mammal Science. Author manuscript</a></li>
+  <li><a href="https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr764/mfr7643.pdf">Rocha, R.C. Jr., Clapham, P.J. and Ivashchenko, Y.V. (2014). Emptying the oceans: a summary of industrial whaling catches in the 20th century. Marine Fisheries Review 76(4): 37-48</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10898971/">Cheeseman, T., Barlow, J., Acebes, J.M., Audley, K., Bejder, L. and others (2024). Bellwethers of change: population modelling of North Pacific humpback whales from 2002 through 2021 reveals shift from recovery to climate response. Royal Society Open Science 11: 231462</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10290149/">Cheeseman, T., Southerland, K., Acebes, J.M., Audley, K., Barlow, J. and others (2023). A collaborative and near-comprehensive North Pacific humpback whale photo-ID dataset. Scientific Reports 13: 10237</a></li>
+  <li><a href="https://cascadiaresearch.org/files/s42991-021-00180-9.pdf">Cheeseman, T., Southerland, K., Park, J., Olio, M., Flynn, K., Calambokidis, J. and others (2022). Advanced image recognition: a fully automated, high-accuracy photo-identification matching system for humpback whales. Mammalian Biology 102: 915-929</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0114162">Pomilla, C., Amaral, A.R., Collins, T., Minton, G., Findlay, K., Leslie, M.S. and others (2014). The world's most isolated and distinct whale population? Humpback whales of the Arabian Sea. PLoS ONE 9(12): e114162</a></li>
+  <li><a href="https://news.uq.edu.au/2019-03-04-reaching-peak-whale">University of Queensland (4 March 2019). Reaching peak whale</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/24326/noaa_24326_DS1.pdf">Gabriele, C.M., Neilson, J.L., Straley, J.M., Baker, C.S., Cedarleaf, J.A. and Saracco, J.F. (2017). Natural history, population dynamics, and habitat use of humpback whales over 30 years on an Alaska feeding ground. Ecosphere 8(1): e01641</a></li>
+  <li><a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.665186/full">Cusano, D.A., Paton, D., Noad, M.J. and Dunlop, R.A. (2021). Socially complex breeding interactions in humpback whales are mediated using a complex acoustic repertoire. Frontiers in Marine Science 8: 665186</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5332018/">Findlay, K.P., Seakamela, S.M., Meyer, M.A., Kirkman, S.P., Barendse, J., Cade, D.E. and others (2017). Humpback whale "super-groups": a novel low-latitude feeding behaviour of Southern Hemisphere humpback whales in the Benguela Upwelling System. PLoS ONE 12(3): e0172002</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11631461/">Kalashnikova, E., Botero-Acosta, N., Duque Mesa, E., Palanca Gascón, M., Lyne, P., Cheeseman, T., Vogel, A., Kennedy, A. and Akkaya, A. (2024). Interbreeding area movement of an adult humpback whale between the east Pacific Ocean and southwest Indian Ocean. Royal Society Open Science 11(12): 241361</a></li>
+  <li><a href="https://research-repository.st-andrews.ac.uk/bitstream/10023/28380/1/Kettemer_2023_RSOS_Artctic_humpback_whales_CC.pdf">Kettemer, L.E., Ramm, T., Broms, F., Biuw, M., Blanchet, M.-A. and others (2023). Don't mind if I do: Arctic humpback whales respond to winter foraging opportunities before migration. Royal Society Open Science 10: 230069</a></li>
+  <li><a href="https://journal.iwc.int/index.php/jcrm/article/view/433">Klotz, L., Fernández, R. and Rasmussen, M.H. (2017). Annual and monthly fluctuations in humpback whale (Megaptera novaeangliae) presence in Skjálfandi Bay, Iceland, during the feeding season (April to October). Journal of Cetacean Research and Management 16. Abstract</a></li>
+  <li><a href="https://www.frontiersin.org/articles/10.3389/fmars.2025.1604106/full">Blázquez, M., Massett, N., O'Callaghan, S., Hogan, M., López-Suárez, P., Lopes, K., Whooley, P., O'Brien, J.M., Wenzel, F.W., O'Connor, I. and others (2025). Humpback whale (Megaptera novaeangliae) maturity and body condition in Ireland, Norway and Cabo Verde based on UAS photogrammetry data. Frontiers in Marine Science 12</a></li>
+  <li><a href="https://www.int-res.com/articles/meps/124/m124p001.pdf">Rosenbaum, H.C., Clapham, P.J., Allen, J., Nicole-Jenner, M., Jenner, C., Florez-González, L. and others (1995). Geographic variation in ventral fluke pigmentation of humpback whale Megaptera novaeangliae populations worldwide. Marine Ecology Progress Series 124: 1-7</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7550662/">Garland, E.C. and McGregor, P.K. (2020). Cultural transmission, evolution, and revolution in vocal displays: insights from bird and whale song. Frontiers in Psychology 11: 544929</a></li>
+</ul>
+</details>
+{#- all-sources:end -#}
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+<script>
+/* Folding. On phones the contents list starts closed; on wider screens it stays open.
+   Before printing, every folded list opens. Without this script everything is open. */
+(function () {
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+  var set = function () {
+    folds.forEach(function (el) {
+      var n = el.getAttribute("data-fold-name");
+      if (narrow.matches) { el.open = false; if (n) el.setAttribute("name", n); }
+      else { el.removeAttribute("name"); el.open = true; }
+    });
+  };
+  set();
+  if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+    if (s && !narrow.matches) e.preventDefault();
+  });
+  var shut = [];
+  window.addEventListener("beforeprint", function () {
+    shut = [].slice.call(document.querySelectorAll(".species-main details:not([open])"));
+    shut.forEach(function (el) { el.removeAttribute("name"); el.open = true; });
+  });
+  window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; set(); });
+})();
+</script>

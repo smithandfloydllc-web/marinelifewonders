@@ -1,0 +1,368 @@
+{#- The manatee page body. Included by src/marine-mammals/species.njk because the manatee has "custom": true in
+    species.json. It follows the animal page recipe in the README and leads with what a manatee is (a mammal, and
+    not a fish, whale or seal), then size, color, food, warm water, where and when to see one in winter, the rules
+    for swimmers and boats, the numbers, the lifespan, the story of Chessie, and the threats.
+    Each section's sources fold behind a "Sources" link and the full source list is at the end. Weights are in
+    pounds and kilograms, because a typical manatee weighs less than a tonne.
+    Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("manatee").
+    Drawings: the manatee from the whale size tool (src/_data/whaleShapes.js), placed with wsShape and
+    youBesideShape in src/_includes/whale-art.njk. -#}
+{% from "displays.njk" import bars, threats, monthRows, figureRow, life %}
+{% from "whale-art.njk" import standing, youBesideShape, youScript, wsShape %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set d = animalDisplays[sp.slug] %}
+{% set mt = whaleShapes["manatee"] %}
+<details class="toc" open data-fold="narrow">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">
+  <ol>
+    <li><a href="#what">Mammal, fish, whale or seal?</a></li>
+    <li><a href="#name">Scientific name and kinds</a></li>
+    <li><a href="#size">Size and weight</a></li>
+    <li><a href="#you">You beside a manatee</a></li>
+    <li><a href="#scale">Calf, adult and giant</a></li>
+    <li><a href="#color">Color and skin</a></li>
+    <li><a href="#eats">What it eats</a></li>
+    <li><a href="#habitat">Where it lives</a></li>
+    <li><a href="#cold">Why it needs warm water</a></li>
+    <li><a href="#see">Where to see manatees in winter</a></li>
+    <li><a href="#swim">Rules for swimmers and paddlers</a></li>
+    <li><a href="#boats">Rules for boats</a></li>
+    <li><a href="#law">The law and the penalties</a></li>
+    <li><a href="#report">Reporting a manatee in trouble</a></li>
+    <li><a href="#numbers">How many are left</a></li>
+    <li><a href="#lifespan">Lifespan and calves</a></li>
+    <li><a href="#breath">Breathing and speed</a></li>
+    <li><a href="#story">Chessie goes north</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+</details>
+
+<h2 id="what">Is a manatee a mammal, a fish, a whale or a seal?</h2>
+<p>A manatee is a mammal. It breathes air, it has hair, and a mother feeds her calf on milk from a teat behind each flipper. It belongs to a small order of plant-eating sea mammals called the sirenians, or sea cows. Only four kinds are alive today: three manatees and the dugong.</p>
+<ul class="orca-points">
+  <li><strong>Not a fish.</strong> A manatee has lungs and has to come up for air, usually every three to five minutes. Its nostrils sit on top of the snout and close tightly under water.</li>
+  <li><strong>Not a whale, a dolphin or a seal.</strong> For most of the 1800s zoologists grouped sea cows with whales. That idea has been dropped: sea cows have no evolutionary tie to the other sea mammals, however alike they look.</li>
+  <li><strong>A cousin of the elephant.</strong> Genome studies place sea cows beside elephants and rock hyraxes. Like an elephant, a manatee replaces its teeth from the back of the jaw forward, and it has three or four nails on each flipper.</li>
+</ul>
+<p>A manatee has two flippers at the front, no hind limbs, and a broad tail shaped like a paddle. People call it a sea cow because it grazes on seagrass. The order's name, Sirenia, comes from the sirens of myth, and mermaid stories probably began with these animals.</p>
+<p>A fifth sea cow, Steller's, lived in the cold Bering Sea until about 1768 and grew to 33 feet (10 m). Our <a href="/compare/manatee-vs-dugong/">manatee and dugong comparison</a> shows how to tell the living ones apart.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">US Fish and Wildlife Service, manatee</a>; <a href="https://myfwc.com/education/wildlife/manatee/facts-and-information/">Florida Fish and Wildlife Conservation Commission (FWC), manatee facts</a>; <a href="https://pubs.usgs.gov/publication/70161105">Kellogg and others (2007)</a>; <a href="https://animaldiversity.org/accounts/Sirenia/">University of Michigan Museum of Zoology, Sirenia</a>.</p></details>
+
+<h3 id="name">Scientific name and kinds of manatee</h3>
+<p>The West Indian manatee is <em>Trichechus manatus</em>, a name Linnaeus gave it in 1758. It has two subspecies. The Florida manatee, <em>Trichechus manatus latirostris</em>, lives in the southeastern United States. The Antillean manatee, <em>Trichechus manatus manatus</em>, lives around the Caribbean and south to Brazil.</p>
+<p>Two more species live elsewhere, the Amazonian manatee and the African manatee. This page is mostly about the Florida manatee.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&amp;search_value=180684">Integrated Taxonomic Information System</a>; <a href="{{ sp.noaa }}">US Fish and Wildlife Service, manatee</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2025-01-14/html/2025-00467.htm">Federal Register (14 January 2025)</a>; <a href="https://animaldiversity.org/accounts/Sirenia/">University of Michigan Museum of Zoology, Sirenia</a>.</p></details>
+
+<h2 id="size">How big is a manatee, and how much does it weigh?</h2>
+<p>A typical adult is 9 to 10 feet (about 3 m) from snout to tail and weighs about 1,000 pounds (450 kg). Those are the figures of the US Fish and Wildlife Service and of Florida's wildlife agency, and this page follows them. Other official averages run from 900 to 1,200 pounds (400 to 540 kg).</p>
+<p>The biggest manatees pass 13 feet (4 m) and reach 3,500 pounds (1.6 tonnes). The heaviest cited in the scientific literature weighed 3,570 pounds (1,620 kg). The longest carcass in Florida's files for 2026, up to 18 December, was a female of 12 feet 10 inches (392 cm).</p>
+<p>A newborn calf is 4 to 4.5 feet (1.2 to 1.4 m) long and weighs 60 to 70 pounds (27 to 32 kg).</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">US Fish and Wildlife Service, manatee</a>; <a href="https://myfwc.com/education/wildlife/manatee/facts-and-information/">FWC, manatee facts</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2025-01-14/html/2025-00467.htm">Federal Register (14 January 2025)</a>; <a href="https://myfwc.com/media/25256/guidelinesprotectingmanatees.pdf">FWC, guidelines for protecting manatees</a>; <a href="https://myfwc.com/media/g3hfnb3f/preliminary.pdf">FWC, preliminary 2026 mortality table</a>.</p></details>
+
+<h3 id="you">You beside a manatee</h3>
+{{ youBesideShape(d.you, mt) }}
+{{ youScript() }}
+
+<h3 id="scale">Calf, adult and giant</h3>
+<figure class="scale-art scale-art--auto" style="--lab: .3px">
+  <svg viewBox="-0.3 -2.85 10.9 3.5" role="img" aria-label="Scale drawing. Three manatees in a row beside a standing person 5 feet 7 inches or 1.7 meters tall. A newborn calf is 4 feet 3 inches or 1.3 meters long, shorter than the person. A typical adult is 10 feet or 3 meters long. One of the largest is 13 feet or 4 meters long. A dashed line above them marks 33 feet or 10 meters, the length of the extinct Steller's sea cow, which runs the full width of the drawing.">
+    <path class="sc-rule" d="M0,-2.2 H10 M0,-2.32 V-2.08 M10,-2.32 V-2.08"/>
+    <text class="sc-lab" x="0" y="-2.42">Steller's sea cow, extinct: up to 33 ft (10 m)</text>
+    {{ wsShape(mt, "sc-n", 0.15, -0.481, 1.3) }}
+    <text class="sc-lab" x="0.15" y="0.42">Newborn</text>
+    {{ wsShape(mt, "sc-a", 1.85, -1.11, 3) }}
+    <text class="sc-lab" x="2.15" y="0.42">Typical adult</text>
+    {{ wsShape(mt, "sc-l", 5.2, -1.48, 4) }}
+    <text class="sc-lab" x="5.2" y="0.42">Among the largest</text>
+    {{ standing("translate(9.95,0) scale(0.017)") }}
+    <text class="sc-lab" x="10.4" y="0.42" text-anchor="end">Person</text>
+    <path class="sc-ground" d="M-0.3,0 H10.6"/>
+  </svg>
+  <figcaption>All to one scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="scale-key">
+  <li><b>Newborn</b> drawn at 4 ft 3 in (1.3 m)</li>
+  <li><b>Typical adult</b> drawn at 10 ft (3 m)</li>
+  <li><b>Among the largest</b> 13 ft (4 m)</li>
+  <li><b>Person</b> 5 ft 7 in (1.7 m)</li>
+</ul>
+
+<h2 id="color">What color is a manatee?</h2>
+<p>Grayish brown. Algae grow on the back and tail and can turn a manatee green or brown. In salt water, barnacles settle on the skin. They drop off when the manatee moves into fresh water and leave round scars behind.</p>
+<p>The skin is thick, finely wrinkled and always flaking, which keeps that growth down. Hair is sparse: stiff bristles around the muzzle and fine single hairs scattered over the body. Those hairs work as a sense of touch, picking up currents and the pressure waves of things moving nearby.</p>
+<p>Most manatees also carry scars from boats. Researchers photograph the patterns and use them to recognize one animal from another, sometimes years apart.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">US Fish and Wildlife Service, manatee</a>; <a href="https://myfwc.com/education/wildlife/manatee/facts-and-information/">FWC, manatee facts</a>; <a href="https://myfwc.com/media/7327/boaters-guide-living-manatees.pdf">FWC, a boater's guide to living with Florida manatees</a>; <a href="https://www.usgs.gov/programs/cmhrp/news/famous-manatee-chessie-sighted-chesapeake-bay-after-long-absence">US Geological Survey (2011)</a>.</p></details>
+
+<h2 id="eats">What does a manatee eat?</h2>
+<p>Plants, and nothing else. On the coast the staple is seagrass, eaten mostly in water 3 to 10 feet (1 to 3 m) deep. In rivers and springs manatees take freshwater plants such as hydrilla, and in the salt marshes of northeastern Florida, Georgia and South Carolina they eat smooth cordgrass.</p>
+{{ figureRow(d.feeding) }}
+<h3 id="how-much">How much does it eat in a day?</h3>
+<p>Between 4 and 9% of its body weight, which for a 1,000-pound (450 kg) adult works out to 40 to 90 pounds (18 to 41 kg) of wet plants. That range comes from a field study on the St. Johns River, and Florida's wildlife agency uses it. The US Fish and Wildlife Service says up to 10%. This page follows the measured 4 to 9%.</p>
+<h3 id="teeth">Lips, flippers and marching molars</h3>
+<p>A manatee gathers food with its lips. Each side of the lip pad moves on its own and grips a plant, and the flippers help hold it.</p>
+<p>All of its teeth are molars. Plants carry sand, and sand grinds teeth down, so the manatee never stops making new ones. Each new tooth comes in at the back of the jaw and moves forward about a centimeter (0.4 in) a month.</p>
+<p>The US Fish and Wildlife Service says manatees of every age need fresh water to drink. <a href="#swim">Offering one a hose is against the law</a> all the same.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.govinfo.gov/content/pkg/FR-2025-01-14/html/2025-00467.htm">Federal Register (14 January 2025)</a>; <a href="https://ecos.fws.gov/docs/recovery_plan/011030.pdf">US Fish and Wildlife Service, Florida manatee recovery plan (2001)</a>; <a href="https://cupola.gettysburg.edu/biofac/23/">Etheridge and others (1985)</a>; <a href="https://sciences.ucf.edu/biology/PEBL/wp-content/uploads/sites/18/2014/04/erratum-for-PBZ.pdf">Worthy and Worthy (2014)</a>; <a href="https://myfwc.com/education/wildlife/manatee/facts-and-information/">FWC, manatee facts</a>; <a href="{{ sp.noaa }}">US Fish and Wildlife Service, manatee</a>.</p></details>
+
+<h2 id="habitat">Where do manatees live?</h2>
+<p>In shallow, slow water along coasts and up rivers. A manatee moves freely between the sea, brackish estuaries and fresh water.</p>
+<ul class="orca-points">
+  <li><strong>Florida manatee.</strong> Florida all year. Georgia and the Carolinas regularly, and Alabama and Louisiana in the warm months. Strays have reached Massachusetts and Texas.</li>
+  <li><strong>Antillean manatee.</strong> The Greater Antilles and, in patches, the Gulf coast of Mexico and the Caribbean and Atlantic coasts of Central and South America as far south as Bahia, Brazil. Hunting removed it from the Lesser Antilles.</li>
+</ul>
+<p>Manatees have no significant predators. Sharks and alligators have been recorded attacking them, but rarely.</p>
+<h3 id="cold">Why does a manatee need warm water?</h3>
+<p>A manatee is large but it is not well insulated, and its metabolism is slow. It cannot stand water below 68°F (20°C) for long. A cold-stressed manatee develops skin sores and its metabolism shuts down, which leads to wasting, dehydration and infection. A plunge into the 30s and 40s Fahrenheit can kill outright.</p>
+<p class="myth"><b>Is the limit 68°F or 65°F?</b> The two wildlife agencies say 68°F. The Marine Mammal Commission says 65°F (18°C). This page follows 68°F, the point at which many Florida manatees set off for warmer water.</p>
+<p>In winter Florida's manatees use 67 known warm sites: 23 springs, 10 power plants and 34 basins that simply hold their heat. Winter counts from 1999 to 2011 found where they were:</p>
+{{ bars(d.refuges) }}
+<p class="oc-caption">Share of manatees counted in winter surveys, 1999 to 2011. Bars are drawn to scale. The study's shares add up to slightly more than 100.</p>
+<p>Springs protect best, and a power plant protects only while it runs. In early February 2026 an Arctic blast reached Fort Myers while the power plant there had briefly lost its warm outflow. About 40% of the year's cold deaths were in that one county.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">US Fish and Wildlife Service, manatee</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2025-01-14/html/2025-00467.htm">Federal Register (14 January 2025)</a>; <a href="https://myfwc.com/research/manatee/research/population-monitoring/abundance/">FWC, statewide abundance estimate</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0058978">Laist and others (2013)</a>; <a href="https://www.mmc.gov/priority-topics/species-of-concern/florida-manatee/">Marine Mammal Commission, Florida manatee</a>; <a href="https://www.usgs.gov/programs/cmhrp/news/famous-manatee-chessie-sighted-chesapeake-bay-after-long-absence">US Geological Survey (2011)</a>; <a href="https://myfwc.com/research/manatee/rescue-mortality-response/statistics/mortality/2026/review/">FWC, preliminary 2026 mortality in review</a>.</p></details>
+
+<h2 id="see">Where and when can you see manatees in winter?</h2>
+<p>Go on a cold morning between mid-November and the end of March. When the Gulf and the rivers fall below 68°F, manatees pack into springs and power plant outflows. Manatee Lagoon says viewing is best after two or three days of steady cool weather with clear skies.</p>
+{{ monthRows(d.watching, ["Place", "Months", "What you get"]) }}
+<p class="oc-caption">A filled month is in season. A darker, underlined month is a peak, shown only where dated counts support one.</p>
+<ul class="orca-points">
+  <li><strong>Blue Spring.</strong> The spring run is closed to swimmers and paddlers from 15 November to at least 15 March. Since 15 July 2026 every day visitor has needed a reservation. <a href="https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park">The park's page</a> has the current notices and a webcam.</li>
+  <li><strong>Crystal River.</strong> Set up in 1983, it is the only national refuge created for the Florida manatee. At Three Sisters Springs a 1,300-foot (400 m) boardwalk circles the water. There is no general parking, so walk in or take the trolley.</li>
+  <li><strong>Two more.</strong> Hundreds of manatees winter at Lee County Manatee Park in Fort Myers, beside a power plant canal. In the Panhandle, look from the diving platform at Wakulla Springs State Park.</li>
+</ul>
+<p>Counts at Blue Spring are made by different people in different ways, so each bar says whose it is.</p>
+{{ bars(d.blueSpring) }}
+<p class="oc-caption">Manatees at Blue Spring.</p>
+<p>Our <a href="/tools/when-and-where-to-see-marine-animals/">when and where tool</a> lists other animals by month.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://myfwc.com/education/wildlife/manatee/where-to-see/">FWC, where to see manatees</a>; <a href="https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park">Florida State Parks, Blue Spring</a>; <a href="https://floridadep.gov/sites/default/files/BlueSpringStatePark_ARC_July2022_1.pdf">Florida Department of Environmental Protection, Blue Spring management plan (2022)</a>; <a href="https://www.volusia.org/file/6333/VolusiaCountyMPPAnnualReport2024_ASCAP.pdf">Volusia County, manatee protection plan report (2024)</a>; <a href="https://savethemanatee.org/the-summer-lull/">Save the Manatee Club (1 September 2026)</a>; <a href="https://www.fws.gov/refuge/crystal-river">US Fish and Wildlife Service, Crystal River National Wildlife Refuge</a>; <a href="https://www.fws.gov/sites/default/files/documents/2025-04/crystal-river-tearsheet-2025_508.pdf">Crystal River refuge leaflet (2025)</a>; <a href="https://floridadep.gov/sites/default/files/Homosassa%20Springs%20-%20Park%20Chapter_2.pdf">Florida Department of Environmental Protection, Homosassa Springs park plan</a>; <a href="https://www.tampaelectric.com/company/mvc/">Tampa Electric, Manatee Viewing Center</a>; <a href="https://visitmanateelagoon.com/visit/">Manatee Lagoon, visit</a>; <a href="https://visitmanateelagoon.com/manatee-cam/">Manatee Lagoon, manatee cam</a>; <a href="https://www.fws.gov/sites/default/files/documents/merritt-island-national-wildlife-refuge.pdf">Merritt Island National Wildlife Refuge leaflet</a>; <a href="https://nwfwater.com/water-resources/springs/featured-springs/wakulla-springs/">Northwest Florida Water Management District, Wakulla Springs</a>.</p></details>
+
+<h2 id="swim">Can you swim with manatees, and what are the rules?</h2>
+<p>In most winter refuges, no. The spring run at Blue Spring, the discharge canal at Apollo Beach and the seven sanctuaries in Kings Bay are all closed to people through the winter. Outside the marked sanctuaries, Kings Bay is the one area in Florida where swimmers are monitored around manatees.</p>
+<p>The standard everywhere is passive observation. Float at the surface, keep still and let the manatee decide. In all of Kings Bay, Three Sisters Springs included, federal rules forbid:</p>
+<ul class="orca-points">
+  <li>chasing or following a manatee</li>
+  <li>disturbing or touching one that is resting or feeding, or diving down onto it</li>
+  <li>cornering or surrounding one</li>
+  <li>riding, holding, grabbing, pinching, poking or standing on one</li>
+  <li>separating a mother from her calf, or one manatee from a group</li>
+  <li>giving a manatee anything to eat or drink</li>
+  <li>starting contact with a manatee that wears a tracking belt or tag</li>
+</ul>
+<p>Florida's own advice is shorter: look, but don't touch. Wear a snorkel and leave the scuba tank behind, because the sound of bubbles can drive manatees off.</p>
+<p class="myth"><b>How close is too close?</b> There is no set distance for swimmers. Florida's test is the animal's behavior: if a manatee stops feeding, swims toward you or changes what it was doing, you are too close.</p>
+<p>In a kayak or on a paddleboard, steer around resting manatees and do not pass over them. They have to surface to breathe, and one that wakes under a small boat can tip it over. If a manatee comes up beside you, keep your hands to yourself.</p>
+<p>Food and water do the most harm. A manatee that learns to take food or drink from a hose starts to seek out people, and that brings it close to boats. In 2014 two men were sentenced in federal court after one drew two manatees to a dock with a hose and the other jumped onto an adult and its calf. Each was fined and given 175 hours of community service and two years of probation.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://myfwc.com/education/wildlife/manatee/viewing-guidelines/">FWC, manatee viewing guidelines</a>; <a href="https://www.fws.gov/refuge/crystal-river">US Fish and Wildlife Service, Crystal River National Wildlife Refuge</a>; <a href="https://www.fws.gov/sites/default/files/documents/2025-04/crystal-river-tearsheet-2025_508.pdf">Crystal River refuge leaflet (2025)</a>; <a href="https://myfwc.com/media/25256/guidelinesprotectingmanatees.pdf">FWC, guidelines for protecting manatees</a>; <a href="https://myfwc.com/education/wildlife/manatee/for-paddlers/">FWC, manatee watching for paddlers</a>; <a href="https://myfwc.com/media/7327/boaters-guide-living-manatees.pdf">FWC, a boater's guide to living with Florida manatees</a>; <a href="https://www.tampaelectric.com/company/mvc/">Tampa Electric, Manatee Viewing Center</a>; <a href="https://floridadep.gov/sites/default/files/BlueSpringStatePark_ARC_July2022_1.pdf">Blue Spring management plan (2022)</a>; <a href="https://www.fws.gov/press-release/2014-06/two-men-sentenced-harassing-manatees">US Fish and Wildlife Service (June 2014)</a>.</p></details>
+
+<h2 id="boats">What are the rules for boats?</h2>
+<p>Boats are the largest human cause of manatee deaths, so Florida marks its waterways with manatee zones. The signs use four terms.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">Sign</th><th scope="col">What it means</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Idle Speed</th><td data-l="Meaning">No faster than you need to steer, and no wake.</td></tr>
+    <tr><th scope="row">Slow Speed</th><td data-l="Meaning">Fully off plane, settled level in the water, with only a small wake. The rule sets no number of miles per hour.</td></tr>
+    <tr><th scope="row">Motorboats Prohibited</th><td data-l="Meaning">No vessel may enter under power.</td></tr>
+    <tr><th scope="row">No Entry</th><td data-l="Meaning">Closed to everyone: no boating, swimming, wading, fishing or diving.</td></tr>
+  </tbody>
+</table>
+<p>There is no single statewide season. Many winter zones run from 15 November to 31 March, and warm-season zones from 1 April to 15 November. The county maps are at <a href="https://myfwc.com/wildlifehabitats/wildlife/manatee/protection-zones/">MyFWC.com/MPZ</a>.</p>
+<ul class="orca-points">
+  <li><strong>Keep 50 feet (15 m) away</strong> from a manatee when you are under power.</li>
+  <li><strong>Wear polarized sunglasses</strong> and post a lookout. Watch for a snout, a back or a tail, and for "manatee footprints", the rings a swimming tail leaves on the surface.</li>
+  <li><strong>Slow down.</strong> A strike at 30 mph (48 km/h) lands with four times the force of one at 15 mph (24 km/h).</li>
+</ul>
+<p>A boater who hits a manatee while obeying the speed zone is not cited for it. Report the strike at once.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://myfwc.com/media/25256/guidelinesprotectingmanatees.pdf">FWC, guidelines for protecting manatees</a>; <a href="https://flrules.org/gateway/readFile.asp?sid=0&amp;tid=0&amp;cno=68C-22&amp;caid=1054407&amp;type=4&amp;file=68C-22.doc">Florida Administrative Code, chapter 68C-22</a>; <a href="https://myfwc.com/wildlifehabitats/wildlife/manatee/protection-zones/">FWC, manatee protection zones</a>; <a href="https://myfwc.com/news/all-news/manatees-0326/">FWC (25 March 2026)</a>; <a href="https://myfwc.com/news/all-news/manatee-awareness-1126/">FWC (2 November 2026)</a>; <a href="https://myfwc.com/education/wildlife/manatee/for-boaters/">FWC, information for boaters</a>; <a href="https://myfwc.com/media/7327/boaters-guide-living-manatees.pdf">FWC, a boater's guide to living with Florida manatees</a>; <a href="https://myfwc.com/wildlifehabitats/wildlife/manatee/for-operators/">FWC, boat and paddle-sport operators</a>.</p></details>
+
+<h3 id="law">What does the law say, and what are the penalties?</h3>
+<p>Three laws protect a manatee in Florida: the state's Manatee Sanctuary Act and, at the federal level, the Marine Mammal Protection Act and the Endangered Species Act. The state act makes it unlawful to annoy, molest, harass or disturb one, whether on purpose or through carelessness.</p>
+<ul class="orca-points">
+  <li><strong>Florida.</strong> Breaking the act is a misdemeanor. A first conviction carries up to 60 days in jail, a fine of $100 to $500, or both. Going over a posted manatee speed limit is a civil infraction, a ticket under the boating law.</li>
+  <li><strong>Federal.</strong> The civil penalty is up to $65,653 for a knowing violation of the Endangered Species Act and up to $33,181 under the Marine Mammal Protection Act. Both figures were set in August 2025 and rise with inflation. A criminal conviction under the Endangered Species Act can bring a fine of up to $50,000 and a year in prison.</li>
+</ul>
+<p>This is a summary and not legal advice.</p>
+<h3 id="report">How do you report a manatee in trouble?</h3>
+<p>In Florida, call the wildlife agency's alert line at 888-404-3922, or *FWC or #FWC from a cell phone. Use it for a manatee that is injured, tangled, orphaned, dead or being harassed. Do not try to handle the animal. Note exactly where it is and take photographs if you can. Our guide to <a href="/conservation/found-a-stranded-animal/">finding a stranded animal</a> covers other places.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://myfwc.com/wildlifehabitats/wildlife/manatee/">FWC, Florida manatee program</a>; <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0300-0399/0379/Sections/0379.2431.html">Florida Statutes, section 379.2431</a>; <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0300-0399/0379/Sections/0379.407.html">Florida Statutes, section 379.407</a>; <a href="https://myfwc.com/education/wildlife/manatee/viewing-guidelines/">FWC, manatee viewing guidelines</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2025-08-18/html/2025-15720.htm">Federal Register (18 August 2025)</a>; <a href="https://uscode.house.gov/us/usc/t16/s1540/">Endangered Species Act, 16 U.S.C. 1540</a>; <a href="https://myfwc.com/research/manatee/information/support/contact/">FWC, report a distressed manatee</a>; <a href="https://myfwc.com/wildlifehabitats/wildlife/manatee/myfwccomhow-to-help/">FWC, how to help</a>; <a href="https://myfwc.com/news/all-news/manatee-awareness-1126/">FWC (2 November 2026)</a>.</p></details>
+
+<h2 id="numbers">How many manatees are left?</h2>
+<p>Florida has between 8,350 and 11,730, with 9,790 the single best estimate. That comes from surveys of the west coast in December 2021 and the east coast a year later. The range overlaps the one from the survey before it, so Florida's wildlife agency will not say whether the number rose or fell.</p>
+<p>Across its whole range the West Indian manatee numbers at least 13,000, a rough figure made by adding up every estimate on hand. Fewer than 7,000 are Antillean manatees, and that subspecies is declining over most of its range.</p>
+<p>The first statewide winter count, in January 1991, found 1,267 manatees. The highest, in 2017, found 6,620.</p>
+<h3 id="status">Is the manatee endangered?</h3>
+<p>In the United States it is listed as threatened. The Florida manatee went on the endangered list in 1967, and in 2017 the whole species was moved down to threatened. In January 2025 the US Fish and Wildlife Service proposed to keep the Florida manatee as threatened and to list the Antillean manatee as endangered. The proposal had not been made final when this page was last reviewed.</p>
+<p>The IUCN Red List rates the species as Vulnerable and the Antillean subspecies as Endangered.</p>
+<h3 id="deaths">How many die each year?</h3>
+{{ bars(d.deaths) }}
+<p class="oc-caption">Manatee deaths recorded in Florida, by year. The 2024 and 2025 totals are still marked preliminary.</p>
+<p>The spike in 2021 was a famine. Since 2011, algal blooms and poor water quality have killed most of the seagrass in the Indian River Lagoon, on the Atlantic coast, and the manatees wintering there starved. Between 1 December 2020 and 30 April 2022 the state recorded 1,255 dead on that coast and rescued 137.</p>
+<p>Over the next two winters, staff and volunteers fed manatees at a power plant in Brevard County more than 600,000 pounds (about 270 tonnes) of lettuce. The last starvation death was recorded in March 2023, and the event was declared over in March 2025.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://myfwc.com/research/manatee/research/population-monitoring/abundance/">FWC, statewide abundance estimate</a>; <a href="https://pubs.usgs.gov/publication/70252806">Gowan and others (2023)</a>; <a href="https://myfwc.com/research/manatee/research/population-monitoring/synoptic-surveys/">FWC, synoptic surveys</a>; <a href="{{ sp.noaa }}">US Fish and Wildlife Service, manatee</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2017-04-05/html/2017-06657.htm">Federal Register (5 April 2017)</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2025-01-14/html/2025-00467.htm">Federal Register (14 January 2025)</a>; <a href="https://www.mmc.gov/priority-topics/species-of-concern/florida-manatee/">Marine Mammal Commission, Florida manatee</a>; <a href="{{ sp.iucnSrc[1] }}">IUCN Red List, West Indian manatee</a>; <a href="https://www.iucnredlist.org/species/22105/43793924">IUCN Red List, Antillean manatee</a>; FWC mortality tables for <a href="https://myfwc.com/media/2tblhrsg/2021yearsummary.pdf">2021</a>, <a href="https://myfwc.com/media/gbxpzpqe/2022yearsummary.pdf">2022</a>, <a href="https://myfwc.com/media/jt2gll3c/2023yearsummary.pdf">2023</a>, <a href="https://myfwc.com/media/zvspphy3/yeartodate.pdf">2024</a> and <a href="https://myfwc.com/media/k0fe0awp/yeartodate.pdf">2025</a>; <a href="https://myfwc.com/research/manatee/rescue-mortality-response/ume/">FWC, the east coast mortality event</a>; <a href="https://www.fws.gov/story/2023-05/it-takes-village-save-manatees">US Fish and Wildlife Service (May 2023)</a>.</p></details>
+
+<h2 id="lifespan">How long does a manatee live?</h2>
+<p>Fifty to sixty years at the outside. The oldest wild manatee whose age has been worked out was 59. Of the wild manatees that reach adulthood, only about half are expected to see their early twenties.</p>
+{{ life(d.life) }}
+<p>The longest life on record was lived in a tank. Snooty spent 68 years at a museum in Bradenton, Florida, and drowned there two days after his 69th birthday, when an underwater panel came loose and he swam through it. The museum's own review called the accident preventable.</p>
+<h3 id="calves">Calves</h3>
+{{ figureRow(d.breeding) }}
+<p>At its mother's side a calf learns the migration routes, the warm-water sites, and where to find food and fresh water.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.mmc.gov/priority-topics/species-of-concern/florida-manatee/">Marine Mammal Commission, Florida manatee</a>; <a href="https://ecos.fws.gov/docs/recovery_plan/011030.pdf">Florida manatee recovery plan (2001)</a>; <a href="https://myfwc.com/education/wildlife/manatee/facts-and-information/">FWC, manatee facts</a>; <a href="https://bishopscience.org/south-florida-museum-mourns-death-snooty-worlds-oldest-manatee/">Bishop Museum of Science and Nature (23 July 2017)</a>; <a href="https://bishopscience.org/museum-shares-final-report-snootys-death/">Bishop Museum of Science and Nature (31 August 2017)</a>; <a href="{{ sp.noaa }}">US Fish and Wildlife Service, manatee</a>.</p></details>
+
+<h2 id="breath">How long can a manatee hold its breath, and how fast can it swim?</h2>
+{{ figureRow(d.breathing) }}
+<p>The lungs are long and thin and lie along the backbone, where most mammals carry theirs along the rib cage. Besides breathing, they help the manatee control how it floats. It rests for 2 to 12 hours a day, at the surface or lying on the bottom.</p>
+<p>A manatee has six neck bones where most mammals have seven. To look behind, it turns its whole body.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://myfwc.com/education/wildlife/manatee/facts-and-information/">FWC, manatee facts</a>; <a href="{{ sp.noaa }}">US Fish and Wildlife Service, manatee</a>; <a href="https://myfwc.com/media/7327/boaters-guide-living-manatees.pdf">FWC, a boater's guide to living with Florida manatees</a>.</p></details>
+
+<h2 id="story">Chessie goes north</h2>
+<div class="orca-story">
+<p>In the fall of 1994 a male Florida manatee turned up in Chesapeake Bay, in Maryland, with winter coming on. He weighed nearly 1,100 pounds (500 kg). In early October the bay's water dropped into the 60s, and the people watching him feared he would not last.</p>
+<p>A team from the National Aquarium in Baltimore, working with federal and state biologists and SeaWorld Orlando, caught him near Queenstown, in the Chester River. Then the Coast Guard helped fly him to Florida, the first manatee ever flown there. He was named Chessie, after the sea monster that people reported in the bay through the 20th century.</p>
+<p>Before letting him go, scientists from the US Geological Survey fitted him with a tag. The next spring it showed him swimming north again. He went past the Chesapeake and on to Rhode Island, then turned around and reached Florida for the winter by himself.</p>
+<p>The tag came off in 1996. He was seen at a canal lock in Virginia on 30 August 2001, and then not at all. Ten years later, on 12 July 2011, someone photographed a manatee in Calvert County, Maryland. Cathy Beck, a Geological Survey biologist, checked the pictures against the agency's photo files and found a long gray scar on the left side. It was Chessie, 17 years after his rescue.</p>
+<p>He surfaced once more. In February 2021 a thin male manatee with pneumonia was rescued at Riviera Beach, Florida, and the scars gave him away again. He was treated at SeaWorld Orlando and released that May with a new tag.</p>
+</div>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.usgs.gov/programs/cmhrp/news/famous-manatee-chessie-sighted-chesapeake-bay-after-long-absence">US Geological Survey (2011)</a>; <a href="https://news.maryland.gov/dnr/2021/08/01/chessie-the-manatee-still-making-waves/">Maryland Department of Natural Resources (1 August 2021)</a>; <a href="https://savethemanatee.org/chessies-incredible-journey/">Save the Manatee Club, Chessie's journey</a>.</p></details>
+
+<h2 id="threats">What threatens manatees, and what helps?</h2>
+{{ threats(d.threats) }}
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.int-res.com/articles/esr2020/43/n043p395.pdf">Bassett and others (2020)</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2025-01-14/html/2025-00467.htm">Federal Register (14 January 2025)</a>; <a href="https://myfwc.com/research/manatee/rescue-mortality-response/statistics/mortality/2026/review/">FWC, preliminary 2026 mortality in review</a>; <a href="https://myfwc.com/research/manatee/rescue-mortality-response/statistics/mortality/2025/review/">FWC, 2025 mortality in review</a>; <a href="https://www.fisheries.noaa.gov/national/marine-life-distress/active-and-closed-unusual-mortality-events">NOAA Fisheries, unusual mortality events</a>; <a href="https://www.fws.gov/sites/default/files/documents/stock-assessment-report-west-indian-manatee-florida-stock-2023.pdf">US Fish and Wildlife Service, stock assessment (2023)</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0058978">Laist and others (2013)</a>; <a href="https://myfwc.com/research/manatee/rescue-mortality-response/ume/">FWC, the east coast mortality event</a>; <a href="https://myfwc.com/education/wildlife/manatee/for-boaters/">FWC, information for boaters</a>.</p></details>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers how whales, dolphins, seals, sea otters and manatees came to live in the sea, and what is being done to protect them.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">US Fish and Wildlife Service, manatee</a>; <a href="https://myfwc.com/education/wildlife/manatee/facts-and-information/">FWC, manatee facts</a>; <a href="https://myfwc.com/research/manatee/research/population-monitoring/abundance/">FWC, statewide abundance estimate</a>; <a href="https://www.mmc.gov/priority-topics/species-of-concern/florida-manatee/">Marine Mammal Commission, Florida manatee</a>; <a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a>.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
+{#- all-sources:start (every link in a section's Sources line is here; keep the count in the summary right) -#}
+<details class="src-fold src-all"><summary>Show all 66 sources</summary>
+<p class="sources-group">Agencies and official records</p>
+<ul class="sources">
+  <li><a href="{{ sp.noaa }}">US Fish and Wildlife Service: manatee (Trichechus manatus) species profile</a></li>
+  <li><a href="https://myfwc.com/education/wildlife/manatee/facts-and-information/">Florida Fish and Wildlife Conservation Commission (FWC): Florida manatee facts and information</a></li>
+  <li><a href="https://www.govinfo.gov/content/pkg/FR-2025-01-14/html/2025-00467.htm">US Fish and Wildlife Service (14 January 2025). Endangered and threatened wildlife and plants; proposed rule for the Florida manatee and the Antillean manatee. Federal Register 90 FR 3131</a></li>
+  <li><a href="https://www.govinfo.gov/content/pkg/FR-2017-04-05/html/2017-06657.htm">US Fish and Wildlife Service (5 April 2017). Reclassification of the West Indian manatee from endangered to threatened; final rule. Federal Register 82 FR 16668</a></li>
+  <li><a href="https://ecos.fws.gov/docs/recovery_plan/011030.pdf">US Fish and Wildlife Service (2001). Florida manatee recovery plan (Trichechus manatus latirostris), third revision</a></li>
+  <li><a href="https://www.fws.gov/sites/default/files/documents/stock-assessment-report-west-indian-manatee-florida-stock-2023.pdf">US Fish and Wildlife Service (2023). Stock assessment report: West Indian manatee, Florida stock</a></li>
+  <li><a href="https://www.mmc.gov/priority-topics/species-of-concern/florida-manatee/">Marine Mammal Commission: Florida manatee</a></li>
+  <li><a href="https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&amp;search_value=180684">Integrated Taxonomic Information System: Trichechus manatus Linnaeus, 1758</a></li>
+  <li><a href="{{ sp.iucnSrc[1] }}">Deutsch, C.J. and Morales-Vela, B. (2024). Trichechus manatus. The IUCN Red List of Threatened Species 2024</a></li>
+  <li><a href="https://www.iucnredlist.org/species/22105/43793924">Morales-Vela, B., Quintana-Rizzo, E. and Mignucci-Giannoni, A. (2024). Trichechus manatus ssp. manatus. The IUCN Red List of Threatened Species 2024</a></li>
+</ul>
+<p class="sources-group">Counts and deaths</p>
+<ul class="sources">
+  <li><a href="https://myfwc.com/research/manatee/research/population-monitoring/abundance/">FWC: third update to the statewide Florida manatee abundance estimate</a></li>
+  <li><a href="https://pubs.usgs.gov/publication/70252806">Gowan, T., Edwards, H.H., Krzystan, A.M., Martin, J. and Hostetler, J.A. (2023). 2021 to 2022 statewide abundance estimates for the Florida manatee. FWC Technical Report TR-27</a></li>
+  <li><a href="https://myfwc.com/research/manatee/research/population-monitoring/synoptic-surveys/">FWC: manatee synoptic surveys</a></li>
+  <li><a href="https://myfwc.com/media/2tblhrsg/2021yearsummary.pdf">FWC Marine Mammal Pathobiology Laboratory: 2021 final manatee mortality table</a></li>
+  <li><a href="https://myfwc.com/media/gbxpzpqe/2022yearsummary.pdf">FWC Marine Mammal Pathobiology Laboratory: 2022 final manatee mortality table</a></li>
+  <li><a href="https://myfwc.com/media/jt2gll3c/2023yearsummary.pdf">FWC Marine Mammal Pathobiology Laboratory: 2023 final manatee mortality table</a></li>
+  <li><a href="https://myfwc.com/media/zvspphy3/yeartodate.pdf">FWC Marine Mammal Pathobiology Laboratory: preliminary 2024 manatee mortality table</a></li>
+  <li><a href="https://myfwc.com/media/k0fe0awp/yeartodate.pdf">FWC Marine Mammal Pathobiology Laboratory: preliminary 2025 manatee mortality table</a></li>
+  <li><a href="https://myfwc.com/media/g3hfnb3f/preliminary.pdf">FWC Marine Mammal Pathobiology Laboratory: preliminary 2026 manatee mortality table, 1 January to 18 December</a></li>
+  <li><a href="https://myfwc.com/research/manatee/rescue-mortality-response/statistics/mortality/2025/review/">FWC: 2025 manatee mortality in review</a></li>
+  <li><a href="https://myfwc.com/research/manatee/rescue-mortality-response/statistics/mortality/2026/review/">FWC: preliminary 2026 manatee mortality in review</a></li>
+  <li><a href="https://myfwc.com/research/manatee/rescue-mortality-response/ume/">FWC: closed manatee mortality event along the east coast</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/national/marine-life-distress/active-and-closed-unusual-mortality-events">NOAA Fisheries: active and closed unusual mortality events</a></li>
+  <li><a href="https://www.fws.gov/story/2023-05/it-takes-village-save-manatees">US Fish and Wildlife Service (May 2023). It takes a village to save manatees</a></li>
+</ul>
+<p class="sources-group">Where to see manatees</p>
+<ul class="sources">
+  <li><a href="https://myfwc.com/education/wildlife/manatee/where-to-see/">FWC: where can I see manatees in Florida?</a></li>
+  <li><a href="https://www.floridastateparks.org/parks-and-trails/blue-spring-state-park">Florida State Parks: Blue Spring State Park</a></li>
+  <li><a href="https://floridadep.gov/sites/default/files/BlueSpringStatePark_ARC_July2022_1.pdf">Florida Department of Environmental Protection (2022). Blue Spring State Park unit management plan</a></li>
+  <li><a href="https://www.volusia.org/file/6333/VolusiaCountyMPPAnnualReport2024_ASCAP.pdf">Volusia County (2024). Manatee protection plan annual report</a></li>
+  <li><a href="https://savethemanatee.org/the-summer-lull/">Save the Manatee Club (1 September 2026). The summer lull</a></li>
+  <li><a href="https://www.fws.gov/refuge/crystal-river">US Fish and Wildlife Service: Crystal River National Wildlife Refuge</a></li>
+  <li><a href="https://www.fws.gov/sites/default/files/documents/2025-04/crystal-river-tearsheet-2025_508.pdf">US Fish and Wildlife Service (2025). Crystal River National Wildlife Refuge leaflet</a></li>
+  <li><a href="https://floridadep.gov/sites/default/files/Homosassa%20Springs%20-%20Park%20Chapter_2.pdf">Florida Department of Environmental Protection: Ellie Schiller Homosassa Springs Wildlife State Park, unit management plan</a></li>
+  <li><a href="https://www.tampaelectric.com/company/mvc/">Tampa Electric: Manatee Viewing Center</a></li>
+  <li><a href="https://visitmanateelagoon.com/visit/">Florida Power &amp; Light: Manatee Lagoon, visit</a></li>
+  <li><a href="https://visitmanateelagoon.com/manatee-cam/">Florida Power &amp; Light: Manatee Lagoon, manatee cam</a></li>
+  <li><a href="https://www.fws.gov/sites/default/files/documents/merritt-island-national-wildlife-refuge.pdf">US Fish and Wildlife Service: Merritt Island National Wildlife Refuge leaflet</a></li>
+  <li><a href="https://nwfwater.com/water-resources/springs/featured-springs/wakulla-springs/">Northwest Florida Water Management District: Wakulla Springs</a></li>
+</ul>
+<p class="sources-group">Rules and the law</p>
+<ul class="sources">
+  <li><a href="https://myfwc.com/education/wildlife/manatee/viewing-guidelines/">FWC: manatee viewing guidelines</a></li>
+  <li><a href="https://myfwc.com/media/25256/guidelinesprotectingmanatees.pdf">FWC (2020). Guidelines for protecting Florida manatees</a></li>
+  <li><a href="https://myfwc.com/education/wildlife/manatee/for-paddlers/">FWC: guidelines for successful manatee watching in Florida, for paddlers</a></li>
+  <li><a href="https://myfwc.com/media/7327/boaters-guide-living-manatees.pdf">FWC (2013). A boater's guide to living with Florida manatees</a></li>
+  <li><a href="https://myfwc.com/education/wildlife/manatee/for-boaters/">FWC: information for boaters and personal watercraft operators</a></li>
+  <li><a href="https://myfwc.com/wildlifehabitats/wildlife/manatee/for-operators/">FWC: boat, personal watercraft and paddle-sport operators</a></li>
+  <li><a href="https://myfwc.com/wildlifehabitats/wildlife/manatee/protection-zones/">FWC: manatee protection zones</a></li>
+  <li><a href="https://flrules.org/gateway/readFile.asp?sid=0&amp;tid=0&amp;cno=68C-22&amp;caid=1054407&amp;type=4&amp;file=68C-22.doc">Florida Administrative Code, chapter 68C-22: the Florida Manatee Sanctuary Act rules</a></li>
+  <li><a href="https://myfwc.com/news/all-news/manatees-0326/">FWC (25 March 2026). Go slow and look out below: manatees are on the move</a></li>
+  <li><a href="https://myfwc.com/news/all-news/manatee-awareness-1126/">FWC (2 November 2026). November means manatees are on the move</a></li>
+  <li><a href="https://myfwc.com/wildlifehabitats/wildlife/manatee/">FWC: Florida manatee program</a></li>
+  <li><a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0300-0399/0379/Sections/0379.2431.html">Florida Statutes, section 379.2431(2): the Florida Manatee Sanctuary Act</a></li>
+  <li><a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0300-0399/0379/Sections/0379.407.html">Florida Statutes, section 379.407: penalties</a></li>
+  <li><a href="https://www.govinfo.gov/content/pkg/FR-2025-08-18/html/2025-15720.htm">US Fish and Wildlife Service (18 August 2025). Civil penalties; 2025 inflation adjustments for civil monetary penalties. Federal Register 90 FR 40045 (amends 50 CFR 11.33)</a></li>
+  <li><a href="https://uscode.house.gov/us/usc/t16/s1540/">United States Code, title 16, section 1540: Endangered Species Act, penalties and enforcement</a></li>
+  <li><a href="https://www.fws.gov/press-release/2014-06/two-men-sentenced-harassing-manatees">US Fish and Wildlife Service (June 2014). Two men sentenced for harassing manatees</a></li>
+  <li><a href="https://myfwc.com/research/manatee/information/support/contact/">FWC: report a sick, injured, dead, tagged, orphaned or distressed manatee</a></li>
+  <li><a href="https://myfwc.com/wildlifehabitats/wildlife/manatee/myfwccomhow-to-help/">FWC: how to help manatees</a></li>
+</ul>
+<p class="sources-group">Studies</p>
+<ul class="sources">
+  <li><a href="https://pubs.usgs.gov/publication/70161105">Kellogg, M.E., Burkett, S., Dennis, T.R., Stone, G., Gray, B.A., McGuire, P.M., Zori, R.T. and Stanyon, R. (2007). Chromosome painting in the manatee supports Afrotheria and Paenungulata. BMC Evolutionary Biology 7: 6. Abstract</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0058978">Laist, D.W., Taylor, C. and Reynolds, J.E. III (2013). Winter habitat preferences for Florida manatees and vulnerability to cold. PLoS ONE 8(3): e58978</a></li>
+  <li><a href="https://www.int-res.com/articles/esr2020/43/n043p395.pdf">Bassett, B.L. and others (2020). Quantifying sublethal Florida manatee and watercraft interactions by examining scars on manatee carcasses. Endangered Species Research 43: 395-408</a></li>
+  <li><a href="https://cupola.gettysburg.edu/biofac/23/">Etheridge, K., Rathbun, G.B., Powell, J.A. and Kochman, H.I. (1985). Consumption of aquatic plants by the West Indian manatee. Journal of Aquatic Plant Management 23: 21-25. Abstract</a></li>
+  <li><a href="https://sciences.ucf.edu/biology/PEBL/wp-content/uploads/sites/18/2014/04/erratum-for-PBZ.pdf">Worthy, G.A.J. and Worthy, T.A.M. (2014). Erratum: digestive efficiencies of ex situ and in situ West Indian manatees. Physiological and Biochemical Zoology 87(3): 498</a></li>
+</ul>
+<p class="sources-group">Museums, and Chessie and Snooty</p>
+<ul class="sources">
+  <li><a href="https://animaldiversity.org/accounts/Sirenia/">University of Michigan Museum of Zoology, Animal Diversity Web: Sirenia</a></li>
+  <li><a href="https://www.usgs.gov/programs/cmhrp/news/famous-manatee-chessie-sighted-chesapeake-bay-after-long-absence">US Geological Survey (2011). Famous manatee "Chessie" sighted in Chesapeake Bay after long absence</a></li>
+  <li><a href="https://news.maryland.gov/dnr/2021/08/01/chessie-the-manatee-still-making-waves/">Maryland Department of Natural Resources (1 August 2021). Chessie the manatee still making waves</a></li>
+  <li><a href="https://savethemanatee.org/chessies-incredible-journey/">Save the Manatee Club: Chessie's incredible journey</a></li>
+  <li><a href="https://bishopscience.org/south-florida-museum-mourns-death-snooty-worlds-oldest-manatee/">Bishop Museum of Science and Nature (23 July 2017). South Florida Museum mourns the death of Snooty, the world's oldest manatee</a></li>
+  <li><a href="https://bishopscience.org/museum-shares-final-report-snootys-death/">Bishop Museum of Science and Nature (31 August 2017). Museum shares final report on Snooty's death</a></li>
+</ul>
+</details>
+{#- all-sources:end -#}
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+<script>
+/* Folding. On phones the contents list starts closed; on wider screens it stays open.
+   Before printing, every folded list opens. Without this script everything is open. */
+(function () {
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+  var set = function () {
+    folds.forEach(function (el) {
+      var n = el.getAttribute("data-fold-name");
+      if (narrow.matches) { el.open = false; if (n) el.setAttribute("name", n); }
+      else { el.removeAttribute("name"); el.open = true; }
+    });
+  };
+  set();
+  if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+    if (s && !narrow.matches) e.preventDefault();
+  });
+  var shut = [];
+  window.addEventListener("beforeprint", function () {
+    shut = [].slice.call(document.querySelectorAll(".species-main details:not([open])"));
+    shut.forEach(function (el) { el.removeAttribute("name"); el.open = true; });
+  });
+  window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; set(); });
+})();
+</script>

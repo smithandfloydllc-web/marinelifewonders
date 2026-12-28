@@ -11,7 +11,7 @@ Tick a page when its pair is pushed and reported.
 | Pair | Branch | Pages | Status |
 | --- | --- | --- | --- |
 | 1 | `animals-pair-1` | [x] Hawksbill, [x] Loggerhead | Merged to main on 28 December 2026, after nine fixes |
-| 2 | | [ ] Manatee, [ ] Humpback | Not started |
+| 2 | `animals-pair-2` | [x] Manatee, [x] Humpback | Pushed and reported on 28 December 2026. Not merged |
 | 3 | | [ ] Beluga, [ ] Sperm whale | Not started |
 | 4 | | [ ] Green turtle, [ ] Kemp's ridley | Not started |
 | 5 | | [ ] Olive ridley, [ ] Flatback | Not started |

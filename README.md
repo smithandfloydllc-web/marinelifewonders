@@ -189,6 +189,25 @@ The hawksbill and loggerhead pages (`src/_includes/species-hawksbill-sea-turtle.
 - The loggerhead's Length quick fact repeats NOAA's 2.5 to 3.5 feet and says that NOAA does not say what it measures. The measured shell average, 3 feet (92 cm), is a separate fact, and the height tool uses it.
 - The hawksbill page is 3,956 words on show and the loggerhead page 3,892.
 
+### Manatee and humpback pages
+
+The manatee and humpback pages (`src/_includes/species-manatee.njk`, `species-humpback-whale.njk`) reuse the outlines drawn for the whale size tool.
+
+| What | Where |
+| --- | --- |
+| Any whale size tool outline at a chosen length (`wsShape(shape, uid, x, y, m)`) and the height tool that uses one (`youBesideShape(o, shape)`) | `src/_includes/whale-art.njk`, with the outlines in `src/_data/whaleShapes.js` |
+| The numbers and labels | `manatee` and `humpback-whale` in `src/_data/animalDisplays.json` |
+| The humpback's raised tail and its 1 to 5 color scale | drawn in the page itself, styled by `.fluke-art` |
+| Styles | `.scale-art--auto` and `.fluke-art` in `src/css/style.css` |
+
+- `wsShape` takes an outline's `box` as `[x, y, width, height]` in the outline's own units. To stand an animal on a ground line at 0, pass `y = -box[3] / 100 * m`.
+- `youBesideShape` lays people head to toe under the animal, as on the humpback page. Add `"row": false` to the `you` entry for an animal too short for that, and it stands one person beside the animal and says how many times longer it is, as on the manatee page. The sentence under the head-to-toe drawing rounds down, so that it never says "8 of you" beside a row of seven.
+- A scale drawing with the class `scale-art--auto` sets its label size with `--lab` in its own units (`style="--lab: .85px"`), because these drawings have different view boxes. Labels are set about a fifth larger on a phone.
+- In the `life` display a stage too narrow for its label on a phone is given the class `tight` by the macro and its label is hidden there, not cut short. The list under the track still says what the stage is.
+- The humpback page reuses the blue whale page's surface panels (`animalDisplays["blue-whale"].surface[2]`), so the blow height is the same on both.
+- The manatee has no Britain and Ireland section, because it is not recorded there. Say nothing where there is nothing to say.
+- The manatee page is 3,997 words on show and the humpback page 3,997.
+
 ## Commands
 
 ```

@@ -130,15 +130,17 @@
  },
  {
   "slug": "humpback-whale",
-  "modified": "2026-12-24",
+  "custom": true,
+  "reviewed": "2026-12-28",
+  "modified": "2026-12-28",
   "name": "Humpback whale",
   "sci": "Megaptera novaeangliae",
   "wiki": "https://en.wikipedia.org/wiki/Humpback_whale",
   "noaa": "https://www.fisheries.noaa.gov/species/humpback-whale",
   "group": "Baleen whale (rorqual)",
-  "title": "Humpback Whale: Size, Bubble-Net Feeding, Migration and Status",
-  "description": "Humpback whales reach about 60 feet and 40 tons, hunt with bubble nets and migrate up to 5,000 miles. Size, diet, migration, lifespan and recovery, with sources.",
-  "lead": "The humpback whale (Megaptera novaeangliae) is a baleen whale that grows to about 60 feet and 40 tons. It is known for bubble-net feeding and for some of the longest migrations of any mammal, up to about 5,000 miles between feeding and breeding grounds.",
+  "title": "Humpback Whale: Size, Weight, Bubble Nets and Numbers",
+  "description": "A typical humpback whale is 46 to 49 feet long. Its weight, its bubble nets, how many are left, where to see one, and how a tail photo identifies a whale.",
+  "lead": "The humpback whale (Megaptera novaeangliae) is a baleen whale. A typical adult is 46 to 49 feet (14 to 15 m) long and weighs about 75,000 pounds (34 tonnes). It traps fish inside rings of bubbles, sings, and carries a tail pattern that belongs to no other whale.",
   "facts": [
    [
     "Scientific name",
@@ -150,23 +152,35 @@
    ],
    [
     "Length",
-    "Up to about 60 feet (18 m)"
+    "Typical adult 46 to 49 feet (14 to 15 m), snout to tail. Up to about 60 feet (18.3 m)"
    ],
    [
     "Weight",
-    "Up to about 40 tons"
+    "About 75,000 pounds (34 tonnes) on average. NOAA: up to about 80,000 pounds (36 tonnes)"
+   ],
+   [
+    "Newborn",
+    "13 to 16 feet (4 to 5 m)"
    ],
    [
     "Lifespan",
-    "About 80 to 90 years"
+    "About 80 to 90 years, by NOAA"
    ],
    [
     "Diet",
-    "Krill and small fish, filtered through baleen plates"
+    "Krill and small schooling fish, strained through baleen"
+   ],
+   [
+    "Migration",
+    "About 5,000 miles (8,000 km) each way in some populations"
    ],
    [
     "Range",
     "All major oceans"
+   ],
+   [
+    "Population",
+    "More than 110,000 by a 2015 review"
    ],
    [
     "IUCN Red List",
@@ -174,43 +188,11 @@
    ],
    [
     "US Endangered Species Act",
-    "4 of 14 populations endangered, 1 threatened; 9 have recovered and are no longer listed"
+    "4 of 14 populations endangered, 1 threatened. 9 have recovered and are no longer listed"
    ]
   ],
-  "sections": [
-   {
-    "h": "Bubble-net feeding",
-    "p": [
-     "Humpbacks are filter feeders, straining krill and small fish through baleen. Groups of humpbacks also hunt cooperatively: they blow curtains of air bubbles around a school of fish, then lunge up through the middle of this bubble net with their mouths open. Techniques vary from region to region."
-    ]
-   },
-   {
-    "h": "Migration",
-    "p": [
-     "Many humpbacks feed in cold, food-rich waters at high latitudes and breed in the tropics. Some populations travel about 5,000 miles each way. Humpbacks from Alaska reach Hawaiʻi, about 3,000 miles, in as few as 28 days."
-    ]
-   },
-   {
-    "h": "A conservation success story",
-    "p": [
-     "Humpbacks were heavily hunted, but many populations have recovered. NOAA Fisheries recognizes 14 distinct populations; 9 are no longer listed under the Endangered Species Act. The IUCN moved the species from Vulnerable to Least Concern in 2008. Entanglement in fishing gear, vessel strikes, harassment by vessels, ocean noise and changing ocean conditions remain threats."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "How big are humpback whales?",
-    "Up to about 60 feet long and about 40 tons, according to NOAA Fisheries."
-   ],
-   [
-    "How far do humpback whales migrate?",
-    "Some populations travel about 5,000 miles between feeding and breeding grounds. Alaska to Hawaiʻi, about 3,000 miles, can take as few as 28 days."
-   ],
-   [
-    "Are humpback whales endangered?",
-    "Not as a species: the IUCN lists them as Least Concern. In the US, 4 of 14 populations are endangered and 1 is threatened; the other 9 have recovered."
-   ]
-  ],
+  "sections": [],
+  "faq": [],
   "iucnSrc": [
    "IUCN Red List: Megaptera novaeangliae (assessed 2018)",
    "https://www.iucnredlist.org/species/13006/50362794"
@@ -390,15 +372,17 @@
  },
  {
   "slug": "manatee",
+  "custom": true,
+  "reviewed": "2026-12-28",
   "name": "Manatee",
   "sci": "Trichechus manatus",
   "srcName": "US Fish and Wildlife Service",
   "wiki": "https://en.wikipedia.org/wiki/West_Indian_manatee",
-  "noaa": "https://www.fws.gov/species/west-indian-manatee-trichechus-manatus",
+  "noaa": "https://www.fws.gov/species/manatee-trichechus-manatus",
   "group": "Sirenian (sea cow)",
-  "title": "Manatee: Size, Diet, Warm Water and Status",
-  "description": "West Indian manatees are usually 9 to 10 feet long and about 1,000 pounds, eat up to 10% of their body weight a day and need water above 68°F. Facts and status, with sources.",
-  "lead": "The West Indian manatee (Trichechus manatus) is a large, slow plant-eating marine mammal of warm coastal waters and rivers. Adults are typically 9 to 10 feet long and about 1,000 pounds, and they cannot survive long in water colder than 68°F.",
+  "title": "Manatee: Mammal or Fish? Size, Diet and Where to See One",
+  "description": "A manatee is a mammal, not a fish, a whale or a seal. Its nearest living relatives are elephants. Size, diet, numbers, and where and when to see one in Florida.",
+  "lead": "The West Indian manatee (Trichechus manatus) is a mammal. It is not a fish, a whale or a seal, and its nearest living relatives are elephants and hyraxes. It breathes air, nurses its calf and grazes on plants in warm, shallow water.",
   "facts": [
    [
     "Scientific name",
@@ -406,70 +390,55 @@
    ],
    [
     "Group",
-    "Sirenian (manatees and dugongs)"
+    "Sirenian (manatees and the dugong). A mammal"
    ],
    [
     "Length",
-    "Typically 9 to 10 feet; can exceed 13 feet"
+    "Typical adult 9 to 10 feet (about 3 m), snout to tail. Can exceed 13 feet (4 m)"
    ],
    [
     "Weight",
-    "Typically about 1,000 pounds; up to 3,500 pounds"
+    "Typical adult about 1,000 pounds (450 kg). Up to 3,500 pounds (1.6 tonnes)"
+   ],
+   [
+    "Newborn",
+    "4 to 4.5 feet (1.2 to 1.4 m) and 60 to 70 pounds (27 to 32 kg)"
+   ],
+   [
+    "Lifespan",
+    "Up to 50 to 60 years in the wild. Oldest in human care: 69"
    ],
    [
     "Diet",
-    "Plants; up to 10% of body weight a day, eating up to 8 hours a day"
+    "Seagrass and other water plants. 4 to 9% of its body weight a day"
    ],
    [
     "Water temperature",
-    "Cannot tolerate water below 68°F for long"
+    "Cannot tolerate water below 68°F (20°C) for long"
    ],
    [
     "Range",
-    "Southeastern US, eastern Mexico, Central America, the Caribbean, northern South America and Brazil"
+    "Florida and the southeastern US, the Greater Antilles, and coasts from eastern Mexico to Brazil"
    ],
    [
     "Population",
-    "At least 13,000 range-wide, including at least 8,350 in Florida"
+    "At least 13,000 range-wide. Florida: 8,350 to 11,730 (2021 to 2022)"
+   ],
+   [
+    "IUCN Red List",
+    "Vulnerable (assessed 2023)"
    ],
    [
     "US Endangered Species Act",
     "Threatened (reclassified from endangered in 2017)"
    ]
   ],
-  "sections": [
-   {
-    "h": "A warm-water animal",
-    "p": [
-     "Manatees need warm water. The US Fish and Wildlife Service says they cannot tolerate water below 68°F for extended periods, and cold snaps are one of the threats it lists."
-    ]
-   },
-   {
-    "h": "What manatees eat",
-    "p": [
-     "Manatees are herbivores. They can spend up to 8 hours a day eating and consume up to 10 percent of their body weight in plants each day."
-    ]
-   },
-   {
-    "h": "Status and threats",
-    "p": [
-     "In 2017 the US Fish and Wildlife Service reclassified the West Indian manatee from endangered to threatened, citing population increases and better habitat. It remains protected under the Endangered Species Act and the Marine Mammal Protection Act. Collisions with boats, habitat loss, fishing gear entanglement, marine debris, cold snaps and red tide are the main threats."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "How big do manatees get?",
-    "Adults are typically 9 to 10 feet long and about 1,000 pounds, but can exceed 13 feet and 3,500 pounds."
-   ],
-   [
-    "How much do manatees eat?",
-    "Up to 10 percent of their body weight a day, grazing for up to 8 hours."
-   ],
-   [
-    "Are manatees endangered?",
-    "The West Indian manatee was reclassified from endangered to threatened in 2017 and is still protected by federal law."
-   ]
+  "sections": [],
+  "faq": [],
+  "modified": "2026-12-28",
+  "iucnSrc": [
+   "IUCN Red List: Trichechus manatus (assessed 2023)",
+   "https://www.iucnredlist.org/species/22103/43792740"
   ]
  }
 ]

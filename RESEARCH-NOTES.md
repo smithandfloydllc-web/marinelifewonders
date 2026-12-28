@@ -40,3 +40,39 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Ages.** Avens and others (2015) and Mayne and others (2020) were read through the 2023 US five-year review.
 - **Bite force.** The paper refused access, so no figure is given.
 - **Left out.** Georgia's nesting figures (gadnr.org refused), the Sal Island peak (Maio is used instead), a plastic figure for the Azores.
+
+## Manatee
+
+- **Largest manatee.** No verified record with a name, place and date was found. The page gives the heaviest cited in the scientific literature (3,570 pounds, 1,620 kg) and the longest carcass in Florida's 2026 mortality table (392 cm).
+- **Typical weight.** Official averages run 900, 1,000 and 1,200 pounds. The page follows the Fish and Wildlife Service and Florida's wildlife agency at about 1,000 and says so.
+- **Food per day.** 4 to 9% of body weight is the measured range (a St. Johns River field study, used by Florida's wildlife agency). The Fish and Wildlife Service says up to 10%. The page follows the measured range and gives both. The site's quiz was changed to match.
+- **Cold limit.** The two wildlife agencies say 68°F. The Marine Mammal Commission says 65°F. The page gives both and follows 68°F.
+- **Blue Spring counts.** The park, Volusia County and Save the Manatee Club count in different ways, so each bar names its counter. The 859 record (early February 2026) is the Club's.
+- **Chessie.** The Point Judith, Rhode Island, detail rests on Save the Manatee Club. The rest is from the US Geological Survey and the National Aquarium.
+- **Not confirmed, so left out.** Male and female size; hearing range; skin thickness; gut length; what the name "manatee" means; whether calves are darker; the Columbus mermaid story; the first winter's lettuce tonnage on its own; any Florida estimate newer than 2021 to 2022; the paper that first measured the Indian River Lagoon seagrass loss. The claim that Crystal River is "the only place in the US to swim with manatees" had no source; the page says only that Kings Bay is the one area in Florida where swimmers are monitored around manatees.
+- **Speed.** The 3 to 5 mph cruising figure is from the state's boater guide. One Florida guide says bursts of up to 20 mph; the page gives 15 and notes the 20.
+- **Listing.** The January 2025 proposal (Florida manatee threatened, Antillean endangered) had not been made final when checked on 28 December 2026. Check again at the next review.
+- **Penalties.** Florida: section 379.407(1)(a), first conviction, up to 60 days or $100 to $500 or both. Federal civil: $65,653 (Endangered Species Act, knowing violation) and $33,181 (Marine Mammal Protection Act), both from the Fish and Wildlife Service's rule of 18 August 2025. Federal criminal: the page gives the Act's $50,000 and a year. Florida's boating page says $100,000; see "Legal penalties" above.
+- **Britain and Ireland.** No section. No record of a manatee there was found, so there is nothing to say.
+- **Refused or not opened.** Lee County's Manatee Park season page; Blue Spring State Park's sub-pages (403); the eCFR web page (see "Legal penalties").
+- **Drawings.** The manatee outline is the whale size tool's. Steller's sea cow is shown as a dashed length only, with no outline.
+
+## Humpback whale
+
+- **Length.** NOAA's species page says about 60 feet (18.3 m). NOAA's 2015 status review and Canada's 2022 status report put the longest on record at 16 to 17 m. The page follows the species page, as the whale size tool does, and gives both. No named record whale was found.
+- **Weight.** Average 34 tonnes (COSEWIC 2022). NOAA's "about 40 tons" is in US tons: 80,000 pounds, 36 tonnes. COSEWIC's maximum is 45 tonnes. The index table and two quizzes that said "40 tons" now say 80,000 pounds.
+- **Alaska to Hawaii.** NOAA's species page says as few as 28 days. The status review and the National Park Service say 36, and the review names the 1996 study. The page follows 36 and gives both.
+- **Blow height.** Sources give 3 m, 10 to 16 feet and up to 4 m. The page reuses the blue whale page's surface guide (8 to 10 feet, from NOAA's 1976 guide) so that the two pages match.
+- **Baleen plates.** Sources disagree on the count, so the page says "several hundred".
+- **Food per day.** "3,000 pounds a day" is widely repeated and was not found in any source read. The page gives Queensland's 2,000 kg.
+- **Numbers.** No current world count exists. "More than 110,000" is from Thomas, Reeves and Brownell's review (accepted 2015). The IUCN's own totals were not read: the Red List page returned only its abstract. The page takes from the IUCN only "Least Concern", which the site already carried. A global number before whaling was not found.
+- **End of whaling.** The National Park Service gives 1966 and Cheeseman and others give 1976 for the North Pacific. The page avoids a year.
+- **North Atlantic catalogue.** Allied Whale's pages say more than 11,000 in one place and almost 13,000 in another. The page says "more than 11,000".
+- **Song range.** 20 miles (status review) against about 50 miles (National Park Service). Both are on the page.
+- **Read through a second source.** Miklosovic and others 2004 (through Duke University's release); Allen and others 2013 (through the University of St Andrews release); Garland and others 2011 (through the University of Queensland release and Garland and McGregor 2020); Wiley and others 2011 (abstract only). Payne and McVay 1971 was refused and is not cited.
+- **Not used because of the source rule.** Segre and others 2020 was read at PubMed Central after eLife served a browser check, and four abstracts were read at Europe PMC after PubMed served a browser check. Whether an official second host of the same open paper counts as working around a refusal is the owner's call. Until then nothing on the page rests on them. They would add breaching energetics and three abstracts already covered by other sources.
+- **Not confirmed, so left out.** Roger Payne's recordings as the humpback song on the Voyager record (NASA's pages refused); season months for Tonga, New Caledonia, Ecuador, Panama, Mozambique and Silver Bank itself; sightings in Shetland, the Firth of Forth, Norfolk and Northumberland; Scotland's watching code (refused); humpback-only totals for Happywhale; the whale "Salt" after 2011.
+- **UK law.** The page says disturbing a whale is an offence in England and Wales and gives no penalty, because a current figure could not be confirmed. US rules are given as NOAA's pages state them; the regulation text was not read.
+- **Recordings.** None is hosted. The page links to NOAA's Hawaii sanctuary clips and the National Park Service's Glacier Bay clips. Only NOAA PMEL's three clips and the Park Service Sound Gallery clip (a call, not song) carry a clear rights statement. Hosting one needs the owner's yes to download it.
+- **Tail drawings.** The raised tail and the 1 to 5 color scale are diagrams drawn from the National Park Service's and Stellwagen Bank's written descriptions and Rosenbaum and others (1995). Nothing was traced. The humpback outline is the whale size tool's.
+- **Refused.** iwc.int species page, iucnredlist.org, two noaa.gov education pages, dcceew.gov.au, science.org, cell.com, academic.oup.com, Smithsonian pages, amnh.org, voyager.jpl.nasa.gov, dosits.org, the Library of Congress registry list, the St Andrews research portal, a 2026 Glacier Bay resource brief on home.nps.gov.

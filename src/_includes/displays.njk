@@ -103,7 +103,7 @@
   <div class="oc-life">
     <h3>{{ t.name }}</h3>
     <div class="oc-track">
-      {% for s in t.stages %}<span class="{{ s.kind }}" style="left:{{ (s.from / d.axisMax * 100) | round(2) }}%;width:{{ ((s.to - s.from) / d.axisMax * 100) | round(2) }}%">{{ s.label }}<span class="sr-only">, {{ "birth" if s.from == 0 else s.from }} to {{ s.to }} years</span></span>{% endfor %}
+      {% for s in t.stages %}<span class="{{ s.kind }}{% if (s.label | length) * 7.2 > (s.to - s.from) / d.axisMax * 300 %} tight{% endif %}" style="left:{{ (s.from / d.axisMax * 100) | round(2) }}%;width:{{ ((s.to - s.from) / d.axisMax * 100) | round(2) }}%">{{ s.label }}<span class="sr-only">, {{ "birth" if s.from == 0 else s.from }} to {{ s.to }} years</span></span>{% endfor %}
       {% if t.average %}<em style="left:{{ (t.average / d.axisMax * 100) | round(2) }}%"><b>{{ t.average }}</b> average</em>{% endif %}
     </div>
     <ul>

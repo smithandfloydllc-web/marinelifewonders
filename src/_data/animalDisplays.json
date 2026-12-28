@@ -546,5 +546,181 @@
       { "icon": "floe", "name": "Sudden cold", "harm": "Below about 8 to 10°C (46 to 50°F) a loggerhead can no longer swim or dive, and it washes ashore.", "helps": "Stranding networks. Of 194 cold-stunned loggerheads taken in by the New England Aquarium from 2008 to 2016, about 87% survived." },
       { "icon": "drop", "name": "Plastic", "harm": "Young loggerheads feed at the surface, where plastic floats. It was in the stomachs of 35% of 52 examined from the central North Pacific.", "helps": "Less plastic reaching the sea." }
     ]
+  },
+  "humpback-whale": {
+    "glance": {
+      "title": "Humpback whales at a glance",
+      "items": [
+        { "label": "Typical length", "value": "46–49", "unit": "ft", "note": "14 to 15 meters, snout to tail" },
+        { "label": "Average weight", "value": "75,000", "unit": "lb", "note": "about 34 tonnes" },
+        { "label": "Flippers", "value": "1/3", "note": "of the body's length, up to 16 feet (5 m)" },
+        { "label": "North Pacific, 2021", "value": "26,662", "note": "whales, down from 33,488 in 2012" }
+      ]
+    },
+    "you": { "m": 15, "ft": 49, "name": "a 49-foot humpback", "noun": "whale", "cm": 170, "feet": 5, "inches": 7 },
+    "flipper": [
+      { "value": "8%", "label": "more lift, nearly" },
+      { "value": "40%", "label": "steeper angle before the knobbed flipper stalled" },
+      { "value": "32%", "label": "less drag, at most" }
+    ],
+    "northPacific": {
+      "max": 33488,
+      "rows": [
+        { "who": "About 1976", "sub": "the low point", "value": 1400, "text": "1,200 to 1,600" },
+        { "who": "2002", "value": 16875, "text": "16,875" },
+        { "who": "2012", "sub": "the peak", "value": 33488, "text": "33,488" },
+        { "who": "2021", "sub": "after the marine heatwave", "value": 26662, "text": "26,662" }
+      ]
+    },
+    "watching": [
+      { "place": "Hawaii", "country": "United States", "on": "222110000011", "months": "November to April or May. Peak January to March", "note": "Breeding and calving. Whales can be seen from shore." },
+      { "place": "Glacier Bay, Alaska", "country": "United States", "on": "000111221000", "months": "April to September. Peak July and August", "note": "Summer feeding. Numbers rise from mid-June." },
+      { "place": "Stellwagen Bank, Massachusetts", "country": "United States", "on": "000111111100", "months": "April to October", "note": "Feeding. Most boat trips run from May." },
+      { "place": "Monterey Bay, California", "country": "United States", "on": "001111111110", "months": "March to November", "note": "Feeding on anchovies and krill." },
+      { "place": "Dominican Republic", "on": "111000000000", "months": "January to March", "note": "Breeding. Silver Bank holds the densest gathering in the North Atlantic." },
+      { "place": "New South Wales", "country": "Australia", "on": "000011211110", "months": "May to November. Peak late June and July", "note": "Passing north, then south from August." },
+      { "place": "Hervey Bay, Queensland", "country": "Australia", "on": "000000011100", "months": "August to October", "note": "About a quarter of the southbound whales enter the bay." },
+      { "place": "Pacific coast of Colombia", "on": "000000111100", "months": "July to October", "note": "Breeding." },
+      { "place": "Northern Norway", "on": "110000000111", "months": "Late October to February", "note": "Feeding on herring in the fjords." },
+      { "place": "Skjálfandi Bay, Iceland", "on": "000111111100", "months": "April to October", "note": "Feeding." },
+      { "place": "Ireland", "on": "111112221111", "months": "Recorded in every month. Peak in summer", "note": "Feeding. A season usually lasts 7 to 8 months." },
+      { "place": "Cornwall and Scilly", "country": "England", "on": "221000000001", "months": "December to March. Peak January and February", "note": "Feeding close to the coast." }
+    ],
+    "life": {
+      "axisMax": 100,
+      "ticks": [0, 25, 50, 75, 100],
+      "tracks": [
+        { "name": "A humpback's life",
+          "stages": [
+            { "label": "Young", "from": 0, "to": 10, "kind": "g" },
+            { "label": "Adult", "from": 10, "to": 90, "kind": "l" }
+          ],
+          "points": [
+            { "age": "1", "text": "On its own. Weaning starts at about six months." },
+            { "age": "4 to 10", "text": "Matures. In Southeast Alaska the average female has her first calf at 12." },
+            { "age": "96", "text": "The oldest humpback known." }
+          ] },
+        { "name": "Festus, whale 441",
+          "stages": [
+            { "label": "Unseen", "from": 0, "to": 22, "kind": "g" },
+            { "label": "Seen for 45 years", "from": 22, "to": 66, "kind": "c" }
+          ],
+          "points": [
+            { "age": "About 22", "text": "First seen, in 1972." },
+            { "age": "At least 66", "text": "Found dead in 2016." }
+          ] }
+      ]
+    },
+    "calves": [
+      { "value": "11 months", "label": "pregnancy" },
+      { "value": "One", "label": "calf at a time" },
+      { "value": "Up to a year", "label": "a calf stays near its mother" },
+      { "value": "2 to 3 years", "label": "between calves, on average" }
+    ],
+    "threats": [
+      { "icon": "net", "name": "Fishing gear", "harm": "In Southeast Alaska 71 to 78% of humpbacks carry scars from ropes and nets. In the Gulf of Maine about 12% pick up new ones each year, and fewer than one entanglement in ten is reported.", "helps": "Trained rescue teams. In 2017 one cut more than 800 feet (240 m) of cable from a young humpback off Maui. It was photographed seven years later, healthy." },
+      { "icon": "ship", "name": "Ship strikes", "harm": "Only the fin whale is struck more often. A die-off along the US Atlantic coast, running since 2016, had reached 278 humpbacks by December 2026. Of those examined, about 45% showed a ship strike or an entanglement.", "helps": "Slower ships. Most lethal strikes involve vessels over 260 feet (80 m) long doing 14 knots or more. NOAA asks boats near whales to keep to 10 knots." },
+      { "icon": "heat", "name": "Marine heatwaves", "harm": "The North Pacific heatwave of 2014 to 2016 cut the whales' food. Recorded humpback deaths rose from an average of 13 a year to 31 in 2015, and in Glacier Bay 13 to 18% of whales were seen thin.", "helps": "Keeping count. Tail photographs showed how far numbers fell." },
+      { "icon": "noise", "name": "Noise and crowding", "harm": "NOAA lists underwater noise and harassment by vessels among the threats.", "helps": "Distance. Keep 100 yards (91 m) away and never put your boat in a whale's path." }
+    ]
+  },
+  "manatee": {
+    "glance": {
+      "title": "Manatees at a glance",
+      "items": [
+        { "label": "Typical length", "value": "9–10", "unit": "ft", "note": "about 3 meters, snout to tail" },
+        { "label": "Typical weight", "value": "1,000", "unit": "lb", "note": "about 450 kilograms" },
+        { "label": "Too cold below", "value": "68", "unit": "°F", "note": "20°C, for any length of time" },
+        { "label": "In Florida, at least", "value": "8,350", "note": "the low end of the 2021 to 2022 estimate" }
+      ]
+    },
+    "you": { "m": 3, "ft": 10, "name": "a 10-foot manatee", "noun": "manatee", "row": false, "cm": 170, "feet": 5, "inches": 7 },
+    "feeding": [
+      { "value": "4 to 9%", "label": "of its body weight eaten in a day" },
+      { "value": "Up to 8 hours", "label": "a day spent feeding" },
+      { "value": "3 to 10 ft", "label": "the depth it usually feeds in (1 to 3 m)" },
+      { "value": "0.4 in", "label": "a month: how fast new molars move forward (1 cm)" }
+    ],
+    "refuges": {
+      "max": 48.5,
+      "rows": [
+        { "who": "Power plant outflows", "sub": "Warm water from 10 plants", "value": 48.5, "text": "48.5%" },
+        { "who": "Basins and other sites", "sub": "Water that holds its heat, and places with no warm source", "value": 34.9, "text": "34.9%" },
+        { "who": "Natural springs", "sub": "23 springs and groups of springs", "value": 17.5, "text": "17.5%" }
+      ]
+    },
+    "watching": [
+      { "place": "Blue Spring State Park", "country": "Orange City", "on": "221000000011", "months": "Mid-November to March, most in January and early February", "note": "Boardwalk along a 72°F (22°C) spring run. The record for one day is 859." },
+      { "place": "Crystal River refuge and Three Sisters Springs", "country": "Crystal River", "on": "111000000011", "months": "15 November to 31 March", "note": "Boardwalk, and snorkeling outside the closed sanctuaries. More than 600 manatees, and nearly 1,000 on the coldest days." },
+      { "place": "Homosassa Springs Wildlife State Park", "country": "Homosassa", "on": "111000000011", "months": "15 November to the end of March", "note": "A floating underwater room. More than 100 wild manatees in winter, and resident manatees all year." },
+      { "place": "Manatee Viewing Center", "country": "Apollo Beach, Tampa Bay", "on": "111100000011", "months": "Open 1 November to 15 April", "note": "Boardwalks over a power station's warm canal. Hundreds of manatees, and webcams." },
+      { "place": "Manatee Lagoon", "country": "West Palm Beach", "on": "111000000011", "months": "15 November to 31 March", "note": "Observation deck beside a power plant. Dozens at a time. Open all year, with a webcam." },
+      { "place": "Haulover Canal", "country": "Merritt Island National Wildlife Refuge", "on": "001111110000", "months": "Spring and summer", "note": "The reverse of the rest: a viewing deck where manatees gather once the water is warm." }
+    ],
+    "blueSpring": {
+      "max": 859,
+      "rows": [
+        { "who": "1970", "sub": "Tracked by researchers. The park's figure", "value": 14, "text": "14" },
+        { "who": "1981", "sub": "Volusia County's record", "value": 36, "text": "36" },
+        { "who": "2005", "sub": "The park's figure", "value": 200, "text": "More than 200" },
+        { "who": "2023", "sub": "The park's record", "value": 729, "text": "729" },
+        { "who": "2026", "sub": "Save the Manatee Club's record for one day, in early February", "value": 859, "text": "859" }
+      ]
+    },
+    "deaths": {
+      "max": 1100,
+      "rows": [
+        { "who": "2021", "sub": "104 by boats", "value": 1100, "text": "1,100" },
+        { "who": "2022", "sub": "78 by boats", "value": 800, "text": "800" },
+        { "who": "2023", "sub": "89 by boats", "value": 555, "text": "555" },
+        { "who": "2024", "sub": "96 by boats", "value": 565, "text": "565" },
+        { "who": "2025", "sub": "98 by boats", "value": 632, "text": "632" }
+      ]
+    },
+    "life": {
+      "axisMax": 70,
+      "ticks": [0, 10, 30, 50, 70],
+      "tracks": [
+        { "name": "A wild Florida manatee",
+          "stages": [
+            { "label": "Young", "from": 0, "to": 5, "kind": "g" },
+            { "label": "Adult", "from": 5, "to": 59, "kind": "l" }
+          ],
+          "points": [
+            { "age": "0", "text": "Born 4 to 4.5 feet long." },
+            { "age": "1 to 2", "text": "Leaves its mother." },
+            { "age": "3 to 7", "text": "Matures. Florida's wildlife agency gives 3 to 5 years for females and 5 to 7 for males. The federal recovery plan says males may mature at 3 to 4." },
+            { "age": "Early 20s", "text": "Only about half of wild adults live this long." },
+            { "age": "59", "text": "The oldest wild manatee whose age has been worked out." }
+          ] },
+        { "name": "Snooty, in human care",
+          "stages": [
+            { "label": "At the museum in Bradenton", "from": 1, "to": 69, "kind": "c" }
+          ],
+          "points": [
+            { "age": "0", "text": "Born on 21 July 1948 at a Miami aquarium." },
+            { "age": "69", "text": "Died on 23 July 2017, the oldest manatee known." }
+          ] }
+      ]
+    },
+    "breeding": [
+      { "value": "About 13 months", "label": "pregnancy" },
+      { "value": "One", "label": "calf at a time. Twins are rare" },
+      { "value": "1 to 2 years", "label": "a calf stays with its mother" },
+      { "value": "2 to 2.5 years", "label": "between calves, and sometimes much longer" }
+    ],
+    "breathing": [
+      { "value": "3 to 5 minutes", "label": "between breaths when active" },
+      { "value": "Up to 20 minutes", "label": "on one breath at rest" },
+      { "value": "15 mph", "label": "in a short burst (24 km/h). One Florida guide says up to 20" },
+      { "value": "3 to 5 mph", "label": "usual swimming speed (5 to 8 km/h)" }
+    ],
+    "threats": [
+      { "icon": "ship", "name": "Boats", "harm": "The commonest known cause of death: 78 to 104 a year in Florida from 2021 to 2025. Of 2,935 carcasses examined, about 96% of the adults carried boat scars, and one adult in four had been hit ten times or more.", "helps": "Speed zones, a lookout, polarized sunglasses, and 50 feet of room." },
+      { "icon": "floe", "name": "Cold, and lost warm water", "harm": "About 529 manatees died in the cold of early 2010. Florida's biologists rank the loss of warm-water sites among the greatest long-term threats.", "helps": "Protecting springs and their flow. Springs shield manatees from cold better than any other refuge." },
+      { "icon": "food", "name": "Lost seagrass", "harm": "Starvation killed most of the 1,255 manatees lost on the Atlantic coast from late 2020 to spring 2022. Florida has less than half the seagrass it had in the 1950s.", "helps": "Cleaner water, so that seagrass can grow back. Parts of Mosquito Lagoon have recovered strongly." },
+      { "icon": "drop", "name": "Red tide", "harm": "Blooms of toxic algae poison manatees. The worst year, 2018, killed at least 288. A bloom in southwest Florida killed 50 in 2025." },
+      { "icon": "seawall", "name": "Flood gates and locks", "harm": "Water-control gates and canal locks killed 17 manatees in 2024, the second highest year on record, and 16 by 11 December 2026." }
+    ]
   }
 }
