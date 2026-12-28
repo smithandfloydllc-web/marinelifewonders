@@ -1,11 +1,12 @@
 ---
 layout: base.njk
 kind: article
-title: "Start Here: Learn Marine Life in Order"
+title: "Start Here: Marine Biology for Beginners"
 metaTitle: "Start Here: Learn Marine Biology for Beginners, in Order | Marine Life Wonders"
-description: "New to marine biology? A step-by-step path through ocean life for beginners: what marine life is, how the ocean is layered, then mammals, sea turtles and more, with the books to read alongside."
+description: "New to marine biology? What the science is, six ideas to learn first, a step-by-step path through ocean life, and free ways to study it at home. No science background needed."
 aboutName: "Marine biology"
 aboutWiki: "https://en.wikipedia.org/wiki/Marine_biology"
+modified: 2026-12-28
 permalink: /start-here/
 ---
 {% from "pic.njk" import headPhoto %}
@@ -14,49 +15,84 @@ permalink: /start-here/
   <header class="page-head page-head--photo">
   <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Start here</nav>
-  <p class="eyebrow eyebrow--dark">Learning path</p>
-  <h1>Start here: learn marine life in order</h1>
-  <p class="lead">New to ocean science? Follow these steps in order. Each one builds on the one before, from what marine life is to how whales and sea turtles live. No science background needed.</p>
+  <p class="eyebrow eyebrow--dark">Beginner's guide</p>
+  <h1>Start here: marine biology for beginners</h1>
+  <p class="lead">Marine biology is the study of life in the ocean, from bacteria to whales. You need no science background to begin. Learn six ideas first, then follow the steps below in order.</p>
   </div>
   {{ headPhoto("green-sea-turtle", photos["green-sea-turtle"]) }}
   </header>
   <div class="species-grid">
     <div class="species-main">
+      <h2 id="what-is-marine-biology">What is marine biology?</h2>
+      <p>Marine biology is the science of living things in the sea. Marine biologists study how ocean plants, animals and microbes grow, relate to one another and adapt to where they live. Some study a single kind of life, from microscopic bacteria to giant whales. Others study a whole ecosystem, such as a coral reef or a seagrass bed (<a href="https://oceanexplorer.noaa.gov/explainers/careers/">NOAA Ocean Exploration</a>; <a href="https://oceanservice.noaa.gov/facts/oceanographer.html">NOAA Ocean Service</a>).</p>
+      <p>Oceanography is the wider science of the ocean. It covers marine life too, along with currents, the geology of the seafloor and the chemistry of seawater (<a href="https://oceanservice.noaa.gov/facts/oceanographer.html">NOAA Ocean Service</a>). For more, see <a href="/marine-biology/">marine biology, explained</a>.</p>
+
+      <aside class="go-deeper go-deeper--book">
+        <a class="go-deeper-cover" href="/books/{{ b.slug }}/" tabindex="-1" aria-hidden="true">{% set coverSizes = "110px" %}{% include "cover.njk" %}{% set coverSizes = "" %}</a>
+        <div>
+          <p class="go-deeper-label">The book for this path</p>
+          <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers the same ground as this page in one book. It is written for teens and adults with no science background, not for a college course: a student who needs a textbook should use our <a href="/marine-biology/best-books/">reading guide</a>.</p>
+        </div>
+      </aside>
+
+      <h2 id="ideas">Six ideas to learn first</h2>
+      <ol class="steps">
+        <li><strong>The ocean is most of the room for life.</strong> It covers more than 70% of Earth's surface and holds about 97% of its water (<a href="https://oceanservice.noaa.gov/facts/oceanwater.html">NOAA</a>).</li>
+        <li><strong>Sunlight sets the rules.</strong> Below 200 meters (660 feet) there is too little light for plants and algae to grow, and below 1,000 meters (3,300 feet) there is no sunlight at all (<a href="https://oceanservice.noaa.gov/facts/light_travel.html">NOAA Ocean Service</a>; <a href="https://www.noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>). This is why the ocean is studied in <a href="/ocean-zones/">layers</a>.</li>
+        <li><strong>The smallest life feeds the rest.</strong> Plankton are living things that drift with the tides and currents. Phytoplankton, the plant-like ones, make their own food from sunlight. With algae and some bacteria they are the base of the ocean food web (<a href="https://oceanservice.noaa.gov/facts/plankton.html">NOAA, plankton</a>; <a href="https://www.noaa.gov/education/resource-collections/marine-life/aquatic-food-webs">NOAA, food webs</a>). Roughly half of the oxygen made on Earth comes from the ocean, most of it from plankton (<a href="https://oceanservice.noaa.gov/facts/ocean-oxygen.html">NOAA</a>).</li>
+        <li><strong>Sea life is grouped by how it moves.</strong> Plankton drift. Nekton, such as fish, squid and marine mammals, swim well enough to move against a current. Benthos live on or in the seabed (<a href="https://coast.noaa.gov/estuaries/estuary-resources/glossary.html">NOAA estuary glossary</a>; <a href="https://dusk.geo.oregonstate.edu/oceans/productivity.html">Oregon State University</a>).</li>
+        <li><strong>Pressure and salt shape every body.</strong> Pressure rises by one atmosphere, the pressure of the air at sea level, for every 33 feet (10 meters) of depth (<a href="https://oceanservice.noaa.gov/facts/pressure.html">NOAA</a>). Seawater is about 3.5% salt by weight (<a href="https://oceanservice.noaa.gov/facts/whysalty.html">NOAA</a>). Try our <a href="/tools/ocean-pressure-calculator/">pressure calculator</a>.</li>
+        <li><strong>Most of the ocean has not been seen.</strong> As of April 2026, 28.7% of the seafloor had been mapped in detail, and explorers had seen less than 0.001% of the deep seafloor (<a href="https://oceanexplorer.noaa.gov/facts/explored.html">NOAA Ocean Exploration</a>).</li>
+      </ol>
+
+      <h2 id="path">Learn it in order</h2>
+      <p>Each step builds on the one before.</p>
       <ol class="path">
         <li>
-          <h2>What is marine life?</h2>
+          <h3>What is marine life?</h3>
           <p>Start with the big picture: what counts as marine life, and how many species scientists have found so far.</p>
           <p><a href="/#explore">Marine life, explained</a> · <a href="/compare/marine-life-vs-marine-biology/">Marine life vs marine biology</a></p>
         </li>
         <li>
-          <h2>The science: marine biology</h2>
+          <h3>The science: marine biology</h3>
           <p>What marine biologists study, how the field differs from oceanography, and the moments that shaped it.</p>
           <p><a href="/marine-biology/">Marine biology, explained</a></p>
         </li>
         <li>
-          <h2>The ocean's layers</h2>
+          <h3>The ocean's layers</h3>
           <p>Light, temperature and pressure change with depth, and they shape what can live where. Learn the five depth zones.</p>
           <p><a href="/ocean-zones/">Ocean zones</a> · <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a> · <a href="/deep-sea/">Deep sea creatures</a> · <a href="/ocean-animal-records/">Ocean animal records</a></p>
         </li>
         <li>
-          <h2>Marine mammals</h2>
+          <h3>Marine mammals</h3>
           <p>Mammals that live in the sea: the four groups, the two types of whales, and profiles of six species.</p>
           <p><a href="/marine-mammals/">Marine mammals</a> · <a href="/marine-mammals/types-of-whales/">Types of whales</a> · <a href="/tools/whale-size-comparison/">Whale size comparison</a> · <a href="/tools/when-and-where-to-see-marine-animals/">When and where to see them</a></p>
         </li>
         <li>
-          <h2>Sea turtles</h2>
+          <h3>Sea turtles</h3>
           <p>The seven species, what they eat, and the life cycle that takes them from a beach to the open ocean and back.</p>
           <p><a href="/sea-turtles/">Types of sea turtles</a> · <a href="/sea-turtles/life-cycle/">Life cycle</a> · <a href="/sea-turtles/what-do-sea-turtles-eat/">What they eat</a></p>
         </li>
         <li>
-          <h2>Keep exploring</h2>
+          <h3>Keep exploring</h3>
           <p>Browse everything on the site, or test what you know by comparing look-alike animals.</p>
           <p><a href="/marine-life-a-z/">Marine life A–Z</a> · <a href="/compare/dolphin-vs-porpoise/">Dolphin vs porpoise</a> · <a href="/compare/seal-vs-sea-lion/">Seal vs sea lion</a></p>
         </li>
       </ol>
 
-      <h2>Read alongside: the books in order</h2>
-      <p>The {{ site.series }} books by {{ site.author }} follow the same path. Start with <a href="/books/marine-biology/"><cite>Marine Biology</cite></a>, the broadest book in the series, then follow your interest. Each book stands on its own.</p>
+      <h2 id="free">How to study marine biology at home, for free</h2>
+      <p>Each of these is free to read, watch or search.</p>
+      <ul>
+        <li><strong>Read short answers.</strong> NOAA's <a href="https://oceanservice.noaa.gov/facts/">Ocean Facts</a> answers common questions about the ocean in plain words. Its <a href="https://oceanservice.noaa.gov/education/for-students.html">tutorials</a> go further on corals, tides, currents and estuaries.</li>
+        <li><strong>Watch.</strong> <a href="https://oceantoday.noaa.gov/">NOAA Ocean Today</a> has short videos on marine life and ocean research. <a href="https://oceanexplorer.noaa.gov/livestreams/welcome.html">NOAA Ocean Exploration</a> streams live video from deep-sea dives while its ship, <i>Okeanos Explorer</i>, is on an expedition.</li>
+        <li><strong>Read a free textbook.</strong> <a href="https://openstax.org/books/biology-2e/pages/preface"><cite>Biology 2e</cite></a>, from OpenStax at Rice University, is a college biology textbook that is free online and as a PDF. Its section 44.4, "Aquatic Biomes", is a good place to begin. Paul Webb's <a href="https://rwu.pressbooks.pub/webboceanography/"><cite>Introduction to Oceanography</cite></a>, from Roger Williams University, is a free college textbook on the ocean itself.</li>
+        <li><strong>Record what you find.</strong> <a href="https://www.inaturalist.org/">iNaturalist</a> is free to use. Photograph a plant or animal on the shore, and it helps you put a name to it and adds your record to a shared atlas of life on Earth. Our <a href="/tools/what-could-i-see/">What could I see?</a> tool is built from those records.</li>
+        <li><strong>Look up a name.</strong> The <a href="https://www.marinespecies.org/">World Register of Marine Species</a> is the scientists' catalogue of marine species names, open to everyone at no charge.</li>
+        <li><strong>Test yourself here.</strong> Use our <a href="/tools/">tools and quizzes</a>. Keep a notebook, write each new term in your own words, then check it against the <a href="/glossary/">glossary</a>.</li>
+      </ul>
+
+      <h2 id="books">Read alongside: the books in order</h2>
+      <p>The {{ site.series }} books by {{ site.author }} follow the same path. Each book stands on its own.</p>
       <ol>
         <li><a href="/books/marine-biology/"><cite>Marine Biology</cite></a>: the foundation, from phytoplankton to whales</li>
         <li><a href="/books/marine-mammals/"><cite>Marine Mammals</cite></a> or <a href="/books/sea-turtles/"><cite>Sea Turtles</cite></a>: the animals people ask about most</li>
@@ -64,11 +100,24 @@ permalink: /start-here/
         <li><a href="/books/marine-conservation/"><cite>Marine Conservation</cite></a>: what threatens the ocean and what works to protect it</li>
       </ol>
       <p>Want more after that? See our <a href="/marine-biology/best-books/">marine biology reading guide</a>, from Rachel Carson to college textbooks.</p>
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
-      <p class="side-head">Begin with</p>
-      <a class="side-book" href="/books/{{ b.slug }}/" aria-label="{{ b.title }}">{% include "cover.njk" %}</a>
+      <p class="side-head">On this page</p>
+      <ul>
+        <li><a href="#what-is-marine-biology">What is marine biology?</a></li>
+        <li><a href="#ideas">Six ideas to learn first</a></li>
+        <li><a href="#path">Learn it in order</a></li>
+        <li><a href="#free">Study at home for free</a></li>
+        <li><a href="#books">The books in order</a></li>
+      </ul>
+      <p class="side-head">Marine biology</p>
+      <ul>
+        <li><a href="/marine-biology/">Marine biology, explained</a></li>
+        <li><a href="/marine-biology/how-to-become-a-marine-biologist/">Becoming a marine biologist</a></li>
+        <li><a href="/marine-biology/best-books/">Marine biology books</a></li>
+        <li><a href="/glossary/">Glossary</a></li>
+      </ul>
     </aside>
   </div>
 </article>

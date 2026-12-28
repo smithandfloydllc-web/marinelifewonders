@@ -275,6 +275,19 @@ h2 + .photo-cards { margin-top: 1.4rem; }
 .facts tbody th { width: 34%; color: var(--deep); font-weight: 600; }
 .facts thead th { font-size: .95rem; font-weight: 600; color: var(--muted); }
 .source-note { font-size: .88rem; color: var(--muted); }
+/* A quoted official definition, such as "marine debris" on the ocean pollution page. */
+.defn { margin: 1rem 0 .6rem; padding: .1rem 0 .1rem 1.1rem; border-left: 3px solid var(--sea); color: var(--abyss); }
+.defn p { margin: 0; }
+/* A three-column facts table whose rows stack on a phone: what was counted, then the figure, then its year and source. */
+@media (max-width: 559px) {
+  .facts--stack, .facts--stack tbody, .facts--stack tr, .facts.facts--stack tbody th, .facts--stack td { display: block; width: auto; }
+  .facts--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .facts--stack tr { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .facts--stack tr:last-child { border-bottom: 0; }
+  .facts--stack tbody th, .facts--stack td { padding: 0; border: 0; }
+  .facts--stack td { margin-top: .3rem; }
+  .facts--stack td:last-child { font-size: .92rem; color: var(--muted); }
+}
 .paid-note { font-size: .88rem; color: var(--muted); margin: .5rem 0 0; }
 .go-deeper .paid-note { margin-top: .6rem; }
 .go-deeper { background: var(--foam); border-radius: var(--radius); padding: 1.2rem 1.4rem; margin: 2rem 0; }
@@ -377,7 +390,7 @@ h2 + .photo-cards { margin-top: 1.4rem; }
 .path > li { counter-increment: step; position: relative; padding: 0 0 1.4rem 3.6rem; border-left: 2px solid var(--glass); margin-left: 1.2rem; }
 .path > li:last-child { border-left-color: transparent; }
 .path > li::before { content: counter(step); position: absolute; left: -1.25rem; top: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--sea); color: #fff; font: 600 1.1rem var(--serif); display: grid; place-items: center; }
-.path h2 { margin: .2rem 0 .3rem; font-size: 1.35rem; }
+.path h2, .path h3 { margin: .2rem 0 .3rem; font-size: 1.35rem; }
 .path p { margin: .2rem 0; }
 .disclosure { font-size: .92rem; background: var(--foam); border-radius: 8px; padding: .7rem 1rem; max-width: 760px; }
 
