@@ -1,0 +1,8 @@
+{# Animal cards for the deep-sea guides: our own drawing (src/_data/deepShapes.js), the real size, a fact and its sources. #}
+{% macro animalCard(a, art, n) %}<li class="da"{% if a.id %} id="{{ a.id }}"{% endif %}>
+  <div class="da-art">{% if n %}<b>{{ n }}</b>{% endif %}{{ art(a.shape) | safe }}</div>
+  <div class="da-text"><h3>{{ a.name }} <em>{{ a.sci }}</em></h3>
+    <p class="da-size"><b>Size</b> {{ a.size }}</p>{% if a.where %}
+    <p class="da-size"><b>Found</b> {{ a.where }}</p>{% endif %}
+    <p>{{ a.text | safe }} <span class="creature-src">{% for s in a.src %}<a href="{{ s[1] }}">{{ s[0] | safe }}</a>{{ "; " if not loop.last }}{% endfor %}</span></p></div>
+</li>{% endmacro %}

@@ -1,0 +1,183 @@
+[
+ {
+  "id": "sea-cucumber",
+  "name": "See-through sea cucumber",
+  "sci": "close to Zygothuria",
+  "shape": "seaCucumber",
+  "cm": 8,
+  "d": 6140,
+  "size": "3 in (8 cm)",
+  "where": "20,100 ft (6,140 m)",
+  "text": "The crewed submersible <em>Jiaolong</em> collected this one on the southern slope in 2016. It lives on scraps in the mud, and you can see straight through its skin.",
+  "src": [
+   [
+    "He and others, 2018",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5734040/"
+   ]
+  ]
+ },
+ {
+  "id": "plastic-amphipod",
+  "name": "Plastic amphipod",
+  "sci": "Eurythenes plasticus",
+  "shape": "plasticAmphipod",
+  "cm": 4.8,
+  "d": 6949,
+  "size": "up to 1.9 in (4.8 cm)",
+  "where": "19,700 to 22,800 ft (6,010 to 6,949 m)",
+  "text": "An amphipod is a relative of the shrimp, flattened from side to side. This one was new to science when it came up in 2014. A fiber much like the plastic in drink bottles was in the gut of one of the four checked, so its finders named it <i>plasticus</i>.",
+  "src": [
+   [
+    "Weston and others, <cite>Zootaxa</cite>, 2020 (PDF)",
+    "https://www.wwf.fr/sites/default/files/doc-2020-03/202002_Article_New_Species_of_Eurythenes_Plasticus%5BEN%5D.pdf"
+   ]
+  ]
+ },
+ {
+  "id": "rattail",
+  "name": "Abyssal rattail",
+  "sci": "Coryphaenoides yaquinae",
+  "shape": "rattail",
+  "cm": 77,
+  "d": 7011,
+  "size": "8 to 39 in (21 to 100 cm), usually about 30 in (77 cm)",
+  "where": "14,600 to 23,000 ft (4,441 to 7,011 m)",
+  "text": "The biggest fish on this list, with a large head and a body that tapers to a point. It finds dead animals by smell, swimming up the current until it reaches them. Its size was measured on film just east of the trench.",
+  "src": [
+   [
+    "Schmidt Ocean Institute cruise report, 2014 (PDF)",
+    "https://datadocs.bco-dmo.org/d3/data_docs/Mariana_Perspectives/FK141109_Cruise_Report_JDC_2015-01-12.pdf"
+   ],
+   [
+    "Jamieson and others, 2009",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2679086/"
+   ]
+  ]
+ },
+ {
+  "id": "supergiant-amphipod",
+  "name": "Supergiant amphipod",
+  "sci": "Alicella gigantea",
+  "shape": "giantAmphipod",
+  "cm": 34,
+  "d": 7483,
+  "size": "up to 13 in (34 cm) worldwide",
+  "where": "19,700 to 24,600 ft (6,008 to 7,483 m)",
+  "text": "Most amphipods are tiny. This one can be longer than your foot. It comes to dead fish left out as bait, and it may live across more than half of the world's oceans.",
+  "src": [
+   [
+    "Schmidt Ocean Institute cruise report, 2014 (PDF)",
+    "https://datadocs.bco-dmo.org/d3/data_docs/Mariana_Perspectives/FK141109_Cruise_Report_JDC_2015-01-12.pdf"
+   ],
+   [
+    "Maroni and others, 2025",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12092127/"
+   ]
+  ]
+ },
+ {
+  "id": "mariana-snailfish",
+  "name": "Mariana snailfish",
+  "sci": "Pseudoliparis swirei",
+  "shape": "snailfish",
+  "cm": 23.5,
+  "d": 8178,
+  "size": "3.5 to 9 in (9 to 24 cm)",
+  "where": "Caught at 22,600 to 26,100 ft (6,898 to 7,966 m), filmed at 26,800 ft (8,178 m)",
+  "text": "The top hunter of the deep trench is small, pink and soft, with no scales and skin so clear that its liver shows. It sucks up amphipods. Its eggs, up to a third of an inch (9.4 mm) wide, are among the largest of any bony fish. It is known only from this trench.",
+  "src": [
+   [
+    "Gerringer and others, <cite>Zootaxa</cite>, 2017 (PDF)",
+    "https://mapress.com/zt/article/download/zootaxa.4358.1.7/13080"
+   ],
+   [
+    "JAMSTEC (PDF)",
+    "https://www.jamstec.go.jp/e/about/press_release/archive/2017/20170824.pdf"
+   ]
+  ]
+ },
+ {
+  "id": "princaxelia",
+  "name": "Hunting amphipod",
+  "sci": "Princaxelia",
+  "shape": "hunterAmphipod",
+  "cm": 2.4,
+  "d": 9057,
+  "size": "1 in (2.4 cm), the only one measured",
+  "where": "18,600 to 29,700 ft (5,683 to 9,057 m)",
+  "text": "The other amphipods here wait for something to die. This one has no eyes, swims strongly and is thought to hunt other amphipods. The species <i>Princaxelia marianaensis</i> is known from a single female.",
+  "src": [
+   [
+    "Tomikawa and others, <cite>ZooKeys</cite>, 2021",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7878467/"
+   ],
+   [
+    "Schmidt Ocean Institute cruise report, 2014 (PDF)",
+    "https://datadocs.bco-dmo.org/d3/data_docs/Mariana_Perspectives/FK141109_Cruise_Report_JDC_2015-01-12.pdf"
+   ]
+  ]
+ },
+ {
+  "id": "xenophyophores",
+  "name": "Xenophyophores",
+  "sci": "giant single cells",
+  "shape": "xenophyophore",
+  "cm": 10,
+  "d": 10641,
+  "size": "often more than 4 in (10 cm)",
+  "where": "Down to 34,900 ft (10,641 m)",
+  "text": "Each lump is one cell, among the largest known. It builds a fragile shell and catches food that drifts by. Cameras dropped into the trench in 2011 filmed them deeper than anyone had seen them before.",
+  "src": [
+   [
+    "Scripps Institution of Oceanography",
+    "https://scripps.ucsd.edu/news/scientists-id-giant-amoebas-extreme-deep"
+   ]
+  ]
+ },
+ {
+  "id": "foraminifera",
+  "name": "Soft-shelled foraminifera",
+  "sci": "Resigella and relatives",
+  "shape": "foraminifera",
+  "cm": 0.05,
+  "d": 10896,
+  "size": "under 0.02 in (0.5 mm)",
+  "where": "35,700 ft (10,896 m), the Challenger Deep",
+  "text": "Also single cells, and too small to see well without a microscope. Their relatives higher up build shells of chalk. These make soft, clear ones instead. They were living in mud that a robot brought up from the bottom.",
+  "src": [
+   [
+    "Gooday and others, 2008",
+    "https://nora.nerc.ac.uk/id/eprint/159185/"
+   ],
+   [
+    "Todo and others, <cite>Science</cite>, 2005",
+    "https://nora.nerc.ac.uk/id/eprint/115227/"
+   ]
+  ]
+ },
+ {
+  "id": "amphipods",
+  "name": "Hirondellea",
+  "sci": "Hirondellea gigas",
+  "shape": "amphipod",
+  "cm": 4,
+  "d": 10929,
+  "size": "1 to 2 in (2 to 5 cm)",
+  "where": "Down to 35,900 ft (10,929 m), the Challenger Deep",
+  "text": "Among the deepest animals ever caught. One trap at the bottom held 185 of them after three hours. They eat whatever sinks, and can even digest wood. Their shells carry a gel containing aluminum, made from metal in the mud, which may help against the pressure.",
+  "src": [
+   [
+    "Kobayashi and others, 2012",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3419748/"
+   ],
+   [
+    "and 2019",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6449124/"
+   ],
+   [
+    "Lan and others, 2016",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7799506/"
+   ]
+  ]
+ }
+]

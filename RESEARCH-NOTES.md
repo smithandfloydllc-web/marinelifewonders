@@ -49,6 +49,41 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 
 **Refused.** mass.gov, cdc.gov, aphis.usda.gov, maine.gov, wlf.louisiana.gov, virginiaaquarium.com, georgiawildlife.com, coastalgadnr.org, pandemicinsights.ucdavis.edu, 911.gov, fcc.gov, sealrescueireland.org, explorisni.com, hmcoastguard.uk, gov.ie, citizensinformation.ie, euroturtle.org, ispca.ie, nt.gov.au, dcceew.gov.au, agriculture.gov.au, amsa.gov.au, triplezero.gov.au, one nsw.gov.au page, mornpen.vic.gov.au, greatoceanroadauthority.vic.gov.au, canada.ca, tc.canada.ca, crtc.gc.ca and mpi.govt.nz. Other sources were used.
 
+## Deep-sea tools and guides (checked 29 December 2026)
+
+**Challenger Deep**
+
+- **Which figure.** NOAA and Greenaway and others (2021) give 10,935 m, plus or minus 6 m at 95%. The newest survey (Fujii and others, September 2026) prefers 10,927 m but says it is not a definitive new depth. The older 10,994 m, plus or minus 40 m, was NCEI's preliminary value.
+- **Greenaway** says sound speed alone does not explain the gap of about 50 m between the two groups of figures.
+- **1960 dive times.** The page uses EBSCO's: 8:23 a.m. to 1:06 p.m., which is 4 hours 43 minutes. "4 hours 48 minutes" is widely printed and does not fit those times. EBSCO gives 200 feet a minute for the first 26,000 feet; the slower pace after that is worked out from the landing time.
+- **Piccard's own dictated log,** at UC San Diego, has a time for each depth. The site shows a bot check to some requests, so nothing on the page rests on it.
+- **Dives.** One source each: Jim Kitchen and Dylan Taylor (their own accounts), and most of the Chinese crew names (Chinese Academy of Sciences). The days of the Lahey and Connor dive (April 2021) and the Taylor dive (July 2022) were not confirmed. Kathryn Sullivan's dive is June 7 in the scientific paper and June 6 in the press release.
+- **Victor Vescovo.** Guinness counts 15 dives. The table names 14 and the page says so.
+- **Aaron Newman, July 2022: not on the page.** Wikipedia lists the dive with no source. His own company says he went on July 3, 2022 (cloudstoragesecurity.com, October 13, 2025), but names neither the submersible nor the pilot. Blue Origin's biography refused us.
+- **Fendouzhe** made other dives in 2020 and 2021 whose crews and places we could not find. China's count of 32 people below 10,000 m includes another trench.
+- **2023 to 2026.** No report of a crewed dive to the bottom was found. That does not prove there was none.
+- **"At least 28 people"** is the number of different people named in the page's table. No official total exists. The often-repeated 27 counts three Chinese divers only.
+
+**Mariana Trench animals**
+
+- **Left out, because no size was found for a Mariana animal or its kind:** the ethereal snailfish, the sea cucumbers of the Challenger Deep, a red-centered jelly, a predatory sea squirt and cusk-eels. The red prawn *Benthesicymus crenatus* has only its shell measured, not its length.
+- **Sizes from elsewhere.** The supergiant amphipod's 34 cm is the largest in the world, not a Mariana animal. The rattails were measured on film just east of the trench. The xenophyophores' 10 cm is for the group.
+- **Depths marked "filmed" in 2014** come from a cruise report, not a reviewed paper.
+- **Colors** of the amphipods and the rattail are not given in the papers read, so those drawings are plain.
+- **Read as abstracts only:** the three *Cell* papers of 2025 and the *Science* paper of 2026.
+- **NOAA's "deepest fish found" at 8,372 m** is *Abyssobrotula galatheae*, from a trawl. The site says "deepest ever filmed" for the snailfish at 8,336 m.
+
+**Ocean zones**
+
+- **The color test** uses Austin and Petzold (1984), Table 6: Jerlov type I and coastal type 1. Type I is the clearest possible seawater. The figures describe the upper water, so using them down to 100 m is a simplification.
+- **"Red goes at 5 m, orange at 10 m"** and similar lists are common online. No source was found for them.
+- **Share of the ocean by volume** for all five zones: no source found. The table gives share of the seafloor (Webb and others, 2010). NOAA says three-quarters of the deep-ocean floor is abyssal, which counts a different whole.
+- **Around Britain and Ireland.** Not found: the deepest point in the UK's home waters, average depths for the North Sea and English Channel, and how deep daylight reaches in either. That there is no hadal trench nearby is our reading of the depths we found.
+
+**Pressure and depth tools.** The balloon follows Boyle's law to about 1,000 m, then NIST's measured densities of nitrogen, because very squeezed gas resists.
+
+**Refused or behind a bot check, not used:** usni.org, research.noaa.gov, deeperblue.com, livescience.com, esri.com, 10tv.com, medium.com, apps.dtic.mil, bbc.com, eurekalert.org, sciencenet.cn, Optica, Smithsonian Ocean, AMNH, gov.scot, Museums Victoria, MDPI, EOL, PeerJ, ScienceDirect, Oxford Academic, University of Chicago Press, GBIF, phys.org. The US Navy history pages timed out.
+
 ## Hawksbill sea turtle
 
 - **Largest hawksbill.** No verified record was found. The page gives the longest shell and heaviest turtle in the measured groups we read (Solomon Islands: 95.5 cm, 77.3 kg).

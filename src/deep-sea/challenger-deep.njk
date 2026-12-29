@@ -3,57 +3,78 @@ layout: base.njk
 kind: article
 title: "Challenger Deep: The Deepest Part of the Ocean"
 metaTitle: "Challenger Deep: How Deep Is the Deepest Part of the Ocean? | Marine Life Wonders"
-description: "The Challenger Deep, at the southern end of the Mariana Trench, is the deepest known point in the ocean: about 10,935 meters (35,876 feet). How deep it is, who has been there, and what lives at the bottom."
+description: "The Challenger Deep is about 35,876 feet (10,935 meters) deep, give or take 20 feet. How we know, what the trench really looks like, and everyone known to have been to the bottom."
+modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Challenger Deep"
 aboutWiki: "https://en.wikipedia.org/wiki/Challenger_Deep"
-faq:
-  - ["What is the deepest part of the ocean?", "The Challenger Deep, at the southern end of the Mariana Trench in the western Pacific Ocean. NOAA gives its depth as about 10,935 meters (35,876 feet)."]
-  - ["Is the Challenger Deep deeper than Mount Everest is tall?", "Yes. Everest is 8,848.86 meters (29,032 feet) tall, so if it were placed on the floor of the Challenger Deep there would still be more than a mile of water above its peak."]
-  - ["Who has been to the bottom of the Challenger Deep?", "Jacques Piccard and Don Walsh first reached it in the bathyscaphe Trieste in 1960. James Cameron made the first solo dive in 2012, Victor Vescovo dove twice in 2019, and in 2020 former astronaut Kathryn Sullivan became the first woman to reach the bottom."]
-  - ["Does anything live at the bottom of the Challenger Deep?", "Yes. Single-celled foraminifera are abundant in its sediment, and scavenging amphipods have been collected from more than 10,000 meters down in the trench."]
+shareImage: trieste-1960
 permalink: /deep-sea/challenger-deep/
 ---
-{% from "pic.njk" import pic, thumb, headPhoto %}
-{% set b = books | bookBySlug("deep-sea-exploration") %}
+{% set pageReviewed = reviewed | isoDay %}
+{% from "pic.njk" import figPhoto %}
+{% set b = books | bookBySlug("deep-sea-exploration") %}{% set cd = challengerDeep %}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Challenger Deep</nav>
-  <p class="eyebrow eyebrow--dark">The deepest place on Earth</p>
+  <p class="eyebrow eyebrow--dark">The deepest place in the ocean</p>
   <h1>Challenger Deep: the deepest part of the ocean</h1>
-  <p class="lead">The Challenger Deep is the deepest known point in the ocean. It lies at the southern end of the Mariana Trench in the western Pacific, east of the Philippines, and NOAA gives its depth as about 10,935 meters (35,876 feet), nearly 7 miles down (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>).</p>
-  </div>
-  {{ headPhoto("trieste-1960", photos["trieste-1960"]) }}
+  <p class="lead">The Challenger Deep is about 35,876 feet (10,935 meters) deep, nearly 7 miles, with a margin of error of about 20 feet (6 meters) either way. We know from sound and from pressure sensors carried to the bottom, and at least 28 people have been there, the first two in 1960.</p>
   </header>
+
+  <section class="descent" id="descent" aria-labelledby="descent-h">
+    <div class="descent-now">
+      <h2 id="descent-h">Sink at the speed of the first dive</h2>
+      <div id="descent-live" hidden>
+        <p class="descent-fig"><b id="descent-ft">0</b> feet down</p>
+        <p class="descent-sub"><span id="descent-m">0</span> meters · <span id="descent-zone">Sunlight zone</span></p>
+        <div class="descent-bar" aria-hidden="true"><i id="descent-fill"></i></div>
+        <p class="descent-say" id="descent-say"></p>
+        <button type="button" class="button button--light" id="descent-btn">Pause</button>
+      </div>
+      <p class="descent-static" id="descent-static">In 1960 the <em>Trieste</em> took 4 hours and 43 minutes to reach the bottom. If you stepped aboard now and read this page in eight minutes, you would be 1,600 feet (490 meters) down when you finished.</p>
+    </div>
+    <ol class="descent-log" id="descent-log">
+      {% for m in cd.descent.marks %}<li data-min="{{ m.min }}"><b>{{ m.t }}</b><span><strong>{{ m.ft | num }} ft</strong> ({{ m.m | num }} m). {{ m.text }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+
   <div class="species-grid">
     <div class="species-main">
-      <table class="facts">
-        <tbody>
-          <tr><th scope="row">Depth</th><td>About 10,935 m (35,876 ft)</td></tr>
-          <tr><th scope="row">Location</th><td>Southern end of the Mariana Trench, western Pacific Ocean</td></tr>
-          <tr><th scope="row">Water pressure</th><td>More than 8 tons per square inch, about 1,000 times the pressure at sea level</td></tr>
-          <tr><th scope="row">Zone</th><td><a href="/ocean-zones/">Hadal zone</a></td></tr>
-          <tr><th scope="row">First reached</th><td>January 23, 1960, by Jacques Piccard and Don Walsh in <em>Trieste</em></td></tr>
-        </tbody>
-      </table>
-      <p class="source-note">Sources: <a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a> (depth); <a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a> (pressure); <a href="https://tos.org/oceanography/article/implosion-in-the-challenger-deep-echo-sounding-with-the-shock-wave">Loranger, Barclay and Buckingham, <cite>Oceanography</cite>, 2021</a> (first dive).</p>
+      <p class="source-note">Hours and minutes since the dive began. The <em>Trieste</em> sank at 200 feet a minute for the first 26,000 feet, then more slowly (<a href="{{ cd.src.ebsco[1] }}">{{ cd.src.ebsco[0] }}</a>; the bang: <a href="https://spectrum.ieee.org/geek-life/profiles/don-walsh-describes-the-trip-to-the-bottom-of-the-mariana-trench">IEEE Spectrum, from an interview with Don Walsh</a>). Times between the start and the landing are worked out from that pace.</p>
 
-      <h2>How deep is the Challenger Deep, exactly?</h2>
-      <p>It is hard to measure a point nearly 11 kilometers down, so estimates differ by tens of meters depending on the method. NOAA uses 10,935 meters, from a 2021 study that calculated depth from the water pressure recorded by a crewed submersible on the seafloor in June 2020 (<a href="https://repository.library.noaa.gov/view/noaa/33477">Greenaway and others, <cite>Deep-Sea Research I</cite>, 2021</a>). Other measurements:</p>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Measurement</th><th scope="col">Depth</th><th scope="col">Source</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Pressure readings from the submersible <em>Limiting Factor</em>, 2020</th><td>10,935 m ± 6 m</td><td><a href="https://repository.library.noaa.gov/view/noaa/33477">Greenaway and others, 2021</a></td></tr>
-          <tr><th scope="row">Echo of an imploding instrument, recorded by a free-falling acoustic platform</th><td>10,983 m ± 6 m</td><td><a href="https://tos.org/oceanography/article/implosion-in-the-challenger-deep-echo-sounding-with-the-shock-wave">Loranger and others, 2021</a></td></tr>
-          <tr><th scope="row">University of New Hampshire multibeam sonar survey, 2010</th><td>10,994 m ± 40 m</td><td><a href="https://www.ncei.noaa.gov/node/239">NOAA NCEI</a></td></tr>
-          <tr><th scope="row">Victor Vescovo's dive in <em>Limiting Factor</em>, April 2019</th><td>10,925 m ± 4 m</td><td><a href="https://tos.org/oceanography/article/implosion-in-the-challenger-deep-echo-sounding-with-the-shock-wave">Loranger and others, 2021</a></td></tr>
-          <tr><th scope="row">James Cameron's dive in <em>Deepsea Challenger</em>, 2012</th><td>10,908 m</td><td><a href="https://tos.org/oceanography/article/implosion-in-the-challenger-deep-echo-sounding-with-the-shock-wave">Loranger and others, 2021</a></td></tr>
-          <tr><th scope="row"><em>Trieste</em>, 1960 (revised from its onboard reading)</th><td>10,916 m</td><td><a href="https://tos.org/oceanography/article/implosion-in-the-challenger-deep-echo-sounding-with-the-shock-wave">Loranger and others, 2021</a></td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p>Whichever figure you use, it is deeper than Mount Everest is tall. Nepal and China jointly set Everest's official height at 8,848.86 meters in December 2020 (<a href="https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres">Al Jazeera</a>), so if Everest were placed on the floor of the Challenger Deep there would still be more than a mile of water above its peak (<a href="https://www.ncei.noaa.gov/node/239">NOAA NCEI</a>). See it to scale in the <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>.</p>
+      <h2>How deep is it, exactly?</h2>
+      <p><strong>About 10,935 meters (35,876 feet), give or take 6 meters (20 feet).</strong> That figure comes from six dives in June 2020. Scientists compared the submersible's distance from the seafloor with the pressure read by sensors resting on the bottom, and turned the pressure into depth. They are 95% sure of the range (<a href="https://repository.library.noaa.gov/view/noaa/33477">Greenaway and others, <cite>Deep-Sea Research I</cite>, 2021</a>). NOAA uses it, and so does this site.</p>
+      <figure class="errs">
+        <figcaption><b>Five measurements of the same place</b><span>Dot: the figure. Bar: the margin of error.</span></figcaption>
+        <ul>
+          {% for r in cd.measured.rows %}{% set w = cd.measured.to - cd.measured.from %}<li{% if r.ours %} class="ours"{% endif %}><p><b>{{ r.who }}</b> {{ r.text }} <small>{{ r.ft }}</small></p>
+            <div class="errs-line" aria-hidden="true"><i style="left:{{ ((r.lo - cd.measured.from) / w * 100) | round(1) }}%;width:{{ ((r.hi - r.lo) / w * 100) | round(1) }}%"></i><em style="left:{{ ((r.d - cd.measured.from) / w * 100) | round(1) }}%"></em></div></li>
+          {% endfor %}
+        </ul>
+        <p class="errs-axis" aria-hidden="true"><span>10,890 m</span><span>11,020 m</span></p>
+      </figure>
+      <p class="source-note">Sources, top to bottom: <a href="https://repository.library.noaa.gov/view/noaa/33477">Greenaway, 2021</a>; <a href="https://www.nature.com/articles/s41597-026-08267-z">Fujii and others, <cite>Scientific Data</cite>, 2026</a> (the bar is the range from different sound speeds, not a margin of error); <a href="https://nora.nerc.ac.uk/id/eprint/530930/">Bongiovanni and others, 2021</a>; <a href="https://tos.org/oceanography/article/implosion-in-the-challenger-deep-echo-sounding-with-the-shock-wave">Loranger and others, <cite>Oceanography</cite>, 2021</a> (a tighter kind of margin than the others, so the true one is wider); <a href="https://scholars.unh.edu/ccom/1142">Gardner and others, 2014</a>.</p>
+      <p>All five are within 60 meters of each other. That is about half of one percent of the depth, but it is still the height of an 18-story building.</p>
+
+      <h2>How do we know?</h2>
+      <p>Nobody can lower a tape measure seven miles. Each generation found a better way, and each way has its own error.</p>
+      <ol class="path path--years">
+        <li><h3>1875: a rope and a weight</h3><p>The crew of the British ship HMS <em>Challenger</em> let out a weighted rope and measured 4,475 fathoms, or 26,850 feet (8,184 meters). That was the first measurement of the trench (<a href="https://www.ncei.noaa.gov/node/239">NOAA NCEI</a>).</p></li>
+        <li><h3>1951: sound</h3><p>A second British ship, HMS <em>Challenger II</em>, timed echoes from the seafloor, first from small explosions and then from an echo sounder, and checked them with a weight on a steel wire. The answer was 5,940 fathoms: 35,640 feet, or 10,863 meters (<a href="https://journals.lib.unb.ca/index.php/ihr/article/download/26805/1882519564">Gaskell and Ritchie, <cite>International Hydrographic Review</cite></a>). The Challenger Deep is named after this ship (<a href="https://www.ncei.noaa.gov/node/239">NOAA NCEI</a>).</p></li>
+        <li><h3>2010 onward: a fan of sonar</h3><p>Modern ships send out hundreds of beams of sound and map a wide strip at once. The catch is that sound travels faster or slower as the water's warmth, salt and pressure change, so a small mistake about the water becomes a mistake about the depth. The newest survey, published in September 2026, got answers from 10,914 to 10,932 meters from the same echoes, depending on that one choice (<a href="https://www.nature.com/articles/s41597-026-08267-z">Fujii and others, 2026</a>).</p></li>
+        <li><h3>2020: the weight of the water</h3><p>A pressure sensor on the bottom feels all the water above it. If you know how heavy that water is, you know how much of it there is.</p></li>
+      </ol>
+
+      <h2>What does the trench really look like?</h2>
+      <p>Most drawings show a narrow crack. They stretch it, because the real shape is hard to fit on a page. Here it is with nothing stretched: a broad valley. Its northern side climbs about 1 foot for every 7 feet across, like a steep road.</p>
+      <figure class="trench">
+        <div class="trench-wide">{{ seaTool.trench({ from: -44, to: 44, w: 760, everest: true, id: "ta" }) | safe }}</div>
+        <div class="trench-narrow">{{ seaTool.trench({ from: -22, to: 22, w: 340, everest: true, id: "tb" }) | safe }}</div>
+        <figcaption>Top: a slice through Mount Everest, 29,032 feet (8,849 meters) above the sea. Bottom: a slice through the Challenger Deep (the dot). Both are real shapes at one scale, the same across as down. The dashed line is 19,700 feet (6,000 meters), where the trench begins. Drawn by Marine Life Wonders from <a href="{{ trenchShape.src[1] }}">{{ trenchShape.src[0] }}</a>.</figcaption>
+      </figure>
+      <p>Stand Everest on the floor of the Challenger Deep and there would be more than a mile of water over its peak. You can hang a building or a hill of your own beside it in the <a href="/tools/ocean-depth-explorer/#hang">Ocean Depth Explorer</a>.</p>
 
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
@@ -61,37 +82,60 @@ permalink: /deep-sea/challenger-deep/
         {% include "start-with-mb.njk" %}
       </aside>
 
-      <h2>How it got its name</h2>
-      <p>The name honors two British ships called <em>Challenger</em>. In March 1875, the crew of HMS <em>Challenger</em> lowered weighted lines into the Mariana Trench and recorded the deepest sounding of their voyage. About 76 years later, HMS <em>Challenger II</em> returned and its echo sounder recorded 10,863 meters (<a href="https://tos.org/oceanography/article/implosion-in-the-challenger-deep-echo-sounding-with-the-shock-wave">Loranger and others, 2021</a>; <a href="https://www.ncei.noaa.gov/node/239">NOAA NCEI</a>).</p>
+      <h2>What was the first dive like?</h2>
+      <p>On January 23, 1960, Swiss engineer Jacques Piccard and US Navy Lieutenant Don Walsh sat in a steel ball hung under a float full of gasoline. For nearly five hours they fell through the dark, past streams of tiny glowing animals. At about 9,400 meters (30,800 feet) a bang shook the cabin. Every instrument looked normal, so they carried on (<a href="https://spectrum.ieee.org/geek-life/profiles/don-walsh-describes-the-trip-to-the-bottom-of-the-mariana-trench">IEEE Spectrum</a>).</p>
+      <p>They landed at 1:06 p.m. and stirred up so much silt that they could take no pictures. Then they found the cause of the bang: a window in the flooded entrance tunnel had cracked. They stayed 20 minutes and rose for about three and a half hours.</p>
+      {{ figPhoto("trieste-1960", photos["trieste-1960"]) }}
 
-      <h2>Who has been to the bottom</h2>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Date</th><th scope="col">Who</th><th scope="col">Vessel</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">January 23, 1960</th><td>Jacques Piccard and US Navy Lieutenant Don Walsh, the first people to reach the bottom</td><td>Bathyscaphe <em>Trieste</em></td></tr>
-          <tr><th scope="row">March 26, 2012</th><td>Filmmaker James Cameron, the first solo dive</td><td><em>Deepsea Challenger</em></td></tr>
-          <tr><th scope="row">April 28 and May 1, 2019</th><td>Explorer Victor Vescovo, the first person to reach the bottom twice</td><td><em>Limiting Factor</em></td></tr>
-          <tr><th scope="row">June 7, 2020</th><td>Kathryn Sullivan, former astronaut and NOAA Administrator, the first woman to reach the bottom, with Vescovo as pilot</td><td><em>Limiting Factor</em></td></tr>
-        </tbody>
+      <h2>Who has been to the bottom?</h2>
+      <p>After 1960 nobody went back for 52 years. Then one submersible, the <em>Limiting Factor</em>, made most of the dives on this list. Each dive here has its source beside it. A few may be missing, because not every crew has published a record.</p>
+      <table class="facts facts--stack dives">
+        <thead><tr><th scope="col">Date</th><th scope="col">Who</th><th scope="col">Vessel and source</th></tr></thead>
+        {% for y in cd.dives %}<tbody>
+          <tr class="dives-year"><th colspan="3" scope="rowgroup">{{ y.year }}</th></tr>
+          {% for r in y.rows %}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td><td><em>{{ r[2] }}</em>. <a href="{{ cd.src[r[3]][1] }}">{{ cd.src[r[3]][0] }}</a>{% if r[4] %}; <a href="{{ cd.src[r[4]][1] }}">{{ cd.src[r[4]][0] }}</a>{% endif %}</td></tr>
+          {% endfor %}</tbody>
+        {% endfor %}
       </table>
-      </div>
-      <p class="source-note">Selected dives. Sources: <a href="https://tos.org/oceanography/article/implosion-in-the-challenger-deep-echo-sounding-with-the-shock-wave">Loranger and others, <cite>Oceanography</cite>, 2021</a>; <a href="https://www.guinnessworldrecords.com/world-records/629170-first-woman-to-reach-the-challenger-deep">Guinness World Records</a> (Sullivan).</p>
+      <p>Victor Vescovo has been most often. Guinness counts 15 dives between April 2019 and July 2022, and this list names 14 of them (<a href="https://www.guinnessworldrecords.com/world-records/629183-most-times-to-visit-the-challenger-deep-by-an-individual">Guinness World Records</a>). China's <em>Fendouzhe</em> made more dives than the two shown. By the end of 2022 it had passed 10,000 meters 25 times and carried 32 people that deep, but some of those dives were in other places (<a href="https://english.www.gov.cn/news/topnews/202301/18/content_WS63c737a5c6d0a757729e5bb7.html">Government of China</a>).</p>
 
-      <h2>What it is like at the bottom</h2>
-      <p>There is no sunlight, and the water stays just above freezing (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). Pressure rises by about one atmosphere for every 10 meters of seawater, so at the bottom of the Mariana Trench it is about a thousand times the pressure at sea level (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>).</p>
-
-      <h2>Life at the bottom</h2>
-      <p>Even here there is life. In sediment brought up from the Challenger Deep by the Japanese robot <em>Kaikō</em>, scientists found abundant foraminifera, single-celled organisms with simple, mostly organic shells (<a href="https://doi.org/10.1126/science.1105407">Todo and others, <cite>Science</cite>, 2005</a>). Scavenging amphipods, small shrimp-like crustaceans, have been collected from more than 10,000 meters down in the trench (<a href="https://www.nature.com/articles/s41559-016-0051">Jamieson and others, <cite>Nature Ecology &amp; Evolution</cite>, 2017</a>). Meet more of the trench's residents on our <a href="/deep-sea/mariana-trench-animals/">Mariana Trench animals</a> page.</p>
-      <p>Litter has reached these depths too. In 1998 <em>Kaikō</em> saw a plastic bag at 10,898 meters (35,755 feet) in the Mariana Trench. Japan's marine science agency recorded 3,425 pieces of debris on 5,010 deep-sea dives, and the bag was the deepest of them (<a href="https://repository.library.noaa.gov/view/noaa/66791/noaa_66791_DS1.pdf">Fuller and others, <cite>Marine Pollution Bulletin</cite>, 2024 (PDF)</a>, citing Chiba and others, <cite>Marine Policy</cite>, 2018).</p>
-
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
+      <h2>What is down there?</h2>
+      <p>Soft mud, water just above freezing, and no sunlight at all. The pressure is more than a thousand times that at the surface, which you can feel for yourself with the balloon in our <a href="/tools/ocean-pressure-calculator/?depth=35876&amp;unit=ft">pressure calculator</a>. There is also life. See who lives there, drawn at the depth where each was found, in <a href="/deep-sea/mariana-trench-animals/">Mariana Trench animals</a>.</p>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "deep-side.njk" %}
   </div>
 </article>
+<div class="descent-chip" id="descent-chip" hidden><a href="#descent"><b id="chip-ft">0</b> feet down</a><button type="button" id="chip-x">Hide</button></div>
+<script>
+(function () {
+  // The real-time descent. It counts from when the page opened, in this page only: nothing is sent or stored.
+  var P = {{ challengerDeep.descent.points | dump | safe }}, $ = function (id) { return document.getElementById(id); };
+  var start = Date.now(), paused = 0, stopAt = null, hidden = false, away = false, END = P[P.length - 1][0];
+  function minutes() { return ((stopAt || Date.now()) - start - paused) / 60000; }
+  function feet(t) { for (var i = 1; i < P.length; i++) if (t <= P[i][0]) return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * (t - P[i - 1][0]) / (P[i][0] - P[i - 1][0]); return P[P.length - 1][1]; }
+  function num(n) { return Math.floor(n).toLocaleString("en-US"); }
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#descent-log li"));
+  $("descent-live").hidden = false; $("descent-static").hidden = true;
+  function show() {
+    var t = minutes(), f = feet(t), m = f * 0.3048;
+    $("descent-ft").textContent = $("chip-ft").textContent = num(f);
+    $("descent-m").textContent = num(m);
+    $("descent-zone").textContent = (m <= 200 ? "Sunlight" : m <= 1000 ? "Twilight" : m <= 4000 ? "Midnight" : m <= 6000 ? "Abyssal" : "Hadal") + " zone";
+    $("descent-fill").style.width = Math.max(0.4, f / P[P.length - 1][1] * 100) + "%";
+    rows.forEach(function (r) { r.classList.toggle("done", +r.getAttribute("data-min") <= t); });
+    var end = new Date(Date.now() + (END - t) * 60000);
+    $("descent-say").textContent = t >= END ? "You are on the bottom." : stopAt ? "Paused." : "This is how far the Trieste had sunk after the time you have been here. Stay aboard and you land at " + end.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + ".";
+    $("descent-chip").hidden = hidden || !away;
+  }
+  $("descent-btn").addEventListener("click", function () {
+    if (stopAt) { paused += Date.now() - stopAt; stopAt = null; this.textContent = "Pause"; } else { stopAt = Date.now(); this.textContent = "Carry on"; }
+    show();
+  });
+  $("chip-x").addEventListener("click", function () { hidden = true; show(); });
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { away = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; show(); }).observe($("descent"));
+  show(); setInterval(function () { if (!stopAt && !document.hidden) show(); }, 1000);
+  document.addEventListener("visibilitychange", show);
+})();
+</script>

@@ -71,5 +71,5 @@ effective: 2026-12-23
   <h2>Contact</h2>
   <p>{{ site.publisher }}, <a href="mailto:hello@marinelifewonders.com">hello@marinelifewonders.com</a></p>
 
-  <p class="updated">Effective: <time datetime="{{ effective }}">{{ effective | longDate }}</time></p>
+  <p class="updated">Effective: <time datetime="{{ effective | isoDay }}">{{ effective | longDate }}</time></p>
 </div>

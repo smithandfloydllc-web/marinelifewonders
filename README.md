@@ -17,10 +17,14 @@ redirects www, http:// and deepseaguide.com).
 
 `src/_data/site.json` holds two dates. They mean different things.
 
-- `updated` is the date of the last real content review. It drives the "Last reviewed" lines and the citations. Change it only after a real review.
+- `updated` is the date of the last real content review. It drives the "Last reviewed" lines and the citations of pages without a date of their own. Change it only after a real review.
 - `modified` is the date pages last changed. It is the `lastmod` of every page in `sitemap.xml`. Update it only when pages really change, not on every deploy.
 
-A page can set its own `modified: YYYY-MM-DD` in its front matter. The sitemap then uses that date for the page in place of the site-wide one. An animal profile sets it with a `"modified"` field on its entry in `src/_data/species.json`.
+A page can set its own `modified: YYYY-MM-DD` in its front matter. The sitemap then uses that date for the page in place of the site-wide one.
+
+A page that was reviewed on its own date sets `reviewed: YYYY-MM-DD` as well, and `{% set pageReviewed = reviewed | isoDay %}` as its first line. Its "Last reviewed" line and citations then use that date.
+
+**The date must move with the text.** `npm run check` keeps a fingerprint of each page's main text in `scripts/page-dates.json`, with the date the page showed. If the text changes and the date does not, the check fails. Review the page, set `reviewed` and `modified` to today, and commit the new `page-dates.json` with it. Links, drawings, the side column, the quiz and the citation box do not count as main text. An animal profile sets it with a `"modified"` field on its entry in `src/_data/species.json`.
 
 ## "What could I see?" tool
 
@@ -63,7 +67,10 @@ About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-wh
 **Sources**
 
 - Open and read every source. Never cite from memory, a search result or a snippet.
-- If a site refuses, use another source. An official second host of the same paper is fine: PubMed Central, Europe PMC, a university repository or the author's own page. Do not try to get past a browser check, and do not use a copy posted without permission.
+- **Say what you are.** Never use a browser-like name, and never hide that a tool is asking.
+- **A refusal ends it.** After a site refuses, make no more requests to that site, not even to another page. A bot check, a 403 and a 429 are all refusals.
+- An official second copy of the same paper is fine: PubMed Central, Europe PMC, a university repository or the author's own page. Do not use a copy posted without permission.
+- These rules bind every helper too. Put them, word for word, in every helper's instructions.
 - Use a paper only where it adds something a reader would want.
 
 **Displays**
@@ -290,11 +297,40 @@ The hub (`src/conservation/found-a-stranded-animal.njk`) and the five guides und
 - **People first.** Every card has a safety line and the emergency number. Never tell anyone to enter the water, or to cut rope off a whale.
 - Length: 400 to 700 words, counting one place card.
 
+## Deep-sea tools and guides
+
+Five pages share one set of drawings and figures. Each answers its own question and links to the others instead of repeating them.
+
+| Page | Its question |
+|---|---|
+| `/tools/ocean-depth-explorer/` | How deep is the ocean: average, deepest, in miles and feet |
+| `/tools/ocean-pressure-calculator/` | The pressure at any depth |
+| `/ocean-zones/` | The five layers, their light and who lives there |
+| `/deep-sea/challenger-deep/` | How deep it is, how we know, and who has been |
+| `/deep-sea/mariana-trench-animals/` | What lives at the bottom |
+
+| What | Where |
+|---|---|
+| The drawings a visitor can change: depth column, hanging building, balloon, color test | `src/_includes/sea-render.js`, used by the build and the browser, so the two cannot differ |
+| The finished drawings in the HTML, the trench at true proportions, the size line-up | `src/_data/seaTool.js` |
+| Our own animal drawings, 100 units long | `src/_data/deepShapes.js` |
+| Depth landmarks and things to hang, with sources | `src/_data/landmarks.json` |
+| Real cross-sections of the trench and of Everest | `src/_data/trenchShape.json` |
+| The descent, the measurements and every crewed dive | `src/_data/challengerDeep.json` |
+| The animals, with real sizes and sources | `src/_data/trenchAnimals.json`, `src/_data/zoneAnimals.json` |
+
+- **One figure for each depth.** The Challenger Deep is about 10,935 meters (35,876 feet) and the average depth 3,682 meters (12,080 feet), as NOAA gives them. Only the Challenger Deep page compares other measurements. `npm run check` stops the build if another page gives a different figure.
+- **Pressure** rises one atmosphere for every 10.06 meters (33 feet) on every page: use the `atm` filter.
+- **A new dive to the Challenger Deep** goes in `challengerDeep.json` with its source. Then change "at least 28 people" in the first paragraph.
+- **A new animal** needs a published size and depth. Without both, leave it out.
+- The 1960 descent counts from the moment the page opens and runs in the page only. Nothing is sent or stored.
+- When a photo is not at the top of the page, name it as `shareImage` in the front matter so shared links still show it.
+
 ## Commands
 
 ```
 npm run start     # local preview
-npm run check     # build + checks (rescue numbers against rescue.json, one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
+npm run check     # build + checks (rescue numbers against rescue.json, one figure for each ocean depth, one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
 npm run deploy    # check + wrangler deploy, for a manual deploy
 ```
 

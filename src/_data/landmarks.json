@@ -1,0 +1,407 @@
+{
+ "note": "Landmarks for the Ocean Depth Explorer and the ocean zones column, and things to hang in the water. d and h are in meters. Every figure here must match the rest of the site.",
+ "zones": [
+  {
+   "from": 0,
+   "to": 200,
+   "name": "Sunlight zone",
+   "sci": "epipelagic",
+   "light": "Most of the ocean's visible light",
+   "temp": "Varies with season and latitude",
+   "fill": "#5fa9b1"
+  },
+  {
+   "from": 200,
+   "to": 1000,
+   "name": "Twilight zone",
+   "sci": "mesopelagic",
+   "light": "Very faint",
+   "temp": "Drops fast with depth",
+   "fill": "#167D8D"
+  },
+  {
+   "from": 1000,
+   "to": 4000,
+   "name": "Midnight zone",
+   "sci": "bathypelagic",
+   "light": "None, except from animals",
+   "temp": "Steady, near 4°C (39°F)",
+   "fill": "#103B50"
+  },
+  {
+   "from": 4000,
+   "to": 6000,
+   "name": "Abyssal zone",
+   "sci": "abyssopelagic",
+   "light": "None, except from animals",
+   "temp": "Near freezing",
+   "fill": "#0b2c3e"
+  },
+  {
+   "from": 6000,
+   "to": 11000,
+   "name": "Hadal zone",
+   "sci": "hadalpelagic",
+   "light": "None, except from animals",
+   "temp": "Just above freezing",
+   "fill": "#071D2B"
+  }
+ ],
+ "marks": [
+  {
+   "d": 0,
+   "name": "Sea level",
+   "note": "Pressure: 1 atmosphere."
+  },
+  {
+   "d": 200,
+   "name": "Sunlight fades",
+   "note": "End of the sunlight zone. Too little light gets past here for plants to grow.",
+   "src": [
+    "NOAA",
+    "https://noaa.gov/jetstream/ocean/layers-of-ocean"
+   ],
+   "ft": 660
+  },
+  {
+   "d": 332,
+   "name": "Deepest scuba dive",
+   "note": "A diver reached 332.35 m (1,090 ft) in the Red Sea in 2014.",
+   "src": [
+    "Guinness World Records",
+    "https://www.guinnessworldrecords.com/world-records/deepest-scuba-dive-(male)"
+   ],
+   "ft": 1090
+  },
+  {
+   "d": 610,
+   "name": "Sperm whale hunting dives",
+   "short": "Sperm whale dives",
+   "note": "Sperm whales routinely dive to about 2,000 feet (610 m) to hunt squid.",
+   "src": [
+    "NOAA Fisheries",
+    "https://www.fisheries.noaa.gov/species/sperm-whale"
+   ],
+   "url": "/marine-mammals/sperm-whale/",
+   "ft": 2000
+  },
+  {
+   "d": 759,
+   "name": "Giant squid filmed",
+   "note": "A 10- to 12-foot giant squid was filmed here in the Gulf of Mexico in 2019.",
+   "src": [
+    "NOAA Ocean Exploration",
+    "https://oceanexplorer.noaa.gov/video_playlist/best_5_squid.html"
+   ],
+   "url": "/deep-sea/#giant-squid"
+  },
+  {
+   "d": 1000,
+   "name": "Midnight zone begins",
+   "note": "No sunlight below here, and a steady temperature near 4°C (39°F).",
+   "src": [
+    "NOAA",
+    "https://noaa.gov/jetstream/ocean/layers-of-ocean"
+   ],
+   "ft": 3300
+  },
+  {
+   "d": 1280,
+   "name": "Deepest leatherback turtle dive",
+   "short": "Leatherback dive",
+   "note": "A tagged leatherback dived to 4,199 feet (1,280 m), deeper than any other turtle.",
+   "src": [
+    "Doyle and others, 2008",
+    "https://www.int-res.com/abstracts/esr/v4/n1-2/p23-31"
+   ],
+   "url": "/sea-turtles/leatherback-sea-turtle/",
+   "ft": 4199
+  },
+  {
+   "d": 2086,
+   "name": "Peak of Mount Everest, if it stood in the Challenger Deep",
+   "short": "Everest's peak, if sunk",
+   "note": "Everest is 8,848.86 m (29,032 ft) tall. Set on the floor of the Challenger Deep, its peak would still be about 2,086 m (6,844 ft) underwater.",
+   "dashed": true,
+   "src": [
+    "The Kathmandu Post, December 2020",
+    "https://kathmandupost.com/national/2020/12/08/it-s-official-mount-everest-is-8-848-86-metres-tall"
+   ]
+  },
+  {
+   "d": 2992,
+   "name": "Deepest dive by a mammal",
+   "short": "Deepest mammal dive",
+   "note": "A tagged Cuvier's beaked whale reached 2,992 m (9,816 ft) off California.",
+   "src": [
+    "Schorr and others, 2014",
+    "https://doi.org/10.1371/journal.pone.0092633"
+   ],
+   "url": "/ocean-animal-records/"
+  },
+  {
+   "d": 3682,
+   "name": "Average ocean depth",
+   "note": "The average depth of the ocean: 3,682 m (12,080 ft), or 2.3 miles.",
+   "src": [
+    "NOAA Ocean Service",
+    "https://oceanservice.noaa.gov/facts/oceandepth.html"
+   ]
+  },
+  {
+   "d": 3800,
+   "name": "Titanic wreck",
+   "note": "The wreck of the Titanic rests on the North Atlantic seafloor.",
+   "src": [
+    "NOAA Ocean Exploration",
+    "https://oceanexplorer.noaa.gov/?p=13754"
+   ]
+  },
+  {
+   "d": 4000,
+   "name": "Abyssal zone begins",
+   "note": "Pitch black and near freezing.",
+   "src": [
+    "NOAA",
+    "https://noaa.gov/jetstream/ocean/layers-of-ocean"
+   ],
+   "ft": 13100
+  },
+  {
+   "d": 6000,
+   "name": "Hadal zone begins",
+   "note": "Found only in ocean trenches.",
+   "src": [
+    "NOAA",
+    "https://noaa.gov/jetstream/ocean/layers-of-ocean"
+   ],
+   "ft": 19700
+  },
+  {
+   "d": 8336,
+   "name": "Deepest fish ever filmed",
+   "short": "Deepest fish filmed",
+   "note": "A snailfish filmed in the Izu-Ogasawara Trench south of Japan in 2022.",
+   "src": [
+    "University of Western Australia",
+    "https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish"
+   ],
+   "url": "/deep-sea/deep-sea-fish/#snailfish"
+  },
+  {
+   "d": 10935,
+   "name": "Challenger Deep",
+   "note": "The deepest known point in the ocean, at the southern end of the Mariana Trench.",
+   "src": [
+    "NOAA Ocean Service",
+    "https://oceanservice.noaa.gov/facts/oceandepth.html"
+   ],
+   "url": "/deep-sea/challenger-deep/"
+  }
+ ],
+ "hang": [
+  {
+   "id": "liberty",
+   "name": "The Statue of Liberty",
+   "pick": "Statue of Liberty",
+   "h": 92.99,
+   "kind": "statue",
+   "ft": 305,
+   "src": [
+    "National Park Service",
+    "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm"
+   ]
+  },
+  {
+   "id": "bigben",
+   "name": "The Elizabeth Tower (Big Ben)",
+   "pick": "Big Ben, London",
+   "h": 96,
+   "kind": "bigben",
+   "ft": 315,
+   "src": [
+    "AECOM",
+    "https://aecom.com/baltics/projects/elizabeth-tower-restoring-a-national-landmark/"
+   ]
+  },
+  {
+   "id": "spire",
+   "name": "The Spire of Dublin",
+   "pick": "Spire of Dublin",
+   "h": 120,
+   "kind": "spire",
+   "ft": 394,
+   "src": [
+    "Ritchie Studio",
+    "https://www.ritchie.studio/projects/dublin/"
+   ]
+  },
+  {
+   "id": "shard",
+   "name": "The Shard",
+   "pick": "The Shard, London",
+   "h": 309.6,
+   "kind": "shard",
+   "ft": 1016,
+   "src": [
+    "The Shard",
+    "https://www.the-shard.com/about/"
+   ]
+  },
+  {
+   "id": "eiffel",
+   "name": "The Eiffel Tower",
+   "pick": "Eiffel Tower, Paris",
+   "h": 330,
+   "kind": "eiffel",
+   "src": [
+    "City of Paris",
+    "https://www.paris.fr/pages/la-tour-eiffel-fete-ses-130-ans-6554"
+   ]
+  },
+  {
+   "id": "empire",
+   "name": "The Empire State Building",
+   "pick": "Empire State Building",
+   "h": 443,
+   "kind": "empire",
+   "ft": 1454,
+   "src": [
+    "Empire State Building",
+    "https://www.esbnyc.com/about/facts-figures"
+   ]
+  },
+  {
+   "id": "burj",
+   "name": "The Burj Khalifa",
+   "pick": "Burj Khalifa, Dubai",
+   "h": 828,
+   "kind": "burj",
+   "ft": 2717,
+   "src": [
+    "SOM",
+    "https://www.som.com/projects/burj-khalifa/"
+   ]
+  },
+  {
+   "id": "donard",
+   "name": "Slieve Donard",
+   "pick": "Slieve Donard, Northern Ireland",
+   "h": 850,
+   "kind": "hill",
+   "src": [
+    "Ordnance Survey",
+    "https://getoutside.ordnancesurvey.co.uk/guides/county-tops-the-highest-points-in-every-uk-county"
+   ]
+  },
+  {
+   "id": "scafell",
+   "name": "Scafell Pike",
+   "pick": "Scafell Pike, England",
+   "h": 978,
+   "kind": "hill"
+  },
+  {
+   "id": "carrauntoohil",
+   "name": "Carrauntoohil",
+   "pick": "Carrauntoohil, Ireland",
+   "h": 1039,
+   "kind": "hill",
+   "src": [
+    "Discover Ireland",
+    "https://www.discoverireland.ie/kerry/carrauntoohil"
+   ]
+  },
+  {
+   "id": "snowdon",
+   "name": "Yr Wyddfa (Snowdon)",
+   "pick": "Yr Wyddfa (Snowdon), Wales",
+   "h": 1085,
+   "kind": "hill"
+  },
+  {
+   "id": "nevis",
+   "name": "Ben Nevis",
+   "pick": "Ben Nevis, Scotland",
+   "h": 1345,
+   "kind": "hill",
+   "src": [
+    "Ordnance Survey",
+    "https://www.ordnancesurvey.co.uk/blog/britains-tallest-mountain-is-taller"
+   ]
+  },
+  {
+   "id": "whitney",
+   "name": "Mount Whitney",
+   "pick": "Mount Whitney, California",
+   "h": 4421,
+   "kind": "hill",
+   "ft": 14505,
+   "src": [
+    "National Park Service",
+    "https://www.nps.gov/seki/planyourvisit/whitney.htm"
+   ]
+  },
+  {
+   "id": "everest",
+   "name": "Mount Everest",
+   "pick": "Mount Everest",
+   "h": 8849,
+   "kind": "hill",
+   "ft": 29032,
+   "src": [
+    "The Kathmandu Post, December 2020",
+    "https://kathmandupost.com/national/2020/12/08/it-s-official-mount-everest-is-8-848-86-metres-tall"
+   ]
+  }
+ ],
+ "hangMarks": [
+  {
+   "d": 40,
+   "name": "Usual limit for scuba",
+   "ft": 130
+  },
+  {
+   "d": 200,
+   "name": "Sunlight fades",
+   "ft": 660
+  },
+  {
+   "d": 332,
+   "name": "Deepest scuba dive",
+   "ft": 1090
+  },
+  {
+   "d": 610,
+   "name": "Sperm whale dives",
+   "ft": 2000
+  },
+  {
+   "d": 1000,
+   "name": "Last sunlight",
+   "ft": 3300
+  },
+  {
+   "d": 1280,
+   "name": "Leatherback dive",
+   "ft": 4199
+  },
+  {
+   "d": 2992,
+   "name": "Deepest mammal dive"
+  },
+  {
+   "d": 3682,
+   "name": "Average seafloor"
+  },
+  {
+   "d": 6000,
+   "name": "Trenches begin",
+   "ft": 19700
+  },
+  {
+   "d": 10935,
+   "name": "Challenger Deep"
+  }
+ ]
+}

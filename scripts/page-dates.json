@@ -1,0 +1,290 @@
+{
+ "/": {
+  "date": "2026-12-29",
+  "text": "c85fe00f49c29b60"
+ },
+ "/404.html": {
+  "date": "2026-12-23",
+  "text": "7b3874a61f40aafd"
+ },
+ "/about/": {
+  "date": "2026-12-23",
+  "text": "c786da76b7e2b9b6"
+ },
+ "/accessibility/": {
+  "date": "2026-12-20",
+  "text": "3988d0f93eed9b3b"
+ },
+ "/books/": {
+  "date": "2026-12-20",
+  "text": "7d68828ee0e4a0f0"
+ },
+ "/books/coral-reefs/": {
+  "date": "2026-12-20",
+  "text": "cc077154742e701e"
+ },
+ "/books/deep-sea-exploration/": {
+  "date": "2026-12-20",
+  "text": "36b973df0a2386a0"
+ },
+ "/books/marine-biology/": {
+  "date": "2026-12-20",
+  "text": "b9e1558849d16da8"
+ },
+ "/books/marine-conservation/": {
+  "date": "2026-12-20",
+  "text": "86bb8db788633206"
+ },
+ "/books/marine-mammals/": {
+  "date": "2026-12-20",
+  "text": "0c06c09e3b3316ff"
+ },
+ "/books/plankton/": {
+  "date": "2026-12-20",
+  "text": "6f4307e05145afd7"
+ },
+ "/books/sea-turtles/": {
+  "date": "2026-12-20",
+  "text": "1dec9634157606b8"
+ },
+ "/compare/dolphin-vs-porpoise/": {
+  "date": "2026-12-20",
+  "text": "e5a5e7f5573a6cce"
+ },
+ "/compare/manatee-vs-dugong/": {
+  "date": "2026-12-20",
+  "text": "cbfbbc3e86e300aa"
+ },
+ "/compare/marine-life-vs-marine-biology/": {
+  "date": "2026-12-20",
+  "text": "23c9881083a31bdc"
+ },
+ "/compare/seal-vs-sea-lion/": {
+  "date": "2026-12-20",
+  "text": "eda4105ed28633bf"
+ },
+ "/conservation/": {
+  "date": "2026-12-20",
+  "text": "79327a40bf00151c"
+ },
+ "/conservation/endangered-marine-animals/": {
+  "date": "2026-12-20",
+  "text": "5560615ada32147b"
+ },
+ "/conservation/entangled-whale/": {
+  "date": "2026-12-29",
+  "text": "c484dca753d8411d"
+ },
+ "/conservation/found-a-stranded-animal/": {
+  "date": "2026-12-29",
+  "text": "a0856a2d3ab51016"
+ },
+ "/conservation/injured-manatee/": {
+  "date": "2026-12-29",
+  "text": "47f6759ea532ea60"
+ },
+ "/conservation/ocean-acidification/": {
+  "date": "2026-12-20",
+  "text": "c4db65e2ee7672d9"
+ },
+ "/conservation/ocean-pollution/": {
+  "date": "2026-12-28",
+  "text": "2b665dc6082c4008"
+ },
+ "/conservation/overfishing/": {
+  "date": "2026-12-20",
+  "text": "0af9991ccbd5780c"
+ },
+ "/conservation/seal-on-the-beach/": {
+  "date": "2026-12-29",
+  "text": "56f4e80fbcf18660"
+ },
+ "/conservation/stranded-or-nesting-sea-turtle/": {
+  "date": "2026-12-29",
+  "text": "d007baf7125c53e9"
+ },
+ "/conservation/stranded-whale-or-dolphin/": {
+  "date": "2026-12-29",
+  "text": "cc1b7f9b3f8ccbbd"
+ },
+ "/deep-sea/": {
+  "date": "2026-12-20",
+  "text": "870ff23dcc457ee0"
+ },
+ "/deep-sea/challenger-deep/": {
+  "date": "2026-12-29",
+  "text": "e1b05f7184ff05c9"
+ },
+ "/deep-sea/deep-sea-fish/": {
+  "date": "2026-12-20",
+  "text": "ae68e342e3070948"
+ },
+ "/deep-sea/mariana-trench-animals/": {
+  "date": "2026-12-29",
+  "text": "29aa8fed8659a78c"
+ },
+ "/editorial-standards/": {
+  "date": "2026-12-20",
+  "text": "67beac56f7e37246"
+ },
+ "/glossary/": {
+  "date": "2026-12-20",
+  "text": "c7fd2991e01914b4"
+ },
+ "/lucas-s-smith/": {
+  "date": "2026-12-23",
+  "text": "d853c44c135ff122"
+ },
+ "/marine-biology/": {
+  "date": "2026-12-20",
+  "text": "a599c6a51630939a"
+ },
+ "/marine-biology/best-books/": {
+  "date": "2026-12-20",
+  "text": "bf8f54298f38d017"
+ },
+ "/marine-biology/how-to-become-a-marine-biologist/": {
+  "date": "2026-12-20",
+  "text": "f48c7c25d00a30f2"
+ },
+ "/marine-life-a-z/": {
+  "date": "2026-12-20",
+  "text": "b827ee279e7ddc2e"
+ },
+ "/marine-mammals/": {
+  "date": "2026-12-20",
+  "text": "9068d9cbd267f8a9"
+ },
+ "/marine-mammals/are-orcas-dolphins/": {
+  "date": "2026-12-20",
+  "text": "6870c920abed00f6"
+ },
+ "/marine-mammals/beluga-whale/": {
+  "date": "2026-12-28",
+  "text": "05f7e38a9152a614"
+ },
+ "/marine-mammals/blue-whale/": {
+  "date": "2026-12-24",
+  "text": "8f53e4294c79e570"
+ },
+ "/marine-mammals/humpback-whale/": {
+  "date": "2026-12-28",
+  "text": "f28f41565cff8607"
+ },
+ "/marine-mammals/manatee/": {
+  "date": "2026-12-28",
+  "text": "6a1e83f3d14d3198"
+ },
+ "/marine-mammals/orca/": {
+  "date": "2026-12-24",
+  "text": "38b44770db9ac00d"
+ },
+ "/marine-mammals/sperm-whale/": {
+  "date": "2026-12-28",
+  "text": "97bd7d793c2cfb04"
+ },
+ "/marine-mammals/types-of-whales/": {
+  "date": "2026-12-20",
+  "text": "7de14f1e63d47a6c"
+ },
+ "/ocean-animal-records/": {
+  "date": "2026-12-20",
+  "text": "3134f2efbb54cc04"
+ },
+ "/ocean-zones/": {
+  "date": "2026-12-29",
+  "text": "4da8e6d90911f4e2"
+ },
+ "/privacy/": {
+  "date": "2026-12-29",
+  "text": "c4cf3d6c4f3c166a"
+ },
+ "/sea-turtles/": {
+  "date": "2026-12-20",
+  "text": "00f37f9dff8beea0"
+ },
+ "/sea-turtles/flatback-sea-turtle/": {
+  "date": "2026-12-29",
+  "text": "b1d6a14dae8003bf"
+ },
+ "/sea-turtles/green-sea-turtle/": {
+  "date": "2026-12-28",
+  "text": "3439ac03c36a8889"
+ },
+ "/sea-turtles/hawksbill-sea-turtle/": {
+  "date": "2026-12-28",
+  "text": "6942222a2fcd0c58"
+ },
+ "/sea-turtles/kemps-ridley-sea-turtle/": {
+  "date": "2026-12-28",
+  "text": "662ee6238862327c"
+ },
+ "/sea-turtles/leatherback-sea-turtle/": {
+  "date": "2026-12-24",
+  "text": "dfa25412b78d5497"
+ },
+ "/sea-turtles/life-cycle/": {
+  "date": "2026-12-20",
+  "text": "54e3d88250d49174"
+ },
+ "/sea-turtles/loggerhead-sea-turtle/": {
+  "date": "2026-12-28",
+  "text": "afd0edbdbfa90a93"
+ },
+ "/sea-turtles/olive-ridley-sea-turtle/": {
+  "date": "2026-12-29",
+  "text": "a19c7afa9ac751cc"
+ },
+ "/sea-turtles/what-do-sea-turtles-eat/": {
+  "date": "2026-12-20",
+  "text": "a73703b25ae0d658"
+ },
+ "/search/": {
+  "date": "2026-12-23",
+  "text": "24453a412ad04506"
+ },
+ "/start-here/": {
+  "date": "2026-12-28",
+  "text": "68f3237c06239229"
+ },
+ "/terms/": {
+  "date": "2026-12-23",
+  "text": "f511efa485cce1dd"
+ },
+ "/tools/": {
+  "date": "2026-12-20",
+  "text": "d97f15db7ea0b79e"
+ },
+ "/tools/compare-animals/": {
+  "date": "2026-12-20",
+  "text": "3395007f3318645e"
+ },
+ "/tools/ocean-depth-explorer/": {
+  "date": "2026-12-29",
+  "text": "026bc9aa3238975f"
+ },
+ "/tools/ocean-pressure-calculator/": {
+  "date": "2026-12-29",
+  "text": "6aed979010768399"
+ },
+ "/tools/sea-turtle-identifier/": {
+  "date": "2026-12-20",
+  "text": "02b9904f3ad724ae"
+ },
+ "/tools/whale-size-comparison/": {
+  "date": "2026-12-28",
+  "text": "1384f927ab9472ed"
+ },
+ "/tools/what-could-i-see/": {
+  "date": "2026-12-24",
+  "text": "8f18fa02de8ee62b"
+ },
+ "/tools/when-and-where-to-see-marine-animals/": {
+  "date": "2026-12-20",
+  "text": "442d89e8e8f3e89b"
+ },
+ "/tools/which-whale-quiz/": {
+  "date": "2026-12-20",
+  "text": "b4672decf80a1924"
+ }
+}

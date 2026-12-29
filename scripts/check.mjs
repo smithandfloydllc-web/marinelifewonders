@@ -8,9 +8,11 @@
 //   or a #fragment that is neither an id on that page nor one of the node names in NODE_NAMES
 // - a page with an Amazon link but without the Associate sentence
 // - a number shown without its "press" text, or an Australian or New Zealand local-form number with a country code
+// - a page whose main text changed while its date stayed the same (see "Dates" in the README)
 // - a phone link, or a wildlife rescue address, that is not in src/_data/rescue.json, or a contact there without a source and date
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const root = '_site';
 const files = [];
@@ -96,9 +98,37 @@ for (const [animal, places] of Object.entries(rescue.cards)) for (const [place, 
   for (const id of [k.call, k.dead, ...(k.more || []).map((m) => m[0])].filter(Boolean)) if (!rescue.contacts[id]) errors.push(`rescue.json: ${animal}, ${place} names an unknown contact (${id})`);
   if (animal !== 'all' && !rescueAdvice[k.advice]) errors.push(`rescue.json: ${animal}, ${place} has no advice (${k.advice})`);
 }
+// The words a visitor reads in the page body, without scripts, drawings, the side column, the quiz and citation boxes, or the date line.
+const mainText = (html) => {
+  const a = html.indexOf('<main'), b = html.indexOf('</main>');
+  return html.slice(a, b)
+    .replace(/<(script|style|svg|aside|noscript)\b[\s\S]*?<\/\1>/g, ' ')
+    .replace(/<section class="quiz"[\s\S]*?<\/section>/g, ' ')
+    .replace(/<details class="cite"[\s\S]*?<\/details>/g, ' ')
+    .replace(/<p class="(updated|sheet-foot)[^"]*">[\s\S]*?<\/p>/g, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+};
+// scripts/page-dates.json holds, for every page, a fingerprint of that text and the date the page showed with it.
+const DATES = 'scripts/page-dates.json';
+const known = fs.existsSync(DATES) ? JSON.parse(fs.readFileSync(DATES, 'utf8')) : {};
+const seen = {};
+const now = new Date();
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+const latest = new Date(now.getTime() + 14 * 3600e3).toISOString().slice(0, 10); // today, in the time zone where the day starts first
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8');
   const rel = f.slice(root.length);
+  // The date a page shows ("Last reviewed", "Effective"), or its dateModified if it shows none.
+  const pageUrl = rel.replace(/\\/g, '/').replace(/index\.html$/, '');
+  const shown = (html.match(/<p class="updated">[^<]*<time datetime="([^"]*)"/) || html.match(/"dateModified":\s*"(\d{4}-\d{2}-\d{2})/) || [])[1];
+  if (shown !== undefined) {
+    if (!validDay(shown)) errors.push(`${rel}: the date on the page is not a valid date (${shown})`);
+    else if (shown > latest) errors.push(`${rel}: the date on the page is in the future (${shown})`);
+    const text = crypto.createHash('sha256').update(mainText(html)).digest('hex').slice(0, 16), was = known[pageUrl];
+    if (was && was.text !== text && shown <= was.date && shown !== today) errors.push(`${rel}: the main text changed but its date is still ${shown}. Review the page, then set "reviewed" to today's date.`);
+    seen[pageUrl] = { date: shown, text };
+  }
+  if (/Invalid Date/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) errors.push(`${rel}: shows "Invalid Date"`);
   const h1s = (html.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) errors.push(`${rel}: ${h1s} <h1> elements`);
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`${rel}: missing <title>`);
@@ -132,6 +162,16 @@ for (const f of files) {
       if (!after.toLowerCase().startsWith(press.toLowerCase())) errors.push(`${rel}: ${m[1]} is shown without "${press}"`);
     }
   }
+  // One figure for the Challenger Deep across the site: 10,935 m (35,876 ft). Only its own page compares the other measurements.
+  // 35,800 ft is what the crew of the Trieste reached in 1960 and 10,898 m is where a plastic bag was seen, so neither is caught here. Nor is 10,929 m, where an amphipod was trapped.
+  if (rel.replace(/\\/g, '/') !== '/deep-sea/challenger-deep/index.html') {
+    for (const m of html.matchAll(/\b(10,9(?:0[89]|1\d|2[0-8]|8\d|9\d)|10,86\d|10,971|35,8[1-6]\d|35,79\d|36,0\d\d|36,2\d\d) ?(m\b|meters?|ft\b|feet)/g)) {
+      errors.push(`${rel}: "${m[0]}" is not this site's figure for the Challenger Deep (10,935 meters, 35,876 feet)`);
+    }
+    for (const m of html.matchAll(/\b(3,688|3,68[013-9]|3,700|3,800|12,100|12,000|12,500) ?(m\b|meters?|ft\b|feet)[^.<]{0,40}average|average[^.<\d]{0,60}\b(3,688|3,700|3,800|12,100|12,000|12,500) ?(m\b|meters?|ft\b|feet)/gi)) {
+      errors.push(`${rel}: "${m[0]}" is not this site's figure for the average depth (3,682 meters, 12,080 feet)`);
+    }
+  }
   for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
     if (!exists(m[1])) errors.push(`${rel}: broken internal link ${m[1]}`);
   }
@@ -140,5 +180,10 @@ for (const f of files) {
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
+}
+const record = `${JSON.stringify(Object.fromEntries(Object.entries(seen).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1)}\n`;
+if (!fs.existsSync(DATES) || fs.readFileSync(DATES, 'utf8').replace(/\r\n/g, '\n') !== record) {
+  fs.writeFileSync(DATES, record);
+  console.log(`check: page dates recorded in ${DATES}. Commit it with the pages.`);
 }
 console.log(`check: ${files.length} pages OK, ${schemaAddresses} structured data addresses checked, ${taggedLinks} Amazon links tagged on ${taggedPages.size} pages, ${telLinks} phone links match rescue.json`);
