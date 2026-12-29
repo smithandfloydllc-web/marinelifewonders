@@ -1,0 +1,25 @@
+      <h2 id="tell">Make your report</h2>
+      <p>Rescuers bring different tools for different tangles. Say where you see rope. <span data-cs-tap hidden>Tap the numbers on the drawing.</span></p>
+      <figure class="ha-fig" data-rope>{{ art.ropeWhale("A humpback whale tangled in orange rope. Four places are numbered: 1, the mouth and head; 2, a flipper; 3, the back and body; 4, the tail.") }}<figcaption>1 mouth or head, 2 flipper, 3 back or body, 4 tail</figcaption></figure>
+      {% set sheet = [
+        ["Position", "where", "Latitude and longitude, or a bearing from a landmark", "Position: latitude and longitude, or a bearing from a landmark"],
+        ["Rope on", "zones", ["1 Mouth or head", "2 Flipper", "3 Back or body", "4 Tail"], "Where the rope is, by the numbers on the drawing"],
+        ["Color of the rope", "text", "And of any buoy or float", "The color of the rope, and of any buoy or float"],
+        ["Trailing", "pick", ["Not sure", "Nothing trailing", "Rope trailing", "Rope and buoys trailing"], "Whether rope or buoys trail behind"],
+        ["Heading", "pick", ["Not moving", "North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"], "Which way it is heading, and how fast"],
+        ["Speed", "pick", ["Not moving", "Slow", "Fast"], ""],
+        ["Kind of whale", "text", "If you know it", "The kind of whale, if you know it"],
+        ["Sea and wind", "text", "Waves, wind and how well you can see", "Waves, wind and how well you can see"],
+        ["Can you stay?", "pick", ["Yes, at a safe distance", "No"], "Whether you can stay, at a safe distance"]
+      ] %}{% set sheetTitle = "Entangled whale" %}{% include "call-sheet.njk" %}
+
+      <h2>Why you must not cut the rope</h2>
+      <p>The rope you can reach is often the rope rescuers need. They clip buoys to it to slow the whale, and only then cut the turns that are killing it. If the loose end is gone, the tight wraps stay on, and the team may never get hold of the whale again.</p>
+      <p>A large whale can usually still swim with the gear, so there is often time for a team to reach it. Your report, and keeping it in sight from a safe distance, give it the best chance.</p>
+      <p class="source-note"><a href="https://www.fisheries.noaa.gov/alaska/marine-life-distress/large-whale-entanglements-alaska">NOAA Fisheries, Alaska</a>.</p>
+
+      <h2>A tangled dolphin, seal or turtle</h2>
+      <p>The same rule holds: call, and do not cut. Find your number in the guide for a <a href="/conservation/stranded-whale-or-dolphin/">dolphin</a>, a <a href="/conservation/seal-on-the-beach/">seal</a> or a <a href="/conservation/stranded-or-nesting-sea-turtle/">turtle</a>.</p>
+
+      <h2>The law</h2>
+      <p>In the United States, only responders authorized by NOAA Fisheries may come within 100 yards of an entangled whale, or within 500 yards of a North Atlantic right whale. In Victoria, Australia, boats and drones must stay 300 m (985 feet) from every whale.</p>

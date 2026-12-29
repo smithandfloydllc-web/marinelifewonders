@@ -1,0 +1,51 @@
+{#- A sheet of what the responders will ask. Set `sheet` to a list of [label, kind, hint or choices, line for the plain list] and `sheetTitle`.
+    kind: "where" (a text box with a button that adds the phone's position), "text", "pick" (a menu) or "zones" (tick boxes that
+    match the numbers on the drawing in [data-rope]). Without JavaScript it is a plain list. With it, the list becomes a form, the
+    time fills itself in, and the answers are gathered into a text to read out or copy. Nothing is sent or stored. -#}
+<ul class="cs-plain" data-cs-plain><li>The time you saw it</li>{% for r in sheet %}{% if r[3] %}<li>{{ r[3] }}</li>{% endif %}{% endfor %}<li>Your phone number</li></ul>
+<form class="cs" data-cs data-title="{{ sheetTitle }}" hidden autocomplete="off">
+  <p class="cs-row"><label for="cs-time">Time you saw it</label><input id="cs-time" data-k="Time" type="text"></p>
+  {%- for r in sheet %}
+  {%- if r[1] == "zones" %}
+  <fieldset class="cs-row cs-zones"><legend>{{ r[0] }}</legend>{% for z in r[2] %}<label><input type="checkbox" data-zone="{{ loop.index }}" value="{{ z | replace(loop.index + " ", "") }}"> {{ z }}</label>{% endfor %}</fieldset>
+  {%- elif r[1] == "pick" %}
+  <p class="cs-row"><label for="cs-{{ loop.index }}">{{ r[0] }}</label><select id="cs-{{ loop.index }}" data-k="{{ r[0] }}"><option value="">Choose</option>{% for o in r[2] %}<option>{{ o }}</option>{% endfor %}</select></p>
+  {%- else %}
+  <p class="cs-row"><label for="cs-{{ loop.index }}">{{ r[0] }} <small>{{ r[2] }}</small></label><input id="cs-{{ loop.index }}" data-k="{{ r[0] }}" type="text">{% if r[1] == "where" %} <button type="button" class="cs-loc" data-cs-loc hidden>Add my position</button><span class="cs-msg" data-cs-msg role="status"></span>{% endif %}</p>
+  {%- endif %}{% endfor %}
+  <div class="cs-out"><h3>Read this out</h3><pre data-cs-out tabindex="0" aria-live="off"></pre><button type="button" class="cs-copy" data-cs-copy>Copy</button></div>
+  <p class="source-note">Nothing here is sent or saved. Your position is optional, and it stays on your phone.</p>
+</form>
+<script>
+(function(){
+  var f=document.querySelector('[data-cs]');if(!f)return;
+  var plain=document.querySelector('[data-cs-plain]'),out=f.querySelector('[data-cs-out]'),time=f.querySelector('#cs-time');
+  var rope=document.querySelector('[data-rope]'),zones=[].slice.call(f.querySelectorAll('[data-zone]'));
+  function two(n){return(n<10?'0':'')+n}
+  var d=new Date();time.value=d.getHours()+':'+two(d.getMinutes())+' on '+d.toDateString();
+  function write(){
+    var t=[f.getAttribute('data-title')];
+    [].forEach.call(f.querySelectorAll('[data-k],.cs-zones'),function(e){
+      var k,v;
+      if(e.className.indexOf('cs-zones')>-1){k='Rope on';v=zones.filter(function(z){return z.checked}).map(function(z){return z.value.toLowerCase()}).join(', ')}
+      else{k=e.getAttribute('data-k');v=e.value.trim()}
+      if(v)t.push(k.replace(/\?$/,'')+': '+v)});
+    out.textContent=t.join('\n');
+    if(rope)zones.forEach(function(z){var c=rope.querySelectorAll('.ha-num circle')[z.getAttribute('data-zone')-1];if(c)c.classList.toggle('is-on',z.checked)});
+  }
+  if(rope){var cs=rope.querySelectorAll('.ha-num circle'),ts=rope.querySelectorAll('.ha-num text');
+    zones.forEach(function(z,i){[cs[i],ts[i]].forEach(function(e){if(e){e.style.cursor='pointer';e.addEventListener('click',function(){z.checked=!z.checked;write()})}})})}
+  f.addEventListener('input',write);f.addEventListener('change',write);f.addEventListener('submit',function(e){e.preventDefault()});
+  var loc=f.querySelector('[data-cs-loc]'),msg=f.querySelector('[data-cs-msg]');
+  if(loc&&navigator.geolocation&&window.isSecureContext){loc.hidden=false;loc.addEventListener('click',function(){
+    msg.textContent='Finding your position…';
+    navigator.geolocation.getCurrentPosition(function(p){
+      var i=loc.parentNode.querySelector('input'),s=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5)+' (within '+Math.round(p.coords.accuracy)+' m)';
+      i.value=i.value?i.value+'; '+s:s;msg.textContent='Added. This is where you are, not where the animal is.';write();
+    },function(){msg.textContent='No position. Describe the place instead.'},{enableHighAccuracy:true,timeout:20000})})}
+  var copy=f.querySelector('[data-cs-copy]');
+  if(!navigator.clipboard)copy.hidden=true;
+  copy.addEventListener('click',function(){navigator.clipboard.writeText(out.textContent).then(function(){copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy'},2000)},function(){copy.textContent='Could not copy'})});
+  plain.hidden=true;f.hidden=false;var tap=document.querySelector('[data-cs-tap]');if(tap)tap.hidden=false;write();
+})();
+</script>

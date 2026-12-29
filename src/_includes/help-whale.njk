@@ -1,0 +1,34 @@
+      <h2 id="tell">What they will ask you</h2>
+      {% set sheet = [
+        ["Place", "where", "Beach, nearest road or track, and any landmark", "Place: beach, nearest road or track, and any landmark"],
+        ["Animal", "pick", ["Not sure", "Dolphin or porpoise", "Whale"], "Dolphin, porpoise or whale"],
+        ["How many", "pick", ["1", "2", "3 to 5", "More than 5"], "How many"],
+        ["Length", "text", "A tall person is about 6 feet (1.8 m)", "Length. A tall person is about 6 feet (1.8 m)"],
+        ["Alive?", "pick", ["Not sure", "Yes, breathing or moving", "No"], "Whether it is alive: breathing or moving"],
+        ["Where it lies", "pick", ["Dry sand", "At the water’s edge", "In the surf", "On rocks", "On mud"], "Where it lies: sand, water’s edge, surf, rocks or mud"],
+        ["Tide", "pick", ["Not sure", "Coming in", "Going out"], "Whether the tide is coming in or going out"],
+        ["Wounds, rope or net", "text", "Say what you see, and where on the body", "Wounds, rope or net, and where on the body"]
+      ] %}{% set sheetTitle = "Stranded whale or dolphin" %}{% include "call-sheet.njk" %}
+
+      <h2>Three parts to keep clear of</h2>
+      <figure class="ha-fig">{{ art.dolphin("A dolphin lying on the sand. Three places are numbered: 1, the blowhole on top of the head; 2, the tail; 3, the mouth.") }}</figure>
+      <ol class="ha-list">
+        <li><strong>The blowhole.</strong> It breathes through this. Never cover it, and never let water or sand in. Its breath can carry disease.</li>
+        <li><strong>The tail.</strong> A blow can break bones.</li>
+        <li><strong>The mouth.</strong> A frightened dolphin can bite.</li>
+      </ol>
+
+      <h2>Why you should not push it back</h2>
+      <p>Whales, dolphins and porpoises usually come ashore only when they are badly hurt or very sick. Pushing one back can prolong its suffering, and it may strand again. The vet also loses the chance to find out what is wrong.</p>
+      <p><strong>Pouring water is not always right.</strong> On Cape Cod and in Hawaii, Oregon and Western Australia, the official advice is not to do it. In Britain and Ireland, they say to keep the animal wet. Follow the card for your place.</p>
+
+      <h2>If it is already dead</h2>
+      <p>Report it anyway. A fresh body can show scientists what killed the animal. Do not touch it, and keep dogs away, because disease can still spread from it. The card for your place gives a separate number where there is one.</p>
+
+      <h2>The law</h2>
+      <ul>
+        <li><strong>United States.</strong> The Marine Mammal Protection Act covers every whale and dolphin. Only trained, authorized people may handle a stranded one (<a href="https://www.fisheries.noaa.gov/topic/marine-life-distress/what-you-can-do">NOAA Fisheries</a>).</li>
+        <li><strong>Canada.</strong> It is against the law to disturb a marine mammal, and people must stay at least 100 m (330 feet) from whales and dolphins (<a href="https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html">Fisheries and Oceans Canada</a>).</li>
+        <li><strong>Northern Ireland.</strong> The law protects all whales and dolphins from disturbance, capture, injury and killing (<a href="https://www.daera-ni.gov.uk/articles/cetaceans-whales-dolphins-and-porpoises">environment department</a>).</li>
+        <li><strong>Victoria, Australia.</strong> Members of the public may not interfere with a whale or dolphin, at sea or on land (<a href="https://wildlife.vic.gov.au/wildlife-emergencies/whale-and-dolphin-emergencies">Conservation Regulator</a>).</li>
+      </ul>

@@ -1,0 +1,1712 @@
+{
+  "w-noaa": {
+    "org": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/marine-life-distress/do-not-move-stranded-whales-dolphins-or-porpoises",
+    "first": "Keep everyone, and every dog, 50 yards (150 feet) back. Do not touch it or push it into the water.",
+    "date": "20 November 2025",
+    "steps": [
+      "Take a photo from where you are.",
+      "Keep the beach quiet.",
+      "If you can, wait so you can show the responders where it is."
+    ],
+    "dont": [
+      "Do not touch, move or feed it, even if it looks calm.",
+      "Do not chase it if it tries to get away."
+    ],
+    "safe": "A beached whale or dolphin can cut, bruise or bite you and break bones. Diseases can pass to people and pets. Stay out of the surf.",
+    "also": [
+      [
+        "What you can do",
+        "https://www.fisheries.noaa.gov/topic/marine-life-distress/what-you-can-do"
+      ]
+    ]
+  },
+  "w-noaa-west": {
+    "org": "NOAA Fisheries, West Coast",
+    "url": "https://www.fisheries.noaa.gov/marine-life-distress/do-not-move-stranded-whales-dolphins-or-porpoises",
+    "first": "Keep everyone, and every dog, 100 yards back. Do not touch it or push it into the water.",
+    "date": "20 November 2025",
+    "steps": [
+      "Take a photo from where you are.",
+      "Keep the beach quiet.",
+      "If you can, wait so you can show the responders where it is."
+    ],
+    "dont": [
+      "Do not touch, move or feed it, even if it looks calm.",
+      "Do not pour water on it. Oregon’s wildlife agency says so.",
+      "Do not chase it if it tries to get away."
+    ],
+    "safe": "A beached whale or dolphin can cut, bruise or bite you and break bones. Diseases can pass to people and pets. Stay out of the surf.",
+    "also": [
+      [
+        "Oregon Department of Fish and Wildlife",
+        "https://www.dfw.state.or.us/mrp/mammals/stranding.asp"
+      ],
+      [
+        "West Coast viewing guidelines",
+        "https://www.fisheries.noaa.gov/west-coast/marine-life-viewing-guidelines/share-shore-watch-marine-mammals-responsibly"
+      ]
+    ]
+  },
+  "w-ifaw": {
+    "org": "International Fund for Animal Welfare",
+    "url": "https://www.ifaw.org/campaigns/strandings",
+    "first": "Keep everyone, and every dog, 150 feet (45 m) back. Do not pour water on it.",
+    "steps": [
+      "Tell the hotline exactly where it is and how many there are. Dolphins often strand here in groups.",
+      "Keep dogs on a leash.",
+      "If you can, stay in sight so the team can find you."
+    ],
+    "dont": [
+      "Do not pour water on it.",
+      "Do not cover it.",
+      "Do not drag or push it back into the water."
+    ],
+    "safe": "A beached whale or dolphin can cut, bruise or bite you and break bones. Diseases can pass to people and pets. Stay out of the surf.",
+    "also": [
+      [
+        "Questions about stranded dolphins",
+        "https://www.ifaw.org/journal/faq-stranded-dolphins"
+      ]
+    ]
+  },
+  "w-hi": {
+    "org": "NOAA Fisheries, Pacific Islands",
+    "url": "https://www.fisheries.noaa.gov/pacific-islands/endangered-species-conservation/frequent-questions-marine-mammal-strandings-hawaii",
+    "first": "Keep everyone, and every dog, 50 yards (150 feet) back. Do not touch it or pour water on it.",
+    "date": "13 February 2025",
+    "steps": [
+      "Stay if you can. The team will want to know what you saw.",
+      "Take a photo from where you are."
+    ],
+    "dont": [
+      "Do not push it back into the water.",
+      "Do not hold it, touch it or pour water over it, alive or dead."
+    ],
+    "safe": "Even a small dolphin can seriously hurt someone who tries to hold it. Live and dead animals can pass diseases to people and dogs. Stay out of the surf."
+  },
+  "w-tx": {
+    "org": "Texas Marine Mammal Stranding Network",
+    "url": "https://www.dolphinrescue.org/report-a-stranded-marine-mammal",
+    "first": "Call and say exactly where you are. Do not push it back into the sea. Keep people and pets away.",
+    "steps": [
+      "Stay until help arrives.",
+      "Ask the hotline before you do anything else. This network tells helpers to keep the animal upright, shaded and wet, with nothing in or over the blowhole. NOAA, the national agency, says not to touch it at all. Let the person on the phone decide."
+    ],
+    "dont": [
+      "Do not return it to the sea.",
+      "Do not let water into the blowhole.",
+      "Do not crowd it or make noise."
+    ],
+    "safe": "The mouth and tail are powerful. Diseases can pass to people and pets. Stay out of the surf.",
+    "also": [
+      [
+        "NOAA Fisheries",
+        "https://www.fisheries.noaa.gov/marine-life-distress/do-not-move-stranded-whales-dolphins-or-porpoises"
+      ]
+    ]
+  },
+  "w-bdmlr": {
+    "org": "British Divers Marine Life Rescue",
+    "url": "https://bdmlr.org.uk/what-to-do-if",
+    "first": "Do not put it back in the sea. Keep people and dogs back while you call.",
+    "date": "19 July 2026",
+    "steps": [
+      "Put on a face mask and gloves before you go near it. If you have none, stay back.",
+      "If it is on its side and you have enough helpers, gently roll it onto its belly. Dig hollows under the side fins so they hang down.",
+      "Pour water over it to keep the skin wet. Keep all water away from the blowhole, the hole on top of the head.",
+      "Lay a wet sheet or seaweed over it, but never over the blowhole.",
+      "Keep noise and the number of people down. Send the call handler photos."
+    ],
+    "dont": [
+      "Do not put it back in the sea.",
+      "Do not cover the blowhole or let water in.",
+      "Do not stand near the tail or lean over the blowhole."
+    ],
+    "safe": "A stranded animal may thrash its tail, and its breath can carry viruses. Do not put yourself in danger from tides, waves or bad weather. Stay out of the sea.",
+    "stepsH": "While you wait, once the call handler agrees",
+    "also": [
+      [
+        "GOV.UK, which says not to touch it: so call first",
+        "https://www.gov.uk/government/publications/marine-and-coastal-wildlife-code/marine-and-coastal-wildlife-code-advice-for-visitors"
+      ]
+    ]
+  },
+  "w-daera": {
+    "org": "Northern Ireland, Department of Agriculture, Environment and Rural Affairs",
+    "url": "https://www.daera-ni.gov.uk/articles/cetaceans-whales-dolphins-and-porpoises",
+    "first": "Do not put it back in the sea unless the rescuers or a vet tell you to. Keep people and dogs away.",
+    "date": "9 December 2026",
+    "steps": [
+      "Stay with it, if you can, until the team arrives.",
+      "Keep its skin wet and shade it from the sun. Lay seaweed or wet sheets on its back, and pour water gently over the body.",
+      "Look for injuries, and note its size and kind."
+    ],
+    "dont": [
+      "Do not cover the blowhole or let any water in.",
+      "Do not get close to the tail.",
+      "Do not work over the blowhole or breathe in its breath."
+    ],
+    "safe": "It can carry infections, and it may lash out with its tail. Watch the tide, and stay out of the sea."
+  },
+  "w-iwdg": {
+    "org": "Irish Whale and Dolphin Group",
+    "url": "https://iwdg.ie/cms_files/wp-content/uploads/2026/07/Workshop-resources-for-CS.pdf",
+    "first": "Keep your distance. Do not push it back into the sea. Have your map location and a photo ready.",
+    "date": "July 2026",
+    "steps": [
+      "Keep noise, crowds, pets and gulls away.",
+      "The group’s 2026 code says to pour seawater gently over the body, away from the blowhole, and to lay wet seaweed or towels on it. Ask the hotline first.",
+      "If it is on its side, ask the hotline before you help it upright.",
+      "Stay with it if it is safe, and keep in touch with the group."
+    ],
+    "dont": [
+      "Do not drag it by the tail.",
+      "Do not cover the blowhole.",
+      "Do not attempt a rescue alone."
+    ],
+    "safe": "Stay clear of the blowhole and the tail. It can carry disease, and it may lash out. Do not go near an animal on mudflats. Stay out of the sea.",
+    "also": [
+      [
+        "Live stranding hotline",
+        "https://iwdg.ie/live-strandings/"
+      ]
+    ]
+  },
+  "w-dfo": {
+    "org": "Fisheries and Oceans Canada",
+    "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/pacific-pacifique-eng.html",
+    "first": "Keep people and dogs back. Do not touch or move it.",
+    "date": "29 September 2025",
+    "steps": [
+      "Note the time, the place and the size, color and kind of animal.",
+      "Note whether it is alive, hurt, freshly dead or rotting.",
+      "Take a photo from where you are."
+    ],
+    "dont": [
+      "Do not touch or move it. You could do more harm."
+    ],
+    "safe": "Marine mammals can pass diseases to people. A tail blow can injure you. Stay out of the surf."
+  },
+  "w-mars": {
+    "org": "Marine Animal Response Society",
+    "url": "https://marineanimals.ca/what-we-do/response/live-animal-response/",
+    "first": "Stay at least 100 m (330 feet) back. That is the law. Keep pets and other people away.",
+    "steps": [
+      "Keep the noise down, and do not eat or drink near it.",
+      "Look at the tide. Is it coming in or going out?",
+      "Note whether it is breathing, how many there are, and any wounds or rope.",
+      "Photograph the whole animal, but only from a safe distance."
+    ],
+    "dont": [
+      "Do not try to return it to the water.",
+      "Do not pull, drag or push it.",
+      "Do not pour water in the blowhole or cover it.",
+      "Do not touch it unless the hotline tells you to."
+    ],
+    "safe": "These animals bite, thrash and carry disease. Do not breathe in their breath. Stay out of the surf."
+  },
+  "w-nl": {
+    "org": "Whale Release and Strandings",
+    "url": "https://newfoundlandlabradorwhales.net/strandings",
+    "first": "Call before you do anything. Do not try to move a large whale.",
+    "steps": [
+      "Keep people and dogs back, and wait for the group’s advice.",
+      "Take photos, with an object beside the animal to show its size.",
+      "If the group asks you to help, it tells helpers to lay wet towels on the body and pour water over it, never over or near the blowhole."
+    ],
+    "dont": [
+      "Do not cover the blowhole or put it under water.",
+      "Do not tow it by the tail. That can break its back.",
+      "Do not use fins, flippers or tail as handles."
+    ],
+    "safe": "A tail can injure you badly. Be careful around it, and stay out of the water."
+  },
+  "w-nsw": {
+    "org": "NSW National Parks and Wildlife Service",
+    "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/approaching-marine-mammals-in-nsw",
+    "first": "Keep back, keep other people back, and keep quiet. Do not push it back to sea.",
+    "date": "1 August 2023",
+    "steps": [
+      "Say exactly where it is: how far, and which way, from the nearest beach track or headland.",
+      "Note its size, and whether it is alive.",
+      "Take photos or video from a distance."
+    ],
+    "dont": [
+      "Do not go into the water, or stand between the animal and the shore.",
+      "Do not use a fin, flipper or tail as a handle.",
+      "Do not stand near or over the tail.",
+      "Do not touch, feed or move it unless a wildlife officer tells you to."
+    ],
+    "safe": "A sudden move can strike you with great force. Sick animals can pass disease to people and pets. Stay out of the surf.",
+    "also": [
+      [
+        "ORRCA",
+        "https://www.orrca.org.au/pages/h5n1-avian-influenza-faqs"
+      ]
+    ]
+  },
+  "w-vic": {
+    "org": "Victoria, Conservation Regulator",
+    "url": "https://wildlife.vic.gov.au/wildlife-emergencies/whale-and-dolphin-emergencies",
+    "first": "Keep people and dogs back. Do not approach it.",
+    "date": "2 March 2023",
+    "steps": [
+      "Say where it is, and how many there are.",
+      "Wait for the officers. They run every rescue."
+    ],
+    "dont": [
+      "Do not touch it or try to refloat it. Interfering with a whale or dolphin is against the law, on the beach or in the water."
+    ],
+    "safe": "It can be dangerous to go near a stranded whale or dolphin. Stay out of the surf."
+  },
+  "w-qld": {
+    "org": "Queensland Government",
+    "url": "https://www.qld.gov.au/environment/plants-animals/wildlife/marine-strandings/what-you-can-do",
+    "first": "Keep your distance. Keep dogs, small children and onlookers away, and keep quiet.",
+    "date": "4 March 2026",
+    "steps": [
+      "Say what is wrong, what animal it is and how big it is.",
+      "Look for tags, but do not go close.",
+      "Stand upwind of the blowhole, and wait for the officer."
+    ],
+    "dont": [
+      "Do not approach, touch or interfere with it.",
+      "Do not try to put it back in the water yourself."
+    ],
+    "safe": "It can pass on diseases by touch and through the air. Do not breathe in its breath. Stay out of the surf. Crocodiles live along the coast from near Gladstone north.",
+    "also": [
+      [
+        "Stranded marine mammals",
+        "https://www.detsi.qld.gov.au/our-department/news-media/down-to-earth/stranded-marine-mammal"
+      ]
+    ]
+  },
+  "w-wa": {
+    "org": "Western Australia, Department of Biodiversity, Conservation and Attractions",
+    "url": "https://www.dbca.wa.gov.au/wildlife-and-ecosystems/living-with-native-wildlife/helping-sick-or-injured-native-wildlife",
+    "first": "Keep a safe distance, and keep the noise down. Do not push it back to sea.",
+    "steps": [
+      "Say where it is and what the injury is.",
+      "Do what the wildlife officer asks."
+    ],
+    "dont": [
+      "Do not pour water over it. Water in the blowhole can drown it.",
+      "Do not touch it, or push or pull its fins, tail or head.",
+      "Do not put sunscreen on it."
+    ],
+    "safe": "Whales can roll onto people in the water beside them. Keep away from the head and tail, and stay out of the water.",
+    "date": "30 June 2023"
+  },
+  "w-sa": {
+    "org": "South Australia, National Parks and Wildlife Service",
+    "url": "https://www.parks.sa.gov.au/park-management/what-to-do-if-you-find-an-injured-animal/dolphin-whale-strandings",
+    "first": "Check for danger to yourself first. Then call before you do anything for the animal.",
+    "steps": [
+      "Keep noise down and pets away.",
+      "If the officer asks you to help, wear rubber gloves, a mask, eye protection and long sleeves.",
+      "The service tells helpers to dig out the sand under the side fins and to lay a wet towel or sheet on the body, never over the blowhole."
+    ],
+    "dont": [
+      "Do not drag it back to sea.",
+      "Do not lift it by the fins or tail.",
+      "Do not step over it or stand near the tail."
+    ],
+    "safe": "Do not stand near the blowhole or downwind of it. These animals can carry several diseases that people catch. Stay out of the sea."
+  },
+  "w-tas": {
+    "org": "Tasmania, Department of Natural Resources and Environment",
+    "url": "https://nre.tas.gov.au/wildlife-management/marine-conservation-program/marine-mammal-incident-response",
+    "first": "Call straight away. Time is critical. Keep people and dogs back while you wait for instructions.",
+    "steps": [
+      "Say where it is, how many there are, and whether they are alive.",
+      "Do what the team tells you."
+    ],
+    "dont": [
+      "Do not try to rescue it yourself. That can make it suffer more, and it can injure you."
+    ],
+    "safe": "Whales and dolphins are large and powerful. Stay out of the surf.",
+    "date": "4 May 2020"
+  },
+  "w-nt": {
+    "org": "Northern Territory Government",
+    "url": "https://daf.nt.gov.au/media/docs/publications/fisheries/marine-protected-species-in-the-northern-territory-identification-guide.pdf",
+    "first": "Keep people and dogs back, and report it as soon as you can.",
+    "steps": [
+      "Describe the animal and its condition.",
+      "Give the exact place, and the best way to reach it."
+    ],
+    "safe": "A tail or a bite can injure you, and marine mammals can carry disease. Stay out of the water. Crocodiles live along this coast.",
+    "basic": true
+  },
+  "w-nz": {
+    "org": "Department of Conservation",
+    "url": "https://blog.doc.govt.nz/2025/12/18/whale-strandings-what-you-need-to-know/",
+    "first": "Keep your distance until you are told what to do. Keep dogs and small children away.",
+    "date": "18 December 2025",
+    "steps": [
+      "Stay quiet and move slowly. Loud noise upsets the whales.",
+      "Say how many there are, how big, and whether they are alive.",
+      "If the rangers ask you to help, they will show you how to lay wet sheets on the body and pour water gently over it, never on the blowhole."
+    ],
+    "dont": [
+      "Do not pull it by the fins, flippers or tail.",
+      "Do not cover the blowhole or let water in.",
+      "Do not try to refloat it yourself."
+    ],
+    "safe": "Stay clear of the tail. Do as the rangers say, and stay out of the sea unless they are running the rescue.",
+    "also": [
+      [
+        "Stages of a rescue",
+        "https://www.doc.govt.nz/nature/native-animals/marine-mammals/marine-mammal-strandings/stages-of-a-response/"
+      ],
+      [
+        "Project Jonah first aid",
+        "https://www.projectjonah.org.nz/firstaid/"
+      ]
+    ]
+  },
+  "s-noaa": {
+    "org": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/national/marine-life-distress/how-tell-when-seal-sea-lion-or-fur-seal-needs-help",
+    "first": "Stay 50 yards (150 feet) away, and leash your dog. If it is only resting, leave it alone.",
+    "date": "20 March 2026",
+    "steps": [
+      "Call if it has open wounds, is caught in line or net, is very thin, or is shaking, foaming or confused.",
+      "If a pup is alone, watch from a distance. Responders usually watch for 24 to 48 hours before they decide it is lost."
+    ],
+    "dont": [
+      "Do not touch it or feed it.",
+      "Do not chase it into the water. A pup can tire and drown."
+    ],
+    "safe": "Seals bite, and they move faster than you expect. A bite can get infected and needs a doctor.",
+    "more": [
+      {
+        "h": "Pup season",
+        "p": "In New England, harbor seals have pups in May and June, and gray seals from December to February."
+      }
+    ]
+  },
+  "s-noaa-se": {
+    "org": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/national/marine-life-distress/how-tell-when-seal-sea-lion-or-fur-seal-needs-help",
+    "first": "Stay 50 yards (150 feet) away, and leash your dog. If it is only resting, leave it alone.",
+    "date": "20 March 2026",
+    "steps": [
+      "Call if it has open wounds, is caught in line or net, is very thin, or is shaking, foaming or confused.",
+      "If a pup is alone, watch from a distance. Responders usually watch for 24 to 48 hours before they decide it is lost."
+    ],
+    "dont": [
+      "Do not touch it or feed it.",
+      "Do not chase it into the water. A pup can tire and drown."
+    ],
+    "safe": "Seals bite, and they move faster than you expect. A bite can get infected and needs a doctor."
+  },
+  "s-ifaw": {
+    "org": "International Fund for Animal Welfare",
+    "url": "https://www.ifaw.org/campaigns/strandings",
+    "first": "Stay 150 feet (45 m) away, and leash your dog. Resting alone on the beach is normal, even for a young pup.",
+    "steps": [
+      "Call if you are worried, so the team can check it."
+    ],
+    "dont": [
+      "Do not force it back into the water.",
+      "Do not pour water on it.",
+      "Do not touch it or feed it."
+    ],
+    "safe": "Seals bite, and they move faster than you expect. A bite can get infected and needs a doctor.",
+    "more": [
+      {
+        "h": "Pup season",
+        "p": "Harbor seals have pups in May and June, and gray seals from December to February."
+      }
+    ],
+    "also": [
+      [
+        "NOAA Fisheries, seals in New England",
+        "https://www.fisheries.noaa.gov/new-england-mid-atlantic/marine-life-viewing-guidelines/share-shore-seals-new-england-mid-atlantic"
+      ]
+    ]
+  },
+  "s-west": {
+    "org": "NOAA Fisheries, West Coast",
+    "url": "https://www.fisheries.noaa.gov/west-coast/marine-life-viewing-guidelines/share-shore-watch-marine-mammals-responsibly",
+    "first": "Stay 100 yards away, and keep your dog on a leash. If it is only resting, leave it alone.",
+    "date": "8 December 2022",
+    "steps": [
+      "Call if it has open wounds, is caught in line or net, is very thin, or is shaking, foaming or confused.",
+      "If a pup is alone, stay back. Its mother may return once you have gone."
+    ],
+    "dont": [
+      "Do not touch it, feed it or pour water on it.",
+      "Do not chase it into the water."
+    ],
+    "safe": "Seals bite, and they move faster than you expect. A bite can get infected and needs a doctor.",
+    "more": [
+      {
+        "h": "Pup season",
+        "p": "In California, elephant seals have pups in December and January, and sea lions in May and June. A sea lion mother can be away for two to five days."
+      }
+    ],
+    "also": [
+      [
+        "When a seal needs help",
+        "https://www.fisheries.noaa.gov/national/marine-life-distress/how-tell-when-seal-sea-lion-or-fur-seal-needs-help"
+      ],
+      [
+        "California sea lion",
+        "https://www.fisheries.noaa.gov/species/california-sea-lion"
+      ]
+    ]
+  },
+  "s-ak": {
+    "org": "NOAA Fisheries, Alaska",
+    "url": "https://www.fisheries.noaa.gov/feature-story/share-shore-harbor-seal-pups",
+    "first": "Stay 100 yards away, and leash your dog. A pup alone is usually waiting for its mother.",
+    "date": "2 May 2022",
+    "steps": [
+      "Call if it looks hurt, sick or tangled.",
+      "A mother can be away for 24 to 48 hours."
+    ],
+    "dont": [
+      "Do not go up to it or try to care for it.",
+      "Do not touch it or feed it."
+    ],
+    "safe": "Seals bite, and they move faster than you expect. A bite can get infected and needs a doctor.",
+    "more": [
+      {
+        "h": "Pup season",
+        "p": "Harbor seals have pups from May to July."
+      }
+    ]
+  },
+  "s-hi": {
+    "org": "NOAA Fisheries, Pacific Islands",
+    "url": "https://www.fisheries.noaa.gov/feature-story/its-peak-monk-seal-pupping-season-heres-what-you-need-know",
+    "first": "Stay 50 feet (15 m) from a monk seal, and 150 feet (45 m) from a mother and pup. Report every one you see.",
+    "date": "17 April 2026",
+    "steps": [
+      "Leash your dog, or leave the beach with it.",
+      "If a pup is alone, call. A monk seal mother does not leave her pup to feed."
+    ],
+    "dont": [
+      "Do not try to take out a hook or help it yourself.",
+      "Do not touch it or feed it.",
+      "Do not swim near a mother and pup."
+    ],
+    "safe": "Monk seal mothers have badly injured swimmers who came close.",
+    "more": [
+      {
+        "h": "Pup season",
+        "p": "Most pups are born from March to August."
+      }
+    ]
+  },
+  "s-en": {
+    "org": "British Divers Marine Life Rescue",
+    "url": "https://bdmlr.org.uk/what-to-do-if",
+    "first": "Stay at least 100 m (330 feet) away, and put your dog on a lead. If it is only resting, leave it alone.",
+    "date": "19 July 2026",
+    "steps": [
+      "Call if it is thin, with ribs, hips or neck showing. Call if it coughs, breathes noisily, has wounds or cloudy eyes, or is tangled.",
+      "Say exactly where it is, and stay to guide the medics if you can.",
+      "Keep other people and dogs back."
+    ],
+    "dont": [
+      "Do not push it back into the sea.",
+      "Do not handle it, not even a small pup."
+    ],
+    "safe": "Seals can give a nasty bite, even the smallest pup. Wash a bite with soap and warm water and get medical help.",
+    "also": [
+      [
+        "RSPCA",
+        "https://www.rspca.org.uk/adviceandwelfare/wildlife/seals/help"
+      ],
+      [
+        "NHS, animal bites",
+        "https://www.nhs.uk/conditions/animal-and-human-bites/"
+      ]
+    ],
+    "more": [
+      {
+        "h": "Pup season",
+        "p": "Common seals have pups in June and July. Gray seals have white-coated pups from September in the southwest to December on the east coast. If a pup looks well, the RSPCA says to watch from a distance for 24 hours."
+      }
+    ]
+  },
+  "s-wa": {
+    "org": "British Divers Marine Life Rescue",
+    "url": "https://bdmlr.org.uk/what-to-do-if",
+    "first": "Stay at least 100 m (330 feet) away, and put your dog on a lead. If it is only resting, leave it alone.",
+    "date": "19 July 2026",
+    "steps": [
+      "Call if it is thin, with ribs, hips or neck showing. Call if it coughs, breathes noisily, has wounds or cloudy eyes, or is tangled.",
+      "Say exactly where it is, and stay to guide the medics if you can.",
+      "Keep other people and dogs back."
+    ],
+    "dont": [
+      "Do not push it back into the sea.",
+      "Do not handle it, not even a small pup."
+    ],
+    "safe": "Seals can give a nasty bite, even the smallest pup. Wash a bite with soap and warm water and get medical help.",
+    "also": [
+      [
+        "RSPCA",
+        "https://www.rspca.org.uk/adviceandwelfare/wildlife/seals/help"
+      ],
+      [
+        "NHS, animal bites",
+        "https://www.nhs.uk/conditions/animal-and-human-bites/"
+      ]
+    ],
+    "more": [
+      {
+        "h": "Pup season",
+        "p": "Common seals have pups in June and July. Gray seals have white-coated pups in autumn. If a pup looks well, the RSPCA says to watch from a distance for 24 hours."
+      }
+    ]
+  },
+  "s-sc": {
+    "org": "British Divers Marine Life Rescue",
+    "url": "https://bdmlr.org.uk/what-to-do-if",
+    "first": "Stay at least 100 m (330 feet) away, and put your dog on a lead. If it is only resting, leave it alone.",
+    "date": "19 July 2026",
+    "steps": [
+      "Call if it is thin, with ribs, hips or neck showing. Call if it coughs, breathes noisily, has wounds or cloudy eyes, or is tangled.",
+      "Say exactly where it is, and stay to guide the medics if you can.",
+      "Keep other people and dogs back."
+    ],
+    "dont": [
+      "Do not push it back into the sea.",
+      "Do not handle it, not even a small pup."
+    ],
+    "safe": "Seals can give a nasty bite, even the smallest pup. Wash a bite with soap and warm water and get medical help.",
+    "also": [
+      [
+        "Scottish SPCA",
+        "https://www.scottishspca.org/advice/seal/"
+      ],
+      [
+        "NatureScot",
+        "https://www.nature.scot/plants-animals-and-fungi/mammals/marine-mammals/seals"
+      ]
+    ],
+    "more": [
+      {
+        "h": "Pup season",
+        "p": "Harbor seals have pups in June and July, and gray seals from October to December. If a pup looks well, the Scottish SPCA says to watch from a distance for 24 hours."
+      }
+    ]
+  },
+  "s-ni": {
+    "org": "Northern Ireland, Department of Agriculture, Environment and Rural Affairs",
+    "url": "https://www.daera-ni.gov.uk/articles/seals",
+    "first": "Stay at least 100 m (330 feet) away, and keep dogs and other people back. If it is only resting, leave it alone.",
+    "date": "9 December 2026",
+    "steps": [
+      "Call if it looks hurt or distressed.",
+      "Look for injuries from where you are. Note its size, its kind and what the shore is like.",
+      "Watch from a distance until the team arrives."
+    ],
+    "dont": [
+      "Do not pick it up.",
+      "Do not chase it back into the sea."
+    ],
+    "safe": "Seals bite, and they can carry infections. Get medical help for any bite.",
+    "more": [
+      {
+        "h": "Pup season",
+        "p": "Harbor seals have pups around May and June."
+      }
+    ],
+    "also": [
+      [
+        "Marine disturbance leaflet, August 2026",
+        "https://www.daera-ni.gov.uk/sites/default/files/2026-08/Marine%20Disturbance%20Leaflet%20final.pdf"
+      ]
+    ]
+  },
+  "s-ie": {
+    "org": "Louth County Council",
+    "url": "https://www.louthcoco.ie/louth_county_council/public-news/louth-county-council-issue-warning-over-seal-disturbances/",
+    "first": "Stay at least 100 m (330 feet) away, and put your dog on a lead. If it is only resting, leave it alone.",
+    "date": "16 September 2024",
+    "steps": [
+      "Call if it looks hurt, sick or tangled.",
+      "A pup alone may be waiting for its mother. She may not return if people are near."
+    ],
+    "dont": [
+      "Do not touch it.",
+      "Do not try to put it back in the sea."
+    ],
+    "safe": "A seal bite can injure people and dogs. Get medical help straight away.",
+    "more": [
+      {
+        "h": "Pup season",
+        "p": "Gray seals breed from September to December, and their pups are white. Common seal pups are born in summer."
+      }
+    ],
+    "also": [
+      [
+        "Clean Coasts",
+        "https://cleancoasts.org/wp-content/uploads/2026/02/Love-Your-Coast-Brochure-2026_Compressed.pdf"
+      ]
+    ]
+  },
+  "s-bc": {
+    "org": "Fisheries and Oceans Canada",
+    "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/pacific-pacifique-eng.html",
+    "first": "Stay at least 100 m (330 feet) away, and leash your dog. If it is only resting, leave it alone.",
+    "date": "29 September 2025",
+    "steps": [
+      "Call if it is hurt, sick, tangled or acting strangely.",
+      "Note the time, the place, the size and the color.",
+      "If a pup is alone, stay back. Its mother is probably nearby."
+    ],
+    "dont": [
+      "Do not touch it or move it."
+    ],
+    "safe": "Seals bite, and they can pass diseases to people.",
+    "also": [
+      [
+        "If you see a seal pup",
+        "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html"
+      ]
+    ]
+  },
+  "s-qc": {
+    "org": "Whales Online, Quebec network",
+    "url": "https://baleinesendirect.org/en/bonnes-pratiques-a-adopter-en-presence-dun-phoque/",
+    "first": "Stay at least 100 m (330 feet) away, and leash your dog. Seals rest on land, and that is normal.",
+    "date": "10 July 2023",
+    "steps": [
+      "Report it, so the network can follow the case.",
+      "Call at once if people are handling it, or if it is acting aggressively."
+    ],
+    "dont": [
+      "Do not try to coax it into the water, and do not spray it.",
+      "Do not feed it or touch it. Handling a seal is against the law."
+    ],
+    "safe": "A seal can move quickly. It can bite and pass on disease.",
+    "more": [
+      {
+        "h": "Pup season",
+        "p": "Harbor seals have pups in May and June. A pup may be alone for hours, or even a few days."
+      }
+    ]
+  },
+  "s-mars": {
+    "org": "Marine Animal Response Society",
+    "url": "https://marineanimals.ca/what-we-do/response/live-animal-response/",
+    "first": "Stay at least 100 m (330 feet) away, and keep pets back. Seals rest on land, and that is normal.",
+    "steps": [
+      "Call if it is hurt, tangled or looks ill.",
+      "Take photos from where you are."
+    ],
+    "dont": [
+      "Do not move it. A mother may not find her pup again.",
+      "Do not pour water on it, cover it or feed it.",
+      "Do not put a pup in the water. Young pups swim poorly."
+    ],
+    "safe": "Seals have strong jaws and can pass diseases to people."
+  },
+  "s-nl": {
+    "org": "Fisheries and Oceans Canada",
+    "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+    "first": "Stay at least 100 m (330 feet) away, and leash your dog. If it is only resting, leave it alone.",
+    "date": "9 November 2026",
+    "steps": [
+      "Call if it is hurt, stranded, tangled or dead.",
+      "Take photos from where you are, using the zoom.",
+      "If a pup is alone, stay back. Its mother is probably nearby."
+    ],
+    "dont": [
+      "Do not touch it, feed it or move it."
+    ],
+    "safe": "Seals bite, and they can pass diseases to people.",
+    "also": [
+      [
+        "If you see a seal pup",
+        "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html"
+      ]
+    ]
+  },
+  "s-nsw": {
+    "org": "NSW National Parks and Wildlife Service",
+    "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/approaching-marine-mammals-in-nsw",
+    "first": "Stay at least 40 m (130 feet) away, even if it looks hurt, and keep dogs away. It is most likely resting.",
+    "date": "1 August 2023",
+    "steps": [
+      "Report it, and say so if it is tangled, wounded, shaking or struggling to breathe.",
+      "Say exactly where it is, and how to reach it."
+    ],
+    "dont": [
+      "Do not touch it, feed it or move it.",
+      "Do not go closer to get a better photo."
+    ],
+    "safe": "A seal is fast on land, and it may bite. Sick ones can pass on disease.",
+    "also": [
+      [
+        "ORRCA",
+        "https://www.orrca.org.au/pages/h5n1-avian-influenza-faqs"
+      ]
+    ]
+  },
+  "s-vic": {
+    "org": "Victorian Government",
+    "url": "https://www.vic.gov.au/wildlife-offence-portland-crimestoppers-victoria",
+    "first": "Stay at least 30 m (100 feet) from a seal on land, and keep dogs 50 m (165 feet) away. That is the law.",
+    "date": "15 December 2025",
+    "steps": [
+      "Call if it is hurt or tangled."
+    ],
+    "dont": [
+      "Do not touch it or feed it.",
+      "Do not try to take off line or net yourself."
+    ],
+    "safe": "Seals are wild and can be dangerous if they feel threatened. A bite needs a doctor."
+  },
+  "s-qld": {
+    "org": "Queensland Government",
+    "url": "https://www.detsi.qld.gov.au/our-department/news-media/down-to-earth/stranded-marine-mammal",
+    "first": "Stay at least 40 m (130 feet) away, and keep pets away. Seals often rest on beaches, and that is not a stranding.",
+    "steps": [
+      "Call if it is hurt, sick, tangled or dead.",
+      "Say where it is, how big it is and what is wrong."
+    ],
+    "dont": [
+      "Do not approach, touch or feed it."
+    ],
+    "safe": "Seals bite, and they can pass on diseases by touch and through the air. Crocodiles live along the coast from near Gladstone north.",
+    "also": [
+      [
+        "What you can do",
+        "https://www.qld.gov.au/environment/plants-animals/wildlife/marine-strandings/what-you-can-do"
+      ]
+    ]
+  },
+  "s-wa-au": {
+    "org": "Western Australia, Department of Biodiversity, Conservation and Attractions",
+    "url": "https://www.dbca.wa.gov.au/wildlife-and-ecosystems/marine/be-seal-wise",
+    "first": "Stay at least 30 m (100 feet) away, and keep dogs away. A resting seal, or a pup on its own, usually needs no help.",
+    "steps": [
+      "Call if it is caught in rope, line or hooks, or has an open wound.",
+      "A pup may be alone for several days while its mother feeds at sea. Leave it alone unless it is clearly hurt or tangled.",
+      "Give the beach name and the nearest cross street, and the kind of injury."
+    ],
+    "dont": [
+      "Do not approach it.",
+      "Do not try to untangle it."
+    ],
+    "safe": "Seals bite. Get a doctor to look at any bite.",
+    "date": "10 May 2023"
+  },
+  "s-sa": {
+    "org": "South Australia, National Parks and Wildlife Service",
+    "url": "https://www.environment.sa.gov.au/topics/animals-and-plants/living-with-wildlife/seals/frequently-asked-questions",
+    "first": "Stay at least 30 m (100 feet) away, and keep dogs away. Healthy seals and sea lions rest on beaches here.",
+    "steps": [
+      "Call if it is clearly hurt or distressed."
+    ],
+    "dont": [
+      "Do not touch it or put it back in the water."
+    ],
+    "safe": "A bite can be serious and often gets infected.",
+    "also": [
+      [
+        "Injured animals",
+        "https://www.parks.sa.gov.au/park-management/what-to-do-if-you-find-an-injured-animal/dolphin-whale-strandings"
+      ]
+    ]
+  },
+  "s-tas": {
+    "org": "Tasmania, Department of Natural Resources and Environment",
+    "url": "https://nre.tas.gov.au/wildlife-management/seal-watching-guidelines",
+    "first": "Give it space, and keep dogs away. Seals often come ashore to rest after a long swim.",
+    "date": "23 February 2026",
+    "steps": [
+      "Call if it is hurt or tangled.",
+      "Call at once about any pup, even one with its mother.",
+      "Call if it has no ear flaps. That is a rare visitor from the far south."
+    ],
+    "dont": [
+      "Do not go near it, feed it or try to free it."
+    ],
+    "safe": "Seals bite, and they can carry disease.",
+    "also": [
+      [
+        "Seals onshore in Tasmania",
+        "https://nre.tas.gov.au/Documents/Management%20of%20Seals%20Onshore%20in%20Tasmania%202016.pdf"
+      ]
+    ]
+  },
+  "s-nz": {
+    "org": "Department of Conservation",
+    "url": "https://www.doc.govt.nz/nature/native-animals/marine-mammals/seals/nz-fur-seal/what-to-do/",
+    "first": "Stay at least 20 m (65 feet) away, and keep dogs and children away. Fur seals often rest on land, even far from the sea.",
+    "steps": [
+      "Call if it is in danger, hurt or tangled, or if people or dogs are bothering it.",
+      "Call if it shakes, swims in circles, has a twisted neck or cannot stand.",
+      "A pup alone is normal. So are sneezing, coughing and weepy eyes."
+    ],
+    "dont": [
+      "Do not move it or handle it.",
+      "Do not feed it."
+    ],
+    "safe": "Fur seals can seriously injure people and dogs, and they can carry disease."
+  },
+  "t-cape": {
+    "org": "Mass Audubon",
+    "url": "https://www.massaudubon.org/news/press-room/2025/as-stranding-season-begins-mass-audubon-asks-for-the-public-s-help-in-keeping-sea-turtles-safe",
+    "first": "Do not put it back in the water, and do not decide it is dead. Cold turtles often look lifeless.",
+    "date": "10 November 2025",
+    "steps": [
+      "Carefully move it above the high tide line. Never hold it by the head or flippers.",
+      "Cover it completely with dry seaweed. Never use sand.",
+      "Mark the spot with driftwood, a buoy or a big arrow in the sand.",
+      "Call the hotline, press 2, and wait for instructions."
+    ],
+    "dont": [
+      "Do not put it back in the water.",
+      "Do not take it away in your car. That needs a permit."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf. Do not wade in after a turtle.",
+    "more": [
+      {
+        "h": "Cold season",
+        "p": "Turtles wash up here from November to mid-January, after the water drops below about 55°F (13°C)."
+      }
+    ],
+    "stepsH": "Cape Cod steps for a cold turtle"
+  },
+  "t-ne": {
+    "org": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/topic/marine-life-distress/what-you-can-do",
+    "first": "Stay 50 yards (150 feet) back, and keep dogs away. Do not put it back in the water.",
+    "steps": [
+      "Call even if it looks dead. Cold turtles often look lifeless.",
+      "Take a photo, and wait nearby if you can."
+    ],
+    "dont": [
+      "Do not try to warm it up. Warming too fast can shock it.",
+      "Do not touch it or chase it."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "also": [
+      [
+        "New England Aquarium",
+        "https://www.neaq.org/cold-stunned-sea-turtle-frequently-asked-questions/"
+      ],
+      [
+        "Cold snaps and stunned turtles",
+        "https://www.fisheries.noaa.gov/feature-story/cold-snaps-and-stunned-sea-turtles"
+      ]
+    ]
+  },
+  "t-se": {
+    "org": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/topic/marine-life-distress/what-you-can-do",
+    "first": "Stay 50 yards (150 feet) back, and keep dogs away. Do not put it back in the water.",
+    "steps": [
+      "Call even if it looks dead.",
+      "Say where it is, how big it is, and whether it is alive.",
+      "Wait nearby if you can."
+    ],
+    "dont": [
+      "Do not touch it or chase it.",
+      "Do not lift it by a hook or a line."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "more": [
+      {
+        "h": "Nesting or hatchlings",
+        "p": "Stay 50 yards from a nesting turtle and keep lights off. In South Carolina, do not carry or guide hatchlings to the sea. If they are lost by day or in a road, call."
+      }
+    ],
+    "also": [
+      [
+        "South Carolina Department of Natural Resources",
+        "https://dnr.sc.gov/seaturtle/observe.htm"
+      ],
+      [
+        "Viewing distances",
+        "https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances"
+      ]
+    ]
+  },
+  "t-fl": {
+    "org": "Florida Fish and Wildlife Conservation Commission",
+    "url": "https://myfwc.com/research/wildlife/sea-turtles/florida/contact/",
+    "first": "Keep people, dogs and lights away. Do not put it back in the water.",
+    "steps": [
+      "Call even if it looks dead. After a cold snap, a turtle that looks dead is often alive.",
+      "Say where it is, how big it is, and whether it is alive."
+    ],
+    "dont": [
+      "Do not touch it or move it unless the hotline asks you to."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "more": [
+      {
+        "h": "Nesting or hatchlings",
+        "p": "Nesting runs from March 1 to October 31. Stay at least 50 feet (15 m) back. Use no flashlight, phone light or flash. Let hatchlings crawl to the sea on their own. If they are heading for a road, call."
+      }
+    ],
+    "also": [
+      [
+        "Nesting beaches",
+        "https://myfwc.com/news/all-news/shorebirds-turtles-825/"
+      ],
+      [
+        "Cold snaps",
+        "https://myfwc.com/news/all-news/cold-wildlife-125/"
+      ]
+    ]
+  },
+  "t-gulf": {
+    "org": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/topic/marine-life-distress/what-you-can-do",
+    "first": "Stay 50 yards (150 feet) back, and keep dogs away. Do not put it back in the water.",
+    "steps": [
+      "Call even if it looks dead.",
+      "Say where it is, how big it is, and whether it is alive.",
+      "Wait nearby if you can."
+    ],
+    "dont": [
+      "Do not touch it or chase it.",
+      "Do not lift it by a hook or a line."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "more": [
+      {
+        "h": "Nesting or hatchlings",
+        "p": "Stay 50 yards from a nesting turtle and keep lights off. Do not pick up hatchlings. Report both."
+      }
+    ],
+    "also": [
+      [
+        "Viewing distances",
+        "https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances"
+      ]
+    ]
+  },
+  "t-tx": {
+    "org": "US National Park Service, Padre Island",
+    "url": "https://www.nps.gov/pais/learn/nature/stranded-or-injured-wildlife.htm",
+    "first": "Do not put it back in the water. Keep people, dogs and vehicles away.",
+    "date": "30 January 2025",
+    "steps": [
+      "Call even if you think it is dead. Cold turtles often look dead.",
+      "Say where it is, how big it is, how close to the surf, and whether it is alive.",
+      "Stay until someone arrives, if you can."
+    ],
+    "dont": [
+      "Do not touch it unless the hotline asks you to."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf. Watch for cars on beaches where people drive.",
+    "more": [
+      {
+        "h": "Nesting or hatchlings",
+        "p": "Report a nesting turtle or hatchlings at once. Protect them from traffic, and stay until a ranger comes. Make sure hatchlings reach the water, but do not touch them or place them in it."
+      }
+    ]
+  },
+  "t-pr": {
+    "org": "US Virgin Islands, Department of Planning and Natural Resources",
+    "url": "https://dpnr.vi.gov/ufaq/i-want-to-report-an-injured-distressed-or-dead-sea-turtle-who-do-i-call/",
+    "first": "Keep people, dogs and lights away. Do not put it back in the water.",
+    "steps": [
+      "In the US Virgin Islands, move hazards from around the turtle, but stay at least 6 feet (2 m) from it.",
+      "Say where it is, how big it is, and whether it is alive."
+    ],
+    "dont": [
+      "Do not touch it.",
+      "Do not pick up hatchlings or shine lights on them."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf."
+  },
+  "t-west": {
+    "org": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/topic/marine-life-distress/what-you-can-do",
+    "first": "Stay 50 yards (150 feet) back, and keep dogs away. Do not put it back in the water.",
+    "steps": [
+      "Call even if it looks dead. Turtles that wash up here are often stunned by the cold.",
+      "Take a photo, and wait nearby if you can."
+    ],
+    "dont": [
+      "Do not touch it, warm it or chase it."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "also": [
+      [
+        "Cold snaps and stunned turtles",
+        "https://www.fisheries.noaa.gov/feature-story/cold-snaps-and-stunned-sea-turtles"
+      ]
+    ]
+  },
+  "t-hi": {
+    "org": "Hawaii Division of Aquatic Resources",
+    "url": "https://dar.hawaii.gov/learn-explore/species/sea-turtles/protect-sea-turtles/",
+    "first": "Stay 10 feet (3 m) from a resting turtle. Green turtles sun themselves here, and that is normal.",
+    "steps": [
+      "Call if it is hurt, tangled, hooked or dead.",
+      "Say where it is, and wait nearby if you can."
+    ],
+    "dont": [
+      "Do not touch it.",
+      "Do not try to take out a hook."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "more": [
+      {
+        "h": "Nesting or hatchlings",
+        "p": "Stay 150 feet (45 m) from a nesting turtle. Stay 10 feet (3 m) from hatchlings, and never pick them up or carry them to the sea. Report both."
+      }
+    ]
+  },
+  "t-uk": {
+    "org": "UK and Irish Turtle Code",
+    "url": "https://strandings.com/wp-content/uploads/2025/11/UK-Turtle-Code.pdf",
+    "first": "Do not put it back in the sea, and do not decide it is dead. Keep dogs and people away.",
+    "date": "2025",
+    "steps": [
+      "Put on rubber gloves.",
+      "Wrap it in a dry towel. Leave the nostrils clear.",
+      "Set it down on its belly in a sheltered place.",
+      "If it does not move, raise the back of the shell to about 30 degrees so water can drain from its lungs.",
+      "Take photos, and send them to the rescuers."
+    ],
+    "dont": [
+      "Do not put a hard-shelled turtle back in the sea. The cold will kill it.",
+      "Do not warm it up. That has to be done slowly, by experts."
+    ],
+    "safe": "A large turtle can give a serious bite and a painful blow with a flipper. Watch the tide, and stay out of the sea.",
+    "more": [
+      {
+        "h": "A leatherback",
+        "p": "This is the huge one with a soft, ridged, black back. It can live in cold water, so it needs different help. Call first, and let the rescuers decide how to move it."
+      }
+    ],
+    "also": [
+      [
+        "British Divers Marine Life Rescue",
+        "https://bdmlr.org.uk/what-to-do-if"
+      ]
+    ],
+    "stepsH": "Turtle Code steps"
+  },
+  "t-ie": {
+    "org": "UK and Irish Turtle Code",
+    "url": "https://strandings.com/wp-content/uploads/2025/11/UK-Turtle-Code.pdf",
+    "first": "Do not put it back in the sea, and do not decide it is dead. Keep dogs and people away.",
+    "date": "2025",
+    "steps": [
+      "Put on rubber gloves.",
+      "Wrap it in a dry towel. Leave the nostrils clear.",
+      "Set it down on its belly in a sheltered place.",
+      "If it does not move, raise the back of the shell to about 30 degrees so water can drain from its lungs.",
+      "Take photos, and send them to the rescuers."
+    ],
+    "dont": [
+      "Do not put a hard-shelled turtle back in the sea. The cold will kill it.",
+      "Do not warm it up. That has to be done slowly, by experts."
+    ],
+    "safe": "A large turtle can give a serious bite and a painful blow with a flipper. Watch the tide, and stay out of the sea.",
+    "more": [
+      {
+        "h": "A leatherback",
+        "p": "This is the huge one with a soft, ridged, black back. It can live in cold water, so it needs different help. Call first, and let the rescuers decide how to move it."
+      }
+    ],
+    "stepsH": "Turtle Code steps",
+    "also": [
+      [
+        "Irish Whale and Dolphin Group, which took on turtles in 2023",
+        "https://iwdg.ie/iwdg-2023-strandings-summary-report/"
+      ]
+    ]
+  },
+  "t-ni": {
+    "org": "UK and Irish Turtle Code",
+    "url": "https://strandings.com/wp-content/uploads/2025/11/UK-Turtle-Code.pdf",
+    "first": "Do not put it back in the sea, and do not decide it is dead. Keep dogs and people away.",
+    "date": "2025",
+    "steps": [
+      "Put on rubber gloves.",
+      "Wrap it in a dry towel. Leave the nostrils clear.",
+      "Set it down on its belly in a sheltered place.",
+      "If it does not move, raise the back of the shell to about 30 degrees so water can drain from its lungs.",
+      "Take photos, and send them to the rescuers."
+    ],
+    "dont": [
+      "Do not put a hard-shelled turtle back in the sea. The cold will kill it.",
+      "Do not warm it up. That has to be done slowly, by experts."
+    ],
+    "safe": "A large turtle can give a serious bite and a painful blow with a flipper. Watch the tide, and stay out of the sea.",
+    "more": [
+      {
+        "h": "A leatherback",
+        "p": "This is the huge one with a soft, ridged, black back. It can live in cold water, so it needs different help. Call first, and let the rescuers decide how to move it."
+      }
+    ],
+    "also": [
+      [
+        "Department of Agriculture, Environment and Rural Affairs, which says wet cloth or seaweed, not a dry towel: ask when you call",
+        "https://www.daera-ni.gov.uk/articles/other-marine-animals-sharks-marine-turtles-jellyfish"
+      ]
+    ],
+    "stepsH": "Turtle Code steps"
+  },
+  "t-ca": {
+    "org": "Marine Animal Response Society",
+    "url": "https://marineanimals.ca/what-we-do/response/live-animal-response/",
+    "first": "Call at once, dead or alive. Stay back, and keep away from its head.",
+    "steps": [
+      "Say where it is, and stay nearby if you can.",
+      "Keep noise down, and keep people and pets away.",
+      "Take photos from where you are.",
+      "If the hotline tells you to, lay a damp towel over the head, shell and flippers."
+    ],
+    "dont": [
+      "Do not put it back in the water unless the hotline tells you to.",
+      "Do not hold it by the head or flippers.",
+      "Do not put it in a container of water."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "also": [
+      [
+        "Canadian Sea Turtle Network",
+        "https://seaturtle.ca/"
+      ]
+    ]
+  },
+  "t-ca2": {
+    "org": "Fisheries and Oceans Canada",
+    "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+    "first": "Call at once, dead or alive. Keep people and dogs back, and do not touch it.",
+    "date": "9 November 2026",
+    "steps": [
+      "Give the time and the place, how big it is, and any wounds or rope.",
+      "Take photos from where you are, and wait nearby if you can."
+    ],
+    "dont": [
+      "Do not touch it or feed it.",
+      "Do not put it back in the water."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf."
+  },
+  "t-nsw": {
+    "org": "NSW National Parks and Wildlife Service",
+    "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/sick-or-injured-animals/marine-wildlife-incidents",
+    "first": "Keep people and dogs back, and report it. Do not try to look after it yourself.",
+    "steps": [
+      "Describe the animal and its condition.",
+      "Give the exact place, and the best way to reach it."
+    ],
+    "dont": [
+      "Do not put it back in the water.",
+      "Do not touch nests, eggs or hatchlings."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "date": "12 March 2024"
+  },
+  "t-vic": {
+    "org": "Melbourne Zoo Marine Response Unit",
+    "url": "https://www.zoo.org.au/fighting-extinction/marine-response-unit",
+    "first": "Keep people and dogs back, and call. Turtles do not nest here, so one on the beach needs help.",
+    "steps": [
+      "Say where it is, how big it is, and whether it is alive.",
+      "Wait nearby if you can."
+    ],
+    "dont": [
+      "Do not put it back in the water.",
+      "Do not touch it."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "basic": true
+  },
+  "t-qld": {
+    "org": "Queensland Government",
+    "url": "https://www.qld.gov.au/environment/plants-animals/wildlife/marine-strandings/what-you-can-do",
+    "first": "Keep your distance, and keep dogs, children and lights away.",
+    "date": "4 March 2026",
+    "steps": [
+      "Say whether it is alive, what is wrong, how big it is, and any tags you can see.",
+      "Wait for the officer or responder."
+    ],
+    "dont": [
+      "Do not approach or touch it.",
+      "Do not put it back in the water."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf. Crocodiles live along the coast from near Gladstone north.",
+    "more": [
+      {
+        "h": "On a nesting beach",
+        "p": "Use only a small torch, of less than 100 lumens. <a href=\"https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/loggerhead-turtles\">Queensland Government</a>"
+      }
+    ]
+  },
+  "t-wa": {
+    "org": "Western Australia, Department of Biodiversity, Conservation and Attractions",
+    "url": "https://www.dbca.wa.gov.au/wildlife-and-ecosystems/living-with-native-wildlife/helping-sick-or-injured-native-wildlife",
+    "first": "Keep people, dogs and lights away, and call for advice.",
+    "steps": [
+      "Note where it is, the time and its condition."
+    ],
+    "dont": [
+      "Do not put it back in the water unless the helpline tells you to.",
+      "Do not feed it."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "more": [
+      {
+        "h": "Nesting or hatchlings",
+        "p": "Keep lights off, crouch low and stay at least 15 m (50 feet) from a turtle until she is digging. Do not stand over a nest or get between hatchlings and the sea. Let them make their own way."
+      }
+    ],
+    "also": [
+      [
+        "Turtle watching code",
+        "https://flatbacks.dbca.wa.gov.au/resources/code-of-conduct"
+      ],
+      [
+        "Watching hatchlings",
+        "https://flatbacks.dbca.wa.gov.au/watching-hatchlings"
+      ]
+    ],
+    "date": "30 June 2023"
+  },
+  "t-nt": {
+    "org": "Northern Territory Government",
+    "url": "https://daf.nt.gov.au/media/docs/publications/fisheries/marine-protected-species-in-the-northern-territory-identification-guide.pdf",
+    "first": "Keep people, dogs and lights away, and report it as soon as you can.",
+    "steps": [
+      "Describe the animal and its condition.",
+      "Give the exact place, and the best way to reach it."
+    ],
+    "dont": [
+      "Do not touch nesting turtles, eggs or hatchlings."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the water. Crocodiles live along this coast.",
+    "basic": true
+  },
+  "t-nz": {
+    "org": "Department of Conservation",
+    "url": "https://www.doc.govt.nz/nature/native-animals/marine-fish-and-reptiles/sea-turtles/",
+    "first": "Leave it where it is, and call at once. It is not resting. It is almost certainly sick.",
+    "steps": [
+      "Say where it is, how big it is, and whether it is alive.",
+      "A ranger will come, or tell you what to do."
+    ],
+    "dont": [
+      "Do not put it back in the water."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "more": [
+      {
+        "h": "Nesting",
+        "p": "Turtles do not nest in New Zealand. The sand is too cold."
+      }
+    ]
+  },
+  "e-noaa": {
+    "org": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/national/marine-life-distress/report-entangled-marine-mammal",
+    "first": "Stay 100 yards back, and call or radio now. In a boat with no phone signal, use VHF channel 16. Stay 500 yards from a right whale.",
+    "date": "26 June 2024",
+    "steps": [
+      "Note your GPS position, the time, and which way the whale is heading.",
+      "Take photos and video from where you are.",
+      "Stand by at a distance, if it is safe, until someone takes over."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "People have died trying to free a whale, including trained rescuers. Rope trailing behind it can catch your propeller.",
+    "also": [
+      [
+        "Risks and response",
+        "https://www.fisheries.noaa.gov/insight/entanglement-marine-life-risks-and-response"
+      ],
+      [
+        "Large whale response",
+        "https://www.fisheries.noaa.gov/national/marine-life-distress/large-whale-entanglement-response"
+      ]
+    ]
+  },
+  "e-ccs": {
+    "org": "Center for Coastal Studies",
+    "url": "https://coastalstudies.org/our-work/marine-animal-entanglement-rescue/maer-reporting/",
+    "first": "Stay 100 yards back, and call or radio now. In a boat with no phone signal, use VHF channel 16. Stay 500 yards from a right whale.",
+    "steps": [
+      "Note your position, the time, the name of your boat, the waves and the wind.",
+      "Describe the animal and the gear. Take photos or video if you can.",
+      "Be ready to stand by until the team comes, or ask another boat to take your place."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "People have died trying to free a whale, including trained rescuers. Rope trailing behind it can catch your propeller.",
+    "also": [
+      [
+        "NOAA Fisheries",
+        "https://www.fisheries.noaa.gov/national/marine-life-distress/report-entangled-marine-mammal"
+      ]
+    ]
+  },
+  "e-uk": {
+    "org": "British Divers Marine Life Rescue",
+    "url": "https://bdmlr.org.uk/bdmlr-large-whale-disentanglement-team",
+    "first": "Keep well away from it, and call now. At sea with no phone signal, call the Coastguard on VHF channel 16.",
+    "date": "19 July 2026",
+    "steps": [
+      "Give your position, and say which way the whale is heading.",
+      "Say what the rope or net looks like, and where it is on the whale.",
+      "Take photos or video from a distance."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "Freeing a whale is the most dangerous thing this team does, and even the team never gets into the water with one."
+  },
+  "e-ie": {
+    "org": "Irish Whale and Dolphin Group",
+    "url": "https://iwdg.ie/live-strandings/",
+    "first": "Keep well away from it, and call now. At sea with no phone signal, call the Coast Guard on VHF channel 16.",
+    "steps": [
+      "Give your position, and say which way the whale is heading.",
+      "Say what the rope or net looks like, and where it is on the whale.",
+      "Take photos or video from a distance."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "A whale in distress can thrash without warning, and trailing rope can catch your propeller.",
+    "basic": true
+  },
+  "e-ca": {
+    "org": "Fisheries and Oceans Canada",
+    "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+    "first": "Keep your distance, and call now. Do not try to free it.",
+    "date": "9 November 2026",
+    "steps": [
+      "Give your position, and say which way the whale is heading.",
+      "Describe the gear, and where it is on the whale.",
+      "Take photos or video using the zoom.",
+      "If you can do so safely, stand by at a distance."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "Whales in distress are unpredictable, and freeing one is very dangerous."
+  },
+  "e-nl": {
+    "org": "Whale Release and Strandings",
+    "url": "https://newfoundlandlabradorwhales.net/strandings",
+    "first": "Keep your distance, and call now. Never go near an entangled whale on your own.",
+    "steps": [
+      "Give your position, and say which way the whale is heading.",
+      "Describe the gear, and where it is on the whale.",
+      "Take photos or video from a distance."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "A whale’s tail can injure you badly."
+  },
+  "e-nsw": {
+    "org": "NSW National Parks and Wildlife Service",
+    "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/approaching-marine-mammals-in-nsw",
+    "first": "Watch from a distance, and call now. Do not approach it, go into the water or try to free it.",
+    "steps": [
+      "Give your position, and say which way the whale is heading and how fast.",
+      "Describe the rope or net, and photograph it from a distance. That helps rescuers bring the right gear."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "People have been seriously injured by whales and other marine mammals.",
+    "date": "1 August 2023"
+  },
+  "e-vic": {
+    "org": "Victoria, Conservation Regulator",
+    "url": "https://wildlife.vic.gov.au/wildlife-emergencies/whale-and-dolphin-emergencies",
+    "first": "Stay at least 300 m (985 feet) away, and call now. That goes for drones too.",
+    "date": "2 March 2023",
+    "steps": [
+      "Give your position, and say which way the whale is heading and how fast.",
+      "Describe the rope or net, and photograph it from a distance. That helps rescuers bring the right gear."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "Going near can put you and your boat in danger. Even trained crews work only by day, in good weather."
+  },
+  "e-qld": {
+    "org": "Queensland Government",
+    "url": "https://www.qld.gov.au/environment/plants-animals/wildlife/marine-strandings/what-you-can-do",
+    "first": "Stay at least 100 m (330 feet) from the whale, and 300 m (985 feet) in front of it or behind it. Call now, and do not try to free it.",
+    "date": "4 March 2026",
+    "steps": [
+      "Give your position, and say which way the whale is heading and how fast.",
+      "Describe the rope or net, and photograph it from a distance. That helps rescuers bring the right gear."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "A whale in distress can thrash without warning, and trailing rope can catch your propeller.",
+    "basic": true,
+    "also": [
+      [
+        "Approach distances",
+        "https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/watching-wildlife/watching-marine-mammals/rules-for-watching-marine-mammals"
+      ]
+    ]
+  },
+  "e-wa": {
+    "org": "Western Australia, Department of Biodiversity, Conservation and Attractions",
+    "url": "https://www.dbca.wa.gov.au/wildlife-and-ecosystems/living-with-native-wildlife/helping-sick-or-injured-native-wildlife",
+    "first": "Stay calm, keep your distance and call now. Do not try to free it.",
+    "steps": [
+      "Give your position, and say which way the whale is heading and how fast.",
+      "Describe the rope or net, and photograph it from a distance. That helps rescuers bring the right gear."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "Whales are powerful and can cause serious injuries.",
+    "date": "30 June 2023"
+  },
+  "e-sa": {
+    "org": "South Australia, National Parks and Wildlife Service",
+    "url": "https://www.environment.sa.gov.au/topics/animals-and-plants/living-with-wildlife/whales-dolphins",
+    "first": "Stay at least 100 m (330 feet) away, and call now. Do not try to free it.",
+    "steps": [
+      "Give your position, and say which way the whale is heading and how fast.",
+      "Describe the rope or net, and photograph it from a distance. That helps rescuers bring the right gear."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "A whale in distress can thrash without warning, and trailing rope can catch your propeller.",
+    "basic": true
+  },
+  "e-tas": {
+    "org": "Tasmania, Department of Natural Resources and Environment",
+    "url": "https://nre.tas.gov.au/wildlife-management/marine-conservation-program/marine-mammal-incident-response",
+    "first": "Keep your distance, and call now. Do not try to cut it free.",
+    "steps": [
+      "Give your position, and say which way the whale is heading and how fast.",
+      "Describe the rope or net, and photograph it from a distance. That helps rescuers bring the right gear."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "These are large wild animals, and going too close is a serious risk.",
+    "date": "4 May 2020"
+  },
+  "e-nt": {
+    "org": "Northern Territory Government",
+    "url": "https://daf.nt.gov.au/media/docs/publications/fisheries/marine-protected-species-in-the-northern-territory-identification-guide.pdf",
+    "first": "Keep your distance, and report it now. Do not try to free it.",
+    "steps": [
+      "Give your position, and say which way the whale is heading and how fast.",
+      "Describe the rope or net, and photograph it from a distance. That helps rescuers bring the right gear."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "A whale in distress can thrash without warning, and trailing rope can catch your propeller.",
+    "basic": true
+  },
+  "e-nz": {
+    "org": "Department of Conservation",
+    "url": "https://www.doc.govt.nz/nature/native-animals/sick-injured-and-dead-wildlife/",
+    "first": "Keep your distance, and call now. Do not try to free it.",
+    "steps": [
+      "Give your position, and say which way the whale is heading and how fast.",
+      "Describe the rope or net, and photograph it from a distance. That helps rescuers bring the right gear."
+    ],
+    "dont": [
+      "Do not cut or pull any rope, net or buoy, even one that trails behind.",
+      "Do not get into the water, for any reason.",
+      "Do not go directly behind the whale."
+    ],
+    "safe": "A whale in distress can thrash without warning, and trailing rope can catch your propeller."
+  },
+  "m-fl": {
+    "org": "Florida Fish and Wildlife Conservation Commission",
+    "url": "https://myfwc.com/research/manatee/information/support/contact/",
+    "first": "Call now, and watch it from where you are. Do not touch it, feed it or give it water.",
+    "steps": [
+      "Take photos or video. A biologist will call you back and ask for them.",
+      "Be ready to say how long you have watched it, and which public boat ramp is closest."
+    ],
+    "dont": [
+      "Do not touch it, push it or tie it.",
+      "Do not feed it or give it water. That is against the law.",
+      "Do not chase it, or come between a mother and her calf."
+    ],
+    "safe": "A manatee’s tail can knock you over. Do not get into the water to help it.",
+    "also": [
+      [
+        "Why manatees are rescued",
+        "https://myfwc.com/research/manatee/rescue-mortality-response/rescue/reasons/"
+      ],
+      [
+        "Manatees and paddlers",
+        "https://myfwc.com/education/wildlife/manatee/for-paddlers/"
+      ]
+    ]
+  },
+  "m-se": {
+    "org": "South Carolina Department of Natural Resources",
+    "url": "https://www.dnr.sc.gov/manatee/sight.htm",
+    "first": "Call now. Keep your distance, and stay out of its line of sight.",
+    "steps": [
+      "Take photos and video from a distance.",
+      "Give the exact place, and wait nearby if you can."
+    ],
+    "dont": [
+      "Do not touch it, push it or tie it.",
+      "Do not feed it or give it water. That is against the law.",
+      "Do not chase it, or come between a mother and her calf."
+    ],
+    "safe": "A manatee’s tail can knock you over. Do not get into the water to help it."
+  },
+  "m-ne": {
+    "org": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/topic/marine-life-distress/what-you-can-do",
+    "first": "Call now, and keep your distance. Manatees cannot live in cold water, so one this far north needs watching.",
+    "steps": [
+      "Take photos or video from a distance.",
+      "Give the exact place, the time, and which way it is swimming."
+    ],
+    "dont": [
+      "Do not touch it, push it or tie it.",
+      "Do not feed it or give it water. That is against the law.",
+      "Do not chase it, or come between a mother and her calf."
+    ],
+    "safe": "A manatee’s tail can knock you over. Do not get into the water to help it.",
+    "also": [
+      [
+        "US Fish and Wildlife Service, manatees",
+        "https://www.fws.gov/species/manatee-trichechus-manatus"
+      ]
+    ]
+  },
+  "m-gulf": {
+    "org": "Dauphin Island Sea Lab",
+    "url": "https://www.disl.edu/research/marine-mammal-research-program/manatee/",
+    "first": "Call now, and stay at least 100 feet (30 m) away.",
+    "steps": [
+      "Take photos or video from a distance.",
+      "Give the exact place, the time, and which way it is swimming."
+    ],
+    "dont": [
+      "Do not touch it, push it or tie it.",
+      "Do not feed it or give it water. That is against the law.",
+      "Do not chase it, or come between a mother and her calf."
+    ],
+    "safe": "A manatee’s tail can knock you over. Do not get into the water to help it."
+  },
+  "m-tx": {
+    "org": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/topic/marine-life-distress/what-you-can-do",
+    "first": "Call now, and keep your distance. The network wants to hear about every manatee in Texas.",
+    "steps": [
+      "Take photos or video from a distance.",
+      "Give the exact place, the time, and which way it is swimming."
+    ],
+    "dont": [
+      "Do not touch it, push it or tie it.",
+      "Do not feed it or give it water. That is against the law.",
+      "Do not chase it, or come between a mother and her calf."
+    ],
+    "safe": "A manatee’s tail can knock you over. Do not get into the water to help it.",
+    "also": [
+      [
+        "Texas Marine Mammal Stranding Network",
+        "https://www.dolphinrescue.org/report-a-stranded-marine-mammal"
+      ]
+    ]
+  },
+  "m-pr": {
+    "org": "Puerto Rico, Department of Natural and Environmental Resources",
+    "url": "https://www.drna.pr.gov/wp-content/uploads/2019/03/manati-enredado-2.pdf",
+    "first": "Call now. If it is caught in a line, do not try to take the line off.",
+    "date": "March 2019",
+    "steps": [
+      "Give the exact place, with coordinates if you have them.",
+      "Take photos or video from a distance."
+    ],
+    "dont": [
+      "Do not touch it, push it or tie it.",
+      "Do not feed it or give it water. That is against the law.",
+      "Do not chase it, or come between a mother and her calf."
+    ],
+    "safe": "A manatee’s tail can knock you over. Do not get into the water to help it."
+  },
+  "w-qc": {
+    "org": "Fisheries and Oceans Canada, Quebec",
+    "url": "https://www.qc.dfo-mpo.gc.ca/en/dead-or-distress-marine-mammals",
+    "first": "Keep people and dogs back. Do not touch or move it.",
+    "steps": [
+      "Give the time and the place, with coordinates if you can.",
+      "Describe the animal, any wounds and any rope or net.",
+      "Take a photo from where you are."
+    ],
+    "dont": [
+      "Do not try to put it back in the water."
+    ],
+    "safe": "Marine mammals can pass diseases to people. A tail blow can injure you. Stay out of the surf.",
+    "also": [
+      [
+        "What to report",
+        "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html"
+      ]
+    ],
+    "basic": true
+  },
+  "w-north": {
+    "org": "Fisheries and Oceans Canada",
+    "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+    "first": "Keep people and dogs back. Do not touch or move it.",
+    "date": "9 November 2026",
+    "steps": [
+      "Give the time and the place, with coordinates if you can.",
+      "Describe the animal, how it is behaving, any wounds and any rope or net.",
+      "Take a photo from where you are."
+    ],
+    "dont": [
+      "Do not try to put it back in the water."
+    ],
+    "safe": "Marine mammals can pass diseases to people. A tail blow can injure you. Stay out of the surf."
+  }
+}

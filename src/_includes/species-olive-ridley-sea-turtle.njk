@@ -177,8 +177,7 @@
 <ul class="orca-points">
   <li><strong>Do not push it back in.</strong> It may be too weak to swim.</li>
   <li><strong>If she is digging,</strong> stay back, keep dogs away and tell a lifeguard.</li>
-  <li><strong>In California,</strong> call NOAA's sea turtle line, <a class="tel" href="tel:+15625064315">(562) 506-4315</a>.</li>
-  <li><strong>In Oregon and Washington,</strong> call the West Coast stranding hotline, <a class="tel" href="tel:+18667676114">(866) 767-6114</a>.</li>
+  <li><strong>In California, Oregon and Washington,</strong> call the West Coast stranding hotline, {{ rescue.contacts["noaa-wc"] | contact | safe }}.</li>
 </ul>
 <details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fisheries.noaa.gov/feature-story/first-ever-nesting-olive-ridley-sea-turtles-california">NOAA Fisheries, California's nests (2026)</a>; <a href="https://www.fisheries.noaa.gov/report">NOAA Fisheries, report a stranding</a>; <a href="https://www.opb.org/article/2025/01/03/oregon-sees-uptick-in-sea-turtles-washing-ashore/">Oregon Public Broadcasting (2025)</a>; <a href="https://www.aquariumofpacific.org/news/story/rescued_olive_ridley_sea_turtle_returns_home_after_receiving_months_of_care_at_the_aquarium_of_the_pacific">Aquarium of the Pacific (2025)</a>, the Pismo Beach turtle.</p></details>
 
@@ -190,10 +189,10 @@
 <table class="where-table">
   <thead><tr><th scope="col">Where you are</th><th scope="col">Alive</th><th scope="col">Dead</th></tr></thead>
   <tbody>
-    <tr><th scope="row">England and Wales</th><td data-l="Alive">British Divers Marine Life Rescue, <a class="tel" href="tel:+441825765546">01825 765546</a>, day or night</td><td data-l="Dead">Strandings line, <a class="tel" href="tel:+448006520333">0800 652 0333</a></td></tr>
-    <tr><th scope="row">Scotland</th><td data-l="Alive">The same number, or the Scottish SPCA, <a class="tel" href="tel:+443000999999">03000 999 999</a></td><td data-l="Dead">Scottish strandings scheme, <a class="tel" href="tel:+447979245893">07979 245893</a></td></tr>
-    <tr><th scope="row">Northern Ireland</th><td data-l="Alive">Environment department, <a class="tel" href="tel:+442890569421">028 9056 9421</a></td><td data-l="Dead">The same number</td></tr>
-    <tr><th scope="row">Ireland</th><td data-l="Alive">Irish Whale and Dolphin Group, <a class="tel" href="tel:+3539728118">(097) 28118</a></td><td data-l="Dead">Report it to the same group, in its app or at <a href="https://report.iwdg.ie/">report.iwdg.ie</a></td></tr>
+    <tr><th scope="row">England and Wales</th><td data-l="Alive">British Divers Marine Life Rescue, {{ rescue.contacts["bdmlr"] | contact | safe }}, day or night</td><td data-l="Dead">Strandings line, {{ rescue.contacts["csip"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Scotland</th><td data-l="Alive">The same number, or the Scottish SPCA, {{ rescue.contacts["sspca"] | contact | safe }}, 9 a.m. to 5 p.m.</td><td data-l="Dead">Scottish strandings scheme, {{ rescue.contacts["smass"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Northern Ireland</th><td data-l="Alive">British Divers Marine Life Rescue, {{ rescue.contacts["bdmlr"] | contact | safe }}</td><td data-l="Dead">Environment department, {{ rescue.contacts["daera"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Ireland</th><td data-l="Alive">Irish Whale and Dolphin Group, {{ rescue.contacts["iwdg"] | contact | safe }}</td><td data-l="Dead">Report it to the same group, in its app or at <a href="https://report.iwdg.ie/">report.iwdg.ie</a></td></tr>
   </tbody>
 </table>
 <p>Sea turtles are protected by law in England, Wales, Scotland, Northern Ireland and Ireland. Harming, keeping or trading in one, alive or dead, can be prosecuted.</p>

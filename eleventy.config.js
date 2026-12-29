@@ -189,6 +189,8 @@ export default function (eleventyConfig) {
   // `amazon` URL above, and scripts/check.mjs fails the build if the two are mixed up.
   eleventyConfig.addFilter('amazonLink', (asin) => `${amazon(asin)}?tag=${siteData.amazonTag}`);
   eleventyConfig.addFilter('bookBySlug', (books, slug) => books.find((b) => b.slug === slug));
+  // A rescue number or address from src/_data/rescue.json, as a link to tap: {{ rescue.contacts["bdmlr"] | contact | safe }}.
+  eleventyConfig.addFilter('contact', (c) => (c.tel ? `<a class="tel" href="tel:${c.tel}">${c.show}</a>` : `<a class="tel" href="mailto:${c.email}">${c.email}</a>`));
   eleventyConfig.addFilter('contains', (s, x) => String(s).includes(x));
   eleventyConfig.addFilter('where', (arr, key, val) => arr.filter((x) => x[key] === val));
 

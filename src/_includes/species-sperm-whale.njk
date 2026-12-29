@@ -267,14 +267,14 @@
 <table class="where-table">
   <thead><tr><th scope="col">Where you are</th><th scope="col">Who to contact</th></tr></thead>
   <tbody>
-    <tr><th scope="row">England, Scotland, Wales or Northern Ireland, alive</th><td data-l="Contact">British Divers Marine Life Rescue, <a class="tel" href="tel:+441825765546">01825 765546</a>, at any hour</td></tr>
-    <tr><th scope="row">England or Wales, dead</th><td data-l="Contact">The strandings program, <a class="tel" href="tel:+448006520333">0800 652 0333</a></td></tr>
-    <tr><th scope="row">Scotland, dead</th><td data-l="Contact">The Scottish strandings scheme, call or text <a class="tel" href="tel:+447979245893">07979 245893</a></td></tr>
-    <tr><th scope="row">Northern Ireland, dead</th><td data-l="Contact">The Marine Wildlife Team, <a class="tel" href="mailto:marine.wildlife@daera-ni.gov.uk">marine.wildlife@daera-ni.gov.uk</a></td></tr>
-    <tr><th scope="row">Ireland, alive or dead</th><td data-l="Contact">The Irish Whale and Dolphin Group, <a class="tel" href="tel:+3539728118">(097) 28118</a> for a live one, or <a href="https://iwdg.ie/report-a-stranding/">its report page</a></td></tr>
+    <tr><th scope="row">England, Scotland, Wales or Northern Ireland, alive</th><td data-l="Contact">British Divers Marine Life Rescue, {{ rescue.contacts["bdmlr"] | contact | safe }}, at any hour</td></tr>
+    <tr><th scope="row">England or Wales, dead</th><td data-l="Contact">The strandings program, {{ rescue.contacts["csip"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Scotland, dead</th><td data-l="Contact">The Scottish strandings scheme, call or text {{ rescue.contacts["smass"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Northern Ireland, dead</th><td data-l="Contact">The Marine Wildlife Team, {{ rescue.contacts["daera"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Ireland, alive or dead</th><td data-l="Contact">The Irish Whale and Dolphin Group, {{ rescue.contacts["iwdg"] | contact | safe }} for a live one, or <a href="https://iwdg.ie/report-a-stranding/">its report page</a></td></tr>
   </tbody>
 </table>
-<p>It is an offence in all four UK nations to disturb a whale on purpose. In England, Wales and Scotland being reckless about it counts too.</p>
+<p>It is an offense in all four UK nations to disturb a whale on purpose. In England, Wales and Scotland being reckless about it counts too.</p>
 <details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://iwdg.ie/?p=46199">Irish Whale and Dolphin Group (2020)</a>; <a href="https://hwdt.org/sperm-whale">Hebridean Whale and Dolphin Trust, sperm whale</a>; <a href="https://hwdt.org/news/scotlands-cetaceans">Hebridean Whale and Dolphin Trust</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6080757">IJsseldijk and others (2018)</a>; <a href="https://marine.gov.scot/sma/assessment/case-study-scottish-marine-animal-stranding-scheme">Scotland's Marine Assessment (2020)</a>; <a href="https://bdmlr.org.uk/?p=8716">British Divers Marine Life Rescue (2023)</a>; <a href="https://iwdg.ie/?p=97381">Irish Whale and Dolphin Group (2025)</a>; <a href="https://bdmlr.org.uk/animal/sperm-whale">British Divers Marine Life Rescue, sperm whale</a>; <a href="https://nhm.ac.uk/take-part/monitor-and-encourage-nature/uk-whale-and-dolphin-strandings.html">Natural History Museum, strandings</a>; <a href="https://strandings.org/smass/report/">Scottish strandings scheme</a>; <a href="https://www.daera-ni.gov.uk/articles/cetaceans-whales-dolphins-and-porpoises">Northern Ireland environment department</a>; <a href="https://iwdg.ie/report-a-stranding/">Irish Whale and Dolphin Group, report a stranding</a>; <a href="https://www.legislation.gov.uk/ukpga/1981/69/section/9">Wildlife and Countryside Act 1981, section 9</a>; <a href="https://www.nature.scot/node/1936910">NatureScot</a>; <a href="https://www.legislation.gov.uk/uksi/1994/2716/regulation/39">1994 Regulations, regulation 39 (Scotland)</a>.</p></details>
 
 <h2 id="numbers">How many sperm whales are left?</h2>

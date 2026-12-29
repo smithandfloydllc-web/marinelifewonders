@@ -1,0 +1,1729 @@
+{
+  "checked": "2026-12-29",
+  "contacts": {
+    "noaa-ne": {
+      "org": "NOAA Fisheries, Northeast hotline",
+      "show": "(866) 755-6622",
+      "tel": "+18667556622",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "17 December 2025",
+      "hours": "24 hours"
+    },
+    "noaa-se": {
+      "org": "NOAA Fisheries, Southeast marine mammal hotline",
+      "show": "(877) 942-5343",
+      "tel": "+18779425343",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "7 October 2026",
+      "hours": "24 hours"
+    },
+    "noaa-se-turtle": {
+      "org": "NOAA Fisheries, Southeast sea turtle line",
+      "show": "(844) 732-8785",
+      "tel": "+18447328785",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "7 October 2026"
+    },
+    "noaa-wc": {
+      "org": "NOAA Fisheries, West Coast hotline",
+      "show": "(866) 767-6114",
+      "tel": "+18667676114",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "9 October 2026",
+      "hours": "24 hours"
+    },
+    "noaa-wc-entangled": {
+      "org": "NOAA Fisheries, West Coast entangled whale hotline",
+      "show": "(877) 767-9425",
+      "tel": "+18777679425",
+      "url": "https://www.fisheries.noaa.gov/national/marine-life-distress/report-entangled-marine-mammal",
+      "date": "26 June 2024",
+      "hours": "24 hours"
+    },
+    "noaa-ak": {
+      "org": "NOAA Fisheries, Alaska hotline",
+      "show": "(877) 925-7773",
+      "tel": "+18779257773",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "30 April 2024",
+      "hours": "24 hours"
+    },
+    "noaa-hi": {
+      "org": "NOAA Marine Wildlife Hotline, Hawaii",
+      "show": "(888) 256-9840",
+      "tel": "+18882569840",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "22 December 2026",
+      "hours": "24 hours"
+    },
+    "noaa-law": {
+      "org": "NOAA Office of Law Enforcement",
+      "show": "(800) 853-1964",
+      "tel": "+18008531964",
+      "url": "https://www.fisheries.noaa.gov/national/enforcement/report-violation"
+    },
+    "orca-sightings": {
+      "org": "Orca Network, whale sightings",
+      "show": "(866) 672-2638",
+      "tel": "+18666722638",
+      "url": "https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances"
+    },
+    "ifaw-cape": {
+      "org": "International Fund for Animal Welfare, Cape Cod",
+      "show": "(508) 743-9548",
+      "tel": "+15087439548",
+      "url": "https://www.ifaw.org/campaigns/strandings"
+    },
+    "mass-audubon": {
+      "org": "Mass Audubon, Wellfleet Bay",
+      "show": "(508) 349-2615",
+      "tel": "+15083492615",
+      "url": "https://www.massaudubon.org/news/press-room/2025/as-stranding-season-begins-mass-audubon-asks-for-the-public-s-help-in-keeping-sea-turtles-safe",
+      "date": "10 November 2025",
+      "hours": "24 hours",
+      "press": "Then press 2"
+    },
+    "ccs": {
+      "org": "Center for Coastal Studies",
+      "show": "(800) 900-3622",
+      "tel": "+18009003622",
+      "url": "https://coastalstudies.org/our-work/marine-animal-entanglement-rescue/maer-reporting/"
+    },
+    "neaq": {
+      "org": "New England Aquarium",
+      "show": "(617) 973-5247",
+      "tel": "+16179735247",
+      "url": "https://www.neaq.org/cold-stunned-sea-turtle-frequently-asked-questions/",
+      "hours": "24 hours"
+    },
+    "ny": {
+      "org": "New York Stranding Hotline",
+      "show": "(631) 369-9829",
+      "tel": "+16313699829",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "17 December 2025"
+    },
+    "va": {
+      "org": "Virginia Aquarium",
+      "show": "(757) 385-7575",
+      "tel": "+17573857575",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "17 December 2025"
+    },
+    "nc-turtle": {
+      "org": "North Carolina Sea Turtle Stranding Network",
+      "show": "(252) 241-7367",
+      "tel": "+12522417367",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "7 October 2026"
+    },
+    "nc-north": {
+      "org": "Outer Banks Marine Mammal Stranding Network",
+      "show": "(252) 455-9654",
+      "tel": "+12524559654",
+      "url": "https://www.dncr.nc.gov/news/press-releases/2026/11/02/report-manatee-sightings-marine-mammal-stranding-networks",
+      "date": "2 November 2026",
+      "hours": "24 hours"
+    },
+    "nc-central": {
+      "org": "North Carolina Aquariums",
+      "show": "(252) 241-5119",
+      "tel": "+12522415119",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "7 October 2026",
+      "hours": "24 hours"
+    },
+    "nc-south": {
+      "org": "University of North Carolina Wilmington",
+      "show": "(910) 515-7354",
+      "tel": "+19105157354",
+      "url": "https://uncw.edu/research/major-programs/marine-mammal-stranding/manatee-sighting",
+      "hours": "24 hours"
+    },
+    "sc": {
+      "org": "South Carolina Department of Natural Resources",
+      "show": "(800) 922-5431",
+      "tel": "+18009225431",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "7 October 2026",
+      "hours": "24 hours"
+    },
+    "fwc": {
+      "org": "Florida Wildlife Alert Hotline",
+      "show": "(888) 404-3922",
+      "tel": "+18884043922",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "7 October 2026"
+    },
+    "al-turtle": {
+      "org": "Alabama Sea Turtle Stranding Network",
+      "show": "(866) 732-8878",
+      "tel": "+18667328878",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "7 October 2026"
+    },
+    "disl": {
+      "org": "Dauphin Island Sea Lab, manatees",
+      "show": "(866) 493-5803",
+      "tel": "+18664935803",
+      "url": "https://www.disl.edu/research/marine-mammal-research-program/manatee/"
+    },
+    "tx-mammal": {
+      "org": "Texas Marine Mammal Stranding Network",
+      "show": "(800) 962-6625",
+      "tel": "+18009626625",
+      "url": "https://www.dolphinrescue.org/report-a-stranded-marine-mammal",
+      "hours": "24 hours"
+    },
+    "tx-turtle": {
+      "org": "Texas Sea Turtle Hotline",
+      "show": "(866) 887-8535",
+      "tel": "+18668878535",
+      "url": "https://www.nps.gov/pais/learn/nature/stranded-or-injured-wildlife.htm",
+      "date": "30 January 2025",
+      "hours": "24 hours"
+    },
+    "pais-hatch": {
+      "org": "Padre Island National Seashore, Hatchling Hotline (recorded)",
+      "show": "(361) 949-7163",
+      "tel": "+13619497163",
+      "url": "https://www.nps.gov/pais/planyourvisit/hatchlingreleases.htm",
+      "hours": "24 hours"
+    },
+    "pr": {
+      "org": "Puerto Rico Marine Mammal Stranding Hotline",
+      "show": "(787) 538-4684",
+      "tel": "+17875384684",
+      "url": "https://www.fisheries.noaa.gov/report",
+      "date": "7 October 2026"
+    },
+    "star": {
+      "org": "Sea Turtle Assistance and Rescue, US Virgin Islands",
+      "show": "(340) 690-0474",
+      "tel": "+13406900474",
+      "url": "https://dpnr.vi.gov/ufaq/i-want-to-report-an-injured-distressed-or-dead-sea-turtle-who-do-i-call/",
+      "hours": "24 hours"
+    },
+    "tmmc": {
+      "org": "The Marine Mammal Center, Mendocino to San Luis Obispo",
+      "show": "(415) 289-7325",
+      "tel": "+14152897325",
+      "url": "https://www.marinemammalcenter.org/contact"
+    },
+    "bdmlr": {
+      "org": "British Divers Marine Life Rescue",
+      "show": "01825 765546",
+      "tel": "+441825765546",
+      "url": "https://bdmlr.org.uk/what-to-do-if",
+      "date": "19 July 2026",
+      "hours": "24 hours"
+    },
+    "csip": {
+      "org": "Cetacean Strandings Investigation Programme, England and Wales",
+      "show": "0800 652 0333",
+      "tel": "+448006520333",
+      "url": "https://ukstrandings.org/"
+    },
+    "rspca": {
+      "org": "RSPCA, England and Wales",
+      "show": "0300 1234 999",
+      "tel": "+443001234999",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/wildlife/seals/help"
+    },
+    "sspca": {
+      "org": "Scottish SPCA",
+      "show": "03000 999 999",
+      "tel": "+443000999999",
+      "url": "https://www.scottishspca.org/contact/",
+      "date": "31 May 2026",
+      "hours": "9 a.m. to 5 p.m. every day"
+    },
+    "smass": {
+      "org": "Scottish Marine Animal Stranding Scheme, call or text",
+      "show": "07979 245893",
+      "tel": "+447979245893",
+      "url": "https://strandings.org/report/",
+      "date": "8 January 2026"
+    },
+    "exploris": {
+      "org": "Exploris seal rescue, Portaferry",
+      "show": "028 4272 8062",
+      "tel": "+442842728062",
+      "url": "https://www.daera-ni.gov.uk/articles/seals",
+      "date": "9 December 2026"
+    },
+    "daera": {
+      "org": "Northern Ireland, Department of Agriculture, Environment and Rural Affairs",
+      "show": null,
+      "tel": null,
+      "url": "https://www.daera-ni.gov.uk/articles/seals",
+      "date": "9 December 2026",
+      "hours": "Not staffed out of hours",
+      "email": "marine.wildlife@daera-ni.gov.uk"
+    },
+    "iwdg": {
+      "org": "Irish Whale and Dolphin Group, live strandings",
+      "show": "097 28118",
+      "tel": "+3539728118",
+      "url": "https://iwdg.ie/live-strandings/"
+    },
+    "sri": {
+      "org": "Seal Rescue Ireland",
+      "show": "087 195 5393",
+      "tel": "+353871955393",
+      "url": "https://www.louthcoco.ie/louth_county_council/public-news/louth-county-council-issue-warning-over-seal-disturbances/",
+      "hours": "24 hours"
+    },
+    "ucc-turtle": {
+      "org": "University College Cork, turtle strandings",
+      "show": "087 135 4938",
+      "tel": "+353871354938",
+      "url": "https://strandings.com/wp-content/uploads/2025/11/UK-Turtle-Code.pdf",
+      "date": "November 2025",
+      "hours": "24 hours"
+    },
+    "ca-bc": {
+      "org": "Fisheries and Oceans Canada, British Columbia",
+      "show": "1-800-465-4336",
+      "tel": "+18004654336",
+      "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+      "date": "9 November 2026",
+      "hours": "24 hours"
+    },
+    "ca-qc": {
+      "org": "Quebec Marine Mammal Emergency Response Network",
+      "show": "1-877-722-5346",
+      "tel": "+18777225346",
+      "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+      "date": "9 November 2026",
+      "hours": "24 hours"
+    },
+    "ca-mars": {
+      "org": "Marine Animal Response Society",
+      "show": "1-866-567-6277",
+      "tel": "+18665676277",
+      "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+      "date": "9 November 2026",
+      "hours": "24 hours"
+    },
+    "ca-turtle": {
+      "org": "Canadian Sea Turtle Network",
+      "show": "1-888-729-4667",
+      "tel": "+18887294667",
+      "url": "https://seaturtle.ca/sea-turtle-patrol/",
+      "hours": "24 hours"
+    },
+    "ca-nl": {
+      "org": "Whale Release and Strandings",
+      "show": "1-888-895-3003",
+      "tel": "+18888953003",
+      "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+      "date": "9 November 2026",
+      "hours": "24 hours"
+    },
+    "ca-nwt-i": {
+      "org": "Fisheries and Oceans Canada, Inuvik",
+      "show": "1-867-777-7500",
+      "tel": "+18677777500",
+      "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+      "date": "9 November 2026",
+      "hours": "24 hours"
+    },
+    "ca-nwt-y": {
+      "org": "Fisheries and Oceans Canada, Yellowknife",
+      "show": "1-867-669-4900",
+      "tel": "+18676694900",
+      "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+      "date": "9 November 2026",
+      "hours": "24 hours"
+    },
+    "ca-nu": {
+      "org": "Fisheries and Oceans Canada, Iqaluit",
+      "show": "1-867-979-8000",
+      "tel": "+18679798000",
+      "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+      "date": "9 November 2026",
+      "hours": "24 hours"
+    },
+    "nsw-npws": {
+      "org": "NSW National Parks and Wildlife Service",
+      "show": "1300 072 757",
+      "tel": "+611300072757",
+      "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/sick-or-injured-animals/marine-wildlife-incidents",
+      "date": "12 March 2024"
+    },
+    "orrca": {
+      "org": "ORRCA, whales, dolphins, seals and dugongs",
+      "show": "02 9415 3333",
+      "tel": "+61294153333",
+      "url": "https://www.orrca.org.au/pages/hotline",
+      "hours": "24 hours"
+    },
+    "wires": {
+      "org": "WIRES, New South Wales",
+      "show": "1300 094 737",
+      "tel": "+611300094737",
+      "url": "https://www.nationalparks.nsw.gov.au/get-inspired/stories/what-to-do-when-you-come-across-sick-or-injured-wildlife"
+    },
+    "vic-whale": {
+      "org": "Victoria, Whale and Dolphin Emergency Hotline",
+      "show": "1300 136 017",
+      "tel": "+611300136017",
+      "url": "https://wildlife.vic.gov.au/wildlife-emergencies/whale-and-dolphin-emergencies",
+      "date": "2 March 2023"
+    },
+    "vic-mru": {
+      "org": "Melbourne Zoo Marine Response Unit",
+      "show": "1300 245 678",
+      "tel": "+611300245678",
+      "url": "https://www.zoo.org.au/fighting-extinction/marine-response-unit"
+    },
+    "qld": {
+      "org": "Queensland Government, wildlife line",
+      "show": "1300 130 372",
+      "tel": "+611300130372",
+      "url": "https://www.qld.gov.au/environment/plants-animals/wildlife/marine-strandings/what-you-can-do",
+      "date": "4 March 2026",
+      "press": "Then press 1"
+    },
+    "wa": {
+      "org": "Wildcare Helpline, Western Australia",
+      "show": "08 9474 9055",
+      "tel": "+61894749055",
+      "url": "https://www.dbca.wa.gov.au/wildlife-and-ecosystems/living-with-native-wildlife/helping-sick-or-injured-native-wildlife",
+      "date": "30 June 2023"
+    },
+    "sa-adl": {
+      "org": "National Parks and Wildlife Service, Adelaide and Mount Lofty Ranges",
+      "show": "0427 556 676",
+      "tel": "+61427556676",
+      "url": "https://www.parks.sa.gov.au/park-management/what-to-do-if-you-find-an-injured-animal/dolphin-whale-strandings"
+    },
+    "sa-west": {
+      "org": "National Parks and Wildlife Service, Ceduna, Far West, Eyre Peninsula and Port Lincoln",
+      "show": "08 8688 3223",
+      "tel": "+61886883223",
+      "url": "https://www.parks.sa.gov.au/park-management/what-to-do-if-you-find-an-injured-animal/dolphin-whale-strandings"
+    },
+    "sa-ki": {
+      "org": "National Parks and Wildlife Service, Kangaroo Island",
+      "show": "0477 334 898",
+      "tel": "+61477334898",
+      "url": "https://www.parks.sa.gov.au/park-management/what-to-do-if-you-find-an-injured-animal/dolphin-whale-strandings"
+    },
+    "sa-lc": {
+      "org": "National Parks and Wildlife Service, Limestone Coast",
+      "show": "08 7424 5770",
+      "tel": "+61874245770",
+      "url": "https://www.parks.sa.gov.au/park-management/what-to-do-if-you-find-an-injured-animal/dolphin-whale-strandings"
+    },
+    "sa-rm": {
+      "org": "National Parks and Wildlife Service, Riverland and Murraylands",
+      "show": "0417 192 335",
+      "tel": "+61417192335",
+      "url": "https://www.parks.sa.gov.au/park-management/what-to-do-if-you-find-an-injured-animal/dolphin-whale-strandings"
+    },
+    "sa-yp": {
+      "org": "National Parks and Wildlife Service, Yorke Peninsula and Mid-North",
+      "show": "0417 883 678",
+      "tel": "+61417883678",
+      "url": "https://www.parks.sa.gov.au/park-management/what-to-do-if-you-find-an-injured-animal/dolphin-whale-strandings"
+    },
+    "tas": {
+      "org": "Tasmania, Marine Conservation Program (Whale Hotline)",
+      "show": "0427 942 537",
+      "tel": "+61427942537",
+      "url": "https://nre.tas.gov.au/wildlife-management/marine-conservation-program/marine-mammal-incident-response",
+      "date": "4 May 2020"
+    },
+    "nt-wildcare": {
+      "org": "Wildcare, Northern Territory",
+      "show": "08 8988 6121",
+      "tel": "+61889886121",
+      "url": "https://kb.rspca.org.au/knowledge-base/who-should-i-contact-about-injured-wildlife/",
+      "date": "18 September 2026",
+      "hours": "7 a.m. to 8 p.m."
+    },
+    "nt-wildcare-2": {
+      "org": "Wildcare, Northern Territory, second number",
+      "show": "0408 885 341",
+      "tel": "+61408885341",
+      "url": "https://kb.rspca.org.au/knowledge-base/who-should-i-contact-about-injured-wildlife/",
+      "date": "18 September 2026",
+      "hours": "7 a.m. to 8 p.m."
+    },
+    "nt": {
+      "org": "Marine WildWatch, Northern Territory",
+      "show": "1800 453 941",
+      "tel": "+611800453941",
+      "url": "https://daf.nt.gov.au/media/docs/publications/fisheries/marine-protected-species-in-the-northern-territory-identification-guide.pdf",
+      "date": "June 2020"
+    },
+    "au-ead": {
+      "org": "Emergency Animal Disease Hotline",
+      "show": "1800 675 888",
+      "tel": "+611800675888",
+      "url": "https://www.qld.gov.au/environment/plants-animals/wildlife/marine-strandings/what-you-can-do",
+      "date": "4 March 2026"
+    },
+    "doc": {
+      "org": "Department of Conservation, 0800 DOC HOT",
+      "show": "0800 362 468",
+      "tel": "+64800362468",
+      "url": "https://www.doc.govt.nz/nature/native-animals/sick-injured-and-dead-wildlife/",
+      "hours": "24 hours"
+    },
+    "mpi": {
+      "org": "Biosecurity New Zealand, pest and disease hotline",
+      "show": "0800 80 99 66",
+      "tel": "+64800809966",
+      "url": "https://www.doc.govt.nz/our-work/wildlife-health/avian-influenza/how-you-can-help-with-h5-bird-flu/",
+      "date": "14 December 2026"
+    },
+    "sea-alliance": {
+      "org": "Scottish Entanglement Alliance",
+      "show": "07929 762765",
+      "tel": "+447929762765",
+      "url": "https://www.scottishentanglement.org/report-an-entanglement"
+    }
+  },
+  "places": {
+    "us-cape": {
+      "name": "Cape Cod and southeast Massachusetts",
+      "flu": "us",
+      "sos": "us"
+    },
+    "us-ne": {
+      "name": "Maine to Virginia",
+      "flu": "us",
+      "sos": "us",
+      "sub": "not Cape Cod"
+    },
+    "us-se": {
+      "name": "North Carolina, South Carolina, Georgia",
+      "flu": "us",
+      "sos": "us"
+    },
+    "florida": {
+      "name": "Florida",
+      "flu": "us",
+      "sos": "us"
+    },
+    "us-gulf": {
+      "name": "Alabama, Mississippi, Louisiana",
+      "flu": "us",
+      "sos": "us"
+    },
+    "texas": {
+      "name": "Texas",
+      "flu": "us",
+      "sos": "us"
+    },
+    "us-pr": {
+      "name": "Puerto Rico and US Virgin Islands",
+      "flu": "us",
+      "sos": "us"
+    },
+    "us-west": {
+      "name": "California, Oregon, Washington",
+      "flu": "uswest",
+      "sos": "us"
+    },
+    "alaska": {
+      "name": "Alaska",
+      "flu": "us",
+      "sos": "us"
+    },
+    "hawaii": {
+      "name": "Hawaii",
+      "flu": "us",
+      "sos": "us"
+    },
+    "england": {
+      "name": "England",
+      "flu": "gb",
+      "sos": "uk"
+    },
+    "wales": {
+      "name": "Wales",
+      "flu": "gb",
+      "sos": "uk"
+    },
+    "scotland": {
+      "name": "Scotland",
+      "flu": "gb",
+      "sos": "uk"
+    },
+    "northern-ireland": {
+      "name": "Northern Ireland",
+      "flu": "",
+      "sos": "uk"
+    },
+    "ireland": {
+      "name": "Ireland",
+      "flu": "",
+      "sos": "ie"
+    },
+    "ca-bc": {
+      "name": "British Columbia",
+      "flu": "ca",
+      "sos": "ca"
+    },
+    "ca-quebec": {
+      "name": "Quebec",
+      "flu": "ca",
+      "sos": "ca"
+    },
+    "ca-maritimes": {
+      "name": "New Brunswick, Nova Scotia, Prince Edward Island",
+      "flu": "ca",
+      "sos": "ca"
+    },
+    "ca-nl": {
+      "name": "Newfoundland and Labrador",
+      "flu": "ca",
+      "sos": "ca"
+    },
+    "ca-north": {
+      "name": "Nunavut and Northwest Territories",
+      "flu": "ca",
+      "sos": "ca"
+    },
+    "nsw": {
+      "name": "New South Wales",
+      "flu": "au",
+      "sos": "au"
+    },
+    "victoria": {
+      "name": "Victoria",
+      "flu": "au",
+      "sos": "au"
+    },
+    "queensland": {
+      "name": "Queensland",
+      "flu": "au",
+      "sos": "au"
+    },
+    "western-australia": {
+      "name": "Western Australia",
+      "flu": "au",
+      "sos": "au"
+    },
+    "south-australia": {
+      "name": "South Australia",
+      "flu": "au",
+      "sos": "au"
+    },
+    "tasmania": {
+      "name": "Tasmania",
+      "flu": "au",
+      "sos": "au"
+    },
+    "northern-territory": {
+      "name": "Northern Territory",
+      "flu": "au",
+      "sos": "au"
+    },
+    "new-zealand": {
+      "name": "New Zealand",
+      "flu": "nz",
+      "sos": "nz"
+    }
+  },
+  "menu": [
+    {
+      "id": "united-states",
+      "name": "United States",
+      "ask": "Which part of the United States?",
+      "sub": [
+        "us-cape",
+        "us-ne",
+        "us-se",
+        "florida",
+        "us-gulf",
+        "texas",
+        "us-pr",
+        "us-west",
+        "alaska",
+        "hawaii"
+      ]
+    },
+    {
+      "id": "england",
+      "name": "England"
+    },
+    {
+      "id": "wales",
+      "name": "Wales"
+    },
+    {
+      "id": "scotland",
+      "name": "Scotland"
+    },
+    {
+      "id": "northern-ireland",
+      "name": "Northern Ireland"
+    },
+    {
+      "id": "ireland",
+      "name": "Ireland"
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "ask": "Which part of Canada?",
+      "sub": [
+        "ca-bc",
+        "ca-quebec",
+        "ca-maritimes",
+        "ca-nl",
+        "ca-north"
+      ]
+    },
+    {
+      "id": "australia",
+      "name": "Australia",
+      "ask": "Which state or territory?",
+      "sub": [
+        "nsw",
+        "victoria",
+        "queensland",
+        "western-australia",
+        "south-australia",
+        "tasmania",
+        "northern-territory"
+      ]
+    },
+    {
+      "id": "new-zealand",
+      "name": "New Zealand"
+    }
+  ],
+  "sos": {
+    "us": {
+      "text": "Call 911. At sea, call the Coast Guard on VHF channel 16.",
+      "url": "https://www.fisheries.noaa.gov/insight/entanglement-marine-life-risks-and-response"
+    },
+    "uk": {
+      "text": "Call 999 and ask for the Coastguard. At sea, send a Mayday on VHF channel 16.",
+      "url": "https://www.gov.uk/guidance/hm-coastguard-rescue-coordination-centre-contact-details"
+    },
+    "ie": {
+      "text": "Call 112 or 999 and ask for the Coast Guard.",
+      "url": "https://112.ie/"
+    },
+    "ca": {
+      "text": "Call 911.",
+      "url": "https://www.novascotia.ca/911-emergency-when-call"
+    },
+    "au": {
+      "text": "Call 000.",
+      "url": "https://www.qld.gov.au/emergency/emergencies-services/assistance/triple-000"
+    },
+    "nz": {
+      "text": "Call 111.",
+      "url": "https://www.police.govt.nz/contact-us/111-police-emergency"
+    }
+  },
+  "flu": {
+    "us": {
+      "text": "Seals can catch H5N1, and it can pass to people and pets. Do not touch a seal, alive or dead, and keep pets away.",
+      "org": "NOAA Fisheries",
+      "url": "https://www.fisheries.noaa.gov/west-coast/marine-life-distress/frequent-questions-washington-seal-stranding-event",
+      "date": "October 2024"
+    },
+    "uswest": {
+      "text": "H5N1 reached California’s elephant seals in February 2026. The risk to the public is low, but it can pass between animals and people. Do not touch a seal, alive or dead, and do not let pets near one.",
+      "org": "California State Parks",
+      "url": "https://www.parks.ca.gov/NewsRelease/1485",
+      "date": "February 2026"
+    },
+    "gb": {
+      "text": "Bird flu was found in gray seals in Norfolk and Cornwall in 2025. Do not touch a dead seal, and keep dogs away. Report one that died of an unknown cause.",
+      "org": "GOV.UK",
+      "url": "https://www.gov.uk/government/publications/bird-flu-avian-influenza-findings-in-non-avian-wildlife/confirmed-findings-of-influenza-of-avian-origin-in-non-avian-wildlife",
+      "date": "November 2026"
+    },
+    "ca": {
+      "text": "H5N1 killed harbor seals in the St. Lawrence in 2022. The risk to people is thought to be low, but do not go near a sick or dead seal, do not touch it, and keep pets away.",
+      "org": "Whales Online",
+      "url": "https://baleinesendirect.org/en/le-phoque-commun-du-saint-laurent-touche-par-la-grippe-aviaire/",
+      "date": "August 2022"
+    },
+    "au": {
+      "text": "H5 bird flu reached mainland Australia in 2026, and it has since been found in mammals. Do not touch a sick or dead animal. Note where it is, take a photo from a distance, and report it to the Emergency Animal Disease Hotline, <a class=\"tel\" href=\"tel:+611800675888\">1800 675 888</a>.",
+      "org": "Wildlife Health Australia",
+      "url": "https://wildlifehealthaustralia.com.au/News-Room/News-Media-Releases/Incident-H5N1-high-pathogenicity-avian-influenza-H5-bird-flu-in-wildlife-Australia-ongoing",
+      "date": "7 October 2026"
+    },
+    "nz": {
+      "text": "Seals can catch H5 bird flu. If you see three or more sick or dead seals or birds together, do not touch them. Report them to Biosecurity New Zealand on <a class=\"tel\" href=\"tel:+64800809966\">0800 80 99 66</a>.",
+      "org": "Department of Conservation",
+      "url": "https://www.doc.govt.nz/our-work/wildlife-health/avian-influenza/how-you-can-help-with-h5-bird-flu/",
+      "date": "14 December 2026"
+    }
+  },
+  "cards": {
+    "whale": {
+      "us-cape": {
+        "call": "ifaw-cape",
+        "advice": "w-ifaw",
+        "more": [
+          [
+            "noaa-ne",
+            "If you cannot get through"
+          ]
+        ]
+      },
+      "us-ne": {
+        "call": "noaa-ne",
+        "advice": "w-noaa",
+        "more": [
+          [
+            "ny",
+            "New York"
+          ],
+          [
+            "va",
+            "Virginia"
+          ]
+        ]
+      },
+      "us-se": {
+        "call": "noaa-se",
+        "advice": "w-noaa",
+        "more": [
+          [
+            "sc",
+            "South Carolina"
+          ],
+          [
+            "nc-central",
+            "North Carolina, central coast"
+          ],
+          [
+            "nc-south",
+            "North Carolina, southern coast"
+          ]
+        ]
+      },
+      "florida": {
+        "call": "fwc",
+        "advice": "w-noaa",
+        "more": [
+          [
+            "noaa-se",
+            "If you cannot get through"
+          ]
+        ]
+      },
+      "us-gulf": {
+        "call": "noaa-se",
+        "advice": "w-noaa"
+      },
+      "texas": {
+        "call": "tx-mammal",
+        "advice": "w-tx",
+        "more": [
+          [
+            "noaa-se",
+            "If you cannot get through"
+          ]
+        ]
+      },
+      "us-pr": {
+        "call": "noaa-se",
+        "advice": "w-noaa",
+        "more": [
+          [
+            "pr",
+            "Puerto Rico"
+          ]
+        ]
+      },
+      "us-west": {
+        "call": "noaa-wc",
+        "advice": "w-noaa-west",
+        "more": [
+          [
+            "tmmc",
+            "California, Mendocino to San Luis Obispo"
+          ]
+        ]
+      },
+      "alaska": {
+        "call": "noaa-ak",
+        "advice": "w-noaa"
+      },
+      "hawaii": {
+        "call": "noaa-hi",
+        "advice": "w-hi"
+      },
+      "england": {
+        "call": "bdmlr",
+        "advice": "w-bdmlr",
+        "dead": "csip"
+      },
+      "wales": {
+        "call": "bdmlr",
+        "advice": "w-bdmlr",
+        "dead": "csip"
+      },
+      "scotland": {
+        "call": "bdmlr",
+        "advice": "w-bdmlr",
+        "more": [
+          [
+            "sspca",
+            "Second choice"
+          ]
+        ],
+        "dead": "smass"
+      },
+      "northern-ireland": {
+        "call": "bdmlr",
+        "advice": "w-daera",
+        "dead": "daera"
+      },
+      "ireland": {
+        "call": "iwdg",
+        "advice": "w-iwdg",
+        "note": "Report a dead one on the <a href=\"https://iwdg.ie/report-a-stranding/\">group’s website</a>."
+      },
+      "ca-bc": {
+        "call": "ca-bc",
+        "advice": "w-dfo"
+      },
+      "ca-quebec": {
+        "call": "ca-qc",
+        "advice": "w-qc"
+      },
+      "ca-maritimes": {
+        "call": "ca-mars",
+        "advice": "w-mars"
+      },
+      "ca-nl": {
+        "call": "ca-nl",
+        "advice": "w-nl"
+      },
+      "ca-north": {
+        "call": "ca-nu",
+        "advice": "w-north",
+        "more": [
+          [
+            "ca-nwt-y",
+            "Northwest Territories, Yellowknife"
+          ],
+          [
+            "ca-nwt-i",
+            "Northwest Territories, Inuvik"
+          ]
+        ]
+      },
+      "nsw": {
+        "call": "orrca",
+        "advice": "w-nsw",
+        "more": [
+          [
+            "nsw-npws",
+            "National Parks"
+          ]
+        ]
+      },
+      "victoria": {
+        "call": "vic-whale",
+        "advice": "w-vic"
+      },
+      "queensland": {
+        "call": "qld",
+        "advice": "w-qld"
+      },
+      "western-australia": {
+        "call": "wa",
+        "advice": "w-wa"
+      },
+      "south-australia": {
+        "call": "sa-adl",
+        "advice": "w-sa",
+        "more": [
+          [
+            "sa-west",
+            "Far West, Eyre Peninsula, Port Lincoln"
+          ],
+          [
+            "sa-ki",
+            "Kangaroo Island"
+          ],
+          [
+            "sa-lc",
+            "Limestone Coast"
+          ],
+          [
+            "sa-rm",
+            "Riverland and Murraylands"
+          ],
+          [
+            "sa-yp",
+            "Yorke Peninsula and Mid-North"
+          ]
+        ],
+        "press": "This number is for Adelaide and the Mount Lofty Ranges. Other districts are listed below."
+      },
+      "tasmania": {
+        "call": "tas",
+        "advice": "w-tas"
+      },
+      "northern-territory": {
+        "call": "nt",
+        "advice": "w-nt"
+      },
+      "new-zealand": {
+        "call": "doc",
+        "advice": "w-nz"
+      }
+    },
+    "seal": {
+      "us-cape": {
+        "call": "ifaw-cape",
+        "advice": "s-ifaw",
+        "more": [
+          [
+            "noaa-ne",
+            "If you cannot get through"
+          ]
+        ]
+      },
+      "us-ne": {
+        "call": "noaa-ne",
+        "advice": "s-noaa",
+        "more": [
+          [
+            "ny",
+            "New York"
+          ],
+          [
+            "va",
+            "Virginia"
+          ]
+        ]
+      },
+      "us-se": {
+        "call": "noaa-se",
+        "advice": "s-noaa-se"
+      },
+      "florida": {
+        "call": "fwc",
+        "advice": "s-noaa-se"
+      },
+      "us-gulf": {
+        "call": "noaa-se",
+        "advice": "s-noaa-se"
+      },
+      "texas": {
+        "call": "tx-mammal",
+        "advice": "s-noaa-se"
+      },
+      "us-pr": {
+        "call": "noaa-se",
+        "advice": "s-noaa-se"
+      },
+      "us-west": {
+        "call": "noaa-wc",
+        "advice": "s-west",
+        "more": [
+          [
+            "tmmc",
+            "California, Mendocino to San Luis Obispo"
+          ]
+        ]
+      },
+      "alaska": {
+        "call": "noaa-ak",
+        "advice": "s-ak"
+      },
+      "hawaii": {
+        "call": "noaa-hi",
+        "advice": "s-hi"
+      },
+      "england": {
+        "call": "bdmlr",
+        "advice": "s-en",
+        "more": [
+          [
+            "rspca",
+            "Second choice"
+          ]
+        ],
+        "dead": "csip"
+      },
+      "wales": {
+        "call": "bdmlr",
+        "advice": "s-wa",
+        "more": [
+          [
+            "rspca",
+            "Second choice"
+          ]
+        ],
+        "dead": "csip"
+      },
+      "scotland": {
+        "call": "bdmlr",
+        "advice": "s-sc",
+        "more": [
+          [
+            "sspca",
+            "By day"
+          ]
+        ],
+        "dead": "smass"
+      },
+      "northern-ireland": {
+        "call": "exploris",
+        "advice": "s-ni",
+        "more": [
+          [
+            "bdmlr",
+            "If you cannot get through"
+          ]
+        ],
+        "dead": "daera"
+      },
+      "ireland": {
+        "call": "sri",
+        "advice": "s-ie"
+      },
+      "ca-bc": {
+        "call": "ca-bc",
+        "advice": "s-bc"
+      },
+      "ca-quebec": {
+        "call": "ca-qc",
+        "advice": "s-qc"
+      },
+      "ca-maritimes": {
+        "call": "ca-mars",
+        "advice": "s-mars"
+      },
+      "ca-nl": {
+        "call": "ca-nl",
+        "advice": "s-nl"
+      },
+      "ca-north": {
+        "call": "ca-nu",
+        "advice": "s-nl",
+        "more": [
+          [
+            "ca-nwt-y",
+            "Northwest Territories, Yellowknife"
+          ],
+          [
+            "ca-nwt-i",
+            "Northwest Territories, Inuvik"
+          ]
+        ]
+      },
+      "nsw": {
+        "call": "orrca",
+        "advice": "s-nsw",
+        "more": [
+          [
+            "nsw-npws",
+            "National Parks"
+          ]
+        ]
+      },
+      "victoria": {
+        "call": "vic-mru",
+        "advice": "s-vic"
+      },
+      "queensland": {
+        "call": "qld",
+        "advice": "s-qld"
+      },
+      "western-australia": {
+        "call": "wa",
+        "advice": "s-wa-au"
+      },
+      "south-australia": {
+        "call": "sa-adl",
+        "advice": "s-sa",
+        "more": [
+          [
+            "sa-west",
+            "Far West, Eyre Peninsula, Port Lincoln"
+          ],
+          [
+            "sa-ki",
+            "Kangaroo Island"
+          ],
+          [
+            "sa-lc",
+            "Limestone Coast"
+          ],
+          [
+            "sa-rm",
+            "Riverland and Murraylands"
+          ],
+          [
+            "sa-yp",
+            "Yorke Peninsula and Mid-North"
+          ]
+        ],
+        "press": "This number is for Adelaide and the Mount Lofty Ranges. Other districts are listed below."
+      },
+      "tasmania": {
+        "call": "tas",
+        "advice": "s-tas"
+      },
+      "northern-territory": {
+        "call": "nt",
+        "advice": "w-nt"
+      },
+      "new-zealand": {
+        "call": "doc",
+        "advice": "s-nz"
+      }
+    },
+    "turtle": {
+      "us-cape": {
+        "call": "mass-audubon",
+        "advice": "t-cape",
+        "press": "Then press 2",
+        "more": [
+          [
+            "ccs",
+            "Tangled in rope at sea"
+          ],
+          [
+            "noaa-ne",
+            "If you cannot get through"
+          ]
+        ]
+      },
+      "us-ne": {
+        "call": "noaa-ne",
+        "advice": "t-ne",
+        "more": [
+          [
+            "neaq",
+            "Boston north through New Hampshire"
+          ],
+          [
+            "ny",
+            "New York"
+          ],
+          [
+            "va",
+            "Virginia"
+          ]
+        ]
+      },
+      "us-se": {
+        "call": "noaa-se-turtle",
+        "advice": "t-se",
+        "more": [
+          [
+            "nc-turtle",
+            "North Carolina"
+          ],
+          [
+            "sc",
+            "South Carolina"
+          ]
+        ]
+      },
+      "florida": {
+        "call": "fwc",
+        "advice": "t-fl"
+      },
+      "us-gulf": {
+        "call": "noaa-se-turtle",
+        "advice": "t-gulf",
+        "more": [
+          [
+            "al-turtle",
+            "Alabama"
+          ]
+        ]
+      },
+      "texas": {
+        "call": "tx-turtle",
+        "advice": "t-tx"
+      },
+      "us-pr": {
+        "call": "noaa-se-turtle",
+        "advice": "t-pr",
+        "more": [
+          [
+            "star",
+            "US Virgin Islands"
+          ]
+        ]
+      },
+      "us-west": {
+        "call": "noaa-wc",
+        "advice": "t-west"
+      },
+      "alaska": {
+        "call": "noaa-ak",
+        "advice": "t-west"
+      },
+      "hawaii": {
+        "call": "noaa-hi",
+        "advice": "t-hi"
+      },
+      "england": {
+        "call": "bdmlr",
+        "advice": "t-uk",
+        "more": [
+          [
+            "rspca",
+            "Second choice"
+          ]
+        ],
+        "dead": "csip"
+      },
+      "wales": {
+        "call": "bdmlr",
+        "advice": "t-uk",
+        "more": [
+          [
+            "rspca",
+            "Second choice"
+          ]
+        ],
+        "dead": "csip"
+      },
+      "scotland": {
+        "call": "bdmlr",
+        "advice": "t-uk",
+        "more": [
+          [
+            "sspca",
+            "By day"
+          ]
+        ],
+        "dead": "smass"
+      },
+      "northern-ireland": {
+        "call": "bdmlr",
+        "advice": "t-ni",
+        "dead": "daera"
+      },
+      "ireland": {
+        "call": "iwdg",
+        "advice": "t-ie",
+        "more": [
+          [
+            "ucc-turtle",
+            "If you cannot get through"
+          ]
+        ]
+      },
+      "ca-bc": {
+        "call": "ca-bc",
+        "advice": "t-ca2"
+      },
+      "ca-quebec": {
+        "call": "ca-qc",
+        "advice": "t-ca2"
+      },
+      "ca-maritimes": {
+        "call": "ca-turtle",
+        "advice": "t-ca"
+      },
+      "ca-nl": {
+        "call": "ca-nl",
+        "advice": "t-ca2",
+        "more": [
+          [
+            "ca-turtle",
+            "Sea turtle line"
+          ]
+        ]
+      },
+      "nsw": {
+        "call": "nsw-npws",
+        "advice": "t-nsw",
+        "more": [
+          [
+            "wires",
+            "Wildlife rescue"
+          ]
+        ]
+      },
+      "victoria": {
+        "call": "vic-mru",
+        "advice": "t-vic"
+      },
+      "queensland": {
+        "call": "qld",
+        "advice": "t-qld"
+      },
+      "western-australia": {
+        "call": "wa",
+        "advice": "t-wa"
+      },
+      "northern-territory": {
+        "call": "nt",
+        "advice": "t-nt",
+        "more": [
+          [
+            "nt-wildcare",
+            "If you cannot get through"
+          ],
+          [
+            "nt-wildcare-2",
+            "Or"
+          ]
+        ]
+      },
+      "new-zealand": {
+        "call": "doc",
+        "advice": "t-nz"
+      }
+    },
+    "entangled": {
+      "us-cape": {
+        "call": "ccs",
+        "advice": "e-ccs",
+        "more": [
+          [
+            "noaa-ne",
+            "If you cannot get through"
+          ]
+        ]
+      },
+      "us-ne": {
+        "call": "noaa-ne",
+        "advice": "e-noaa",
+        "more": [
+          [
+            "ccs",
+            "Massachusetts, Rhode Island, New Hampshire"
+          ]
+        ]
+      },
+      "us-se": {
+        "call": "noaa-se",
+        "advice": "e-noaa"
+      },
+      "florida": {
+        "call": "noaa-se",
+        "advice": "e-noaa"
+      },
+      "us-gulf": {
+        "call": "noaa-se",
+        "advice": "e-noaa"
+      },
+      "texas": {
+        "call": "noaa-se",
+        "advice": "e-noaa"
+      },
+      "us-pr": {
+        "call": "noaa-se",
+        "advice": "e-noaa"
+      },
+      "us-west": {
+        "call": "noaa-wc-entangled",
+        "advice": "e-noaa"
+      },
+      "alaska": {
+        "call": "noaa-ak",
+        "advice": "e-noaa"
+      },
+      "hawaii": {
+        "call": "noaa-hi",
+        "advice": "e-noaa"
+      },
+      "england": {
+        "call": "bdmlr",
+        "advice": "e-uk"
+      },
+      "wales": {
+        "call": "bdmlr",
+        "advice": "e-uk"
+      },
+      "northern-ireland": {
+        "call": "bdmlr",
+        "advice": "e-uk"
+      },
+      "scotland": {
+        "call": "bdmlr",
+        "advice": "e-uk",
+        "more": [
+          [
+            "sea-alliance",
+            "Second choice"
+          ]
+        ]
+      },
+      "ireland": {
+        "call": "iwdg",
+        "advice": "e-ie"
+      },
+      "ca-bc": {
+        "call": "ca-bc",
+        "advice": "e-ca"
+      },
+      "ca-quebec": {
+        "call": "ca-qc",
+        "advice": "e-ca"
+      },
+      "ca-maritimes": {
+        "call": "ca-mars",
+        "advice": "e-ca"
+      },
+      "ca-nl": {
+        "call": "ca-nl",
+        "advice": "e-nl"
+      },
+      "ca-north": {
+        "call": "ca-nu",
+        "advice": "e-ca",
+        "more": [
+          [
+            "ca-nwt-y",
+            "Northwest Territories, Yellowknife"
+          ],
+          [
+            "ca-nwt-i",
+            "Northwest Territories, Inuvik"
+          ]
+        ]
+      },
+      "nsw": {
+        "call": "orrca",
+        "advice": "e-nsw",
+        "more": [
+          [
+            "nsw-npws",
+            "National Parks"
+          ]
+        ]
+      },
+      "victoria": {
+        "call": "vic-whale",
+        "advice": "e-vic"
+      },
+      "queensland": {
+        "call": "qld",
+        "advice": "e-qld"
+      },
+      "western-australia": {
+        "call": "wa",
+        "advice": "e-wa"
+      },
+      "south-australia": {
+        "call": "sa-adl",
+        "advice": "e-sa",
+        "more": [
+          [
+            "sa-west",
+            "Far West, Eyre Peninsula, Port Lincoln"
+          ],
+          [
+            "sa-ki",
+            "Kangaroo Island"
+          ],
+          [
+            "sa-lc",
+            "Limestone Coast"
+          ],
+          [
+            "sa-rm",
+            "Riverland and Murraylands"
+          ],
+          [
+            "sa-yp",
+            "Yorke Peninsula and Mid-North"
+          ]
+        ],
+        "press": "This number is for Adelaide and the Mount Lofty Ranges. Other districts are listed below."
+      },
+      "tasmania": {
+        "call": "tas",
+        "advice": "e-tas"
+      },
+      "northern-territory": {
+        "call": "nt",
+        "advice": "e-nt"
+      },
+      "new-zealand": {
+        "call": "doc",
+        "advice": "e-nz"
+      }
+    },
+    "manatee": {
+      "florida": {
+        "call": "fwc",
+        "advice": "m-fl",
+        "press": "On a cell phone in Florida you can also dial *FWC"
+      },
+      "us-se": {
+        "call": "noaa-se",
+        "advice": "m-se",
+        "more": [
+          [
+            "sc",
+            "South Carolina"
+          ],
+          [
+            "nc-north",
+            "North Carolina, Outer Banks"
+          ],
+          [
+            "nc-central",
+            "North Carolina, central coast"
+          ],
+          [
+            "nc-south",
+            "North Carolina, southern coast"
+          ]
+        ]
+      },
+      "us-gulf": {
+        "call": "noaa-se",
+        "advice": "m-gulf",
+        "more": [
+          [
+            "disl",
+            "Alabama and Mississippi"
+          ]
+        ]
+      },
+      "texas": {
+        "call": "tx-mammal",
+        "advice": "m-tx"
+      },
+      "us-pr": {
+        "call": "pr",
+        "advice": "m-pr"
+      },
+      "us-ne": {
+        "call": "noaa-ne",
+        "advice": "m-ne",
+        "more": [
+          [
+            "va",
+            "Virginia"
+          ]
+        ]
+      },
+      "us-cape": {
+        "call": "ifaw-cape",
+        "advice": "m-ne",
+        "more": [
+          [
+            "noaa-ne",
+            "If you cannot get through"
+          ]
+        ]
+      }
+    },
+    "all": {
+      "us-cape": {
+        "call": "noaa-ne",
+        "note": "Each animal has its own number below."
+      },
+      "us-ne": {
+        "call": "noaa-ne"
+      },
+      "us-se": {
+        "call": "noaa-se",
+        "note": "A turtle has its own number below."
+      },
+      "florida": {
+        "call": "fwc",
+        "note": "A whale in ropes has its own number below."
+      },
+      "us-gulf": {
+        "call": "noaa-se",
+        "note": "A turtle has its own number below."
+      },
+      "texas": {
+        "call": "tx-mammal",
+        "note": "A turtle and a whale in ropes have their own number below."
+      },
+      "us-pr": {
+        "call": "noaa-se",
+        "note": "A turtle and a manatee have their own number below."
+      },
+      "us-west": {
+        "call": "noaa-wc",
+        "note": "A whale in ropes has its own number below."
+      },
+      "alaska": {
+        "call": "noaa-ak"
+      },
+      "hawaii": {
+        "call": "noaa-hi"
+      },
+      "england": {
+        "call": "bdmlr",
+        "dead": "csip"
+      },
+      "wales": {
+        "call": "bdmlr",
+        "dead": "csip"
+      },
+      "scotland": {
+        "call": "bdmlr",
+        "dead": "smass"
+      },
+      "northern-ireland": {
+        "call": "bdmlr",
+        "dead": "daera",
+        "note": "A seal has its own number below."
+      },
+      "ireland": {
+        "call": "iwdg",
+        "note": "A seal has its own number below."
+      },
+      "ca-bc": {
+        "call": "ca-bc"
+      },
+      "ca-quebec": {
+        "call": "ca-qc"
+      },
+      "ca-maritimes": {
+        "call": "ca-mars",
+        "note": "A turtle has its own number below."
+      },
+      "ca-nl": {
+        "call": "ca-nl"
+      },
+      "ca-north": {
+        "call": "ca-nu"
+      },
+      "nsw": {
+        "call": "orrca",
+        "note": "A turtle has its own number below."
+      },
+      "victoria": {
+        "call": "vic-whale",
+        "note": "A seal and a turtle have their own number below."
+      },
+      "queensland": {
+        "call": "qld"
+      },
+      "western-australia": {
+        "call": "wa"
+      },
+      "south-australia": {
+        "call": "sa-adl",
+        "press": "This number is for Adelaide and the Mount Lofty Ranges. Other districts are listed below."
+      },
+      "tasmania": {
+        "call": "tas"
+      },
+      "northern-territory": {
+        "call": "nt"
+      },
+      "new-zealand": {
+        "call": "doc"
+      }
+    }
+  }
+}

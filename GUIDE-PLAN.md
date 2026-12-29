@@ -61,9 +61,9 @@ Answer each of these on the matching page.
 
 | Page | Problem | Status |
 | --- | --- | --- |
-| Sea turtle on the beach | Says "Do not touch or move the turtle" with no exception. On Cape Cod Bay, Mass Audubon asks people to move a cold-stunned turtle above the high tide line, cover it with dry seaweed and call | Batch 1 |
-| Sea turtle on the beach | Sends UK and Irish readers to the leatherback page. The advice for hard-shelled turtles is elsewhere | Batch 1 |
-| All six stranding guides | Every number in the tables is American | Batch 1 |
+| Sea turtle on the beach | Says "Do not touch or move the turtle" with no exception. On Cape Cod Bay, Mass Audubon asks people to move a cold-stunned turtle above the high tide line, cover it with dry seaweed and call | Corrected on `guides-1` |
+| Sea turtle on the beach | Sends UK and Irish readers to the leatherback page. The advice for hard-shelled turtles is elsewhere | Corrected on `guides-1` |
+| All six stranding guides | Every number in the tables is American | Corrected on `guides-1` |
 | Mariana Trench animals | Called the Mariana snailfish the deepest fish ever collected. Two caught at 8,022 m in the Japan Trench hold that record | Corrected |
 | Sea turtle life cycle | The table left out Kemp's ridley, olive ridley and flatback, and hid the flatback's 50 eggs | Corrected |
 | Marine mammals hub, endangered animals | Tables said "See profile" where the figure should be | Corrected |
@@ -332,7 +332,7 @@ One branch per batch, each from the latest `main`, stopping for review as with t
 
 | Batch | Branch | Pages | Status |
 | --- | --- | --- | --- |
-| 1 | `guides-1` | The six stranding guides | |
+| 1 | `guides-1` | The six stranding guides | Built 29 December 2026, waiting for review |
 | 2 | `guides-2` | Pressure calculator, Depth Explorer, ocean zones, Challenger Deep, Mariana Trench animals | |
 | 3 | `guides-3` | Dolphin vs porpoise, seal vs sea lion, manatee vs dugong, are orcas dolphins, types of whales with the quiz | |
 | 4 | `guides-4` | The four sea turtle guides | |
