@@ -1,0 +1,307 @@
+# Guide page plan
+
+A plan only. Nothing here has been built. Written on 29 December 2026.
+
+It covers the 39 guide, hub and tool pages that have not had the full upgrade. Three already have: ocean pollution, whale size comparison and "What could I see?". Three on the list are partly done and say so: Start here, ocean animal records, and when and where to see marine animals. The book pages, legal pages, home, about and search are not guides and are left out.
+
+**How the counts were made.** Words are what a visitor sees with the folds closed, without the quiz or the citation box. Sources are links to other sites, without photo credits. "What they came to do" is my reading of each page. I have no search figures for the guides, so a search list like the one for the animal pages would sharpen it.
+
+## In short
+
+1. **Start with the six stranding guides.** They are the only pages where a gap could hurt an animal or a person. One already gives advice that conflicts with our Kemp's ridley page.
+2. **Join six pages into others.** That turns 39 pages into 33.
+3. **Use five short formats, not one long recipe.** Most guides should end up between 500 and 2,000 words.
+
+## Fix first
+
+Found while reading. None of these is fixed yet.
+
+| Page | Problem |
+| --- | --- |
+| Sea turtle on the beach | Says "Do not touch or move the turtle" with no exception. On Cape Cod Bay, Mass Audubon asks people to move a cold-stunned turtle above the high tide line, cover it with dry seaweed and call. Our Kemp's ridley page says so |
+| Sea turtle on the beach | Sends UK and Irish readers to the leatherback page. The advice for hard-shelled turtles is on the loggerhead, hawksbill, green and Kemp's ridley pages |
+| All six stranding guides | Every number in the tables is American. Only the turtle guide points UK and Irish readers anywhere |
+| Mariana Trench animals | Calls the Mariana snailfish "the deepest fish ever collected". Three of our other pages give that record to two snailfish caught deeper, in the Japan Trench, in 2022 |
+| Sea turtle life cycle | The table leaves out Kemp's ridley, olive ridley and flatback. "Usually about 100" eggs hides the flatback's 50 |
+| Marine mammals hub, endangered animals | Tables say "See profile" where the figure should be. The manatee is Vulnerable (2023) |
+| Dolphin vs porpoise, deep sea fish | A dash stands in for a missing fact in each table |
+| Tools hub | Says the whale size tool has six animals. It has 16 |
+| Records, best books, depth explorer, when and where | Research remarks left on the page, such as "we left out popular claims we could not trace" |
+
+## The five guide formats
+
+These replace the animal recipe. No height tool, recording, month guide or story is required. Use one only where it does the job.
+
+| Format | For | What the first phone screen must do | Then | Words |
+| --- | --- | --- | --- | --- |
+| **Act now** | Strandings, entanglement | Give the right number and the first action | Steps, what not to do, what to say on the call. Law and background last | 400 to 700 |
+| **Tell apart** | Look-alikes, identification | Let the visitor pick what they saw | Drawings to one scale, the one best clue, what fools people, where each lives | 800 to 1,400 |
+| **Explain** | How something works | Answer the question and show the main display | One idea per section, each with a display that carries it | 1,200 to 2,000 |
+| **Find your way** | Hubs, lists | Offer the choices | One line per link. No facts that belong on another page | 300 to 700 |
+| **Tool** | Calculators, explorers | Be the tool, already showing a result | How to read it, a table for people without JavaScript | 400 to 1,200 |
+
+Rules for all five:
+
+- Say each thing once. Drop any FAQ that repeats the table above it.
+- Open and read every source. Figures match across the site.
+- Britain and Ireland are included wherever the subject applies there.
+- The page works without JavaScript, and the useful part prints.
+- Nothing a visitor types or picks is sent or stored.
+- The useful thing must do what a paragraph cannot: use the visitor's own place, date or photo, show true size, work from a real data file, or be something to print and take along.
+
+## The pages
+
+Each count is words, then sources.
+
+### Found an animal in trouble (Act now)
+
+**Found a stranded animal** `/conservation/found-a-stranded-animal/` (572 words, 4 sources)
+- **Came to:** find out who to call, now, on a phone.
+- **Missing:** the UK and Ireland, a choice by place, and one list of numbers. The same table is repeated across the guides.
+- **Build:** a "who do I call?" finder. Pick the place and the animal, and get one number to tap and the first three actions. The other five guides use the same finder, already set to their animal. Each region prints as a beach card.
+
+**Stranded whale or dolphin** (735 words, 5 sources)
+- **Came to:** help without making it worse.
+- **Missing:** what British and Irish rescuers ask people to do, which may differ from NOAA. What to do while waiting. Dead animals.
+- **Build:** a call sheet that fills in the time, and the location if the visitor allows it, then lists what responders ask for, ready to read out or copy. It stays on the phone.
+
+**Seal on the beach** (778 words, 4 sources)
+- **Came to:** decide whether the seal needs help at all.
+- **Missing:** pictures. British and Irish seals, and pup season there.
+- **Build:** a drawn "resting or in trouble?" check. Tap the picture that matches, and it says leave it alone or call.
+
+**Sea turtle, nest or hatchlings** (920 words, 8 sources)
+- **Came to:** learn what to do with this turtle. The answer changes completely with the situation.
+- **Missing:** cold-stunned turtles, and the UK and Ireland.
+- **Build:** four drawings to choose from: nesting female, fresh tracks, hatchlings, and a cold or hurt turtle. Each opens its own steps, and the last one changes with the coast.
+
+**Entangled whale** (713 words, 4 sources)
+- **Came to:** report a whale from a boat, and learn whether to cut the rope.
+- **Missing:** the UK and Ireland, and how to describe the gear.
+- **Build:** a whale drawing. Tap where the rope is, add the color and the direction of travel, and get a report to read over the radio or phone.
+
+**Injured manatee** (610 words, 4 sources)
+- **Came to:** know whether a manatee is hurt or only resting.
+- **Missing:** every state except Florida. Pictures of the warning signs.
+- **Build:** drawings of a manatee at the surface: resting, floating on one side, and trapped by a line. Each one says call or leave it.
+
+### Which one did I see? (Tell apart)
+
+**Dolphin vs porpoise** (405 words, 2 sources)
+- **Came to:** put a name to something seen from a beach or boat.
+- **Missing:** drawings, sizes, and which species live where. Two of its clues, teeth and whistles, are no use from a boat.
+- **Build:** pick a coast and see only the species recorded there, drawn to one scale as they look at the surface. We already have the drawings for the orca page and the records for four coasts.
+
+**Seal vs sea lion** (437 words, 2 sources)
+- **Came to:** tell which one is on the rocks.
+- **Missing:** drawings of the ear, the flippers and the way each moves. Grey seal against common seal, which is the question in Britain and Ireland.
+- **Build:** tap the ear, flipper or resting pose that matches. Setting the place first removes the animals that do not live there.
+
+**Manatee vs dugong** (418 words, 4 sources)
+- **Came to:** learn the difference, often for school. One source is a dive company blog and should go.
+- **Missing:** a map, and the tails and snouts drawn.
+- **Build:** a world map with both ranges. Tap a coast and it names the animal, because where you are nearly always settles it.
+
+**Types of whales** (469 words, 5 sources)
+- **Came to:** see the groups and the main kinds, or name one they saw.
+- **Missing:** pictures of the kinds, a family tree, and most species.
+- **Build:** "which whale did I see?" from its blow, back and tail, by coast. The blue whale page has the first drawings.
+
+**Which whale quiz** (146 words and ten questions, no sources)
+- **Came to:** play, or test a class.
+- **Missing:** a reason to be its own page.
+- **Build:** a printable question sheet with answers for teachers. **Join into types of whales.**
+
+**Are orcas dolphins?** (334 words, 4 sources)
+- **Came to:** get a yes or no.
+- **Missing:** nothing the orca page lacks. That page opens with this question.
+- **Build:** nothing new. **Join into the orca page.**
+
+**Sea turtle identifier** `/tools/sea-turtle-identifier/` (626 words, 10 sources)
+- **Came to:** name a turtle from a photo or a memory.
+- **Missing:** drawings. It asks about plates and scales in words only. Tracks and hatchlings.
+- **Build:** choose by drawing instead of words, starting from what they have: a view from above, a head, a track or a hatchling. Most of the drawings exist on the turtle pages.
+
+### Sea turtles
+
+**Types of sea turtles** `/sea-turtles/` (873 words, 13 sources; Find your way)
+- **Came to:** see all seven and pick one.
+- **Missing:** the seven drawn to one scale on this page. Where and when to see each.
+- **Build:** "which turtles nest where I'm going?" Pick a beach region and a month. The dates are already in our seven profiles.
+
+**Sea turtle life cycle** (729 words, 5 sources; Explain)
+- **Came to:** follow the stages, often for school.
+- **Missing:** three species, survival, and how nest warmth sets the sex.
+- **Build:** "follow one egg". Pick a species and the night it was laid, and get the likely hatching dates and the year that turtle might first nest. It prints as a class timeline.
+
+**What do sea turtles eat?** (694 words, 8 sources; Explain)
+- **Came to:** find one turtle's diet. The seven profiles now answer this better.
+- **Missing:** beaks and what each is built for, how much they eat, and what they swallow by mistake.
+- **Build:** pick a species and an age and see its menu change, with the food drawn beside the beak that eats it.
+
+### The deep
+
+**Ocean zones** (901 words, 3 sources; Explain)
+- **Came to:** learn the five layers, usually for homework.
+- **Missing:** sources beyond NOAA, animals in each zone, and what the light looks like.
+- **Build:** a color test. Pick a fish or a wetsuit color, take it down, and watch the reds go dark first.
+
+**Ocean Depth Explorer** (492 words, 6 sources; Tool)
+- **Came to:** see how deep the ocean is.
+- **Missing:** the visitor. Every landmark is ours. It covers the same layers as ocean zones.
+- **Build:** let them hang their own building, hill or dive in the water beside the landmarks. **Join into ocean zones as its opening display.**
+
+**Ocean pressure calculator** (859 words, 8 sources; Tool)
+- **Came to:** get a number for a depth. It does this well.
+- **Missing:** a feel for what the number does.
+- **Build:** a balloon of air that shrinks to true scale as the depth changes. A light touch only.
+
+**Deep sea creatures** `/deep-sea/` (1,250 words, 4 sources; Explain)
+- **Came to:** meet strange animals and see pictures. It has two photos for ten animals.
+- **Missing:** pictures and sizes. Three of its ten animals are repeated on the fish page, one of them almost word for word.
+- **Build:** a chart of the depths where each animal has really been recorded, from the Ocean Biodiversity Information System. I tested its data service: it returned 1,598 records for the fangtooth, with counts by depth. Licenses vary by dataset and need checking.
+
+**Deep sea fish** (1,110 words, 10 sources; Explain)
+- **Came to:** see the fish. Only one is pictured.
+- **Missing:** pictures, and any sense of how small they are.
+- **Build:** life-size fish. The visitor matches a bank card to an outline on the screen once, and each fish is then drawn at its real size. It also prints at life size.
+
+**Challenger Deep** (1,014 words, 11 sources; Explain)
+- **Came to:** learn how deep it is and who has been.
+- **Missing:** a scale picture, and the dives after 2020.
+- **Build:** a real-time descent that runs while they read, at the pace of the 1960 dive, showing the depth reached so far.
+
+**Mariana Trench animals** (844 words, 12 sources; Explain)
+- **Came to:** find out what lives down there.
+- **Missing:** pictures. A quarter of the page repeats Challenger Deep: the pressure, the plastic bag, the single-celled life.
+- **Build:** the trench drawn at its true proportions, with each animal at the depth it was found. **Join with Challenger Deep.**
+
+### Threats
+
+**Marine conservation** `/conservation/` (805 words, 14 sources; Find your way)
+- **Came to:** find a topic, or learn how to help.
+- **Missing:** a clear way in. It repeats facts from the pages below it.
+- **Build:** three doors: "I found an animal", "I want to help" and "I want to understand". The second lists real counts, surveys and beach cleans by country and month.
+
+**Endangered marine animals** (889 words, 19 sources; Explain)
+- **Came to:** see which animals are most at risk and how many are left.
+- **Missing:** a picture of the numbers, and dates on the counts.
+- **Build:** the rarest animals drawn one by one, so that every vaquita left fits on one phone screen, with the date of each count.
+
+**Ocean acidification** (760 words, 6 sources; Explain)
+- **Came to:** understand it, often for school.
+- **Missing:** a chart of any kind. Britain and Ireland.
+- **Build:** "since you were born". Pick a year and see how far the water off Hawaii has changed since. I opened the University of Hawaii's data file: it runs from October 1988 to December 2024. It asks for a set citation, and its terms need checking.
+
+**Overfishing** (757 words, 5 sources; Explain)
+- **Came to:** understand it, and decide what to eat.
+- **Missing:** anything about the fish on a plate. UK and Irish waters.
+- **Build:** look up a fish and its region and see its latest official status, with the date. NOAA publishes stock tables every quarter, and I found the ones for the third quarter of 2026. A UK and Irish equivalent still has to be found.
+
+### Seeing and comparing
+
+**When and where to see marine animals** (3,042 words, 47 sources; Tool; partly done)
+- **Came to:** plan a trip.
+- **Missing:** everywhere outside the United States. It is long: all 14 seasons are open at once.
+- **Build:** enter travel dates and a coast, get only what is in season, and save it to a calendar. Add Britain and Ireland, which our animal pages already cover.
+
+**Marine mammals** `/marine-mammals/` (606 words, 6 sources; Find your way)
+- **Came to:** see the groups and pick an animal.
+- **Missing:** seals, sea lions, otters and polar bears are named and not shown.
+- **Build:** a line-up of one animal from each group, to one scale, each linking to its page.
+
+**Compare two animals** (289 words, no sources of its own; Tool)
+- **Came to:** settle which is bigger or lives longer.
+- **Missing:** a picture. It prints two columns of text.
+- **Build:** the two animals drawn to one scale with the visitor between them. **Join into the A to Z.**
+
+**Marine life A to Z** (769 words, no sources of its own; Find your way)
+- **Came to:** find a page.
+- **Missing:** a way in for someone who does not know the name.
+- **Build:** filter by coast, size and what they saw, then tick two animals to compare.
+
+**Ocean animal records** (2,146 words, 30 sources; Explain; partly done)
+- **Came to:** find the biggest, deepest or fastest. The facts are strong.
+- **Missing:** a display. It is a table, then the same 19 records again as text.
+- **Build:** "you against the records". Time your breath against the longest whale dive, or enter your height and age and see where you fall.
+
+### Learning about the sea
+
+**Marine biology** (872 words, 16 sources; Explain)
+- **Came to:** find out what it is, often as a possible course or job.
+- **Missing:** what the work looks like. Pictures of the key moments.
+- **Build:** "named the year you were born": a sea animal first described that year, with its picture. The World Register of Marine Species would be the source. Its data service answered today, but its statistics page did not.
+
+**Marine life vs marine biology** (550 words, 4 sources)
+- **Came to:** get a one-line answer.
+- **Missing:** enough of a question to fill a page.
+- **Build:** nothing new. **Join into marine biology.**
+
+**How to become a marine biologist** (859 words, 3 sources; Explain)
+- **Came to:** plan a career. All three sources are US agencies.
+- **Missing:** the UK and Ireland, real jobs, what it is like, and routes for people changing career.
+- **Build:** a planner. Pick a country and a stage, and get the next three steps, with named programs and the month each usually opens, to print.
+
+**Best marine biology books** (772 words, 5 sources; Find your way)
+- **Came to:** choose a book.
+- **Missing:** choice. It has four entries and one is ours. Children's books and field guides.
+- **Build:** three questions that lead to one book, with a link to find it in a local library. Keep the note that we publish one of them.
+
+**Start here** (1,074 words, 21 sources; Find your way; partly done)
+- **Came to:** learn from zero, in order.
+- **Missing:** a sense of progress.
+- **Build:** a checklist that remembers which steps are done, on their own device, and prints as a course sheet. A light touch only.
+
+**Glossary** (1,332 words, 24 sources; Find your way)
+- **Came to:** look up one word. It has 34.
+- **Missing:** many words the new animal pages use, small drawings, and how to say the hard ones.
+- **Build:** tap a term on any page and read its meaning there, without leaving.
+
+**Tools** `/tools/` (466 words, no sources; Find your way)
+- **Came to:** pick a tool.
+- **Missing:** up-to-date descriptions, and the visitor's question.
+- **Build:** a list ordered by question, such as "What did I see?" and "How big is it?", with a small live preview of each.
+
+## Which pages to join
+
+| Page that goes | Joins | Why |
+| --- | --- | --- |
+| Are orcas dolphins? | Orca | The orca page opens with the same question and answers it better |
+| Marine life vs marine biology | Marine biology | One sentence answers it |
+| Which whale quiz | Types of whales | A quiz fits at the end of the guide it tests |
+| Mariana Trench animals | Challenger Deep | Same place, with shared facts and sources |
+| Ocean Depth Explorer | Ocean zones | Two pages on the same five layers. The tool is the better opening |
+| Compare two animals | Marine life A to Z | Both look up the same 13 profiles |
+
+**Share parts, but keep apart:**
+
+- **The six stranding guides.** Each answers a different emergency, and people search for the animal in front of them. They share one finder and one list of numbers.
+- **Deep sea creatures and deep sea fish.** Fish go on the fish page only.
+- **Conservation and endangered animals.** The hub stops repeating the figures.
+- **"When and where" and "What could I see?"** One shows official seasons and the other shows real sightings. They should link at the point of choice.
+
+**Before any page goes:** check its clicks in Google Search Console. If one of the six brings in real visitors, keep it as a short page. Each address that goes needs a permanent redirect. The site has none for its own pages yet, so that has to be set up and tested first.
+
+## Suggested order
+
+One branch per batch, each from the latest `main`, stopping for review as with the animal pages.
+
+| Batch | Pages | Why here |
+| --- | --- | --- |
+| 1 | The six stranding guides | Safety, a conflict to fix, and no British or Irish numbers |
+| 2 | Dolphin vs porpoise, seal vs sea lion, manatee vs dugong, types of whales (with the quiz), are orcas dolphins | The thinnest pages, and many drawings already exist |
+| 3 | Types of sea turtles, life cycle, what they eat, identifier | The seven finished profiles hold most of the facts |
+| 4 | When and where, marine mammals, A to Z (with compare) | Britain and Ireland data is ready |
+| 5 | Ocean zones (with the depth explorer), Challenger Deep (with the trench animals), pressure calculator | Three pages that lean on each other |
+| 6 | Deep sea creatures, deep sea fish | Needs the most new pictures |
+| 7 | Endangered animals, acidification, overfishing, conservation hub | Needs the most new data. The hub goes last |
+| 8 | Marine biology (with the comparison), careers, best books, start here, records, glossary, tools | Least urgent. The hub pages should describe finished tools |
+
+The small items under "Fix first" could go out in one commit ahead of batch 1.
+
+## What I need from you
+
+1. A yes or no on each of the six joins.
+2. Search Console figures for those pages, if you have them.
+3. A search list for the guides, like the one you gave for the animals.
+4. Whether to make the "Fix first" corrections now or inside each batch.
