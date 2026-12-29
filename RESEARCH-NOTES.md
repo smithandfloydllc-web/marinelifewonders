@@ -9,6 +9,15 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Florida, sea turtles.** Section 379.2431(1)(e) of the 2026 Florida Statutes: third degree felony, plus $100 per egg. Sections 775.082 and 775.083 set a third degree felony at up to 5 years and $5,000.
 - **United Kingdom.** GOV.UK's CITES guidance (last updated 1 December 2026) says up to 7 years and an unlimited fine. The Control of Trade in Endangered Species Regulations 2018, schedule 1, set 5 years for sale offences. The Customs and Excise Management Act 1979, section 170, sets 14 years for evading import or export controls, raised from 7 by the Finance Act 2024 for offences from 22 February 2024. We could not find why GOV.UK still says 7. The hawksbill page gives both.
 
+## Small corrections to the guides (29 December 2026)
+
+- **Deepest fish caught.** Two snailfish at 8,022 m in the Japan Trench on 20 August 2022, five days after one was filmed at 8,336 m in the Izu-Ogasawara Trench. The University of Western Australia gives the depths and Guinness World Records the dates.
+- **Flatback, years between nesting seasons.** Limpus, FitzSimmons and Chaloupka (2021) give yearly averages of 3.3, 3.0 and 2.6 years for three Queensland islands, and warn that missed turtles make the figure run high.
+- **Shore viewpoints.** No agency page read names shore viewpoints for whales on Monterey Bay or Cape Cod.
+- **Which figures the pages use.** Humpback: 60 feet (NOAA's species page) and 36 days to Hawaii (NOAA's status review and the National Park Service). Green turtle as the largest hard-shelled turtle: NOAA Fisheries.
+- **Dolphin vs porpoise.** No source read names the largest porpoise, so the row gives the sizes of two species.
+- **Armored searobins.** A family of many species. No single size was found.
+
 ## Hawksbill sea turtle
 
 - **Largest hawksbill.** No verified record was found. The page gives the longest shell and heaviest turtle in the measured groups we read (Solomon Islands: 95.5 cm, 77.3 kg).

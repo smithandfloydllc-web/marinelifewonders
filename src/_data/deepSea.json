@@ -217,7 +217,7 @@
    "id": "armored-searobin",
    "name": "Armored searobin",
    "sci": "Family Peristediidae",
-   "size": "—",
+   "size": "Varies by species",
    "depth": "Deep seafloor",
    "trait": "Walks on its fins",
    "text": "Found only in the deep ocean, the armored searobin walks along the seafloor on thickened rays of its pectoral fins. It is covered in four rows of spiny bony plates and uses barbels lined with taste buds to find food.",
@@ -250,7 +250,7 @@
    "name": "Mariana snailfish",
    "sci": "Pseudoliparis swirei",
    "depth": "About 6,900–8,000 m",
-   "text": "Formally described in 2017 from 37 fish caught in the trench between about 6,900 and 8,000 meters, the Mariana snailfish is the deepest fish ever collected from the seafloor. Like other deep snailfish it is small, translucent and scaleless, and it sucks up tiny crustaceans and shrimp. One of its discoverers calls it the top predator at those depths, with plenty of invertebrate prey; the fish caught looked well fed. It is named for Herbert Swire, an officer on the HMS <em>Challenger</em> expedition that first found the trench.",
+   "text": "Formally described in 2017 from 37 fish caught in the trench between about 6,900 and 8,000 meters, the Mariana snailfish is one of the deepest-living fish known. It held the record for a catch until August 2022, when two relatives, <i>Pseudoliparis belyaevi</i>, came up in traps from 8,022 meters in the Japan Trench. Days earlier a snailfish had been filmed at 8,336 meters in the Izu-Ogasawara Trench (<a href=\"https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish\">University of Western Australia</a>; <a href=\"https://www.guinnessworldrecords.com/world-records/deepest-fish\">Guinness World Records</a>). Like other deep snailfish it is small, translucent and scaleless, and it sucks up tiny crustaceans and shrimp. One of its discoverers calls it the top predator at those depths, with plenty of invertebrate prey; the fish caught looked well fed. It is named for Herbert Swire, an officer on the HMS <em>Challenger</em> expedition that first found the trench.",
    "src": [
     "University of Washington",
     "https://www.washington.edu/news/2017/11/28/theres-a-deeper-fish-in-the-sea/"

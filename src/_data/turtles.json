@@ -91,7 +91,7 @@
  {
   "slug": "loggerhead-sea-turtle",
   "custom": true,
-  "modified": "2026-12-28",
+  "modified": "2026-12-29",
   "reviewed": "2026-12-28",
   "name": "Loggerhead sea turtle",
   "sci": "Caretta caretta",
@@ -251,7 +251,7 @@
  {
   "slug": "hawksbill-sea-turtle",
   "custom": true,
-  "modified": "2026-12-28",
+  "modified": "2026-12-29",
   "reviewed": "2026-12-28",
   "name": "Hawksbill sea turtle",
   "sci": "Eretmochelys imbricata",
