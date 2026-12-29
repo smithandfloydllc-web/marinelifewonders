@@ -1,32 +1,76 @@
 # Guide page plan
 
-A plan only. Nothing here has been built. Written on 29 December 2026.
+Written on 29 December 2026 and approved with changes the same day.
 
 It covers the 39 guide, hub and tool pages that have not had the full upgrade. Three already have: ocean pollution, whale size comparison and "What could I see?". Three on the list are partly done and say so: Start here, ocean animal records, and when and where to see marine animals. The book pages, legal pages, home, about and search are not guides and are left out.
 
-**How the counts were made.** Words are what a visitor sees with the folds closed, without the quiz or the citation box. Sources are links to other sites, without photo credits. "What they came to do" is my reading of each page. I have no search figures for the guides, so a search list like the one for the animal pages would sharpen it.
+**How the counts were made.** Words are what a visitor sees with the folds closed, without the quiz or the citation box. Sources are links to other sites, without photo credits. "What they came to do" is a reading of each page, written before the search figures below arrived.
+
+## Decisions, 29 December 2026
+
+- **Join two pages.** Marine life vs marine biology goes into marine biology. The which whale quiz goes into types of whales. Each is done inside its batch, with a tested permanent redirect.
+- **Keep four pages apart.** Are orcas dolphins, Mariana Trench animals, Ocean Depth Explorer and compare two animals stay as their own pages. Remove the text they repeat and share the displays instead. Review this again in March 2027.
+- **Use the new order below.** It follows what people search for.
+- **Make the "Fix first" corrections now,** apart from the stranding guides, which are fixed in batch 1.
 
 ## In short
 
-1. **Start with the six stranding guides.** They are the only pages where a gap could hurt an animal or a person. One already gives advice that conflicts with our Kemp's ridley page.
-2. **Join six pages into others.** That turns 39 pages into 33.
+1. **Start with the six stranding guides.** They are the only pages where a gap could hurt an animal or a person.
+2. **Join two pages into others.** That turns 39 pages into 37.
 3. **Use five short formats, not one long recipe.** Most guides should end up between 500 and 2,000 words.
+
+## Search figures
+
+Google, 20 to 27 December 2026. This is only eight days, so it is used for the order, not to judge a page.
+
+| Page | Appearances | Average position |
+| --- | --- | --- |
+| Overfishing | 463 | 75 |
+| Ocean pressure calculator | 385 | 17.5 |
+| Ocean Depth Explorer | 372 | 35.5 |
+| What do sea turtles eat? | 325 | 68 |
+| Deep sea creatures | 242 | 39 |
+| How to become a marine biologist | 231 | 63 |
+| Deep sea fish | 229 | 36 |
+| Are orcas dolphins? | 218 | 58 |
+| Marine life A to Z | 212 | 34 |
+| Dolphin vs porpoise | 208 | 31 |
+| Types of whales | 190 | 61 |
+| Ocean acidification | 175 | 83 |
+| Endangered marine animals | 148 | 52 |
+| Challenger Deep | 113 | 34 |
+| Mariana Trench animals | 111 | 27 |
+| Sea turtle identifier | 95 | 52 |
+| Sea turtle life cycle | 82 | 35 |
+| Injured manatee | 76 | 15 |
+
+Not listed by Google on 24 December: ocean zones, marine biology, seal vs sea lion, manatee vs dugong and ocean animal records.
+
+## What people type
+
+Answer each of these on the matching page.
+
+- **Depth:** how deep is the ocean, in miles, average depth, deepest part; water pressure at 2,000 feet; pressure at 25,000 feet.
+- **Trench:** what lives at the bottom of the Mariana Trench, species list, snailfish.
+- **Look-alikes:** porpoise or dolphin; is an orca a whale or a dolphin; types of whales list; whale size chart.
+- **Turtles:** what do they eat, by species; what eats them; types; life cycle.
+- **Threats:** what is overfishing, causes, effects, solutions, statistics; what is ocean acidification, its cause, effects, equation; endangered species list.
+- **Career:** qualifications; how to become one; vs marine scientist; vs zoology; job outlook.
 
 ## Fix first
 
-Found while reading. None of these is fixed yet.
-
-| Page | Problem |
-| --- | --- |
-| Sea turtle on the beach | Says "Do not touch or move the turtle" with no exception. On Cape Cod Bay, Mass Audubon asks people to move a cold-stunned turtle above the high tide line, cover it with dry seaweed and call. Our Kemp's ridley page says so |
-| Sea turtle on the beach | Sends UK and Irish readers to the leatherback page. The advice for hard-shelled turtles is on the loggerhead, hawksbill, green and Kemp's ridley pages |
-| All six stranding guides | Every number in the tables is American. Only the turtle guide points UK and Irish readers anywhere |
-| Mariana Trench animals | Calls the Mariana snailfish "the deepest fish ever collected". Three of our other pages give that record to two snailfish caught deeper, in the Japan Trench, in 2022 |
-| Sea turtle life cycle | The table leaves out Kemp's ridley, olive ridley and flatback. "Usually about 100" eggs hides the flatback's 50 |
-| Marine mammals hub, endangered animals | Tables say "See profile" where the figure should be. The manatee is Vulnerable (2023) |
-| Dolphin vs porpoise, deep sea fish | A dash stands in for a missing fact in each table |
-| Tools hub | Says the whale size tool has six animals. It has 16 |
-| Records, best books, depth explorer, when and where | Research remarks left on the page, such as "we left out popular claims we could not trace" |
+| Page | Problem | Status |
+| --- | --- | --- |
+| Sea turtle on the beach | Says "Do not touch or move the turtle" with no exception. On Cape Cod Bay, Mass Audubon asks people to move a cold-stunned turtle above the high tide line, cover it with dry seaweed and call | Batch 1 |
+| Sea turtle on the beach | Sends UK and Irish readers to the leatherback page. The advice for hard-shelled turtles is elsewhere | Batch 1 |
+| All six stranding guides | Every number in the tables is American | Batch 1 |
+| Mariana Trench animals | Called the Mariana snailfish the deepest fish ever collected. Two caught at 8,022 m in the Japan Trench hold that record | Corrected |
+| Sea turtle life cycle | The table left out Kemp's ridley, olive ridley and flatback, and hid the flatback's 50 eggs | Corrected |
+| Marine mammals hub, endangered animals | Tables said "See profile" where the figure should be | Corrected |
+| Dolphin vs porpoise, deep sea fish | A dash stood in for a missing fact | Corrected |
+| Tools hub | Said the whale size tool has six animals. It has 16 | Corrected |
+| Records, best books, depth explorer, when and where, "What could I see?" | Research remarks left on the page | Corrected |
+| Humpback, hawksbill, loggerhead | "This page follows" lines | Corrected |
 
 ## The five guide formats
 
@@ -115,7 +159,7 @@ Each count is words, then sources.
 **Are orcas dolphins?** (334 words, 4 sources)
 - **Came to:** get a yes or no.
 - **Missing:** nothing the orca page lacks. That page opens with this question.
-- **Build:** nothing new. **Join into the orca page.**
+- **Build:** share the fin drawings and the family tree from the orca page. **Stays as its own page.**
 
 **Sea turtle identifier** `/tools/sea-turtle-identifier/` (626 words, 10 sources)
 - **Came to:** name a turtle from a photo or a memory.
@@ -149,7 +193,7 @@ Each count is words, then sources.
 **Ocean Depth Explorer** (492 words, 6 sources; Tool)
 - **Came to:** see how deep the ocean is.
 - **Missing:** the visitor. Every landmark is ours. It covers the same layers as ocean zones.
-- **Build:** let them hang their own building, hill or dive in the water beside the landmarks. **Join into ocean zones as its opening display.**
+- **Build:** let them hang their own building, hill or dive in the water beside the landmarks. **Stays as its own page.** Ocean zones shares the display.
 
 **Ocean pressure calculator** (859 words, 8 sources; Tool)
 - **Came to:** get a number for a depth. It does this well.
@@ -174,7 +218,7 @@ Each count is words, then sources.
 **Mariana Trench animals** (844 words, 12 sources; Explain)
 - **Came to:** find out what lives down there.
 - **Missing:** pictures. A quarter of the page repeats Challenger Deep: the pressure, the plastic bag, the single-celled life.
-- **Build:** the trench drawn at its true proportions, with each animal at the depth it was found. **Join with Challenger Deep.**
+- **Build:** the trench drawn at its true proportions, with each animal at the depth it was found. **Stays as its own page.** Challenger Deep shares the drawing.
 
 ### Threats
 
@@ -213,12 +257,12 @@ Each count is words, then sources.
 **Compare two animals** (289 words, no sources of its own; Tool)
 - **Came to:** settle which is bigger or lives longer.
 - **Missing:** a picture. It prints two columns of text.
-- **Build:** the two animals drawn to one scale with the visitor between them. **Join into the A to Z.**
+- **Build:** the two animals drawn to one scale with the visitor between them. **Stays as its own page.** The A to Z links into it.
 
 **Marine life A to Z** (769 words, no sources of its own; Find your way)
 - **Came to:** find a page.
 - **Missing:** a way in for someone who does not know the name.
-- **Build:** filter by coast, size and what they saw, then tick two animals to compare.
+- **Build:** filter by coast, size and what they saw, then send two animals to the compare tool.
 
 **Ocean animal records** (2,146 words, 30 sources; Explain; partly done)
 - **Came to:** find the biggest, deepest or fastest. The facts are strong.
@@ -264,44 +308,35 @@ Each count is words, then sources.
 
 ## Which pages to join
 
-| Page that goes | Joins | Why |
+| Page that goes | Joins | Batch |
 | --- | --- | --- |
-| Are orcas dolphins? | Orca | The orca page opens with the same question and answers it better |
-| Marine life vs marine biology | Marine biology | One sentence answers it |
-| Which whale quiz | Types of whales | A quiz fits at the end of the guide it tests |
-| Mariana Trench animals | Challenger Deep | Same place, with shared facts and sources |
-| Ocean Depth Explorer | Ocean zones | Two pages on the same five layers. The tool is the better opening |
-| Compare two animals | Marine life A to Z | Both look up the same 13 profiles |
+| Which whale quiz | Types of whales | 3 |
+| Marine life vs marine biology | Marine biology | 8 |
 
-**Share parts, but keep apart:**
+Each address that goes gets a permanent redirect. The site has none for its own pages yet, so that is set up and tested in batch 3.
 
-- **The six stranding guides.** Each answers a different emergency, and people search for the animal in front of them. They share one finder and one list of numbers.
-- **Deep sea creatures and deep sea fish.** Fish go on the fish page only.
-- **Conservation and endangered animals.** The hub stops repeating the figures.
-- **"When and where" and "What could I see?"** One shows official seasons and the other shows real sightings. They should link at the point of choice.
+**Share displays, remove repeated text, and keep apart** (review in March 2027):
 
-**Before any page goes:** check its clicks in Google Search Console. If one of the six brings in real visitors, keep it as a short page. Each address that goes needs a permanent redirect. The site has none for its own pages yet, so that has to be set up and tested first.
+- Are orcas dolphins, and the orca page.
+- Mariana Trench animals, and Challenger Deep.
+- Ocean Depth Explorer, and ocean zones.
+- Compare two animals, and the A to Z.
+- The six stranding guides. They share one finder and one file of numbers.
+- Deep sea creatures, and deep sea fish. Fish go on the fish page only.
+- Conservation, and endangered animals. The hub stops repeating the figures.
+- "When and where" and "What could I see?". One shows official seasons and the other shows real sightings.
 
-## Suggested order
+## Order
 
 One branch per batch, each from the latest `main`, stopping for review as with the animal pages.
 
-| Batch | Pages | Why here |
-| --- | --- | --- |
-| 1 | The six stranding guides | Safety, a conflict to fix, and no British or Irish numbers |
-| 2 | Dolphin vs porpoise, seal vs sea lion, manatee vs dugong, types of whales (with the quiz), are orcas dolphins | The thinnest pages, and many drawings already exist |
-| 3 | Types of sea turtles, life cycle, what they eat, identifier | The seven finished profiles hold most of the facts |
-| 4 | When and where, marine mammals, A to Z (with compare) | Britain and Ireland data is ready |
-| 5 | Ocean zones (with the depth explorer), Challenger Deep (with the trench animals), pressure calculator | Three pages that lean on each other |
-| 6 | Deep sea creatures, deep sea fish | Needs the most new pictures |
-| 7 | Endangered animals, acidification, overfishing, conservation hub | Needs the most new data. The hub goes last |
-| 8 | Marine biology (with the comparison), careers, best books, start here, records, glossary, tools | Least urgent. The hub pages should describe finished tools |
-
-The small items under "Fix first" could go out in one commit ahead of batch 1.
-
-## What I need from you
-
-1. A yes or no on each of the six joins.
-2. Search Console figures for those pages, if you have them.
-3. A search list for the guides, like the one you gave for the animals.
-4. Whether to make the "Fix first" corrections now or inside each batch.
+| Batch | Branch | Pages | Status |
+| --- | --- | --- | --- |
+| 1 | `guides-1` | The six stranding guides | |
+| 2 | `guides-2` | Pressure calculator, Depth Explorer, ocean zones, Challenger Deep, Mariana Trench animals | |
+| 3 | `guides-3` | Dolphin vs porpoise, seal vs sea lion, manatee vs dugong, are orcas dolphins, types of whales with the quiz | |
+| 4 | `guides-4` | The four sea turtle guides | |
+| 5 | `guides-5` | Deep sea creatures, deep sea fish | |
+| 6 | `guides-6` | Overfishing, acidification, endangered animals, conservation hub | |
+| 7 | `guides-7` | When and where, marine mammals, A to Z, compare two animals | |
+| 8 | `guides-8` | Marine biology with the comparison, careers, best books, start here, records, glossary, tools | |
