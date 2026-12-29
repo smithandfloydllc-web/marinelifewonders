@@ -88,7 +88,7 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Bering Sea.** The 2024 survey gave 7,917, but its authors advise using 13,313 (2022). The page does.
 - **Penalties.** Only Canada's $100,000 is given, checked on 28 December 2026. No current US figure was confirmed.
 - **Not confirmed, so left out.** Food per day; top sprint speed; the greatest range of its echolocation; how old the nickname is; when the Thames whale was last seen in 2019; whether the St. Lawrence narwhal has been seen since August 2022.
-- **Recording.** Not hosted. NOAA has a clear one: `Dele-multisound-NOAA-Castellote-01-beluga-clip.mp3` on its Sounds in the Ocean page, under the same policy as the humpback clip.
+- **Recording.** Hosted since 28 December 2026, unedited: `Dele-multisound-NOAA-Castellote-01-beluga-clip.mp3` from NOAA's Sounds in the Ocean page, 31 seconds. NOAA's own label is "multisound". The page does not say where or when it was recorded, so ours does not either. NOAA marks the clips it speeds up, and this one has no such mark. Same policy as the humpback clip.
 - **Refused.** PubMed Central (Ridgway 2012, browser check), dosits.org, Canada's Marine Mammal Regulations page, pla.co.uk, npr.org, npolar.no, sepaq.com.
 
 ## Sperm whale
@@ -106,6 +106,6 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Homepage and ocean zones.** Both implied that sperm whales hunt at 4,000 m. They now say the upper part of the midnight zone.
 - **Not confirmed, so left out.** Best months for Dominica, Sri Lanka, Ogasawara and Iceland; Dominica's swim permits and distances; Norway's whale-watching rules (the government site refused); current US penalties; UK-wide stranding totals; any click hurting a person; anyone seeing a fight with a giant squid.
 - **Read through a second source.** Sharma and others 2024 (MIT's news page); Miller and others 2008 (St Andrews release); Heezen 1957 and Pitman and others 2001 (abstracts).
-- **Recording.** Not hosted. NOAA has a clear one: `Phma-clicks-NOAA-PAGroup-01-sperm-clip.mp3` on its Sounds in the Ocean page, under the same policy as the humpback clip.
+- **Recording.** Hosted since 28 December 2026, unedited: `Phma-clicks-NOAA-PAGroup-01-sperm-clip.mp3` from the same page, 6 seconds, with three bursts of clicks. NOAA's own label is "clicks", so our caption says clicks and does not call them codas or echolocation. No place or date is given.
 - **Drawings.** The squid, the head cutaway and the dive are drawn from written descriptions. Nothing was traced. The spacing inside the coda strip is approximate and says so.
 - **Refused.** peerj.com, iwc.int, dosits.org, core.ac.uk, royalsocietypublishing.org, journals.biologists.com, several Smithsonian pages, amnh.org, the Azores government's tourism pages, regjeringen.no.
