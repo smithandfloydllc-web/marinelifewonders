@@ -1,0 +1,135 @@
+{#- Drawings for the "Act now" guides (found a stranded animal, and the five guides under it). Drawing: Marine Life Wonders.
+    None of these is to scale. Colors are in the "Act now guides" rules in src/css/style.css.
+      icon(key)        a small picture for a button: dolphin, seal, turtle, whale or manatee
+      seal(kind, alt)  kind: "rest" (head and hind flippers up), "pup" (white coat) or "hurt" (net at the neck, thin, a wound)
+      dolphin(alt)     a dolphin on the sand, with the blowhole, the tail and the head marked
+      turtle(kind, alt)  kind: "nest", "tracks", "hatch" or "cold"
+      manatee(kind, alt) kind: "rest", "side" or "line"
+      ropeWhale(alt)   a humpback with four numbered places a rope can be -#}
+{% from "turtle-art.njk" import hardTurtle %}
+
+{%- set DOL = "M0,20.4 C3,18.8 6,18.6 8.4,18.4 C10,14.6 14.4,11.4 20.4,10.2 C28,8.6 38,8 46,8.4 C49,5.6 53,2.4 57.6,1 C57,4 57.6,7.6 60,10.4 C72,13 84,16.6 93.4,19 C95.6,17.7 98,14.4 100,13 C99.6,14.8 98.8,18.6 98,20 C98.8,21.4 99.6,25.2 100,27 C97.8,25.8 95.6,22.3 93.4,21 C84,23.6 72,27 58,28.4 C44,29.6 30,29 20,26.4 C14,24.8 10,23.2 7.6,22.6 C4,22.8 1,22.2 0,20.4 Z" -%}
+{%- set MAN = "M0,24 C.6,20.4 3.4,17.4 7.4,16.6 C10.6,16 13.4,15.4 16.6,13.4 C26,8.4 40,6.8 52,8.4 C64,10 72,14 78.6,18.6 C82,16.6 89,14.6 95,16.4 C98.6,17.6 100,20.4 100,23 C100,25.6 98.6,28.4 95,29.6 C89,31.4 82,29.4 78.6,27.6 C70,33.4 58,37.6 44,37.4 C32,37.2 22,34 15.6,29.8 C12,29.6 8.6,30.4 5.6,30 C2,29.4 0,27 0,24 Z" -%}
+
+{% macro icon(key) -%}
+<svg class="ha-icon" viewBox="0 0 48 30" aria-hidden="true" focusable="false">
+{%- if key == "dolphin" %}<path transform="translate(2 8) scale(.44 .52)" d="M0,20.4 C3,18.8 6,18.6 8.4,18.4 C10,14.6 14.4,11.4 20.4,10.2 C28,8.6 38,8 46,8.4 C49,5.6 53,2.4 57.6,1 C57,4 57.6,7.6 60,10.4 C72,13 84,16.6 93.4,19 C95.6,17.7 98,14.4 100,13 C99.6,14.8 98.8,18.6 98,20 C98.8,21.4 99.6,25.2 100,27 C97.8,25.8 95.6,22.3 93.4,21 C84,23.6 72,27 58,28.4 C44,29.6 30,29 20,26.4 C14,24.8 10,23.2 7.6,22.6 C4,22.8 1,22.2 0,20.4 Z M27,27 C30,30 34,34.5 40,37 C36,37.6 28,35 23.6,28.4 Z"/>
+{%- elif key == "seal" %}<path transform="translate(.4 -2.6) scale(.23)" d="M14,40 C16,30 24,24 34,26 C43,28 49,37 58,44 C76,51 104,50 128,46 C142,44 152,38 160,30 C166,24 176,20 186,22 C182,28 178,31 174,34 C181,33 188,34 192,37 C184,43 172,47 164,52 C156,64 140,74 118,77 C92,80 62,79 46,72 C34,66 28,59 26,52 C20,51 14,47 14,40 Z"/><path d="M2,20.5 H46" class="ha-ground"/>
+{%- elif key == "turtle" %}<g transform="translate(24 15) rotate(0) scale(.27) translate(-46 0)"><path d="M4,-20 C2,-42 14,-58 36,-68 C41,-69 42,-64 39,-60 C31,-50 25,-38 21,-30 Z M4,20 C2,42 14,58 36,68 C41,69 42,64 39,60 C31,50 25,38 21,30 Z M82,-14 C88,-28 98,-33 106,-28 C108,-20 104,-10 97,-4 Z M82,14 C88,28 98,33 106,28 C108,20 104,10 97,4 Z M2,-10 C-10,-12 -24,-9 -26,0 C-24,9 -10,12 2,10 Z"/><path d="M0,-14 C6,-32 22,-40 44,-40 C72,-40 92,-20 100,0 C92,20 72,40 44,40 C22,40 6,32 0,14 Z"/></g>
+{%- elif key == "whale" %}<path transform="translate(2 5) scale(.44)" d="M0,21 C2,18 6,15.4 11,13.6 C16,11.6 22,9.6 30,8.6 C40,7.6 50,8.2 58,10.2 C59.6,9.2 61.4,8 63.4,7.8 C63.2,9 63.8,10.4 65.2,11.8 C74,14.2 84,17.2 93.4,19 C95.6,17.7 98,12.4 100,11 C99.6,12.8 98.8,18.6 98,20 C98.8,21.4 99.6,27.2 100,29 C97.8,27.8 95.6,22.3 93.4,21 C86,23.4 78,26 68,28 C56,30.4 42,31 32,30.2 C22,29.4 12,27 6,24.4 C3,23.2 .8,22.2 0,21 Z M22,28.4 C28,30.8 38,36.2 50,43.6 C44,43.8 34,39.8 26,34.8 Z"/><path class="ha-rope" d="M24,8 C27,12 27,16 25,19 C30,22 38,21 46,25"/>
+{%- elif key == "manatee" %}<path transform="translate(2 4) scale(.44)" d="M0,24 C.6,20.4 3.4,17.4 7.4,16.6 C10.6,16 13.4,15.4 16.6,13.4 C26,8.4 40,6.8 52,8.4 C64,10 72,14 78.6,18.6 C82,16.6 89,14.6 95,16.4 C98.6,17.6 100,20.4 100,23 C100,25.6 98.6,28.4 95,29.6 C89,31.4 82,29.4 78.6,27.6 C70,33.4 58,37.6 44,37.4 C32,37.2 22,34 15.6,29.8 C12,29.6 8.6,30.4 5.6,30 C2,29.4 0,27 0,24 Z M24,34 C25,39 28,43.6 33,45 C35,42 34,37 32,34.6 Z"/>
+{%- endif %}</svg>
+{%- endmacro %}
+
+{% macro seal(kind, alt) %}
+<svg class="ha ha-seal ha-seal--{{ kind }}" viewBox="0 0 220 104" role="img" aria-label="{{ alt }}">
+  <rect class="ha-sky" width="220" height="104"/><path class="ha-sea" d="M0,34 H220 V48 H0 Z"/><path class="ha-sand" d="M0,46 C50,42 120,50 220,44 V104 H0 Z"/>
+  {%- if kind == "rest" %}
+  <ellipse class="ha-shade" cx="108" cy="89" rx="86" ry="6"/>
+  <g transform="translate(6 12)">
+    <path class="ha-seal-b" d="M14,40 C16,30 24,24 34,26 C43,28 49,37 58,44 C76,51 104,50 128,46 C142,44 152,38 160,30 C166,24 176,20 186,22 C182,28 178,31 174,34 C181,33 188,34 192,37 C184,43 172,47 164,52 C156,64 140,74 118,77 C92,80 62,79 46,72 C34,66 28,59 26,52 C20,51 14,47 14,40 Z"/>
+    <path class="ha-seal-u" d="M27,53 C30,60 36,66 47,71 C62,78 92,79 118,76 C132,74 146,68 155,60 C130,70 70,70 48,60 C40,57 32,54 27,53 Z"/>
+    <path class="ha-seal-f" d="M62,62 C64,69 72,76 86,78 C80,82 66,81 58,75 Z"/>
+    <path class="ha-spot" d="M70,54 h.1 M84,57 h.1 M96,54 h.1 M110,57 h.1 M122,53 h.1 M136,52 h.1 M103,62 h.1 M88,64 h.1 M146,47 h.1 M128,61 h.1 M50,46 h.1 M58,52 h.1"/>
+    <path class="ha-ln" d="M15,42 C19,45 24,45 28,43"/><path class="ha-whisk" d="M18,42 L6,40 M18,43.6 L6,46 M19,45 L9,51"/><path class="ha-eye" d="M27,35 h.1"/><path class="ha-nose" d="M15,38 h.1"/>
+  </g>
+  {%- elif kind == "pup" %}
+  <ellipse class="ha-shade" cx="112" cy="86" rx="52" ry="5"/>
+  <g transform="translate(52 26)">
+    <path class="ha-pup" d="M8,34 C6,24 14,15 25,15 C35,15 40,22 44,28 C56,32 74,32 90,40 C98,42 104,40 112,38 C110,44 107,46 104,48 C110,49 113,52 114,55 C106,58 98,57 92,55 C80,61 54,62 38,60 C26,58 20,52 18,46 C12,44 9,40 8,34 Z"/>
+    <path class="ha-fluff" d="M22,18 l3,4 M31,18 l1,5 M47,33 l3,4 M57,34 l2,5 M68,36 l2,5 M80,39 l2,5 M40,50 l3,4 M54,51 l2,5 M68,51 l2,5 M80,50 l2,4 M30,48 l3,4"/>
+    <path class="ha-pup-f" d="M40,54 C42,60 48,64 56,64 C52,67 42,66 36,61 Z"/>
+    <path class="ha-ln" d="M10,37 C14,40 19,40 23,38"/><path class="ha-eye ha-eye--big" d="M22,29 h.1"/><path class="ha-nose" d="M9,33 h.1"/><path class="ha-whisk" d="M12,37 L2,36 M12,38.4 L3,42"/>
+  </g>
+  {%- else %}
+  <ellipse class="ha-shade" cx="108" cy="88" rx="92" ry="5"/>
+  <g transform="translate(6 14)">
+    <path class="ha-seal-b" d="M10,60 C12,51 22,46 33,47 C43,48 49,53 58,51 C78,46 108,47 132,54 C148,58 160,59 172,57 C180,53 188,53 193,57 C188,61 184,63 180,64 C187,65 191,69 191,72 C182,73 172,71 164,68 C140,74 62,76 46,74 C34,74 28,71 24,69 C16,69 10,66 10,60 Z"/>
+    <path class="ha-rib" d="M82,52 C86,58 86,65 83,71 M94,51.6 C98,58 98,65 95,71.4 M106,52 C110,58 110,65 107,71 M118,54 C121,59 121,65 119,70"/>
+    <path class="ha-seal-f" d="M62,64 C64,70 72,75 84,75.6 C78,79 66,78 59,74 Z"/>
+    <path class="ha-wound" d="M134,58 C139,57 145,60 147,64 C141,65 136,63 134,58 Z"/>
+    <path class="ha-net" d="M44,47 C40,55 41,66 47,75 M49,49 C46,56 47,66 52,75 M42,54 L49,52 M41,60 L48,58 M42,66 L49,64 M44,72 L51,70 M47,75 C52,82 60,84 70,86 M52,75 C58,80 66,81 78,83 M58,79 L56,83 M66,81 L64,85"/>
+    <path class="ha-ln" d="M11,62 C16,65 22,65 26,63 M22,56 C25,58 28,58 30,56"/><path class="ha-nose" d="M11,58 h.1"/><path class="ha-whisk" d="M14,63 L4,63 M15,65 L6,70"/>
+  </g>
+  {%- endif %}
+</svg>
+{% endmacro %}
+
+{% macro dolphin(alt) %}
+<svg class="ha ha-dolphin" viewBox="0 0 320 150" role="img" aria-label="{{ alt }}">
+  <rect class="ha-sky" width="320" height="150"/><path class="ha-sea" d="M0,26 H320 V44 H0 Z"/><path class="ha-sand" d="M0,40 C70,35 190,46 320,38 V150 H0 Z"/>
+  <path class="ha-keep" d="M206,60 C250,44 300,50 308,92 C306,122 262,124 222,112 Z"/>
+  <path class="ha-keep" d="M18,86 C14,64 44,54 66,62 C76,78 74,100 60,110 C38,112 22,104 18,86 Z"/>
+  <ellipse class="ha-shade" cx="164" cy="117" rx="116" ry="7"/>
+  <g transform="translate(44 44) scale(2.3)">
+    <path class="ha-dol-b" d="{{ DOL }}"/>
+    <path class="ha-dol-u" d="M3,21.8 C9,22 15,23 21,23.6 C36,25.6 56,24.6 74,23.6 C64,27.6 48,29 36,28.6 C24,28 14,24.6 7.6,22.6 Z"/>
+    <path class="ha-dol-b" d="M27,25 C31,26.6 36,29.6 41,31 C36,33 28,31.4 23.8,27 Z"/>
+    <path class="ha-ln" d="M.8,20.8 C6,21.4 11,21 14.6,19.2"/><path class="ha-eye" d="M17.4,18.6 h.1"/><path class="ha-blow" d="M20.6,10.9 h2.6"/>
+  </g>
+  <path class="ha-lead" d="M94,66 V22"/>
+  <g class="ha-num"><circle cx="94" cy="18" r="11"/><text x="94" y="22.4">1</text><circle cx="270" cy="58" r="11"/><text x="270" y="62.4">2</text><circle cx="40" cy="70" r="11"/><text x="40" y="74.4">3</text></g>
+</svg>
+{% endmacro %}
+
+{% macro turtle(kind, alt) %}
+<svg class="ha ha-turtle ha-turtle--{{ kind }}" viewBox="0 0 220 130" role="img" aria-label="{{ alt }}">
+  <rect class="ha-sand" width="220" height="130"/>
+  <path class="ha-sea" d="M0,0 H220 V20 C190,28 160,16 128,22 C96,28 60,16 0,24 Z"/><path class="ha-foam" d="M0,24 C60,16 96,28 128,22 C160,16 190,28 220,20"/>
+  {%- if kind == "nest" or kind == "tracks" %}
+  <g class="ha-track" transform="translate({{ 110 if kind == 'nest' else 78 }} 0)">
+    <path class="ha-drag" d="M-9,24 H9 V{{ 74 if kind == 'nest' else 130 }} H-9 Z"/>
+    {%- for i in range(0, 6 if kind == 'nest' else 12) %}<path class="ha-mark" d="M-10,{{ 28 + i * 9 }} C-15,{{ 25 + i * 9 }} -22,{{ 26 + i * 9 }} -26,{{ 31 + i * 9 }} C-21,{{ 30 + i * 9 }} -15,{{ 31 + i * 9 }} -10,{{ 33 + i * 9 }} Z M10,{{ 32 + i * 9 }} C15,{{ 29 + i * 9 }} 22,{{ 30 + i * 9 }} 26,{{ 35 + i * 9 }} C21,{{ 34 + i * 9 }} 15,{{ 35 + i * 9 }} 10,{{ 37 + i * 9 }} Z"/>{% endfor %}
+  </g>
+  {%- endif %}
+  {%- if kind == "tracks" %}
+  <g class="ha-track" transform="translate(152 0) rotate(4)"><path class="ha-drag" d="M-9,20 H9 V134 H-9 Z"/>{% for i in range(0, 12) %}<path class="ha-mark" d="M-10,{{ 33 + i * 9 }} C-15,{{ 36 + i * 9 }} -22,{{ 35 + i * 9 }} -26,{{ 30 + i * 9 }} C-21,{{ 31 + i * 9 }} -15,{{ 30 + i * 9 }} -10,{{ 28 + i * 9 }} Z M10,{{ 29 + i * 9 }} C15,{{ 32 + i * 9 }} 22,{{ 31 + i * 9 }} 26,{{ 26 + i * 9 }} C21,{{ 27 + i * 9 }} 15,{{ 26 + i * 9 }} 10,{{ 24 + i * 9 }} Z"/>{% endfor %}</g>
+  {%- elif kind == "nest" %}
+  <ellipse class="ha-pit" cx="110" cy="92" rx="42" ry="33"/>
+  <g transform="translate(110 70) rotate(-90) scale(.42) translate(-100 0)">{{ hardTurtle("loggerhead", "", "") }}</g>
+  <path class="ha-throw" d="M66,74 l-9,-7 M62,82 l-12,-4 M154,74 l9,-7 M158,82 l12,-4 M66,104 l-10,5 M154,104 l10,5"/>
+  {%- elif kind == "hatch" %}
+  <ellipse class="ha-pit" cx="116" cy="118" rx="16" ry="8"/>
+  {%- for h in [[112, 96, 84], [128, 88, 98], [100, 86, 80], [118, 74, 92], [88, 64, 78], [136, 66, 100], [106, 54, 88], [128, 44, 95], [92, 40, 84]] %}
+  <path class="ha-tiny" d="M116,116 L{{ h[0] }},{{ h[1] + 6 }}"/>{{ hardTurtle("green", "translate(" + h[0] + " " + h[1] + ") rotate(" + h[2] + ") scale(.1)", "ha-hatch") }}
+  {%- endfor %}
+  {%- else %}
+  <path class="ha-weed" d="M18,66 C30,58 40,72 54,64 S78,58 92,70 M126,74 C140,62 152,76 168,66 S194,60 206,70 M60,98 C72,92 80,102 94,96 M140,100 C152,92 164,104 178,96"/>
+  <ellipse class="ha-shade" cx="112" cy="84" rx="42" ry="27"/>
+  {{ hardTurtle("kemps", "translate(84 80) rotate(-14) scale(.62)", "") }}
+  <path class="ha-line" d="M206,30 C186,48 170,40 158,56 C150,68 152,86 136,96 C126,102 120,96 126,90 C132,86 140,94 134,102"/>
+  {%- endif %}
+</svg>
+{% endmacro %}
+
+{% macro manatee(kind, alt) %}
+<svg class="ha ha-manatee ha-manatee--{{ kind }}" viewBox="0 0 220 104" role="img" aria-label="{{ alt }}">
+  <rect class="ha-sky" width="220" height="104"/><rect class="ha-deep" y="26" width="220" height="78"/>
+  {%- if kind == "rest" %}
+  <g transform="translate(28 14) scale(1.62)"><path class="ha-man-b" d="{{ MAN }}"/><path class="ha-man-b" d="M24,32 C24,38 27,43.6 32,45.4 C35,42.4 34.4,36 32,33 Z"/><path class="ha-ln" d="M1,26 C3,27.4 6,27.6 8,26.6 M78.6,19.4 C79.6,22 79.6,25 78.6,27"/><path class="ha-eye" d="M11.6,21 h.1"/><path class="ha-nose" d="M2.4,20.4 h.1 M4,19.4 h.1"/></g>
+  <path class="ha-ring" d="M10,27 H50 M18,30 H42"/>
+  {%- elif kind == "side" %}
+  <g transform="translate(24 6) rotate(-3 80 30) scale(1.66)"><path class="ha-man-b" d="{{ MAN }}"/><path class="ha-man-u" d="M12,24 C24,17 44,14 60,17.6 C68,19.6 72,22 76,23.6 C68,30 56,34.4 44,34.2 C32,34 20,30 12,24 Z"/><path class="ha-man-b" d="M27,20 C24,13 25,6 30,2 C35,5 37,13 35.6,20 Z M44,31 C46,36 50,40 55,41 C56,37 54,32 51,29.6 Z"/><path class="ha-eye" d="M9.6,20 h.1"/><path class="ha-ln" d="M1,25 C3,26.4 6,26.4 8,25.4"/></g>
+  <path class="ha-ring" d="M4,27 H26 M194,27 H216"/>
+  {%- else %}
+  <g transform="translate(28 22) scale(1.62)"><path class="ha-man-b" d="{{ MAN }}"/><path class="ha-man-b" d="M24,32 C24,38 27,43.6 32,45.4 C35,42.4 34.4,36 32,33 Z"/><path class="ha-ln" d="M1,26 C3,27.4 6,27.6 8,26.6 M78.6,19.4 C79.6,22 79.6,25 78.6,27"/><path class="ha-eye" d="M11.6,21 h.1"/><path class="ha-nose" d="M2.4,20.4 h.1 M4,19.4 h.1"/>
+    <path class="ha-rope" d="M23,35 C26,38 31,38 35,35.6 M23.6,38 C27,41 31,41 35,38.6 M35,37 C44,46 60,42 72,46 C84,49 96,40 106,30 C112,20 112,8 111,-2"/></g>
+  <g transform="translate(207 14)"><circle class="ha-buoy" r="9"/><path class="ha-buoy-b" d="M-9,0 H9"/></g>
+  {%- endif %}
+  <path class="ha-foam" d="M0,26 C30,22 50,30 80,26 S140,22 170,26 S205,30 220,26"/>
+</svg>
+{% endmacro %}
+
+{% macro ropeWhale(alt) %}
+<svg class="ha ha-ropewhale" viewBox="0 0 340 170" role="img" aria-label="{{ alt }}">
+  <rect class="ha-deep" width="340" height="170"/><rect class="ha-sky" width="340" height="30"/><path class="ha-foam" d="M0,30 C40,25 70,35 110,30 S190,25 230,30 S300,35 340,30"/>
+  <g transform="translate(34 14) scale(2.5)">
+    <path class="ha-hump" d="M0,21 C2,18 6,15.4 11,13.6 C16,11.6 22,9.6 30,8.6 C40,7.6 50,8.2 58,10.2 C59.6,9.2 61.4,8 63.4,7.8 C63.2,9 63.8,10.4 65.2,11.8 C74,14.2 84,17.2 93.4,19 C95.6,17.7 98,12.4 100,11 C99.6,12.8 98.8,18.6 98,20 C98.8,21.4 99.6,27.2 100,29 C97.8,27.8 95.6,22.3 93.4,21 C86,23.4 78,26 68,28 C56,30.4 42,31 32,30.2 C22,29.4 12,27 6,24.4 C3,23.2 .8,22.2 0,21 Z"/>
+    <path class="ha-hump-u" d="M1.4,22 C8,24.4 14,24.4 19,23.4 C30,27 46,27.6 60,25.6 C68,24.6 76,23 82,22 C78,25 72,27.2 68,28 C56,30.4 42,31 32,30.2 C22,29.4 12,27 6,24.4 Z"/>
+    <path class="ha-hump" d="M22,26.4 C28,28.8 38,34.2 50,41.6 C44,41.8 34,37.8 26,32.8 C23.4,31.2 22,28.6 22,26.4 Z"/>
+    <path class="ha-ln ha-ln--pale" d="M.8,21.4 C6,23.2 13,23 19.4,21"/><path class="ha-eye ha-eye--pale" d="M20.8,20 h.1"/>
+    <path class="ha-rope" d="M6,14.8 C9,18 9.4,22 7.4,25.4 M7.4,25.4 C16,34 22,36 30,33.6 M30,29.6 C28,33 28.6,37 31.6,38 M31.6,38 C48,48 64,36 82,30 M87,17.6 C89.4,19.6 89.6,21.6 88.6,23.4 M88.6,23.4 C90,34 104,36 122,44"/>
+  </g>
+  <g class="ha-num"><circle cx="50" cy="40" r="12"/><text x="50" y="44.8">1</text><circle cx="146" cy="126" r="12"/><text x="146" y="130.8">2</text><circle cx="168" cy="48" r="12"/><text x="168" y="52.8">3</text><circle cx="262" cy="92" r="12"/><text x="262" y="96.8">4</text></g>
+</svg>
+{% endmacro %}

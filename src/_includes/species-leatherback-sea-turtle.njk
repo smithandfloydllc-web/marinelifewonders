@@ -205,17 +205,17 @@
 <table class="where-table">
   <thead><tr><th scope="col">Where you are</th><th scope="col">Who to contact</th></tr></thead>
   <tbody>
-    <tr><th scope="row">United States, Maine to Virginia</th><td data-l="Contact">NOAA's stranding and entanglement hotline, <a class="tel" href="tel:+18667556622">(866) 755-6622</a></td></tr>
-    <tr><th scope="row">United States, Southeast</th><td data-l="Contact">NOAA's sea turtle stranding line, <a class="tel" href="tel:+18447328785">(844) 732-8785</a></td></tr>
-    <tr><th scope="row">Florida</th><td data-l="Contact">The state's Wildlife Alert line, <a class="tel" href="tel:+18884043922">(888) 404-3922</a>, open 24 hours</td></tr>
-    <tr><th scope="row">Texas</th><td data-l="Contact">The Texas Sea Turtle Stranding and Salvage Network, <a class="tel" href="tel:+18668878535">(866) 887-8535</a></td></tr>
-    <tr><th scope="row">US West Coast</th><td data-l="Contact">NOAA's West Coast stranding hotline, <a class="tel" href="tel:+18667676114">(866) 767-6114</a></td></tr>
-    <tr><th scope="row">Hawaii</th><td data-l="Contact">NOAA's hotline, <a class="tel" href="tel:+18882569840">(888) 256-9840</a></td></tr>
-    <tr><th scope="row">UK, a living turtle</th><td data-l="Contact">British Divers Marine Life Rescue, <a class="tel" href="tel:+441825765546">01825 765546</a>, open 24 hours. This covers Northern Ireland too</td></tr>
-    <tr><th scope="row">England and Wales, a dead turtle</th><td data-l="Contact">The UK strandings program, <a class="tel" href="tel:+448006520333">0800 652 0333</a></td></tr>
-    <tr><th scope="row">Scotland, a dead turtle</th><td data-l="Contact">The Scottish strandings scheme, call or text <a class="tel" href="tel:+447979245893">07979 245893</a></td></tr>
-    <tr><th scope="row">Northern Ireland, a dead turtle</th><td data-l="Contact">The environment department, <a class="tel" href="mailto:marine.wildlife@daera-ni.gov.uk">marine.wildlife@daera-ni.gov.uk</a></td></tr>
-    <tr><th scope="row">Ireland, a living turtle</th><td data-l="Contact">The Irish Whale and Dolphin Group's live stranding hotline, <a class="tel" href="tel:+3539728118">(097) 28118</a></td></tr>
+    <tr><th scope="row">United States, Maine to Virginia</th><td data-l="Contact">NOAA's stranding and entanglement hotline, {{ rescue.contacts["noaa-ne"] | contact | safe }}</td></tr>
+    <tr><th scope="row">United States, Southeast</th><td data-l="Contact">NOAA's sea turtle stranding line, {{ rescue.contacts["noaa-se-turtle"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Florida</th><td data-l="Contact">The state's Wildlife Alert line, {{ rescue.contacts["fwc"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Texas</th><td data-l="Contact">The Texas Sea Turtle Stranding and Salvage Network, {{ rescue.contacts["tx-turtle"] | contact | safe }}</td></tr>
+    <tr><th scope="row">US West Coast</th><td data-l="Contact">NOAA's West Coast stranding hotline, {{ rescue.contacts["noaa-wc"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Hawaii</th><td data-l="Contact">NOAA's hotline, {{ rescue.contacts["noaa-hi"] | contact | safe }}</td></tr>
+    <tr><th scope="row">UK, a living turtle</th><td data-l="Contact">British Divers Marine Life Rescue, {{ rescue.contacts["bdmlr"] | contact | safe }}, open 24 hours. This covers Northern Ireland too</td></tr>
+    <tr><th scope="row">England and Wales, a dead turtle</th><td data-l="Contact">The UK strandings program, {{ rescue.contacts["csip"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Scotland, a dead turtle</th><td data-l="Contact">The Scottish strandings scheme, call or text {{ rescue.contacts["smass"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Northern Ireland, a dead turtle</th><td data-l="Contact">The environment department, {{ rescue.contacts["daera"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Ireland, a living turtle</th><td data-l="Contact">The Irish Whale and Dolphin Group's live stranding hotline, {{ rescue.contacts["iwdg"] | contact | safe }}</td></tr>
     <tr><th scope="row">Ireland, a dead turtle or a sighting</th><td data-l="Contact">Report it to the same group at <a href="https://report.iwdg.ie/">report.iwdg.ie</a> or in its app</td></tr>
   </tbody>
 </table>

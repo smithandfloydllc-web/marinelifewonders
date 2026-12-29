@@ -171,7 +171,7 @@ The leatherback page (`src/_includes/species-leatherback-sea-turtle.njk`) leads 
 - The seven-turtle drawing uses the top of each species' adult range as a shell length. NOAA does not say whether its lengths are shell or whole animal. The hawksbill is drawn at 3 feet, the top of the shell range NOAA gives; the 3.5 feet on its own page does not say what it measures, and that page gives the shell figure too. The flatback is drawn at 1 m, its largest shell; a typical one is about 0.9 m. The folded table under the drawing says both.
 - The A to Z list, the sea turtles index and the compare tool read the largest "feet" figure from each animal's "Length" quick fact. The leatherback's is its typical adult length, 6.5 feet from nose to tail, and the record sits in a separate "Largest on record" fact, so that those pages compare ordinary adults. Its `lengthNote` in `turtles.json` ("typical adult, nose to tail") is shown beside the figure wherever it appears.
 - A bar can carry a short outlined `tag` of one or two words, which never breaks across lines, or a longer `sub` line, shown in plain text under the name.
-- Every phone number in the who-to-call table is a `tel:` link with the class `tel`, which also keeps the number on one line. The US numbers match the sea turtle stranding guide, which links back to this table for UK and Irish readers.
+- Every phone number in the who-to-call table is a `tel:` link with the class `tel`, which also keeps the number on one line. The numbers come from `src/_data/rescue.json` (see Act now guides).
 - The record turtle's weight is 2,016 pounds (914 kg) on every page, from the original report (Morgan, 1989). The deepest dive is 4,199 feet (1,280 m) on every page, from Doyle and others (2008).
 
 ### Hard-shelled turtle pages
@@ -265,11 +265,36 @@ The olive ridley and flatback pages (`src/_includes/species-olive-ridley-sea-tur
 - Tour dates, closed beaches and phone numbers on both pages go out of date. Check them each year, before October for Australia and before August for Costa Rica and Mexico.
 - The olive ridley page is 3,639 words on show and the flatback page 3,019.
 
+## Act now guides
+
+The hub (`src/conservation/found-a-stranded-animal.njk`) and the five guides under it (`src/conservation/help.njk`, one page for each entry in `src/_data/helpGuides.json`). They are read on a beach, on a phone, with a weak signal.
+
+| What | Where |
+| --- | --- |
+| Every rescue number and address on the site, with its source page, the date on that page, and who answers for which animal in which place | `src/_data/rescue.json` |
+| Each organization's own steps, one entry for each animal and place | `src/_data/rescueAdvice.json` |
+| "Where are you?", the place cards and the printed beach card | `src/_includes/rescue-finder.njk` |
+| The rest of each guide | `src/_includes/help-whale.njk`, `help-seal.njk`, `help-turtle.njk`, `help-entangled.njk`, `help-manatee.njk` |
+| What the rescuers will ask, as a form to fill in and read out | `src/_includes/call-sheet.njk` |
+| Drawings | `src/_includes/help-art.njk` |
+
+- **Numbers.** Never type a phone number into a page. Add it to `contacts` in `rescue.json` with the page it was read on, then write `{{ rescue.contacts["bdmlr"] | contact | safe }}`. `npm run check` stops the build if a phone link is not in the file, if a contact has no source, or if the number shown is not the number dialed.
+- **Local-form numbers.** Australian 13, 1300 and 1800 numbers and New Zealand 0800 numbers dial as written, such as `tel:1300130372`, with no country code (Australian Government [Style Manual](https://stylemanual.gov.au/node/137)). Other Australian and New Zealand numbers keep +61 and +64.
+- **Key presses.** Where a hotline needs a key press, put it in the contact's `press`. The finder, the hub and the `contact` filter all show it after the number, and the check fails if a page leaves it out.
+- **Checking the numbers.** Open each `url`, compare the number, then set `checked`, which is the date printed on the cards. **Every rescue number is checked again by June 30, 2027.** After that, do it at least twice a year, and before the seal pup and cold-stun seasons in autumn.
+- **Never blend advice.** Each place has its own entry, because the official steps disagree. British Divers Marine Life Rescue says to pour water over a stranded dolphin, IFAW on Cape Cod says not to, and NOAA says not to touch it. Do not copy a step from one place to another.
+- `basic: true` marks a place whose agency gives a number but no steps. The card then says the steps are general safety advice.
+- If no number could be confirmed for an animal in a place, say so on the card. Give the card an `unsure` text (and a short `unsureHub` for the hub), general safety steps, and the closest agency's number. Sea turtles in South Australia, Nunavut and the Northwest Territories work this way.
+- **No JavaScript needed.** Each place is a link to a card on the same page, shown by the CSS `:target` rule. The same rule prints the chosen card alone. With nothing chosen, the guide prints one page for each place.
+- **Page weight.** `light: true` in the front matter leaves out the web fonts. With its styles, a guide is about 45 KB compressed, before the two small pictures.
+- **People first.** Every card has a safety line and the emergency number. Never tell anyone to enter the water, or to cut rope off a whale.
+- Length: 400 to 700 words, counting one place card.
+
 ## Commands
 
 ```
 npm run start     # local preview
-npm run check     # build + checks (one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
+npm run check     # build + checks (rescue numbers against rescue.json, one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
 npm run deploy    # check + wrangler deploy, for a manual deploy
 ```
 

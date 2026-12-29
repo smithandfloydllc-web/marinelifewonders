@@ -18,6 +18,37 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Dolphin vs porpoise.** No source read names the largest porpoise, so the row gives the sizes of two species.
 - **Armored searobins.** A family of many species. No single size was found.
 
+## Stranding guides (checked 29 December 2026)
+
+Every number and its source page is in `src/_data/rescue.json`. The steps for each place, with their source, are in `src/_data/rescueAdvice.json`.
+
+**Where official advice disagrees**
+
+- **Water on a stranded dolphin.** British Divers Marine Life Rescue says pour it, away from the blowhole. IFAW on Cape Cod, NOAA in Hawaii, Oregon's wildlife agency and Western Australia say do not. NOAA nationally says do not touch or push back.
+- **GOV.UK and the rescue charity.** GOV.UK says not to touch a stranded whale. British Divers Marine Life Rescue gives first aid steps. The cards for England, Wales and Scotland put the steps after the call and say "once the call handler agrees".
+- **Wrapping a turtle.** The UK and Irish Turtle Code (version 3.1, 2025) and British Divers Marine Life Rescue say a dry towel. Northern Ireland's department says wet cloth or seaweed.
+- **Turtles in Ireland.** The Turtle Code lists 087 135 4938 at University College Cork. The Irish Whale and Dolphin Group took on turtles in September 2023, so its line comes first and the Cork number second. None of its pages says to ring that line about a turtle.
+- **Scottish SPCA.** Its own page says 9 a.m. to 5 p.m. Another page implies all hours. The site uses its own page.
+
+**Not confirmed, so left out**
+
+- Louisiana 1-800-442-2511; Puerto Rico (787) 645-5595 or 5593, and 833-2025; North Carolina 910-254-5713; Outer Banks turtles 252-441-8622; Georgia turtles, two different numbers; a marine mammal hotline in the US Virgin Islands.
+- The Marine Mammal Center: its own page gives (415) 289-7325 and NOAA gives 7350. The site uses the center's.
+- 028 9056 9421 in Northern Ireland, and (562) 506-4315 in California, which is one official's cell phone in an old document. Both came off the animal pages.
+- A turtle number for South Australia, Nunavut and the Northwest Territories. Their cards say so, and give the National Parks and federal numbers.
+- NSW TurtleWatch 0447 877 149. It was read on a government page opened after another page of the same site had refused.
+- Fisheries and Oceans Canada, Gulf region, 1-800-567-6277, which may be a misprint, and Vancouver 604-607-4186.
+- Whether the Irish Whale and Dolphin Group's line takes reports of entangled whales at sea. The card uses it because no other number was found.
+- Seal Rescue Ireland's contact page was read and supplied by the site's owner, because sealrescueireland.org refuses our tools. The number and "24 hours" also match Louth County Council's notice of 16 September 2024.
+- Hours for the New York hotline. "Day or night" came off the Kemp's ridley page.
+- No page names a Virginia number for manatees. The card calls NOAA's regional line, and lists the Virginia Aquarium's stranding number second.
+
+**Tasmania, turtles.** The parks service says the Whale Hotline takes reports of "unusual marine mammals including turtles" (page changed 29 October 2026). It gives no steps for a turtle, so the card's steps are general safety advice.
+
+**Bird flu in seals.** GOV.UK (November 2026) confirms it in gray seals in Norfolk and Cornwall in 2025. NOAA's advice is from October 2024 and February 2026, Canada's from August 2022, Australia's from 7 October 2026 and New Zealand's from 14 December 2026. No current advice about seals was found for Northern Ireland or Ireland, so those cards say nothing.
+
+**Refused.** mass.gov, cdc.gov, aphis.usda.gov, maine.gov, wlf.louisiana.gov, virginiaaquarium.com, georgiawildlife.com, coastalgadnr.org, pandemicinsights.ucdavis.edu, 911.gov, fcc.gov, sealrescueireland.org, explorisni.com, hmcoastguard.uk, gov.ie, citizensinformation.ie, euroturtle.org, ispca.ie, nt.gov.au, dcceew.gov.au, agriculture.gov.au, amsa.gov.au, triplezero.gov.au, one nsw.gov.au page, mornpen.vic.gov.au, greatoceanroadauthority.vic.gov.au, canada.ca, tc.canada.ca, crtc.gc.ca and mpi.govt.nz. Other sources were used.
+
 ## Hawksbill sea turtle
 
 - **Largest hawksbill.** No verified record was found. The page gives the longest shell and heaviest turtle in the measured groups we read (Solomon Islands: 95.5 cm, 77.3 kg).
@@ -133,7 +164,7 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Rhossi.** The latest report found is from August 2026, with the turtle still in care. The zoo writes "he" and the Welsh aquarium "she", so the page uses the name.
 - **Rescue advice, Britain and Ireland (checked 29 December 2026).** From the United Kingdom and Irish Turtle Code, version 3.1 (2025), read in full: do not put a hard-shelled turtle back, dry towel, nostrils clear, on its belly, sheltered, and raise the back of the shell about 30 degrees if it is inactive. It replaces the 2024 code. British Divers Marine Life Rescue (2026) adds: do not try to warm the turtle. Northern Ireland's own page still says wet clothing or seaweed, so readers there are told to call first. The loggerhead, hawksbill, green and olive ridley pages give the same advice.
 - **Rescue advice, Cape Cod.** "Dry seaweed" is from Mass Audubon's Wellfleet Bay page of 24 November 2025, which says "dry seaweed or wrack". Its press release of 10 November 2025 leaves out "dry".
-- **Northern Ireland.** The phone number is from the 2025 British and Irish turtle report. The government's own page gives an email address.
+- **Northern Ireland.** Changed on 29 December 2026. 028 9056 9421 is not on the department's current pages, so live turtles go to British Divers Marine Life Rescue and dead ones to the department's email address.
 - **Penalty.** $65,653 is in both agencies' 2025 tables. The White House budget office cancelled the 2026 increase in April 2026.
 - **Not confirmed, so left out.** The width of its track; the share of its diet that is crab; its deepest dive and top speed; months for Veracruz and for each main Mexican beach; current Texas state penalties; deaths from beach lighting.
 - **Drawings.** The turtles are the site's own, with colors from the recovery plan and the Texas wildlife agency. Nothing was traced.
@@ -195,7 +226,7 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Red List.** The Red List site has refused access before and was not opened. The 1996 category and the new review are from the IUCN's turtle specialists.
 - **Heat.** The poor hatching of 2024 to 2025 came with a cyclone and flooding as well as heat, and the report does not separate them.
 - **Britain, Ireland and the United States.** No source says outright that none has occurred. The British and Irish database lists the other six species and no flatback, and NOAA lists the other six.
-- **Northern Territory hotline.** Marine WildWatch, 1800 453 941. The government's site (nt.gov.au) refused our tools, so the number was supplied by the site's owner, who read it there. The Wildcare numbers are the RSPCA's.
+- **Northern Territory hotline.** Marine WildWatch, 1800 453 941. The government's site (nt.gov.au) refuses our tools, so the page cites the government's identification guide of June 2020, which prints the same number. The site's owner has also read it on nt.gov.au. The Wildcare numbers are the RSPCA's (page dated 18 September 2026).
 - **Crocodiles.** The 5 m and the night warning are the Queensland Government's. Western Australia's guide puts saltwater crocodiles as far south as Gladstone in the east and Carnarvon in the west, so Mon Repos is outside their usual range.
 - **Thevenard Island flights.** The 2026 booklet says the department pays for flights from Perth. The program's volunteering page says volunteers book and pay first and are paid back, and pay a flat fee. The page follows the volunteering page. No amount is given, because fees change.
 - **Tours.** Bare Sand Island's are from a 2023 travel article. The operator's own page would not load.

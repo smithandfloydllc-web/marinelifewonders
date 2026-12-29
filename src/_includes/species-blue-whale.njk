@@ -206,8 +206,8 @@
 <p>The danger is collision, not attack. A boat can be wrecked by hitting a large whale, passengers can be hurt, and most captains report never seeing the whale before they struck it.</p>
 <h3 id="report">To report what you saw</h3>
 <ul class="orca-points">
-  <li><strong>California.</strong> Sightings at sea: the Whale Alert app. Photographs: <a href="https://cascadiaresearch.org/communityscience/">Cascadia Research</a>. Stranded or injured animals: (866) 767-6114. Entangled whales: (877) 767-9425. Boats too close: (800) 853-1964.</li>
-  <li><strong>Quebec.</strong> A whale dead or in difficulty: 1-877-722-5346, at any hour. Sightings and photographs: <a href="https://baleinesendirect.org/en/observe/where/observations-map/">Whales Online</a>.</li>
+  <li><strong>California.</strong> Sightings at sea: the Whale Alert app. Photographs: <a href="https://cascadiaresearch.org/communityscience/">Cascadia Research</a>. Stranded or injured animals: {{ rescue.contacts["noaa-wc"] | contact | safe }}. Entangled whales: {{ rescue.contacts["noaa-wc-entangled"] | contact | safe }}. Boats too close: {{ rescue.contacts["noaa-law"] | contact | safe }}.</li>
+  <li><strong>Quebec.</strong> A whale dead or in difficulty: {{ rescue.contacts["ca-qc"] | contact | safe }}, at any hour. Sightings and photographs: <a href="https://baleinesendirect.org/en/observe/where/observations-map/">Whales Online</a>.</li>
   <li><strong>Britain and Ireland.</strong> The Sea Watch Foundation's <a href="https://www.seawatchfoundation.org.uk/report-a-sighting/">SeaWatcher</a> app in the UK, and the Irish Whale and Dolphin Group's <a href="https://iwdg.ie/report-a-sighting/">sighting form</a> in Ireland.</li>
 </ul>
 <p>Our guide to <a href="/conservation/found-a-stranded-animal/">finding a stranded animal</a> covers other coasts.</p>

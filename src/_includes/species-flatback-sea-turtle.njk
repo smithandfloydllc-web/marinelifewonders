@@ -71,13 +71,13 @@
 <table class="where-table">
   <thead><tr><th scope="col">Where you are</th><th scope="col">Call</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Queensland</th><td data-l="Call"><a class="tel" href="tel:+611300130372">1300 130 372</a>, option 1, or the QWildlife app</td></tr>
-    <tr><th scope="row">Western Australia</th><td data-l="Call">Wildcare Helpline, <a class="tel" href="tel:+61894749055">08 9474 9055</a></td></tr>
-    <tr><th scope="row">Northern Territory</th><td data-l="Call">Marine WildWatch, the government's hotline, <a class="tel" href="tel:+611800453941">1800 453 941</a>. If you cannot get through, Wildcare, <a class="tel" href="tel:+61889886121">08 8988 6121</a> or <a class="tel" href="tel:+61408885341">0408 885 341</a>, 7 a.m. to 8 p.m.</td></tr>
-    <tr><th scope="row">New South Wales</th><td data-l="Call">WIRES, <a class="tel" href="tel:+611300094737">1300 094 737</a></td></tr>
+    <tr><th scope="row">Queensland</th><td data-l="Call">{{ rescue.contacts["qld"] | contact | safe }}, or the QWildlife app</td></tr>
+    <tr><th scope="row">Western Australia</th><td data-l="Call">Wildcare Helpline, {{ rescue.contacts["wa"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Northern Territory</th><td data-l="Call">Marine WildWatch, the government's hotline, {{ rescue.contacts["nt"] | contact | safe }}. If you cannot get through, Wildcare, {{ rescue.contacts["nt-wildcare"] | contact | safe }} or {{ rescue.contacts["nt-wildcare-2"] | contact | safe }}, 7 a.m. to 8 p.m.</td></tr>
+    <tr><th scope="row">New South Wales</th><td data-l="Call">WIRES, {{ rescue.contacts["wires"] | contact | safe }}</td></tr>
   </tbody>
 </table>
-<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://flatbacks.dbca.wa.gov.au/resources/code-of-conduct">Western Australian turtle watching code</a>; <a href="https://flatbacks.dbca.wa.gov.au/watching-hatchlings">Western Australian advice on watching hatchlings</a>; <a href="https://old.fba.org.au/?p=22137">Central Queensland turtle watching guidelines</a>, dogs; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle">Queensland Government</a>; <a href="https://nt.gov.au/marine/marine-safety/make-a-report/report-a-marine-wildlife-incident-or-injury">Northern Territory Government</a>, the hotline; <a href="https://kb.rspca.org.au/knowledge-base/who-should-i-contact-about-injured-wildlife/">RSPCA Australia, wildlife contacts</a>, Northern Territory and New South Wales.</p></details>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://flatbacks.dbca.wa.gov.au/resources/code-of-conduct">Western Australian turtle watching code</a>; <a href="https://flatbacks.dbca.wa.gov.au/watching-hatchlings">Western Australian advice on watching hatchlings</a>; <a href="https://old.fba.org.au/?p=22137">Central Queensland turtle watching guidelines</a>, dogs; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle">Queensland Government</a>; <a href="https://daf.nt.gov.au/media/docs/publications/fisheries/marine-protected-species-in-the-northern-territory-identification-guide.pdf">Northern Territory Government (2020)</a>, the hotline; <a href="https://kb.rspca.org.au/knowledge-base/who-should-i-contact-about-injured-wildlife/">RSPCA Australia, wildlife contacts</a>, Northern Territory and New South Wales.</p></details>
 
 <h2 id="different">What makes the flatback different from every other sea turtle?</h2>
 <p>It never goes to sea, in the sense that the others do. Young sea turtles of the other six species swim out to the open ocean and drift there for years. Young flatbacks stay over the continental shelf, the shallow shoulder of the land, for their whole lives.</p>
@@ -243,7 +243,7 @@
   <li><a href="https://flatbacks.dbca.wa.gov.au/watching-hatchlings">Government of Western Australia: watching hatchlings</a></li>
   <li><a href="https://old.fba.org.au/?p=22137">Fitzroy Basin Association: marine turtle watching, community guidelines</a></li>
   <li><a href="https://kb.rspca.org.au/knowledge-base/who-should-i-contact-about-injured-wildlife/">RSPCA Australia: who should I contact about injured wildlife?</a></li>
-  <li><a href="https://nt.gov.au/marine/marine-safety/make-a-report/report-a-marine-wildlife-incident-or-injury">Northern Territory Government: report a marine wildlife incident or injury</a></li>
+  <li><a href="https://daf.nt.gov.au/media/docs/publications/fisheries/marine-protected-species-in-the-northern-territory-identification-guide.pdf">Northern Territory Government (June 2020). Marine protected species in the Northern Territory: identification guide</a></li>
   <li><a href="https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips">Queensland Government (2026). Be Crocwise top tips</a></li>
   <li><a href="https://dbca.wa.gov.au/media/3162/download">Government of Western Australia (2023). Crocodiles: information guide</a></li>
   <li><a href="https://library.dbca.wa.gov.au/FullTextFiles/630197.pdf">Government of Western Australia (2018). Turtle monitoring field guide, North West Shelf Flatback Turtle Conservation Program</a></li>

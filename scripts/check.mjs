@@ -7,6 +7,8 @@
 // - structured data that names an address on this site that wasn't built: a missing page or file,
 //   or a #fragment that is neither an id on that page nor one of the node names in NODE_NAMES
 // - a page with an Amazon link but without the Associate sentence
+// - a number shown without its "press" text, or an Australian or New Zealand local-form number with a country code
+// - a phone link, or a wildlife rescue address, that is not in src/_data/rescue.json, or a contact there without a source and date
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -63,6 +65,13 @@ const checkSchemaAddresses = (node, rel, key = '') => {
 };
 
 const errors = [];
+// Rescue numbers. Every number on the site comes from one file, where each has the page it was checked on.
+const rescue = JSON.parse(fs.readFileSync('src/_data/rescue.json', 'utf8'));
+const rescueAdvice = JSON.parse(fs.readFileSync('src/_data/rescueAdvice.json', 'utf8'));
+const rescueTels = new Set(Object.values(rescue.contacts).map((c) => c.tel).filter(Boolean));
+const LOCAL_NUMBER = /^(13\d{4}|1[38]00\d{6}|0800\d{5,7}|0508\d{6})$/;
+const pressOf = new Map(Object.values(rescue.contacts).filter((c) => c.tel && c.press).map((c) => [c.tel, c.press]));
+let telLinks = 0;
 // A real calendar day, written YYYY-MM-DD.
 const validDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`)) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
@@ -70,6 +79,23 @@ const urls = (sitemap.match(/<url>/g) || []).length;
 const lastmods = [...sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]);
 if (lastmods.length !== urls) errors.push(`/sitemap.xml: ${urls} pages but ${lastmods.length} lastmod dates`);
 for (const d of lastmods) if (!validDay(d)) errors.push(`/sitemap.xml: lastmod is not a valid date (${d})`);
+const realDay = /^\d{4}-\d{2}-\d{2}$/;
+if (!realDay.test(rescue.checked) || !validDay(rescue.checked)) errors.push(`rescue.json: "checked" is not a valid date (${rescue.checked})`);
+for (const [id, c] of Object.entries(rescue.contacts)) {
+  if (!/^https:\/\//.test(c.url || '')) errors.push(`rescue.json: ${id} has no source page`);
+  // Australian 13, 1300 and 1800 numbers and New Zealand 0800 and 0508 numbers are dialed as written, with no country code
+  // (Australian Government Style Manual, https://stylemanual.gov.au/node/137). Every other number starts with + and its country code.
+  const local = LOCAL_NUMBER.test(c.tel || '') && c.tel === (c.show || '').replace(/\D/g, '');
+  if (/^\+61(13|1[38]00)|^\+64(800|508)/.test(c.tel || '')) errors.push(`rescue.json: ${id} must dial in local form, without the country code (${c.tel})`);
+  if (!c.email && !((/^\+\d{8,15}$/.test(c.tel || '') || local) && c.show)) errors.push(`rescue.json: ${id} has no usable number`);
+  // The number shown must be the number dialed: the same digits, with or without a country code and a leading zero.
+  if (c.tel && !c.tel.replace(/\D/g, '').endsWith(c.show.replace(/\D/g, '').replace(/^0/, ''))) errors.push(`rescue.json: ${id} shows ${c.show} but dials ${c.tel}`);
+}
+for (const [animal, places] of Object.entries(rescue.cards)) for (const [place, k] of Object.entries(places)) {
+  if (!rescue.places[place]) errors.push(`rescue.json: ${animal} names an unknown place (${place})`);
+  for (const id of [k.call, k.dead, ...(k.more || []).map((m) => m[0])].filter(Boolean)) if (!rescue.contacts[id]) errors.push(`rescue.json: ${animal}, ${place} names an unknown contact (${id})`);
+  if (animal !== 'all' && !rescueAdvice[k.advice]) errors.push(`rescue.json: ${animal}, ${place} has no advice (${k.advice})`);
+}
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8');
   const rel = f.slice(root.length);
@@ -96,6 +122,16 @@ for (const f of files) {
     taggedLinks++; taggedPages.add(rel);
   }
   if (taggedPages.has(rel) && !visible.includes(ASSOCIATE)) errors.push(`${rel}: has an Amazon link but not the Associate sentence`);
+  for (const m of visible.matchAll(/href="tel:([^"]*)"/g)) {
+    telLinks++;
+    if (!rescueTels.has(m[1])) errors.push(`${rel}: phone number ${m[1]} is not in src/_data/rescue.json`);
+    // A number that needs a key press after it ("Then press 1") must say so right after the link.
+    const press = pressOf.get(m[1]);
+    if (press) {
+      const after = visible.slice(visible.indexOf('</a>', m.index) + 4).slice(0, 200).replace(/<[^>]*>/g, '').replace(/^[\s,]+/, '');
+      if (!after.toLowerCase().startsWith(press.toLowerCase())) errors.push(`${rel}: ${m[1]} is shown without "${press}"`);
+    }
+  }
   for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
     if (!exists(m[1])) errors.push(`${rel}: broken internal link ${m[1]}`);
   }
@@ -105,4 +141,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`check: ${files.length} pages OK, ${schemaAddresses} structured data addresses checked, ${taggedLinks} Amazon links tagged on ${taggedPages.size} pages`);
+console.log(`check: ${files.length} pages OK, ${schemaAddresses} structured data addresses checked, ${taggedLinks} Amazon links tagged on ${taggedPages.size} pages, ${telLinks} phone links match rescue.json`);

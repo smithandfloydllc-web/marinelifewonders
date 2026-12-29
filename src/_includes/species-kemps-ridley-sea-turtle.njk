@@ -116,12 +116,12 @@
 <h3 id="releases">Can you watch Kemp's ridley hatchlings go to sea?</h3>
 <p>Yes, at Padre Island National Seashore in Texas. The park hatches eggs in safety, then lets the public watch some of the hatchlings leave. Most releases are at 6:45 a.m. on Malaquite Beach, from mid-June through August, and about 1,300 people come to each.</p>
 <ul class="orca-points">
-  <li><strong>Ring first.</strong> Eggs hatch when they are ready, so dates come at short notice. Call the recorded Hatchling Hotline, <a class="tel" href="tel:+13619497163">(361) 949-7163</a>, before you set out.</li>
+  <li><strong>Ring first.</strong> Eggs hatch when they are ready, so dates come at short notice. Call the recorded Hatchling Hotline, {{ rescue.contacts["pais-hatch"] | contact | safe }}, before you set out.</li>
   <li><strong>What to wear.</strong> Anything but white, which can confuse the hatchlings.</li>
   <li><strong>What to leave behind.</strong> Pets, food and flashlights. Turn off your camera flash.</li>
   <li><strong>If a wave reaches you.</strong> Keep your feet planted. There may be a hatchling beside them.</li>
 </ul>
-<p>If you meet a nesting turtle on a Texas beach, stay at least 100 feet (30 m) back and call <a class="tel" href="tel:+18668878535">(866) 887-8535</a>.</p>
+<p>If you meet a nesting turtle on a Texas beach, stay at least 100 feet (30 m) back and call {{ rescue.contacts["tx-turtle"] | contact | safe }}.</p>
 <details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, Kemp's ridley turtle</a>; <a href="https://www.energy.gov/documents/docket-no-26127lng-16-bi-national-recovery-plan-kemps-ridley-turtlepdf">US and Mexico recovery plan (2011)</a>; <a href="https://www.nps.gov/pais/learn/nature/nesting-and-emerging-habits.htm">National Park Service, nesting habits</a>; <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_4_Nos1-4(2001-2005)/Witzell_etal_2005.pdf">Witzell and others (2005)</a>, the wind; <a href="https://www.nps.gov/articles/000/despite-heroic-efforts-kemps-ridley-sea-turtles-remain-critically-endangered.htm">Frandsen (2023), Park Science</a>, the tracks; <a href="https://www.seaturtlestatus.org/articles/2010/solving-the-ridley-riddle">Safina and Wallace (2010)</a>, the dance; <a href="https://www.nps.gov/pais/learn/nature/egg-incubation.htm">National Park Service, egg incubation</a>; <a href="https://extapps.dec.ny.gov/fs/programs/dfw/SWAP2025/Reptiles%20-%20Sea%20Turtles/Kemps%20ridley%20turtle.pdf">New York State (2024)</a>, New York; <a href="https://www.fws.gov/story/nesting-kemps-ridley-sea-turtles-rediscover-louisianas-chandeleur-islands">US Fish and Wildlife Service, Chandeleur Islands</a>; <a href="https://www.nps.gov/pais/planyourvisit/hatchlingreleases.htm">National Park Service, hatchling releases</a>; <a href="https://www.fws.gov/story/2026-04/safeguarding-sea-turtle-nests-across-texas-coast">US Fish and Wildlife Service, guarding nests</a>; <a href="https://www.fws.gov/press-release/2026-11/kemps-ridley-sea-turtle-nests-increase-across-texas-beaches-2026">US Fish and Wildlife Service, 2026 nests</a>.</p></details>
 
 <h2 id="film">The film that lay forgotten</h2>
@@ -176,11 +176,11 @@
 <table class="where-table">
   <thead><tr><th scope="col">Where you are</th><th scope="col">Who to call</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Cape Cod Bay</th><td data-l="Call">Wellfleet Bay Wildlife Sanctuary, <a class="tel" href="tel:+15083492615">(508) 349-2615</a>, option 2</td></tr>
-    <tr><th scope="row">Boston to New Hampshire</th><td data-l="Call">New England Aquarium, <a class="tel" href="tel:+16179735247">(617) 973-5247</a>, day or night</td></tr>
-    <tr><th scope="row">New York</th><td data-l="Call">New York Marine Rescue Center, <a class="tel" href="tel:+16313699829">(631) 369-9829</a>, day or night. Leave the turtle where it is</td></tr>
-    <tr><th scope="row">Elsewhere, Maine to Virginia</th><td data-l="Call">NOAA, <a class="tel" href="tel:+18667556622">(866) 755-6622</a></td></tr>
-    <tr><th scope="row">Texas</th><td data-l="Call">Texas stranding network, <a class="tel" href="tel:+18668878535">(866) 887-8535</a>, day or night. Most stunned turtles there are green turtles</td></tr>
+    <tr><th scope="row">Cape Cod Bay</th><td data-l="Call">Wellfleet Bay Wildlife Sanctuary, {{ rescue.contacts["mass-audubon"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Boston to New Hampshire</th><td data-l="Call">New England Aquarium, {{ rescue.contacts["neaq"] | contact | safe }}, day or night</td></tr>
+    <tr><th scope="row">New York</th><td data-l="Call">The state hotline, {{ rescue.contacts["ny"] | contact | safe }}. Leave the turtle where it is</td></tr>
+    <tr><th scope="row">Elsewhere, Maine to Virginia</th><td data-l="Call">NOAA, {{ rescue.contacts["noaa-ne"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Texas</th><td data-l="Call">Texas stranding network, {{ rescue.contacts["tx-turtle"] | contact | safe }}, day or night. Most stunned turtles there are green turtles</td></tr>
   </tbody>
 </table>
 <p>For other states, and for a nest or hatchlings, see our guide to <a href="/conservation/stranded-or-nesting-sea-turtle/">a stranded or nesting sea turtle</a>.</p>
@@ -195,10 +195,10 @@
 <table class="where-table">
   <thead><tr><th scope="col">Where you are</th><th scope="col">Alive</th><th scope="col">Dead</th></tr></thead>
   <tbody>
-    <tr><th scope="row">England and Wales</th><td data-l="Alive">British Divers Marine Life Rescue, <a class="tel" href="tel:+441825765546">01825 765546</a>, day or night</td><td data-l="Dead">Strandings line, <a class="tel" href="tel:+448006520333">0800 652 0333</a></td></tr>
-    <tr><th scope="row">Scotland</th><td data-l="Alive">The same number, or the Scottish SPCA, <a class="tel" href="tel:+443000999999">03000 999 999</a></td><td data-l="Dead">Scottish strandings scheme, call or text <a class="tel" href="tel:+447979245893">07979 245893</a></td></tr>
-    <tr><th scope="row">Northern Ireland</th><td data-l="Alive">Environment department, <a class="tel" href="tel:+442890569421">028 9056 9421</a>. Live turtles go to the Exploris aquarium</td><td data-l="Dead">The same number, or <a class="tel" href="mailto:marine.wildlife@daera-ni.gov.uk">marine.wildlife@daera-ni.gov.uk</a></td></tr>
-    <tr><th scope="row">Ireland</th><td data-l="Alive">Irish Whale and Dolphin Group, <a class="tel" href="tel:+3539728118">(097) 28118</a></td><td data-l="Dead">Report it to the same group, in its app or at <a href="https://report.iwdg.ie/">report.iwdg.ie</a></td></tr>
+    <tr><th scope="row">England and Wales</th><td data-l="Alive">British Divers Marine Life Rescue, {{ rescue.contacts["bdmlr"] | contact | safe }}, day or night</td><td data-l="Dead">Strandings line, {{ rescue.contacts["csip"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Scotland</th><td data-l="Alive">The same number, or the Scottish SPCA, {{ rescue.contacts["sspca"] | contact | safe }}, 9 a.m. to 5 p.m.</td><td data-l="Dead">Scottish strandings scheme, call or text {{ rescue.contacts["smass"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Northern Ireland</th><td data-l="Alive">British Divers Marine Life Rescue, {{ rescue.contacts["bdmlr"] | contact | safe }}</td><td data-l="Dead">Environment department, {{ rescue.contacts["daera"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Ireland</th><td data-l="Alive">Irish Whale and Dolphin Group, {{ rescue.contacts["iwdg"] | contact | safe }}</td><td data-l="Dead">Report it to the same group, in its app or at <a href="https://report.iwdg.ie/">report.iwdg.ie</a></td></tr>
   </tbody>
 </table>
 <p>All four UK nations and Ireland protect sea turtles by law. Catching, hurting, keeping or selling one is an offense.</p>

@@ -25,9 +25,10 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+{% if not light %}<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-sans-3-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/{{ cssFile }}">
+{% endif %}<link rel="stylesheet" href="/css/{{ cssFile }}">{% if light %}
+<style>:root{--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>{% endif %}
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">{{ page | schema(site, books, { kind: kind, modified: modified, title: title, description: description, pageType: pageType, book: book, species: sp, items: ((turtles if base == '/sea-turtles/' else species) if kind == 'pillar' else null), base: base or '/marine-mammals/', aboutName: aboutName or (cmp.a + ' and ' + cmp.b if cmp else null), aboutWiki: aboutWiki, faq: (faq or (g.faq if g else none)) or (cmp.faq if cmp else null) }) | safe }}</script>
 </head>

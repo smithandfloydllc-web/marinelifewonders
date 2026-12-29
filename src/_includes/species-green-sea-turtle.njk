@@ -183,10 +183,10 @@
 <table class="where-table">
   <thead><tr><th scope="col">Where you are</th><th scope="col">Alive</th><th scope="col">Dead</th></tr></thead>
   <tbody>
-    <tr><th scope="row">England and Wales</th><td data-l="Alive">British Divers Marine Life Rescue, <a class="tel" href="tel:+441825765546">01825 765546</a>, day or night</td><td data-l="Dead">Strandings line, <a class="tel" href="tel:+448006520333">0800 652 0333</a></td></tr>
-    <tr><th scope="row">Scotland</th><td data-l="Alive">The same number, or the Scottish SPCA, <a class="tel" href="tel:+443000999999">03000 999 999</a></td><td data-l="Dead">Scottish strandings scheme, <a class="tel" href="tel:+447979245893">07979 245893</a></td></tr>
-    <tr><th scope="row">Northern Ireland</th><td data-l="Alive">Environment department, <a class="tel" href="tel:+442890569421">028 9056 9421</a></td><td data-l="Dead">The same number</td></tr>
-    <tr><th scope="row">Ireland</th><td data-l="Alive">Irish Whale and Dolphin Group, <a class="tel" href="tel:+3539728118">(097) 28118</a></td><td data-l="Dead">Report it to the same group, in its app or at <a href="https://report.iwdg.ie/">report.iwdg.ie</a></td></tr>
+    <tr><th scope="row">England and Wales</th><td data-l="Alive">British Divers Marine Life Rescue, {{ rescue.contacts["bdmlr"] | contact | safe }}, day or night</td><td data-l="Dead">Strandings line, {{ rescue.contacts["csip"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Scotland</th><td data-l="Alive">The same number, or the Scottish SPCA, {{ rescue.contacts["sspca"] | contact | safe }}, 9 a.m. to 5 p.m.</td><td data-l="Dead">Scottish strandings scheme, {{ rescue.contacts["smass"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Northern Ireland</th><td data-l="Alive">British Divers Marine Life Rescue, {{ rescue.contacts["bdmlr"] | contact | safe }}</td><td data-l="Dead">Environment department, {{ rescue.contacts["daera"] | contact | safe }}</td></tr>
+    <tr><th scope="row">Ireland</th><td data-l="Alive">Irish Whale and Dolphin Group, {{ rescue.contacts["iwdg"] | contact | safe }}</td><td data-l="Dead">Report it to the same group, in its app or at <a href="https://report.iwdg.ie/">report.iwdg.ie</a></td></tr>
   </tbody>
 </table>
 <p>The law protects green turtles throughout both islands: as a European protected species in England, Wales, Scotland and Northern Ireland, and under the Wildlife Act in Ireland. That covers catching, injuring, disturbing and selling them.</p>

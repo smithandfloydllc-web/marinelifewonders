@@ -2,7 +2,7 @@
  {
   "slug": "green-sea-turtle",
   "custom": true,
-  "modified": "2026-12-28",
+  "modified": "2026-12-29",
   "reviewed": "2026-12-28",
   "name": "Green sea turtle",
   "sci": "Chelonia mydas",
@@ -177,7 +177,7 @@
   "slug": "leatherback-sea-turtle",
   "custom": true,
   "lengthNote": "typical adult, nose to tail",
-  "modified": "2026-12-24",
+  "modified": "2026-12-29",
   "reviewed": "2026-12-24",
   "name": "Leatherback sea turtle",
   "sci": "Dermochelys coriacea",
@@ -332,7 +332,7 @@
  {
   "slug": "kemps-ridley-sea-turtle",
   "custom": true,
-  "modified": "2026-12-28",
+  "modified": "2026-12-29",
   "reviewed": "2026-12-28",
   "name": "Kemp's ridley sea turtle",
   "sci": "Lepidochelys kempii",

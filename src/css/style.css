@@ -1517,3 +1517,101 @@ a.term:hover { color: var(--sea); }
   .sw-clicks span { grid-column: 1; }
   .sw-dive .sw-time text, .sw-dive .sw-w { font-size: 4.1px; }
 }
+
+.rs-unsure { margin: .6rem 0; padding: .7rem .9rem; border-left: 5px solid #d98a1f; background: #fdf3e3; font-weight: 600; }
+.tel-press { font-weight: 600; white-space: nowrap; }
+.rs a.tel { white-space: nowrap; }
+@media (max-width: 760px) { .rs-num { margin-left: 3.9rem; } .rs-animals .rs-num .tel { margin-left: 0; } }
+
+/* Without JavaScript the menu is always open on a phone, so the header must not stay on top of the page. */
+@media (max-width: 760px) { html:not(.js) .site-header { position: static; } }
+
+/* Act now guides: found a stranded animal, and the five guides under it. The drawings (src/_includes/help-art.njk). */
+.ha { display: block; width: 100%; height: auto; border-radius: 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ha-sky { fill: #dcebf0; } .ha-sea { fill: #7fb3bd; } .ha-deep { fill: #9cc7cd; } .ha-sand { fill: #ecdfc6; }
+.ha-foam { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+.ha-shade { fill: #b9a67f; fill-opacity: .5; }
+.ha-seal-b, .ha-seal-f, .ha-dol-b, .ha-man-b, .ha-hump, .ha-pup, .ha-pup-f { stroke: #12222f; stroke-width: 1.6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ha-seal-b { fill: #8d949a; } .ha-seal-f { fill: #757d84; } .ha-seal-u { fill: #c9ced1; }
+.ha-seal--hurt .ha-seal-b { fill: #857f79; } .ha-seal--hurt .ha-seal-f { fill: #6f6963; }
+.ha-pup { fill: #fbf8ee; } .ha-pup-f { fill: #e8e2d0; } .ha-fluff { fill: none; stroke: #b9b29c; stroke-width: 1.1; stroke-linecap: round; }
+.ha-spot { fill: none; stroke: #5b646c; stroke-width: 3.4; stroke-linecap: round; }
+.ha-ln { fill: none; stroke: #12222f; stroke-width: 1.4px; stroke-linecap: round; vector-effect: non-scaling-stroke; } .ha-ln--pale { stroke: #aeb9c0; }
+.ha-whisk { fill: none; stroke: #12222f; stroke-width: .7px; vector-effect: non-scaling-stroke; }
+.ha-eye { fill: none; stroke: #12222f; stroke-width: 5px; stroke-linecap: round; vector-effect: non-scaling-stroke; } .ha-eye--big { stroke-width: 7px; } .ha-eye--pale { stroke: #eef2f3; stroke-width: 4px; }
+.ha-nose { fill: none; stroke: #12222f; stroke-width: 4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ha-rib { fill: none; stroke: #5d5751; stroke-width: 1.6; stroke-linecap: round; }
+.ha-wound { fill: #b3372f; } .ha-net { fill: none; stroke: #0b6b52; stroke-width: 1.7; stroke-linecap: round; }
+.ha-dol-b { fill: #6d7c87; } .ha-dol-u { fill: #cfd8dc; } .ha-blow { fill: none; stroke: #12222f; stroke-width: 4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ha-keep { fill: #c0392b; fill-opacity: .14; stroke: #a4262c; stroke-width: 1.6px; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.ha-lead { fill: none; stroke: #12222f; stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+.ha-num circle { fill: #103B50; stroke: #fff; stroke-width: 2; } .ha-num text { fill: #fff; font: 700 13px var(--sans); text-anchor: middle; }
+.ha-drag { fill: #decfaf; } .ha-mark { fill: #b99f6d; } .ha-pit { fill: #d3bf96; } .ha-throw { fill: none; stroke: #b99f6d; stroke-width: 3; stroke-linecap: round; }
+.ha-tiny { fill: none; stroke: #c4ad7c; stroke-width: 1.6; stroke-dasharray: 1 3; stroke-linecap: round; }
+.ha-weed { fill: none; stroke: #5d6b3a; stroke-width: 4; stroke-linecap: round; } .ha-line { fill: none; stroke: #0b6b52; stroke-width: 1.8; stroke-linecap: round; }
+.ha .tu-shell, .ha .tu-skin { stroke: #12222f; stroke-width: 1.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .ha .tu-seam { fill: none; stroke: #12222f; stroke-opacity: .5; stroke-width: .9px; vector-effect: non-scaling-stroke; }
+.ha .tu-loggerhead .tu-shell { fill: #9a5a34; } .ha .tu-loggerhead .tu-skin { fill: #c08a55; } .ha .tu-kemps .tu-shell { fill: #707a68; } .ha .tu-kemps .tu-skin { fill: #939c8a; }
+.ha .ha-hatch .tu-shell, .ha .ha-hatch .tu-skin { fill: #2f3537; stroke-width: .5px; } .ha .ha-hatch .tu-seam { display: none; }
+.ha-man-b { fill: #8b9497; } .ha-man-u { fill: #b9c0c1; } .ha-ring { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+.ha-rope { fill: none; stroke: #d9601a; stroke-width: 2.6px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ha-buoy { fill: #d9601a; stroke: #12222f; stroke-width: 1.4; } .ha-buoy-b { stroke: #fff; stroke-width: 3; }
+.ha-hump { fill: #27313a; } .ha-hump-u { fill: #e6ebec; }
+.ha-icon { width: 3rem; height: 1.9rem; flex: none; fill: currentColor; } .ha-icon .ha-rope { stroke-width: 2px; } .ha-icon .ha-ground { fill: none; stroke: currentColor; stroke-width: 1; }
+.ha-fig { margin: 1rem 0; } .ha-fig figcaption { font-size: .95rem; line-height: 1.5; margin-top: .5rem; color: var(--ink); }
+.ha-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: 1.2rem 0; } .ha-row .ha-fig { margin: 0; }
+.ha-ok, .ha-bad { display: block; font-size: 1.05rem; } .ha-ok { color: #1d6b3a; } .ha-bad { color: #a4262c; }
+.tt .ha-ok, .tt .ha-bad { display: inline; }
+.ha-num circle.is-on { fill: #a4262c; }
+.ha-list { padding-left: 1.4rem; } .ha-list li { margin-bottom: .4rem; }
+
+/* The "Where are you?" finder (src/_includes/rescue-finder.njk). A place shows only while its link is the page's target. */
+.act .page-head { padding: .9rem 0 1.2rem; margin-bottom: 1.4rem; } .act .page-head .crumbs { margin-bottom: .6rem; }
+.act .page-head h1 { font-size: clamp(1.5rem, 3.4vw, 2.3rem); max-width: 34ch; margin: 0; }
+.rs-ask h2, .rs-sub h3 { margin: 0 0 .5rem; } .rs-sub h3 { font-size: 1.4rem; }
+.rs-first { margin: 0 0 .8rem; }
+.rs-pick { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.rs-pick a { display: flex; flex-direction: column; justify-content: center; min-height: 3.1rem; height: 100%; padding: .5rem .8rem; line-height: 1.25; font-weight: 600; text-decoration: none; color: var(--deep); background: var(--foam); border: 1px solid #b9d6d6; border-radius: var(--radius); }
+.rs-pick a:hover { border-color: var(--sea); background: #fff; } .rs-pick small { font-weight: 400; color: var(--muted); }
+.rs-note, .rs-back { font-size: .95rem; margin: .4rem 0 1rem; }
+.rs-sub, .rs-card { display: none; } .rs-sub:target, .rs-card:target { display: block; }
+.rs:has(.rs-card:target) .rs-ask, .rs:has(.rs-sub:target) .rs-ask { display: none; }
+.rs-card { border: 2px solid var(--deep); border-radius: 10px; padding: .9rem 1.2rem 1rem; background: #fff; }
+.rs-card h3 { margin: 1.2rem 0 .4rem; } .rs-card .steps { margin: .6rem 0; } .rs-card .steps li { padding-top: .6rem; padding-bottom: .6rem; margin-bottom: .45rem; line-height: 1.5; } .rs-card .steps li::before { top: .55rem; }
+.rs-card .dont { margin: .4rem 0; } .rs-card .dont li { padding-top: .4rem; padding-bottom: .4rem; line-height: 1.5; } .rs-card .dont li::before { top: .4rem; }
+.rs-top { display: flex; flex-wrap: wrap; gap: 0 .7rem; align-items: baseline; margin: 0 0 .6rem; line-height: 1.4; } .rs-top strong { font-size: 1.2rem; color: var(--abyss); } .rs-top span { color: var(--muted); } .rs-top a { margin-left: auto; font-size: .95rem; padding: .3rem 0; }
+.rs-call { display: block; padding: .8rem 1rem .9rem; border-radius: 10px; background: #a4262c; color: #fff; text-decoration: none; line-height: 1.3; } .rs-call:hover { background: #861d22; color: #fff; }
+.rs-call b { display: inline-block; font-size: clamp(1.5rem, 6.6vw, 2.1rem); white-space: nowrap; } .rs-do { font-size: 1.1rem; font-weight: 600; margin-right: .3rem; } .rs-org { display: block; font-size: .95rem; }
+.rs-call--mail b { font-size: 1.1rem; white-space: normal; overflow-wrap: anywhere; }
+.rs-call:focus-visible { outline: 3px solid var(--abyss); outline-offset: 3px; }
+.rs-press { margin: .5rem 0 0; font-weight: 600; line-height: 1.4; }
+.rs-now { margin: .8rem 0 0; font-size: 1.12rem; line-height: 1.5; }
+.rs-animals { list-style: none; padding: 0; margin: .6rem 0 1rem; } .rs-animals li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; border-bottom: 1px solid var(--line); }
+.rs-animal { display: flex; align-items: center; gap: .9rem; flex: 1 1 15rem; padding: .7rem 0; text-decoration: none; font-weight: 600; line-height: 1.3; } .rs-animal small { display: block; font-weight: 400; color: var(--muted); }
+.rs-animals .tel, .rs-more .tel { font-weight: 700; white-space: nowrap; padding: .5rem 0; }
+.rs-safe { margin: 1rem 0 0; padding: .7rem .9rem; background: #fdf1ec; border-left: 4px solid var(--coral); line-height: 1.5; } .rs-flu { background: var(--sand); border-left-color: #b88a3b; margin-top: .6rem; }
+.rs-more { padding-left: 1.1rem; margin: .3rem 0; } .rs-more li { margin-bottom: .3rem; line-height: 1.5; } .rs-more small { color: var(--muted); }
+.rs-sos { margin: 1rem 0 0; font-weight: 600; line-height: 1.5; } .rs-card .source-note { margin: .8rem 0 0; } .rs-tools { margin: .8rem 0 0; } .rs-tools .print-button { margin-left: 0; padding: .6rem 1rem; }
+
+/* The four turtle pictures, and the sheet of what responders ask (src/_includes/call-sheet.njk). */
+.tt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; } .tt { border: 1px solid var(--line); border-radius: 10px; padding: .7rem; }
+.tt > summary { cursor: pointer; list-style: none; font-weight: 600; color: var(--sea); } .tt > summary::-webkit-details-marker { display: none; } .tt > summary span { display: block; margin-top: .5rem; } .tt > summary span::after { content: " +"; } .tt[open] > summary span::after { content: " \2212"; }
+.tt > summary:focus-visible { outline: 2px solid var(--sea); outline-offset: 4px; } .tt p { margin: .6rem 0 .3rem; } .tt ul { margin: .3rem 0; padding-left: 1.2rem; }
+.cs { background: var(--foam); border-radius: 10px; padding: 1rem 1.2rem; } .cs[hidden] { display: none; } .cs-row { margin: 0 0 .7rem; border: 0; padding: 0; }
+.cs-row small { display: block; font-weight: 400; color: var(--muted); }
+.cs-row > label, .cs-row legend { display: block; font-weight: 600; font-size: .98rem; line-height: 1.4; } .cs input[type=text], .cs select { width: 100%; font: inherit; font-size: 1rem; padding: .55rem .6rem; border: 1px solid #8fa9b1; border-radius: 6px; background: #fff; color: var(--ink); }
+.cs-zones label { display: flex; align-items: center; gap: .5rem; padding: .35rem 0; } .cs-zones input { width: 1.3rem; height: 1.3rem; }
+.cs-loc, .cs-copy { font: 600 1rem var(--sans); color: #fff; background: var(--sea); border: 0; border-radius: 6px; padding: .6rem 1rem; margin-top: .4rem; cursor: pointer; } .cs-msg { display: block; font-size: .92rem; }
+.cs-loc[hidden], .cs-copy[hidden] { display: none; }
+.cs-out { background: #fff; border-radius: 8px; padding: .8rem 1rem; } .cs-out h3 { margin: 0 0 .3rem; } .cs-out pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+@media (max-width: 760px) { .rs-pick { grid-template-columns: 1fr 1fr; } .ha-row { grid-template-columns: 1fr; } .rs-card { padding: .7rem .8rem 1rem; margin-inline: -.4rem; } }
+@media (max-width: 760px) { .rs-animals .tel { margin-left: 3.9rem; padding-top: 0; } }
+@media (max-width: 420px) { .tt-grid { gap: .7rem; } .tt { padding: .5rem; } .tt[open] { grid-column: 1 / -1; } }
+/* Print: the chosen place as one page, or with none chosen, every place on a page of its own. */
+@media print {
+  .act > .page-head, .act .species-main > *:not(.rs), .rs-ask, .rs-sub, .rs-sub:target, .rs-tools, .rs-top a { display: none !important; }
+  .rs-card { display: block; border: 2px solid #000; break-after: page; break-inside: avoid; font-size: 10.5pt; line-height: 1.35; padding: 10pt 14pt; }
+  .rs:has(.rs-card:target) .rs-card:not(:target) { display: none; } .rs-card:target, .rs-card:last-child { break-after: auto; }
+  .rs-card h3 { font-size: 12pt; margin: 8pt 0 3pt; } .rs-card .steps li { background: none; border: 1px solid #999; padding: 3pt 6pt 3pt 28pt; margin-bottom: 3pt; } .rs-card .steps li::before { top: 2pt; left: 5pt; width: 15pt; height: 15pt; font-size: 9pt; background: none; color: #000; border: 1px solid #000; }
+  .rs-call { background: none; color: #000; border: 2px solid #000; padding: 6pt 10pt; } .rs-call b { font-size: 24pt; } .rs-safe { background: none; border: 1px solid #000; padding: 4pt 8pt; margin-top: 6pt; } .rs-now { font-size: 12pt; margin-top: 6pt; } .rs-card .dont li { padding-top: 1pt; padding-bottom: 1pt; } .rs-card .dont li::before { top: 1pt; } .rs-animal { padding: 3pt 0; }
+  .rs-card a[href^="http"]::after { content: none; }
+}
