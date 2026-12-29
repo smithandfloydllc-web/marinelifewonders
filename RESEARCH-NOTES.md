@@ -155,3 +155,38 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Not confirmed, so left out.** A world total of turtles; a yearly figure for turtles drowned in nets; deaths from beach lighting; whether sunscreen harms turtles, which was not researched.
 - **Drawings.** The site's own, from the written descriptions in NOAA's pages and Hirth. Nothing was traced.
 - **Refused.** iucnredlist.org, peerj.com, mdpi.com, journals.biologists.com and mcsuk.org (read at Europe PMC or the publisher's own site instead, some as abstracts), widecast.org, historytoday.com, londonmuseum.org.uk, ascension.gov.ac, capitol.hawaii.gov and photolib.noaa.gov.
+
+## Olive ridley sea turtle
+
+- **Size.** NOAA gives 2 to 2.5 feet and does not say what is measured. The height tool uses a 68 cm shell. The longest shell, 85 cm over the curve, is from Lobito, Angola.
+- **Largest animals.** NOAA says West Africa. Measured averages are larger in Oman, so the page gives the averages and drops the claim.
+- **Smallest species.** Sources split between the two ridleys. The page says "one of the two smallest".
+- **Ostional.** The ministry's 347,000 for 2026 covers one arribada of more than 50 days. An earlier study gives up to 476,550 for one arribada between 2006 and 2010, against the ministry's "no similar record". The page gives both.
+- **Egg harvest.** The share taken is 21% a year in one study and about 4% in another. The page gives both.
+- **La Escobilla.** Some sources count nests and some count females. The chart is nests only.
+- **Odisha in 2026.** One newspaper says there was no arribada on that coast. Two others give 205,000 at Rushikulya. All agree there was none at Gahirmatha.
+- **Nesting every year.** NOAA says so. A Mexican study found it true of about 60%.
+- **Dive depth.** NOAA says 500 feet. A tagging study in Australia gives 200 m, plus or minus 20.
+- **Birds.** 176 of 3,032 turtles seen on research cruises carried birds. Turtles that could not be identified were counted too, so the page says only that no other kind was seen with them.
+- **California's nests.** Reports differ by a day or so on some dates.
+- **Britain and Ireland.** One record, Menai in 2016. A turtle off Dorset in June 2025 was logged as unidentified.
+- **Rescue advice.** From British Divers Marine Life Rescue and the 2024 UK Turtle Code. The Code's site refused our tools, so its wording was supplied by the site's owner.
+- **Not confirmed, so left out.** Menai's weight and the dates of the move and death; this year's counts for Nicaragua, Panama and Ixtapilla; visitor rules there and at Corozalito; whether Odisha has renewed its 2024 closure; the width of the track.
+- **Drawings.** The site's own, from written descriptions. The spacing of the nests and the size of the booby are by eye, and the captions say so.
+- **Refused.** ticotimes.net, mexiconewsdaily.com, theprint.in, smithsonianmag.com, core.ac.uk, phys.org, prensa.com and laprensani.com, among others. Other sources were used.
+
+## Flatback sea turtle
+
+- **Size.** The Australian Government's 0.9 m is the typical shell. The Queensland and Western Australian governments give about 1 m as the most. The longest with a place and a method is 98.9 cm over the curve, from Roebuck Bay. A figure of 114.7 cm has neither.
+- **Weight.** Western Australia's "up to 100 kg" is a little above the heaviest in the study used, 97 kg. No weights of nesting females were found.
+- **X23103.** The Queensland government and the Convention on Migratory Species say she was tagged in 1974. Her own history sheet marks that season as presumed, from tag scars seen in 1978. Reports give 645 and 648 km for her journey. No news of her after 2021 was found.
+- **Lifespan.** About 50 years is from DNA. More than 68 is the sum of two figures in a bone study. Neither is a turtle of known age.
+- **Nests in a season.** Averages run from 2.65 at Curtis Island to 3.60 at Mon Repos.
+- **Numbers.** Barrow Island and Mundabullangana are from 2009, Crab Island from the 2017 plan. Estimates by different methods are not strictly comparable.
+- **Red List.** The Red List site has refused access before and was not opened. The 1996 category and the new review are from the IUCN's turtle specialists.
+- **Heat.** The poor hatching of 2024 to 2025 came with a cyclone and flooding as well as heat, and the report does not separate them.
+- **Britain, Ireland and the United States.** No source says outright that none has occurred. The British and Irish database lists the other six species and no flatback, and NOAA lists the other six.
+- **Tours.** Bare Sand Island's are from a 2023 travel article. The operator's own page would not load.
+- **Not confirmed, so left out.** Mon Repos dates for 2026 to 2027; fines; a Northern Territory government hotline (the numbers are the RSPCA's); state listings since 2017; visits to Curtis, Crab, Field and Barrow islands.
+- **Drawings.** The site's own, from written descriptions. The two shells seen from the front are by eye, and the caption says so.
+- **Refused.** nt.gov.au, csiro.au, parks.qld.gov.au, desi.qld.gov.au, phys.org and connectsci.au, among others. Other sources were used.

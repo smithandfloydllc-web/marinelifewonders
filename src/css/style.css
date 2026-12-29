@@ -1248,6 +1248,19 @@ a.term:hover { color: var(--sea); }
 @media (max-width: 480px) { .gt-status li { grid-template-columns: 1fr; } }
 .scale-art .tu-olive .tu-shell { fill: #66704a; } .scale-art .tu-olive .tu-skin { fill: #8a916c; }
 .scale-art .tu-flatback .tu-shell { fill: #8d9276; } .scale-art .tu-flatback .tu-skin { fill: #a9ad92; }
+.scale-art .or-fish { fill: #7fa3ad; } .scale-art .or-far { opacity: .75; }
+.scale-art .or-under { fill: #ece5c8; stroke: #12222f; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.scale-art .or-line { fill: none; stroke: #12222f; stroke-width: 1.3px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.scale-art .or-eye { fill: #12222f; } .scale-art .or-eye--b { fill: #fff; }
+.scale-art .or-brown { fill: #5a4433; stroke: #2b1e15; stroke-width: 1.3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.scale-art .or-white { fill: #fff; stroke: #2b1e15; stroke-width: 1.3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.scale-art .or-bill { fill: #dcd3b0; stroke: #2b1e15; stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.scale-art .or-leg { fill: none; stroke: #b3a94a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.scale-art .fb-egg { fill: #fffdf5; stroke: #7a6a45; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.scale-art .fb-new .tu-shell { fill: #93a274; } .scale-art .fb-new .tu-skin { fill: #7f8d63; } .scale-art .fb-new .tu-seam { stroke-opacity: 1; stroke-width: 2px; }
+.scale-art .fb-mini path { stroke: #12222f; stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .scale-art .fb-a path { fill: #8d9276; } .scale-art .fb-b path { fill: #5b6a74; }
+.scale-art .or-pit { fill: #cbb283; }
+.scale-art .or-egg circle { fill: #fffdf5; stroke: #7a6a45; stroke-width: .8px; vector-effect: non-scaling-stroke; }
 .surf-leatherback { background: var(--foam); border-radius: var(--radius); }
 .surf-leatherback .s-body { fill: #26343f; }
 .surf-leatherback .s-ridge { fill: none; stroke: #9fb3bf; stroke-width: 1.4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }

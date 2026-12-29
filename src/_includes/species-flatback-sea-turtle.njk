@@ -1,0 +1,312 @@
+{#- The flatback page body. Included by src/sea-turtles/species.njk because the species has "custom": true in
+    turtles.json. It follows the animal page recipe in the README and leads with seeing one in Australia: where, in which
+    months, how close to go and who to call. Then what sets the species apart, its size, its shell, telling it from other
+    turtles, the longest-studied flatback, nesting, enemies, food, travel, lifespan, numbers, heat, threats, records
+    outside Australia, and the name. Each section's sources fold behind a "Sources" link, and the full source list is at
+    the end. Weights are in pounds and kilograms, because this animal weighs less than a tonne.
+    Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("flatback-sea-turtle").
+    Drawings: src/_includes/turtle-art.njk. -#}
+{% from "displays.njk" import bars, threats, monthRows, figureRow, life %}
+{% from "turtle-art.njk" import youBesideShell, youShellScript, shelfLife, shellDomes, bigBabies %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set d = animalDisplays[sp.slug] %}
+<details class="toc" open data-fold="narrow">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">
+  <ol>
+    <li><a href="#see">Where to see one</a></li>
+    <li><a href="#watch">How close you may go</a></li>
+    <li><a href="#call">Who to call</a></li>
+    <li><a href="#different">The turtle that stays home</a></li>
+    <li><a href="#size">How big it is</a></li>
+    <li><a href="#you">You beside a flatback</a></li>
+    <li><a href="#shell">Why the shell is flat</a></li>
+    <li><a href="#tell">Telling it from other turtles</a></li>
+    <li><a href="#x23103">The turtle called X23103</a></li>
+    <li><a href="#eggs">Few eggs, big babies</a></li>
+    <li><a href="#enemies">Crocodiles and a shark</a></li>
+    <li><a href="#diet">What it eats</a></li>
+    <li><a href="#where">Where it lives</a></li>
+    <li><a href="#lifespan">Lifespan</a></li>
+    <li><a href="#numbers">How many there are</a></li>
+    <li><a href="#heat">The summer the eggs failed</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#abroad">Britain, Ireland and the US</a></li>
+    <li><a href="#name">The name</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+</details>
+
+<h2 id="see">Where can you see a flatback turtle?</h2>
+<p>On a beach in northern Australia, at night, in the nesting season. The month depends on the coast. Around Darwin they nest in the middle of the year. In Western Australia's northwest and on the Queensland coast they nest over the summer, from about October.</p>
+{{ monthRows(d.year, ["Where", "Months", "What to know"]) }}
+<ul class="orca-points">
+  <li><strong>For the best chance on land,</strong> try Port Hedland. Flatbacks come up to nest right in the town, on Cemetery Beach and Pretty Pool. A local group, Care for Hedland, has run guided tours, and the turtle center on Wedge Street opens every day from 10 a.m. to 1 p.m.</li>
+  <li><strong>For an island trip,</strong> ask in Darwin about Bare Sand Island. It is Aboriginal land, visited by license. Stay out of the water there, because crocodiles do not.</li>
+  <li><strong>For a chance sighting,</strong> look off Kakadu, where flatbacks sometimes bask at the surface, or walk Cable Beach in Broome. Only a few nest on that beach. Volunteers marked 63 nests over the last two months of 2024.</li>
+  <li><strong>If you want to work with them,</strong> the Thevenard Island team pays for food, cabins and flights from Perth, and asks for at least seven nights.</li>
+  <li><strong>Not open.</strong> Peak Island and Avoid Island, two of Queensland's main flatback beaches, are closed to the public.</li>
+</ul>
+<p>Seasons, prices and tour operators change, so check before you book.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.legislation.gov.au/F2017L00641/asmade/2017-06-02/text/original/word">Recovery Plan for Marine Turtles in Australia (2017)</a>, seasons; <a href="https://porthedland.wa.gov.au/planning-building-and-environment/environment/flatback-turtle-season.aspx">Town of Port Hedland, turtle season</a>; <a href="https://www.northwesttelegraph.com.au/news/north-west-telegraph/thats-a-wrap-on-turtle-time--c-21526873">North West Telegraph (2026)</a>; <a href="https://exploreparks.dbca.wa.gov.au/park/eighty-mile-beach-marine-park">Eighty Mile Beach Marine Park</a>; <a href="https://flatbacks.dbca.wa.gov.au/sites/default/files/2026-08/thevenard_volunteers_booklet_2026_jlh_cg_2.pdf">Thevenard Island volunteers' booklet (2026)</a>; <a href="https://www.traveller.com.au/traveller/inspiration/dinner-drinks-and-turtle-nests-at-this-remote-aussie-island-20230818-p5dxmv.html">Traveller (2023)</a>; <a href="https://statements.qld.gov.au/statements/103445">Queensland Government (2 September 2025)</a>; <a href="https://gpcl.com.au/wp-content/uploads/2022/08/DOCSCQPA-1793389-v1-Env_ERMP_CA120000291_FLATBACK_TURTLE__Natator_depressus__SEVEN_YEAR_REVIEW___2013-2014_to_2019-2020_BREEDING_SEASONS__AT_CURTIS__PEAK_AND_AVOID_.pdf">Limpus and others (2021)</a>, the closed islands; <a href="https://kakadu.gov.au/discover/nature/animals/flatback-turtle/">Kakadu National Park</a>; <a href="https://flatbacks.dbca.wa.gov.au/latest-updates/western-australian-turtle-monitoring-results-202425-0">Western Australian monitoring results, 2024 to 2025</a>, Cable Beach.</p></details>
+
+<h3 id="watch">How close can you get?</h3>
+<p>It depends on what she is doing. A turtle crawling up the sand will turn back at the first light or movement. Once she is laying, she is much harder to disturb. Western Australia's official code sets a distance for each stage.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">What she is doing</th><th scope="col">Stay back</th><th scope="col">What to do</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Crawling up the beach</th><td data-l="Stay back">50 ft (15 m)</td><td data-l="What to do">All lights off. Crouch.</td></tr>
+    <tr><th scope="row">Digging a wide pit, throwing sand</th><td data-l="Stay back">50 ft (15 m)</td><td data-l="What to do">Lights still off. She may yet move on.</td></tr>
+    <tr><th scope="row">Digging the egg hole, front flippers still</th><td data-l="Stay back">6.5 ft (2 m)</td><td data-l="What to do">Behind her, one person at a time. No light.</td></tr>
+    <tr><th scope="row">Laying</th><td data-l="Stay back">3 ft (1 m)</td><td data-l="What to do">Behind her. One red light, never on her face.</td></tr>
+    <tr><th scope="row">Covering the nest</th><td data-l="Stay back">10 ft (3 m)</td><td data-l="What to do">Lights off again. Sand will fly.</td></tr>
+    <tr><th scope="row">Going back to the sea</th><td data-l="Stay back">50 ft (15 m)</td><td data-l="What to do">Leave her path clear.</td></tr>
+  </tbody>
+</table>
+<p>For hatchlings, go between 5:30 and 7:00 in the morning or evening. Sit down, stay out of their path to the water, and leave white and blue lights at home. Dogs should stay at home as well.</p>
+
+<h3 id="call">Who do you call about a hurt turtle?</h3>
+<table class="where-table">
+  <thead><tr><th scope="col">Where you are</th><th scope="col">Call</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Queensland</th><td data-l="Call"><a class="tel" href="tel:+611300130372">1300 130 372</a>, option 1, or the QWildlife app</td></tr>
+    <tr><th scope="row">Western Australia</th><td data-l="Call">Wildcare Helpline, <a class="tel" href="tel:+61894749055">08 9474 9055</a></td></tr>
+    <tr><th scope="row">Northern Territory</th><td data-l="Call">Wildcare, <a class="tel" href="tel:+61889886121">08 8988 6121</a> or <a class="tel" href="tel:+61408885341">0408 885 341</a>, 7 a.m. to 8 p.m.</td></tr>
+    <tr><th scope="row">New South Wales</th><td data-l="Call">WIRES, <a class="tel" href="tel:+611300094737">1300 094 737</a></td></tr>
+  </tbody>
+</table>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://flatbacks.dbca.wa.gov.au/resources/code-of-conduct">Western Australian turtle watching code</a>; <a href="https://flatbacks.dbca.wa.gov.au/watching-hatchlings">Western Australian advice on watching hatchlings</a>; <a href="https://old.fba.org.au/?p=22137">Central Queensland turtle watching guidelines</a>, dogs; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle">Queensland Government</a>; <a href="https://kb.rspca.org.au/knowledge-base/who-should-i-contact-about-injured-wildlife/">RSPCA Australia, wildlife contacts</a>, Northern Territory and New South Wales.</p></details>
+
+<h2 id="different">What makes the flatback different from every other sea turtle?</h2>
+<p>It never goes to sea, in the sense that the others do. Young sea turtles of the other six species swim out to the open ocean and drift there for years. Young flatbacks stay over the continental shelf, the shallow shoulder of the land, for their whole lives.</p>
+<figure class="scale-art scale-art--auto" style="--lab: 10.5px">
+  {{ shelfLife("Diagram of a slice through the sea. On the left a beach slopes into shallow water over the continental shelf, where three young flatbacks swim. On the right the bottom drops away to the deep open ocean, where the young of other sea turtles drift near the surface.") }}
+  <figcaption>Where young turtles spend their early years. A diagram, not to scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>How do they manage it? A computer model of the Great Barrier Reef suggests that it takes work. If a small flatback simply floated, currents would carry it off the shelf in about 40 days. It has to swim, and in the right direction. Nesting on beaches close to the mainland helps, because no great ocean current runs past to sweep the hatchlings away.</p>
+<p>Much of this life is still a blank. Hatchlings are too small for an ordinary satellite tag. Some of the best early evidence came from the leftovers below sea-eagles' perches on Queensland islands. So a chance meeting counts. In January 2025 someone photographed a flatback about three months old off a beach at Onslow, and Western Australia asks anyone who sees a small one to report it.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.seaturtlestatus.org/articles/the-status-of-the-flatback-turtle">SWOT Report (2025)</a>; <a href="https://www.seaturtlestatus.org/articles/2009/1/27/the-flatback-australias-own-sea-turtle">Hamann and others (2009)</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5451825/fullTextXML">Wildermann and others (2017)</a>; <a href="https://www.int-res.com/articles/esr2023/52/n052p129.pdf">Wilson and others (2023)</a>, the tags; <a href="https://gpcl.com.au/wp-content/uploads/2022/08/DOCSCQPA-995533-v3-ENV_Report_Port_Curtis_and_Port_Alma_ERMP_Tier_1_project_CA120021_Monitoring_of_Coastal_Sea_Turtles__Gap_Analysis_5__Flatback_turtles__Natator_de.pdf">Limpus and others (2013)</a>, the eagles; <a href="https://flatbacks.dbca.wa.gov.au/turtle-watching">Western Australian advice on young turtles</a>, the Onslow turtle.</p></details>
+
+<h2 id="size">How big is a flatback turtle?</h2>
+<p>An adult's shell is about 3 feet (0.9 m) long. The Western Australian government gives a top weight of 220 pounds (100 kg). Eighteen caught and weighed in Roebuck Bay, near Broome, ran from 101 to 214 pounds (46 to 97 kg), with an average of 164 pounds (74 kg). Females grow larger than males.</p>
+
+<h3 id="you">You beside a flatback</h3>
+{{ youBesideShell(d.you) }}
+{{ youShellScript() }}
+<p>The longest was also from Roebuck Bay, at 98.9 cm over the curve of the shell. One reference book gives 45 inches (114.7 cm), but not where or how that turtle was measured.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">Australian Government</a>; <a href="https://flatbacks.dbca.wa.gov.au/flatback-turtles">Western Australian Government, flatback turtles</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9364005/fullTextXML">Hounslow and others (2022)</a>, the turtles of Roebuck Bay; <a href="https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7973">Turtles of the World, Naturalis</a>.</p></details>
+
+<h2 id="shell">Why is the shell so flat?</h2>
+<figure class="scale-art scale-art--auto" style="--lab: 10.5px">
+  {{ shellDomes("Two turtle shells cut across the middle and seen from the front, drawn at the same width. The flatback's is a low, almost level curve with edges that turn up. The green turtle's is a rounded dome with edges that turn down.") }}
+  <figcaption>Two shells seen from the front, at the same width. Drawn by eye to compare their shapes. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>Perhaps for lift. One group of turtle scientists compared the wide, turned-up rim to a hydrofoil, the underwater wing that lifts a fast boat.</p>
+<p>The shell is not only flat but soft. In an adult, a thin, fleshy skin covers the plates, and the plates themselves are softer than in other hard-shelled turtles. It bends a little under a hand and feels faintly slimy. It is also easily hurt, which may be why flatbacks seldom nest behind a coral reef.</p>
+
+<h3 id="tell">How do you tell a flatback from other sea turtles?</h3>
+<ul class="orca-points">
+  <li><strong>The edge.</strong> Turned up along the sides. No other sea turtle has that.</li>
+  <li><strong>The plates.</strong> Four large ones down each side, smooth and hard to make out under the skin.</li>
+  <li><strong>The color.</strong> Gray, pale gray-green or olive above, creamy yellow below.</li>
+  <li><strong>The young.</strong> Olive green, with every plate outlined in black.</li>
+  <li><strong>The track.</strong> Usually 35 to 39 inches (90 to 100 cm) wide and shallow. It is easy to confuse with a green turtle's, which is a little wider.</li>
+</ul>
+<p>On any other coast, start with the <a href="/tools/sea-turtle-identifier/">sea turtle identifier</a>.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.seaturtlestatus.org/articles/2009/1/27/the-flatback-australias-own-sea-turtle">Hamann and others (2009)</a>; <a href="https://www.environment.nsw.gov.au/sites/default/files/2024-09/assessment-vagrant-species-flatback-turtle-2019.pdf">New South Wales scientific committee (2018)</a>; <a href="https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7973">Turtles of the World, Naturalis</a>; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle">Queensland Government</a>; <a href="https://library.dbca.wa.gov.au/FullTextFiles/630197.pdf">Western Australian field guide (2018)</a>.</p></details>
+
+<h2 id="x23103">The turtle called X23103</h2>
+<p>In 1974 a flatback came up the beach at Mon Repos, near Bundaberg in Queensland, and had a tag fixed to her flipper. Tags can fall off. When she came back in the summer of 1978, it was the scars on her flippers that pointed to that first visit. Her tag code, X23103, is the only name she has. No flatback in the world has been studied for longer.</p>
+<p>Every few summers she was back, and each time someone ran a tape over her shell. It measured 95.5 cm in the summer of 1978 to 1979. In 2021 it was 96.3 cm. In more than 40 years she had grown less than half an inch.</p>
+<p>By November 2021 she had made 82 crawls up the sand, all of them on the same mile (1.6 km) of beach. About half ended in a nest. That comes to more than 40 clutches and, by one estimate, about 1,000 hatchlings.</p>
+<p>And between times? In the summer of 2015 to 2016, she was fitted with a satellite tag. She left Mon Repos on 10 December and headed north. On 7 January, after 28 days and 401 miles (645 km), she reached Repulse Bay and stopped. That was home.</p>
+<p>In the town of Bargara, next to Mon Repos, they ring bells when the first turtle of the season comes ashore. In 2021 the bells rang early. It was X23103. She laid on 9 October, and again on 24 October (60 eggs), 10 November (63) and 30 November (46). It was at least 47 years since her first tag.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://iosea-turtles.cms.int/sites/default/files/0_Nd_X23103_MR21_history.pdf">X23103 history sheet (2021)</a>; <a href="https://www.cms.int/es/node/26968">Convention on Migratory Species (2021)</a>; <a href="https://statements.qld.gov.au/statements/94062">Queensland Government (10 December 2021)</a>, the bells; <a href="https://www.bundabergnow.com/?p=80694">Bundaberg Now (2021)</a>.</p></details>
+
+<h2 id="eggs">How many eggs does a flatback lay?</h2>
+<p>About 50, the fewest of any sea turtle. She makes up for it in size. A flatback's egg is about 2 inches (5.2 cm) across, as big as that of a leatherback, a far larger animal. The hatchling weighs about 1.4 ounces (40 g), nearly twice as much as the young of other hard-shelled sea turtles.</p>
+<figure class="scale-art scale-art--auto" style="--lab: 10.5px">
+  {{ bigBabies("Scale drawing of an egg and a hatchling of two sea turtles, seen from above. The flatback's egg is 2 inches across and its hatchling's shell 2.4 inches long. The olive ridley's egg and its hatchling's shell are both about 1.6 inches.") }}
+  <figcaption>An egg and a new hatchling of each, to one scale. The flatback's shell is 2.4 inches (62 mm) long, the olive ridley's about 1.6 inches (40 mm). Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>A big hatchling carries more yolk and is thought to swim more strongly. For an animal that must fight the current to stay near shore, that matters.</p>
+{{ figureRow(d.breeding) }}
+<p>Most females come ashore at dusk or just after, though some nest in full sun. They rest for two to four years between seasons.</p>
+<p>The heat of the sand decides the sex. In eastern Queensland the balance point is 84.7°F (29.3°C). At Port Hedland it is 86.5°F (30.3°C), and above 88°F (31.2°C) every hatchling there is female.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle">Queensland Government</a>; <a href="https://www.seaturtlestatus.org/articles/2009/1/27/the-flatback-australias-own-sea-turtle">Hamann and others (2009)</a>; <a href="https://gpcl.com.au/wp-content/uploads/2022/08/DOCSCQPA-1793389-v1-Env_ERMP_CA120000291_FLATBACK_TURTLE__Natator_depressus__SEVEN_YEAR_REVIEW___2013-2014_to_2019-2020_BREEDING_SEASONS__AT_CURTIS__PEAK_AND_AVOID_.pdf">Limpus and others (2021)</a>, egg size and hatching time; <a href="https://researchonline.jcu.edu.au/8042/1/8042_Salmon_et_al...2009.pdf">Salmon and others (2009)</a>; <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">FAO species catalogue (Márquez, 1990)</a>, the olive ridley; <a href="https://gpcl.com.au/wp-content/uploads/2024/03/DOCSCQPA-1912999-v4-ENV_Report_CV22000003_Queensland_Turtle_Conservation_Project_Mon_Repos_and.pdf">Mon Repos area data report, 2022 to 2023</a>, nests in a season; <a href="https://www.environment.nsw.gov.au/sites/default/files/2024-09/assessment-vagrant-species-flatback-turtle-2019.pdf">New South Wales scientific committee (2018)</a>; <a href="https://flatbacks.dbca.wa.gov.au/latest-updates/delambre-islands-flatback-turtles-16-year-population-health-check">Delambre Island (2025)</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=DOI%3A%2210.1086/716848%22">Gammon and others (2021)</a>.</p></details>
+
+<h2 id="enemies">What hunts flatbacks?</h2>
+<p>Crocodiles, for a start. At Cape Domett, a remote beach in Western Australia's far north, saltwater crocodiles take about one nesting adult a week. The state's turtle team studied them there from 2021 to 2023, with drones and night cameras. One lay in wait for a turtle on her way back to the sea. Another caught a turtle on the beach and dragged it into the water.</p>
+<p>Hatchlings have more enemies still. On Crab Island, off Cape York, night herons were seen snatching them as they left the nest.</p>
+<p>Adults can fight back. In Roebuck Bay a flatback carrying a small camera on its shell met a tiger shark. The film shows the turtle lunging at the shark and trying to bite it, four times. It got away without a scratch. Nobody had recorded a sea turtle doing that before.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://flatbacks.dbca.wa.gov.au/latest-updates/one-flatback-week-lost-crocs-cape-domett">Cape Domett crocodiles (2025)</a>; <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_4_Nos1-4(2001-2005)/Sutherland_and_Sutherland_2003.pdf">Sutherland and Sutherland (2003)</a>; <a href="https://www.murdoch.edu.au/news/articles/flatback-turtle-fights-back-to-shark-attack">Murdoch University</a>; <a href="https://flatbacks.dbca.wa.gov.au/what-we-do/research/threats/predation">Western Australian predation research</a>, the four bites.</p></details>
+
+<h2 id="diet">What do flatbacks eat?</h2>
+<p>Soft-bodied animals from the seabed and the water above it: sea cucumbers, soft corals, jellyfish, cuttlefish and feather stars. In August 2026 Roebuck Bay filled with tomato jellyfish, and researchers saw many of the turtles eating them.</p>
+<p>They feed in shallow, murky water. In one study of 24 adults there, seven dives in ten went no deeper than 40 feet (12 m). The deepest reached 282 feet (86 m), and the longest lasted 112 minutes. Between nestings, females at Curtis Island spent more than half their time lying on the bottom.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle">Queensland Government</a>; <a href="https://www.legislation.gov.au/F2017L00641/asmade/2017-06-02/text/original/word">Recovery Plan for Marine Turtles in Australia (2017)</a>; <a href="https://flatbacks.dbca.wa.gov.au/latest-updates/turtle-monitoring-yawuru-nagulagun-roebuck-bay-2026">Roebuck Bay monitoring (2026)</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9364005/fullTextXML">Hounslow and others (2022)</a>; <a href="https://www.seaturtlestatus.org/articles/2009/1/27/the-flatback-australias-own-sea-turtle">Hamann and others (2009)</a>, Curtis Island.</p></details>
+
+<h2 id="where">Where do flatbacks live?</h2>
+<p>Along Australia's tropical coast, from the northwest around to southern Queensland, and into the nearby waters of Indonesia and Papua New Guinea. Researchers followed 280 of them by satellite from Western Australia over 15 years. They spent 99.5% of the time in Australian waters.</p>
+<p>That does not make them idle. The longest journey on record between nesting and feeding grounds is about 800 miles (1,300 km). But they are faithful to their beaches. Of 1,095 tagged on three Queensland islands, only seven had ever been found nesting anywhere else.</p>
+
+<h3 id="lifespan">How long do flatbacks live?</h3>
+<p>Nobody is sure. One method, based on DNA, gives about 50 years. A study of growth marks in their bones points to more than 68. X23103 alone had bred for 47 years, and flatbacks do not start until their teens.</p>
+{{ life(d.life) }}
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.seaturtlestatus.org/articles/the-status-of-the-flatback-turtle">SWOT Report (2025)</a>, the range; <a href="https://dbca.wa.gov.au/news/2024/i-still-call-australia-home-one-worlds-largest-satellite-tracking-datasets-used-protect-flatback-turtles">Western Australian tracking study (2024)</a>; <a href="https://www.seaturtlestatus.org/articles/2009/1/27/the-flatback-australias-own-sea-turtle">Hamann and others (2009)</a>, the longest journey; <a href="https://gpcl.com.au/wp-content/uploads/2022/08/DOCSCQPA-1793389-v1-Env_ERMP_CA120000291_FLATBACK_TURTLE__Natator_depressus__SEVEN_YEAR_REVIEW___2013-2014_to_2019-2020_BREEDING_SEASONS__AT_CURTIS__PEAK_AND_AVOID_.pdf">Limpus and others (2021)</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9299290/fullTextXML">Turner Tomaszewicz and others (2022)</a>, ages.</p></details>
+
+<h2 id="numbers">Are flatback turtles endangered?</h2>
+<p>Australia lists the species as Vulnerable. The IUCN calls it Data Deficient, which means that too little was known to judge. That assessment dates from 1996, and a new one was under review in 2025. These are estimates for five of the biggest nesting beaches.</p>
+<h3 class="oc-caption-head">Females nesting in a year</h3>
+{{ bars(d.beaches) }}
+<p class="oc-caption">Made in different years. The Barrow Island and Mundabullangana figures are from 2009.</p>
+<p>The trends are mixed. Numbers at Delambre Island rose until 2016, then fell 20% by 2024. At Cape Domett, August 2026 brought the fewest tracks in ten years. Eastern Queensland's turtles were rated stable in the national plan of 2017.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.iucnSrc[1] }}">IUCN Red List (1996)</a>; <a href="https://www.iucn-mtsg.org/statuses">IUCN Marine Turtle Specialist Group</a>; <a href="https://www.seaturtlestatus.org/articles/the-status-of-the-flatback-turtle">SWOT Report (2025)</a>; <a href="https://www.legislation.gov.au/F2017L00641/asmade/2017-06-02/text/original/word">Recovery Plan for Marine Turtles in Australia (2017)</a>, Crab Island and Queensland; <a href="https://flatbacks.dbca.wa.gov.au/latest-updates/one-flatback-week-lost-crocs-cape-domett">Cape Domett crocodiles (2025)</a>, Cape Domett; <a href="https://flatbacks.dbca.wa.gov.au/latest-updates/cape-domett-winter-update-2026">Cape Domett (2026)</a>; <a href="https://flatbacks.dbca.wa.gov.au/latest-updates/delambre-islands-flatback-turtles-16-year-population-health-check">Delambre Island (2025)</a>; <a href="https://www.seaturtlestatus.org/articles/2009/1/27/the-flatback-australias-own-sea-turtle">Hamann and others (2009)</a>, Barrow Island and Mundabullangana.</p></details>
+
+<h3 id="heat">The summer the eggs failed</h3>
+<p>The season of 2024 to 2025 was the hottest on record at Thevenard Island, and a cyclone came through as well. High tides washed some nests away. When the monitoring team dug up marked nests afterward to see how many eggs had hatched, the answer was fewer than one in ten.</p>
+{{ bars(d.heat) }}
+<p class="oc-caption">Share of eggs that hatched in the nests checked, by season.</p>
+<p>Flatback eggs in that region already lie close to the most they can bear, about 90°F (32°C). In a laboratory, eggs from the Gulf of Carpentaria coped with 95°F (35°C), so some populations may be better placed than others.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://flatbacks.dbca.wa.gov.au/latest-updates/extreme-temperatures-result-low-hatching-success-thevenard-and-delambre-islands">Hatching results, 2024 to 2025</a>; <a href="https://flatbacks.dbca.wa.gov.au/latest-updates/outcomes-2025-turtle-monitoring-season">Hatching results, 2025 to 2026</a>; <a href="https://www.legislation.gov.au/F2017L00641/asmade/2017-06-02/text/original/word">Recovery Plan for Marine Turtles in Australia (2017)</a>, the limit; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=DOI%3A%2210.1242/jeb.118778%22">Howard and others (2015)</a>.</p></details>
+
+<h2 id="threats">What threatens flatbacks, and what helps?</h2>
+{{ threats(d.threats) }}
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle">Queensland Government</a>; <a href="https://flatbacks.dbca.wa.gov.au/what-we-do/research/threats/predation">Western Australian predation research</a>, foxes; <a href="https://researchonline.jcu.edu.au/61714/1/61714.pdf">Nordberg and others (2019)</a>, dingoes, lizards and mesh; <a href="https://www.seaturtlestatus.org/articles/the-status-of-the-flatback-turtle">SWOT Report (2025)</a>, lost nets; <a href="https://gpcl.com.au/wp-content/uploads/2022/08/DOCSCQPA-995533-v3-ENV_Report_Port_Curtis_and_Port_Alma_ERMP_Tier_1_project_CA120021_Monitoring_of_Coastal_Sea_Turtles__Gap_Analysis_5__Flatback_turtles__Natator_de.pdf">Limpus and others (2013)</a>, trawlers; <a href="https://researchonline.jcu.edu.au/37694/">Kamrowski and others (2014)</a>; <a href="https://www.porthedland.wa.gov.au/news/protecting-our-turtles-one-light-at-a-time/25946">Town of Port Hedland, lights</a>; <a href="https://www.broome.wa.gov.au/News-articles/Cable-Beach-February-ramp-closure">Shire of Broome (2024)</a>; <a href="https://porthedland.wa.gov.au/planning-building-and-environment/environment/flatback-turtle-season.aspx">Town of Port Hedland, turtle season</a>.</p></details>
+
+<h2 id="abroad">Has a flatback ever reached Britain, Ireland or the United States?</h2>
+<p>None is on the lists. The database of British and Irish sea turtles goes back to 1748 and holds all the other six species, but no flatback. Six species live in US waters, and the flatback is the one that does not.</p>
+<p>If you come across any other sea turtle on a British or Irish beach, our <a href="/sea-turtles/kemps-ridley-sea-turtle/#britain">Kemp's ridley page</a> says what to do and who to ring in each country.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://strandings.com/wp-content/uploads/simple-file-list/2025-Turtle-Annual-Strandings-Report.pdf">British and Irish turtle report, 2025</a>; <a href="https://www.fisheries.noaa.gov/sea-turtles">NOAA Fisheries, sea turtles</a>.</p></details>
+
+<h2 id="name">Who named the flatback?</h2>
+<p>Samuel Garman of Harvard's Museum of Comparative Zoology, in 1880. He worked from specimens in the museum's drawers. One is labeled only "Australia", and it still fixes the name today. Another, collected in Penang, Malaysia, in 1857, is now cataloged as a green turtle.</p>
+<p>The mix-up lasted. Until 1988 the flatback was thought to be a close cousin of the green turtle. Then the Queensland biologist Colin Limpus and his team showed how unlike they are, and it was given a group of its own.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://mczbase.mcz.harvard.edu/guid/MCZ:Herp:R-4473">Harvard specimen R-4473</a>; <a href="https://mczbase.mcz.harvard.edu/guid/MCZ:Herp:R-1413">specimen R-1413</a>; <a href="https://www.seaturtlestatus.org/articles/2009/1/27/the-flatback-australias-own-sea-turtle">Hamann and others (2009)</a>.</p></details>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers how sea turtles live, navigate and return to the beaches where they hatched, the threats they face, and practical ways anyone can help.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle">Queensland Government</a>; <a href="https://flatbacks.dbca.wa.gov.au/flatback-turtles">Western Australian Government, flatback turtles</a>; <a href="https://researchonline.jcu.edu.au/8042/1/8042_Salmon_et_al...2009.pdf">Salmon and others (2009)</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9364005/fullTextXML">Hounslow and others (2022)</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9299290/fullTextXML">Turner Tomaszewicz and others (2022)</a>; <a href="{{ sp.iucnSrc[1] }}">IUCN Red List (1996)</a>; <a href="https://www.legislation.gov.au/F2017L00641/asmade/2017-06-02/text/original/word">Recovery Plan for Marine Turtles in Australia (2017)</a>.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
+{#- all-sources:start (every link in a section's Sources line is here; keep the count in the summary right) -#}
+<details class="src-fold src-all"><summary>Show all 57 sources</summary>
+<p class="sources-group">The animal</p>
+<ul class="sources">
+  <li><a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle">Queensland Government: flatback turtle</a></li>
+  <li><a href="{{ sp.noaa }}">{{ sp.srcName }}: flatback turtle</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/flatback-turtles">Government of Western Australia, North West Shelf Flatback Turtle Conservation Program: flatback turtles</a></li>
+  <li><a href="https://www.legislation.gov.au/F2017L00641/asmade/2017-06-02/text/original/word">Commonwealth of Australia (2017). Recovery Plan for Marine Turtles in Australia, 2017 to 2027</a></li>
+  <li><a href="https://www.seaturtlestatus.org/articles/the-status-of-the-flatback-turtle">State of the World's Sea Turtles (2025). The status of the flatback turtle. SWOT Report 20</a></li>
+  <li><a href="https://www.seaturtlestatus.org/articles/2009/1/27/the-flatback-australias-own-sea-turtle">Hamann, Limpus, Pendoley, Schauble, Sperling and Wyneken (2009). The flatback: Australia's own sea turtle. SWOT Report 4</a></li>
+  <li><a href="https://www.environment.nsw.gov.au/sites/default/files/2024-09/assessment-vagrant-species-flatback-turtle-2019.pdf">Bray and Rowley (2018). Assessment of vagrant species: flatback turtle. New South Wales Threatened Species Scientific Committee</a></li>
+  <li><a href="https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7973">Turtles of the World, Naturalis Biodiversity Center: flatback</a></li>
+  <li><a href="https://gpcl.com.au/wp-content/uploads/2022/08/DOCSCQPA-995533-v3-ENV_Report_Port_Curtis_and_Port_Alma_ERMP_Tier_1_project_CA120021_Monitoring_of_Coastal_Sea_Turtles__Gap_Analysis_5__Flatback_turtles__Natator_de.pdf">Limpus, Parmenter and Chaloupka (2013). Monitoring of coastal sea turtles, gap analysis 5: flatback turtles, Port Curtis and Port Alma</a></li>
+  <li><a href="https://gpcl.com.au/wp-content/uploads/2022/08/DOCSCQPA-1793389-v1-Env_ERMP_CA120000291_FLATBACK_TURTLE__Natator_depressus__SEVEN_YEAR_REVIEW___2013-2014_to_2019-2020_BREEDING_SEASONS__AT_CURTIS__PEAK_AND_AVOID_.pdf">Limpus, FitzSimmons and Chaloupka (2021). Flatback turtle seven-year review, 2013 to 2020, at Curtis, Peak and Avoid Islands. Queensland Department of Environment and Science</a></li>
+  <li><a href="https://researchonline.jcu.edu.au/8042/1/8042_Salmon_et_al...2009.pdf">Salmon and others (2009). Early swimming activity of hatchling flatback sea turtles. Endangered Species Research 9: 41 to 47</a></li>
+  <li><a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">Márquez (1990). FAO Species Catalogue, volume 11: sea turtles of the world</a></li>
+  <li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9299290/fullTextXML">Turner Tomaszewicz and others (2022). Age-specific growth and maturity estimates for the flatback sea turtle. PLoS One 17</a></li>
+  <li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a></li>
+  <li><a href="https://www.iucn-mtsg.org/statuses">IUCN Marine Turtle Specialist Group: Red List status of each sea turtle</a></li>
+  <li><a href="https://mczbase.mcz.harvard.edu/guid/MCZ:Herp:R-4473">Museum of Comparative Zoology, Harvard University: specimen Herpetology R-4473</a></li>
+  <li><a href="https://mczbase.mcz.harvard.edu/guid/MCZ:Herp:R-1413">Museum of Comparative Zoology, Harvard University: specimen Herpetology R-1413</a></li>
+</ul>
+<p class="sources-group">Seeing one</p>
+<ul class="sources">
+  <li><a href="https://statements.qld.gov.au/statements/103445">Queensland Government, ministerial statement (2 September 2025). Mon Repos turtle tour ticket sales</a></li>
+  <li><a href="https://porthedland.wa.gov.au/planning-building-and-environment/environment/flatback-turtle-season.aspx">Town of Port Hedland: flatback turtle season</a></li>
+  <li><a href="https://www.northwesttelegraph.com.au/news/north-west-telegraph/thats-a-wrap-on-turtle-time--c-21526873">North West Telegraph (11 February 2026). That's a wrap on turtle time</a></li>
+  <li><a href="https://www.traveller.com.au/traveller/inspiration/dinner-drinks-and-turtle-nests-at-this-remote-aussie-island-20230818-p5dxmv.html">Jackson (August 2023). Bare Sand Island tour. Traveller</a></li>
+  <li><a href="https://exploreparks.dbca.wa.gov.au/park/eighty-mile-beach-marine-park">Government of Western Australia: Eighty Mile Beach Marine Park</a></li>
+  <li><a href="https://kakadu.gov.au/discover/nature/animals/flatback-turtle/">Kakadu National Park: flatback turtle</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/turtle-watching">Government of Western Australia: turtle watching and young flatbacks</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/sites/default/files/2026-08/thevenard_volunteers_booklet_2026_jlh_cg_2.pdf">Government of Western Australia (2026). Thevenard Island turtle monitoring: volunteers' booklet</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/latest-updates/western-australian-turtle-monitoring-results-202425-0">Government of Western Australia (2025). Turtle monitoring results, 2024 to 2025</a></li>
+  <li><a href="https://www.broome.wa.gov.au/News-articles/Cable-Beach-February-ramp-closure">Shire of Broome (19 September 2024). Cable Beach ramp closure</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/resources/code-of-conduct">Government of Western Australia: turtle watching code of conduct</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/watching-hatchlings">Government of Western Australia: watching hatchlings</a></li>
+  <li><a href="https://old.fba.org.au/?p=22137">Fitzroy Basin Association: marine turtle watching, community guidelines</a></li>
+  <li><a href="https://kb.rspca.org.au/knowledge-base/who-should-i-contact-about-injured-wildlife/">RSPCA Australia: who should I contact about injured wildlife?</a></li>
+  <li><a href="https://library.dbca.wa.gov.au/FullTextFiles/630197.pdf">Government of Western Australia (2018). Turtle monitoring field guide, North West Shelf Flatback Turtle Conservation Program</a></li>
+</ul>
+<p class="sources-group">Life at sea</p>
+<ul class="sources">
+  <li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5451825/fullTextXML">Wildermann and others (2017). Does behaviour affect the dispersal of flatback post-hatchlings in the Great Barrier Reef? Royal Society Open Science 4</a></li>
+  <li><a href="https://www.int-res.com/articles/esr2023/52/n052p129.pdf">Wilson and others (2023). Predicting core areas of flatback turtle hatchlings. Endangered Species Research 52: 129 to 147</a></li>
+  <li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9364005/fullTextXML">Hounslow and others (2022). Multivariate analysis of biologging data reveals the environmental determinants of diving behaviour. Royal Society Open Science 9</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/latest-updates/turtle-monitoring-yawuru-nagulagun-roebuck-bay-2026">Government of Western Australia (August 2026). Turtle monitoring in Roebuck Bay</a></li>
+  <li><a href="https://www.murdoch.edu.au/news/articles/flatback-turtle-fights-back-to-shark-attack">Murdoch University: flatback turtle fights back to shark attack</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/what-we-do/research/threats/predation">Government of Western Australia: predation research</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/latest-updates/one-flatback-week-lost-crocs-cape-domett">Government of Western Australia (September 2025). One flatback per week lost to crocs at Cape Domett</a></li>
+  <li><a href="https://dbca.wa.gov.au/news/2024/i-still-call-australia-home-one-worlds-largest-satellite-tracking-datasets-used-protect-flatback-turtles">Government of Western Australia (2024). Satellite tracking of 280 flatback turtles</a></li>
+</ul>
+<p class="sources-group">X23103</p>
+<ul class="sources">
+  <li><a href="https://iosea-turtles.cms.int/sites/default/files/0_Nd_X23103_MR21_history.pdf">Queensland Turtle Conservation Project (2021). History of flatback X23103. Hosted by the Convention on Migratory Species</a></li>
+  <li><a href="https://www.cms.int/es/node/26968">Convention on Migratory Species (17 December 2021). Flatback turtle known since 1974</a></li>
+  <li><a href="https://statements.qld.gov.au/statements/94062">Queensland Government, ministerial statement (10 December 2021)</a></li>
+  <li><a href="https://www.bundabergnow.com/?p=80694">Bundaberg Now (20 November 2021). Longest-studied flatback returns home to Mon Repos</a></li>
+</ul>
+<p class="sources-group">Nesting, numbers and threats</p>
+<ul class="sources">
+  <li><a href="https://gpcl.com.au/wp-content/uploads/2024/03/DOCSCQPA-1912999-v4-ENV_Report_CV22000003_Queensland_Turtle_Conservation_Project_Mon_Repos_and.pdf">Shimada and others (2023). Queensland Turtle Conservation Project data report, Woongarra Coast, 2022 to 2023</a></li>
+  <li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=DOI%3A%2210.1086/716848%22">Gammon and others (2021). Physiological and Biochemical Zoology 94: 429 (abstract), sex and nest temperature at Port Hedland</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/latest-updates/delambre-islands-flatback-turtles-16-year-population-health-check">Government of Western Australia (November 2025). Delambre Island's flatback turtles: 16-year population health check</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/latest-updates/cape-domett-winter-update-2026">Government of Western Australia (August 2026). Cape Domett winter update</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/latest-updates/extreme-temperatures-result-low-hatching-success-thevenard-and-delambre-islands">Government of Western Australia (2025). Extreme temperatures result in low hatching success</a></li>
+  <li><a href="https://flatbacks.dbca.wa.gov.au/latest-updates/outcomes-2025-turtle-monitoring-season">Government of Western Australia (April 2026). Outcomes of the 2025 turtle monitoring season</a></li>
+  <li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&amp;resultType=core&amp;query=DOI%3A%2210.1242/jeb.118778%22">Howard and others (2015). Heat and flatback eggs from the Gulf of Carpentaria. Journal of Experimental Biology 218: 3330 to 3335 (abstract)</a></li>
+  <li><a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_4_Nos1-4(2001-2005)/Sutherland_and_Sutherland_2003.pdf">Sutherland and Sutherland (2003). Status of the flatback sea turtle rookery on Crab Island, Australia. Chelonian Conservation and Biology 4: 612 to 619</a></li>
+  <li><a href="https://researchonline.jcu.edu.au/61714/1/61714.pdf">Nordberg and others (2019). Marine turtle nests on western Cape York and the animals that raid them. Biological Conservation 238</a></li>
+  <li><a href="https://researchonline.jcu.edu.au/37694/">Kamrowski and others (2014). Influence of industrial light pollution on the sea-finding of flatback hatchlings. Wildlife Research 41: 421 to 434 (abstract)</a></li>
+  <li><a href="https://www.porthedland.wa.gov.au/news/protecting-our-turtles-one-light-at-a-time/25946">Town of Port Hedland: protecting our turtles one light at a time</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2025-Turtle-Annual-Strandings-Report.pdf">Penrose and Westfield. British and Irish marine turtle strandings and sightings annual report 2025. Marine Environmental Monitoring</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/sea-turtles">NOAA Fisheries: sea turtles</a></li>
+</ul>
+</details>
+{#- all-sources:end -#}
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+<script>
+/* Folding. On phones the contents list starts closed; on wider screens it stays open.
+   Before printing, every folded list opens. Without this script everything is open. */
+(function () {
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+  var set = function () {
+    folds.forEach(function (el) {
+      var n = el.getAttribute("data-fold-name");
+      if (narrow.matches) { el.open = false; if (n) el.setAttribute("name", n); }
+      else { el.removeAttribute("name"); el.open = true; }
+    });
+  };
+  set();
+  if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+    if (s && !narrow.matches) e.preventDefault();
+  });
+  var shut = [];
+  window.addEventListener("beforeprint", function () {
+    shut = [].slice.call(document.querySelectorAll(".species-main details:not([open])"));
+    shut.forEach(function (el) { el.removeAttribute("name"); el.open = true; });
+  });
+  window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; set(); });
+})();
+</script>
+

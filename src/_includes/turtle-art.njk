@@ -5,6 +5,7 @@
       leatherback(transform)      teardrop shell with five ridges on top and one along each edge, long front flippers
       hardTurtle(key, transform)  key: green, loggerhead, hawksbill, kemps, olive or flatback. Each has its own shell
                                   outline, head size and number of side plates (costal scutes), as NOAA describes them.
+                                  A fourth argument, [upper side, lower side], gives the two sides different numbers.
     Colors are in the "Turtle drawings" rules in src/css/style.css. -#}
 
 {% macro leatherback(transform, cls) %}
@@ -19,7 +20,7 @@
 </g>
 {% endmacro %}
 
-{% macro hardTurtle(key, transform, cls) %}
+{% macro hardTurtle(key, transform, cls, sides) %}
 {%- set T = {
   "green":      { "w": 39, "peak": 46, "tail": 0, "head": [7.4, 6.2, -11], "costals": 4 },
   "loggerhead": { "w": 38, "peak": 30, "tail": 0, "head": [12, 10.5, -14], "costals": 5 },
@@ -40,7 +41,7 @@
   <path class="tu-shell" d="M{{ (x - 4) | round(1) }},{{ (s * (y - 3)) | round(1) }} L{{ (x + 4.6) | round(1) }},{{ (s * (y + 1.2)) | round(1) }} L{{ (x + 3) | round(1) }},{{ (s * (y - 5)) | round(1) }} Z"/>{% endfor %}{% endfor %}{% endif %}
   <path class="tu-shell" d="{{ shell }}"/>
   <path class="tu-seam" d="M9,{{ -w * 0.2 }} L24,{{ -w * 0.27 }} L42,{{ -w * 0.3 }} L60,{{ -w * 0.26 }} L76,{{ -w * 0.18 }} L90,0 L76,{{ w * 0.18 }} L60,{{ w * 0.26 }} L42,{{ w * 0.3 }} L24,{{ w * 0.27 }} L9,{{ w * 0.2 }} Z M24,{{ -w * 0.27 }} V{{ w * 0.27 }} M42,{{ -w * 0.3 }} V{{ w * 0.3 }} M60,{{ -w * 0.26 }} V{{ w * 0.26 }} M76,{{ -w * 0.18 }} V{{ w * 0.18 }}
-  {%- for s in [-1, 1] %}{% for i in range(1, T.costals) %}{%- set x = 9 + (81 * i / T.costals) -%} M{{ x | round(1) }},{{ (s * w * (0.2 + 0.1 * (1 - ((x - 45) / 45) * ((x - 45) / 45)))) | round(1) }} L{{ (x + (x - 45) * 0.12) | round(1) }},{{ (s * w * 0.93 * (1 - ((x - p) / 62) * ((x - p) / 62))) | round(1) }}{% endfor %}{% endfor %}"/>
+  {%- for s in [-1, 1] %}{% set n = sides[loop.index0] if sides else T.costals %}{% for i in range(1, n) %}{%- set x = 9 + (81 * i / n) -%} M{{ x | round(1) }},{{ (s * w * (0.2 + 0.1 * (1 - ((x - 45) / 45) * ((x - 45) / 45)))) | round(1) }} L{{ (x + (x - 45) * 0.12) | round(1) }},{{ (s * w * 0.93 * (1 - ((x - p) / 62) * ((x - p) / 62))) | round(1) }}{% endfor %}{% endfor %}"/>
 </g>
 {% endmacro %}
 
@@ -402,4 +403,94 @@
   <path d="M4,4 L5.4,12.6 L15,17 L17.4,12.6 L8.6,3.4 Z" class="sw-kit"/>
   <path d="M17,15 C24,20 30.4,12 30,3 L31,-17" class="sw-tube"/>
 </g>
+{% endmacro %}
+
+{#- An olive ridley resting at the surface with a booby standing on it, from the side. Units are centimeters and the
+    water line is y = 0. The shell is 68 cm long, the average in the FAO catalogue. The bird is drawn by eye. -#}
+{% macro ridleyPerch(alt) %}
+<svg viewBox="-62 -74 178 112" role="img" aria-label="{{ alt }}">
+  <rect class="gt-sea" x="-62" y="0" width="178" height="38"/>
+  <g class="or-fish"><path d="M-6,29 q6,-4 12,0 l4,-2.6 v5.2 l-4,-2.6 q-6,4 -12,0 Z M84,31 q6,-4 12,0 l4,-2.6 v5.2 l-4,-2.6 q-6,4 -12,0 Z M52,27 q6,-4 12,0 l4,-2.6 v5.2 l-4,-2.6 q-6,4 -12,0 Z"/></g>
+  <g class="tu tu-olive">
+    <path class="tu-skin or-far" d="M10,8 C4,14 -4,20 -14,23 C-18,24 -18,20 -15,18 C-8,14 -2,9 0,4 Z"/>
+    <path class="tu-skin" d="M54,6 C60,13 70,18 80,16 C82,12 74,6 64,1 Z"/>
+    <path class="tu-skin" d="M4,-1 C-3,-6 -10,-9.5 -18,-9.5 C-25,-9.5 -30,-6.5 -31.5,-2.4 L-34,1.2 C-33.4,3.4 -31,4.2 -28,4.6 C-20,6.4 -8,9.4 2,9.4 Z"/>
+    <path class="or-under" d="M0,5 C8,16 46,17 62,5 Z"/>
+    <path class="tu-shell" d="M-2,3 C0,-7 14,-14.6 30,-15 C48,-15 61,-7 68,4 C60,8.6 46,10.6 30,10.6 C14,10.6 2,8.6 -2,3 Z"/>
+    <path class="tu-seam" d="M0,-1.4 C16,-6.6 46,-7 63,-1.6 M8,-10 L10,-4 L6,7 M17,-13.4 L19,-5.6 L17,10 M27,-15 L28.6,-6.2 L27.6,10.6 M37,-14.6 L38,-6 L38,10.4 M46,-12.4 L47,-5 L48,9.4 M55,-7.6 L55.4,-3.6 L57,7.6"/>
+    <path class="tu-skin" d="M5,4 C6,13 14,25 28,32 C32,33.6 34,30 31,27 C25,21 20,13 18,6 C14,2.4 8,2 5,4 Z"/>
+    <path class="or-line" d="M-33.6,1 C-30,1.6 -26,1.4 -23.4,.6"/>
+    <circle class="or-eye" cx="-25.6" cy="-4" r="1.7"/>
+  </g>
+  <g class="or-bird">
+    <path class="or-leg" d="M34,-24 L33,-15.4 M40,-25 L40,-15 M29.6,-14.8 L33,-15.6 L36,-15 M37,-14.8 L40,-15.2 L43.6,-13.8"/>
+    <path class="or-white" d="M53,-45 C52.6,-35 47,-26.6 38,-23.6 C28,-20.4 16,-20.4 6,-22 L36,-44 Z"/>
+    <path class="or-brown" d="M-8,-20 C6,-27 18,-37 31,-44 C36,-47 39.4,-52 40.4,-57.6 C41.6,-63.6 46,-67 51,-66.4 C55.6,-65.8 58.4,-62.6 58.6,-58.6 C58.6,-55.4 55.4,-51.6 53.8,-47 C52.8,-43.6 48,-41.4 43,-42 C38,-34 24,-24.6 -8,-20 Z"/>
+    <path class="or-bill" d="M57.6,-61.4 C62,-60 67,-57.6 72.6,-54.6 C67,-54.6 61.6,-54.8 57,-55.6 Z"/>
+    <path class="or-line" d="M36,-41 C28,-33 14,-26.6 0,-23"/>
+    <circle class="or-eye or-eye--b" cx="54.4" cy="-60.4" r="1.2"/>
+  </g>
+  <path class="gt-top" d="M-62,0 H-30 M66,0 H116"/>
+</svg>
+{% endmacro %}
+
+{#- One square meter of a crowded arribada beach, twice: with a female on it, and with the four clutches that lie in an
+    average square meter at Ostional. Units are centimeters. The shell is 68 cm and an egg 4 cm across (FAO catalogue);
+    where the nests lie, and how the eggs sit in them, is drawn by eye. -#}
+{% macro squareMeter(alt) %}
+<svg viewBox="-6 -10 238 138" role="img" aria-label="{{ alt }}">
+  <rect class="gt-sand" x="0" y="0" width="100" height="100"/><rect class="gt-sand" x="126" y="0" width="100" height="100"/>
+  <path class="sc-tick" d="M0,0 H100 V100 H0 Z M126,0 H226 V100 H126 Z"/>
+  {{ hardTurtle("olive", "translate(50,20) rotate(90) scale(0.68)") }}
+  {%- for c in [[150, 26], [201, 22], [154, 76], [203, 73]] %}
+  <circle class="or-pit" cx="{{ c[0] }}" cy="{{ c[1] }}" r="13"/>
+  <g class="or-egg">{% for r in [[-2, 3], [-1, 4], [0, 5], [1, 4], [2, 3]] %}{% for i in range(0, r[1]) %}<circle cx="{{ (c[0] + (i - (r[1] - 1) / 2) * 4.2) | round(1) }}" cy="{{ (c[1] + r[0] * 3.7) | round(1) }}" r="2"/>{% endfor %}{% endfor %}</g>
+  {%- endfor %}
+  <text class="sc-lab" x="50" y="117" text-anchor="middle">One female</text>
+  <text class="sc-lab" x="176" y="117" text-anchor="middle">Four nests</text>
+</svg>
+{% endmacro %}
+
+{#- Where young flatbacks grow up, as a slice through the sea from the beach to the open ocean. A diagram, not to scale. -#}
+{% macro shelfLife(alt) %}
+<svg viewBox="0 -4 320 136" role="img" aria-label="{{ alt }}">
+  <path class="gt-sea" d="M26,30 H320 V132 H0 V24 Z"/>
+  <path class="gt-sand" d="M0,20 C14,24 24,30 34,40 C50,56 70,62 100,64 L156,68 C174,70 184,86 194,104 C200,114 212,118 230,119 L320,120 V132 H0 Z"/>
+  <path class="gt-top" d="M25,30 H320"/>
+  {%- for s in [[66, 40, "a"], [100, 47, "a"], [134, 41, "a"], [228, 37, "b"], [262, 41, "b"], [294, 36, "b"]] %}
+  <g class="fb-mini fb-{{ s[2] }}" transform="translate({{ s[0] }},{{ s[1] }})">
+    <path d="M-7,1 C-4,-5 5,-5 9,1.4 C5,3.4 -4,3.4 -7,1 Z M-6.6,1.6 C-8,-.8 -10.4,-1.4 -12.4,-.2 C-12.6,1.8 -9.6,2.8 -6.6,2.2 Z M-4,2 C-3,5 0,7.6 3.4,8.4 C3.6,6 1.6,3.6 -.4,2.2 Z M6,1.6 C7.4,3.6 9.6,4.4 11.6,3.8 C11,2.2 9,1.2 7,.8 Z"/>
+  </g>
+  {%- endfor %}
+  <text class="sc-lab" x="100" y="14" text-anchor="middle">Young flatbacks</text>
+  <text class="sc-lab" x="258" y="14" text-anchor="middle">Other species</text>
+  <text class="sc-lab km-n" x="88" y="84" text-anchor="middle">Continental shelf</text>
+  <text class="sc-lab km-n" x="258" y="84" text-anchor="middle">Open ocean</text>
+</svg>
+{% endmacro %}
+
+{#- A flatback's shell and a green turtle's, cut across the middle and seen from the front at the same width, to compare
+    their shapes. Drawn by eye from written descriptions: a low dome with upturned edges against a rounder one. -#}
+{% macro shellDomes(alt) %}
+<svg viewBox="0 6 320 92" role="img" aria-label="{{ alt }}">
+  <g class="tu tu-flatback"><path class="or-under" d="M26,51 C40,66 60,70 80,70 C100,70 120,66 134,51 Z"/>
+    <path class="tu-shell" d="M16,42 C20,50 28,53 36,51 C50,46 62,41 80,41 C98,41 110,46 124,51 C132,53 140,50 144,42 C144,54 136,60 126,59 C110,55 98,52 80,52 C62,52 50,55 34,59 C24,60 16,54 16,42 Z"/></g>
+  <g class="tu tu-green"><path class="or-under" d="M184,56 C196,70 220,74 240,74 C260,74 284,70 296,56 C280,36 264,28 240,28 C216,28 200,36 184,56 Z"/>
+    <path class="tu-shell" d="M176,59 C186,34 210,20 240,20 C270,20 294,34 304,59 C296,60 290,58 284,54 C274,40 260,32 240,32 C220,32 206,40 196,54 C190,58 184,60 176,59 Z"/></g>
+  <text class="sc-lab" x="80" y="90" text-anchor="middle">Flatback</text>
+  <text class="sc-lab" x="240" y="90" text-anchor="middle">Green turtle</text>
+</svg>
+{% endmacro %}
+
+{#- An egg and a new hatchling, flatback and olive ridley, all to one scale. Units are millimeters: eggs 52 and 40
+    across, shells 62 and 40 long. -#}
+{% macro bigBabies(alt) %}
+<svg viewBox="0 2 316 130" role="img" aria-label="{{ alt }}">
+  <circle class="fb-egg" cx="32" cy="62" r="26"/>
+  {{ hardTurtle("flatback", "translate(112,30) rotate(90) scale(0.62)", "fb-new") }}
+  <circle class="fb-egg" cx="198" cy="62" r="20"/>
+  {{ hardTurtle("olive", "translate(262,42) rotate(90) scale(0.4)", "km-young") }}
+  <text class="sc-lab" x="78" y="120" text-anchor="middle">Flatback</text>
+  <text class="sc-lab" x="236" y="120" text-anchor="middle">Olive ridley</text>
+</svg>
 {% endmacro %}

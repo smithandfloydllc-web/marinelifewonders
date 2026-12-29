@@ -424,6 +424,9 @@
  },
  {
   "slug": "olive-ridley-sea-turtle",
+  "custom": true,
+  "modified": "2026-12-29",
+  "reviewed": "2026-12-29",
   "name": "Olive ridley sea turtle",
   "sci": "Lepidochelys olivacea",
   "wiki": "https://en.wikipedia.org/wiki/Olive_ridley_sea_turtle",
@@ -433,9 +436,9 @@
    "https://www.iucnredlist.org/species/11534/3292503"
   ],
   "group": "Hard-shelled sea turtle",
-  "title": "Olive Ridley Sea Turtle: Size, Arribadas and Status",
-  "description": "The olive ridley is the most abundant sea turtle: 2 to 2.5 feet long and up to 100 pounds, famous for mass nestings of tens of thousands. Where it lives, what it eats and its status, with sources.",
-  "lead": "The olive ridley (Lepidochelys olivacea) is a small sea turtle of tropical oceans, 2 to 2.5 feet long and up to 100 pounds. NOAA Fisheries calls it the most widespread and abundant of the world's sea turtles, yet the IUCN lists it as Vulnerable.",
+  "title": "Olive Ridley Sea Turtle: Arribadas, Where to See Them, Size",
+  "description": "Olive ridleys nest together in tens of thousands. Where and when to see an arribada, month by month, the rules on the beach, and how California got its first sea turtle nests in 2026.",
+  "lead": "The olive ridley (Lepidochelys olivacea) is the most numerous sea turtle in the world and one of the two smallest, 2 to 2.5 feet (0.6 to 0.76 m) long. On a few tropical beaches its females come ashore together, sometimes more than 100,000 in one month, in a mass nesting called an arribada. The IUCN lists the species as Vulnerable.",
   "facts": [
    [
     "Scientific name",
@@ -447,11 +450,23 @@
    ],
    [
     "Length",
-    "2 to 2.5 feet (about 0.6 to 0.8 m)"
+    "2 to 2.5 feet (0.6 to 0.76 m)"
+   ],
+   [
+    "Longest measured",
+    "Shell 2 feet 9 inches (85 cm) over the curve"
    ],
    [
     "Weight",
-    "Up to 100 pounds"
+    "Up to 100 pounds (45 kg)"
+   ],
+   [
+    "Hatchling",
+    "Shell 1.4 to 1.8 inches (35 to 45 mm); under an ounce (12 to 22 g)"
+   ],
+   [
+    "Side plates",
+    "Usually six to eight on each side; five to nine in all"
    ],
    [
     "Lifespan",
@@ -459,15 +474,31 @@
    ],
    [
     "Maturity",
-    "Around 14 years"
+    "About 14 years"
    ],
    [
     "Diet",
-    "Omnivore: algae, crustaceans, tunicates and mollusks"
+    "Salps, fish, crabs, shrimp, mollusks, jellyfish and algae"
+   ],
+   [
+    "Nesting",
+    "About 100 eggs, one to three times a season"
+   ],
+   [
+    "Incubation",
+    "45 to 60 days"
+   ],
+   [
+    "Deepest dive",
+    "500 feet (152 m), says NOAA; about 650 feet (200 m) in one tagging study"
    ],
    [
     "Range",
-    "Tropical Pacific, Indian and Atlantic oceans"
+    "Tropical Pacific, Indian and South Atlantic oceans"
+   ],
+   [
+    "Largest nesting beach",
+    "La Escobilla, Mexico: more than a million nests a year"
    ],
    [
     "IUCN Red List",
@@ -475,79 +506,28 @@
    ],
    [
     "US Endangered Species Act",
-    "Endangered (Mexico's Pacific coast breeding populations); Threatened (all others)"
+    "Endangered on Mexico's Pacific coast; threatened elsewhere"
    ]
   ],
-  "sections": [
-   {
-    "h": "Named for its shell",
-    "p": [
-     "The olive ridley gets its name from the olive green color of its heart-shaped shell. It looks very similar to Kemp's ridley, and its shell has 5 to 9 pairs of large side scutes. The largest olive ridleys are found in West Africa."
-    ]
-   },
-   {
-    "h": "A turtle of the open ocean",
-    "p": [
-     "Olive ridleys live mainly in the open ocean, though they also use coastal waters. Ships crossing the Pacific have seen them more than 2,400 miles from shore. They are found in the tropical Pacific, Indian and Atlantic oceans; in the eastern Pacific they range from Southern California to northern Chile, and in the Atlantic along West Africa and northern South America.",
-     "They are omnivores, eating algae, crustaceans, tunicates and mollusks, and can dive to about 500 feet to feed on bottom-dwelling invertebrates."
-    ]
-   },
-   {
-    "h": "Arribadas: mass nesting",
-    "p": [
-     "Olive ridleys are best known for the arribada, a synchronized mass nesting of thousands, sometimes tens of thousands, of females. Only the two ridley turtles nest this way. NOAA Fisheries gives these figures for the largest sites: an estimated 450,000 nesting females at La Escobilla in Mexico, 600,000 between the Nancite and Ostional beaches in Costa Rica, and more than 100,000 nests a year on three beaches in Odisha, India.",
-     "Many olive ridleys also nest alone, and nesting has been recorded in about 40 countries. Females nest every year, one to three times a season, laying about 100 eggs each time."
-    ]
-   },
-   {
-    "h": "Abundant, but declining",
-    "p": [
-     "Up to 10 million olive ridleys are thought to have once lived in the Pacific. The IUCN estimates the global population has fallen by 30 to 36 percent over the last century, and some arribada populations in Suriname have dropped by more than 90 percent since 1967. The main cause of the decline was the long-term collection of eggs and the mass killing of nesting females for meat.",
-     "Today NOAA Fisheries names bycatch in fishing gear and the direct harvest of turtles and eggs as the most significant threats. Harvest has fallen in some countries that have banned the killing of turtles and the collection of eggs."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "How big do olive ridley sea turtles get?",
-    "Adults are 2 to 2.5 feet long and weigh up to 100 pounds, according to NOAA Fisheries."
-   ],
-   [
-    "What is an arribada?",
-    "A synchronized mass nesting in which thousands, sometimes tens of thousands, of female ridley turtles come ashore together to lay their eggs. Only olive ridleys and Kemp's ridleys do it."
-   ],
-   [
-    "Are olive ridleys endangered?",
-    "The IUCN lists the species as Vulnerable. In the US, Mexico's Pacific coast breeding populations are listed as endangered and all others as threatened."
-   ],
-   [
-    "What do olive ridley turtles eat?",
-    "They are omnivores, eating algae, crustaceans, tunicates and mollusks."
-   ]
-  ]
+  "faq": []
  },
  {
   "slug": "flatback-sea-turtle",
-  "modified": "2026-12-24",
+  "custom": true,
+  "modified": "2026-12-29",
+  "reviewed": "2026-12-29",
   "name": "Flatback sea turtle",
   "sci": "Natator depressus",
   "wiki": "https://en.wikipedia.org/wiki/Flatback_sea_turtle",
   "noaa": "https://www.dcceew.gov.au/environment/marine/marine-species/marine-turtles/flatback",
-  "srcName": "Australian Government (DCCEEW)",
-  "moreSrc": [
-   [
-    "Queensland Government: Flatback turtle",
-    "https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/flatback-turtle"
-   ]
-  ],
   "iucnSrc": [
    "IUCN Red List: Natator depressus (assessed 1996)",
    "https://www.iucnredlist.org/species/14363/4435952"
   ],
   "group": "Hard-shelled sea turtle",
-  "title": "Flatback Sea Turtle: Australia's Own Sea Turtle",
-  "description": "The flatback sea turtle breeds only in Australia. Its flat shell is about 3 feet long. Where it nests and feeds, what it eats and the threats it faces, with sources.",
-  "lead": "The flatback sea turtle (Natator depressus) breeds only in Australia. It has a low, flat shell about 0.9 meters (3 feet) long with upturned edges. The IUCN lists it as Data Deficient, and Australia lists it as Vulnerable.",
+  "title": "Flatback Sea Turtle: Where to See One in Australia, Size, Eggs",
+  "description": "The flatback nests only in Australia. Where and when to see one, how close you may go, who to call about a hurt turtle, and why its young never leave the shallow sea.",
+  "lead": "The flatback sea turtle (Natator depressus) is the only sea turtle that nests in a single country, Australia. Its shell is about 3 feet (0.9 m) long, low and smooth with turned-up edges, and it weighs up to 220 pounds (100 kg). Australia lists it as Vulnerable.",
   "facts": [
    [
     "Scientific name",
@@ -559,19 +539,55 @@
    ],
    [
     "Length",
-    "Shell about 3 feet (0.9 m); the largest reach 1 m (39 in)"
+    "Shell about 3 feet (0.9 m)"
    ],
    [
-    "Eggs per nest",
-    "About 50, the fewest of any sea turtle"
+    "Longest measured",
+    "Shell 3 feet 3 inches (98.9 cm) over the curve"
+   ],
+   [
+    "Weight",
+    "Up to 220 pounds (100 kg)"
+   ],
+   [
+    "Hatchling",
+    "Shell 2.2 to 2.7 inches (57 to 70 mm); about 1.4 ounces (40 g)"
+   ],
+   [
+    "Side plates",
+    "Four on each side"
+   ],
+   [
+    "Lifespan",
+    "Unknown; estimated at 50 to 70 years"
+   ],
+   [
+    "Maturity",
+    "About 16 years"
    ],
    [
     "Diet",
-    "Carnivore: sea cucumbers, soft corals and jellyfish"
+    "Soft corals, sea cucumbers, jellyfish and other soft animals"
+   ],
+   [
+    "Nesting",
+    "About 50 eggs, the fewest of any sea turtle, about every 14 days in season"
+   ],
+   [
+    "Incubation",
+    "About 48 days"
+   ],
+   [
+    "Longest dive",
+    "112 minutes"
+   ],
+   [
+    "Deepest dive",
+    "282 feet (86 m)"
    ],
    [
     "Range",
-    "Northern Australia; feeding grounds reach Indonesia and Papua New Guinea"
+    "Northern Australia, reaching Papua New Guinea and Indonesia; nests only in Australia"
    ],
    [
     "IUCN Red List",
@@ -579,59 +595,9 @@
    ],
    [
     "Australian law",
-    "Vulnerable (national listing)"
+    "Vulnerable"
    ]
   ],
-  "sections": [
-   {
-    "h": "A flat shell",
-    "p": [
-     "The flatback is named for its shell, which is low-domed with upturned edges. It is olive-gray, about 0.9 meters long, with four or more pairs of large scales along each side that do not overlap (Australian Government). The underside is creamy yellow, and hatchlings are olive-green with each shell plate outlined in black (Queensland Government)."
-    ]
-   },
-   {
-    "h": "Only in Australia",
-    "p": [
-     "The flatback is endemic to Australia: every known breeding site is there. It nests on inshore islands and the mainland from Mon Repos in southern Queensland around the north coast to Exmouth in Western Australia. There are four major nesting areas, each a separate genetic stock, and the largest concentration is in the north-eastern Gulf of Carpentaria and western Torres Strait.",
-     "It feeds along Australia's northern coast as far south as the Tropic of Capricorn, and its feeding grounds extend to the Indonesian archipelago and the coast of Papua New Guinea."
-    ]
-   },
-   {
-    "h": "Shallow, soft seabeds",
-    "p": [
-     "Flatbacks prefer shallow, soft-bottomed seabed away from reefs. They are carnivores and feed mostly on soft-bodied animals such as sea cucumbers, soft corals and jellyfish."
-    ]
-   },
-   {
-    "h": "Nesting",
-    "p": [
-     "Flatbacks lay about 50 eggs in a nest, the fewest of any sea turtle (Queensland Government). The season depends on the coast. On Queensland's east coast, nesting peaks between late November and early December and most hatchlings emerge in February. In the Gulf of Carpentaria turtles nest all year with a mid-year peak, and in Western Australia's Kimberley and Pilbara regions the peak is in midsummer."
-    ]
-   },
-   {
-    "h": "Threats",
-    "p": [
-     "The Queensland Government lists feral pigs, which in the past destroyed 90 percent of nests in west Cape York, along with vehicles on nesting beaches, lights that disorient hatchlings, pollution of waterways and drowning in fishing gear such as discarded nets. Many hatchlings are also eaten by sharks and crocodiles."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "Where do flatback sea turtles live?",
-    "In northern Australia. They breed only in Australia and feed along its northern coast, with feeding grounds reaching Indonesia and Papua New Guinea."
-   ],
-   [
-    "Why is it called a flatback?",
-    "Because of its shell, which is low-domed with upturned edges, flatter than that of other sea turtles."
-   ],
-   [
-    "What do flatback turtles eat?",
-    "Mostly soft-bodied animals: sea cucumbers, soft corals and jellyfish."
-   ],
-   [
-    "Is the flatback sea turtle endangered?",
-    "The IUCN lists it as Data Deficient, meaning there is not enough information to judge its risk. Australia lists it nationally as Vulnerable."
-   ]
-  ]
+  "faq": []
  }
 ]

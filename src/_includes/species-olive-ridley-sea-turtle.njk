@@ -1,0 +1,336 @@
+{#- The olive ridley page body. Included by src/sea-turtles/species.njk because the species has "custom": true in
+    turtles.json. It follows the animal page recipe in the README and leads with the arribada: what it is, where and
+    in which months to see one, and the rules. Then California's first nests, size, telling it from other turtles,
+    life at the surface, food, nesting, numbers, the legal egg harvest, threats, what to do with a stranded one,
+    Britain and Ireland, and the name. Each section's sources fold behind a "Sources" link, and the full source list
+    is at the end. Weights are in pounds and kilograms, because this animal weighs less than a tonne.
+    Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("olive-ridley-sea-turtle").
+    Drawings: src/_includes/turtle-art.njk. -#}
+{% from "displays.njk" import bars, threats, monthRows, figureRow, life %}
+{% from "turtle-art.njk" import hardTurtle, youBesideShell, youShellScript, ridleyPerch, squareMeter %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set d = animalDisplays[sp.slug] %}
+<details class="toc" open data-fold="narrow">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">
+  <ol>
+    <li><a href="#arribada">What an arribada is</a></li>
+    <li><a href="#crowded">A crowded beach, to scale</a></li>
+    <li><a href="#when">Where and when to see one</a></li>
+    <li><a href="#visit">The rules on the beach</a></li>
+    <li><a href="#biggest">The biggest arribadas</a></li>
+    <li><a href="#california">California's first turtle nests</a></li>
+    <li><a href="#size">How big it is</a></li>
+    <li><a href="#you">You beside an olive ridley</a></li>
+    <li><a href="#tell">Counting its plates</a></li>
+    <li><a href="#sea">Life on the open ocean</a></li>
+    <li><a href="#diet">What it eats</a></li>
+    <li><a href="#eggs">Eggs and hatchlings</a></li>
+    <li><a href="#lifespan">Lifespan</a></li>
+    <li><a href="#numbers">Is it endangered?</a></li>
+    <li><a href="#harvest">The village that may take eggs</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#found">If you find one</a></li>
+    <li><a href="#britain">Britain and Ireland</a></li>
+    <li><a href="#name">The name</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+</details>
+
+<h2 id="arribada">What is an arribada?</h2>
+<p>It is a mass nesting: thousands of female turtles leaving the sea together to lay their eggs on one beach. They gather offshore first. Then, over three or four nights, they come up in such numbers that they climb over one another. <em>Arribada</em> is Spanish for "arrival", and scientists use the word when more than 1,000 females nest within a few days.</p>
+<p>Only the two ridley turtles do this, and the olive ridley does it on by far the larger scale. Five beach areas in the world get more than 100,000 nests a year. Another eight to ten get smaller arribadas. Many olive ridleys never join one and nest alone. Some do both in the same season.</p>
+<ul class="orca-points">
+  <li><strong>What sets it off.</strong> No one knows. NOAA lists offshore winds, the moon and scent from the females as possible signals. In ten years of records at Ostional, Costa Rica, most arribadas came near the last quarter of the moon, but not all of them.</li>
+  <li><strong>What it is for.</strong> Probably safety in numbers. On many beaches where ridleys nest alone, animals dig up more than 80% of the nests. When millions of eggs arrive at once, the raccoons, dogs and birds cannot eat them all.</li>
+  <li><strong>What it costs.</strong> The turtles dig up each other's eggs. One study at Ostional found that later females destroyed 48% of the eggs already in the sand. Crowded nests also run short of air, and fewer of them hatch.</li>
+  <li><strong>The dance.</strong> An olive ridley is too light to press the sand flat with her flippers. She thumps it with her whole body instead, tilting from side to side. The sound earned her a nickname in Spanish, <em>carpintera</em>, the carpenter.</li>
+</ul>
+
+<h3 id="crowded">One square meter of a crowded beach</h3>
+<figure class="scale-art scale-art--auto" style="--lab: 8px">
+  {{ squareMeter("Scale drawing of two squares of sand, each 1 meter or 3 feet 3 inches a side, seen from above. On the first, one olive ridley fills nearly the whole square. The second shows four round nests full of white eggs, the average number in a square that size at Ostional.") }}
+  <figcaption>Each square is 1 meter (3 ft 3 in) a side. Four nests is the average for that much sand at Ostional after large arribadas. The turtle and eggs are to scale; how the nests are spaced is drawn by eye. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, olive ridley turtle</a>; <a href="https://www.seaturtlestatus.org/articles/olive-ridleys-the-quirky-turtles-that-conquered-the-world">Shanker and others, SWOT Report</a>; <a href="https://www.seaturtlestatus.org/articles/2010/solving-the-ridley-riddle">Safina and Wallace (2010)</a>, the dance and the nickname; <a href="https://repository.library.noaa.gov/view/noaa/63825">Bézy and others (2020)</a>, the moon; <a href="https://www.cambridge.org/core/product/E0764E549205AC7280C60D546B3182E9/core-reader">Ostional egg harvest study (2019)</a>, the 48%; <a href="https://repository.library.noaa.gov/view/noaa/17036/noaa_17036_DS1.pdf">US five-year review (2014)</a>, nests short of air; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6611872/fullTextXML">Williamson and others (2019)</a>; <a href="https://mail.conserveturtles.org/rvalverde/Fonseca%20etal%202023%20Reassessment%20of%20the%20olive%20ridley%20sea%20turtle%20Lepidochelys%20olivacea%20nesting%20population%20at%20Nancite%20Beach,%20Costa%20Rica.pdf">Fonseca and others (2023)</a>, four nests to the square meter; <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">FAO species catalogue (Márquez, 1990)</a>, egg size.</p></details>
+
+<h2 id="when">Where and when can you see an arribada?</h2>
+<p>Costa Rica and Mexico give you the best chance. No beach publishes dates in advance, because nobody can predict them, so plan to stay several days near the last quarter of the moon and ask local guides before you travel.</p>
+{{ monthRows(d.year, ["Where", "Months", "What to know"]) }}
+<p>India's two great beaches, both in the state of Odisha, are shut to visitors until the eggs have hatched. To see olive ridleys in India, go to Velas instead. Villagers there move eggs to a fenced hatchery, take in paying guests, and let them watch the young ones leave for the sea.</p>
+
+<h3 id="visit">What are the rules on the beach?</h3>
+<p>Ostional and La Escobilla both insist on a guide. These are the rest of the rules that matter.</p>
+<ul class="orca-points">
+  <li><strong>Ostional.</strong> Book a certified guide through the Ostional development association, known as ADIO. Go at night or in the early morning. Wear closed shoes and nothing reflective.</li>
+  <li><strong>La Escobilla.</strong> Groups of ten at most, on foot and silent, between 6 a.m. and midnight. You get 60 minutes, or 45 during an arribada. Only the guide may carry a light, and it must be red. No flash and no drones.</li>
+  <li><strong>How close.</strong> At La Escobilla, stay 10 meters (33 ft) from a turtle nesting alone until her eggs start to drop. After that, approach only from behind. In an arribada the guide decides.</li>
+  <li><strong>Where you step.</strong> There are eggs under the sand. Keep to the guide's path.</li>
+</ul>
+<p>The rules exist for a reason. In September 2015 hundreds of people crowded the beach at Ostional and stood in the turtles' way. Some put children on the animals' backs for a photograph. The ministry workers' union said many turtles went back to the sea without laying.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://delfino.cr/2026/11/ostional-registra-nueva-arribada-de-tortugas-lora-visitantes-deberan-ingresar-con-guia-autorizado">Delfino.cr (November 2026)</a>, Ostional's guides; <a href="https://vozdeguanacaste.com/en/be-a-responsible-tourist-in-ostional/">Voz de Guanacaste (2018)</a>; <a href="https://amp.cbc.ca/news/trending/selfie-taking-tourists-threaten-sea-turtle-population-in-costa-rica-1.3237329">CBC News (2015)</a>, the crowd of 2015; <a href="https://sidof.segob.gob.mx/notas/docFuente/5760144">Playa Escobilla sanctuary rules</a>; <a href="https://www.excelsior.com.mx/nacional/tortugas-golfinas-desove">Excélsior (12 August 2026)</a>; <a href="https://observador.cr/arribada-de-tortugas-lora-en-ostional-duro-mas-de-50-dias-y-contabilizo-unas-347-000-hembras-segun-minae/">El Observador (27 November 2026)</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8980208/fullTextXML">Rojas-Cañizales and others (2022)</a>; <a href="https://www.seaturtlestatus.org/articles/costa-ricas-newest-arribada-beach-faces-an-uncertain-future">Corozalito, SWOT Report (2026)</a>; <a href="https://www.el-independiente.com.mx/?p=222918">El Independiente (2025)</a>; <a href="https://mexico.quadratin.com.mx/registra-ixtapilla-michoacan-gran-arribazon-de-tortugas-golfinas/">Quadratín (2022)</a>; <a href="https://www.ultimahora.com/nicaragua-reporta-250000-tortugas-marinas-anidadas-reciente-temporada-n898671">Última Hora (2015)</a>; <a href="https://www.panamaamerica.com.pa/aldea-global/mas-de-3000-tortugas-lora-desovan-en-la-marinera-un-fenomeno-que-solo-ocurre-en-13">Panamá América</a>; <a href="https://www.orissapost.com/no-mass-nesting-at-gahirmatha-odisha-experts-express-concern/">Orissa Post (25 April 2026)</a>; <a href="https://ommcomnews.com/odisha-news/rushikulya-sees-sharp-drop-in-olive-ridley-turtle-mass-nesting/">Ommcom News (9 April 2026)</a>; <a href="https://odishabytes.com/visitors-barred-from-entering-nesting-sites-of-olive-ridley-turtles-in-odisha/?noamp=mobile">OdishaBytes (2024)</a>; <a href="https://iotn.org/wp-content/uploads/2017/04/IOTN24-07-SEA-TURTLE-CONSERVATION-AND-ALLIED-ACTIVITIES-WITH-COMMUNITY-PARTICIPATION-AT-VELAS-MAHARASHTRA-INDIA.pdf">Indian Ocean Turtle Newsletter (2016)</a>; <a href="https://www.npr.org/2025/11/28/nx-s1-5616662/olive-ridley-sea-turtles-rebound-india">NPR (2025)</a>.</p></details>
+
+<h2 id="biggest">How big can an arribada be?</h2>
+<p>In 2026 one arribada at Ostional went on for more than 50 days. It began in September, and Costa Rica's environment ministry put it at about 347,000 females. The ministry says nothing like it is on record anywhere. Not every count agrees: an earlier study put one arribada there, between 2006 and 2010, at 476,550 turtles. These were the busiest months there in the five years before.</p>
+<h3 class="oc-caption-head">Females at Ostional in the busiest month of each year</h3>
+{{ bars(d.ostional) }}
+<p>La Escobilla, in the Mexican state of Oaxaca, gets more turtles over a year: about nine arribadas and more than a million nests. One in September 2025 brought about 269,850 turtles.</p>
+<p>In India the numbers swing wildly. At Rushikulya nearly 900,000 turtles nested in 2025, a record. The next year brought 205,000, and beach erosion took part of the blame. At Gahirmatha, up the coast, 606,933 came in five days of March 2025. In 2026 no arribada came at all, as had happened there in 2014 and in six earlier years.</p>
+<p>New arribada beaches still appear. Corozalito in Costa Rica is less than half a mile (768 m) long. Its first official arribada was in 2011. In 2025 it had six.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://observador.cr/arribada-de-tortugas-lora-en-ostional-duro-mas-de-50-dias-y-contabilizo-unas-347-000-hembras-segun-minae/">El Observador (27 November 2026)</a>; <a href="https://repository.library.noaa.gov/view/noaa/17036/noaa_17036_DS1.pdf">US five-year review (2014)</a>, the 2006 to 2010 count; <a href="https://www.seaturtlestatus.org/articles/olive-ridleys-the-quirky-turtles-that-conquered-the-world">Shanker and others, SWOT Report</a>, La Escobilla's yearly total; <a href="https://www.elimparcial.com/mexico/2025/09/25/mas-de-269000-tortugas-marinas-desovan-en-oaxaca-se-espera-el-nacimiento-de-casi-27-millones-de-crias-en-la-escobilla/">El Imparcial (25 September 2025)</a>; <a href="https://ommcomnews.com/odisha-news/rushikulya-sees-sharp-drop-in-olive-ridley-turtle-mass-nesting/">Ommcom News (9 April 2026)</a>; <a href="https://www.orissapost.com/no-mass-nesting-at-gahirmatha-odisha-experts-express-concern/">Orissa Post (25 April 2026)</a>; <a href="https://www.seaturtlestatus.org/articles/costa-ricas-newest-arribada-beach-faces-an-uncertain-future">Corozalito, SWOT Report (2026)</a>.</p></details>
+
+<h2 id="california">California's first turtle nests</h2>
+<p>At about three in the afternoon on 16 September 2026, a turtle crawled out of the Pacific near Seal Beach, California, in front of people enjoying the sand. She dug a hole with her back flippers, laid 104 eggs, covered them and went back to the water. No one had ever recorded a sea turtle nest on the West Coast of the United States.</p>
+<p>Three days later a second olive ridley laid 100 eggs near Huntington Beach Pier, about 8 miles (13 km) away. A NOAA biologist compared photographs of the two, down to the barnacles and the pattern of plates on their shells, and could tell them apart.</p>
+<p>Fences went up around both nests. Then forecasters warned of a storm and very high tides. On 25 September biologists dug down with gloved hands and lifted the eggs out one at a time. An egg that is jolted or rolled can lose the embryo inside it. They were bedded in beach sand and driven to the Aquarium of the Pacific in Long Beach, with the cooler on a pillow in a biologist's lap.</p>
+<p>Seven weeks passed and nothing stirred. A third nest had turned up at Ventura on 1 November and was left where it was. On 13 November the sea broke through the sand and washed it out. Staff gathered up 33 of the eggs, and none had begun to develop.</p>
+<p>That same evening, at a quarter past seven, a hatchling pushed up through the sand in the aquarium's incubator. By morning there were 54 from the first nest. They were taken to the beach in darkness, after the moon had set, and left to crawl to the water on their own. In all, 103 young turtles from the two nests went into the Pacific that month.</p>
+<p>Why the mothers came so far north is not known. The nearest regular nesting beach is near Todos Santos in Baja California, Mexico. NOAA thinks unusually warm water along the coast was probably a large part of it.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fisheries.noaa.gov/feature-story/first-ever-nesting-olive-ridley-sea-turtles-california">NOAA Fisheries, California's nests (2026)</a>; <a href="https://www.nationalgeographic.com/environment/article/california-olive-ridley-sea-turtle-baby-hatchlings-el-nino">National Geographic (2026)</a>; <a href="https://www.ecoticias.com/en/olive-ridley-hatchlings-released-california-aquarium-of-the-pacific/54843/">ECOnews (2026)</a>, the 103 hatchlings.</p></details>
+
+<h2 id="size">How big is an olive ridley?</h2>
+<p>Adults are 2 to 2.5 feet (0.6 to 0.76 m) long and weigh up to 100 pounds (45 kg). That makes the olive ridley one of the two smallest sea turtles, with Kemp's ridley, its closest relative. Nesting females at La Escobilla averaged 87 pounds (39 kg).</p>
+<p>Males have slightly longer shells, by just over an inch (3 cm). They still weigh a little less, because the female's body is deeper.</p>
+
+<h3 id="you">You beside an olive ridley</h3>
+{{ youBesideShell(d.you) }}
+{{ youShellScript() }}
+<p>The longest was a female in Angola. She was measured over the curve of her shell, which gives a slightly larger figure than a straight line.</p>
+
+<h3 id="places">Does size change from place to place?</h3>
+<p>Yes. The turtles that nest in Oman are the biggest here, and those that crowd La Escobilla the smallest.</p>
+{{ bars(d.places) }}
+<p class="oc-caption">Average shell length in a straight line. The samples run from 53 turtles at Nancite to 1,563 at La Escobilla.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, olive ridley turtle</a>; <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">FAO species catalogue (Márquez, 1990)</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10801490/fullTextXML">Ferreira and others (2024)</a>, the longest.</p></details>
+
+<h2 id="tell">How do you tell an olive ridley from other sea turtles?</h2>
+<p>Look at the large plates down each side of the shell. Most hard-shelled sea turtles have four or five a side, in matching pairs. An olive ridley usually has six to eight, and the left side often does not match the right.</p>
+<figure class="scale-art scale-art--auto" style="--lab: 11px">
+  <svg viewBox="0 -34 330 176" role="img" aria-label="Two turtles drawn at the same shell length, seen from above and turned head up. The olive ridley's heart-shaped shell has seven plates down one side and eight down the other. The Kemp's ridley's rounder shell has five down each side.">
+    {{ hardTurtle("olive", "translate(84,0) rotate(90) scale(0.94)", "", [8, 7]) }}
+    <text class="sc-lab" x="84" y="118" text-anchor="middle">Olive ridley</text><text class="sc-lab km-n" x="84" y="132" text-anchor="middle">7 one side, 8 the other</text>
+    {{ hardTurtle("kemps", "translate(248,0) rotate(90) scale(0.94)") }}
+    <text class="sc-lab" x="248" y="118" text-anchor="middle">Kemp's ridley</text><text class="sc-lab km-n" x="248" y="132" text-anchor="middle">5 and 5</text>
+  </svg>
+  <figcaption>Drawn at the same length to compare the plates, not to scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="orca-points">
+  <li><strong>Color.</strong> Olive to grayish green above and cream or white below, with a heart-shaped shell.</li>
+  <li><strong>The full range.</strong> Five to nine plates a side. A few have only five, so plates alone cannot always rule out <a href="/sea-turtles/kemps-ridley-sea-turtle/#tell">Kemp's ridley</a>. The ocean helps: Kemp's lives only in the Atlantic and the Gulf of Mexico.</li>
+  <li><strong>Loggerhead.</strong> Also five or more plates a side, but a longer shell, a much bigger head and a red-brown color.</li>
+</ul>
+<p>For all seven species, use the <a href="/tools/sea-turtle-identifier/">sea turtle identifier</a>.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, olive ridley turtle</a>; <a href="https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7977">Turtles of the World, Naturalis</a>; <a href="https://www.seagrantfish.lsu.edu/pdfs/teds/TurtleID.pdf">Sea turtle identification key, SEATURTLE.ORG</a>.</p></details>
+
+<h2 id="sea">Where do olive ridleys live when they are not nesting?</h2>
+<p>Mainly in the open ocean, in the tropical Pacific, Indian and South Atlantic. Ships crossing the Pacific have seen them more than 2,400 miles (3,900 km) from land. They seem to follow no fixed route. One female tagged in Odisha swam nearly 5,000 miles (8,000 km) in a year, down to the seas off Sri Lanka and back.</p>
+<h3 id="birds">Why do birds stand on them?</h3>
+<figure class="scale-art scale-art--auto" style="--lab: 6px">
+  {{ ridleyPerch("Side view of an olive ridley floating at the surface, the top of its shell above the water and its flippers hanging below. A brown and white booby with a long pointed bill stands on its back. Small fish swim underneath.") }}
+  <figcaption>An olive ridley resting at the surface, with a booby. The turtle's shell is drawn 27 inches (68 cm) long and the bird by eye. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>In mid-ocean a turtle is somewhere to sit. On 22 research cruises in the eastern Pacific, 176 of 3,032 turtles had birds with them. Olive ridleys were the only kind seen carrying them. Most had a single bird, usually a booby. Small fish shelter under anything that floats, so the perch comes with a meal.</p>
+<p>The turtles float for a reason of their own: they bask. Off a nesting beach, thousands may lie at the surface around noon.</p>
+<h3 id="diving">How deep do they dive?</h3>
+<p>To 500 feet (152 m), says NOAA. Four females tagged in northern Australia went deeper, to about 650 feet (200 m). One stayed down for about 200 minutes. Their ordinary dives lasted 25 to 48 minutes on average.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, olive ridley turtle</a>; <a href="https://repository.library.noaa.gov/view/noaa/17036/noaa_17036_DS1.pdf">US five-year review (2014)</a>; <a href="https://adaderana.lk/news/253952">Ada Derana (December 2026)</a>, the tagged female; <a href="https://swfsc-publications.fisheries.noaa.gov/publications/CR/1993/9372.PDF">Pitman (1993)</a>; <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">FAO species catalogue (Márquez, 1990)</a>, basking; <a href="https://www.int-res.com/abstracts/meps/v329/p239-252/">McMahon and others (2007)</a>.</p></details>
+
+<h2 id="diet">What do olive ridleys eat?</h2>
+<p>Almost anything soft or slow enough to catch: salps, fish, crabs, shrimp, snails, jellyfish and some algae. Salps are clear, barrel-shaped animals that drift in open water. They came first in the stomachs of 115 females examined in Oaxaca, Mexico, in 1982.</p>
+{{ bars(d.diet) }}
+<p class="oc-caption">Share of the food found in the females. In 24 males from the same waters, fish came first at 57%, then salps at 38%.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, olive ridley turtle</a>; <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">FAO species catalogue (Márquez, 1990)</a>.</p></details>
+
+<h2 id="eggs">How many eggs do olive ridleys lay?</h2>
+<p>About 100 in a nest, one to three times a season. NOAA says a female nests every year. In one Mexican study that was true of about 60%, and the rest waited two or three.</p>
+{{ figureRow(d.breeding) }}
+<p>Lone nesters are usually quicker. They tend to come back after about 14 days, half the wait of a turtle that nests in a crowd.</p>
+<p>Warmth decides the sex. At 82°F (28°C) most hatchlings are male, and at 90°F (32°C) most are female. A new hatchling's shell is 1.4 to 1.8 inches (35 to 45 mm) long, and the whole animal weighs less than an ounce (12 to 22 g).</p>
+<p>How many hatch depends on the crowd. At Nancite, a small arribada beach in Costa Rica, 33% of eggs hatched on average between 2009 and 2021. At Corozalito, newer and less packed, it was about 60%.</p>
+
+<h3 id="lifespan">How long do olive ridleys live?</h3>
+<p>No one knows exactly. NOAA's estimate is 30 to 50 years.</p>
+{{ life(d.life) }}
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, olive ridley turtle</a>; <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">FAO species catalogue (Márquez, 1990)</a>, yearly nesting and temperature; <a href="https://repository.library.noaa.gov/view/noaa/17036/noaa_17036_DS1.pdf">US five-year review (2014)</a>, the gap between nests and the age range; <a href="https://odishabytes.com/visitors-barred-from-entering-nesting-sites-of-olive-ridley-turtles-in-odisha/?noamp=mobile">OdishaBytes (2024)</a>, hatching time; <a href="https://mail.conserveturtles.org/rvalverde/Fonseca%20etal%202023%20Reassessment%20of%20the%20olive%20ridley%20sea%20turtle%20Lepidochelys%20olivacea%20nesting%20population%20at%20Nancite%20Beach,%20Costa%20Rica.pdf">Fonseca and others (2023)</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8980208/fullTextXML">Rojas-Cañizales and others (2022)</a>.</p></details>
+
+<h2 id="numbers">Are olive ridleys endangered?</h2>
+<p>The IUCN lists them as Vulnerable. That assessment dates from 2008, and a 2025 review called it out of date. They are still the most numerous sea turtles in the world: a survey of the eastern tropical Pacific from 1998 to 2006 estimated 1.39 million at sea in that region alone.</p>
+<p>There were once far more. Mexico's Pacific coast had about 10 million adults before 1950. By 1969 it had just over one million. The hides went for leather, as a replacement for crocodile skin that had grown scarce. Mexico went on taking about 75,000 turtles a year until it banned the trade for good in 1990. Ecuador killed at least 80,000 in 1978.</p>
+<h3 class="oc-caption-head">Nests in a year at La Escobilla, Mexico</h3>
+{{ bars(d.escobilla) }}
+<p>The recovery has not reached every coast. Suriname's nests have fallen more than 90% since the late 1960s. Nancite's great arribadas shrank by about 90% between 1971 and 2007, inside a national park, for reasons nobody has pinned down. They have since begun to grow again.</p>
+<p>In the United States the species has been protected since 1978. Turtles that breed on Mexico's Pacific coast are listed as endangered and all others as threatened.</p>
+
+<h3 id="harvest">Why may one village collect turtle eggs?</h3>
+<p>Because at Ostional the first eggs laid are mostly doomed. Turtles arriving on later nights dig them up. So since 1987 the people who live there have been allowed to gather some of the early eggs and sell them across Costa Rica. It is the only place in the world that supplies a whole country with sea turtle eggs legally.</p>
+<p>In return the villagers patrol the beach and keep it clean. After costs, 70% of the money is shared among those who do the work. Estimates of the share of eggs taken range from about 4% in one study to 21% a year in another. In some months everything was taken, and two US agencies have called for a closer watch.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.iucnSrc[1] }}">IUCN Red List (2008)</a>; <a href="https://repository.library.noaa.gov/view/noaa/67176/noaa_67176_DS1.pdf">Hays and others (2025)</a>; <a href="https://www.int-res.com/abstracts/esr/v3/n2/p191-203/">Eguchi and others (2007)</a>; <a href="https://repository.library.noaa.gov/view/noaa/17036/noaa_17036_DS1.pdf">US five-year review (2014)</a>, the slaughter, Suriname and the harvest; <a href="https://www.seaturtlestatus.org/articles/olive-ridleys-the-quirky-turtles-that-conquered-the-world">Shanker and others, SWOT Report</a>, the leather trade; <a href="https://mail.conserveturtles.org/rvalverde/Fonseca%20etal%202023%20Reassessment%20of%20the%20olive%20ridley%20sea%20turtle%20Lepidochelys%20olivacea%20nesting%20population%20at%20Nancite%20Beach,%20Costa%20Rica.pdf">Fonseca and others (2023)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, olive ridley turtle</a>, US law; <a href="https://www.cambridge.org/core/product/E0764E549205AC7280C60D546B3182E9/core-reader">Ostional egg harvest study (2019)</a>.</p></details>
+
+<h2 id="threats">What threatens olive ridleys, and what helps?</h2>
+{{ threats(d.threats) }}
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://repository.library.noaa.gov/view/noaa/17036/noaa_17036_DS1.pdf">US five-year review (2014)</a>; <a href="https://www.downtoearth.org.in/amp/story/wildlife-biodiversity/odisha-begins-seven-month-fishing-ban-to-protect-olive-ridley-turtles">Down To Earth (1 November 2026)</a>; <a href="https://odishabytes.com/mass-nesting-of-olive-ridley-turtles-begins-in-odishas-rushikulya-river-mouth/">OdishaBytes (2025)</a>; <a href="https://iotn.org/wp-content/uploads/2017/04/IOTN24-07-SEA-TURTLE-CONSERVATION-AND-ALLIED-ACTIVITIES-WITH-COMMUNITY-PARTICIPATION-AT-VELAS-MAHARASHTRA-INDIA.pdf">Indian Ocean Turtle Newsletter (2016)</a>; <a href="https://amp.cbc.ca/news/trending/selfie-taking-tourists-threaten-sea-turtle-population-in-costa-rica-1.3237329">CBC News (2015)</a>; <a href="https://delfino.cr/2026/11/ostional-registra-nueva-arribada-de-tortugas-lora-visitantes-deberan-ingresar-con-guia-autorizado">Delfino.cr (November 2026)</a>.</p></details>
+
+<h2 id="found">What should you do if you find an olive ridley?</h2>
+<p>On the US West Coast a turtle on the sand may be sick with cold. In December 2024 one was picked up at Pismo Beach, California. Seven months of care later it went back to sea at 63 pounds (29 kg), 13 pounds (6 kg) heavier.</p>
+<ul class="orca-points">
+  <li><strong>Do not push it back in.</strong> It may be too weak to swim.</li>
+  <li><strong>If she is digging,</strong> stay back, keep dogs away and tell a lifeguard.</li>
+  <li><strong>In California,</strong> call NOAA's sea turtle line, <a class="tel" href="tel:+15625064315">(562) 506-4315</a>.</li>
+  <li><strong>In Oregon and Washington,</strong> call the West Coast stranding hotline, <a class="tel" href="tel:+18667676114">(866) 767-6114</a>.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fisheries.noaa.gov/feature-story/first-ever-nesting-olive-ridley-sea-turtles-california">NOAA Fisheries, California's nests (2026)</a>; <a href="https://www.fisheries.noaa.gov/report">NOAA Fisheries, report a stranding</a>; <a href="https://www.opb.org/article/2025/01/03/oregon-sees-uptick-in-sea-turtles-washing-ashore/">Oregon Public Broadcasting (2025)</a>; <a href="https://www.aquariumofpacific.org/news/story/rescued_olive_ridley_sea_turtle_returns_home_after_receiving_months_of_care_at_the_aquarium_of_the_pacific">Aquarium of the Pacific (2025)</a>, the Pismo Beach turtle.</p></details>
+
+<h2 id="britain">Has an olive ridley ever reached Britain or Ireland?</h2>
+<p>Once. On 12 November 2016 an adult female was found on Tan-y-Foel beach, beside the Menai Strait in Anglesey, Wales. British and Irish records of sea turtles go back to 1748 and held 3,060 animals by the end of 2025. She is the only olive ridley among them.</p>
+<p>Anglesey Sea Zoo named her Menai. She was in a coma from the cold, and the zoo, which kept only native sea life, had nowhere built for a tropical turtle. Vets in Hertfordshire scanned her and found gas trapped under her shell and damage to her lungs. After eight months on Anglesey she was moved to a rescue center in Gran Canaria. Vets there found deeper health problems, and she died.</p>
+<p>She left something behind. The zoo has taken in stranded turtles ever since, and helped a Kemp's ridley called <a href="/sea-turtles/kemps-ridley-sea-turtle/#britain">Tally</a> get home to the Gulf of Mexico.</p>
+<p><strong>Found a turtle on a British or Irish beach?</strong> Do not put it back. Wrap it in a dry towel, with nothing over the nostrils, and keep it somewhere sheltered. Do not try to warm it. Then phone for help. Northern Ireland's environment department advises something different, so there you should phone before touching it.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">Where you are</th><th scope="col">Alive</th><th scope="col">Dead</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">England and Wales</th><td data-l="Alive">British Divers Marine Life Rescue, <a class="tel" href="tel:+441825765546">01825 765546</a>, day or night</td><td data-l="Dead">Strandings line, <a class="tel" href="tel:+448006520333">0800 652 0333</a></td></tr>
+    <tr><th scope="row">Scotland</th><td data-l="Alive">The same number, or the Scottish SPCA, <a class="tel" href="tel:+443000999999">03000 999 999</a></td><td data-l="Dead">Scottish strandings scheme, <a class="tel" href="tel:+447979245893">07979 245893</a></td></tr>
+    <tr><th scope="row">Northern Ireland</th><td data-l="Alive">Environment department, <a class="tel" href="tel:+442890569421">028 9056 9421</a></td><td data-l="Dead">The same number</td></tr>
+    <tr><th scope="row">Ireland</th><td data-l="Alive">Irish Whale and Dolphin Group, <a class="tel" href="tel:+3539728118">(097) 28118</a></td><td data-l="Dead">Report it to the same group, in its app or at <a href="https://report.iwdg.ie/">report.iwdg.ie</a></td></tr>
+  </tbody>
+</table>
+<p>Sea turtles are protected by law in England, Wales, Scotland, Northern Ireland and Ireland. Harming, keeping or trading in one, alive or dead, can be prosecuted.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://strandings.com/wp-content/uploads/simple-file-list/2016-Turtle-Strandings-Report.pdf">British and Irish turtle report, 2016</a>, the record; <a href="https://strandings.com/wp-content/uploads/simple-file-list/2025-Turtle-Annual-Strandings-Report.pdf">British and Irish turtle report, 2025</a>; <a href="https://www.angleseyseazoo.co.uk/?p=1178">Anglesey Sea Zoo</a>; <a href="https://morningstaronline.co.uk/a-b2df-a-rare-visitor-washes-up-on-britains-shores-1">Morning Star (2017)</a>, the scans; <a href="https://strandings.com/turtle-information/">Marine Environmental Monitoring</a>; <a href="https://bdmlr.org.uk/contact">British Divers Marine Life Rescue</a>; <a href="https://bdmlr.org.uk/cold-stunned-turtle-rescued-in-kent">British Divers Marine Life Rescue, advice (2026)</a>; <a href="https://cronus.mcsuk.org/documents/662/UK_Turtle_Code_2024.pdf">UK Turtle Code (2024)</a>; <a href="https://strandings.org/?p=39">Scottish Marine Animal Stranding Scheme</a>; <a href="https://www.daera-ni.gov.uk/articles/other-marine-animals-sharks-marine-turtles-jellyfish">Northern Ireland environment department</a>; <a href="https://iwdg.ie/contact">Irish Whale and Dolphin Group</a>; <a href="https://www.legislation.gov.uk/uksi/2017/1012/schedule/2">Habitats Regulations 2017</a>, England and Wales; <a href="https://www.legislation.gov.uk/uksi/1994/2716/schedule/2">Habitats Regulations 1994</a>, Scotland; <a href="https://www.daera-ni.gov.uk/sites/default/files/2026-08/Marine%20Wildlife%20Licencing%20-%20Guidance%20%20Document_August_2026.pdf">Northern Ireland licensing guide (2026)</a>; <a href="https://www.irishstatutebook.ie/eli/1990/si/112/made/en/print">Irish regulations (1990)</a>.</p></details>
+
+<h2 id="name">Why is it called an olive ridley?</h2>
+<p>"Olive" is easy: it is the color of the shell. "Ridley" is a puzzle. It was a local word in the Florida Keys, and a zoologist who hunted for its origin in 1992 found none he could prove.</p>
+<p>The scientific name dates from 1829, when the naturalist Johann Friedrich von Eschscholtz described the species as <em>Chelonia olivacea</em>. Costa Ricans call it <em>lora</em>, the parrot, as well as the carpenter.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, olive ridley turtle</a>; <a href="http://www.seaturtle.org/mtn/archives/mtn58/mtn58p10b.shtml">Dundee (1992)</a>; <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">FAO species catalogue (Márquez, 1990)</a>.</p></details>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers how sea turtles live, navigate and return to the beaches where they hatched, the threats they face, and practical ways anyone can help.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, olive ridley turtle</a>; <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">FAO species catalogue (Márquez, 1990)</a>; <a href="https://www.seaturtlestatus.org/articles/olive-ridleys-the-quirky-turtles-that-conquered-the-world">Shanker and others, SWOT Report</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10801490/fullTextXML">Ferreira and others (2024)</a>; <a href="{{ sp.iucnSrc[1] }}">IUCN Red List (2008)</a>.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
+{#- all-sources:start (every link in a section's Sources line is here; keep the count in the summary right) -#}
+<details class="src-fold src-all"><summary>Show all 60 sources</summary>
+<p class="sources-group">The animal</p>
+<ul class="sources">
+  <li><a href="{{ sp.noaa }}">NOAA Fisheries: olive ridley turtle species profile</a></li>
+  <li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/17036/noaa_17036_DS1.pdf">National Marine Fisheries Service and US Fish and Wildlife Service (2014). Olive ridley sea turtle: five-year review</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/67176/noaa_67176_DS1.pdf">Hays and others (2025). Status, trends and conservation of global sea turtle populations. Accepted copy, NOAA repository</a></li>
+  <li><a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">Márquez (1990). FAO Species Catalogue, volume 11: sea turtles of the world</a></li>
+  <li><a href="https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7977">Turtles of the World, Naturalis Biodiversity Center: olive ridley</a></li>
+  <li><a href="https://www.seagrantfish.lsu.edu/pdfs/teds/TurtleID.pdf">SEATURTLE.ORG: sea turtle identification key. Copy hosted by Louisiana Sea Grant</a></li>
+  <li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10801490/fullTextXML">Ferreira and others (2024). Nesting ecology of Lepidochelys olivacea in Lobito, Angola. Methods and Protocols 7</a></li>
+  <li><a href="http://www.seaturtle.org/mtn/archives/mtn58/mtn58p10b.shtml">Dundee (1992). Etymology of the name ridley. Marine Turtle Newsletter 58: 10 to 12</a></li>
+</ul>
+<p class="sources-group">Mass nesting</p>
+<ul class="sources">
+  <li><a href="https://www.seaturtlestatus.org/articles/olive-ridleys-the-quirky-turtles-that-conquered-the-world">Shanker and others. Olive ridleys: the quirky turtles that conquered the world. State of the World's Sea Turtles</a></li>
+  <li><a href="https://www.seaturtlestatus.org/articles/2010/solving-the-ridley-riddle">Safina and Wallace (2010). Solving the ridley riddle. State of the World's Sea Turtles</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/63825">Bézy and others (2020). Mass-nesting events in olive ridley sea turtles. Animal Behaviour 163 (abstract)</a></li>
+  <li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6611872/fullTextXML">Williamson and others (2019). Synchronised nesting aggregations are associated with enhanced capacity for extended embryonic arrest. Scientific Reports 9</a></li>
+  <li><a href="https://mail.conserveturtles.org/rvalverde/Fonseca%20etal%202023%20Reassessment%20of%20the%20olive%20ridley%20sea%20turtle%20Lepidochelys%20olivacea%20nesting%20population%20at%20Nancite%20Beach,%20Costa%20Rica.pdf">Fonseca and others (2023). Reassessment of the olive ridley nesting population at Nancite Beach, Costa Rica. Marine Ecology</a></li>
+  <li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8980208/fullTextXML">Rojas-Cañizales and others (2022). Corozalito: a nascent arribada nesting beach in Costa Rica. Marine Biology</a></li>
+  <li><a href="https://www.seaturtlestatus.org/articles/costa-ricas-newest-arribada-beach-faces-an-uncertain-future">State of the World's Sea Turtles (2026). Costa Rica's newest arribada beach faces an uncertain future</a></li>
+  <li><a href="https://observador.cr/arribada-de-tortugas-lora-en-ostional-duro-mas-de-50-dias-y-contabilizo-unas-347-000-hembras-segun-minae/">El Observador, Costa Rica (27 November 2026). Ostional arribada of more than 50 days, from an environment ministry statement. In Spanish</a></li>
+  <li><a href="https://www.cambridge.org/core/product/E0764E549205AC7280C60D546B3182E9/core-reader">Sea turtles support sustainable livelihoods at Ostional, Costa Rica (2019). Oryx 53: 81 to 91</a></li>
+</ul>
+<p class="sources-group">Visiting a beach</p>
+<ul class="sources">
+  <li><a href="https://delfino.cr/2026/11/ostional-registra-nueva-arribada-de-tortugas-lora-visitantes-deberan-ingresar-con-guia-autorizado">Delfino.cr (November 2026). New arribada at Ostional; visitors must enter with an authorized guide. In Spanish</a></li>
+  <li><a href="https://vozdeguanacaste.com/en/be-a-responsible-tourist-in-ostional/">Voz de Guanacaste (2018). Be a responsible tourist in Ostional</a></li>
+  <li><a href="https://amp.cbc.ca/news/trending/selfie-taking-tourists-threaten-sea-turtle-population-in-costa-rica-1.3237329">CBC News (September 2015). Selfie-crazed tourists prevent sea turtles from nesting in Costa Rica</a></li>
+  <li><a href="https://sidof.segob.gob.mx/notas/docFuente/5760144">Government of Mexico, Official Gazette. Management program of the Playa Escobilla sanctuary. In Spanish</a></li>
+  <li><a href="https://www.excelsior.com.mx/nacional/tortugas-golfinas-desove">Excélsior, Mexico (12 August 2026). Olive ridleys return to Escobilla. In Spanish</a></li>
+  <li><a href="https://www.elimparcial.com/mexico/2025/09/25/mas-de-269000-tortugas-marinas-desovan-en-oaxaca-se-espera-el-nacimiento-de-casi-27-millones-de-crias-en-la-escobilla/">El Imparcial, Mexico (25 September 2025). More than 269,000 turtles nest at La Escobilla. In Spanish</a></li>
+  <li><a href="https://www.el-independiente.com.mx/?p=222918">El Independiente, Mexico (5 August 2025). Mass arrivals begin in Michoacán. In Spanish</a></li>
+  <li><a href="https://mexico.quadratin.com.mx/registra-ixtapilla-michoacan-gran-arribazon-de-tortugas-golfinas/">Quadratín, Mexico (11 August 2022). A great arrival of olive ridleys at Ixtapilla. In Spanish</a></li>
+  <li><a href="https://www.ultimahora.com/nicaragua-reporta-250000-tortugas-marinas-anidadas-reciente-temporada-n898671">Última Hora (2015). Nicaragua reports 250,000 sea turtle nestings. In Spanish</a></li>
+  <li><a href="https://www.panamaamerica.com.pa/aldea-global/mas-de-3000-tortugas-lora-desovan-en-la-marinera-un-fenomeno-que-solo-ocurre-en-13">Panamá América. More than 3,000 olive ridleys nest at La Marinera, from environment ministry figures. In Spanish</a></li>
+  <li><a href="https://www.orissapost.com/no-mass-nesting-at-gahirmatha-odisha-experts-express-concern/">Orissa Post (25 April 2026). No mass nesting at Gahirmatha</a></li>
+  <li><a href="https://ommcomnews.com/odisha-news/rushikulya-sees-sharp-drop-in-olive-ridley-turtle-mass-nesting/">Ommcom News (9 April 2026). Rushikulya sees sharp drop in olive ridley mass nesting</a></li>
+  <li><a href="https://odishabytes.com/visitors-barred-from-entering-nesting-sites-of-olive-ridley-turtles-in-odisha/?noamp=mobile">OdishaBytes (13 March 2024). Visitors barred from nesting sites of olive ridley turtles</a></li>
+  <li><a href="https://odishabytes.com/mass-nesting-of-olive-ridley-turtles-begins-in-odishas-rushikulya-river-mouth/">OdishaBytes (17 February 2025). Mass nesting begins at Rushikulya river mouth</a></li>
+  <li><a href="https://iotn.org/wp-content/uploads/2017/04/IOTN24-07-SEA-TURTLE-CONSERVATION-AND-ALLIED-ACTIVITIES-WITH-COMMUNITY-PARTICIPATION-AT-VELAS-MAHARASHTRA-INDIA.pdf">Sea turtle conservation with community participation at Velas, Maharashtra (2016). Indian Ocean Turtle Newsletter 24</a></li>
+  <li><a href="https://www.npr.org/2025/11/28/nx-s1-5616662/olive-ridley-sea-turtles-rebound-india">NPR (28 November 2025). India's olive ridleys recover</a></li>
+</ul>
+<p class="sources-group">California and Oregon</p>
+<ul class="sources">
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/first-ever-nesting-olive-ridley-sea-turtles-california">NOAA Fisheries (September 2026). First-ever nesting olive ridley sea turtles in California</a></li>
+  <li><a href="https://www.nationalgeographic.com/environment/article/california-olive-ridley-sea-turtle-baby-hatchlings-el-nino">Hayasaki (20 November 2026). Baby sea turtles make history in California. National Geographic</a></li>
+  <li><a href="https://www.ecoticias.com/en/olive-ridley-hatchlings-released-california-aquarium-of-the-pacific/54843/">ECOnews (7 December 2026). The 103 hatchlings, from an Aquarium of the Pacific report</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/report">NOAA Fisheries: report a stranded or injured marine animal</a></li>
+  <li><a href="https://www.opb.org/article/2025/01/03/oregon-sees-uptick-in-sea-turtles-washing-ashore/">Oregon Public Broadcasting (3 January 2025). Oregon sees uptick in sea turtles washing ashore</a></li>
+  <li><a href="https://www.aquariumofpacific.org/news/story/rescued_olive_ridley_sea_turtle_returns_home_after_receiving_months_of_care_at_the_aquarium_of_the_pacific">Aquarium of the Pacific (11 August 2025). Rescued olive ridley sea turtle returns home</a></li>
+</ul>
+<p class="sources-group">Life at sea</p>
+<ul class="sources">
+  <li><a href="https://swfsc-publications.fisheries.noaa.gov/publications/CR/1993/9372.PDF">Pitman (1993). Seabird associations with marine turtles in the eastern Pacific Ocean. Colonial Waterbirds 16</a></li>
+  <li><a href="https://www.int-res.com/abstracts/meps/v329/p239-252/">McMahon and others (2007). Satellite tracking of olive ridley diving, northern Australia. Marine Ecology Progress Series 329: 239 to 252 (abstract)</a></li>
+  <li><a href="https://adaderana.lk/news/253952">Ada Derana, Sri Lanka (December 2026). Olive ridley travels nearly 8,000 km</a></li>
+  <li><a href="https://www.int-res.com/abstracts/esr/v3/n2/p191-203/">Eguchi and others (2007). At-sea abundance of olive ridleys in the eastern tropical Pacific. Endangered Species Research 3: 191 to 203 (abstract)</a></li>
+  <li><a href="https://www.downtoearth.org.in/amp/story/wildlife-biodiversity/odisha-begins-seven-month-fishing-ban-to-protect-olive-ridley-turtles">Down To Earth (1 November 2026). Odisha begins seven-month fishing ban to protect olive ridleys</a></li>
+</ul>
+<p class="sources-group">Britain and Ireland</p>
+<ul class="sources">
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2016-Turtle-Strandings-Report.pdf">Penrose and Gander. British and Irish marine turtle strandings and sightings annual report 2016. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2025-Turtle-Annual-Strandings-Report.pdf">Penrose and Westfield. British and Irish marine turtle strandings and sightings annual report 2025. Marine Environmental Monitoring</a></li>
+  <li><a href="https://www.angleseyseazoo.co.uk/?p=1178">Anglesey Sea Zoo: turtle rescue and rehabilitation</a></li>
+  <li><a href="https://morningstaronline.co.uk/a-b2df-a-rare-visitor-washes-up-on-britains-shores-1">Morning Star (2 February 2017). A rare visitor washes up on Britain's shores</a></li>
+  <li><a href="https://strandings.com/turtle-information/">Marine Environmental Monitoring: turtle information</a></li>
+  <li><a href="https://bdmlr.org.uk/contact">British Divers Marine Life Rescue: contact</a></li>
+  <li><a href="https://bdmlr.org.uk/cold-stunned-turtle-rescued-in-kent">British Divers Marine Life Rescue (2026). Cold-stunned turtle rescued in Kent</a></li>
+  <li><a href="https://cronus.mcsuk.org/documents/662/UK_Turtle_Code_2024.pdf">Marine Conservation Society (2024). UK Turtle Code</a></li>
+  <li><a href="https://strandings.org/?p=39">Scottish Marine Animal Stranding Scheme: report a stranding</a></li>
+  <li><a href="https://www.daera-ni.gov.uk/articles/other-marine-animals-sharks-marine-turtles-jellyfish">Department of Agriculture, Environment and Rural Affairs, Northern Ireland: sharks, marine turtles and jellyfish</a></li>
+  <li><a href="https://iwdg.ie/contact">Irish Whale and Dolphin Group: contact</a></li>
+  <li><a href="https://www.legislation.gov.uk/uksi/2017/1012/schedule/2">UK Statutory Instrument 2017/1012. Conservation of Habitats and Species Regulations 2017, schedule 2</a></li>
+  <li><a href="https://www.legislation.gov.uk/uksi/1994/2716/schedule/2">UK Statutory Instrument 1994/2716. Conservation (Natural Habitats, etc.) Regulations 1994, schedule 2</a></li>
+  <li><a href="https://www.daera-ni.gov.uk/sites/default/files/2026-08/Marine%20Wildlife%20Licencing%20-%20Guidance%20%20Document_August_2026.pdf">Department of Agriculture, Environment and Rural Affairs, Northern Ireland (August 2026). Marine wildlife licensing: guidance for applicants</a></li>
+  <li><a href="https://www.irishstatutebook.ie/eli/1990/si/112/made/en/print">Ireland, Statutory Instrument 112/1990. Wildlife Act, 1976 (Protection of Wild Animals) Regulations, 1990</a></li>
+</ul>
+</details>
+{#- all-sources:end -#}
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+<script>
+/* Folding. On phones the contents list starts closed; on wider screens it stays open.
+   Before printing, every folded list opens. Without this script everything is open. */
+(function () {
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+  var set = function () {
+    folds.forEach(function (el) {
+      var n = el.getAttribute("data-fold-name");
+      if (narrow.matches) { el.open = false; if (n) el.setAttribute("name", n); }
+      else { el.removeAttribute("name"); el.open = true; }
+    });
+  };
+  set();
+  if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+    if (s && !narrow.matches) e.preventDefault();
+  });
+  var shut = [];
+  window.addEventListener("beforeprint", function () {
+    shut = [].slice.call(document.querySelectorAll(".species-main details:not([open])"));
+    shut.forEach(function (el) { el.removeAttribute("name"); el.open = true; });
+  });
+  window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; set(); });
+})();
+</script>
+

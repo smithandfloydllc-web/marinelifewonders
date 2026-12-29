@@ -249,6 +249,22 @@ The green and Kemp's ridley pages (`src/_includes/species-green-sea-turtle.njk`,
 - When the IUCN changes a status, change it in `src/_data/turtles.json`, the A-Z list, the sea turtles hub and the conservation pages together.
 - The green turtle page is 3,702 words on show and the Kemp's ridley page 3,345.
 
+### Olive ridley and flatback pages
+
+The olive ridley and flatback pages (`src/_includes/species-olive-ridley-sea-turtle.njk`, `species-flatback-sea-turtle.njk`) use the hard-shelled turtle parts above, plus these.
+
+| What | Where |
+| --- | --- |
+| An olive ridley at the surface with a booby on its back (`ridleyPerch`), and one square meter of a crowded nesting beach (`squareMeter`) | `src/_includes/turtle-art.njk` |
+| Young flatbacks on the shelf (`shelfLife`, a diagram), two shells seen from the front (`shellDomes`), and an egg and a hatchling of two species to one scale (`bigBabies`) | `src/_includes/turtle-art.njk` |
+| Threat icons `light`, `people`, `hook`, `paw`, `car` and `eggs` | `icon` in `src/_includes/displays.njk` |
+| The numbers and labels | `olive-ridley-sea-turtle` and `flatback-sea-turtle` in `src/_data/animalDisplays.json` |
+
+- `hardTurtle` takes a fourth setting, the number of side plates on each side, such as `[7, 8]`. Leave it out for matching sides. The olive ridley drawing uses it, because uneven plates are how you tell one.
+- In `squareMeter` 1 unit is 1 cm, and in `bigBabies` 1 mm. Keep the sizes true if either is changed.
+- Tour dates, closed beaches and phone numbers on both pages go out of date. Check them each year, before October for Australia and before August for Costa Rica and Mexico.
+- The olive ridley page is 3,639 words on show and the flatback page 3,019.
+
 ## Commands
 
 ```

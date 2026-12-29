@@ -14,7 +14,7 @@ Tick a page when its pair is pushed and reported.
 | 2 | `animals-pair-2` | [x] Manatee, [x] Humpback | Merged to main on 28 December 2026 |
 | 3 | `animals-pair-3` | [x] Beluga, [x] Sperm whale | Merged to main on 28 December 2026, after three fixes. The NOAA beluga and sperm whale sound clips were added in the first commit of pair 4 |
 | 4 | `animals-pair-4` | [x] Green turtle, [x] Kemp's ridley | Merged to main on 28 December 2026, after five fixes |
-| 5 | | [ ] Olive ridley, [ ] Flatback | Not started |
+| 5 | `animals-pair-5` | [x] Olive ridley, [x] Flatback | Pushed for review on 29 December 2026 |
 
 ## What people search for
 

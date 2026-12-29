@@ -1017,5 +1017,63 @@
       {"icon": "drop", "name": "Plastic", "harm": "Nearly half of 464 stranded green turtles examined in Texas had swallowed some. None showed signs of dying from it directly."}
     ],
     "life": {"axisMax": 70, "ticks": [0, 25, 50, 70], "tracks": [{"name": "A female green turtle", "stages": [{"label": "At sea", "from": 0, "to": 3, "kind": "g"}, {"label": "Growing", "from": 3, "to": 25, "kind": "c"}, {"label": "Adult", "from": 25, "to": 70, "kind": "l"}], "points": [{"age": "0", "text": "Hatches with a shell about 2 inches (5 cm) long and swims for the open sea."}, {"age": "About 3", "text": "Moves to shallow water and turns to plants. In the North Atlantic this comes at 1 to 7 years, and in Hawaii at 4 to 10."}, {"age": "25 to 35", "text": "First nests. In some places it is sooner: about 23 in Hawaii."}, {"age": "70 or more", "text": "The estimated span."}]}]}
+  },
+  "flatback-sea-turtle": {
+    "glance": {"title": "Flatbacks at a glance", "items": [{"label": "Adult shell", "value": "3", "unit": "ft", "note": "0.9 meters"}, {"label": "Adult weight", "value": "220", "unit": "lb", "note": "100 kilograms, at most"}, {"label": "Nests in", "value": "1", "unit": "country", "note": "Australia"}, {"label": "Eggs in a nest", "value": "50", "note": "the fewest of any sea turtle"}]},
+    "you": {"key": "flatback", "name": "flatback", "shellM": 0.9, "shellFt": "3 ft", "shellText": "0.9 m", "recordM": 0.989, "recordFt": "3 ft 3 in", "recordText": "0.99 m", "recordLab": "Longest measured", "recordSay": "the longest measured", "cm": 170, "feet": 5, "inches": 7},
+    "year": [
+      {"place": "Port Hedland", "country": "Western Australia", "on": "211000000122", "months": "October to March", "note": "Town beaches, with 493 nests in the 2025 to 2026 season. Most nesting is from November to January."},
+      {"place": "Eighty Mile Beach", "country": "Western Australia", "on": "211100000112", "months": "October to April", "note": "Females until February, hatchlings about eight weeks behind them. There is a caravan park to stay at."},
+      {"place": "Thevenard Island", "country": "Western Australia", "on": "000000000011", "months": "Mid-November to mid-December", "note": "Volunteers stay at least a week to help the state's turtle team."},
+      {"place": "Bare Sand Island", "country": "Northern Territory", "on": "000012221000", "months": "May to September", "note": "Boat trips from Darwin, 90 minutes each way, when last reported in 2023. Nesting peaks from June to August."},
+      {"place": "Mon Repos", "country": "Queensland", "on": "111000000122", "months": "October to March", "note": "Ranger-led night tours. Mainly loggerheads: 516 of them nested here in 2024 to 2025, and 12 flatbacks. The best weeks for flatbacks are late November and early December."}
+    ],
+    "breeding": [
+      {"about": true, "value": "50", "label": "eggs in a nest"},
+      {"value": "3 or 4", "label": "nests in a season"},
+      {"about": true, "value": "14", "unit": "days", "label": "between nests"},
+      {"about": true, "value": "48", "unit": "days", "label": "for eggs to hatch"}
+    ],
+    "beaches": {"max": 3250, "rows": [{"who": "Cape Domett", "sub": "Western Australia", "value": 3250, "text": "3,250"}, {"who": "Crab Island", "sub": "Queensland", "value": 3000, "text": "3,000"}, {"who": "Delambre Island", "sub": "Western Australia", "value": 2004, "text": "2,004"}, {"who": "Barrow Island", "sub": "Western Australia", "value": 1700, "text": "1,700"}, {"who": "Mundabullangana", "sub": "Western Australia", "value": 1600, "text": "1,600"}]},
+    "heat": {"max": 100, "rows": [{"who": "Thevenard Island", "sub": "2023 to 2024", "value": 69, "text": "69%"}, {"who": "Thevenard Island", "sub": "2024 to 2025", "value": 9, "text": "9%"}, {"who": "Thevenard Island", "sub": "2025 to 2026", "value": 50, "text": "50%"}, {"who": "Delambre Island", "sub": "2023 to 2024", "value": 84, "text": "84%"}, {"who": "Delambre Island", "sub": "2024 to 2025", "value": 37, "text": "37%"}, {"who": "Delambre Island", "sub": "2025 to 2026", "value": 77, "text": "77%"}]},
+    "life": {"axisMax": 70, "ticks": [0, 16, 50, 70], "tracks": [{"name": "A female flatback", "stages": [{"label": "Growing", "from": 0, "to": 16, "kind": "c"}, {"label": "Adult", "from": 16, "to": 70, "kind": "l"}], "points": [{"age": "0", "text": "Hatches at night, crawls to the sea and swims almost without a pause for a day."}, {"age": "About 16", "text": "First breeds. Growth marks in the bones of 29 turtles gave ages from 12 to 23."}, {"age": "50 to 70", "text": "The estimates disagree. No flatback of known age has settled it."}]}]},
+    "threats": [
+      {"icon": "paw", "name": "Nest raiders", "harm": "Feral pigs once took 90% of the nests on the west of Cape York. Foxes raided more than a quarter at one beach in Western Australia. Dingoes and big lizards dig for eggs too.", "helps": "Controlling the predators, which a Queensland program has done since 2014. Mesh over a nest keeps out dingoes, but not pigs."},
+      {"icon": "net", "name": "Nets", "harm": "Lost fishing nets kill hundreds of flatbacks a year in the Arafura Sea, north of Australia.", "helps": "Escape hatches. Queensland's trawlers caught hundreds to thousands a year until these became compulsory in the early 2000s."},
+      {"icon": "light", "name": "Lights", "harm": "Near the industry of Curtis Island, hatchlings were worse at finding the sea. On dark Peak Island they had no trouble.", "helps": "Switching off. Port Hedland has turned out nine street lights beside its turtle beach for the season."},
+      {"icon": "car", "name": "Cars and dogs", "harm": "Vehicles crush nests, and dogs dig them up.", "helps": "Broome shuts a vehicle ramp to Cable Beach from December to February. Port Hedland keeps dogs on leads."}
+    ]
+  },
+  "olive-ridley-sea-turtle": {
+    "glance": {"title": "Olive ridleys at a glance", "items": [{"label": "Adult length", "value": "2–2.5", "unit": "ft", "note": "0.6 to 0.76 meters"}, {"label": "Adult weight", "value": "100", "unit": "lb", "note": "45 kilograms, at most"}, {"label": "Mass nesting", "value": "1,000+", "note": "females within a few days"}, {"label": "Side plates", "value": "5–9", "note": "often uneven from side to side"}]},
+    "you": {"key": "olive", "name": "olive ridley", "shellM": 0.68, "shellFt": "2 ft 3 in", "shellText": "0.68 m", "recordM": 0.85, "recordFt": "2 ft 9 in", "recordText": "0.85 m", "recordLab": "Longest measured", "recordSay": "the longest measured", "cm": 170, "feet": 5, "inches": 7},
+    "year": [
+      {"place": "Ostional", "country": "Costa Rica", "on": "111111122222", "months": "All year", "note": "Best from August to December. About 11 arribadas a year."},
+      {"place": "La Escobilla", "country": "Oaxaca, Mexico", "on": "111011111111", "months": "May to February or March", "note": "More than a million nests a year."},
+      {"place": "Corozalito", "country": "Costa Rica", "on": "100000011111", "months": "August to January", "note": "Six arribadas in 2025."},
+      {"place": "Ixtapilla", "country": "Michoacán, Mexico", "on": "000000011111", "months": "August to December", "note": "Local volunteers say late afternoon is best."},
+      {"place": "La Flor and Chacocente", "country": "Nicaragua", "on": "100000111111", "months": "July to January", "note": "Two wildlife refuges on the Pacific coast."},
+      {"place": "La Marinera and Isla Cañas", "country": "Panama", "on": "000000111111", "months": "July to December", "note": "Smaller: 2,500 to 3,300 turtles at a time."},
+      {"place": "Gahirmatha and Rushikulya", "country": "Odisha, India", "on": "011000000000", "months": "Usually February to March", "note": "Closed to visitors during nesting."},
+      {"place": "Velas", "country": "Maharashtra, India", "on": "111100000001", "months": "December to early April", "note": "Lone nesters, not an arribada. Hatchling releases at a village festival."}
+    ],
+    "ostional": {"max": 307000, "rows": [{"who": "September 2021", "value": 307000, "text": "307,000"}, {"who": "November 2022", "value": 206000, "text": "206,000"}, {"who": "September 2023", "value": 111000, "text": "111,000"}, {"who": "October 2024", "value": 160000, "text": "160,000"}, {"who": "October 2025", "value": 190000, "text": "190,000"}]},
+    "places": {"max": 71.5, "rows": [{"who": "Oman", "value": 71.5, "text": "28.1 in (71.5 cm)"}, {"who": "Suriname", "value": 68.5, "text": "27.0 in (68.5 cm)"}, {"who": "Nancite", "sub": "Costa Rica", "value": 65.2, "text": "25.7 in (65.2 cm)"}, {"who": "Gahirmatha", "sub": "India", "value": 64.3, "text": "25.3 in (64.3 cm)"}, {"who": "La Escobilla", "sub": "Mexico", "value": 60.6, "text": "23.9 in (60.6 cm)"}]},
+    "diet": {"max": 58, "rows": [{"who": "Salps", "value": 58, "text": "58%"}, {"who": "Fish", "value": 13, "text": "13%"}, {"who": "Snails, clams and other mollusks", "value": 11, "text": "11%"}, {"who": "Algae", "value": 6, "text": "6%"}, {"who": "Crabs, shrimp and other crustaceans", "value": 6, "text": "6%"}]},
+    "breeding": [
+      {"about": true, "value": "100", "label": "eggs in a nest"},
+      {"value": "1 to 3", "label": "nests in a season"},
+      {"about": true, "value": "28", "unit": "days", "label": "between nests, in a crowd"},
+      {"value": "45 to 60", "unit": "days", "label": "for eggs to hatch"}
+    ],
+    "life": {"axisMax": 50, "ticks": [0, 14, 30, 50], "tracks": [{"name": "An olive ridley", "stages": [{"label": "Growing up", "from": 0, "to": 14, "kind": "c"}, {"label": "Adult", "from": 14, "to": 50, "kind": "l"}], "points": [{"age": "0", "text": "Hatches and swims for a day or two without stopping, living on what is left of its egg yolk."}, {"age": "About 14", "text": "Old enough to breed. In one Pacific study the ages ran from 10 to 18."}, {"age": "30 to 50", "text": "The estimated span. About 1 hatchling in 1,000 lives to be an adult."}]}]},
+    "escobilla": {"max": 1000000, "rows": [{"who": "1988", "value": 50000, "text": "50,000"}, {"who": "1994", "value": 700000, "text": "700,000"}, {"who": "2000", "value": 1000000, "text": "1 million"}]},
+    "threats": [
+      {"icon": "net", "name": "Trawls and gillnets", "harm": "Turtles held under water drown. On the coast of Odisha, India, 14,035 were counted dead ashore in the 2008 to 2009 season. A single lost net found in 2001 held more than 200.", "helps": "Closing the sea while they breed. Odisha bans fishing near its nesting beaches from November to May, and its trawlers must carry an escape hatch."},
+      {"icon": "hook", "name": "Longline hooks", "harm": "Off Costa Rica from 1999 to 2010 they were the second most common catch on longlines, at nearly nine for every 1,000 hooks.", "helps": "Round hooks that are harder to swallow, and bait other than squid."},
+      {"icon": "eggs", "name": "Egg taking", "harm": "People still collect eggs illegally along the eastern Pacific.", "helps": "Guarded hatcheries, like the one the villagers run at Velas."},
+      {"icon": "light", "name": "Lights", "harm": "Hatchlings head for the brightest horizon. At Rushikulya, lights drew more than 90% of the young from 45 nests the wrong way.", "helps": "Darkness. Officials there now ask towns and factories to switch off their lights in the season."},
+      {"icon": "people", "name": "Crowds", "harm": "Visitors can turn a female back before she has laid.", "helps": "Going with a guide, in a small group."}
+    ]
   }
 }
