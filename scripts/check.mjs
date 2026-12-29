@@ -7,6 +7,7 @@
 // - structured data that names an address on this site that wasn't built: a missing page or file,
 //   or a #fragment that is neither an id on that page nor one of the node names in NODE_NAMES
 // - a page with an Amazon link but without the Associate sentence
+// - a number shown without its "press" text, or an Australian or New Zealand local-form number with a country code
 // - a phone link, or a wildlife rescue address, that is not in src/_data/rescue.json, or a contact there without a source and date
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,6 +69,8 @@ const errors = [];
 const rescue = JSON.parse(fs.readFileSync('src/_data/rescue.json', 'utf8'));
 const rescueAdvice = JSON.parse(fs.readFileSync('src/_data/rescueAdvice.json', 'utf8'));
 const rescueTels = new Set(Object.values(rescue.contacts).map((c) => c.tel).filter(Boolean));
+const LOCAL_NUMBER = /^(13\d{4}|1[38]00\d{6}|0800\d{5,7}|0508\d{6})$/;
+const pressOf = new Map(Object.values(rescue.contacts).filter((c) => c.tel && c.press).map((c) => [c.tel, c.press]));
 let telLinks = 0;
 // A real calendar day, written YYYY-MM-DD.
 const validDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`)) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
@@ -80,7 +83,11 @@ const realDay = /^\d{4}-\d{2}-\d{2}$/;
 if (!realDay.test(rescue.checked) || !validDay(rescue.checked)) errors.push(`rescue.json: "checked" is not a valid date (${rescue.checked})`);
 for (const [id, c] of Object.entries(rescue.contacts)) {
   if (!/^https:\/\//.test(c.url || '')) errors.push(`rescue.json: ${id} has no source page`);
-  if (!c.email && !(/^\+\d{8,15}$/.test(c.tel || '') && c.show)) errors.push(`rescue.json: ${id} has no usable number`);
+  // Australian 13, 1300 and 1800 numbers and New Zealand 0800 and 0508 numbers are dialed as written, with no country code
+  // (Australian Government Style Manual, https://stylemanual.gov.au/node/137). Every other number starts with + and its country code.
+  const local = LOCAL_NUMBER.test(c.tel || '') && c.tel === (c.show || '').replace(/\D/g, '');
+  if (/^\+61(13|1[38]00)|^\+64(800|508)/.test(c.tel || '')) errors.push(`rescue.json: ${id} must dial in local form, without the country code (${c.tel})`);
+  if (!c.email && !((/^\+\d{8,15}$/.test(c.tel || '') || local) && c.show)) errors.push(`rescue.json: ${id} has no usable number`);
   // The number shown must be the number dialed: the same digits, with or without a country code and a leading zero.
   if (c.tel && !c.tel.replace(/\D/g, '').endsWith(c.show.replace(/\D/g, '').replace(/^0/, ''))) errors.push(`rescue.json: ${id} shows ${c.show} but dials ${c.tel}`);
 }
@@ -118,6 +125,12 @@ for (const f of files) {
   for (const m of visible.matchAll(/href="tel:([^"]*)"/g)) {
     telLinks++;
     if (!rescueTels.has(m[1])) errors.push(`${rel}: phone number ${m[1]} is not in src/_data/rescue.json`);
+    // A number that needs a key press after it ("Then press 1") must say so right after the link.
+    const press = pressOf.get(m[1]);
+    if (press) {
+      const after = visible.slice(visible.indexOf('</a>', m.index) + 4).slice(0, 200).replace(/<[^>]*>/g, '').replace(/^[\s,]+/, '');
+      if (!after.toLowerCase().startsWith(press.toLowerCase())) errors.push(`${rel}: ${m[1]} is shown without "${press}"`);
+    }
   }
   for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
     if (!exists(m[1])) errors.push(`${rel}: broken internal link ${m[1]}`);

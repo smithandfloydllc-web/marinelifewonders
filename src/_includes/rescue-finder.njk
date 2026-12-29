@@ -29,8 +29,10 @@
   {%- set c = rescue.contacts[k.call] %}{% set a = rescueAdvice[k.advice] %}
   <section class="rs-card" id="{{ id }}" aria-labelledby="{{ id }}-h">
     <p class="rs-top"><strong id="{{ id }}-h">{{ p.name }}</strong> <span>{{ finderName }}</span> <a href="#where">Change place</a></p>
+    {% if k.unsure %}<p class="rs-unsure">{{ k.unsure }}</p>{% endif %}
     {% if c.tel %}<a class="rs-call" href="tel:{{ c.tel }}"><span class="rs-do">Call</span> <b>{{ c.show }}</b> <span class="rs-org">{{ c.org }}{% if c.hours %}. {{ c.hours }}{% endif %}</span></a>
     {%- else %}<a class="rs-call rs-call--mail" href="mailto:{{ c.email }}"><span class="rs-do">Email</span> <b>{{ c.email }}</b> <span class="rs-org">{{ c.org }}</span></a>{% endif %}
+    {% if c.press %}<p class="rs-press">{{ c.press }}</p>{% endif %}
     {% if k.press %}<p class="rs-press">{{ k.press }}</p>{% endif %}
     {% if k.note and not hub %}<p class="rs-note">{{ k.note | safe }}</p>{% elif k.note %}<p class="rs-press">{{ k.note }}</p>{% endif %}
     {% if hub %}
@@ -38,7 +40,7 @@
     <h3>What have you found?</h3>
     <ul class="rs-animals">
       {%- for g in helpGuides %}{% set gk = rescue.cards[g.animal][id] %}{% if gk %}{% set gc = rescue.contacts[gk.call] %}
-      <li><a class="rs-animal" href="/conservation/{{ g.slug }}/#{{ id }}">{{ icon(g.icon) }}<span>{{ g.short }}<small>Steps for {{ p.name }}</small></span></a>{% if gc.tel %}<a class="tel" href="tel:{{ gc.tel }}">{{ gc.show }}</a>{% else %}<a class="tel" href="mailto:{{ gc.email }}">{{ gc.email }}</a>{% endif %}</li>{% endif %}{% endfor %}
+      <li><a class="rs-animal" href="/conservation/{{ g.slug }}/#{{ id }}">{{ icon(g.icon) }}<span>{{ g.short }}<small>{{ gk.unsureHub or ("Steps for " + p.name) }}</small></span></a><span class="rs-num">{{ gc | contact | safe }}</span></li>{% endif %}{% endfor %}
     </ul>
     {% else %}
     <p class="rs-now"><b>First:</b> {{ a.first | safe }}</p>
@@ -52,8 +54,8 @@
     {% set fluText = rescue.flu[p.flu] %}{% if fluText and (animal == "seal" or hub) %}<p class="rs-safe rs-flu"><b>Bird flu.</b> {{ fluText.text | safe }} <small>(<a href="{{ fluText.url }}">{{ fluText.org }}</a>{% if fluText.date %}, {{ fluText.date }}{% endif %})</small></p>{% endif %}
     {% if k.more or k.dead %}<h3>Other numbers here</h3>
     <ul class="rs-more">
-      {%- for m in k.more %}{% set mc = rescue.contacts[m[0]] %}<li>{{ m[1] }}: {% if mc.tel %}<a class="tel" href="tel:{{ mc.tel }}">{{ mc.show }}</a>{% else %}<a class="tel" href="mailto:{{ mc.email }}">{{ mc.email }}</a>{% endif %} <small>{{ mc.org }}{% if mc.hours %}. {{ mc.hours }}{% endif %}</small></li>{% endfor %}
-      {%- if k.dead %}{% set mc = rescue.contacts[k.dead] %}<li>A dead animal: {% if mc.tel %}<a class="tel" href="tel:{{ mc.tel }}">{{ mc.show }}</a>{% else %}<a class="tel" href="mailto:{{ mc.email }}">{{ mc.email }}</a>{% endif %} <small>{{ mc.org }}{% if mc.hours %}. {{ mc.hours }}{% endif %}</small></li>{% endif %}
+      {%- for m in k.more %}{% set mc = rescue.contacts[m[0]] %}<li>{{ m[1] }}: {{ mc | contact | safe }} <small>{{ mc.org }}{% if mc.hours %}. {{ mc.hours }}{% endif %}</small></li>{% endfor %}
+      {%- if k.dead %}{% set mc = rescue.contacts[k.dead] %}<li>A dead animal: {{ mc | contact | safe }} <small>{{ mc.org }}{% if mc.hours %}. {{ mc.hours }}{% endif %}</small></li>{% endif %}
     </ul>{% endif %}
     <p class="rs-sos">A person in danger? {{ rescue.sos[p.sos].text | safe }}</p>
     <p class="source-note">{% if a and not hub %}{% if a.basic %}The steps are general safety advice. More: <a href="{{ a.url }}">{{ a.org }}</a>{% else %}Steps: <a href="{{ a.url }}">{{ a.org }}</a>{% endif %}{% if a.date %} ({{ a.date }}){% endif %}{% if a.also %}; {% for x in a.also %}<a href="{{ x[1] }}">{{ x[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}{% endif %}. {% endif %}<a href="{{ c.url }}">Number</a> checked at its source on {{ rescue.checked | longDate }}.</p>

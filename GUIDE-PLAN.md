@@ -332,7 +332,7 @@ One branch per batch, each from the latest `main`, stopping for review as with t
 
 | Batch | Branch | Pages | Status |
 | --- | --- | --- | --- |
-| 1 | `guides-1` | The six stranding guides | Built 29 December 2026, waiting for review |
+| 1 | `guides-1` | The six stranding guides | Approved and merged 29 December 2026 |
 | 2 | `guides-2` | Pressure calculator, Depth Explorer, ocean zones, Challenger Deep, Mariana Trench animals | |
 | 3 | `guides-3` | Dolphin vs porpoise, seal vs sea lion, manatee vs dugong, are orcas dolphins, types of whales with the quiz | |
 | 4 | `guides-4` | The four sea turtle guides | |

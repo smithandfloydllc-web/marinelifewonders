@@ -1518,6 +1518,11 @@ a.term:hover { color: var(--sea); }
   .sw-dive .sw-time text, .sw-dive .sw-w { font-size: 4.1px; }
 }
 
+.rs-unsure { margin: .6rem 0; padding: .7rem .9rem; border-left: 5px solid #d98a1f; background: #fdf3e3; font-weight: 600; }
+.tel-press { font-weight: 600; white-space: nowrap; }
+.rs a.tel { white-space: nowrap; }
+@media (max-width: 760px) { .rs-num { margin-left: 3.9rem; } .rs-animals .rs-num .tel { margin-left: 0; } }
+
 /* Without JavaScript the menu is always open on a phone, so the header must not stay on top of the page. */
 @media (max-width: 760px) { html:not(.js) .site-header { position: static; } }
 

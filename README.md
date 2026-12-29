@@ -279,10 +279,12 @@ The hub (`src/conservation/found-a-stranded-animal.njk`) and the five guides und
 | Drawings | `src/_includes/help-art.njk` |
 
 - **Numbers.** Never type a phone number into a page. Add it to `contacts` in `rescue.json` with the page it was read on, then write `{{ rescue.contacts["bdmlr"] | contact | safe }}`. `npm run check` stops the build if a phone link is not in the file, if a contact has no source, or if the number shown is not the number dialed.
-- **Checking the numbers.** Open each `url`, compare the number, then set `checked`, which is the date printed on the cards. Do it at least twice a year, and before the seal pup and cold-stun seasons in autumn.
+- **Local-form numbers.** Australian 13, 1300 and 1800 numbers and New Zealand 0800 numbers dial as written, such as `tel:1300130372`, with no country code (Australian Government [Style Manual](https://stylemanual.gov.au/node/137)). Other Australian and New Zealand numbers keep +61 and +64.
+- **Key presses.** Where a hotline needs a key press, put it in the contact's `press`. The finder, the hub and the `contact` filter all show it after the number, and the check fails if a page leaves it out.
+- **Checking the numbers.** Open each `url`, compare the number, then set `checked`, which is the date printed on the cards. **Every rescue number is checked again by June 30, 2027.** After that, do it at least twice a year, and before the seal pup and cold-stun seasons in autumn.
 - **Never blend advice.** Each place has its own entry, because the official steps disagree. British Divers Marine Life Rescue says to pour water over a stranded dolphin, IFAW on Cape Cod says not to, and NOAA says not to touch it. Do not copy a step from one place to another.
 - `basic: true` marks a place whose agency gives a number but no steps. The card then says the steps are general safety advice.
-- If no number could be confirmed for an animal in a place, leave the place out of that guide. Sea turtles in South Australia and Tasmania are missing for that reason.
+- If no number could be confirmed for an animal in a place, say so on the card. Give the card an `unsure` text (and a short `unsureHub` for the hub), general safety steps, and the closest agency's number. Sea turtles in South Australia, Nunavut and the Northwest Territories work this way.
 - **No JavaScript needed.** Each place is a link to a card on the same page, shown by the CSS `:target` rule. The same rule prints the chosen card alone. With nothing chosen, the guide prints one page for each place.
 - **Page weight.** `light: true` in the front matter leaves out the web fonts. With its styles, a guide is about 45 KB compressed, before the two small pictures.
 - **People first.** Every card has a safety line and the emergency number. Never tell anyone to enter the water, or to cut rope off a whale.

@@ -35,13 +35,15 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 - Louisiana 1-800-442-2511; Puerto Rico (787) 645-5595 or 5593, and 833-2025; North Carolina 910-254-5713; Outer Banks turtles 252-441-8622; Georgia turtles, two different numbers; a marine mammal hotline in the US Virgin Islands.
 - The Marine Mammal Center: its own page gives (415) 289-7325 and NOAA gives 7350. The site uses the center's.
 - 028 9056 9421 in Northern Ireland, and (562) 506-4315 in California, which is one official's cell phone in an old document. Both came off the animal pages.
-- A turtle number for South Australia and for Tasmania.
+- A turtle number for South Australia, Nunavut and the Northwest Territories. Their cards say so, and give the National Parks and federal numbers.
 - NSW TurtleWatch 0447 877 149. It was read on a government page opened after another page of the same site had refused.
 - Fisheries and Oceans Canada, Gulf region, 1-800-567-6277, which may be a misprint, and Vancouver 604-607-4186.
 - Whether the Irish Whale and Dolphin Group's line takes reports of entangled whales at sea. The card uses it because no other number was found.
-- Seal Rescue Ireland's number is confirmed only by Louth County Council (16 September 2024). The charity's own site refused.
+- Seal Rescue Ireland's contact page was read and supplied by the site's owner, because sealrescueireland.org refuses our tools. The number and "24 hours" also match Louth County Council's notice of 16 September 2024.
 - Hours for the New York hotline. "Day or night" came off the Kemp's ridley page.
 - No page names a Virginia number for manatees. The card calls NOAA's regional line, and lists the Virginia Aquarium's stranding number second.
+
+**Tasmania, turtles.** The parks service says the Whale Hotline takes reports of "unusual marine mammals including turtles" (page changed 29 October 2026). It gives no steps for a turtle, so the card's steps are general safety advice.
 
 **Bird flu in seals.** GOV.UK (November 2026) confirms it in gray seals in Norfolk and Cornwall in 2025. NOAA's advice is from October 2024 and February 2026, Canada's from August 2022, Australia's from 7 October 2026 and New Zealand's from 14 December 2026. No current advice about seals was found for Northern Ireland or Ireland, so those cards say nothing.
 

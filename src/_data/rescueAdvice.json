@@ -1276,6 +1276,39 @@
     ],
     "date": "30 June 2023"
   },
+  "t-sa": {
+    "org": "South Australia, National Parks and Wildlife Service",
+    "url": "https://www.parks.sa.gov.au/park-management/what-to-do-if-you-find-an-injured-animal/dolphin-whale-strandings",
+    "first": "Keep people and dogs back, and call. Do not touch it.",
+    "steps": [
+      "Say where it is, how big it is, and whether it is alive or dead.",
+      "Say if you can see rope, a hook or a wound.",
+      "Take a photo from where you are, and wait nearby if it is safe."
+    ],
+    "dont": [
+      "Do not put it back in the water.",
+      "Do not pick it up, feed it or pour water on it."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "basic": true
+  },
+  "t-tas": {
+    "org": "Tasmania Parks and Wildlife Service, on turtle reports",
+    "url": "https://parks.tas.gov.au/discovery-and-learning/wildlife/marine-mammals",
+    "first": "Keep people and dogs back, and call. Do not touch it.",
+    "steps": [
+      "Say where it is, how big it is, and whether it is alive or dead.",
+      "Say if you can see rope, a hook or a wound.",
+      "Take a photo from where you are, and wait nearby if it is safe."
+    ],
+    "dont": [
+      "Do not put it back in the water.",
+      "Do not pick it up, feed it or pour water on it."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "date": "29 October 2026",
+    "basic": true
+  },
   "t-nt": {
     "org": "Northern Territory Government",
     "url": "https://daf.nt.gov.au/media/docs/publications/fisheries/marine-protected-species-in-the-northern-territory-identification-guide.pdf",
@@ -1708,5 +1741,22 @@
       "Do not try to put it back in the water."
     ],
     "safe": "Marine mammals can pass diseases to people. A tail blow can injure you. Stay out of the surf."
+  },
+  "t-north": {
+    "org": "Fisheries and Oceans Canada",
+    "url": "https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/report-rapport/page01-eng.html",
+    "first": "Keep people and dogs back, and call. Do not touch it.",
+    "date": "9 November 2026",
+    "steps": [
+      "Say where it is, how big it is, and whether it is alive or dead.",
+      "Say if you can see rope, a hook or a wound.",
+      "Take a photo from where you are, and wait nearby if it is safe."
+    ],
+    "dont": [
+      "Do not put it back in the water.",
+      "Do not pick it up, feed it or pour water on it."
+    ],
+    "safe": "A turtle can bite hard, and a flipper can hit hard. Stay out of the surf.",
+    "basic": true
   }
 }

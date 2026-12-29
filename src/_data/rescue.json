@@ -271,7 +271,7 @@
       "org": "Seal Rescue Ireland",
       "show": "087 195 5393",
       "tel": "+353871955393",
-      "url": "https://www.louthcoco.ie/louth_county_council/public-news/louth-county-council-issue-warning-over-seal-disturbances/",
+      "url": "https://www.sealrescueireland.org/contact-us/",
       "hours": "24 hours"
     },
     "ucc-turtle": {
@@ -348,7 +348,7 @@
     "nsw-npws": {
       "org": "NSW National Parks and Wildlife Service",
       "show": "1300 072 757",
-      "tel": "+611300072757",
+      "tel": "1300072757",
       "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/sick-or-injured-animals/marine-wildlife-incidents",
       "date": "12 March 2024"
     },
@@ -362,26 +362,26 @@
     "wires": {
       "org": "WIRES, New South Wales",
       "show": "1300 094 737",
-      "tel": "+611300094737",
+      "tel": "1300094737",
       "url": "https://www.nationalparks.nsw.gov.au/get-inspired/stories/what-to-do-when-you-come-across-sick-or-injured-wildlife"
     },
     "vic-whale": {
       "org": "Victoria, Whale and Dolphin Emergency Hotline",
       "show": "1300 136 017",
-      "tel": "+611300136017",
+      "tel": "1300136017",
       "url": "https://wildlife.vic.gov.au/wildlife-emergencies/whale-and-dolphin-emergencies",
       "date": "2 March 2023"
     },
     "vic-mru": {
       "org": "Melbourne Zoo Marine Response Unit",
       "show": "1300 245 678",
-      "tel": "+611300245678",
+      "tel": "1300245678",
       "url": "https://www.zoo.org.au/fighting-extinction/marine-response-unit"
     },
     "qld": {
       "org": "Queensland Government, wildlife line",
       "show": "1300 130 372",
-      "tel": "+611300130372",
+      "tel": "1300130372",
       "url": "https://www.qld.gov.au/environment/plants-animals/wildlife/marine-strandings/what-you-can-do",
       "date": "4 March 2026",
       "press": "Then press 1"
@@ -433,8 +433,8 @@
       "org": "Tasmania, Marine Conservation Program (Whale Hotline)",
       "show": "0427 942 537",
       "tel": "+61427942537",
-      "url": "https://nre.tas.gov.au/wildlife-management/marine-conservation-program/marine-mammal-incident-response",
-      "date": "4 May 2020"
+      "url": "https://parks.tas.gov.au/discovery-and-learning/wildlife/marine-mammals",
+      "date": "29 October 2026"
     },
     "nt-wildcare": {
       "org": "Wildcare, Northern Territory",
@@ -455,28 +455,28 @@
     "nt": {
       "org": "Marine WildWatch, Northern Territory",
       "show": "1800 453 941",
-      "tel": "+611800453941",
+      "tel": "1800453941",
       "url": "https://daf.nt.gov.au/media/docs/publications/fisheries/marine-protected-species-in-the-northern-territory-identification-guide.pdf",
       "date": "June 2020"
     },
     "au-ead": {
       "org": "Emergency Animal Disease Hotline",
       "show": "1800 675 888",
-      "tel": "+611800675888",
+      "tel": "1800675888",
       "url": "https://www.qld.gov.au/environment/plants-animals/wildlife/marine-strandings/what-you-can-do",
       "date": "4 March 2026"
     },
     "doc": {
       "org": "Department of Conservation, 0800 DOC HOT",
       "show": "0800 362 468",
-      "tel": "+64800362468",
+      "tel": "0800362468",
       "url": "https://www.doc.govt.nz/nature/native-animals/sick-injured-and-dead-wildlife/",
       "hours": "24 hours"
     },
     "mpi": {
       "org": "Biosecurity New Zealand, pest and disease hotline",
       "show": "0800 80 99 66",
-      "tel": "+64800809966",
+      "tel": "0800809966",
       "url": "https://www.doc.govt.nz/our-work/wildlife-health/avian-influenza/how-you-can-help-with-h5-bird-flu/",
       "date": "14 December 2026"
     },
@@ -751,13 +751,13 @@
       "date": "August 2022"
     },
     "au": {
-      "text": "H5 bird flu reached mainland Australia in 2026, and it has since been found in mammals. Do not touch a sick or dead animal. Note where it is, take a photo from a distance, and report it to the Emergency Animal Disease Hotline, <a class=\"tel\" href=\"tel:+611800675888\">1800 675 888</a>.",
+      "text": "H5 bird flu reached mainland Australia in 2026, and it has since been found in mammals. Do not touch a sick or dead animal. Note where it is, take a photo from a distance, and report it to the Emergency Animal Disease Hotline, <a class=\"tel\" href=\"tel:1800675888\">1800 675 888</a>.",
       "org": "Wildlife Health Australia",
       "url": "https://wildlifehealthaustralia.com.au/News-Room/News-Media-Releases/Incident-H5N1-high-pathogenicity-avian-influenza-H5-bird-flu-in-wildlife-Australia-ongoing",
       "date": "7 October 2026"
     },
     "nz": {
-      "text": "Seals can catch H5 bird flu. If you see three or more sick or dead seals or birds together, do not touch them. Report them to Biosecurity New Zealand on <a class=\"tel\" href=\"tel:+64800809966\">0800 80 99 66</a>.",
+      "text": "Seals can catch H5 bird flu. If you see three or more sick or dead seals or birds together, do not touch them. Report them to Biosecurity New Zealand on <a class=\"tel\" href=\"tel:0800809966\">0800 80 99 66</a>.",
       "org": "Department of Conservation",
       "url": "https://www.doc.govt.nz/our-work/wildlife-health/avian-influenza/how-you-can-help-with-h5-bird-flu/",
       "date": "14 December 2026"
@@ -1189,7 +1189,6 @@
       "us-cape": {
         "call": "mass-audubon",
         "advice": "t-cape",
-        "press": "Then press 2",
         "more": [
           [
             "ccs",
@@ -1365,6 +1364,39 @@
         "call": "wa",
         "advice": "t-wa"
       },
+      "south-australia": {
+        "call": "sa-adl",
+        "advice": "t-sa",
+        "more": [
+          [
+            "sa-west",
+            "Far West, Eyre Peninsula, Port Lincoln"
+          ],
+          [
+            "sa-ki",
+            "Kangaroo Island"
+          ],
+          [
+            "sa-lc",
+            "Limestone Coast"
+          ],
+          [
+            "sa-rm",
+            "Riverland and Murraylands"
+          ],
+          [
+            "sa-yp",
+            "Yorke Peninsula and Mid-North"
+          ]
+        ],
+        "press": "This number is for Adelaide and the Mount Lofty Ranges. Other districts are listed below.",
+        "unsure": "No number for sea turtles could be confirmed for South Australia. Try the National Parks office for your district, which takes calls about whales and seals.",
+        "unsureHub": "No turtle number confirmed. Try National Parks."
+      },
+      "tasmania": {
+        "call": "tas",
+        "advice": "t-tas"
+      },
       "northern-territory": {
         "call": "nt",
         "advice": "t-nt",
@@ -1382,6 +1414,22 @@
       "new-zealand": {
         "call": "doc",
         "advice": "t-nz"
+      },
+      "ca-north": {
+        "call": "ca-nu",
+        "advice": "t-north",
+        "more": [
+          [
+            "ca-nwt-y",
+            "Northwest Territories, Yellowknife"
+          ],
+          [
+            "ca-nwt-i",
+            "Northwest Territories, Inuvik"
+          ]
+        ],
+        "unsure": "No number for sea turtles could be confirmed for Nunavut or the Northwest Territories. Try Fisheries and Oceans Canada, which takes calls about whales and seals.",
+        "unsureHub": "No turtle number confirmed. Try Fisheries and Oceans Canada."
       }
     },
     "entangled": {
