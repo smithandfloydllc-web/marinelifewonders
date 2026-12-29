@@ -1,0 +1,372 @@
+{#- The green sea turtle page body. Included by src/sea-turtles/species.njk because the species has "custom": true in
+    turtles.json. It follows the animal page recipe in the README and leads with size, then snorkeling near one without
+    harming it, where and when to see one, one turtle's true story, food, nesting and finding an island, Raine Island,
+    status, threats, and Britain and Ireland, each answered once.
+    Each section's sources fold behind a "Sources" link, the long tables fold behind a "Table:" label, and the full
+    source list is at the end. Weights are in pounds and kilograms, because this animal weighs less than a tonne.
+    Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("green-sea-turtle").
+    Drawings: src/_includes/turtle-art.njk (the turtle from above and from the side, the snorkeler, the height tool). -#}
+{% from "displays.njk" import bars, threats, monthRows, figureRow, life %}
+{% from "turtle-art.njk" import hardTurtle, greenSide, snorkeler, youBesideShell, youShellScript %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set d = animalDisplays[sp.slug] %}
+<details class="toc" open data-fold="narrow">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">
+  <ol>
+    <li><a href="#size">How big it is</a></li>
+    <li><a href="#you">You beside a green turtle</a></li>
+    <li><a href="#looks">How to know one</a></li>
+    <li><a href="#snorkel">Snorkeling near one</a></li>
+    <li><a href="#basking">A turtle on the beach</a></li>
+    <li><a href="#see">Where and when to see one</a></li>
+    <li><a href="#story">Motherload's journey</a></li>
+    <li><a href="#diet">What it eats</a></li>
+    <li><a href="#nesting">Nesting</a></li>
+    <li><a href="#find">Finding a tiny island</a></li>
+    <li><a href="#raine">The island of daughters</a></li>
+    <li><a href="#status">Is it still endangered?</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#britain">Britain and Ireland</a></li>
+    <li><a href="#soup">When Britain ate them</a></li>
+    <li><a href="#lifespan">Lifespan</a></li>
+    <li><a href="#diving">Diving and resting</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+</details>
+
+<h2 id="size">How big does a green turtle get?</h2>
+<p>Most adults are 3 to 4 feet (0.9 to 1.2 m) long and weigh 250 to 400 pounds (113 to 181 kg). No other hard-shelled sea turtle is as large.</p>
+<p>Which ocean it lives in makes a big difference. The females that nest on Ascension Island, in the Atlantic, are giants beside those of Mexico's Pacific coast.</p>
+<figure class="scale-art scale-art--auto" style="--lab: 17px">
+  <svg viewBox="0 -142 588 198" role="img" aria-label="Scale drawing of four nesting green turtles seen from above and turned head up, each at the average shell length for its beach. Ascension Island 3 feet 7 inches, Costa Rica 3 feet 3 inches, Hawaii 3 feet, and the Pacific coast of Mexico 2 feet 7 inches.">
+    {% for t in d.females %}{{ hardTurtle("green", "translate(" + t.x + "," + (-t.cm) + ") rotate(90) scale(" + (t.cm / 100) + ")") }}
+    <text class="sc-lab" x="{{ t.x }}" y="28" text-anchor="middle">{{ t.lab }}</text><text class="sc-lab km-n" x="{{ t.x }}" y="49" text-anchor="middle">{{ t.ft }}</text>
+    {% endfor %}
+  </svg>
+  <figcaption>To one scale, by average shell length in a straight line: Ascension Island 108 cm, Tortuguero in Costa Rica 100 cm, Lalo in Hawaii 91 cm and Colola in Mexico 78 cm. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>The heaviest nesting female we found a record of weighed 551 pounds (250 kg), on Europa Island in the Mozambique Channel.</p>
+<p class="myth"><b>Was there ever an 871 pound (395 kg) green turtle?</b> The figure is widely repeated. We found no place, date or name to go with it, so this page leaves it out.</p>
+
+<h3 id="you">You beside a green turtle</h3>
+{{ youBesideShell(d.you) }}
+{{ youShellScript() }}
+
+<h3 id="looks">How do you know it is a green turtle?</h3>
+<ul class="orca-points">
+  <li><strong>The face.</strong> Round and blunt, with one pair of long scales between the eyes and a saw-toothed jaw.</li>
+  <li><strong>The shell.</strong> Smooth and heart-shaped, with four large plates down each side.</li>
+  <li><strong>The color.</strong> Almost black at hatching, then brown with sunburst streaks, then olive, brown or gray.</li>
+  <li><strong>The tail.</strong> A long, thick one belongs to an adult male.</li>
+</ul>
+<p>Young ones, with their sunburst shells, are often taken for <a href="/sea-turtles/hawksbill-sea-turtle/#tell">hawksbills</a>. If the shell is not green, why the name? It comes from the color of the fat inside. People used to put that down to the diet, but other sea turtles have greenish fat too.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, green turtle</a>; <a href="https://www.fws.gov/sites/default/files/documents/2024-04/1777.pdf">US Fish and Wildlife Service synopsis (Hirth, 1997)</a>, sizes and weights; <a href="https://georgehbalazs.com/wp-content/uploads/2019/08/Balazs-etal_2015_Demographics_WCover.pdf">Balazs and others (2015)</a>, Hawaii; <a href="https://doi.org/10.3390/ani13030406">Bedolla-Ochoa and others (2023)</a>, Mexico; <a href="https://conserveturtles.org/species/green/">Sea Turtle Conservancy, green turtle</a>, the 871 pound turtle; <a href="https://www.seagrantfish.lsu.edu/pdfs/teds/TurtleID.pdf">Sea turtle identification key, SEATURTLE.ORG</a>; <a href="https://repository.library.noaa.gov/view/noaa/8502/noaa_8502_DS1.pdf">Wyneken (2001)</a>, colors; <a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">NOAA Fisheries, hawksbill turtle</a>.</p></details>
+
+<h2 id="snorkel">How do you snorkel near a green turtle without harming it?</h2>
+<p>Stop 10 feet (3 m) short of it, float quietly, and let the turtle choose what happens next. Ten feet is what NOAA asks of swimmers in Hawaii. It is nearly twice the length of your own body.</p>
+<figure class="scale-art scale-art--auto" style="--lab: 21px">
+  <svg viewBox="-46 -46 700 246" role="img" aria-label="Scale drawing, seen from the side. On the left a green turtle swims above a seagrass bed, facing right. On the right a snorkeler 5 feet 7 inches tall floats face down at the surface. A line marks the 10 foot gap between them. A dot on that line, 5 feet 7 inches from the turtle, shows where young turtles in Puerto Rico fled on average.">
+    <rect class="gt-sea" x="-46" y="0" width="700" height="200"/>
+    <path class="gt-sand" d="M-46,186 C60,180 160,190 290,184 C420,178 540,190 654,184 V200 H-46 Z"/>
+    <path class="gt-grass" d="{% for i in range(0, 58) %}M{{ -42 + i * 12 }},{{ 188 + (i % 3) }} q{{ [-5, 4, -3, 6][i % 4] }},-{{ [9, 13, 7][i % 3] }} {{ [2, -4, 5, -2][i % 4] }},-{{ [19, 25, 14, 22][i % 4] }} {% endfor %}"/>
+    <path class="gt-top" d="M-46,0 H654"/>
+    {{ greenSide("translate(100,84) scale(-1.07,1.07)") }}
+    {{ snorkeler("translate(428,2)") }}
+    <path class="gt-gap" d="M137,77 L430,13"/>
+    <circle class="gt-fled" cx="303" cy="41" r="6"/>
+    <text class="sc-lab" x="262" y="28" text-anchor="middle">10 ft (3 m)</text>
+    <text class="sc-lab km-n" x="318" y="72">Young ones fled here</text>
+  </svg>
+  <figcaption>To scale, with a swimmer 5 feet 7 inches (170 cm) tall. The dot is 5 feet 7 inches (1.7 m) from the turtle, the average distance at which young ones took flight in Puerto Rico. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>There is good evidence for that gap. Off Culebra, Puerto Rico, researchers timed 192 approaches by a snorkeler to young green turtles. Nine out of ten flights began once the swimmer was within 10 feet.</p>
+<ul class="orca-points">
+  <li><strong>Never touch, chase or feed it.</strong> A turtle that is chased stops eating or resting to get away.</li>
+  <li><strong>Leave its way clear.</strong> Do not cut across in front of it. It has to come up to breathe.</li>
+  <li><strong>Stay flat and mind your fins.</strong> A kick stirs up sand and breaks coral. Do not dive down to it.</li>
+  <li><strong>Do not crowd it.</strong> One small group at a time.</li>
+  <li><strong>Keep it short.</strong> A conservation group in Akumal, Mexico, says 2 minutes with each turtle. New Zealand allows 10 to 15.</li>
+  <li><strong>Back off if it changes what it is doing.</strong> Off Maui, turtles with snorkelers near them switched from one activity to another over 30% more often. The total time they spent feeding and resting stayed about the same.</li>
+</ul>
+
+<h3 id="distance">Is there a legal distance?</h3>
+<p>Not in the United States. The law there bans harassing a turtle at any distance, and the figures below are advice. They differ widely, so ask what applies where you are.</p>
+<h4 class="oc-caption-head">How far to stay from a turtle in the water</h4>
+{{ bars(d.distances) }}
+<p>For a female nesting on the sand, Hawaii asks for at least 150 feet (46 m).</p>
+
+<h3 id="feeding">Why should you not feed one?</h3>
+<p>It changes their health, and it may lead them into danger. In Barbados, where tours have offered turtles fish, bread and even hot dogs, fed turtles differed from unfed ones in body condition and blood chemistry. In the Canary Islands, researchers think feeding may help explain why so many injured green turtles have been hooked or hit by boats.</p>
+<p>If you are the one driving the boat, go slowly over seagrass. In trials, turtles could not be relied on to move out of the way of anything faster than 2.5 miles (4 km) an hour, a gentle walking pace.</p>
+
+<h3 id="basking">Is a green turtle lying on the beach in trouble?</h3>
+<p>In Hawaii, usually not. Green turtles there haul out to rest in the sun, which sea turtles do in few other places. Keep 10 feet away and let it sleep. Anywhere cold, a turtle ashore needs help. <a href="#britain">Britain and Ireland</a> are covered below.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fisheries.noaa.gov/pacific-islands/marine-life-viewing-guidelines/viewing-marine-wildlife-hawaii">NOAA Fisheries, viewing wildlife in Hawaii</a>; <a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances">NOAA Fisheries, viewing distances</a>; <a href="https://www.fecpl.ca/wp-content/uploads/2016/12/Griffin2017_oecologia.pdf">Griffin and others (2017)</a>, the 192 approaches; <a href="http://www.seaturtle.org/mtn/archives/mtn103/mtn103p1.shtml">Meadows (2004)</a>, Maui; <a href="https://ceakumal.org/snorkeling-guidelines-in-akumal-bay-traduccion-abajo/">Centro Ecológico Akumal</a>; <a href="https://www.doc.govt.nz/nature/native-animals/marine-fish-and-reptiles/sharing-the-sea-with-manta-rays-sea-turtles-and-whale-sharks/">New Zealand Department of Conservation</a>; <a href="https://www.nps.gov/kaho/learn/nature/turtles.htm">National Park Service, Kaloko-Honokohau</a>; <a href="https://dfo-mpo.gc.ca/species-especes/seaturtles-tortuesmarines/faq-eng.html">Fisheries and Oceans Canada</a>; <a href="https://dar.hawaii.gov/?p=14354">Hawaii Division of Aquatic Resources</a>, nesting females; <a href="https://europepmc.org/article/MED/26845294">Stewart and others (2016)</a>; <a href="https://europepmc.org/article/MED/29066195">Monzón-Argüello and others (2018)</a>; <a href="https://www.int-res.com/abstracts/esr/v3/n2/p105-113/">Hazel and others (2007)</a>, boat speeds; <a href="https://www.fisheries.noaa.gov/s3/2023-09/hawaiian-green-sea-turtle-4x9-brochure-PIRO.pdf">NOAA Fisheries, Hawaiian green turtle brochure (2023)</a>; <a href="https://www.fisheries.noaa.gov/science-blog/punahele-green-sea-turtles-journey-destination-unknown">NOAA Fisheries, Punahele (2020)</a>, where turtles rest ashore.</p></details>
+
+<h2 id="see">Where and when can you see green turtles?</h2>
+<p>In warm shallows around the world. For nesting, these places have a season you can plan around.</p>
+{{ monthRows(d.year, ["Where", "Months", "What to expect"]) }}
+<p>The biggest colony of all is closed to visitors. <a href="#raine">Raine Island</a>, on Australia's Great Barrier Reef, is a protected reserve.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, green turtle</a>, Costa Rica; <a href="https://researchonline.jcu.edu.au/79562/1/79562.pdf">Restrepo and others (2023)</a>; <a href="https://visitcostarica.com/sites/default/files/legacy/pdf/Observaci%C3%B3n%20de%20Tortugas.pdf">Costa Rica tourist board</a>, the guides; <a href="https://www.fisheries.noaa.gov/feature-story/turtles-tourism-and-traffic-keeping-hawaii-honu-safe">NOAA Fisheries, turtles at Laniakea</a>; <a href="https://www.fisheries.noaa.gov/science-blog/punahele-green-sea-turtles-journey-destination-unknown">NOAA Fisheries, Punahele (2020)</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/green-turtle/">Florida wildlife commission, green turtle nesting</a>; <a href="https://myfwc.com/media/h0zhlf2y/greenturtlenestingdata5years.pdf">Florida nest totals, 2021 to 2025</a>; <a href="https://doi.org/10.1007/s10592-025-01720-3">Coveney and others (2025)</a>; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/green-turtle">Queensland Government, green turtle</a>; <a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/biology-research-conservation">Queensland Government, turtle watching</a>; <a href="https://repository.library.noaa.gov/view/noaa/4922/noaa_4922_DS1.pdf">NOAA status review (2015)</a>, Cyprus, Turkey and Oman; <a href="https://doi.org/10.3390/ani13030406">Bedolla-Ochoa and others (2023)</a>; <a href="https://www.fws.gov/sites/default/files/documents/2024-04/1777.pdf">US Fish and Wildlife Service synopsis (Hirth, 1997)</a>, peak months; <a href="https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/recovery-in-action/protecting-the-worlds-largest-green-turtle-rookery-on-raine-island">Queensland Government, Raine Island</a>.</p></details>
+
+<h2 id="story">Motherload's journey</h2>
+<p>In 1993 someone found a sick turtle stuck in a silt pond in Hawaii. There were leeches in her mouth and tumors on her right front flipper. After that she dropped out of sight for more than 25 years.</p>
+<p>Then a storm destroyed the place where turtles like her nest. In October 2018, Hurricane Walaka washed away nearly all 11 acres (4.5 hectares) of East Island, at French Frigate Shoals. More than half of Hawaii's green turtles nested there. NOAA's scientists wanted to know where the females would go instead.</p>
+<p>So in March 2019 a team took an ultrasound machine to Oahu's North Shore, to look for a female ready to breed. The odds were about one in nine, and the first day found none. On 15 March, while they worked on another turtle, a large, healthy one hauled herself up the beach. The scan showed follicles full of yolk. Two of the team danced on the sand. They fixed a satellite tag to her shell and called her Motherload.</p>
+<p>She was already carrying a microchip. When they looked up the number, she was the turtle from the pond. Her shell had barely grown since, so she must have been an adult already in 1993, and at least 49 now.</p>
+<p>She left within weeks, overshot the atoll by about 60 miles (97 km), turned round and arrived on 17 April after nearly 620 miles (1,000 km). On 24 May she swam under the field team's boat. A few nights later, at ten o'clock, they found her digging on Tern Island, most of which is an old wartime runway. She laid 85 eggs. On 12 June she was back to lay again.</p>
+<p>East Island has since begun to rebuild itself. NOAA puts it at about half its old size.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fisheries.noaa.gov/feature-story/motherload-story-fertile-turtle-hawaiian-islands">NOAA Fisheries, Motherload (May 2019)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/continuation-motherload-story-fertile-turtle-hawaiian-islands">NOAA Fisheries, Motherload (June 2019)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/how-save-island-climate-change">NOAA Fisheries, East Island</a>.</p></details>
+
+<h2 id="diet">What does a green turtle eat?</h2>
+<p>Seagrass and seaweed, for the most part. It is the only sea turtle that lives mainly on plants. It is not strict about it, though: some take sponges, jellyfish or dead fish, and those of the eastern Pacific eat a good many animals.</p>
+<p>It does not start that way. For its first few years at sea a young green turtle eats mostly small animals. Then it moves to the shallows, and its gut changes to suit. In an adult the large intestine is more than twice as long as the small one, and microbes there break down plant fiber as well as they do in a cow.</p>
+<p>Green turtles also garden. They crop the same patch of seagrass again and again, because the fresh shoots carry more protein and less tough fiber.</p>
+<h3 class="oc-caption-head">What grazing does to a meadow</h3>
+{{ bars(d.grazing) }}
+<p>Off Kume Island in Japan, scientists fenced turtles out of patches of seagrass for a year and then weighed the leaves. With so many turtles on so little grass, the animals themselves were barely growing. The same thing has emptied meadows in India's Lakshadweep islands. In the Caribbean, though, close-cropped meadows were probably normal before people killed most of the turtles.</p>
+<p>What hunts a grown green turtle? Tiger sharks, above all. At Tortuguero jaguars also killed about 120 green turtles a year between 2005 and 2013, too few to trouble a colony that size.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, green turtle</a>; <a href="https://repository.library.noaa.gov/view/noaa/4922/noaa_4922_DS1.pdf">NOAA status review (2015)</a>, food by age and place; <a href="https://www.fws.gov/sites/default/files/documents/2024-04/1777.pdf">US Fish and Wildlife Service synopsis (Hirth, 1997)</a>, the gut and the grazing plots; <a href="https://doi.org/10.1038/s41598-026-49615-8">Okuyama and others (2026)</a>; <a href="https://doi.org/10.1016/j.biocon.2021.109195">Gangal and others (2021)</a>; <a href="https://doi.org/10.1038/s41598-017-13142-4">Johnson and others (2017)</a>, the Caribbean; <a href="https://swfsc-publications.fisheries.noaa.gov/publications/TM/SWFSC/NOAA-TM-NMFS-SWFC-7.PDF">Balazs (1980)</a>, tiger sharks; <a href="https://scielo.sa.cr/j/rbt/a/T3cgknLZVWQ5KLFxZZC4sLq/?lang=en">Arroyo-Arce and Salom-Pérez (2015)</a>.</p></details>
+
+<h2 id="nesting">How do green turtles nest?</h2>
+<p>At night, alone, and usually near the beach where they hatched. A female digs with her back flippers, lays, covers the eggs and returns to the sea.</p>
+{{ figureRow(d.breeding) }}
+<p>She may lay more nests than anyone counts. Females tracked by satellite at Raine Island laid between 4 and 10 in one season, where beach patrols elsewhere had put the average near 3.</p>
+
+<h3 id="find">How does a turtle find a tiny island?</h3>
+<p>Ascension Island is a speck in the middle of the Atlantic, and the green turtles that nest there feed off Brazil. Five females followed by satellite swam 1,100 to 1,455 miles (1,777 to 2,342 km) to the Brazilian coast in 33 to 47 days, holding straight courses over open sea. A few years later they have to find the island again.</p>
+<p>The best idea so far is that they steer by the Earth's magnetic field and finish by smell. In one test, researchers carried nesting females 30 miles (50 km) out to sea. Three let go downwind of the island, where its scent would reach them, were back in one, two and four days. Of those let go upwind, two took 10 and 27 days and one gave up.</p>
+<p>They do get lost. Some swim hundreds of miles off course before they put it right, and others overshoot a small island and have to search for it.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, green turtle</a>; <a href="https://www.fws.gov/sites/default/files/documents/2024-04/1777.pdf">US Fish and Wildlife Service synopsis (Hirth, 1997)</a>, nests in a season; <a href="https://researchonline.jcu.edu.au/74291/1/74291.pdf">Hamann and others (2022)</a>, Raine Island; <a href="https://doi.org/10.1098/rspb.1998.0571">Luschi and others (1998)</a>, the tracks; <a href="https://doi.org/10.1098/rsbl.2003.0022">Hays and others (2003)</a>, the smell test; <a href="https://www.frontiersin.org/articles/10.3389/fnbeh.2016.00019/full">Endres and others (2016)</a>; <a href="https://doi.org/10.1016/j.cub.2020.05.086">Hays and others (2020)</a>, getting lost.</p></details>
+
+<h2 id="raine">The island of daughters</h2>
+<p>Raine Island is a low cay at the northern end of Australia's Great Barrier Reef, and more green turtles nest there than anywhere else. In a peak season up to 60,000 females use the island and the reef around it. As many as 23,000 have been counted ashore in one night.</p>
+<p>The heat of the sand decides whether an egg becomes a male or a female. The two come out even somewhere between 82 and 87°F (28 and 30°C), depending on the population. Warmer sand gives females, and these beaches have been turning out mostly females for more than 20 years.</p>
+<h3 class="oc-caption-head">Of every 100 turtles from these northern beaches</h3>
+<ul class="gt-hundred">
+  {% for h in d.hundred %}<li><span class="gt-dots" aria-hidden="true">{% for n in range(0, 100) %}<i{% if n >= h.female %} class="m"{% endif %}></i>{% endfor %}</span><b>{{ h.who }}</b><span>{{ h.female }} female, {{ 100 - h.female }} male</span></li>
+  {% endfor %}
+</ul>
+<p>Those figures come from turtles caught at sea and traced to their home beaches by their genes. A separate study of the island's nests worked out that only 0.7% of a season's hatchlings are male.</p>
+<p>The nests have a second problem. High tides were flooding them, and the eggs died. Between 2014 and 2019 a project with the Wuthathi and Meriam peoples, the island's Traditional Owners, moved 40,000 cubic meters of sand to raise the beach. That doubled the area safe for nesting. By 2022 the project was credited with 640,000 extra hatchlings. The team also rescues females that get trapped in the rocks or tip onto their backs.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, green turtle</a>; <a href="https://europepmc.org/article/PMC/PMC7272060">Dunstan and others (2020)</a>, the 23,000; <a href="https://repository.library.noaa.gov/view/noaa/4922/noaa_4922_DS1.pdf">NOAA status review (2015)</a>, sand temperatures; <a href="https://repository.library.noaa.gov/view/noaa/62575/noaa_62575_DS1.pdf">Jensen and others (2018)</a>, the 99 in 100; <a href="https://int-res.com/abstracts/meps/v653/p181-190">Booth and others (2020)</a>; <a href="https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/recovery-in-action/protecting-the-worlds-largest-green-turtle-rookery-on-raine-island">Queensland Government, Raine Island</a>; <a href="https://statements.qld.gov.au/statements/94535">Queensland Government statement (2022)</a>.</p></details>
+
+<h2 id="status">Is the green turtle still endangered?</h2>
+<p>Not worldwide. In October 2025 the IUCN, which keeps the Red List of threatened species, moved it from Endangered to Least Concern. Numbers have grown by about 28% since the 1970s, after decades of guarding beaches, cutting the hunting and trade, and changing fishing gear. They are still far below what they were before Europeans reached the turtles' coasts.</p>
+<p>The good news is uneven. The IUCN's turtle specialists also rate nine regional populations one by one.</p>
+<ul class="gt-status">
+  {% for g in d.status %}<li class="gt-{{ g.key }}"><b>{{ g.name }}</b><span>{{ g.places }}</span></li>
+  {% endfor %}
+</ul>
+<p>Hawaii shows what protection can do. In 1973 only 67 females nested there. In 2024 teams identified 735. On the other hand, nesting at Tortuguero, the largest colony in the Caribbean, rose for 37 years and has been slipping since about 2008.</p>
+<h3 class="oc-caption-head">Green turtle nests in Florida</h3>
+{{ bars(d.florida) }}
+<p>No single year means much. Florida's green turtles nest heavily one year and lightly the next. The long view is clear: on the state's 27 index beaches, counts have run from fewer than 300 nests in the poorest year to more than 61,000 in 2023.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.iucnSrc[1] }}">IUCN press release (October 2025)</a>; <a href="https://www.iucn-mtsg.org/statuses">IUCN Marine Turtle Specialist Group</a>, the nine populations; <a href="https://www.fisheries.noaa.gov/s3/2023-09/hawaiian-green-sea-turtle-4x9-brochure-PIRO.pdf">NOAA Fisheries, Hawaiian green turtle brochure (2023)</a>, Hawaii in 1973; <a href="https://www.fisheries.noaa.gov/feature-story/monk-seal-and-sea-turtle-research-and-recovery-year-review">NOAA Fisheries, 2024 field season</a>, Hawaii in 2024; <a href="https://researchonline.jcu.edu.au/79562/1/79562.pdf">Restrepo and others (2023)</a>; <a href="https://myfwc.com/media/h0zhlf2y/greenturtlenestingdata5years.pdf">Florida nest totals, 2021 to 2025</a>; <a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/beach-survey-totals/">Florida index beach counts</a>.</p></details>
+
+<h2 id="threats">What threatens green turtles, and what helps?</h2>
+{{ threats(d.threats) }}
+<p>Eleven populations are still listed under the US Endangered Species Act, three as endangered and eight as threatened. Harming a turtle on purpose can bring a federal civil penalty of up to $65,653, the figure set for 2025 and still current in December 2026. Hawaii adds its own: a fine of at least $250, up to a year in jail, or both, and $5,000 for each turtle.</p>
+
+<h3 id="tumors">What are the lumps some green turtles have?</h3>
+<p>They are tumors, from a disease called fibropapillomatosis. A turtle herpesvirus is linked to it, though scientists do not think the virus acts alone. The growths can cover the eyes and mouth or form inside the body. In Hawaii the disease peaked in the mid-1990s and has declined since. Some turtles recover without help. People cannot catch it.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://blueventures.org/wp-content/uploads/2021/03/Humber_et_al._2014_-_turtle_fishing.pdf">Humber and others (2014)</a>, the legal catch; <a href="https://repository.library.noaa.gov/view/noaa/54626/noaa_54626_DS1.pdf">Senko and others (2022)</a>, the illegal catch; <a href="https://www.fisheries.noaa.gov/southeast/bycatch/turtle-excluder-devices">NOAA Fisheries, turtle excluder devices</a>; <a href="https://repository.library.noaa.gov/view/noaa/58108/noaa_58108_DS1.pdf">Foley and others (2019)</a>, boats; <a href="https://europepmc.org/article/MED/34743072">Choi and others (2021)</a>; <a href="https://europepmc.org/article/PMC/PMC9137486">Fibropapillomatosis study (2022)</a>; <a href="https://www.fisheries.noaa.gov/national/marine-life-distress/fibropapillomatosis-and-sea-turtles-frequently-asked-questions">NOAA Fisheries, turtle tumors</a>; <a href="https://pubs.usgs.gov/publication/70197553">US Geological Survey, tumors in Hawaii</a>; <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.789818/full">Morris and others (2022)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/motherload-story-fertile-turtle-hawaiian-islands">NOAA Fisheries, Motherload (May 2019)</a>, the 2018 hurricane; <a href="https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/recovery-in-action/protecting-the-worlds-largest-green-turtle-rookery-on-raine-island">Queensland Government, Raine Island</a>; <a href="https://www.fisheries.noaa.gov/feature-story/monk-seal-and-sea-turtle-research-and-recovery-year-review">NOAA Fisheries, 2024 field season</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, green turtle</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2025-08-18/html/2025-15720.htm">US Fish and Wildlife Service civil penalties (2025)</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2024-12-30/html/2024-31310.htm">US Department of Commerce civil penalties (2025)</a>; <a href="https://www.fec.gov/resources/cms-content/documents/OMB-Memo-Cancellation-of-Penalty-Inflation-Adjustments-for-2026.pdf">White House budget office memo M-26-11</a>, no increase for 2026; <a href="https://dlnr.hawaii.gov/wildlife/files/2013/02/HRS-CHAPTER-195-D.pdf">Hawaii law, chapter 195D</a>, Hawaii.</p></details>
+
+<h2 id="britain">Do green turtles reach Britain and Ireland?</h2>
+<p>Very rarely. The national turtle database held 17 records at the end of 2025, against 2,197 leatherbacks. Green turtles belong in warmer water, and the cold here stuns them.</p>
+<p>The luckiest was Solstice. On Christmas Eve 2024 a woman who runs a hedgehog sanctuary found a small green turtle on the beach at Quilty, County Clare, almost dead. The aquarium at Dingle found pneumonia, meningitis and, on the shell, the bite marks of a seal or a shark. The turtle put on about 4 pounds (2 kg) on a diet of prawns and squid. In May 2025 the airline Aer Lingus flew Solstice to Gran Canaria, where the turtle went back into warm Atlantic water.</p>
+<p>Another had come ashore alive that September at Schull, County Cork, and died. Wales had two dead ones in 2016, one in 2019 and one in 2020. None was reported anywhere in Britain or Ireland in 2023 or 2025.</p>
+<p><strong>If you find a turtle on the shore, do not put it back in the sea.</strong> Wrap it in wet cloth or seaweed, leave its nostrils clear, and call.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">Where you are</th><th scope="col">Alive</th><th scope="col">Dead</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">England and Wales</th><td data-l="Alive">British Divers Marine Life Rescue, <a class="tel" href="tel:+441825765546">01825 765546</a>, day or night</td><td data-l="Dead">Strandings line, <a class="tel" href="tel:+448006520333">0800 652 0333</a></td></tr>
+    <tr><th scope="row">Scotland</th><td data-l="Alive">The same number, or the Scottish SPCA, <a class="tel" href="tel:+443000999999">03000 999 999</a></td><td data-l="Dead">Scottish strandings scheme, <a class="tel" href="tel:+447979245893">07979 245893</a></td></tr>
+    <tr><th scope="row">Northern Ireland</th><td data-l="Alive">Environment department, <a class="tel" href="tel:+442890569421">028 9056 9421</a></td><td data-l="Dead">The same number</td></tr>
+    <tr><th scope="row">Ireland</th><td data-l="Alive">Irish Whale and Dolphin Group, <a class="tel" href="tel:+3539728118">(097) 28118</a></td><td data-l="Dead">Report it to the same group, in its app or at <a href="https://report.iwdg.ie/">report.iwdg.ie</a></td></tr>
+  </tbody>
+</table>
+<p>The law protects green turtles throughout both islands: as a European protected species in England, Wales, Scotland and Northern Ireland, and under the Wildlife Act in Ireland. That covers catching, injuring, disturbing and selling them.</p>
+
+<h3 id="soup">When Britain ate green turtles</h3>
+<p>For two centuries, Londoners who could afford it knew the green turtle as soup. Live ones came by ship from the West Indies and from Ascension Island, a British outpost in the South Atlantic. The recorded catch at Ascension peaked at 1,506 in 1829.</p>
+<p>Many died on the way. An officer writing in 1835 described sixty turtles shipped as gifts for important people, each with its owner's name marked on its belly. The sailor in charge reported on them every morning. "Please your honour," one bulletin ran, "the Duke of Wellington died last night." Only one of the sixty reached England, and it went to the king.</p>
+<p>The trade at Ascension stopped paying and ended in 1935, and the turtles have been protected there since 1944. In 1964 an MP was still complaining that turtle soup was served at the Lord Mayor's Banquet. Britain brought in controls on the trade with an act of 1976. Ascension's turtles, left alone, have multiplied: by 2014 nesting there was up more than 500% on the 1970s.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://strandings.com/wp-content/uploads/simple-file-list/2025-Turtle-Annual-Strandings-Report.pdf">British and Irish turtle report, 2025</a>; <a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell and others (2020)</a>, the early records; <a href="https://strandings.com/wp-content/uploads/simple-file-list/2024-Turtle-Annual-Strandings-Report.pdf">British and Irish turtle report, 2024</a>; <a href="https://strandings.com/wp-content/uploads/simple-file-list/2016-Turtle-Strandings-Report.pdf">British and Irish turtle report, 2016</a>; <a href="https://strandings.com/wp-content/uploads/simple-file-list/2019-Turtle-Annual-Strandings-Report.pdf">British and Irish turtle report, 2019</a>; <a href="https://strandings.com/wp-content/uploads/simple-file-list/2020-Turtle-Annual-Strandings-Report.pdf">British and Irish turtle report, 2020</a>; <a href="https://strandings.com/wp-content/uploads/simple-file-list/2023-Turtle-Annual-Strandings-Report.pdf">British and Irish turtle report, 2023</a>; <a href="https://www.rte.ie/news/europe/2025/0523/1514581-solstice-turtle">RTÉ News (May 2025)</a>, Solstice; <a href="https://strandings.com/turtle-information/">Marine Environmental Monitoring</a>; <a href="https://bdmlr.org.uk/contact">British Divers Marine Life Rescue</a>; <a href="https://strandings.org/?p=39">Scottish Marine Animal Stranding Scheme</a>; <a href="https://www.daera-ni.gov.uk/articles/other-marine-animals-sharks-marine-turtles-jellyfish">Northern Ireland environment department</a>; <a href="https://iwdg.ie/contact">Irish Whale and Dolphin Group</a>; <a href="https://www.legislation.gov.uk/uksi/2017/1012/schedule/2">Habitats Regulations 2017</a>, England and Wales; <a href="https://www.legislation.gov.uk/uksi/1994/2716/schedule/2">Habitats Regulations 1994</a>, Scotland; <a href="https://www.daera-ni.gov.uk/sites/default/files/2026-08/Marine%20Wildlife%20Licencing%20-%20Guidance%20%20Document_August_2026.pdf">Northern Ireland licensing guide (2026)</a>; <a href="https://www.irishstatutebook.ie/eli/1990/si/112/made/en/print">Irish regulations (1990)</a>; <a href="https://people.ecu.edu/harrisly/wp-content/pv-uploads/sites/1003/2023/03/Harris-IJMA-2020.pdf">Harris (2020)</a>; <a href="https://etheses.whiterose.ac.uk/id/eprint/21189/3/Polly%20Burns%20Thesis%20final%20post-viva.pdf">Burns, University of York</a>, the 1829 peak; <a href="https://www.seaturtle.org/mtn/archives/mtn84/mtn84p7.shtml">Huxley (1999)</a>, the officer's story; <a href="https://api.parliament.uk/historic-hansard/commons/1964/apr/10/importation-of-rare-animals-bill">Hansard, 10 April 1964</a>; <a href="https://www.legislation.gov.uk/ukpga/1976/72/1996-11-15/data.xht">Endangered Species Act 1976 (UK)</a>; <a href="https://news-archive.exeter.ac.uk/2014/july/title_404809_en.html">University of Exeter (2014)</a>.</p></details>
+
+<h2 id="lifespan">How long does a green turtle live?</h2>
+<p>No one has measured it. NOAA's estimate is 70 years or more. The best evidence is from Hawaii, where the oldest nesting female known in 2019 was 61, and another was seen nesting over a span of 38 years.</p>
+{{ life(d.life) }}
+
+<h3 id="diving">How deep does it dive, and how long can it hold its breath?</h3>
+<p>It seldom needs to go deep. In a study of young turtles in Japan, 96% of meals were eaten in less than 10 feet (3 m) of water. The deepest dive we found is more than 443 feet (135 m), by a female crossing between Oahu and the Hawaiian nesting islands.</p>
+<p>NOAA says a resting adult can stay down for up to 3 hours, though most come up every 15 to 30 minutes. They tuck themselves under reef ledges or lie on the bottom. In the northern Gulf of California, some spend the winter partly buried in the seabed, lying still for days or weeks.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, green turtle</a>; <a href="https://www.fisheries.noaa.gov/feature-story/motherload-story-fertile-turtle-hawaiian-islands">NOAA Fisheries, Motherload (May 2019)</a>, the oldest female; <a href="https://georgehbalazs.com/wp-content/uploads/2019/08/Balazs-etal_2015_Demographics_WCover.pdf">Balazs and others (2015)</a>, the 38 years; <a href="https://repository.library.noaa.gov/view/noaa/4922/noaa_4922_DS1.pdf">NOAA status review (2015)</a>, ages and the Gulf of California; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0065783">Okuyama and others (2013)</a>, meals; <a href="https://georgehbalazs.com/wp-content/uploads/2019/02/RiceBalazs_2010_HawaiianCMDiveRecordDepthsDuringOceanicMigrations_Symp28.pdf">Rice and Balazs (2010)</a>; <a href="https://www.fisheries.noaa.gov/s3/2023-09/hawaiian-green-sea-turtle-4x9-brochure-PIRO.pdf">NOAA Fisheries, Hawaiian green turtle brochure (2023)</a>, breath-holding.</p></details>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers how sea turtles live, navigate and return to the beaches where they hatched, the threats they face, and practical ways anyone can help.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, green turtle</a>; <a href="https://www.fws.gov/sites/default/files/documents/2024-04/1777.pdf">US Fish and Wildlife Service synopsis (Hirth, 1997)</a>; <a href="https://georgehbalazs.com/wp-content/uploads/2019/02/RiceBalazs_2010_HawaiianCMDiveRecordDepthsDuringOceanicMigrations_Symp28.pdf">Rice and Balazs (2010)</a>; <a href="{{ sp.iucnSrc[1] }}">IUCN press release (October 2025)</a>.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
+{#- all-sources:start (every link in a section's Sources line is here; keep the count in the summary right) -#}
+<details class="src-fold src-all"><summary>Show all 91 sources</summary>
+<p class="sources-group">The animal and its numbers</p>
+<ul class="sources">
+  <li><a href="{{ sp.noaa }}">NOAA Fisheries: green turtle species profile</a></li>
+  <li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a></li>
+  <li><a href="https://www.iucn-mtsg.org/statuses">IUCN Marine Turtle Specialist Group: Red List status of each sea turtle and regional population</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/4922/noaa_4922_DS1.pdf">Seminoff and others (2015). Status review of the green turtle under the US Endangered Species Act. NOAA Technical Memorandum</a></li>
+  <li><a href="https://www.fws.gov/sites/default/files/documents/2024-04/1777.pdf">Hirth (1997). Synopsis of the biological data on the green turtle. US Fish and Wildlife Service, Biological Report 97(1)</a></li>
+  <li><a href="https://myfwc.com/media/h0zhlf2y/greenturtlenestingdata5years.pdf">Florida Fish and Wildlife Conservation Commission (January 2026). Green turtle nesting data, 2021 to 2025</a></li>
+  <li><a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/beach-survey-totals/">Florida Fish and Wildlife Conservation Commission: index nesting beach survey totals, 1989 to 2025</a></li>
+  <li><a href="https://myfwc.com/research/wildlife/sea-turtles/nesting/green-turtle/">Florida Fish and Wildlife Conservation Commission: green turtle nesting in Florida</a></li>
+  <li><a href="https://researchonline.jcu.edu.au/79562/1/79562.pdf">Restrepo and others (2023). Green turtle nesting trend at Tortuguero, Costa Rica. Endangered Species Research 51: 59 to 72</a></li>
+  <li><a href="https://www.seagrantfish.lsu.edu/pdfs/teds/TurtleID.pdf">SEATURTLE.ORG: sea turtle identification key. Copy hosted by Louisiana Sea Grant</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">NOAA Fisheries: hawksbill turtle species profile</a></li>
+  <li><a href="https://conserveturtles.org/species/green/">Sea Turtle Conservancy: green sea turtle</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/8502/noaa_8502_DS1.pdf">Wyneken (2001). The anatomy of sea turtles. NOAA Technical Memorandum NMFS-SEFSC-470</a></li>
+</ul>
+<p class="sources-group">Snorkeling and watching</p>
+<ul class="sources">
+  <li><a href="https://www.fisheries.noaa.gov/pacific-islands/marine-life-viewing-guidelines/viewing-marine-wildlife-hawaii">NOAA Fisheries: viewing marine wildlife in Hawaii</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines/guidelines-and-distances">NOAA Fisheries: marine life viewing guidelines and distances</a></li>
+  <li><a href="https://dar.hawaii.gov/?p=14354">Hawaii Division of Aquatic Resources: protect sea turtles</a></li>
+  <li><a href="https://www.nps.gov/kaho/learn/nature/turtles.htm">US National Park Service, Kaloko-Honokohau National Historical Park: turtles</a></li>
+  <li><a href="https://www.doc.govt.nz/nature/native-animals/marine-fish-and-reptiles/sharing-the-sea-with-manta-rays-sea-turtles-and-whale-sharks/">New Zealand Department of Conservation: sharing the sea with manta rays, sea turtles and whale sharks</a></li>
+  <li><a href="https://dfo-mpo.gc.ca/species-especes/seaturtles-tortuesmarines/faq-eng.html">Fisheries and Oceans Canada: safe observation of sea turtles, frequently asked questions</a></li>
+  <li><a href="https://ceakumal.org/snorkeling-guidelines-in-akumal-bay-traduccion-abajo/">Centro Ecológico Akumal: snorkeling guidelines in Akumal Bay</a></li>
+  <li><a href="https://www.fecpl.ca/wp-content/uploads/2016/12/Griffin2017_oecologia.pdf">Griffin and others (2017). Individual-level behavioral responses of immature green turtles to snorkeler disturbance. Oecologia 183: 909 to 917. Copy at the research group's site</a></li>
+  <li><a href="http://www.seaturtle.org/mtn/archives/mtn103/mtn103p1.shtml">Meadows (2004). Behavior of green sea turtles in the presence and absence of recreational snorkellers. Marine Turtle Newsletter 103: 1 to 4</a></li>
+  <li><a href="https://europepmc.org/article/MED/26845294">Stewart and others (2016). Effects of 'Swim with the Turtles' tourist attractions on green sea turtle health in Barbados. Journal of Wildlife Diseases 52: S104 to S117. Abstract</a></li>
+  <li><a href="https://europepmc.org/article/MED/29066195">Monzón-Argüello and others (2018). Supplemental feeding and other anthropogenic threats to green turtles in the Canary Islands. Science of the Total Environment. Abstract</a></li>
+  <li><a href="https://www.int-res.com/abstracts/esr/v3/n2/p105-113/">Hazel and others (2007). Vessel speed increases collision risk for the green turtle. Endangered Species Research 3: 105 to 113. Abstract</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/turtles-tourism-and-traffic-keeping-hawaii-honu-safe">NOAA Fisheries: turtles, tourism and traffic, keeping Hawaii honu safe</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/science-blog/punahele-green-sea-turtles-journey-destination-unknown">NOAA Fisheries (2020). Punahele: a green sea turtle's journey to 'Destination Unknown'</a></li>
+  <li><a href="https://visitcostarica.com/sites/default/files/legacy/pdf/Observaci%C3%B3n%20de%20Tortugas.pdf">Costa Rica tourist board: turtle watching in Costa Rica (leaflet, undated)</a></li>
+  <li><a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/biology-research-conservation">Queensland Government: marine turtle biology, research and conservation</a></li>
+  <li><a href="https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/marine-wildlife/turtles/species/green-turtle">Queensland Government: green turtle</a></li>
+  <li><a href="https://doi.org/10.1007/s10592-025-01720-3">Coveney and others (2025). Atlantic-wide connectivity of Ascension Island green turtles. Conservation Genetics</a></li>
+  <li><a href="https://doi.org/10.3390/ani13030406">Bedolla-Ochoa and others (2023). Black sea turtle life history in the sanctuary of Colola Beach, Michoacán, Mexico. Animals 13: 406</a></li>
+</ul>
+<p class="sources-group">Hawaii</p>
+<ul class="sources">
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/motherload-story-fertile-turtle-hawaiian-islands">NOAA Fisheries (May 2019). Motherload: the story of a fertile turtle in the Hawaiian Islands</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/continuation-motherload-story-fertile-turtle-hawaiian-islands">NOAA Fisheries (June 2019). A continuation of Motherload</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/how-save-island-climate-change">NOAA Fisheries: how to save an island from climate change</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/s3/2023-09/hawaiian-green-sea-turtle-4x9-brochure-PIRO.pdf">NOAA Fisheries (2023). Hawaiian green sea turtles: recovering yet still protected</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/monk-seal-and-sea-turtle-research-and-recovery-year-review">NOAA Fisheries: monk seal and sea turtle research and recovery, 2024 season</a></li>
+  <li><a href="https://georgehbalazs.com/wp-content/uploads/2019/08/Balazs-etal_2015_Demographics_WCover.pdf">Balazs and others (2015). A review of the demographic features of Hawaiian green turtles. Chelonian Conservation and Biology 14: 119 to 129. Copy at the lead author's site</a></li>
+  <li><a href="https://swfsc-publications.fisheries.noaa.gov/publications/TM/SWFSC/NOAA-TM-NMFS-SWFC-7.PDF">Balazs (1980). Synopsis of biological data on the green turtle in the Hawaiian Islands. NOAA Technical Memorandum</a></li>
+  <li><a href="https://georgehbalazs.com/wp-content/uploads/2019/02/RiceBalazs_2010_HawaiianCMDiveRecordDepthsDuringOceanicMigrations_Symp28.pdf">Rice and Balazs (2010). Hawaiian green turtles dive to record depths during oceanic migrations. Copy at an author's site</a></li>
+</ul>
+<p class="sources-group">Food, travel and nesting</p>
+<ul class="sources">
+  <li><a href="https://doi.org/10.1038/s41598-026-49615-8">Okuyama and others (2026). Intensive grazing by green turtles depletes seagrass meadows and constrains turtle growth in Kume Island, Japan. Scientific Reports</a></li>
+  <li><a href="https://doi.org/10.1016/j.biocon.2021.109195">Gangal and others (2021). Sequential overgrazing by green turtles causes archipelago-wide functional extinctions of seagrass meadows. Biological Conservation 260: 109195. Abstract</a></li>
+  <li><a href="https://doi.org/10.1038/s41598-017-13142-4">Johnson and others (2017). Blue carbon stores in tropical seagrass meadows maintained under green turtle grazing. Scientific Reports</a></li>
+  <li><a href="https://scielo.sa.cr/j/rbt/a/T3cgknLZVWQ5KLFxZZC4sLq/?lang=en">Arroyo-Arce and Salom-Pérez (2015). Impact of jaguar predation on marine turtles at Tortuguero, Costa Rica. Revista de Biología Tropical</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0065783">Okuyama and others (2013). Ethogram of immature green turtles. PLoS ONE</a></li>
+  <li><a href="https://doi.org/10.1098/rspb.1998.0571">Luschi and others (1998). The navigational feats of green sea turtles migrating from Ascension Island. Proceedings of the Royal Society B 265: 2279 to 2284. Abstract</a></li>
+  <li><a href="https://doi.org/10.1098/rsbl.2003.0022">Hays and others (2003). Island-finding ability of marine turtles. Proceedings of the Royal Society B 270: S5 to S7. Abstract</a></li>
+  <li><a href="https://doi.org/10.1016/j.cub.2020.05.086">Hays and others (2020). Open ocean reorientation and challenges of island finding by sea turtles. Current Biology 30: 3236 to 3242. Abstract</a></li>
+  <li><a href="https://www.frontiersin.org/articles/10.3389/fnbeh.2016.00019/full">Endres and others (2016). Multi-modal homing in sea turtles. Frontiers in Behavioral Neuroscience 10: 19</a></li>
+</ul>
+<p class="sources-group">Raine Island</p>
+<ul class="sources">
+  <li><a href="https://researchonline.jcu.edu.au/74291/1/74291.pdf">Hamann and others (2022). Patterns of nesting behaviour and nesting success for green turtles at Raine Island. Endangered Species Research 47: 217 to 229</a></li>
+  <li><a href="https://europepmc.org/article/PMC/PMC7272060">Dunstan and others (2020). Use of drones to estimate nesting green turtles at Raine Island. PLoS ONE</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/62575/noaa_62575_DS1.pdf">Jensen and others (2018). Environmental warming and feminization of one of the largest sea turtle populations in the world. Current Biology 28: 154 to 159. Copy in the NOAA repository</a></li>
+  <li><a href="https://int-res.com/abstracts/meps/v653/p181-190">Booth and others (2020). Low male production at the world's largest green turtle rookery. Marine Ecology Progress Series 653: 181 to 190. Abstract</a></li>
+  <li><a href="https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/recovery-in-action/protecting-the-worlds-largest-green-turtle-rookery-on-raine-island">Queensland Government: protecting the world's largest green turtle rookery on Raine Island</a></li>
+  <li><a href="https://statements.qld.gov.au/statements/94535">Queensland Government (2022). The Raine Island Recovery Project: a success story for green turtles</a></li>
+</ul>
+<p class="sources-group">Threats and the law</p>
+<ul class="sources">
+  <li><a href="https://blueventures.org/wp-content/uploads/2021/03/Humber_et_al._2014_-_turtle_fishing.pdf">Humber and others (2014). So excellent a fishe: a global overview of legal marine turtle fisheries. Diversity and Distributions 20: 579 to 590. Copy at the authors' organization</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/54626/noaa_54626_DS1.pdf">Senko and others (2022). Global patterns of illegal marine turtle exploitation. Global Change Biology. Copy in the NOAA repository</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/southeast/bycatch/turtle-excluder-devices">NOAA Fisheries: turtle excluder devices</a></li>
+  <li><a href="https://repository.library.noaa.gov/view/noaa/58108/noaa_58108_DS1.pdf">Foley and others (2019). Vessel-strike injuries in stranded Florida sea turtles. Journal of Wildlife Management 83: 1057 to 1072. Copy in the NOAA repository</a></li>
+  <li><a href="https://europepmc.org/article/MED/34743072">Choi, Gredzens and Shaver (2021). Plastic ingestion by green turtles over 33 years along the coast of Texas. Marine Pollution Bulletin. Abstract</a></li>
+  <li><a href="https://europepmc.org/article/PMC/PMC9137486">Environmental drivers of fibropapillomatosis in Florida and Texas green turtles (2022). Animals</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/national/marine-life-distress/fibropapillomatosis-and-sea-turtles-frequently-asked-questions">NOAA Fisheries: fibropapillomatosis and sea turtles, frequently asked questions</a></li>
+  <li><a href="https://pubs.usgs.gov/publication/70197553">Chaloupka and others. Rise and fall over 26 years of a marine epizootic in Hawaiian green sea turtles. US Geological Survey abstract</a></li>
+  <li><a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.789818/full">Morris and others (2022). Seagrass in a changing estuary, the Indian River Lagoon, Florida. Frontiers in Marine Science</a></li>
+  <li><a href="https://www.govinfo.gov/content/pkg/FR-2025-08-18/html/2025-15720.htm">US Fish and Wildlife Service (18 August 2025). Civil penalties; 2025 inflation adjustments for civil monetary penalties (amends 50 CFR 11.33)</a></li>
+  <li><a href="https://www.govinfo.gov/content/pkg/FR-2024-12-30/html/2024-31310.htm">US Department of Commerce (30 December 2024). Civil monetary penalty adjustments for inflation, 2025 (amends 15 CFR 6.3)</a></li>
+  <li><a href="https://www.fec.gov/resources/cms-content/documents/OMB-Memo-Cancellation-of-Penalty-Inflation-Adjustments-for-2026.pdf">US Office of Management and Budget (2026). Memo M-26-11: cancellation of penalty inflation adjustments for 2026</a></li>
+  <li><a href="https://dlnr.hawaii.gov/wildlife/files/2013/02/HRS-CHAPTER-195-D.pdf">Hawaii Revised Statutes, chapter 195D: conservation of aquatic life, wildlife and land plants</a></li>
+</ul>
+<p class="sources-group">Britain, Ireland and Ascension</p>
+<ul class="sources">
+  <li><a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell, Penrose, Witt and Godley (2020). Long-term insights into marine turtle sightings, strandings and captures around the UK and Ireland (1910 to 2018). Journal of the Marine Biological Association of the United Kingdom 100: 869 to 877</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2025-Turtle-Annual-Strandings-Report.pdf">British and Irish marine turtle strandings and sightings annual report 2025. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2024-Turtle-Annual-Strandings-Report.pdf">British and Irish marine turtle strandings and sightings annual report 2024. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2023-Turtle-Annual-Strandings-Report.pdf">British and Irish marine turtle strandings and sightings annual report 2023. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2020-Turtle-Annual-Strandings-Report.pdf">British and Irish marine turtle strandings and sightings annual report 2020. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2019-Turtle-Annual-Strandings-Report.pdf">British and Irish marine turtle strandings and sightings annual report 2019. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2016-Turtle-Strandings-Report.pdf">British and Irish marine turtle strandings and sightings annual report 2016. Marine Environmental Monitoring</a></li>
+  <li><a href="https://www.rte.ie/news/europe/2025/0523/1514581-solstice-turtle">RTÉ News (23 May 2025). Turtle rescued in Ireland set free in Canary Islands</a></li>
+  <li><a href="https://strandings.com/turtle-information/">Marine Environmental Monitoring: turtle information</a></li>
+  <li><a href="https://bdmlr.org.uk/contact">British Divers Marine Life Rescue: contact</a></li>
+  <li><a href="https://strandings.org/?p=39">Scottish Marine Animal Stranding Scheme: report a stranding</a></li>
+  <li><a href="https://www.daera-ni.gov.uk/articles/other-marine-animals-sharks-marine-turtles-jellyfish">Department of Agriculture, Environment and Rural Affairs, Northern Ireland: sharks, marine turtles and jellyfish</a></li>
+  <li><a href="https://iwdg.ie/contact">Irish Whale and Dolphin Group: contact</a></li>
+  <li><a href="https://www.legislation.gov.uk/uksi/2017/1012/schedule/2">UK Statutory Instrument 2017/1012. Conservation of Habitats and Species Regulations 2017, schedule 2</a></li>
+  <li><a href="https://www.legislation.gov.uk/uksi/1994/2716/schedule/2">UK Statutory Instrument 1994/2716. Conservation (Natural Habitats, etc.) Regulations 1994, schedule 2</a></li>
+  <li><a href="https://www.daera-ni.gov.uk/sites/default/files/2026-08/Marine%20Wildlife%20Licencing%20-%20Guidance%20%20Document_August_2026.pdf">Department of Agriculture, Environment and Rural Affairs, Northern Ireland (August 2026). Marine wildlife licensing: guidance for applicants</a></li>
+  <li><a href="https://www.irishstatutebook.ie/eli/1990/si/112/made/en/print">Ireland, Statutory Instrument 112/1990. Wildlife Act, 1976 (Protection of Wild Animals) Regulations, 1990</a></li>
+  <li><a href="https://people.ecu.edu/harrisly/wp-content/pv-uploads/sites/1003/2023/03/Harris-IJMA-2020.pdf">Harris (2020). Maritime cultural encounters and consumerism of turtles. International Journal of Maritime History. Copy at the author's university page</a></li>
+  <li><a href="https://etheses.whiterose.ac.uk/id/eprint/21189/3/Polly%20Burns%20Thesis%20final%20post-viva.pdf">Burns. The old man and the sea: reconstructing the history of ocean life around Ascension Island. University of York thesis</a></li>
+  <li><a href="https://www.seaturtle.org/mtn/archives/mtn84/mtn84p7.shtml">Huxley (1999). Historical overview of marine turtle exploitation, Ascension Island, South Atlantic. Marine Turtle Newsletter 84: 7 to 9</a></li>
+  <li><a href="https://api.parliament.uk/historic-hansard/commons/1964/apr/10/importation-of-rare-animals-bill">UK Parliament, Hansard (10 April 1964). Importation of Rare Animals Bill</a></li>
+  <li><a href="https://www.legislation.gov.uk/ukpga/1976/72/1996-11-15/data.xht">Endangered Species (Import and Export) Act 1976, UK, as in force in 1996</a></li>
+  <li><a href="https://news-archive.exeter.ac.uk/2014/july/title_404809_en.html">University of Exeter (July 2014). Major turtle nesting beaches protected in one of the UK's far flung overseas territories</a></li>
+</ul>
+</details>
+{#- all-sources:end -#}
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+<script>
+/* Folding. On phones the contents list starts closed; on wider screens it stays open.
+   Before printing, every folded list opens. Without this script everything is open. */
+(function () {
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+  var set = function () {
+    folds.forEach(function (el) {
+      var n = el.getAttribute("data-fold-name");
+      if (narrow.matches) { el.open = false; if (n) el.setAttribute("name", n); }
+      else { el.removeAttribute("name"); el.open = true; }
+    });
+  };
+  set();
+  if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+    if (s && !narrow.matches) e.preventDefault();
+  });
+  var shut = [];
+  window.addEventListener("beforeprint", function () {
+    shut = [].slice.call(document.querySelectorAll(".species-main details:not([open])"));
+    shut.forEach(function (el) { el.removeAttribute("name"); el.open = true; });
+  });
+  window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; set(); });
+})();
+</script>
+

@@ -969,5 +969,53 @@
       {"icon": "beach", "name": "Raided nests", "harm": "At Rancho Nuevo, animals dug up more than 90% of the nests that were left without a cover.", "helps": "Moving eggs to fenced corrals, or fitting covers to nests that stay where they are."},
       {"icon": "ship", "name": "Boats", "harm": "Between 1996 and 2000, 99 females that came ashore at Rancho Nuevo carried propeller wounds."}
     ]
+  },
+  "green-sea-turtle": {
+    "glance": {"title": "Green turtles at a glance", "items": [{"label": "Adult length", "value": "3–4", "unit": "ft", "note": "0.9 to 1.2 meters"}, {"label": "Adult weight", "value": "250–400", "unit": "lb", "note": "113 to 181 kilograms"}, {"label": "Stay back", "value": "10", "unit": "ft", "note": "when you swim, says NOAA in Hawaii"}, {"label": "Recovery", "value": "+28%", "note": "since the 1970s"}]},
+    "you": {"key": "green", "name": "green turtle", "shellM": 1.0, "shellFt": "3 ft 3 in", "shellText": "1 m", "recordM": 1.41, "recordFt": "4 ft 8 in", "recordText": "1.41 m", "recordLab": "Longest measured", "recordSay": "the longest we found a measurement for", "cm": 170, "feet": 5, "inches": 7},
+    "females": [
+      {"x": 84, "cm": 108, "lab": "Ascension", "ft": "3 ft 7 in"},
+      {"x": 242, "cm": 100, "lab": "Costa Rica", "ft": "3 ft 3 in"},
+      {"x": 388, "cm": 91, "lab": "Hawaii", "ft": "3 ft"},
+      {"x": 520, "cm": 78, "lab": "Mexico", "ft": "2 ft 7 in"}
+    ],
+    "distances": {"max": 164, "rows": [{"who": "Hawaii", "sub": "NOAA", "value": 10, "text": "10 ft (3 m)"}, {"who": "Akumal, Mexico", "sub": "Local conservation group", "value": 10, "text": "10 ft (3 m)"}, {"who": "Kaloko-Honokohau, Hawaii", "sub": "National Park Service", "value": 20, "text": "20 ft (6 m)"}, {"who": "New Zealand", "sub": "Department of Conservation", "value": 33, "text": "16 to 33 ft (5 to 10 m)"}, {"who": "Rest of the United States", "sub": "NOAA", "value": 150, "text": "150 ft (46 m)"}, {"who": "Canada", "sub": "Fisheries and Oceans. No swimming with turtles", "value": 164, "text": "164 ft (50 m)"}]},
+    "year": [
+      {"place": "Tortuguero", "country": "Costa Rica", "on": "000001122110", "months": "Mid-June to November", "note": "The Caribbean's largest colony, about 30,000 females a season. You must go with an authorized guide."},
+      {"place": "Oahu", "country": "Hawaii", "on": "111111111111", "months": "All year", "note": "Turtles resting ashore at Laniakea Beach, four a day at most as a rule. Volunteers are there from 10 a.m. to sunset."},
+      {"place": "Florida", "country": "United States", "on": "000001221000", "months": "June to late September", "note": "Nesting. The state counted 66,476 nests in 2025."},
+      {"place": "Heron and Lady Elliot Islands", "country": "Australia", "on": "111000000011", "months": "November to March", "note": "Nesting after dark until January. Hatchlings from mid-January."},
+      {"place": "Ascension Island", "country": "South Atlantic", "on": "112110000000", "months": "January to May", "note": "Nesting. The busiest month is March."},
+      {"place": "Cyprus and Turkey", "country": "Mediterranean", "on": "000001110000", "months": "June to August", "note": "Nesting."},
+      {"place": "Ras al Hadd", "country": "Oman", "on": "111111122222", "months": "All year", "note": "Nesting. The peak runs from August to December."},
+      {"place": "Colola", "country": "Pacific Mexico", "on": "100000001221", "months": "September to January", "note": "Nesting of the small, dark green turtles known as black turtles."}
+    ],
+    "grazing": {"max": 33.6, "rows": [{"who": "Fenced off for a year", "sub": "Grams of dry leaf per square meter", "value": 33.6, "text": "33.6 g"}, {"who": "Open to turtles", "value": 3.3, "text": "3.3 g"}]},
+    "breeding": [
+      {"about": true, "value": "110", "label": "eggs in a nest"},
+      {"about": true, "value": "2", "unit": "weeks", "label": "between nests"},
+      {"about": true, "value": "2", "unit": "months", "label": "for eggs to hatch"},
+      {"value": "2 to 5", "unit": "years", "label": "between nesting seasons"}
+    ],
+    "hundred": [
+      {"who": "Young turtles", "female": 99},
+      {"who": "Adult-sized turtles", "female": 87}
+    ],
+    "status": [
+      {"key": "en", "name": "Endangered", "places": "Central South Pacific"},
+      {"key": "vu", "name": "Vulnerable", "places": "East Pacific, North Indian Ocean"},
+      {"key": "nt", "name": "Near Threatened", "places": "Central West Pacific, Mediterranean"},
+      {"key": "lc", "name": "Least Concern", "places": "Hawaii, South Atlantic, Southwest Indian Ocean, East Indian Ocean with the West Pacific"}
+    ],
+    "florida": {"max": 77042, "rows": [{"who": "2021", "value": 32680, "text": "32,680"}, {"who": "2022", "value": 37027, "text": "37,027"}, {"who": "2023", "value": 77042, "text": "77,042"}, {"who": "2024", "value": 14312, "text": "14,312"}, {"who": "2025", "value": 66476, "text": "66,476"}]},
+    "threats": [
+      {"icon": "harpoon", "name": "Hunting", "harm": "More than 42,000 sea turtles a year were still being caught legally in 2013, over 80% of them green. Poachers took about 44,000 a year of all kinds in the decade to 2020.", "helps": "Protection that lasts. Hawaii's nesting females have grown more than tenfold since the hunting stopped in the 1970s."},
+      {"icon": "net", "name": "Fishing gear", "harm": "Turtles caught in trawls, gillnets and longlines can drown.", "helps": "An escape hatch in the net. NOAA rates current designs 97% effective in shrimp trawls."},
+      {"icon": "ship", "name": "Boats", "harm": "About a third of the green turtles found stranded in Florida from 1986 to 2014 had been hit by one.", "helps": "Slowing down over seagrass and shallow reefs."},
+      {"icon": "food", "name": "Lost seagrass", "harm": "Florida's Indian River Lagoon lost about 58% of its seagrass between 2011 and 2019, when algae blooms blocked the light.", "helps": "Cutting the pollution that feeds the blooms."},
+      {"icon": "beach", "name": "Lost beaches", "harm": "Seawalls, storms and rising seas take the sand. One hurricane in 2018 washed away the island where over half of Hawaii's turtles nested.", "helps": "Leaving room behind the beach, and rebuilding sand where nests flood."},
+      {"icon": "drop", "name": "Plastic", "harm": "Nearly half of 464 stranded green turtles examined in Texas had swallowed some. None showed signs of dying from it directly."}
+    ],
+    "life": {"axisMax": 70, "ticks": [0, 25, 50, 70], "tracks": [{"name": "A female green turtle", "stages": [{"label": "At sea", "from": 0, "to": 3, "kind": "g"}, {"label": "Growing", "from": 3, "to": 25, "kind": "c"}, {"label": "Adult", "from": 25, "to": 70, "kind": "l"}], "points": [{"age": "0", "text": "Hatches with a shell about 2 inches (5 cm) long and swims for the open sea."}, {"age": "About 3", "text": "Moves to shallow water and turns to plants. In the North Atlantic this comes at 1 to 7 years, and in Hawaii at 4 to 10."}, {"age": "25 to 35", "text": "First nests. In some places it is sooner: about 23 in Hawaii."}, {"age": "70 or more", "text": "The estimated span."}]}]}
   }
 }

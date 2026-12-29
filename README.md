@@ -232,6 +232,22 @@ The beluga and sperm whale pages (`src/_includes/species-beluga-whale.njk`, `spe
 - Britain and Ireland sections cover England, Scotland, Wales, Northern Ireland and Ireland: the law, who to call for a live animal, and who to call for a dead one.
 - The beluga page is 3,709 words on show and the sperm whale page 3,821.
 
+### Green and Kemp's ridley pages
+
+The green and Kemp's ridley pages (`src/_includes/species-green-sea-turtle.njk`, `species-kemps-ridley-sea-turtle.njk`) use the hard-shelled turtle parts above, plus these.
+
+| What | Where |
+| --- | --- |
+| A year-by-year column chart (`columns`), for Kemp's ridley nests | `src/_includes/displays.njk` |
+| A green turtle swimming, seen from the side (`greenSide`), and a snorkeler at the surface (`snorkeler`), both in centimeters | `src/_includes/turtle-art.njk` |
+| The snorkeling scene, the four nesting females to one scale, the 100-dot grids and the regional status list | drawn in the green turtle page itself, styled by the `.gt-` rules |
+| The numbers and labels | `green-sea-turtle` and `kemps-ridley-sea-turtle` in `src/_data/animalDisplays.json` |
+
+- The snorkeling scene is to scale: 1 unit is 1 cm. If a drawing in it moves, move the 10-foot line with it. Its ends must stay 300 units apart, at the turtle's snout and the swimmer's mask.
+- In the `life` display, a stage shorter than one twentieth of the bar hides its label at every width. The list under the bar explains it.
+- When the IUCN changes a status, change it in `src/_data/turtles.json`, the A-Z list, the sea turtles hub and the conservation pages together.
+- The green turtle page is 3,702 words on show and the Kemp's ridley page 3,345.
+
 ## Commands
 
 ```

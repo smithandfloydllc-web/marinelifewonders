@@ -1,6 +1,9 @@
 [
  {
   "slug": "green-sea-turtle",
+  "custom": true,
+  "modified": "2026-12-28",
+  "reviewed": "2026-12-28",
   "name": "Green sea turtle",
   "sci": "Chelonia mydas",
   "wiki": "https://en.wikipedia.org/wiki/Green_sea_turtle",
@@ -10,9 +13,9 @@
    "https://iucn.org/press-release/202510/arctic-seals-threatened-climate-change-birds-decline-globally-iucn-red-list"
   ],
   "group": "Hard-shelled sea turtle",
-  "title": "Green Sea Turtle: Size, Diet, Nesting and Status",
-  "description": "The green sea turtle is the largest hard-shelled sea turtle and the only plant-eater: 3 to 4 feet long and up to 400 pounds. Diet, nesting, lifespan and status, with sources.",
-  "lead": "The green sea turtle (Chelonia mydas) is the largest hard-shelled sea turtle and the only sea turtle that eats mainly plants as an adult. Adults are 3 to 4 feet long and weigh up to 400 pounds. They are named for the greenish color of their fat, not their shells.",
+  "title": "Green Sea Turtle: Size, Diet, Snorkeling Rules and Status",
+  "description": "The green sea turtle is the largest hard-shelled sea turtle, 3 to 4 feet long and up to 400 pounds. How to snorkel near one safely, where to see them, and why they are recovering.",
+  "lead": "The green sea turtle (Chelonia mydas) is the largest hard-shelled sea turtle and the only one that lives mainly on plants. Adults are 3 to 4 feet (0.9 to 1.2 m) long and weigh 250 to 400 pounds (113 to 181 kg). It is also the great success of sea turtle conservation: in October 2025 the IUCN moved it from Endangered to Least Concern.",
   "facts": [
    [
     "Scientific name",
@@ -24,11 +27,23 @@
    ],
    [
     "Length",
-    "3 to 4 feet (about 0.9 to 1.2 m)"
+    "3 to 4 feet (0.9 to 1.2 m)"
+   ],
+   [
+    "Longest measured",
+    "Shell 4 feet 8 inches (1.41 m)"
    ],
    [
     "Weight",
-    "250 to 400 pounds"
+    "250 to 400 pounds (113 to 181 kg)"
+   ],
+   [
+    "Hatchling",
+    "Shell about 2 inches (5 cm)"
+   ],
+   [
+    "Side plates",
+    "Four on each side"
    ],
    [
     "Lifespan",
@@ -36,15 +51,31 @@
    ],
    [
     "Maturity",
-    "Females mature at 25 to 35 years"
+    "Females at 25 to 35 years"
    ],
    [
     "Diet",
     "Mainly algae and seagrasses"
    ],
    [
+    "Nesting",
+    "At night; about 110 eggs, every 2 weeks or so in season, every 2 to 5 years"
+   ],
+   [
+    "Incubation",
+    "About 2 months"
+   ],
+   [
+    "Deepest dive found",
+    "More than 443 feet (135 m)"
+   ],
+   [
     "Range",
     "Tropical and subtropical seas worldwide; nests in more than 80 countries"
+   ],
+   [
+    "Largest colony",
+    "Raine Island, Australia: up to 60,000 females in a peak season"
    ],
    [
     "IUCN Red List",
@@ -55,51 +86,7 @@
     "11 populations listed: 3 endangered, 8 threatened"
    ]
   ],
-  "sections": [
-   {
-    "h": "Why is it called the green sea turtle?",
-    "p": [
-     "Not because of its shell. Adult shells are dark brown, gray or olive with a yellow-to-white underside. NOAA Fisheries explains that the name comes from the color of the turtle's fat. That color was once credited to its plant diet, but other sea turtles have greenish fat too."
-    ]
-   },
-   {
-    "h": "What green sea turtles eat",
-    "p": [
-     "Green turtles are the only herbivorous sea turtle. Adults graze mainly on algae and seagrasses, though they sometimes take invertebrates or discarded fish and bait, and the East Pacific population eats more animal prey. Young green turtles live in the open ocean for several years, feeding on plants and small animals in floating drift communities such as <em>Sargassum</em>, before moving to shallow coastal feeding grounds. See <a href=\"/sea-turtles/what-do-sea-turtles-eat/\">what sea turtles eat</a> for every species."
-    ]
-   },
-   {
-    "h": "Nesting",
-    "p": [
-     "Adults migrate every 2 to 5 years between their feeding grounds and nesting beaches, often hundreds to thousands of miles each way. Females come ashore alone at night, lay about 110 eggs per nest, and nest every two weeks or so over several months. The eggs incubate for about two months, and the hatchlings find the sea by heading away from the dark dune line toward the brighter horizon over the water. The <a href=\"/sea-turtles/life-cycle/\">sea turtle life cycle</a> page follows each stage."
-    ]
-   },
-   {
-    "h": "Recovery and threats",
-    "p": [
-     "The green turtle is a conservation success story. In October 2025 the IUCN moved it from Endangered to Least Concern worldwide because the global population is rebounding. The largest nesting colonies are at Raine Island on Australia's Great Barrier Reef (up to 60,000 females in a peak season) and Tortuguero, Costa Rica (about 30,000 females a season), and nest counts in Florida and Hawaii are trending upward.",
-     "Recovery is not complete. In the US, 11 green turtle populations remain protected under the Endangered Species Act. The main threat in US waters is bycatch in fishing gear; others are hunting of turtles and eggs, loss of nesting beaches, vessel strikes, marine debris, and a tumor-causing disease, fibropapillomatosis, that is most common in green turtles."
-    ]
-   }
-  ],
-  "faq": [
-   [
-    "How big do green sea turtles get?",
-    "Adults are 3 to 4 feet long and weigh about 250 to 400 pounds, according to NOAA Fisheries."
-   ],
-   [
-    "Are green sea turtles endangered?",
-    "Not globally anymore: the IUCN moved the green turtle from Endangered to Least Concern in October 2025. In the US, its 11 populations are still listed under the Endangered Species Act, three as endangered and eight as threatened."
-   ],
-   [
-    "What do green sea turtles eat?",
-    "Mainly algae and seagrasses. They are the only sea turtle that is herbivorous as an adult."
-   ],
-   [
-    "How long do green sea turtles live?",
-    "Their lifespan is not known for certain, but NOAA estimates 70 years or more. Females do not start breeding until they are 25 to 35."
-   ]
-  ]
+  "faq": []
  },
  {
   "slug": "loggerhead-sea-turtle",

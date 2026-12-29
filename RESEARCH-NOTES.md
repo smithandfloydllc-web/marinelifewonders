@@ -119,7 +119,7 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Nest counts.** 1966 to 2012 are the three-beach totals in the 2013 stock assessment, and 22,415 for 2017 is from Arendt and others (2023), who use the same series. Totals for 2013 to 2016 and 2018 to 2022 were found only as percentage changes. The long count has been interrupted since 2023. The 12,129 nests for 2026 come from a Mexican newspaper and may not cover the same beaches.
 - **Texas.** No single source calls 697 the record. The Fish and Wildlife Service said in 2022 that 353, in 2017, was the most since 1978, and every total since is below 697. Totals for 2015, 2016 and 2018 to 2020 were not found.
 - **The 2010 halt.** The oil spill, food in the Gulf, climate and a one-off loss are all proposed. The page says it is not settled.
-- **Richard Kemp.** NOAA's page says he sent the turtle in 1906. Garman described the species in 1880, so the page corrects it.
+- **Richard Kemp.** NOAA's page says he sent the turtle in 1906. Garman described the species in 1880, so the page gives 1880.
 - **Cold-stun temperature.** NOAA says below 50°F (10°C), the recovery plan 8 to 10°C, and Mass Audubon says strandings start once the sea is below 55°F. The page follows NOAA.
 - **Rhossi.** The latest report found is from August 2026, with the turtle still in care. The zoo writes "he" and the Welsh aquarium "she", so the page uses the name.
 - **Northern Ireland.** The phone number is from the 2025 British and Irish turtle report. The government's own page gives an email address.
@@ -127,3 +127,29 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Not confirmed, so left out.** The width of its track; the share of its diet that is crab; its deepest dive and top speed; months for Veracruz and for each main Mexican beach; current Texas state penalties; deaths from beach lighting.
 - **Drawings.** The turtles are the site's own, with colors from the recovery plan and the Texas wildlife agency. Nothing was traced.
 - **Refused.** repository.library.noaa.gov for three reports, esajournals.onlinelibrary.wiley.com (Bevan and others 2016, read through later papers), iucnredlist.org at times, mass.gov, bioone.org.
+
+## Green sea turtle
+
+- **Status.** The IUCN moved it from Endangered to Least Concern in October 2025. The Red List page refused access, so the change, the 28% growth and the warning about Raine Island are from the IUCN's own press release. The nine regional ratings are from its turtle specialists. Their list has no entry for the North Atlantic, and the page does not explain why.
+- **Size.** NOAA's 3 to 4 feet does not say what is measured. The four females in the scale drawing are average straight shell lengths at Ascension Island, Tortuguero, Lalo and Colola. The longest shell, 1.41 m, and the heaviest nester, 250 kg, are in Hirth's 1997 tables.
+- **Weight.** One NOAA page gives 250 to 400 pounds in its facts and 300 to 350 in its text. The site uses 250 to 400 throughout. Hawaiian nesters that were weighed averaged only about 226 pounds.
+- **The 871-pound turtle.** Repeated widely, with a length of 152 cm. No source opened gives a place, date or measurer.
+- **Raine Island.** Published estimates run from 4,000 to 89,000 females a year. The page gives NOAA's "up to 60,000" for a peak season.
+- **Hawaii.** "Almost 500" nesting females a year is an older figure. The page gives 735, identified in 2024. How the age of 61 was worked out was not found.
+- **Ascension Island.** Growth is 285% in a 2006 paper and more than 500% in the University of Exeter's 2014 report. The page gives the later one, with its year.
+- **Maturity.** NOAA says 25 to 35 years. Other figures run from 12 to 50, by place and method. The page follows NOAA and mentions Hawaii.
+- **Nests in a season.** Beach patrols average about 3. Satellite tags at Raine Island showed 4 to 10.
+- **Breath hold.** NOAA's 3 hours cites no study. A dive of 10.2 hours is reported in a paper on green and loggerhead turtles whose abstract does not say which made it, so the page leaves it out.
+- **Dive depth.** The dives of more than 135 m were a record in 2008. Whether they still are was not confirmed.
+- **Basking.** NOAA names three places in the world. Hirth's longer list includes Namibia. The page says "few other places".
+- **Viewing distances.** They differ from 10 feet to 164 feet, and the chart names who gives each one.
+- **Florida nests.** The totals are statewide, from the state's table. The figures for 27 index beaches are a separate, shorter count, and the page names them as such. No 2026 total was found.
+- **Grazing.** Heavy grazing has emptied meadows in India. In the Caribbean, short grass was probably normal. The page gives both.
+- **Britain and Ireland.** The 2025 report gives 17 records in all. An older review that ends in 2018 gives 11. Solstice's story is from RTE, the Irish broadcaster.
+- **Turtle soup.** The claim of 15,000 turtles a year shipped to England was found only in search results, so it is left out. The exact date Britain ended the trade was not confirmed.
+- **Penalty.** $65,653, as on the other turtle pages. See "Legal penalties" above.
+- **Critical habitat.** Proposed in the United States in 2023. No final rule was found, so the page does not mention it.
+- **Read as abstracts only.** The Great Barrier Reef sex ratios, the Raine Island hatchling study, the Texas plastic study and the Hawaiian tumor study, among others.
+- **Not confirmed, so left out.** A world total of turtles; a yearly figure for turtles drowned in nets; deaths from beach lighting; whether sunscreen harms turtles, which was not researched.
+- **Drawings.** The site's own, from the written descriptions in NOAA's pages and Hirth. Nothing was traced.
+- **Refused.** iucnredlist.org, peerj.com, mdpi.com, journals.biologists.com and mcsuk.org (read at Europe PMC or the publisher's own site instead, some as abstracts), widecast.org, historytoday.com, londonmuseum.org.uk, ascension.gov.ac, capitol.hawaii.gov and photolib.noaa.gov.
