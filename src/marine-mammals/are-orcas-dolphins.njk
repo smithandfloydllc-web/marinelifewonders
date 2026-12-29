@@ -3,61 +3,71 @@ layout: base.njk
 kind: article
 title: "Are Orcas Dolphins? Yes: the Largest Dolphin"
 metaTitle: "Are Orcas Dolphins? Why the Killer Whale Is a Dolphin | Marine Life Wonders"
-description: "Yes, orcas are dolphins. The orca, or killer whale, belongs to the oceanic dolphin family and is its largest member. Adult males are typically about 23 feet (7.1 m) long. Here's why."
+description: "Yes, orcas are dolphins. The orca, or killer whale, belongs to the oceanic dolphin family and is its largest member. See it on one family tree, and why the name misleads."
 aboutName: "Orca"
 aboutWiki: "https://en.wikipedia.org/wiki/Orca"
-faq:
-  - ["Are orcas dolphins or whales?", "Orcas are dolphins. They belong to the oceanic dolphin family, Delphinidae, and are its largest member. All dolphins are toothed whales, so 'killer whale' is not wrong, just less precise."]
-  - ["Why are orcas called killer whales?", "Because every dolphin is also a toothed whale, the older name is broadly accurate. Scientifically, orcas are dolphins."]
-  - ["What is the largest dolphin?", "The orca. Adult males are typically about 23 feet (7.1 m) long and females about 21 feet (6.3 m). The largest reported was 32 feet (9.8 m)."]
 permalink: /marine-mammals/are-orcas-dolphins/
-modified: 2026-12-24
+shareImage: orca
+modified: 2026-12-29
+reviewed: 2026-12-29
 ---
-{% from "pic.njk" import headPhoto %}
+{# The tree is src/_data/whaleTree.js. Everything else about the orca belongs on its own page. #}
 {% set b = books | bookBySlug("marine-mammals") %}
+{% set pageReviewed = reviewed | isoDay %}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › Are orcas dolphins?</nav>
   <h1>Are orcas dolphins?</h1>
-  <p class="lead"><strong>Yes.</strong> The orca, or killer whale, is a dolphin: it belongs to the oceanic dolphin family, Delphinidae, and NOAA Fisheries describes it as the largest member of that family (<a href="https://www.fisheries.noaa.gov/species/killer-whale">NOAA Fisheries</a>). Adults reach up to 32 feet and 11 tons.</p>
-  </div>
-  {{ headPhoto("orca", photos["orca"]) }}
+  <p class="lead"><strong>Yes.</strong> The orca, or killer whale, is the largest member of the ocean dolphin family. It is a whale too, because every dolphin is a kind of toothed whale.</p>
   </header>
-  <div class="prose">
+  <div class="species-grid">
+    <div class="species-main">
+      <h2 id="tree">Where the orca sits</h2>
+      <figure class="tree">
+        <svg viewBox="0 0 340 {{ whaleTree.height }}" role="img" aria-labelledby="tree-t tree-d">
+          <title id="tree-t">Family tree of whales, dolphins and porpoises</title>
+          <desc id="tree-d">The first branch splits baleen whales from toothed whales. Among toothed whales, sperm whales branch off first, then South Asian river dolphins, beaked whales, and the Amazon river dolphin and its kin. The last split is between belugas, narwhals and porpoises on one side and ocean dolphins, with the orca, on the other.</desc>
+          <rect class="tree-in" x="105" y="{{ whaleTree.leaves[7].y - 28 }}" width="233" height="136" rx="9"/><text class="tree-side" x="222" y="{{ whaleTree.leaves[8].y + 40 }}" text-anchor="middle">The ocean dolphin family</text>
+          {% for l in whaleTree.lines %}<path class="tree-line{% if l.on %} is-on{% endif %}" d="{{ l.d }}"/>{% endfor %}
+          <text class="tree-side" x="26" y="{{ whaleTree.leaves[1].y - 21 }}">Toothed whales, from here down</text>
+          {% for l in whaleTree.leaves %}<svg x="{{ l.x }}" y="{{ l.top }}" width="{{ l.w }}" height="{{ l.h }}" viewBox="{{ l.box }}">{{ l.svg | safe }}</svg>
+          <text class="tree-name{% if l.orca %} is-orca{% endif %}" x="222" y="{{ l.y - 2 if l.sub else l.y + 5 }}">{{ l.name }}</text>{% if l.sub %}<text class="tree-sub" x="222" y="{{ l.y + 13 }}">{{ l.sub }}</text>{% endif %}
+          {% endfor %}
+        </svg>
+        <figcaption>Two lines that meet share an ancestor. The further right they meet, the closer the kin. The lengths of the lines do not show time, and the animals are not to one scale. Drawing: Marine Life Wonders, after McGowen and others (2020).</figcaption>
+      </figure>
+      <p>Read the tree from the orca back to the left. Its nearest kin are the other ocean dolphins, among them the bottlenose dolphin and the pilot whales. Next come porpoises, belugas and narwhals, as one group. Their line and the dolphins' parted roughly 20 million years ago.</p>
+      <p>The big whales people picture, such as the blue whale and the humpback, are on the first branch of all. They have baleen where the orca has teeth. An orca is closer kin to a harbor porpoise than to any of them.</p>
+      <p>Within its own family the orca sits on one of the earliest branches. Pilot whales look like a likely match, being large, dark and blunt-headed, but they are not close to it.</p>
 
-  <h2>So why "killer whale"?</h2>
-  <p>Because every dolphin is also a toothed whale. Whales split into two groups, baleen whales and toothed whales, and dolphins sit inside the toothed group (see <a href="/marine-mammals/types-of-whales/">types of whales</a>). Calling an orca a whale is broadly true; calling it a dolphin is more precise.</p>
+      <h2 id="name">Why "killer whale" misleads</h2>
+      <ul class="orca-points">
+        <li><strong>"Whale" makes it sound like a cousin of the blue whale.</strong> It is one only in the way that every dolphin is.</li>
+        <li><strong>"Killer" was a whaler's word.</strong> In 1725 Paul Dudley of New England wrote that "our Whale-men have given this Fish the Name of Killers". He described them hunting young whales in packs.</li>
+        <li><strong>It does not mean a killer of people.</strong> New Zealand's Department of Conservation says no deliberate fatal attack by a wild orca is on record. Captive orcas have killed trainers.</li>
+        <li><strong>"Orca" is no gentler.</strong> The scientific name, <em>Orcinus orca</em>, points to Orcus, a Roman god of the underworld.</li>
+      </ul>
+      <p>You may hear that sailors first said "whale killer" and that the words were later turned around. It is a good story, but those who tell it give no early record of it.</p>
 
-  <aside class="go-deeper">
-    <p class="go-deeper-label">Go deeper</p>
-    <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers the biology, intelligence and conservation of whales, dolphins, seals and more.</p>
-    {% include "start-with-mb.njk" %}
-  </aside>
+      <h2 id="same">What an orca shares with other dolphins</h2>
+      <p>It has cone-shaped teeth, a single blowhole and a tall fin in the middle of its back. What sets it apart is size. An adult male is typically about 23 feet (7.1 m) long and a female about 21 feet (6.3 m), and the largest reported was 32 feet (9.8 m). A big bottlenose dolphin reaches 13 feet (4 m).</p>
+      <p>Other dolphins carry "whale" in their names as well: the false killer whale, the pygmy killer whale, the melon-headed whale and both pilot whales. None of them is any closer kin to a blue whale than a bottlenose dolphin is.</p>
+      <p>For what orcas eat, where they live and how to tell a male from a female by the fin, see the <a href="/marine-mammals/orca/">orca page</a>. To sort a dolphin from a porpoise at sea, use <a href="/compare/dolphin-vs-porpoise/">dolphin vs porpoise</a>. If you have found one on a beach, go straight to <a href="/conservation/stranded-whale-or-dolphin/">what to do for a stranded whale or dolphin</a>.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">The tree and its date: <a href="https://europepmc.org/article/PMC/PMC7164366">McGowen and others (2020), <cite>Systematic Biology</cite></a>. Family and sizes: <a href="https://www.fisheries.noaa.gov/species/killer-whale">NOAA Fisheries, killer whale</a> and <a href="https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin">bottlenose dolphin</a>; <a href="https://repository.library.noaa.gov/view/noaa/65253">Groskreutz and others (2019)</a>, typical lengths measured by drone; <a href="https://www.fws.gov/species/orca-orcinus-orca">US Fish and Wildlife Service</a>, the largest reported; <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e10.pdf">FAO, toothed whales</a>. Which species are ocean dolphins: <a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN Cetacean Specialist Group</a>. The name: <a href="https://mail.whalesite.org/anthology/1725_Dudley_Essay.htm">Dudley (1725), <cite>Philosophical Transactions</cite></a>; <a href="https://www.sanbi.org/animal-of-the-week/orca/">South African National Biodiversity Institute</a>; the "whale killer" story as told by the <a href="https://nhmu.utah.edu/articles/killer-whale-confusion-name-origins-and-taxonomy">Natural History Museum of Utah</a> and <a href="https://www.cbc.ca/lite/story/1.5212899">CBC</a>, which also covers captive orcas. People: <a href="https://www.doc.govt.nz/nature/native-animals/marine-mammals/dolphins/killer-whale-orca/">New Zealand Department of Conservation</a>.</p></details>
 
-  <h2>Orca vs a typical dolphin</h2>
-  <table class="facts compare-table">
-    <thead><tr><th scope="col"></th><th scope="col">Orca</th><th scope="col">Typical dolphin</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Family</th><td>Delphinidae</td><td>Delphinidae (oceanic dolphins)</td></tr>
-      <tr><th scope="row">Maximum size</th><td>About 32 ft, 11 tons</td><td>Much smaller</td></tr>
-      <tr><th scope="row">Teeth</th><td>Cone-shaped</td><td>Cone-shaped</td></tr>
-      <tr><th scope="row">Social life</th><td>Family pods</td><td>Pods</td></tr>
-    </tbody>
-  </table>
-
-  <p>Read the full <a href="/marine-mammals/orca/">orca profile</a>, or see how dolphins differ from porpoises in <a href="/compare/dolphin-vs-porpoise/">dolphin vs porpoise</a>.</p>
-
-  <h2>Frequently asked questions</h2>
-  <dl class="faq">{% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}</dl>
-  <h2>Sources</h2>
-  <ul class="sources">
-    <li><a href="https://www.fisheries.noaa.gov/species/killer-whale">NOAA Fisheries: Killer whale</a></li>
-    <li><a href="https://oceanservice.noaa.gov/facts/dolphin_porpoise.html">NOAA Ocean Service: Dolphins and porpoises</a></li>
-    <li><a href="https://repository.library.noaa.gov/view/noaa/65253">Groskreutz and others (2019). Endangered Species Research 40. Typical adult lengths, measured by drone</a></li>
-    <li><a href="https://www.fws.gov/species/orca-orcinus-orca">US Fish and Wildlife Service: orca. The largest reported</a></li>
-  </ul>
-  {% include "page-tools.njk" %}
-  <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers the biology, intelligence and conservation of whales, dolphins, seals and more.</p>
+        {% include "start-with-mb.njk" %}
+      </aside>
+      {% include "page-tools.njk" %}
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
+    <aside class="species-side">
+      <p class="side-head">Read next</p>
+      <ul><li><a href="/marine-mammals/orca/">Orca profile</a></li><li><a href="/marine-mammals/types-of-whales/">Types of whales</a></li><li><a href="/compare/dolphin-vs-porpoise/">Dolphin vs porpoise</a></li><li><a href="/tools/whale-size-comparison/">Whale size comparison</a></li></ul>
+      <p class="side-head">The book</p>
+      <a class="side-book" href="/books/{{ b.slug }}/" aria-label="{{ b.title }}">{% include "cover.njk" %}</a>
+    </aside>
   </div>
 </article>

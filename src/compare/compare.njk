@@ -11,28 +11,43 @@ eleventyComputed:
   title: "{{ cmp.title | safe }}"
   metaTitle: "{{ cmp.title | safe }} | Marine Life Wonders"
   description: "{{ cmp.description | safe }}"
+  modified: "{{ cmp.modified }}"
 ---
+{# Two layouts. An entry with "guide" in comparisons.json is a "Tell apart" guide: a short header, its picker or map
+   ("tool", in src/_includes/compare/), then its own body, src/_includes/compare/{slug}.njk. The others use the table,
+   sections and questions in the data. #}
 {% from "pic.njk" import pic, credit, headPhoto %}
+{% set pageReviewed = cmp.modified or (site.updated | isoDay) %}
 {% set b = books | bookBySlug(cmp.book or "marine-mammals") %}{% set hub = cmp.hub or ["Marine mammals", "/marine-mammals/"] %}
 <article class="wrap">
-  <header class="page-head{% if cmp.photo %} page-head--photo{% elif cmp.photos %} page-head--duo{% endif %}">
+  <header class="page-head{% if cmp.photo %} page-head--photo{% endif %}">
   <div class="page-head-text">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="{{ hub[1] }}">{{ hub[0] }}</a> › {{ cmp.a }} vs {{ cmp.b | lower }}</nav>
-  <p class="eyebrow">Comparison</p>
+  {% if not cmp.guide %}<p class="eyebrow">Comparison</p>{% endif %}
   <h1>{{ cmp.a }} vs {{ cmp.b | lower }}</h1>
   <p class="lead">{{ cmp.lead }}</p>
   </div>
-  {% if cmp.photo %}{{ headPhoto(cmp.photo, photos[cmp.photo]) }}{% elif cmp.photos %}
-  {# Both animals side by side at the same size, each under its name. They stay side by side on phones. #}
-  <div class="duo">
-    {% for slug in cmp.photos %}{% set ph = photos[slug] %}<figure class="duo-item">
-      {{ pic(slug, ph, "(min-width: 1300px) 570px, 48vw", true) }}
-      <figcaption><span class="duo-name">{{ cmp.a if loop.first else cmp.b }}</span> {{ ph.caption }} {{ credit(ph) }}</figcaption>
-    </figure>{% endfor %}
-  </div>{% endif %}
+  {% if cmp.photo %}{{ headPhoto(cmp.photo, photos[cmp.photo]) }}{% endif %}
   </header>
+  {% if cmp.tool == "map" %}{% include "compare/seacow-map.njk" %}{% elif cmp.tool %}{% from "tell.njk" import tellTool, tellScript %}{{ tellTool(tell[cmp.tool]) }}{{ tellScript() }}{% endif %}
   <div class="species-grid">
     <div class="species-main">
+      {% if cmp.guide %}
+      {% include "compare/" + cmp.slug + ".njk" %}
+      <h2 class="no-print">Photos</h2>
+      {# Both animals side by side at the same size, each under its name. They stay side by side on phones. #}
+      <div class="duo duo--page">
+        {% for slug in cmp.photos %}{% set ph = photos[slug] %}<figure class="duo-item">
+          {{ pic(slug, ph, "(min-width: 900px) 360px, 48vw") }}
+          <figcaption><span class="duo-name">{{ cmp.a if loop.first else cmp.b }}</span> {{ ph.caption }} {{ credit(ph) }}</figcaption>
+        </figure>{% endfor %}
+      </div>
+      <aside class="go-deeper">
+        <p class="go-deeper-label">Go deeper</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers whales, dolphins, seals, manatees and more, and how each adapted to life in the sea.</p>
+        {% include "start-with-mb.njk" %}
+      </aside>
+      {% else %}
       <h2>Side by side</h2>
       <table class="facts compare-table">
         <thead><tr><th scope="col"></th><th scope="col">{{ cmp.a }}</th><th scope="col">{{ cmp.b }}</th></tr></thead>
@@ -45,7 +60,7 @@ eleventyComputed:
       {% if loop.first %}
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
-        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} {{ cmp.deeper or "covers whales, dolphins, seals, manatees and more, and how each adapted to life in the sea." }}</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} {{ cmp.deeper }}</p>
         {% include "start-with-mb.njk" %}
       </aside>
       {% endif %}
@@ -54,16 +69,17 @@ eleventyComputed:
       <dl class="faq">{% for q in cmp.faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}</dl>
       <h2>Sources</h2>
       <ul class="sources">{% for s in cmp.sources %}<li><a href="{{ s[1] }}">{{ s[0] }}</a></li>{% endfor %}</ul>
+      {% endif %}
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">More comparisons</p>
-      <ul>{% for o in comparisons %}{% if o.slug != cmp.slug %}<li><a href="/compare/{{ o.slug }}/">{{ o.a }} vs {{ o.b | lower }}</a></li>{% endif %}{% endfor %}</ul>
+      <ul>{% for o in comparisons %}{% if o.slug != cmp.slug %}<li><a href="/compare/{{ o.slug }}/">{{ o.a }} vs {{ o.b | lower }}</a></li>{% endif %}{% endfor %}{% if not cmp.hub %}<li><a href="/marine-mammals/are-orcas-dolphins/">Are orcas dolphins?</a></li>{% endif %}</ul>
       {% if cmp.hub %}<p class="side-head">{{ hub[0] }}</p>
       <ul><li><a href="{{ hub[1] }}">{{ hub[0] }}, explained</a></li><li><a href="/start-here/">Start here</a></li></ul>
       {% else %}<p class="side-head">Marine mammals</p>
-      <ul><li><a href="/marine-mammals/">All marine mammals</a></li><li><a href="/marine-mammals/types-of-whales/">Types of whales</a></li></ul>{% endif %}
+      <ul><li><a href="/marine-mammals/">All marine mammals</a></li><li><a href="/marine-mammals/types-of-whales/">Types of whales</a></li><li><a href="/conservation/found-a-stranded-animal/">Found a stranded animal?</a></li></ul>{% endif %}
     </aside>
   </div>
 </article>

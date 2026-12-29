@@ -1,0 +1,53 @@
+{# World map of manatees and the dugong, for /compare/manatee-vs-dugong/. The coasts and ranges are in src/_data/seacowMap.js:
+   our own outline, colored from the ranges written in the sources below, never from anyone's range map. Without JavaScript
+   the map, its key and the words under it all still show. #}
+{% macro panel(box, label, kinds) %}<svg class="sc-world" viewBox="{{ box }}" role="group" aria-label="{{ label }}"><path class="sc-land" d="{{ seacowMap.land }}"/>
+  {% for k in kinds %}<g class="sc-r sc-r--{{ k }}" data-sc="{{ k }}"><path class="hit" d="{{ seacowMap.ranges[k] }}"/><path class="show" d="{{ seacowMap.ranges[k] }}"/></g>{% endfor %}
+  {{ caller() }}</svg>{% endmacro %}
+<section class="sc-map" id="map" data-sc-map aria-labelledby="map-title">
+  <h2 id="map-title">Where did you see it?</h2>
+  <p class="sc-hint" data-sc-hint hidden>Tap a colored coast, or pick a place.</p>
+  <div class="sc-worlds">
+    {% call panel(seacowMap.west, "Map of the Americas and West Africa. West Indian manatee: the US southeast to Brazil, and the Greater Antilles. Amazonian manatee: the Amazon and its rivers. African manatee: Senegal to Angola, and up the Niger and Benue rivers.", ["west", "amazon", "africa"]) %}<text x="112" y="24">West Indian manatee</text><text x="104" y="222">Amazonian manatee</text><text x="300" y="196">African manatee</text>{% endcall %}
+    {% call panel(seacowMap.east, "Map of the Indian Ocean and western Pacific. Dugong: the Red Sea, East Africa, the Gulf, parts of India and Sri Lanka, Southeast Asia, the Pacific islands and northern Australia. It has probably gone from China, Taiwan and Mauritius.", ["gone", "dugong"]) %}<text x="690" y="215">Dugong</text>{% endcall %}
+  </div>
+  <ul class="sc-key"><li><i style="background:#0f6f86"></i>West Indian manatee</li><li><i style="background:#4b7a2b"></i>Amazonian manatee</li><li><i style="background:#8a4b9e"></i>African manatee</li><li><i style="background:#c2532f"></i>Dugong</li><li><i class="sc-dots"></i>Dugong, probably gone</li></ul>
+  <p class="sc-pick" data-sc-pick hidden><label>Or pick a place
+    <select><option value="">Choose</option>{% for g in seacowMap.places %}<optgroup label="{{ g.name }}">{% for q in g.items %}<option value="{{ q.kind }}" data-note="{{ q.note }}">{{ q.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></label></p>
+  <div class="sc-say" data-sc-say role="status" hidden>
+    <div data-sc-art="manatee"><svg viewBox="{{ seacowShapes.manatee.box | join(" ") }}" aria-hidden="true">{{ seacowShapes.manatee.svg | safe }}</svg></div>
+    <div data-sc-art="dugong" hidden><svg viewBox="{{ seacowShapes.dugong.box | join(" ") }}" aria-hidden="true">{{ seacowShapes.dugong.svg | safe }}</svg></div>
+    <p data-sc-text></p>
+  </div>
+  <p class="source-note">Our own map, drawn from the ranges written in the sources, not copied from a range map. A colored coast means the animal lives along parts of it, not in every bay. Off the US it reaches as far as Texas and Delaware only in warm months.</p>
+  <details class="src-fold"><summary>Sources</summary><p class="source-note">West Indian manatee: <a href="https://www.fws.gov/species/manatee-trichechus-manatus">US Fish and Wildlife Service</a>; Federal Register (<a href="https://www.govinfo.gov/content/pkg/FR-2025-01-14/html/2025-00467.htm">2025</a> and <a href="https://www.govinfo.gov/content/pkg/FR-2017-04-05/html/2017-06657.htm">2017</a>). Amazonian manatee: American Society of Mammalogists, <a href="https://www.mammaldiversity.org/taxon/1000531">Mammal Diversity Database</a>; <a href="https://animaldiversity.org/accounts/Trichechus_inunguis/">University of Michigan Museum of Zoology</a>. African manatee: <a href="https://www.cms.int/sites/default/files/document/Afr_Cet_Man_Manatees_AP_e_0.pdf">Convention on Migratory Species action plan (2008)</a>; <a href="https://www.mammaldiversity.org/taxon/1000533">Mammal Diversity Database</a>. Dugong: <a href="https://researchonline.jcu.edu.au/86161/1/A%20Global%20Assessment%20of%20Dugong%20Executive%20Summary.pdf">Marsh and others, James Cook University (2025)</a>, with its chapters on <a href="https://www.cms.int/sites/default/files/document/Inf.6_Chapter%202%20East%20Africa.pdf">East Africa</a> and <a href="https://www.cms.int/sites/default/files/document/Inf.12_Chapter%208%20East%20Asia.pdf">East Asia</a>; <a href="https://exploreparks.dbca.wa.gov.au/sites/default/files/2022-06/marine-wildlife-wa-northwest-identification-guide.pdf">Western Australia, wildlife guide</a>.</p></details>
+</section>
+<script>
+(function () {
+  var box = document.querySelector("[data-sc-map]"); if (!box) return;
+  var TEXT = {
+    west: ["manatee", "<b>A West Indian manatee.</b> The only sea cow on this coast. Look for a rounded tail like a paddle."],
+    amazon: ["manatee", "<b>An Amazonian manatee.</b> It lives only in fresh water. Rounded tail, smooth skin, and no nails on its flippers."],
+    africa: ["manatee", "<b>An African manatee.</b> It lives in rivers, lagoons and along the coast. Rounded tail."],
+    dugong: ["dugong", "<b>A dugong.</b> The only sea cow in the Indian Ocean and the Pacific. Look for a tail with two points, like a dolphin's."],
+    gone: ["dugong", "<b>Probably nothing now.</b> Dugongs once lived here and are thought to have gone."]
+  };
+  var NAMES = { west: "West Indian manatee", amazon: "Amazonian manatee", africa: "African manatee", dugong: "Dugong", gone: "Dugong, probably gone" };
+  var select = box.querySelector("[data-sc-pick] select"), say = box.querySelector("[data-sc-say]"), text = box.querySelector("[data-sc-text]"), areas = [].slice.call(box.querySelectorAll("[data-sc]"));
+  function show(kind, place, note) {
+    say.hidden = !kind;
+    areas.forEach(function (a) { var on = a.getAttribute("data-sc") === kind; a.classList.toggle("on", on); a.setAttribute("aria-pressed", on); });
+    if (!kind) return;
+    [].forEach.call(say.querySelectorAll("[data-sc-art]"), function (d) { d.hidden = d.getAttribute("data-sc-art") !== TEXT[kind][0]; });
+    text.innerHTML = TEXT[kind][1]; if (note) text.appendChild(document.createTextNode(" " + note));
+    if (place) text.insertBefore(document.createTextNode(place + ": "), text.firstChild);
+  }
+  areas.forEach(function (a) {
+    var kind = a.getAttribute("data-sc"); a.setAttribute("role", "button"); a.setAttribute("tabindex", "0"); a.setAttribute("aria-label", NAMES[kind]); a.setAttribute("aria-pressed", "false");
+    function go() { select.value = ""; show(kind); }
+    a.addEventListener("click", go); a.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  select.addEventListener("change", function () { var o = select.options[select.selectedIndex]; show(o.value, o.value && o.textContent, o.getAttribute("data-note")); });
+  box.querySelector("[data-sc-pick]").hidden = false; box.querySelector("[data-sc-hint]").hidden = false;
+})();
+</script>

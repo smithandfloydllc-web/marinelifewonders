@@ -1,0 +1,69 @@
+{# Body of /compare/seal-vs-sea-lion/. The picker above it is src/_data/tellSeals.js. #}
+{% macro head(id, box, alt) %}<svg viewBox="{{ box }}" role="img" aria-label="{{ alt }}">{{ sealShapes[id].svg | replace("ss-", "hd-") | safe }}</svg>{% endmacro %}
+<h2 id="clue">The clue to trust: watch it move</h2>
+<figure class="pair-art">
+  <div class="pair">
+    <div><svg viewBox="-3 -70 114 72" role="img" aria-label="A harbor seal lying flat on its belly, front flippers short, hind flippers trailing behind">{{ sealShapes["harbor-seal"].svg | replace("ss-", "pa-") | safe }}</svg><b>True seal</b><p>Lies flat and wriggles along like a caterpillar. Its hind flippers drag behind.</p></div>
+    <div><svg viewBox="{{ sealShapes["california-sea-lion"].box[0] - 14 }} -70 114 72" role="img" aria-label="A California sea lion sitting up on long front flippers with its hind flippers tucked under its body">{{ sealShapes["california-sea-lion"].svg | replace("ss-", "pa-") | safe }}</svg><b>Sea lion or fur seal</b><p>Sits up on its front flippers, turns the hind ones under its body, and walks.</p></div>
+  </div>
+  <figcaption>A harbor seal and a California sea lion on land. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>You can see this from the far end of a beach, long before you can see an ear. The other clues, in the order you are likely to get them:</p>
+<div class="table-scroll"><table class="facts compare-table">
+  <thead><tr><th scope="col">Look at</th><th scope="col">True seal</th><th scope="col">Sea lion or fur seal</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Size</th><td>Usually smaller, but elephant seals are the largest of all</td><td>Usually larger</td></tr>
+    <tr><th scope="row">Front flippers</th><td>Small, with claws</td><td>Long and broad, like paddles</td></tr>
+    <tr><th scope="row">Company</th><td>It varies. Gray seals lie in crowds, many others rest alone</td><td>Often piled up together, even on docks and buoys</td></tr>
+    <tr><th scope="row">At the surface</th><td>Gray seals hang upright like a bottle, with the head and nose showing</td><td>California sea lions rest in rafts, with flippers held up out of the water</td></tr>
+    <tr><th scope="row">Swimming</th><td>Pushes with the hind flippers, side to side</td><td>Pulls with the front flippers</td></tr>
+    <tr><th scope="row">Noise</th><td>Quiet grunts and hisses. Gray seals howl</td><td>Loud. California sea lions bark</td></tr>
+    <tr><th scope="row">Ears, close up</th><td>Only a hole</td><td>A small flap on each side</td></tr>
+  </tbody>
+</table></div>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fisheries.noaa.gov/feature-story/it-seal-or-sea-lion">NOAA Fisheries, seal or sea lion?</a>; <a href="https://nre.tas.gov.au/wildlife-management/fauna-of-tasmania/mammals/seals/about-seals">Tasmania, about seals</a>; <a href="https://mammal.org.uk/british-mammals/grey-seal">Mammal Society, grey seal</a>; <a href="https://www.fisheries.noaa.gov/species/california-sea-lion">NOAA Fisheries, California sea lion</a>; <a href="https://www.smru.st-andrews.ac.uk/files/2016/08/Identifying-Seals-Leaflet.pdf">Sea Mammal Research Unit, identifying seals</a>.</p></details>
+
+<h2 id="fools">What fools people</h2>
+<ul class="orca-points">
+  <li><strong>Fur seals are not true seals.</strong> They have ear flaps and walk on their flippers, so they belong with the sea lions. The most common seal in New Zealand is a fur seal, and so are most of the "seals" on Australia's southeast coast.</li>
+  <li><strong>Some coasts have no sea lions at all.</strong> The US East Coast, Atlantic Canada, Britain and Ireland have only true seals.</li>
+  <li><strong>A flipper in the air is not a cry for help.</strong> Seals often hold one up while they rest or float.</li>
+  <li><strong>The walrus is neither.</strong> It has tusks and a family of its own, though it can turn its hind flippers under like a sea lion.</li>
+</ul>
+<p>In all there are 33 living species: 18 true seals, 14 sea lions and fur seals, and the walrus.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fisheries.noaa.gov/feature-story/it-seal-or-sea-lion">NOAA Fisheries, seal or sea lion?</a>; <a href="https://www.doc.govt.nz/nature/native-animals/marine-mammals/seals/nz-fur-seal/">New Zealand Department of Conservation, fur seal</a>; <a href="https://www.dbca.wa.gov.au/wildlife-and-ecosystems/marine/be-seal-wise">Western Australia, be seal wise</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/atlantic-walrus-2017.html">COSEWIC, Atlantic walrus (2017)</a>; count of species: <a href="https://www.sealresearchtrust.com/amazing-seals">Seal Research Trust</a> (page undated, read December 29, 2026).</p></details>
+
+<h2 id="gray-or-common">Gray seal or common seal?</h2>
+<p>These are the two seals of Britain and Ireland, and New England and Atlantic Canada have both as well. The common seal is the harbor seal under another name. Look at the head from the side.</p>
+<figure class="pair-art">
+  <div class="pair">
+    <div>{{ head("gray-seal-male", "-3 -31 40 29", "Head of a gray seal from the side, with a long flat nose running straight from the crown") }}<svg viewBox="0 0 80 40" role="img" aria-label="Gray seal nostrils seen from the front: two upright slits set apart, nearly parallel"><ellipse cx="40" cy="20" rx="25" ry="16" fill="#6d7274" stroke="#12222f"/><path d="M33,12 C31.6,17 31.8,23 33.4,28 M47,12 C48.4,17 48.2,23 46.6,28" fill="none" stroke="#12222f" stroke-width="4" stroke-linecap="round"/></svg><b>Gray seal</b><p>Long, flat "Roman" nose. The eye sits halfway along the head. Nostrils are parallel slits, well apart.</p></div>
+    <div>{{ head("harbor-seal", "-3 -28 36 26", "Head of a common seal from the side, with a short nose and a clear dip below the forehead") }}<svg viewBox="0 0 80 40" role="img" aria-label="Common seal nostrils seen from the front: two slits that almost meet at the bottom, like a letter V"><ellipse cx="40" cy="20" rx="25" ry="16" fill="#a9ada6" stroke="#12222f"/><path d="M30,12 L38,28 M50,12 L42,28" fill="none" stroke="#12222f" stroke-width="4" stroke-linecap="round"/></svg><b>Common (harbor) seal</b><p>Short nose and a dip below the forehead, like a dog. The eye sits close to the nose. Nostrils make a V.</p></div>
+  </div>
+  <figcaption>Heads from the side, and nostrils from the front. The heads are not to one scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="orca-points">
+  <li><strong>Size.</strong> In Britain a gray seal is about 1.8 to 2.1 meters (5.9 to 6.9 feet), a common seal 1.3 to 1.7 meters (4.3 to 5.6 feet).</li>
+  <li><strong>Coat.</strong> Large, uneven blotches on a gray seal. Many small, even spots on a common seal. Both look different wet, dry or in molt.</li>
+  <li><strong>Spacing.</strong> Gray seals lie packed together. Common seals leave gaps.</li>
+  <li><strong>Place.</strong> Gray seals use exposed rocks and islands. Common seals prefer sheltered bays, estuaries and sandbanks.</li>
+  <li><strong>Not the banana pose.</strong> Both seals rest with head and tail up.</li>
+</ul>
+<h3 id="pups">If there is a pup, the month helps</h3>
+<p>A gray seal pup has a white coat and stays on land for about three weeks. A common seal pup is born with its spotted adult coat and can swim within hours.</p>
+<div class="table-scroll"><table class="facts compare-table">
+  <thead><tr><th scope="col">When pups are born</th><th scope="col">Gray seal</th><th scope="col">Common (harbor) seal</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">England</th><td>Southwest: August to October. East coast: November to mid-December</td><td>June and July</td></tr>
+    <tr><th scope="row">Wales</th><td>August to December, most in September and October</td><td>Does not breed here</td></tr>
+    <tr><th scope="row">Scotland</th><td>North and west: September to late November</td><td>June and July</td></tr>
+    <tr><th scope="row">Northern Ireland</th><td>September to November</td><td>Around May and June</td></tr>
+    <tr><th scope="row">Ireland</th><td>September to December</td><td>June</td></tr>
+    <tr><th scope="row">New England</th><td>December to February</td><td>Early May to early June, mainly in Maine</td></tr>
+    <tr><th scope="row">Atlantic Canada</th><td>Late December to early February</td><td>From late May, later farther north</td></tr>
+  </tbody>
+</table></div>
+<p>A white pup on its own is often waiting for its mother. Leave it where it is and read <a href="/conservation/seal-on-the-beach/">what to do if you see a seal or seal pup on the beach</a>, which has the distance to keep and the number to call in each country.</p>
+<h3 id="numbers">Which one is it more likely to be?</h3>
+<p>In Britain and Ireland, usually the gray. The latest estimates are about 160,000 gray seals and 37,000 common seals in the United Kingdom, and about 15,400 and 5,500 in Ireland. Wales has fewer than five common seals. UK gray seals are still increasing, while common seals are down about 16% on the count before.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note">Looks and size: <a href="https://www.smru.st-andrews.ac.uk/files/2016/08/Identifying-Seals-Leaflet.pdf">Sea Mammal Research Unit, identifying seals</a>; <a href="https://www.wildlifetrusts.org/wildlife-explorer/marine/marine-mammals-and-sea-turtles/grey-seal">Wildlife Trusts, grey seal</a>; Mammal Society, <a href="https://mammal.org.uk/british-mammals/grey-seal">grey seal</a> and <a href="https://mammal.org.uk/british-mammals/harbour-seal">harbour seal</a>. Months and UK numbers: <a href="https://www.smru.st-andrews.ac.uk/files/2026/02/SCOS-2025.pdf">Special Committee on Seals (2025)</a>; <a href="https://naturalresources.wales/media/nawnbmlj/grey-seal-census-north-wales-2017-final.pdf">Natural Resources Wales (2017)</a>; <a href="https://www.daera-ni.gov.uk/sites/default/files/2025-04/24.25.041%20Marine%20Disturbance%20Leaflet%20final.PDF">Northern Ireland, DAERA (2025)</a>; Ireland's National Parks and Wildlife Service, <a href="https://www.npws.ie/marine/marine-species/grey-seal">grey seal</a>, <a href="https://www.npws.ie/marine/marine-species/common-seal">common seal</a> and <a href="https://www.npws.ie/sites/default/files/publications/pdf/IWM158.pdf">2024 survey</a>; <a href="https://www.fisheries.noaa.gov/species/gray-seal">NOAA Fisheries, gray seal</a>; <a href="https://media.fisheries.noaa.gov/2022-08/Harb%20Seal-W%20North%20Atl%20Stock_SAR%202021.pdf">NOAA, harbor seal stock report (2021)</a>; <a href="https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/greyseal-phoquesgris-eng.html">Fisheries and Oceans Canada, grey seal</a>; <a href="https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/harbour-seal/chapter-6.html">COSEWIC, harbour seal</a>.</p></details>

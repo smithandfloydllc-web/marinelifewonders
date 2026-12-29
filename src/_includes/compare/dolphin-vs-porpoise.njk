@@ -1,0 +1,78 @@
+{# Body of /compare/dolphin-vs-porpoise/. The picker above it is src/_data/tellDolphins.js. #}
+{% macro whole(id, uid, y, m) %}{% set w = 101.2 * m / 100 %}<svg x="0.1" y="{{ y - w * dolphinShapes[id].box[3] / 101.2 }}" width="{{ w }}" height="{{ w * dolphinShapes[id].box[3] / 101.2 }}" viewBox="{{ dolphinShapes[id].box | join(" ") }}">{{ dolphinShapes[id].svg | replace("ds-", uid + "-ds-") | replace("df-", uid + "-df-") | safe }}</svg>{% endmacro %}
+<h2 id="clue">The clue to trust: the back fin</h2>
+<figure class="pair-art">
+  <div class="pair">
+    <div><svg viewBox="24 -23 50 22" role="img" aria-label="The back and fin of a harbor porpoise: a small, low triangle">{{ dolphinShapes["harbor-porpoise"].svg | replace("ds-", "pa-ds-") | replace("df-", "pa-df-") | safe }}</svg><b>Porpoise</b><p>A small triangle, wide at the base. It rolls forward like the top of a wheel, and is gone.</p></div>
+    <div><svg viewBox="24 -22.4 50 22" role="img" aria-label="The back and fin of a bottlenose dolphin: taller, with a tip that curves back">{{ dolphinShapes["bottlenose-dolphin"].svg | replace("ds-", "pa-ds-") | replace("df-", "pa-df-") | safe }}</svg><b>Dolphin</b><p>Taller, with a tip that curves back. Many dolphins leap, or swim over to the boat.</p></div>
+  </div>
+  <figcaption>Harbor porpoise and bottlenose dolphin, both cropped to the same share of the body. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<figure class="scale-art scale-art--auto pair-art" style="--lab: .34px">
+  <svg viewBox="0 -0.2 8.9 6.5" role="img" aria-label="Scale drawing. Harbor porpoise 5.5 feet or 1.7 meters, Dall's porpoise 8 feet or 2.4 meters, common dolphin 8.5 feet or 2.6 meters, bottlenose dolphin 13 feet or 4 meters, and a person 5 feet 7 inches or 1.7 meters.">
+    {{ whole("harbor-porpoise", "sa", 0.72, 1.7) }}<text class="sc-lab" x="4.4" y="0.5">Harbor porpoise</text>
+    {{ whole("dalls-porpoise", "sb", 2.0, 2.4) }}<text class="sc-lab" x="4.4" y="1.6">Dall's porpoise</text>
+    {{ whole("common-dolphin", "sc", 3.35, 2.6) }}<text class="sc-lab" x="4.4" y="2.95">Common dolphin</text>
+    {{ whole("bottlenose-dolphin", "sd", 5.3, 4) }}<text class="sc-lab" x="4.4" y="4.65">Bottlenose dolphin</text>
+    <g transform="translate(8.4,5.95) scale(0.017)"><circle cx="0" cy="-91.6" r="8.4" fill="#a8452f"/><path fill="#a8452f" d="M-12,-79.6 C-12,-83.4 12,-83.4 12,-79.6 L13.9,-40.7 L8.3,-40.7 L7.4,-64.8 L6.5,-1.9 C6.5,0.9 0.9,0.9 0.9,-1.9 L0,-37 L-0.9,-1.9 C-0.9,0.9 -6.5,0.9 -6.5,-1.9 L-7.4,-64.8 L-8.3,-40.7 L-13.9,-40.7 Z"/></g>
+    <path class="sc-ground" d="M0,5.95 H8.9"/>
+  </svg>
+  <figcaption>Large adults of the two porpoises of North America and Europe, and two common dolphins, beside a person 5 ft 7 in (170 cm) tall. All to one scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>The other clues, in the order you are likely to get them from a beach or a boat:</p>
+<div class="table-scroll"><table class="facts compare-table">
+  <thead><tr><th scope="col">Look at</th><th scope="col">Porpoise</th><th scope="col">Dolphin</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Size</th><td>5 to 8 ft (1.5 to 2.4 m)</td><td>From 5 ft (1.5 m), Hector's dolphin, to 32 ft (9.8 m), the largest orca reported</td></tr>
+    <tr><th scope="row">How it surfaces</th><td>Harbor porpoise: a quiet roll. Dall's porpoise: a fast rush in a fan of spray</td><td>Many leap clear of the water</td></tr>
+    <tr><th scope="row">Boats</th><td>The harbor porpoise keeps away. Dall's comes over to ride the bow wave</td><td>Many come over to ride the bow wave</td></tr>
+    <tr><th scope="row">Group</th><td>Usually 1 to 3 harbor porpoises, or 2 to 12 Dall's</td><td>A few to thousands</td></tr>
+    <tr><th scope="row">Face and body</th><td>Small mouth, no beak, stout body</td><td>Often a beak, and a leaner body</td></tr>
+    <tr><th scope="row">Teeth, on a dead animal</th><td>Flat, like tiny spades</td><td>Pointed cones</td></tr>
+    <tr><th scope="row">Sound, under water</th><td>Clicks. Probably no whistles</td><td>Most whistle</td></tr>
+  </tbody>
+</table></div>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://oceanservice.noaa.gov/facts/dolphin_porpoise.html">NOAA Ocean Service, dolphins and porpoises</a>; NOAA Fisheries, <a href="https://www.fisheries.noaa.gov/species/harbor-porpoise">harbor porpoise</a>, <a href="https://www.fisheries.noaa.gov/species/dalls-porpoise">Dall's porpoise</a>, <a href="https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin">bottlenose dolphin</a> and <a href="https://www.fisheries.noaa.gov/species/short-beaked-common-dolphin">common dolphin</a>; <a href="https://stellwagen.noaa.gov/visit/whalewatching/what-species-will-i-see.html">Stellwagen Bank National Marine Sanctuary</a>; New Zealand Department of Conservation, <a href="https://www.doc.govt.nz/nature/native-animals/marine-mammals/dolphins/hectors-dolphin/">Hector's</a> and <a href="https://www.doc.govt.nz/nature/native-animals/marine-mammals/dolphins/maui-dolphin/facts/">Māui</a> dolphin.</p></details>
+
+<h2 id="fools">When the fin fools you</h2>
+<ul class="orca-points">
+  <li><strong>A male orca's fin does not curve.</strong> It stands straight up, as tall as 6 feet (1.8 m).</li>
+  <li><strong>Hector's dolphin has a rounded fin</strong> and is the size of a porpoise. It lives only in New Zealand.</li>
+  <li><strong>The dusky dolphin's fin is rather blunt,</strong> and it has almost no beak. Look for leaping crowds.</li>
+  <li><strong>The snubfin dolphin of northern Australia</strong> has a tiny fin and no beak.</li>
+  <li><strong>The northern right whale dolphin has no fin at all.</strong></li>
+  <li><strong>Dall's porpoise is black and white,</strong> so people often take it for a baby orca. Look for the small fin with a white top.</li>
+  <li><strong>No beak does not mean porpoise.</strong> Risso's dolphins, orcas and pilot whales all have blunt heads.</li>
+</ul>
+<p>"Porpoising" is no clue either. It means leaping low and fast, and dolphins do it too.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note">New Zealand Department of Conservation, <a href="https://www.doc.govt.nz/nature/native-animals/marine-mammals/dolphins/hectors-dolphin/">Hector's dolphin</a> and <a href="https://www.doc.govt.nz/nature/native-animals/marine-mammals/dolphins/dusky-dolphin/">dusky dolphin</a>; <a href="https://animaldiversity.org/accounts/Orcaella_heinsohni/">University of Michigan Museum of Zoology, snubfin dolphin</a>; NOAA Fisheries, <a href="https://www.fisheries.noaa.gov/species/killer-whale">killer whale</a>, <a href="https://www.fisheries.noaa.gov/species/northern-right-whale-dolphin">northern right whale dolphin</a> and <a href="https://www.fisheries.noaa.gov/species/rissos-dolphin">Risso's dolphin</a>; <a href="https://iwdg.ie/rissos-dolphin/">Irish Whale and Dolphin Group, Risso's dolphin</a>.</p></details>
+
+<h2 id="where">Where there are porpoises at all</h2>
+<p>Often the coast answers the question before the fin does.</p>
+<ul class="orca-points">
+  <li><strong>One kind, the harbor porpoise:</strong> Britain, Ireland, Atlantic Canada and the US East Coast as far south as Cape Hatteras.</li>
+  <li><strong>Two kinds, harbor and Dall's:</strong> California to Alaska, with British Columbia in between.</li>
+  <li><strong>None:</strong> Florida, the Gulf, Hawaii and Australia. One turns up in New Zealand now and then.</li>
+</ul>
+<h2 id="family">Is a porpoise a kind of dolphin?</h2>
+<p>No. They are two families of toothed whale. The IUCN Cetacean Specialist Group's list, checked in December 2026, has 7 porpoises and 37 ocean dolphins. A porpoise is in fact closer kin to the beluga and the narwhal than to any dolphin, as the family tree on <a href="/marine-mammals/are-orcas-dolphins/">are orcas dolphins?</a> shows.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note">Where they live: the pages linked on each animal's card above. Families: <a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN Cetacean Specialist Group</a>, species it has assessed; <a href="https://europepmc.org/article/PMC/PMC7164366">McGowen and others (2020)</a>.</p></details>
+
+<h2 id="close">How close you may go</h2>
+<p>Never chase one or steer straight at it. If dolphins come over to ride your waves, hold a steady course and speed, and let them leave when they choose.</p>
+<div class="table-scroll"><table class="facts">
+  <thead><tr><th scope="col">Where</th><th scope="col">Stay back at least</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">United States</th><td>50 yards (46 m). It is the law for spinner dolphins in Hawaii</td></tr>
+    <tr><th scope="row">Canada</th><td>109 yards (100 m), or 219 yards (200 m) if they are resting or have a calf. It is the law</td></tr>
+    <tr><th scope="row">England, Wales and Northern Ireland</th><td>109 yards (100 m)</td></tr>
+    <tr><th scope="row">Ireland</th><td>109 yards (100 m), under 7 knots, for no more than 30 minutes</td></tr>
+    <tr><th scope="row">Australia</th><td>55 yards (50 m) in a boat, and 328 yards (300 m) on a jet ski. States can differ</td></tr>
+    <tr><th scope="row">New Zealand</th><td>No set distance. Within 328 yards (300 m), leave no wake and make sure there are no more than three vessels</td></tr>
+  </tbody>
+</table></div>
+<p>Orcas need far more room, and so do the large whales: see the <a href="/marine-mammals/orca/">orca</a> page. Disturbing any whale, dolphin or porpoise is against the law in all four UK nations, Scotland included.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note">NOAA Fisheries, <a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines">viewing guidelines</a> and <a href="https://www.fisheries.noaa.gov/species/spinner-dolphin">spinner dolphin</a>; <a href="https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html">Fisheries and Oceans Canada</a>; <a href="https://www.gov.uk/government/publications/marine-and-coastal-wildlife-code/marine-and-coastal-wildlife-code-advice-for-visitors">UK Government code</a>; <a href="https://cdn.cyfoethnaturiol.cymru/3513/sea-wise-code.pdf">Sea Wise code, Wales</a>; <a href="https://www.daera-ni.gov.uk/sites/default/files/2026-08/Marine%20Disturbance%20Leaflet%20final.pdf">Northern Ireland government leaflet</a>; Irish Whale and Dolphin Group, <a href="https://iwdg.ie/cms_files/wp-content/uploads/2022/06/Code-of-Conduct-When-Encountering-Whales-And-Dolphins-A3-Document.pdf">code of conduct</a>; UK law, the <a href="https://www.legislation.gov.uk/ukpga/1981/69/section/9">Wildlife and Countryside Act 1981</a> and the <a href="https://www.legislation.gov.uk/uksi/1994/2716/regulation/39">1994 regulations for Scotland</a>; <a href="https://nre.tas.gov.au/wildlife-management/marine-conservation-program/whale-and-dolphin-viewing-guidelines">Tasmanian Government</a>; <a href="https://www.doc.govt.nz/nature/native-animals/marine-mammals/sharing-our-coasts-with-marine-mammals/">New Zealand Department of Conservation</a>.</p></details>
+
+<h2 id="beach">If it is on the beach</h2>
+<p>A dolphin or porpoise on the sand needs help fast, and pushing it back can kill it. Keep people and dogs away, stay clear of the tail, and see <a href="/conservation/stranded-whale-or-dolphin/">what to do and who to call</a>. Even a dead one is worth reporting.</p>

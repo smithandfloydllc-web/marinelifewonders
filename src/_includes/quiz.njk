@@ -1,5 +1,5 @@
 {# Multiple-choice quiz. Expects quizItems: [{ q, options, answer, why }]. Works without JavaScript: the answers are then shown as text. #}
-<section class="quiz" data-quiz aria-labelledby="quiz-title">
+<section class="quiz" id="quiz" data-quiz aria-labelledby="quiz-title">
   <h2 id="quiz-title">{{ quizTitle or "Test yourself" }}</h2>
   <p class="quiz-intro">{{ quizIntro or "Three quick questions on what you just read. Every answer is on this page." }}</p>
   <ol class="quiz-list">

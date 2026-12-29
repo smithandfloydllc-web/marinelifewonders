@@ -524,41 +524,6 @@
       "why": "The blue whale is the largest marine mammal and also the largest animal ever known to have lived."
     }
   ],
-  "/marine-mammals/types-of-whales/": [
-    {
-      "q": "What are the two groups that every whale belongs to?",
-      "options": [
-        "Warm-water whales and cold-water whales",
-        "Baleen whales and toothed whales",
-        "Big whales and small whales",
-        "Coastal whales and deep-sea whales"
-      ],
-      "answer": 1,
-      "why": "Every whale belongs to one of two groups: baleen whales and toothed whales."
-    },
-    {
-      "q": "How do baleen whales feed?",
-      "options": [
-        "They catch large prey with teeth",
-        "They scrape plants off rocks",
-        "They filter krill and small fish through baleen plates",
-        "They swallow sand and spit out the food"
-      ],
-      "answer": 2,
-      "why": "Baleen whales filter krill and small fish through baleen plates made of keratin."
-    },
-    {
-      "q": "Which of these is a toothed whale?",
-      "options": [
-        "Sperm whale",
-        "Blue whale",
-        "Humpback whale",
-        "Fin whale"
-      ],
-      "answer": 0,
-      "why": "The sperm whale is a toothed whale, while blue, fin and humpback whales are baleen whales."
-    }
-  ],
   "/marine-mammals/are-orcas-dolphins/": [
     {
       "q": "What kind of animal is an orca, scientifically?",

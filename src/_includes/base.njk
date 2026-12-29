@@ -122,8 +122,19 @@
     b.setAttribute('aria-expanded', open);
   });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-copy], [data-print-sheet]');
+    var t = e.target.closest('[data-copy], [data-print-sheet], [data-print-part]');
     if (!t) return;
+    // Prints one part of the page and nothing else: data-print-part holds the id of that part.
+    if (t.hasAttribute('data-print-part')) {
+      var part = document.createElement('div');
+      part.className = 'print-part';
+      part.appendChild(document.getElementById(t.getAttribute('data-print-part')).cloneNode(true)).removeAttribute('id');
+      document.body.appendChild(part);
+      document.body.classList.add('printing-part');
+      window.addEventListener('afterprint', function () { document.body.classList.remove('printing-part'); part.remove(); }, { once: true });
+      window.print();
+      return;
+    }
     if (t.hasAttribute('data-print-sheet')) {
       document.body.classList.add('print-sheet');
       window.addEventListener('afterprint', function () { document.body.classList.remove('print-sheet'); }, { once: true });

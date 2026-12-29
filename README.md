@@ -326,6 +326,32 @@ Five pages share one set of drawings and figures. Each answers its own question 
 - The 1960 descent counts from the moment the page opens and runs in the page only. Nothing is sent or stored.
 - When a photo is not at the top of the page, name it as `shareImage` in the front matter so shared links still show it.
 
+## Tell apart guides
+
+Four pages share one picker: `/compare/dolphin-vs-porpoise/`, `/compare/seal-vs-sea-lion/`, `/marine-mammals/types-of-whales/` and, with a map in place of the picker, `/compare/manatee-vs-dugong/`.
+
+| What | Where |
+|---|---|
+| The picker: coast, clue drawings, cards to one scale | `src/_includes/tell.njk` |
+| Species, coasts, clues and sources | `src/_data/tellDolphins.js`, `tellSeals.js`, `tellWhales.js`, joined with the drawings by `tell.js` |
+| Our own drawings | `src/_data/dolphinShapes.js`, `sealShapes.js`, `seacowShapes.js`, `whaleShapesMore.js`, and `tellArt.js` for the clue pictures |
+| The world map of manatees and dugongs | `src/_data/seacowMap.js`, `src/_includes/compare/seacow-map.njk` |
+| The page text under each picker | `src/_includes/compare/` |
+| The 14 families and 93 species, for the page and the printed list | `src/_data/whaleFamilies.js` |
+| The family tree on "Are orcas dolphins?" | `src/_data/whaleTree.js` |
+| The whale quiz, for the page and the printed question sheet | `src/_data/whaleQuiz.json` |
+
+- **A coast goes on an animal only when a source linked on its card records it there.** The build stops on an unknown coast, an unknown clue, a missing drawing or a card with no source.
+- **Leave a clue out when no source gives it.** The picker then never counts it against the animal. Never fill the gap by guessing.
+- **The number of species** (93 assessed, 94 recognized) is on two pages. Change `whaleFamilies.js`, `types-of-whales.njk` and `marine-mammals/index.njk` together, with the month it was read. The build stops if the family list does not add up.
+- **The map is ours**, drawn from written ranges over public domain coastlines (Natural Earth). Do not replace it with Red List range data: that is for non-commercial use, and this site earns money.
+- **Without JavaScript** every card shows, and the coasts are written on it. What a visitor picks stays in the page: nothing is sent or stored.
+- **To print one part of a page,** give a button `data-print-part="id"`, with the id of that part.
+
+## When a page moves
+
+Add the old and new address to `MOVED` in `worker.js`. The old address then answers with a permanent redirect (301), with or without its last slash. `npm run check` fails if the old page is still built, if its new address does not exist, or if a page or the sitemap still names it. Test it with `npm run dev`, which runs on this computer only.
+
 ## Commands
 
 ```

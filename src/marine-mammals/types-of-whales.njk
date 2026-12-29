@@ -3,42 +3,92 @@ layout: base.njk
 kind: article
 title: "Types of Whales: Baleen Whales vs Toothed Whales"
 metaTitle: "Types of Whales: Baleen vs Toothed, with Examples | Marine Life Wonders"
-description: "Every whale is either a baleen whale or a toothed whale. How the two types differ, which whales belong to each, and how big the best-known species get, with sources."
+description: "The two types of whale and all 14 families, drawn. Pick the blow, the back and the tail to work out which whale you saw, print the species list, then take the quiz."
 aboutName: "Cetacea"
 aboutWiki: "https://en.wikipedia.org/wiki/Whale"
-faq:
-  - ["What are the two types of whales?", "Baleen whales (mysticetes), which filter small prey through baleen plates, and toothed whales (odontocetes), which hunt with teeth. Dolphins and porpoises are toothed whales."]
-  - ["How many species of whales are there?", "The IUCN Cetacean Specialist Group tracks 93 species of cetaceans, the group that includes whales, dolphins and porpoises."]
-  - ["Is a dolphin a whale?", "Yes, in the broad sense: dolphins are toothed whales. The orca, often called a killer whale, is the largest dolphin."]
 permalink: /marine-mammals/types-of-whales/
+shareImage: sperm-whale
+modified: 2026-12-29
+reviewed: 2026-12-29
 ---
-{% from "pic.njk" import pic, thumb, headPhoto %}
-{% set b = books | bookBySlug("marine-mammals") %}
+{# The picker is src/_data/tellWhales.js, the families are src/_data/whaleFamilies.js, the quiz is src/_data/whaleQuiz.json.
+   /tools/which-whale-quiz/ was joined into this page: worker.js sends it to #quiz. #}
+{% from "pic.njk" import pic, credit %}
+{% from "tell.njk" import tellTool, tellScript %}
+{% from "whale-art.njk" import blueWhale %}
+{% set b = books | bookBySlug("marine-mammals") %}{% set fam = whaleFamilies %}
+{% set pageReviewed = reviewed | isoDay %}
+{% set quizItems = whaleQuiz %}{% set quizTitle = "Quiz: which whale is it?" %}{% set quizIntro = "Ten clues, five whales: the blue whale, sperm whale, humpback, orca and beluga. The answers come from their profiles on this site." %}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-mammals/">Marine mammals</a> › Types of whales</nav>
   <h1>Types of whales</h1>
-  <p class="lead">Every whale belongs to one of two groups: baleen whales, which strain small prey from the water through plates of baleen, and toothed whales, which hunt larger prey with teeth. Dolphins and porpoises are toothed whales too (<a href="https://www.amnh.org/explore/news-blogs/whale-classification-baleen-toothed">American Museum of Natural History</a>).</p>
-  </div>
-  {{ headPhoto("sperm-whale", photos["sperm-whale"]) }}
+  <p class="lead">There are two types: baleen whales, which strain small prey from the water, and toothed whales, a group that takes in every dolphin and porpoise. To put a name to one you saw, pick its blow, back and tail.</p>
   </header>
+  {{ tellTool(tell.whales) }}{{ tellScript() }}
   <div class="species-grid">
     <div class="species-main">
-      <h2>Baleen vs toothed whales</h2>
-      <table class="facts compare-table">
-        <thead><tr><th scope="col"></th><th scope="col">Baleen whales (mysticetes)</th><th scope="col">Toothed whales (odontocetes)</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Feeding</th><td>Filter krill and small fish through baleen plates made of keratin</td><td>Catch fish, squid and larger prey with teeth</td></tr>
-          <tr><th scope="row">Blowholes</th><td>Two</td><td>One</td></tr>
-          <tr><th scope="row">Examples</th><td>Blue, fin, humpback, gray, minke and right whales</td><td>Sperm whale, beluga, orca, dolphins and porpoises</td></tr>
-          <tr><th scope="row">Largest</th><td><a href="/marine-mammals/blue-whale/">Blue whale</a>, up to about 110 feet (33.5 m)</td><td><a href="/marine-mammals/sperm-whale/">Sperm whale</a>, up to 79 feet (24 m) in whaling records</td></tr>
-        </tbody>
-      </table>
-      <p class="source-note">Sources: <a href="https://www.amnh.org/explore/news-blogs/whale-classification-baleen-toothed">AMNH</a>; sizes from NOAA Fisheries species profiles.</p>
+      <h2 id="look">What to look for, in order</h2>
+      <ol class="orca-points">
+        <li><strong>The blow.</strong> It is warm breath turning to mist, and often the first thing you see. It lasts only a few seconds, so wait for the next. A gray whale blows three to five times in a row, 30 to 50 seconds apart.</li>
+        <li><strong>The back.</strong> Watch the gap between the blow and the fin. A sei whale shows both at once, a fin whale soon after, and a blue whale only after a very long back has gone by.</li>
+        <li><strong>The tail.</strong> Humpback, sperm, gray and right whales usually lift it before a deep dive. Fin, sei and minke whales almost never do.</li>
+      </ol>
+      <p>Choose a calm day, because whitecaps look like blows. From land, the best place is a high spot on a point that juts out into the sea.</p>
+      <figure class="inline-photo">
+        {{ pic("blue-whale", photos["blue-whale"], "(min-width: 900px) 720px, 100vw") }}
+        <figcaption>{{ photos["blue-whale"].caption }} The mist behind it is its blow. {{ credit(photos["blue-whale"]) }}</figcaption>
+      </figure>
+      <h3 id="fools">What fools people</h3>
+      <ul class="orca-points">
+        <li><strong>Wind.</strong> It bends and flattens any blow. Never name a whale from the blow alone.</li>
+        <li><strong>A V in still air.</strong> Several baleen whales can show one. In right whales and the bowhead it is wide and strong.</li>
+        <li><strong>A blue whale's tail.</strong> Guides disagree about how often it comes up, so the picker counts it both ways.</li>
+        <li><strong>Sei and Bryde's whales.</strong> The sure difference is on the head: one ridge or three. From a boat, "one or the other" is an honest answer.</li>
+      </ul>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">National Park Service, <a href="https://www.nps.gov/cabr/learn/nature/whale-watching.htm">Cabrillo</a>, <a href="https://www.nps.gov/pore/planyourvisit/wildlife_viewing_whales.htm">Point Reyes</a> and <a href="https://www.nps.gov/chis/planyourvisit/whale-watching.htm">Channel Islands</a>; NOAA field guides for the <a href="https://gutenberg.org/cache/epub/33527/pg33527-images.html">western North Atlantic</a> and the <a href="https://spo.nmfs.noaa.gov/sites/default/files/legacy-pdfs/CIRC444.pdf">eastern North Pacific</a>; <a href="https://www.fisheries.noaa.gov/species/sei-whale">NOAA Fisheries, sei whale</a>; <a href="https://blog.doc.govt.nz/2021/02/21/big-baleen-and-beautiful-survival-secrets-of-the-gulfs-largest-resident-marine-mammal/">New Zealand Department of Conservation, Bryde's whale</a>. Each whale's own sources are on its card.</p></details>
 
-      <h2>How many kinds of whales are there?</h2>
-      <p>Whales, dolphins and porpoises together make up the cetaceans. The IUCN Cetacean Specialist Group currently tracks 93 cetacean species, and just over half are assessed as Least Concern (<a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN SSC Cetacean Specialist Group</a>).</p>
+      <h2 id="types">The two types</h2>
+      <div class="table-scroll"><table class="facts compare-table">
+        <thead><tr><th scope="col"></th><th scope="col">Baleen whales</th><th scope="col">Toothed whales</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">In the mouth</th><td>Plates of baleen, a stiff fringe made of keratin</td><td>Teeth, though in some they never show</td></tr>
+          <tr><th scope="row">How they feed</th><td>Take in a great mouthful and strain out small fish or krill</td><td>Catch fish, squid or larger prey one at a time</td></tr>
+          <tr><th scope="row">Blowholes</th><td>Two</td><td>One</td></tr>
+          <tr><th scope="row">Largest</th><td><a href="/marine-mammals/blue-whale/">Blue whale</a>, up to about 110 feet (33.5 m)</td><td><a href="/marine-mammals/sperm-whale/">Sperm whale</a>, up to 79 feet (24 m) in whaling records</td></tr>
+          <tr><th scope="row">Species</th><td>{{ fam.count.baleen }}</td><td>{{ fam.count.toothed }}</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="families">All 14 families</h2>
+      <p>The IUCN Cetacean Specialist Group recognizes 94 species of whales, dolphins and porpoises. It had assessed {{ fam.count.all }} of them when we checked in December 2026, and those are the ones counted here. It follows the list kept by the Society for Marine Mammalogy, which is revised as species are split or found.</p>
+      {% for g in fam.groups %}
+      <h3 id="{{ g.id }}">{{ g.name }}: {{ fam.count[g.id] }} species</h3>
+      <ul class="fam-list">
+        {% for f in fam.families %}{% if f.group == g.id %}<li>
+          <svg viewBox="{{ f.box }}" role="img" aria-label="Drawing: {{ f.size | replace("Up to", f.name + ", up to") if f.species.length == 1 else f.size }}">{% if f.macro %}{{ blueWhale("fam") }}{% else %}{{ f.svg | safe }}{% endif %}</svg>
+          <div><h4>{{ f.name }} <span class="fam-n">{{ f.species.length }}</span></h4>
+          <p>{{ f.mark }}</p><p class="fam-size">{{ f.size }}</p></div>
+        </li>{% endif %}{% endfor %}
+      </ul>
+      {% endfor %}
+      <p class="source-note">The number is how many species. Each family is drawn as the animal whose size is given, and the drawings are not to one scale. To see them to scale, use the <a href="/tools/whale-size-comparison/">whale size comparison</a>. Drawings: Marine Life Wonders.</p>
+      <p>The line between "whale" and "dolphin" is a habit of speech, not of science. <a href="/marine-mammals/are-orcas-dolphins/">Are orcas dolphins?</a> has the family tree.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">IUCN Cetacean Specialist Group, <a href="https://iucn-csg.org/">species recognized</a>, <a href="https://iucn-csg.org/red-list-status-of-cetaceans/">species assessed</a>, <a href="https://iucn-csg.org/taxonomy/">whose list it follows</a> and <a href="https://iucn-csg.org/baiji/">the baiji</a>; FAO, Marine Mammals of the World, <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e07.pdf">baleen whales</a>, <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e10.pdf">toothed whales</a>, <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e28.pdf">porpoises</a> and river dolphins <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e29.pdf">one</a> and <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e30.pdf">two</a>, for marks, for the pygmy right whale and for the river dolphins; other sizes from NOAA Fisheries, linked on each whale's card and in the <a href="/tools/whale-size-comparison/">size comparison</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4304853/">McClain and others (2015)</a>, the sperm whale record.</p></details>
+
+      <h3 id="list">The list, to print and tick off</h3>
+      <p class="sheet-actions"><button type="button" class="print-button" data-print-part="whale-list">Print the list</button> <span>All {{ fam.count.all }} species by family.</span></p>
+      <details class="src-fold"><summary>See the {{ fam.count.all }} names</summary>
+        <div class="tick-sheet" id="whale-list">
+          <p class="tick-title">Whales, dolphins and porpoises: {{ fam.count.all }} species in 14 families</p>
+          <div class="tick-cols">{% for g in fam.groups %}<p class="tick-group">{{ g.name }}: {{ fam.count[g.id] }}</p>
+          {% for f in fam.families %}{% if f.group == g.id %}<div class="tick-fam{% if f.species.length > 12 %} tick-fam--long{% endif %}"><p><strong>{{ f.name }}</strong> (<em>{{ f.sci }}</em>)</p><ul>{% for s in f.species %}<li>{{ s }}{% if s == "Baiji" %} (probably extinct){% endif %}</li>{% endfor %}</ul></div>{% endif %}{% endfor %}{% endfor %}</div>
+          <p class="tick-foot">Species assessed by the IUCN Cetacean Specialist Group, as read in December 2026. It recognizes one more. From {{ site.url | replace("https://", "") }}{{ page.url }}</p>
+        </div>
+      </details>
+
+      <h2 id="beach">If the whale is on a beach</h2>
+      <p>Keep people and dogs back, stay clear of the tail, and never try to push it into the water. Follow <a href="/conservation/stranded-whale-or-dolphin/">what to do for a stranded whale or dolphin</a>, which has the number to call. Report a dead one too.</p>
 
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
@@ -46,35 +96,27 @@ permalink: /marine-mammals/types-of-whales/
         {% include "start-with-mb.njk" %}
       </aside>
 
-      <h2>Whales by size</h2>
-      <table class="facts">
-        <thead><tr><th scope="col">Whale</th><th scope="col">Type</th><th scope="col">Maximum length</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><a href="/marine-mammals/blue-whale/">Blue whale</a></th><td>Baleen</td><td>About 110 ft (33.5 m)</td></tr>
-          <tr><th scope="row">Fin whale</th><td>Baleen</td><td>85 ft (26 m)</td></tr>
-          <tr><th scope="row"><a href="/marine-mammals/sperm-whale/">Sperm whale</a></th><td>Toothed</td><td>79 ft (24 m), one male in whaling records. A typical male is about 52 ft (16 m)</td></tr>
-          <tr><th scope="row"><a href="/marine-mammals/humpback-whale/">Humpback whale</a></th><td>Baleen</td><td>About 60 ft (18.3 m)</td></tr>
-          <tr><th scope="row"><a href="/marine-mammals/orca/">Orca</a></th><td>Toothed (dolphin)</td><td>32 ft (9.8 m)</td></tr>
-          <tr><th scope="row"><a href="/marine-mammals/beluga-whale/">Beluga whale</a></th><td>Toothed</td><td>16 ft (4.9 m)</td></tr>
-        </tbody>
-      </table>
-      <p class="source-note">Lengths from NOAA Fisheries species profiles; the fin whale figure is the top of NOAA's range, and the sperm whale record is from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4304853/">McClain and others (2015)</a>. See them to scale in the <a href="/tools/whale-size-comparison/">whale size comparison</a>.</p>
-
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">{% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}</dl>
-      <h2>Sources</h2>
-      <ul class="sources">
-        <li><a href="https://www.amnh.org/explore/news-blogs/whale-classification-baleen-toothed">American Museum of Natural History: What are whales?</a></li>
-        <li><a href="https://www.ifaw.org/journal/types-of-whales">IFAW: Types of whales</a></li>
-        <li><a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN SSC Cetacean Specialist Group: Red List status of cetaceans</a></li>
-        <li><a href="https://www.fisheries.noaa.gov/species/fin-whale">NOAA Fisheries: Fin whale</a> and the other species profiles linked above</li>
-      </ul>
+      {% include "quiz.njk" %}
+      <p class="sheet-actions"><button type="button" class="print-button" data-print-part="quiz-sheet">Print the question sheet</button> <span>For a classroom: ten questions, with the answers on a separate page.</span></p>
+      <details class="src-fold"><summary>See the question sheet and answers</summary>
+        <div class="quiz-sheet" id="quiz-sheet">
+          <p class="tick-title">Which whale is it?</p>
+          <p class="quiz-name">Name</p>
+          <ol>{% for q in whaleQuiz %}<li><p>{{ q.q }}</p><ul>{% for o in q.options %}<li>{{ "ABCD"[loop.index0] }}. {{ o }}</li>{% endfor %}</ul></li>{% endfor %}</ol>
+          <div class="quiz-answers"><p class="tick-title">Answers</p>
+          <ol>{% for q in whaleQuiz %}<li><strong>{{ "ABCD"[q.answer] }}. {{ q.options[q.answer] }}.</strong> {{ q.why }}</li>{% endfor %}</ol>
+          <p class="tick-foot">From {{ site.url | replace("https://", "") }}{{ page.url }}</p></div>
+        </div>
+      </details>
+      {% set quizItems = false %}
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">Whale profiles</p>
-      <ul>{% for o in species %}<li><a href="/marine-mammals/{{ o.slug }}/">{{ o.name }}</a></li>{% endfor %}</ul>
+      <ul>{% for o in species %}{% if o.slug != "manatee" %}<li><a href="/marine-mammals/{{ o.slug }}/">{{ o.name }}</a></li>{% endif %}{% endfor %}</ul>
+      <p class="side-head">Tell apart</p>
+      <ul><li><a href="/compare/dolphin-vs-porpoise/">Dolphin vs porpoise</a></li><li><a href="/marine-mammals/are-orcas-dolphins/">Are orcas dolphins?</a></li><li><a href="/tools/what-could-i-see/">What could I see?</a></li></ul>
       <p class="side-head">The book</p>
       <a class="side-book" href="/books/{{ b.slug }}/" aria-label="{{ b.title }}">{% include "cover.njk" %}</a>
     </aside>
