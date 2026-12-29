@@ -12,7 +12,7 @@ Tick a page when its pair is pushed and reported.
 | --- | --- | --- | --- |
 | 1 | `animals-pair-1` | [x] Hawksbill, [x] Loggerhead | Merged to main on 28 December 2026, after nine fixes |
 | 2 | `animals-pair-2` | [x] Manatee, [x] Humpback | Merged to main on 28 December 2026 |
-| 3 | `animals-pair-3` | [x] Beluga, [x] Sperm whale | Pushed for review on 28 December 2026, with the pair 2 fixes in their own commit. Not merged |
+| 3 | `animals-pair-3` | [x] Beluga, [x] Sperm whale | Merged to main on 28 December 2026, after three fixes. Still to do: host the NOAA beluga and sperm whale sound clips |
 | 4 | | [ ] Green turtle, [ ] Kemp's ridley | Not started |
 | 5 | | [ ] Olive ridley, [ ] Flatback | Not started |
 

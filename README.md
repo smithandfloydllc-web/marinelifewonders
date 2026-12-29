@@ -226,7 +226,7 @@ The beluga and sperm whale pages (`src/_includes/species-beluga-whale.njk`, `spe
 | The giant squid (`.sq-`), the head cutaway (`.spm-`), the dive to scale (`.sw-dive`) and ten seconds of clicking (`.sw-clicks`) | drawn in the sperm whale page itself |
 | The numbers and labels | `beluga-whale` and `sperm-whale` in `src/_data/animalDisplays.json` |
 
-- In a number box (`figureRow`), put a short figure in `value` and its unit in `unit`. The unit is set small on the same line. Never put a phrase such as "Up to 8 hours" in `value`: say "at most" in the label.
+- In a number box (`figureRow`), put a short figure in `value` and its unit in `unit`. The unit is set small on the same line. Never put a phrase such as "Up to 8 hours" in `value`: say "at most" in the label. For a rounded figure add `"about": true`, which sets a small "about" before the number. Never end a label with ", about". When a label also gives the metric figure, put it last, in brackets.
 - `surface` takes an optional view box. A page about one whale zooms in to 40 feet of sea and leaves out the "Whale" column.
 - In the sperm whale's dive drawing, 1 unit down is 30 m and 1.85 units across is one minute.
 - Britain and Ireland sections cover England, Scotland, Wales, Northern Ireland and Ireland: the law, who to call for a live animal, and who to call for a dead one.

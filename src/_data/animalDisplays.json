@@ -404,7 +404,7 @@
       { "value": "3 to 5", "label": "nests in a season" },
       { "value": "2", "unit": "weeks", "label": "between nests" },
       { "value": "130 to 160", "label": "eggs in a nest" },
-      { "value": "60", "unit": "days", "label": "to hatch, about" }
+      { "about": true, "value": "60", "unit": "days", "label": "to hatch" }
     ],
     "depth": {
       "title": "How deep does a hawksbill dive?",
@@ -448,7 +448,7 @@
       "items": [
         { "label": "Typical shell", "value": "3", "unit": "ft", "note": "92 cm, southeastern US" },
         { "label": "Adult weight", "value": "200–350", "unit": "lb", "note": "91 to 159 kilograms" },
-        { "label": "First nest", "value": "35", "unit": "years", "note": "the age a female matures, about" },
+        { "label": "First nest", "value": "35", "unit": "years", "note": "about the age a female matures" },
         { "label": "Florida nests, 2025", "value": "100,951", "note": "the state's count" }
       ]
     },
@@ -559,7 +559,7 @@
     },
     "you": { "m": 15, "ft": 49, "name": "a 49-foot humpback", "noun": "whale", "cm": 170, "feet": 5, "inches": 7 },
     "flipper": [
-      { "value": "8%", "label": "more lift, nearly" },
+      { "value": "Nearly 8%", "label": "more lift" },
       { "value": "40%", "label": "steeper angle before the knobbed flipper stalled" },
       { "value": "32%", "label": "less drag, at most" }
     ],
@@ -704,7 +704,7 @@
       ]
     },
     "breeding": [
-      { "value": "13", "unit": "months", "label": "pregnancy, about" },
+      { "about": true, "value": "13", "unit": "months", "label": "pregnancy" },
       { "value": "One", "label": "calf at a time. Twins are rare" },
       { "value": "1 to 2", "unit": "years", "label": "a calf stays with its mother" },
       { "value": "2 to 2.5", "unit": "years", "label": "between calves, and sometimes much longer" }
@@ -818,7 +818,7 @@
     },
     "calves": [
       {"value": "6 to 14", "unit": "years", "label": "females mature, males a little later"},
-      {"value": "15", "unit": "months", "label": "pregnancy, about"},
+      {"about": true, "value": "15", "unit": "months", "label": "pregnancy"},
       {"value": "2", "unit": "years", "label": "a calf nurses, at least"},
       {"value": "2 to 3", "unit": "years", "label": "between calves"}
     ],
@@ -835,15 +835,15 @@
       "title": "Sperm whales at a glance",
       "items": [
         {"label": "Adult male", "value": "52", "unit": "ft", "note": "16 meters. Females are about 36 feet (11 m)"},
-        {"label": "Food a day, big male", "value": "3,470", "unit": "lb", "note": "about 1.6 tonnes, by estimate"},
+        {"label": "Food a day", "value": "3,470", "unit": "lb", "note": "big male, by estimate (1.6 tonnes)"},
         {"label": "Deepest tagged dive", "value": "6,109", "unit": "ft", "note": "1,862 meters, off Norway"},
-        {"label": "Alive today", "value": "845,000", "note": "about, from 1.95 million in 1710"}
+        {"label": "Alive today", "value": "845,000", "note": "an estimate, down from 1.95 million in 1710"}
       ]
     },
     "you": {"m": 16, "ft": 52, "name": "a 52-foot sperm whale", "noun": "whale", "cm": 170, "feet": 5, "inches": 7},
     "food": [
-      {"value": "990", "unit": "lb", "label": "(450 kg) a day for a female, about"},
-      {"value": "3,470", "unit": "lb", "label": "(1.6 tonnes) a day for a big male, about"}
+      {"about": true, "value": "990", "unit": "lb", "label": "a day for a female (450 kg)"},
+      {"about": true, "value": "3,470", "unit": "lb", "label": "a day for a big male (1.6 tonnes)"}
     ],
     "prey": {
       "max": 100,
