@@ -3,61 +3,70 @@ layout: base.njk
 kind: article
 title: "Mariana Trench Animals: What Lives in the Deepest Trench"
 metaTitle: "Mariana Trench Animals: What Lives at the Bottom? | Marine Life Wonders"
-description: "What lives in the Mariana Trench? The Mariana snailfish, scavenging amphipods, giant single-celled xenophyophores, foraminifera and thousands of microbes, with the original research for each."
+description: "What lives at the bottom of the Mariana Trench: snailfish, giant amphipods, sea cucumbers and single cells as big as your hand, each drawn with its real size and the depth where it was found."
 modified: 2026-12-29
 aboutName: "Mariana Trench"
 aboutWiki: "https://en.wikipedia.org/wiki/Mariana_Trench"
-faq:
-  - ["What animals live in the Mariana Trench?", "The Mariana snailfish and scavenging amphipods, plus giant single-celled xenophyophores, foraminifera and thousands of species of microbes."]
-  - ["What is the deepest animal in the Mariana Trench?", "Scavenging amphipods have been collected from more than 10,000 meters down, and single-celled foraminifera live in the mud of the Challenger Deep itself. The deepest fish there, the Mariana snailfish, lives down to about 8,000 meters."]
-  - ["Is there plastic in the Mariana Trench?", "Yes. A 2019 study found microplastics or synthetic fibers in every amphipod examined from the trench, and in 1998 a research robot saw a plastic bag in the trench at 10,898 meters (35,755 feet)."]
-  - ["How was the Mariana Trench formed?", "By subduction: the Pacific Plate is diving beneath the Philippine Sea Plate and down into Earth's mantle."]
 permalink: /deep-sea/mariana-trench-animals/
 ---
+{% from "deep-art.njk" import animalCard %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
+{% set marks = [] %}{% for a in trenchAnimals %}{% set marks = (marks.push({ n: loop.index, d: a.d }), marks) %}{% endfor %}
 <article class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Mariana Trench animals</nav>
-  <p class="eyebrow eyebrow--dark">The deepest trench</p>
+  <p class="eyebrow eyebrow--dark">Life in the deepest trench</p>
   <h1>Mariana Trench animals</h1>
-  <p class="lead">The Mariana Trench is a crescent-shaped scar in the western Pacific seafloor, east of the Philippines, about 2,550 kilometers (1,580 miles) long and 69 kilometers (43 miles) wide on average (<a href="https://www.ncei.noaa.gov/node/239">NOAA NCEI</a>). Its deepest point, the <a href="/deep-sea/challenger-deep/">Challenger Deep</a>, is the deepest place in the ocean. Despite crushing pressure, total darkness and near-freezing water, it is home to fish, crustaceans, giant single cells and thousands of microbes.</p>
+  <p class="lead">Small shrimp-like amphipods, sea cucumbers and giant single cells live at the very bottom of the Mariana Trench. Fish do not get that far: the deepest one seen in the trench, a snailfish, was at 26,800 feet (8,178 meters), about three-quarters of the way down.</p>
   </header>
+
+  <figure class="trench trench--marks">
+    <div class="trench-wide">{{ seaTool.trench({ from: -44, to: 26, w: 960, marks: marks, id: "ma" }) | safe }}</div>
+    <div class="trench-narrow">{{ seaTool.trench({ from: -37, to: 3, w: 340, marks: marks, id: "mb" }) | safe }}</div>
+    <ol class="trench-key">{% for a in trenchAnimals %}<li><a href="#{{ a.id }}">{{ a.name }}</a></li>{% endfor %}</ol>
+    <figcaption>The real shape of the trench, with nothing stretched. Each dot is the greatest depth at which that creature has been recorded here. The dashed line is 19,700 feet (6,000 meters). Drawn by Marine Life Wonders from <a href="{{ trenchShape.src[1] }}">{{ trenchShape.src[0] }}</a>.</figcaption>
+  </figure>
+
   <div class="species-grid">
     <div class="species-main">
-      <h2>What lives in the Mariana Trench</h2>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Life form</th><th scope="col">What it is</th><th scope="col">Where</th></tr></thead>
-        <tbody>
-          {% for t in deepSea.trench %}<tr><th scope="row"><a href="#{{ t.id }}">{{ t.name }}</a></th><td>{{ t.sci }}</td><td>{{ t.depth }}</td></tr>{% endfor %}
-        </tbody>
-      </table>
-      </div>
+      <h2>How big are they?</h2>
+      <p>Smaller than most people expect. Here they are beside a hand, all to one scale.</p>
+      {{ seaTool.lineup([
+        { shape: "rattail", cm: 77, label: "Rattail", size: "30 in (77 cm)" }, { shape: "giantAmphipod", cm: 34, label: "Supergiant amphipod", size: "13 in (34 cm)" }, { shape: "snailfish", cm: 23.5, label: "Mariana snailfish", size: "9 in (24 cm)" },
+        { shape: "xenophyophore", cm: 10, label: "Xenophyophore", size: "4 in (10 cm)" }, { shape: "seaCucumber", cm: 8, label: "Sea cucumber", size: "3 in (8 cm)" }, { shape: "plasticAmphipod", cm: 4.8, label: "Plastic amphipod", size: "1.9 in (4.8 cm)" },
+        { shape: "amphipod", cm: 4, label: "Hirondellea", size: "1.6 in (4 cm)" }, { shape: "hunterAmphipod", cm: 2.4, label: "Hunting amphipod", size: "1 in (2.4 cm)" } ]) | safe }}
 
-      {% for t in deepSea.trench %}
-      <section class="creature" id="{{ t.id }}">
-        <h3>{{ loop.index }}. {{ t.name }} <em class="creature-sci">{{ t.sci }}</em></h3>
-        <p>{{ t.text | safe }} <span class="creature-src">Source{% if t.src2 %}s{% endif %}: <a href="{{ t.src[1] }}">{{ t.src[0] }}</a>{% if t.src2 %}; <a href="{{ t.src2[1] }}">{{ t.src2[0] }}</a>{% endif %}</span></p>
-      </section>
-      {% if loop.first %}
+      <h2>Who lives there, from the top down</h2>
+      <p>The numbers match the drawing above. Numbers 7 and 8 are not animals. Each one is a single living cell, even though some are bigger than the animals around them.</p>
+      <ol class="das">
+        {% for a in trenchAnimals %}{{ animalCard(a, seaTool.art, loop.index) }}{% if loop.index == 5 %}
+      </ol>
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
         <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} follows the exploration of the ocean all the way down to its deepest trenches.</p>
         {% include "start-with-mb.njk" %}
       </aside>
-      {% endif %}
-      {% endfor %}
+      <ol class="das" start="6">{% endif %}{% endfor %}
+      </ol>
+      <p class="source-note">Our own drawings, made from written descriptions. No one has published the living color of some of these creatures, so theirs are plain.</p>
 
-      <h2>How the trench formed</h2>
-      <p>The trench marks a subduction zone, where one of Earth's tectonic plates dives beneath another. Here the Pacific Plate is sinking beneath the Philippine Sea Plate and down into the mantle (<a href="https://oceanexplorer.noaa.gov/okeanos/explorations/ex1605/background/geology/welcome.html">NOAA Ocean Exploration</a>; <a href="https://www.ncei.noaa.gov/node/239">NOAA NCEI</a>).</p>
+      <h2>Is there a fish at the very bottom?</h2>
+      <p>Almost certainly not. In 1960 Jacques Piccard, one of the first two people to <a href="/deep-sea/challenger-deep/">reach the bottom</a>, reported a flat fish about a foot long. He had no photograph, and the mud was stirred up. Nobody has seen a fish there since (<a href="https://nautil.us/this-legendary-deep_sea-fish-sighting-continues-to-be-debated-after-60-years-235601">Nautilus</a>).</p>
+      <p>What people do find is smaller. In 2020 the crews of the Chinese submersible <em>Fendouzhe</em> photographed sea cucumbers, worms and amphipods around the Challenger Deep. In places there were two to four worms and sea cucumbers on every square meter of mud (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8454626/">Du and others, 2021</a>).</p>
+      <p>There is a reason to doubt that any fish could live there. Deep-sea fish carry a chemical called TMAO that steadies their proteins against pressure. The deeper the fish, the more it has, and the saltier its body becomes. At about 27,000 feet (8,200 meters) a fish would be as salty as the sea and would start to take on water. No fish has ever been found below about 27,600 feet (8,400 meters) (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3970477/">Yancey and others, <cite>PNAS</cite>, 2014</a>). A 2025 study questions how neatly TMAO follows depth, so this is the leading idea and not the last word (<a href="https://europepmc.org/article/MED/40054449"><cite>Cell</cite>, 2025</a>).</p>
+      <p>The deepest fish ever filmed, another snailfish, was in a trench off Japan at 27,349 feet (8,336 meters) (<a href="https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish">University of Western Australia</a>). See more <a href="/ocean-animal-records/">ocean animal records</a>.</p>
 
-      <h2>Is the trench protected?</h2>
-      <p>Much of it is. In January 2009 the United States established the Mariana Trench Marine National Monument, about 95,216 square miles (246,608 square kilometers) of submerged lands and waters in the Mariana Archipelago, managed jointly by NOAA, the US Fish and Wildlife Service and the government of the Commonwealth of the Northern Mariana Islands (<a href="https://www.fisheries.noaa.gov/pacific-islands/habitat-conservation/mariana-trench-marine-national-monument">NOAA Fisheries</a>).</p>
+      <h2>What do they eat?</h2>
+      <p>Everything starts at the surface. Dead plankton, droppings and whole carcasses sink for miles, and the trench catches them like a funnel. Mud also slides down its sides (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8454626/">review of trench science, 2021</a>). Amphipods and sea cucumbers eat what lands. Snailfish eat the amphipods.</p>
+      <p>The mud itself is alive too. In 2025 scientists reported 7,564 species of microbes from the floor of this trench and the deep sea nearby. Nearly 9 in 10 were new (<a href="https://europepmc.org/article/MED/40054447">Xiao and others, <cite>Cell</cite>, 2025</a>). In 2026 another team described 32 kinds of animals and other life, most of them new and only millimeters long, living on rocks 29,500 to 35,755 feet (9,000 to 10,898 meters) down in this trench and one near New Zealand (<a href="https://nora.nerc.ac.uk/id/eprint/541737/">Song and others, <cite>Science</cite>, 2026</a>).</p>
 
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
+      <h2 id="plastic">Has pollution reached the trench?</h2>
+      <p>Yes. A robot saw a plastic bag at 35,755 feet (10,898 meters) in 1998 (<a href="https://repository.library.noaa.gov/view/noaa/66791/noaa_66791_DS1.pdf">Fuller and others, 2024 (PDF)</a>). Every amphipod that one team examined from the trench had tiny plastics or synthetic fibers in its gut (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6408374/">Jamieson and others, 2019</a>). Amphipods from the bottom also carry PCBs, industrial chemicals banned since the 1970s (<a href="https://www.nature.com/articles/s41559-016-0051">Jamieson and others, 2017</a>).</p>
+
+      <h2>Where is the trench, and how did it form?</h2>
+      <p>It curves through the western Pacific, east of the Philippines, for about 1,580 miles (2,550 kilometers). On average it is 43 miles (69 kilometers) wide (<a href="https://www.ncei.noaa.gov/node/239">NOAA NCEI</a>). It marks a subduction zone, where one of the plates that make up Earth's surface dives beneath another. Here the Pacific Plate is sinking under the Philippine Sea Plate (<a href="https://oceanexplorer.noaa.gov/okeanos/explorations/ex1605/background/geology/welcome.html">NOAA Ocean Exploration</a>).</p>
+      <p>Much of it is protected. The Mariana Trench Marine National Monument, created by the United States in 2009, covers about 95,216 square miles (246,608 square kilometers), an area a little larger than the United Kingdom (<a href="https://www.fisheries.noaa.gov/pacific-islands/habitat-conservation/mariana-trench-marine-national-monument">NOAA Fisheries</a>).</p>
+      <p>To see how the trench compares with the rest of the sea, visit the <a href="/ocean-zones/">five ocean zones</a>.</p>
       {% include "page-tools.njk" %}
       <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>

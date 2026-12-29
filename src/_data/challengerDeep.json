@@ -1,0 +1,48 @@
+{
+ "descent": {
+  "note": "Pace of the 1960 dive from EBSCO Research Starters: began 8:23 a.m., 200 feet a minute for the first 26,000 feet, bottom at 1:06 p.m. at 35,800 feet. points are [minutes, feet]. Times of the marks are worked out from that pace.",
+  "points": [[0, 0], [130, 26000], [283, 35800]],
+  "marks": [
+   { "min": 3, "t": "0:03", "ft": 660, "m": 200, "text": "Too dark for plants to grow." },
+   { "min": 17, "t": "0:17", "ft": 3300, "m": 1000, "text": "The last trace of sunlight." },
+   { "min": 60, "t": "1:00", "ft": 12080, "m": 3682, "text": "The ocean's average depth." },
+   { "min": 99, "t": "1:39", "ft": 19700, "m": 6000, "text": "Below most of the world's seafloor. Only trenches go on." },
+   { "min": 130, "t": "2:10", "ft": 26000, "m": 7925, "text": "From here the crew drop iron weights to slow down." },
+   { "min": 206, "t": "3:26", "ft": 30800, "m": 9400, "text": "A loud bang. A window in the flooded entrance tunnel has cracked." },
+   { "min": 283, "t": "4:43", "ft": 35800, "m": 10910, "text": "The bottom, at 1:06 p.m." }
+  ]
+ },
+ "measured": {
+  "from": 10890, "to": 11020,
+  "rows": [
+   { "who": "Pressure sensors, 2020", "d": 10935, "lo": 10929, "hi": 10941, "text": "10,935 m, give or take 6", "ft": "35,876 ft", "ours": true },
+   { "who": "Sonar, 2023", "d": 10927, "lo": 10914, "hi": 10932, "text": "10,927 m (10,914 to 10,932)", "ft": "35,850 ft" },
+   { "who": "Sonar, 2019", "d": 10924, "lo": 10909, "hi": 10939, "text": "10,924 m, give or take 15", "ft": "35,840 ft" },
+   { "who": "Echoes of a bursting glass ball, 2014", "d": 10983, "lo": 10977, "hi": 10989, "text": "10,983 m, give or take 6", "ft": "36,033 ft" },
+   { "who": "Sonar, 2010", "d": 10984, "lo": 10959, "hi": 11009, "text": "10,984 m, give or take 25", "ft": "36,037 ft" }
+  ]
+ },
+ "dives": [
+  { "year": "1960", "rows": [["January 23", "Jacques Piccard and Don Walsh, the first", "Trieste", "ebsco"]] },
+  { "year": "2012", "rows": [["March 26", "James Cameron, the first alone", "Deepsea Challenger", "natgeo"]] },
+  { "year": "2019", "rows": [["April 28 and May 1", "Victor Vescovo, alone both times", "Limiting Factor", "maritime"], ["May 3", "Patrick Lahey and Jonathan Struwe", "Limiting Factor", "maritime"], ["May 5", "Patrick Lahey and John Ramsay", "Limiting Factor", "maritime"]] },
+  { "year": "2020", "rows": [["June 7", "Kathryn Sullivan, the first woman, with Vescovo", "Limiting Factor", "c20"], ["June 12", "Vanessa O'Brien, with Vescovo", "Limiting Factor", "c20"], ["June 14", "John Rost, with Vescovo", "Limiting Factor", "c20"], ["June 20", "Kelly Walsh, son of Don Walsh, with Vescovo", "Limiting Factor", "c20"], ["June 22", "Ying-Tsong Lin, with Vescovo", "Limiting Factor", "whoi"], ["June 26", "Jim Wigginton, with Vescovo", "Limiting Factor", "c20"], ["November 10", "Zhang Wei, Zhao Yang and a second pilot", "Fendouzhe", "cas", "cctv"], ["November 19", "He Lisheng, Ye Yanying and Wang Zhiqiang", "Fendouzhe", "cas"]] },
+  { "year": "2021", "rows": [["March 1", "Richard Garriott, with Vescovo", "Limiting Factor", "c21"], ["March 3", "Michael Dubno, with Vescovo", "Limiting Factor", "c21"], ["March 5", "Hamish Harding, with Vescovo", "Limiting Factor", "c21"], ["March 11", "Nicole Yamase, with Vescovo", "Limiting Factor", "c21"], ["April 8", "Rob McCallum and Tim Macdonald", "Limiting Factor", "divernet1"], ["April", "Larry Connor and Patrick Lahey", "Limiting Factor", "divernet2"]] },
+  { "year": "2022", "rows": [["July 5", "Jim Kitchen and Tim Macdonald", "Limiting Factor", "kitchen"], ["July", "Dylan Taylor, with Vescovo", "Limiting Factor", "taylor"], ["July 12", "Dawn Wright, with Vescovo", "Limiting Factor", "wright"]] }
+ ],
+ "src": {
+  "ebsco": ["EBSCO Research Starters", "https://www.ebsco.com/research-starters/history/trieste-dive"],
+  "natgeo": ["National Geographic", "https://www.nationalgeographic.com/adventure/article/120325-james-cameron-mariana-trench-challenger-deepest-returns-science-sub"],
+  "maritime": ["Five Deeps Expedition dive list, The Maritime Executive", "https://maritime-executive.com/article/deepest-ever-submarine-dive-made-by-five-deeps-expedition"],
+  "c20": ["Caladan Oceanic, June 2020 (PDF)", "https://caladanoceanic.com/wp-content/uploads/2020/06/PhaseV_1_2CombinedRelease_FINAL.pdf"],
+  "whoi": ["Woods Hole Oceanographic Institution", "https://www.whoi.edu/press-room/news-release/whoi-researcher-dives-to-challenger-deep/"],
+  "cas": ["Chinese Academy of Sciences (in Chinese)", "https://ioa.cas.cn/mtbd/202407/t20240730_7238099.html"],
+  "cctv": ["CCTV (in Chinese)", "https://m.news.cctv.com/2020/11/10/ARTIOfV63qucTIex8wN2scXm201110.shtml"],
+  "c21": ["Caladan Oceanic, March 2021 (PDF)", "https://caladanoceanic.com/wp-content/uploads/2021/03/2021_ChallengerDeep_Release_FINAL.pdf"],
+  "divernet1": ["Divernet, April 2021", "https://divernet.com/scuba-news/two-good-mates-dive-to-deepest-point/"],
+  "divernet2": ["Divernet, May 2021", "https://divernet.com/2021/05/03/deep-sub-divers-strike-fish-gold/"],
+  "kitchen": ["Jim Kitchen's own account", "https://blog.geogarage.com/2022/08/ive-been-to-deepest-point-of-oceanheres.html"],
+  "taylor": ["Dylan Taylor's own account", "https://spaceref.com/science-and-exploration/dylan-taylor-diving-to-the-challenger-deep-while-reaching-above-the-sky/"],
+  "wright": ["Mongabay, August 2022", "https://news.mongabay.com/2022/08/weve-got-to-help-the-oceans-to-help-us-qa-with-deep-sea-explorer-dawn-wright/"]
+ }
+}

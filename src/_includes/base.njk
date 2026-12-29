@@ -55,7 +55,8 @@
   </div>
 </header>
 <main id="main" data-pagefind-body>
-{{ content | safe }}
+{% if shareImage %}<!-- share: {{ shareImage }} -->
+{% endif %}{{ content | safe }}
 </main>
 <p class="sr-only" role="status" id="sr-status"></p>
 <footer class="site-footer">

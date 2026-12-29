@@ -84,6 +84,10 @@ export default function (eleventyConfig) {
     } else if (head) {
       [name] = slugsIn(head[0]);
       alt = photos[name].alt;
+    } else if (content.includes('<!-- share: ')) {
+      // A guide whose photo is further down names it in its front matter: shareImage: trieste-1960
+      [, name] = content.match(/<!-- share: ([a-z0-9-]+) -->/);
+      alt = photos[name].alt;
     }
     if (!name) return content;
     if (!fs.existsSync(new URL(`./src/img/og/${name}.jpg`, import.meta.url))) {

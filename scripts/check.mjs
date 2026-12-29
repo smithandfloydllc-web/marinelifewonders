@@ -132,6 +132,16 @@ for (const f of files) {
       if (!after.toLowerCase().startsWith(press.toLowerCase())) errors.push(`${rel}: ${m[1]} is shown without "${press}"`);
     }
   }
+  // One figure for the Challenger Deep across the site: 10,935 m (35,876 ft). Only its own page compares the other measurements.
+  // 35,800 ft is what the crew of the Trieste reached in 1960 and 10,898 m is where a plastic bag was seen, so neither is caught here. Nor is 10,929 m, where an amphipod was trapped.
+  if (rel.replace(/\\/g, '/') !== '/deep-sea/challenger-deep/index.html') {
+    for (const m of html.matchAll(/\b(10,9(?:0[89]|1\d|2[0-8]|8\d|9\d)|10,86\d|10,971|35,8[1-6]\d|35,79\d|36,0\d\d|36,2\d\d) ?(m\b|meters?|ft\b|feet)/g)) {
+      errors.push(`${rel}: "${m[0]}" is not this site's figure for the Challenger Deep (10,935 meters, 35,876 feet)`);
+    }
+    for (const m of html.matchAll(/\b(3,688|3,68[013-9]|3,700|3,800|12,100|12,000|12,500) ?(m\b|meters?|ft\b|feet)[^.<]{0,40}average|average[^.<\d]{0,60}\b(3,688|3,700|3,800|12,100|12,000|12,500) ?(m\b|meters?|ft\b|feet)/gi)) {
+      errors.push(`${rel}: "${m[0]}" is not this site's figure for the average depth (3,682 meters, 12,080 feet)`);
+    }
+  }
   for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
     if (!exists(m[1])) errors.push(`${rel}: broken internal link ${m[1]}`);
   }

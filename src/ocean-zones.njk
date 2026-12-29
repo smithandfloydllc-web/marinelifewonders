@@ -3,110 +3,127 @@ layout: base.njk
 kind: article
 title: "Ocean Zones: The 5 Layers of the Ocean, Explained"
 metaTitle: "Ocean Zones: The 5 Layers of the Ocean (with Depths) | Marine Life Wonders"
-description: "The ocean has five depth zones: sunlight, twilight, midnight, abyssal and hadal. The depth, light, temperature and pressure of each, with a to-scale diagram and NOAA sources."
+description: "The five ocean zones are sunlight, twilight, midnight, abyssal and hadal. See how deep each one goes, who lives there at real size, and test which colors vanish first underwater."
+modified: 2026-12-29
 aboutName: "Pelagic zone"
 aboutWiki: "https://en.wikipedia.org/wiki/Pelagic_zone"
-faq:
-  - ["What are the 5 zones of the ocean?", "The sunlight (epipelagic) zone from the surface to 200 m, the twilight (mesopelagic) zone to 1,000 m, the midnight (bathypelagic) zone to 4,000 m, the abyssal (abyssopelagic) zone to 6,000 m, and the hadal (hadalpelagic) zone below 6,000 m in the deep trenches."]
-  - ["Which ocean zone has the most life?", "The sunlight zone, where enough light reaches for photosynthesis. Most marine life is concentrated in the shallow waters of the continental shelf."]
-  - ["How deep is the ocean on average?", "About 3,682 meters (12,080 feet), according to NOAA. The deepest point, the Challenger Deep in the Mariana Trench, is about 10,935 meters (35,876 feet) deep."]
-  - ["How much pressure is there at the bottom of the ocean?", "Pressure rises by about one atmosphere for every 10 meters of depth. At the bottom of the Mariana Trench it exceeds 8 tons per square inch, about a thousand times the pressure at sea level."]
+shareImage: deep-sea-jelly
 permalink: /ocean-zones/
 ---
-{% from "pic.njk" import pic, thumb, headPhoto %}
+{% from "pic.njk" import figPhoto %}{% from "deep-art.njk" import animalCard %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
+{% set COLORS = ["red", "orange", "yellow", "green", "blue", "white"] %}{% set DEPTHS = [[0, "0"], [5, "16"], [10, "33"], [20, "66"], [50, "164"], [100, "328"]] %}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Ocean zones</nav>
   <p class="eyebrow eyebrow--dark">Layers of the ocean</p>
   <h1>Ocean zones: the five layers of the ocean</h1>
-  <p class="lead">Scientists divide the open ocean into five zones by depth: the sunlight, twilight, midnight, abyssal and hadal zones. Each one is darker, colder and under more pressure than the one above it, and each is home to different life (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>).</p>
-  </div>
-  {{ headPhoto("deep-sea-jelly", photos["deep-sea-jelly"]) }}
+  <p class="lead">The ocean has five layers, called the sunlight, twilight, midnight, abyssal and hadal zones. Each one is darker, colder and under more pressure than the one above it, and each has its own animals.</p>
   </header>
 
-  <figure class="zones-figure">
-    <svg viewBox="0 0 900 620" role="img" aria-labelledby="zt zd">
-      <title id="zt">The five ocean zones drawn to scale</title>
-      <desc id="zd">A cross-section from the surface to 11,000 meters. Sunlight zone 0 to 200 m, twilight zone 200 to 1,000 m, midnight zone 1,000 to 4,000 m, abyssal zone 4,000 to 6,000 m, hadal zone 6,000 m to about 11,000 m. The average ocean depth of 3,682 m and the Titanic wreck at 3,800 m are marked.</desc>
-      {% set top = 30 %}{% set k = 0.05 %}
-      <rect x="0" y="0" width="900" height="620" fill="#F8FAFA"/>
-      <rect x="120" y="30" width="560" height="10" fill="#83C5BE"/>
-      <rect x="120" y="40" width="560" height="40" fill="#167D8D"/>
-      <rect x="120" y="80" width="560" height="150" fill="#103B50"/>
-      <rect x="120" y="230" width="560" height="100" fill="#0b2c3e"/>
-      <rect x="120" y="330" width="560" height="250" fill="#071D2B"/>
-      <path d="M120 330 H430 L470 580 H510 L540 330 H680 V580 H120Z" fill="#DCCDB5" opacity=".25"/>
-      <g font-family="Source Sans 3, sans-serif" font-size="14" fill="#203540" text-anchor="end">
-        <text x="110" y="35">0 m</text><text x="110" y="84">1,000 m</text><text x="110" y="234">4,000 m</text><text x="110" y="334">6,000 m</text><text x="110" y="584">11,000 m</text>
-      </g>
-      <g font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600" fill="#fff">
-        <text x="140" y="66">Twilight zone</text><text x="140" y="160">Midnight zone</text><text x="140" y="285">Abyssal zone</text><text x="140" y="460">Seafloor</text>
-      </g>
-      <g font-family="Source Sans 3, sans-serif" font-size="13" fill="#E7F3F2">
-        <text x="140" y="182">Dark all the time; about 4°C (39°F)</text><text x="140" y="305">Pitch black; near freezing</text><text x="140" y="482">The hadal zone exists only in trenches</text>
-      </g>
-      <line x1="690" y1="34" x2="720" y2="34" stroke="#167D8D" stroke-width="2"/><text x="726" y="38" font-family="Source Sans 3, sans-serif" font-size="13" fill="#203540">Sunlight zone (0–200 m)</text>
-      <g stroke="#E58B76" stroke-width="2" stroke-dasharray="5 4"><line x1="120" y1="214" x2="680" y2="214"/></g>
-      <text x="690" y="210" font-family="Source Sans 3, sans-serif" font-size="13" fill="#203540">Average depth</text><text x="690" y="225" font-family="Source Sans 3, sans-serif" font-size="13" fill="#4d6470">3,682 m (12,080 ft)</text>
-      <circle cx="600" cy="220" r="5" fill="#E58B76"/><text x="690" y="246" font-family="Source Sans 3, sans-serif" font-size="13" fill="#203540">Titanic wreck, 3,800 m</text>
-      <line x1="605" y1="222" x2="686" y2="242" stroke="#E58B76" stroke-width="1"/>
-      <line x1="505" y1="450" x2="686" y2="450" stroke="#4d6470" stroke-width="1"/><text x="690" y="446" font-family="Fraunces, Georgia, serif" font-size="15" font-weight="600" fill="#071D2B">Hadal zone</text><text x="690" y="462" font-family="Source Sans 3, sans-serif" font-size="13" fill="#4d6470">6,000 m to the bottom</text>
-      <text x="690" y="572" font-family="Source Sans 3, sans-serif" font-size="13" fill="#203540">Challenger Deep</text><text x="690" y="587" font-family="Source Sans 3, sans-serif" font-size="13" fill="#4d6470">about 10,935 m</text>
-      <text x="886" y="612" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="11" fill="#4d6470">Drawn to scale. Sources: NOAA · marinelifewonders.com</text>
-    </svg>
-    <figcaption>Drawn to scale, the sunlight zone is a thin strip at the top: almost all of the ocean's volume is dark. Explore every depth in the <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>.</figcaption>
+  <figure class="zones-art">
+    <div class="trench-wide">{{ seaTool.zones(960) | safe }}</div>
+    <div class="trench-narrow">{{ seaTool.zones(340) | safe }}</div>
+    <figcaption>The strip on the left is the whole ocean to scale. The sunlight zone is only the thin line at the top. The animals are not to scale here. Depths: <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>.</figcaption>
   </figure>
+
+  <section class="hue" id="colors" aria-labelledby="hue-h">
+    <h2 id="hue-h">Which color disappears first?</h2>
+    <p>Water swallows light, and it swallows red first.<span id="hue-how" hidden> Pick a color and take it down.</span></p>
+    <div class="hue-body">
+      <form class="hue-form" id="hue-form" hidden>
+        <fieldset><legend>Color</legend><div class="hue-picks">{% for c in COLORS %}<label class="hue-pick"><input type="radio" name="hue" value="{{ c }}"{% if c == "red" %} checked{% endif %}><span><i style="background:{{ seaTool.paint(c, 0) }}"></i>{{ c | capitalize }}</span></label>{% endfor %}</div></fieldset>
+        <fieldset><legend>On a</legend><div class="hue-picks"><label class="hue-pick"><input type="radio" name="what" value="fish" checked><span>Fish</span></label><label class="hue-pick"><input type="radio" name="what" value="diver"><span>Wetsuit</span></label></div></fieldset>
+        <fieldset><legend>In</legend><div class="hue-picks"><label class="hue-pick"><input type="radio" name="water" value="ocean" checked><span>Clear ocean</span></label><label class="hue-pick"><input type="radio" name="water" value="coast"><span>Green coastal water</span></label></div></fieldset>
+        <label class="hue-depth" for="hue-range">Depth <output id="hue-out" for="hue-range">33 ft (10 m)</output></label>
+        <input type="range" id="hue-range" min="0" max="100" step="1" value="10">
+      </form>
+      <div class="hue-show">
+        <div id="hue-scene">{{ seaTool.scene("red", "fish", 10, "ocean") | safe }}</div>
+        <p id="hue-text" aria-live="polite">{{ seaTool.colorText("red", "fish", 10, "ocean") | safe }}</p>
+      </div>
+    </div>
+    <h3>All six colors in clear ocean water</h3>
+    <table class="hue-grid">
+      <thead><tr><th scope="col"><span class="sr-only">Color</span></th>{% for d in DEPTHS %}<th scope="col">{{ d[1] }} ft<small>{{ d[0] }} m</small></th>{% endfor %}</tr></thead>
+      <tbody>{% for c in COLORS %}<tr><th scope="row">{{ c | capitalize }}</th>{% for d in DEPTHS %}<td style="background:{{ seaTool.sea(d[0], 'ocean') }}"><i style="background:{{ seaTool.paint(c, d[0], 'ocean') }}"></i><span class="sr-only">{{ seaTool.look(c, d[0], "ocean") }}</span></td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+    <p class="source-note">Worked out from measurements of how fast each color fades in the clearest seawater and in coastal water (<a href="https://misclab.umeoce.maine.edu/education/VisibilityLab/reports/SIO_87-18.pdf">Austin and Petzold, 1984, in a Scripps report (PDF)</a>). Real seas vary, and your eyes adjust to dim light, so take the colors as a guide. What you pick stays on this page.</p>
+  </section>
 
   <div class="species-grid">
     <div class="species-main">
+      <h2>Why are deep-sea animals red or black?</h2>
+      <p>Because down there both are invisible. Red skin can only send back red light, and none arrives. So a bright red shrimp is as hard to see as a black fish (<a href="https://oceanexplorer.noaa.gov/ocean-fact/red-color/">NOAA Ocean Exploration</a>). It is also why a diver's red wetsuit looks brown in photographs, and turns red again in the beam of a flashlight.</p>
+      <p>Near the coast the order changes. In green coastal water blue fades early too, and green goes deepest. That is one reason coastal seas, such as those around Britain and Ireland, often look green.</p>
+
       <h2>The five zones at a glance</h2>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Zone</th><th scope="col">Depth</th><th scope="col">Light</th><th scope="col">Temperature</th></tr></thead>
+      <table class="facts facts--stack facts--zones">
+        <thead><tr><th scope="col">Zone</th><th scope="col">Depth</th><th scope="col">Temperature</th><th scope="col">Pressure at its bottom</th><th scope="col">Share of the seafloor</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Sunlight<br><em>epipelagic</em></th><td>0–200 m<br>(0–660 ft)</td><td>Most visible light</td><td>Varies widely: 28°F (−2°C) near the North Pole to 97°F (36°C) in the Persian Gulf</td></tr>
-          <tr><th scope="row">Twilight<br><em>mesopelagic</em></th><td>200–1,000 m<br>(660–3,300 ft)</td><td>Very faint</td><td>Drops fast with depth (the thermocline)</td></tr>
-          <tr><th scope="row">Midnight<br><em>bathypelagic</em></th><td>1,000–4,000 m<br>(3,300–13,100 ft)</td><td>None, except from animals</td><td>Steady, near 4°C (39°F)</td></tr>
-          <tr><th scope="row">Abyssal<br><em>abyssopelagic</em></th><td>4,000–6,000 m<br>(13,100–19,700 ft)</td><td>None</td><td>Near freezing</td></tr>
-          <tr><th scope="row">Hadal<br><em>hadalpelagic</em></th><td>6,000 m to the bottom<br>(19,700 ft+)</td><td>None</td><td>Steady, just above freezing</td></tr>
+          <tr><th scope="row">Sunlight<br><em>epipelagic</em></th><td>0 to 660 ft (0 to 200 m)</td><td>From 28°F (−2°C) near the North Pole to 97°F (36°C) in the Persian Gulf</td><td>{{ 200 | atm | round | num }} times surface pressure</td><td>8.7% of the seafloor</td></tr>
+          <tr><th scope="row">Twilight<br><em>mesopelagic</em></th><td>660 to 3,300 ft (200 to 1,000 m)</td><td>Falls fast as you go down</td><td>{{ 1000 | atm | round | num }} times surface pressure</td><td>5.8% of the seafloor</td></tr>
+          <tr><th scope="row">Midnight<br><em>bathypelagic</em></th><td>3,300 to 13,100 ft (1,000 to 4,000 m)</td><td>Steady, about 39°F (4°C)</td><td>{{ 4000 | atm | round | num }} times surface pressure</td><td>36.3% of the seafloor</td></tr>
+          <tr><th scope="row">Abyssal<br><em>abyssopelagic</em></th><td>13,100 to 19,700 ft (4,000 to 6,000 m)</td><td>Near freezing</td><td>{{ 6000 | atm | round | num }} times surface pressure</td><td>48.6% of the seafloor</td></tr>
+          <tr><th scope="row">Hadal<br><em>hadalpelagic</em></th><td>Below 19,700 ft (6,000 m), in trenches</td><td>Just above freezing</td><td>{{ 10935 | atm | round | num }} times surface pressure</td><td>0.6% of the seafloor</td></tr>
         </tbody>
       </table>
-      </div>
-      <p class="source-note">Source: <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>.</p>
+      <p class="source-note">Depths and temperatures: <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>. Shares: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2914017/">Webb and others, <cite>PLoS ONE</cite>, 2010</a>. Pressure: our <a href="/tools/ocean-pressure-calculator/">pressure calculator</a>, which works for any depth.</p>
+      <p>Nature draws no lines. Scientists agree on the order of the zones but not always on where each begins. Woods Hole, for example, starts the abyss at 3,000 meters (<a href="https://www.whoi.edu/ocean-learning-hub/ocean-topics/how-the-ocean-works/ocean-zones/">Woods Hole Oceanographic Institution</a>).</p>
 
-      <h2>1. The sunlight zone (0–200 m)</h2>
-      <p>Also called the epipelagic zone, this is where most of the ocean's visible light is found. Its temperature depends on season and latitude, and wind keeps it mixed, spreading the sun's heat downward. Where that mixed layer ends, the thermocline begins (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). It is home to the drifting plants and animals of the <a href="/books/plankton/">plankton</a> and most of the animals people know best, from <a href="/sea-turtles/">sea turtles</a> to <a href="/marine-mammals/">marine mammals</a>.</p>
+      <h2 id="sunlight">1. The sunlight zone</h2>
+      <p>Plants need light, so nearly all ocean food begins here, with drifting <a href="/books/plankton/">plankton</a> too small to notice. Most of the animals people know live here too, from <a href="/sea-turtles/">sea turtles</a> to <a href="/marine-mammals/">whales and dolphins</a>. Even in clear water, only a tenth of the light is left at 250 feet (75 meters), and a hundredth at 490 feet (150 meters) (<a href="https://archive.oceanexplorer.noaa.gov/explorations/04deepscope/background/deeplight/deeplight.html">NOAA Ocean Exploration</a>).</p>
+      <ul class="das">{% for a in zoneAnimals.sunlight %}{{ animalCard(a, seaTool.art) }}{% endfor %}</ul>
 
-      <h2>2. The twilight zone (200–1,000 m)</h2>
-      <p>In the mesopelagic, or midwater, zone sunlight is very faint, and the temperature drops faster than anywhere else in the ocean as you descend. Animals begin to make their own light here, and fish tend to have large, upward-facing eyes, probably for spotting the silhouettes of other animals against the dim light above (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). A <a href="/deep-sea/#giant-squid">giant squid</a> was filmed at the bottom of this zone, at 759 meters, in 2019.</p>
+      <h2 id="twilight">2. The twilight zone</h2>
+      <p>Look up from here and you would see a dim blue glow. Somewhere around 2,600 to 3,000 feet (800 to 900 meters) even that glow becomes too faint for a human eye (<a href="https://australian.museum/learn/species-identification/ask-an-expert/why-is-it-dark-in-the-deepsea/">Australian Museum</a>). Many animals here make their own light. A <a href="/deep-sea/#giant-squid">giant squid</a> was filmed in this zone in 2019.</p>
+      <ul class="das">{% for a in zoneAnimals.twilight %}{{ animalCard(a, seaTool.art) }}{% endfor %}</ul>
+      {{ figPhoto("deep-sea-jelly", photos["deep-sea-jelly"]) }}
 
+      <h2 id="midnight">3. The midnight zone</h2>
+      <p>No sunlight ever gets here. The only light is made by living things. <a href="/marine-mammals/sperm-whale/">Sperm whales</a> dive into this zone to hunt, on a single breath.</p>
+      <ul class="das">{% for a in zoneAnimals.midnight %}{{ animalCard(a, seaTool.art) }}{% endfor %}</ul>
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
-        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} is a guided descent through every layer of the ocean, from early submersibles to life at hydrothermal vents and the deepest trenches.</p>
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} is a guided descent through every layer of the ocean, from early submersibles to the deepest trenches.</p>
         {% include "start-with-mb.njk" %}
       </aside>
 
-      <h2>3. The midnight zone (1,000–4,000 m)</h2>
-      <p>The bathypelagic zone is in constant darkness, lit only by bioluminescent animals. Its temperature stays near 4°C (39°F), and at 4,000 meters the pressure exceeds 5,850 pounds per square inch. <a href="/marine-mammals/sperm-whale/">Sperm whales</a> dive into the upper part of this zone to hunt (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). Meet its residents on our <a href="/deep-sea/">deep sea creatures</a> page.</p>
+      <h2 id="abyssal">4. The abyssal zone</h2>
+      <p>Almost half of the seafloor lies at this depth, much of it flat, cold mud. The name comes from a Greek word meaning "no bottom" (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). Food is scarce, so animals here wait, walk slowly or sift the mud.</p>
+      <ul class="das">{% for a in zoneAnimals.abyssal %}{{ animalCard(a, seaTool.art) }}{% endfor %}</ul>
 
-      <h2>4. The abyssal zone (4,000–6,000 m)</h2>
-      <p>The abyssopelagic zone is pitch black and near freezing, and few creatures live here. Its name comes from a Greek word meaning "no bottom," because people once thought the ocean was bottomless. Three-quarters of the deep-ocean floor lies in this zone (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). The ocean's average depth, about 3,682 meters (12,080 feet), is just above it (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>).</p>
+      <h2 id="hadal">5. The hadal zone</h2>
+      <p>This zone exists only in trenches, long valleys cut into the deep seafloor. It is less than one percent of the ocean's area and almost half of its depth. The best-known trench has <a href="/deep-sea/mariana-trench-animals/">its own guide to who lives there</a>, and its lowest point, the <a href="/deep-sea/challenger-deep/">Challenger Deep</a>, has the story of how people reached it.</p>
 
-      <h2>5. The hadal zone (6,000 m to the bottom)</h2>
-      <p>The hadalpelagic zone exists only in ocean trenches. Its temperature is constant, just above freezing, and in the Mariana Trench the water pressure exceeds 8 tons per square inch (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA</a>). The deepest point, the <a href="/deep-sea/challenger-deep/">Challenger Deep</a>, is about 10,935 meters (35,876 feet) down (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>); different surveys give slightly different figures. Life reaches even here: single-celled foraminifera have been found in the Challenger Deep, and the deepest fish ever filmed, a snailfish, was recorded at 8,336 meters (<a href="/deep-sea/#deep-snailfish">deep sea creatures</a>).</p>
+      <h2>How big are they really?</h2>
+      <p>Beside a hand, all to one scale.</p>
+      {{ seaTool.lineup([
+        { shape: "gulper", cm: 80, label: "Gulper eel", size: "31 in (80 cm)" }, { shape: "tripodfish", cm: 43, label: "Tripodfish", size: "17 in (43 cm)" }, { shape: "mackerel", cm: 30, label: "Mackerel", size: "12 in (30 cm)" }, { shape: "moonJelly", cm: 25, label: "Moon jelly", size: "10 in (25 cm)" },
+        { shape: "vampireSquid", cm: 30, label: "Vampire squid", size: "12 in (30 cm)" }, { shape: "dumbo", cm: 31, label: "Dumbo octopus", size: "10 in (25 cm) long" }, { shape: "anglerfish", cm: 18, label: "Anglerfish", size: "7 in (18 cm)" }, { shape: "seaPig", cm: 17, label: "Sea pig", size: "6.5 in (17 cm)" },
+        { shape: "lanternfish", cm: 10, label: "Lanternfish", size: "4 in (10 cm)" }, { shape: "hatchetfish", cm: 9, label: "Hatchetfish", size: "3.5 in (9 cm)" } ]) | safe }}
 
-      <h2>Why pressure and light change so much</h2>
-      <p>Pressure rises by about one atmosphere for every 10 meters of water, so at the bottom of the Mariana Trench it is about a thousand times the pressure at sea level. Light fades even faster: sunlight rarely reaches below 200 meters, and red light disappears first, so red animals look colorless in the deep (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>).</p>
-
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
+      <h2 id="britain-and-ireland">Which zones are around Britain and Ireland?</h2>
+      <p>The seas closest to England, Wales, Scotland, Northern Ireland and Ireland are nearly all sunlight zone. One exception is close to shore. Beaufort's Dyke, a deep trough between Scotland and Northern Ireland, drops to 1,024 feet (312 meters), well into twilight (<a href="https://nora.nerc.ac.uk/id/eprint/15229">NERC</a>).</p>
+      <p>Go west for the rest. Off the southwest tip of England the seabed falls from 330 to 6,600 feet (100 to 2,000 meters) in <a href="https://jncc.gov.uk/our-work/the-canyons-mpa/">The Canyons</a>, a protected area. West of Scotland, the waters around Rockall reach <a href="https://marine.gov.scot/sma/node/18236">8,451 feet (2,576 meters)</a>. Both are in the midnight zone. Ireland has a true abyss: scientists have run a research station on the Porcupine Abyssal Plain, <a href="https://projects.noc.ac.uk/pap/about">15,900 feet (4,850 meters) down</a>, for many years. We found no hadal trench near these islands, but one lies beside the South Sandwich Islands, a UK territory in the far South Atlantic. It is <a href="https://nora.nerc.ac.uk/id/eprint/530930/">27,116 feet (8,265 meters)</a> deep.</p>
       {% include "page-tools.njk" %}
       <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "deep-side.njk" %}
   </div>
 </article>
+<script>{% include "sea-render.js" %}</script>
+<script>
+(function () {
+  // The color test. Everything happens in this page: nothing is sent or stored.
+  var f = document.getElementById("hue-form"), r = document.getElementById("hue-range"), scene = document.getElementById("hue-scene"), text = document.getElementById("hue-text"), out = document.getElementById("hue-out");
+  var val = function (n) { return f.querySelector('input[name="' + n + '"]:checked').value; };
+  f.hidden = document.getElementById("hue-how").hidden = false;
+  function draw() {
+    var z = +r.value, o = { color: val("hue"), what: val("what"), water: val("water"), z: z }, label = SEA.len(z, "ft") + " (" + z + " m)";
+    out.textContent = label; r.setAttribute("aria-valuetext", label);
+    scene.innerHTML = SEA.scene(o); text.innerHTML = SEA.colorText(o.color, o.what, z, o.water, "ft");
+  }
+  f.addEventListener("input", draw); f.addEventListener("submit", function (e) { e.preventDefault(); }); draw();
+})();
+</script>

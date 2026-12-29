@@ -1,0 +1,174 @@
+{
+ "sunlight": [
+  {
+   "name": "Atlantic mackerel",
+   "sci": "Scomber scombrus",
+   "shape": "mackerel",
+   "cm": 30,
+   "size": "about 12 in (30 cm), up to 24 in (60 cm)",
+   "text": "It swims in shoals, and some have been 5.6 miles (9 km) long. Found all around Britain and Ireland.",
+   "src": [
+    [
+     "MarLIN",
+     "https://www.marlin.ac.uk/species/detail/44"
+    ],
+    [
+     "FishBase",
+     "https://www.fishbase.se/summary/118"
+    ]
+   ]
+  },
+  {
+   "name": "Moon jelly",
+   "sci": "Aurelia aurita",
+   "shape": "moonJelly",
+   "cm": 25,
+   "size": "about 10 in (25 cm) across, up to 16 in (40 cm)",
+   "text": "Four purple rings show through its clear bell. It is Britain's most common jellyfish.",
+   "src": [
+    [
+     "MarLIN",
+     "https://www.marlin.ac.uk/species/detail/2089"
+    ]
+   ]
+  }
+ ],
+ "twilight": [
+  {
+   "name": "Lanternfish",
+   "sci": "family Myctophidae",
+   "shape": "lanternfish",
+   "cm": 10,
+   "size": "most under 6 in (15 cm)",
+   "text": "More than half of all deep-sea fish are lanternfish. Most swim up to feed at night and sink again by day. In the 1950s so many rose together that sonar mistook them for the seafloor.",
+   "src": [
+    [
+     "Woods Hole Oceanographic Institution",
+     "https://www.whoi.edu/ocean-learning-hub/ocean-facts/lanternfishes/"
+    ]
+   ]
+  },
+  {
+   "name": "Hatchetfish",
+   "sci": "Argyropelecus olfersii",
+   "shape": "hatchetfish",
+   "cm": 9,
+   "size": "up to 3.5 in (9 cm)",
+   "text": "Lights along its belly match the glow from above, so a hunter looking up sees no shadow. It has been caught west of Ireland.",
+   "src": [
+    [
+     "Woods Hole",
+     "https://twilightzone.whoi.edu/explore-the-otz/creature-features/hatchetfish/"
+    ],
+    [
+     "FishBase",
+     "https://www.fishbase.se/summary/Argyropelecus-olfersii"
+    ],
+    [
+     "Marine Institute trawl surveys, Ireland",
+     "https://oar.marine.ie/server/api/core/bitstreams/d1e4cf84-62da-410b-baec-f863858a16dd/content"
+    ]
+   ]
+  },
+  {
+   "name": "Vampire squid",
+   "sci": "Vampyroteuthis infernalis",
+   "shape": "vampireSquid",
+   "cm": 30,
+   "size": "up to 12 in (30 cm)",
+   "text": "It is neither a vampire nor a true squid. It eats dead scraps that drift down, and pulls its webbed arms over itself when alarmed.",
+   "src": [
+    [
+     "MBARI",
+     "https://www.mbari.org/animal/vampire-squid/"
+    ]
+   ]
+  }
+ ],
+ "midnight": [
+  {
+   "name": "Humpback anglerfish",
+   "sci": "Melanocetus johnsonii",
+   "shape": "anglerfish",
+   "cm": 18,
+   "size": "female up to 7 in (18 cm), male 1.1 in (2.9 cm)",
+   "text": "The female fishes with a glowing lure on her head. The male is tiny and has no lure at all.",
+   "src": [
+    [
+     "Australian Museum",
+     "https://australian.museum/learn/animals/fishes/humpback-blackdevil-melanocetus-johnsonii-gunther-1864/"
+    ]
+   ]
+  },
+  {
+   "name": "Gulper eel",
+   "sci": "Eurypharynx pelecanoides",
+   "shape": "gulper",
+   "cm": 80,
+   "size": "up to 31 in (80 cm)",
+   "text": "Mostly mouth and tail, with a light at the tail's tip. Also called the pelican eel. It has been caught west of Ireland.",
+   "src": [
+    [
+     "Australian Museum",
+     "https://australian.museum/learn/animals/fishes/pelican-eel-eurypharynx-pelecanoides/"
+    ],
+    [
+     "Marine Institute trawl surveys, Ireland",
+     "https://oar.marine.ie/server/api/core/bitstreams/d1e4cf84-62da-410b-baec-f863858a16dd/content"
+    ]
+   ]
+  }
+ ],
+ "abyssal": [
+  {
+   "name": "Dumbo octopus",
+   "sci": "Grimpoteuthis",
+   "shape": "dumbo",
+   "cm": 31,
+   "size": "8 to 12 in (20 to 30 cm) long",
+   "text": "It swims by flapping two fins that look like ears. One species, <i>Grimpoteuthis boylei</i>, was named from an animal caught southwest of Ireland, 15,900 feet (4,845 meters) down.",
+   "src": [
+    [
+     "Natural History Museum, London",
+     "https://www.nhm.ac.uk/discover/what-is-a-dumbo-octopus.html"
+    ],
+    [
+     "Collins, 2003 (PDF)",
+     "https://zenodo.org/records/5438036/files/source.pdf"
+    ]
+   ]
+  },
+  {
+   "name": "Tripodfish",
+   "sci": "Bathypterois grallator",
+   "shape": "tripodfish",
+   "cm": 43,
+   "size": "up to 17 in (43 cm)",
+   "text": "It stands on three long, thin fin rays and waits for food to drift into it.",
+   "src": [
+    [
+     "FishBase",
+     "https://www.fishbase.se/summary/9136"
+    ],
+    [
+     "Fishes of Australia",
+     "https://fishesofaustralia.net.au/home/species/2779"
+    ]
+   ]
+  },
+  {
+   "name": "Sea pig",
+   "sci": "Scotoplanes",
+   "shape": "seaPig",
+   "cm": 17,
+   "size": "up to 6.5 in (17 cm)",
+   "text": "A see-through sea cucumber on stilts. It walks over the mud eating fresh scraps, sometimes with a young king crab riding along.",
+   "src": [
+    [
+     "MBARI",
+     "https://www.mbari.org/animal/sea-pig/"
+    ]
+   ]
+  }
+ ]
+}

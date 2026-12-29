@@ -4,140 +4,146 @@ kind: page
 pageType: WebApplication
 title: "Ocean Depth Explorer: How Deep Is the Ocean?"
 metaTitle: "How Deep Is the Ocean? Interactive Ocean Depth Explorer | Marine Life Wonders"
-description: "How deep is the ocean? Dive from the surface to the Challenger Deep, 10,935 meters down, and see the zones, pressure, the Titanic, the deepest fish and how deep whales dive, all to scale."
+description: "The ocean is 12,080 feet (2.3 miles) deep on average and 35,876 feet (6.8 miles) at its deepest. Dive down to scale, and hang your own building, hill or dive in the water."
 permalink: /tools/ocean-depth-explorer/
 modified: 2026-12-29
 ---
+{% set U = "ft" %}
 <div class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Ocean Depth Explorer</nav>
   <p class="eyebrow eyebrow--dark">Interactive</p>
   <h1>How deep is the ocean?</h1>
-  <p class="lead">The ocean averages about 3,682 meters (12,080 feet) deep, and its deepest point, the Challenger Deep in the Mariana Trench, is about 10,935 meters (35,876 feet) down: deeper than Mount Everest is tall (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>). Drag the slider or press Dive to descend, or pick a landmark.</p>
+  <p class="lead">The ocean is 12,080 feet (3,682 meters) deep on average, about 2.3 miles. Its deepest point, the Challenger Deep in the Mariana Trench, is about 35,876 feet (10,935 meters) down, or 6.8 miles (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service</a>).</p>
   </header>
 
   <div class="depth-tool" id="depth-tool">
-    <div class="depth-controls">
+    <div class="depth-controls" id="depth-controls" hidden>
       <label for="depth-range" class="depth-label">Depth</label>
-      <input type="range" id="depth-range" min="0" max="10935" step="1" value="0" aria-describedby="depth-readout">
+      <input type="range" id="depth-range" min="0" max="10935" step="1" value="3682" aria-describedby="depth-readout">
       <button type="button" class="button" id="dive-btn">Dive ▾</button>
       <div class="unit-toggle" role="radiogroup" aria-label="Units">
-        <label><input type="radio" name="dunit" value="m" checked> Meters</label>
-        <label><input type="radio" name="dunit" value="ft"> Feet</label>
+        <label><input type="radio" name="dunit" value="ft" checked> Feet</label>
+        <label><input type="radio" name="dunit" value="m"> Meters</label>
       </div>
     </div>
     <div class="depth-body">
-      <div class="depth-column" id="depth-column"></div>
-      <div class="depth-readout" id="depth-readout" aria-live="polite"></div>
+      <div class="depth-column" id="depth-column">{{ seaTool.column(U) | safe }}</div>
+      <div class="depth-readout" id="depth-readout" aria-live="polite">{{ seaTool.readout(3682, U) | safe }}</div>
     </div>
   </div>
-  <noscript><p>This tool needs JavaScript. The same landmarks are listed in the table below.</p></noscript>
+
+  <section class="hang" id="hang" aria-labelledby="hang-h">
+    <h2 id="hang-h">Hang something of yours in the water</h2>
+    <div class="hang-body">
+      <div class="hang-side">
+        <form class="you-form" id="hang-form" hidden>
+          <p class="you-title">What would you like to hang from the surface?</p>
+          <label>Pick one
+            <select id="hang-pick">{% for i in landmarks.hang %}<option value="{{ loop.index0 }}"{% if i.id == "empire" %} selected{% endif %}>{{ i.pick or i.name }}</option>{% endfor %}<option value="own">My own building</option><option value="ownhill">My own hill</option><option value="owndive">My deepest dive</option></select></label>
+          <label id="hang-own" hidden><span id="hang-own-l">Its height</span> (<span id="hang-unit">feet</span>)
+            <input type="number" id="hang-h-in" min="1" max="40000" step="any" inputmode="decimal"></label>
+        </form>
+        <p class="hang-text" id="hang-text" aria-live="polite">{{ seaTool.hangText("empire", U) | safe }}</p>
+        <p class="hang-small">Heights are to scale. Hill outlines are simple sketches. What you type stays on this page.</p>
+      </div>
+      <div class="hang-art" id="hang-art">{{ seaTool.hang("empire", U) | safe }}</div>
+    </div>
+  </section>
 
   <div class="species-grid">
     <div class="species-main">
+      <h2>How to read it</h2>
+      <p>The column is the whole ocean, drawn to one scale. The thin band at the top is the only part with enough sunlight for plants to grow. Each line marks something really there, or a dive really made. The cream bar at the top left is the thing you hung in the water. The <a href="/ocean-zones/">ocean zones guide</a> explains the five layers and who lives in each.</p>
+
       <h2>Landmarks of the deep</h2>
       <div class="table-scroll">
-      <table class="facts">
+      <table class="facts facts--stack">
         <thead><tr><th scope="col">Depth</th><th scope="col">What is there</th><th scope="col">Source</th></tr></thead>
-        <tbody id="depth-table"></tbody>
+        <tbody>{% for m in landmarks.marks %}{% if m.d %}<tr><th scope="row">{{ (m.ft or m.d / 0.3048) | num }} ft<br><span class="finder-group">{{ m.d | num }} m</span></th><td>{% if m.url %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}<strong>{{ m.name }}</strong>{% endif %}<br>{{ m.note }}</td><td><a href="{{ m.src[1] }}">{{ m.src[0] }}</a></td></tr>
+        {% endif %}{% endfor %}</tbody>
       </table>
       </div>
-      <p class="source-note">Pressure is estimated with the rule NOAA gives: about one extra atmosphere (14.7 pounds per square inch) for every 10 meters of seawater. Zone depths and temperatures are from <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>. Surveys of the Challenger Deep differ slightly. The figure here is from NOAA Ocean Service.</p>
-      <p>Learn more about each layer in our <a href="/ocean-zones/">ocean zones guide</a>, and meet the animals of the dark on our <a href="/deep-sea/">deep sea creatures</a> page.</p>
+      <p class="source-note">Zone depths and temperatures: <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>. For the pressure at any depth, use the <a href="/tools/ocean-pressure-calculator/">ocean pressure calculator</a>. For how the deepest point was measured, see <a href="/deep-sea/challenger-deep/">Challenger Deep</a>.</p>
 
       <h2 id="average-and-deepest">How deep is the ocean on average, and at its deepest?</h2>
-      <p><strong>The ocean is 3,682 meters (12,080 feet) deep on average, about 2.3 miles.</strong> Its deepest known point, the <a href="/deep-sea/challenger-deep/">Challenger Deep</a>, is about 10,935 meters (35,876 feet) down, nearly 7 miles (<a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service, ocean depth</a>).</p>
-      <p>To picture the average depth, stack more than eight Empire State Buildings, each 443 meters (1,454 feet) to the top of its antenna (<a href="https://www.esbnyc.com/about/facts-figures">Empire State Building, facts and figures</a>). In London terms it is almost twelve Shards, at 309.6 meters (1,016 feet) each (<a href="https://www.the-shard.com/about/">The Shard</a>).</p>
-      <p>To picture the deepest point, stand Mount Everest on the floor of the Challenger Deep. Everest is 8,848.86 meters (29,032 feet) tall (<a href="https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres">Al Jazeera, December 2020</a>), so its summit would still be about 2,086 meters (6,844 feet) under water. The <a href="/ocean-zones/">ocean zones guide</a> explains the five layers you pass on the way down.</p>
+      <p><strong>On average, 12,080 feet (3,682 meters), about 2.3 miles.</strong> That comes from satellite maps of the seafloor, and the scientists who worked it out put its uncertainty at 1.2%, or about 145 feet (44 meters) either way (<a href="https://tos.org/oceanography/assets/docs/23-2_charette.pdf">Charette and Smith, <cite>Oceanography</cite>, 2010 (PDF)</a>).</p>
+      <p><strong>At its deepest, about 35,876 feet (10,935 meters), or 6.8 miles.</strong> Stand Mount Everest on the floor of the Challenger Deep and its peak would still be about 6,844 feet (2,086 meters) under water.</p>
 
       <h2 id="how-deep-is-2000-feet">How deep is 2,000 feet?</h2>
-      <p><strong>2,000 feet is 610 meters, a little over a third of a mile.</strong> On land that is almost exactly two Shards, one on top of the other (619 meters, or 2,032 feet), or the Empire State Building with more than a third of a second one on top.</p>
-      <p>In the ocean, 2,000 feet is in the twilight zone, which runs from 200 to 1,000 meters (660 to 3,300 feet) and where sunlight is very faint (<a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>). <a href="/marine-mammals/sperm-whale/">Sperm whales</a> routinely dive this deep to hunt (<a href="https://www.fisheries.noaa.gov/species/sperm-whale">NOAA Fisheries, sperm whale</a>). Even so, it is only about one sixth of the ocean's average depth.</p>
-      <p>The water at 2,000 feet presses about 62 times harder than the air at the surface. See the figures in psi, atmospheres and bar in the <a href="/tools/ocean-pressure-calculator/?depth=2000&amp;unit=ft">ocean pressure calculator, set to 2,000 feet</a>.</p>
+      <p><strong>2,000 feet is 610 meters, a little over a third of a mile.</strong> On land that is almost exactly two Shards, one on top of the other. In the ocean it is in the twilight zone, where <a href="/marine-mammals/sperm-whale/">sperm whales</a> hunt. Even so, it is only about one sixth of the ocean's average depth. The <a href="/tools/ocean-pressure-calculator/?depth=2000&amp;unit=ft">pressure at 2,000 feet</a> is about 62 times that at the surface.</p>
+
+      <h2 id="britain-and-ireland">How deep is the sea around Britain and Ireland?</h2>
+      <p>Most of it is shallow, because Britain and Ireland stand on a shelf at the edge of Europe.</p>
+      <div class="table-scroll">
+      <table class="facts facts--stack">
+        <thead><tr><th scope="col">Place</th><th scope="col">Depth</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">English Channel</th><td>About 100 feet (30 meters) at Dover, and about 330 feet (100 meters) in the west</td><td><a href="https://www.ospar.org/documents?v=6907">OSPAR Commission</a></td></tr>
+          <tr><th scope="row">Irish Sea</th><td>Up to 1,024 feet (312 meters), in Beaufort's Dyke between Scotland and Northern Ireland</td><td><a href="https://nora.nerc.ac.uk/id/eprint/15229">NERC</a></td></tr>
+          <tr><th scope="row">North Sea</th><td>Up to about 2,300 feet (700 meters), in the Skagerrak off Norway</td><td><a href="https://www.ospar.org/documents?v=6907">OSPAR Commission</a></td></tr>
+          <tr><th scope="row">Atlantic off Ireland</th><td>Down to about 16,400 feet (5,000 meters)</td><td><a href="https://www.ucc.ie/en/sefs/news/news2026/ucc-researchers-help-uncover-irelands-underwater-landscape.html">University College Cork</a></td></tr>
+          <tr><th scope="row">Loch Morar</th><td>1,017 feet (310 meters), deeper than Loch Ness at about 755 feet (230 meters)</td><td><a href="https://www.visitscotland.com/things-to-do/nature-outdoors/lochs/deepest-lochs">VisitScotland</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="source-note">Heights you can hang in the water: {% for i in landmarks.hang %}{% if i.src %}<a href="{{ i.src[1] }}">{{ i.src[0] }}</a> ({{ i.name }}{% if i.id == "donard" %}, Scafell Pike and Yr Wyddfa{% endif %}){{ "." if loop.last else "; " }}{% endif %}{% endfor %} The usual limit for scuba, 130 feet (40 meters), is from <a href="https://www.padi.com/blog/how-deep-can-open-water-vs-advanced-divers-go/">PADI</a>.</p>
       {% include "go-deeper-mb.njk" %}
       {% include "page-tools.njk" %}
       <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
   </div>
 </div>
+<script>{% include "sea-render.js" %}</script>
 <script>
 (function () {
-  var MAX = 10935;
-  var marks = [
-    { d: 0, name: "Sea level", note: "Pressure: 1 atmosphere.", src: null },
-    { d: 200, name: "Sunlight fades", note: "End of the sunlight zone. Below here, light comes only from animals.", src: ["NOAA", "https://noaa.gov/jetstream/ocean/layers-of-ocean"] },
-    { d: 610, name: "Sperm whale hunting dives", short: "Sperm whale dives", note: "Sperm whales routinely dive to about 2,000 feet (610 m) to hunt squid.", src: ["NOAA Fisheries", "https://www.fisheries.noaa.gov/species/sperm-whale"], url: "/marine-mammals/sperm-whale/" },
-    { d: 759, name: "Giant squid filmed", note: "A 10- to 12-foot giant squid was filmed here in the Gulf of Mexico in 2019.", src: ["NOAA Ocean Exploration", "https://oceanexplorer.noaa.gov/video_playlist/best_5_squid.html"], url: "/deep-sea/#giant-squid" },
-    { d: 1000, name: "Midnight zone begins", note: "Constant darkness and a steady temperature near 4°C (39°F).", src: ["NOAA", "https://noaa.gov/jetstream/ocean/layers-of-ocean"] },
-    { d: 1280, name: "Deepest leatherback turtle dive", short: "Leatherback dive", note: "A tagged leatherback dived to 4,199 feet (1,280 m), deeper than any other turtle.", src: ["Doyle and others, 2008", "https://www.int-res.com/abstracts/esr/v4/n1-2/p23-31"], url: "/sea-turtles/leatherback-sea-turtle/" },
-    { d: 2086, name: "Peak of Mount Everest, if it stood in the Challenger Deep", short: "Everest's peak, if sunk", note: "Everest's official height is 8,848.86 m (29,032 ft). Set on the floor of the Challenger Deep, its peak would still be about 2,086 m underwater.", src: ["Al Jazeera, Dec 2020", "https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres"], dashed: true },
-    { d: 3682, name: "Average ocean depth", note: "The average depth of the ocean: 3,682 m (12,080 ft).", src: ["NOAA Ocean Service", "https://oceanservice.noaa.gov/facts/oceandepth.html"] },
-    { d: 3800, name: "Titanic wreck", note: "The wreck of the Titanic rests on the North Atlantic seafloor.", src: ["NOAA Ocean Exploration", "https://oceanexplorer.noaa.gov/?p=13754"] },
-    { d: 4000, name: "Abyssal zone begins", note: "Pitch black and near freezing. At this depth pressure exceeds 5,850 psi.", src: ["NOAA", "https://noaa.gov/jetstream/ocean/layers-of-ocean"] },
-    { d: 6000, name: "Hadal zone begins", note: "Found only in ocean trenches.", src: ["NOAA", "https://noaa.gov/jetstream/ocean/layers-of-ocean"] },
-    { d: 8336, name: "Deepest fish ever filmed", short: "Deepest fish filmed", note: "A snailfish filmed in the Izu-Ogasawara Trench south of Japan in 2022.", src: ["University of Western Australia", "https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish"], url: "/deep-sea/deep-sea-fish/#snailfish" },
-    { d: 10935, name: "Challenger Deep", url: "/deep-sea/challenger-deep/", note: "The deepest known point in the ocean, at the southern end of the Mariana Trench.", src: ["NOAA Ocean Service", "https://oceanservice.noaa.gov/facts/oceandepth.html"] }
-  ];
-  var zones = [
-    { from: 0, to: 200, name: "Sunlight zone", sci: "epipelagic", light: "Most of the ocean's visible light", temp: "Varies with season and latitude", fill: "#5fa9b1" },
-    { from: 200, to: 1000, name: "Twilight zone", sci: "mesopelagic", light: "Very faint", temp: "Drops fast with depth", fill: "#167D8D" },
-    { from: 1000, to: 4000, name: "Midnight zone", sci: "bathypelagic", light: "None, except from animals", temp: "Steady, near 4°C (39°F)", fill: "#103B50" },
-    { from: 4000, to: 6000, name: "Abyssal zone", sci: "abyssopelagic", light: "None", temp: "Near freezing", fill: "#0b2c3e" },
-    { from: 6000, to: 11000, name: "Hadal zone", sci: "hadalpelagic", light: "None", temp: "Just above freezing", fill: "#071D2B" }
-  ];
-  var range = document.getElementById("depth-range"), col = document.getElementById("depth-column"),
-      out = document.getElementById("depth-readout"), table = document.getElementById("depth-table"),
-      btn = document.getElementById("dive-btn"), unit = "m", depth = 0, timer = null;
-  var H = 760, TOP = 14, k = (H - TOP - 16) / MAX;
-  function y(d) { return TOP + d * k; }
-  function fmt(d) { return unit === "m" ? Math.round(d).toLocaleString("en-US") + " m" : Math.round(d * 3.28084).toLocaleString("en-US") + " ft"; }
-  function zoneAt(d) { for (var i = zones.length - 1; i >= 0; i--) if (d >= zones[i].from) return zones[i]; return zones[0]; }
+  var D = {{ seaTool.client | dump | safe }}, $ = function (id) { return document.getElementById(id); };
+  var range = $("depth-range"), col = $("depth-column"), out = $("depth-readout"), btn = $("dive-btn"), pick = $("hang-pick"), own = $("hang-h-in"), art = $("hang-art");
+  var unit = "ft", depth = SEA.AVERAGE, timer = null, item = null;
+  $("depth-controls").hidden = false; $("hang-form").hidden = false;
+
   function draw() {
-    var W = Math.max(300, col.clientWidth || 420), bar = Math.min(150, W * 0.32), lx = bar + 26;
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="group" aria-label="Ocean depth to scale, from sea level to 10,935 meters. Choose a landmark to jump to its depth.">';
-    zones.forEach(function (z) { s += '<rect x="0" y="' + y(z.from) + '" width="' + bar + '" height="' + (y(Math.min(z.to, MAX)) - y(z.from)) + '" fill="' + z.fill + '"/>'; });
-    s += '<rect x="0" y="0" width="' + bar + '" height="' + TOP + '" fill="#E7F3F2"/>';
-    // spread labels so they don't overlap
-    var ly = [], gap = 19;
-    marks.forEach(function (m, i) { var t = y(m.d) + 4; if (i && t < ly[i - 1] + gap) t = ly[i - 1] + gap; ly.push(t); });
-    var over = ly[ly.length - 1] - (H - 4); if (over > 0) for (var j = ly.length - 1; j >= 0; j--) { ly[j] -= over; if (j && ly[j - 1] > ly[j] - gap) over = ly[j - 1] - (ly[j] - gap); else break; }
-    marks.forEach(function (m, i) {
-      var my = y(m.d), active = Math.abs(m.d - depth) < 1;
-      s += '<line x1="0" x2="' + bar + '" y1="' + my + '" y2="' + my + '" stroke="' + (m.dashed ? '#E58B76' : 'rgba(231,243,242,.55)') + '" stroke-width="1"' + (m.dashed ? ' stroke-dasharray="4 3"' : '') + '/>';
-      s += '<path d="M' + bar + ' ' + my + ' L' + (lx - 6) + ' ' + (ly[i] - 4) + '" stroke="#9fb6bd" fill="none"/>';
-      s += '<g class="dmark" data-d="' + m.d + '" tabindex="0" role="button" aria-label="Go to ' + m.name + '"><text x="' + lx + '" y="' + ly[i] + '" font-size="13" font-family="Source Sans 3, sans-serif" fill="' + (active ? '#167D8D' : '#203540') + '" font-weight="' + (active ? 700 : 400) + '">' + fmt(m.d) + ' · ' + (m.short || m.name) + '</text></g>';
-    });
-    var dy = y(depth);
-    s += '<line x1="0" x2="' + bar + '" y1="' + dy + '" y2="' + dy + '" stroke="#E58B76" stroke-width="3"/><circle cx="' + (bar / 2) + '" cy="' + dy + '" r="7" fill="#E58B76" stroke="#fff" stroke-width="2"/>';
-    s += '</svg>';
     var af = document.activeElement, fd = af && af.classList && af.classList.contains("dmark") ? af.getAttribute("data-d") : null;
-    col.innerHTML = s;
+    col.innerHTML = SEA.column({ marks: D.marks, zones: D.zones, depth: depth, unit: unit, width: Math.max(300, col.clientWidth || 420), hung: item, live: true });
     if (fd !== null) { var nf = col.querySelector('.dmark[data-d="' + fd + '"]'); if (nf) nf.focus(); }
-    col.querySelectorAll(".dmark").forEach(function (g) {
-      function go() { stop(); set(+g.getAttribute("data-d")); }
-      g.addEventListener("click", go); g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-    });
-    var z = zoneAt(depth), atm = 1 + depth / 10, near = marks.reduce(function (a, m) { return m.d <= depth ? m : a; }, marks[0]);
-    out.innerHTML = '<p class="readout-depth">' + fmt(depth) + '<span>' + (unit === "m" ? Math.round(depth * 3.28084).toLocaleString("en-US") + " ft" : Math.round(depth).toLocaleString("en-US") + " m") + '</span></p>' +
-      '<dl class="readout-list"><dt>Zone</dt><dd>' + z.name + ' <em>(' + z.sci + ')</em></dd><dt>Light</dt><dd>' + z.light + '</dd><dt>Temperature</dt><dd>' + z.temp + '</dd>' +
-      '<dt>Pressure</dt><dd>About ' + Math.round(atm).toLocaleString("en-US") + (Math.round(atm) === 1 ? ' atmosphere (' : ' atmospheres (') + Math.round(atm * 14.7).toLocaleString("en-US") + ' psi)</dd></dl>' +
-      '<p class="readout-note"><strong>' + near.name + '.</strong> ' + near.note + (near.url ? ' <a href="' + near.url + '">Read more</a>' : '') + '</p>';
+    out.innerHTML = SEA.readout({ marks: D.marks, zones: D.zones, depth: depth, unit: unit });
   }
-  function set(d) { depth = Math.max(0, Math.min(MAX, d)); range.value = depth; range.setAttribute("aria-valuetext", Math.round(depth) + " meters"); draw(); }
-  function stop() { if (timer) { clearInterval(timer); timer = null; btn.textContent = "Dive ▾"; } }
+  function at(e) { var g = e.target.closest && e.target.closest(".dmark"); if (g) { stop(); set(+g.getAttribute("data-d")); } return g; }
+  col.addEventListener("click", at);
+  col.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && at(e)) e.preventDefault(); });
+  function set(d) { depth = Math.max(0, Math.min(SEA.DEEPEST, d)); range.value = depth; range.setAttribute("aria-valuetext", SEA.both(depth, unit)); draw(); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; btn.textContent = "Dive ▾"; out.setAttribute("aria-live", "polite"); } }
   range.addEventListener("input", function () { stop(); set(+range.value); });
   btn.addEventListener("click", function () {
     if (timer) return stop();
-    if (depth >= MAX) set(0);
-    btn.textContent = "Pause";
+    set(0);
+    btn.textContent = "Stop"; out.setAttribute("aria-live", "off");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timer = setInterval(function () { set(depth + (reduce ? 500 : 40)); if (depth >= MAX) stop(); }, reduce ? 400 : 30);
+    timer = setInterval(function () { set(depth + (reduce ? 500 : 40)); if (depth >= SEA.DEEPEST) stop(); }, reduce ? 400 : 30);
   });
-  document.querySelectorAll('input[name="dunit"]').forEach(function (r) { r.addEventListener("change", function () { unit = r.value; draw(); fill(); }); });
-  function fill() {
-    table.innerHTML = marks.map(function (m) { return '<tr><th scope="row">' + fmt(m.d) + '</th><td>' + (m.url ? '<a href="' + m.url + '">' + m.name + '</a>' : m.name) + ': ' + m.note + '</td><td>' + (m.src ? '<a href="' + m.src[1] + '">' + m.src[0] + '</a>' : '—') + '</td></tr>'; }).join("");
+
+  function hang() {
+    var v = pick.value, mine = v.indexOf("own") === 0;
+    $("hang-own").hidden = !mine;
+    if (mine) {
+      var h = parseFloat(own.value) * (unit === "ft" ? SEA.FT : 1);
+      $("hang-own-l").textContent = v === "owndive" ? "How deep" : "Its height";
+      if (!(h > 0)) { $("hang-text").textContent = v === "owndive" ? "Type how deep you have been." : "Type a height."; return; }
+      item = { name: v === "owndive" ? "Your dive" : v === "ownhill" ? "Your hill" : "Your building", h: h, kind: v === "owndive" ? "dive" : v === "ownhill" ? "hill" : "building" };
+    } else item = D.hang[+v];
+    art.innerHTML = SEA.hang({ item: item, marks: D.hangMarks, unit: unit, width: Math.max(300, art.clientWidth || 340) });
+    $("hang-text").innerHTML = SEA.hangText(item, unit);
+    draw();
   }
-  window.addEventListener("resize", draw);
-  draw(); fill();
+  pick.addEventListener("change", function () { hang(); if (pick.value.indexOf("own") === 0) own.focus(); });
+  own.addEventListener("input", hang);
+  $("hang-form").addEventListener("submit", function (e) { e.preventDefault(); });
+  document.querySelectorAll('input[name="dunit"]').forEach(function (r) { r.addEventListener("change", function () {
+    var h = parseFloat(own.value); if (isFinite(h)) own.value = Math.round(r.value === "ft" ? h / SEA.FT : h * SEA.FT);
+    unit = r.value; $("hang-unit").textContent = unit === "ft" ? "feet" : "meters"; hang();
+  }); });
+  var w = window.innerWidth;
+  window.addEventListener("resize", function () { if (window.innerWidth !== w) { w = window.innerWidth; hang(); } });
+  hang();
 })();
 </script>

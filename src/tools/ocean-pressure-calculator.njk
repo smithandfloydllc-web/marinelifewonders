@@ -6,55 +6,56 @@ title: "Ocean Pressure Calculator: Water Pressure at Any Depth"
 metaTitle: "Ocean Pressure Calculator: Water Pressure at Any Depth | Marine Life Wonders"
 description: "Enter any ocean depth in meters or feet and get the water pressure in atmospheres, psi and bar, the ocean zone it falls in, and what lives there. Uses NOAA's rule of thumb."
 permalink: /tools/ocean-pressure-calculator/
-modified: 2026-12-24
+modified: 2026-12-29
 ---
-{%- set marks = [
-  [0, "The surface", "One atmosphere: the weight of the air above you."],
-  [10.06, "33 feet down", "Pressure has already doubled."],
-  [200, "Sunlight zone ends", "Below here there is too little light for photosynthesis."],
-  [610, "Routine sperm whale dive", "Sperm whales routinely dive to 2,000 feet."],
-  [1000, "Midnight zone begins", "Constant darkness from here down."],
-  [1280, "Deepest leatherback dive", "A tagged leatherback dived to 4,199 feet."],
-  [4000, "Abyssal zone begins", "Pitch black and near freezing."],
-  [6000, "Hadal zone begins", "The ocean trenches."],
-  [10935, "Challenger Deep", "The deepest known point in the ocean."]
-] -%}
 {#- Round depths in feet for the "Water pressure by depth" table. The figures use the calculator's own rule and rounding. -#}
-{%- set feetMarks = [33, 100, 500, 1000, 2000, 5000, 10000, 20000, 35876] -%}
+{%- set feetMarks = [33, 100, 500, 1000, 2000, 5000, 10000, 12080, 20000, 25000, 35876] -%}
 {%- set calcUrl = "/tools/ocean-pressure-calculator/" -%}
+{%- set d0 = 2000 * 0.3048 -%}{%- set a0 = d0 | atm -%}
 <div class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Ocean pressure calculator</nav>
   <p class="eyebrow">Interactive</p>
   <h1>Ocean pressure calculator</h1>
-  <p class="lead">Water is heavy. For every 33 feet (10.06 meters) you go down, the pressure rises by one more atmosphere, the same as the weight of all the air above you at sea level (<a href="https://oceanservice.noaa.gov/facts/pressure.html">NOAA Ocean Service, water pressure</a>). Enter a depth to see the pressure there.</p>
+  <p class="lead">Water pressure rises by one atmosphere, 14.7 pounds per square inch (psi), for every 33 feet (10 meters) you go down (<a href="https://oceanservice.noaa.gov/facts/pressure.html">NOAA Ocean Service</a>). At 2,000 feet it is about {{ (a0 * 14.696) | num }} psi, {{ a0 | num }} times the pressure at the surface.</p>
   </header>
 
-  <div class="calc" id="calc" hidden>
+  <div class="calc" id="calc">
     <form class="calc-form" id="calc-form">
+      <div class="calc-ask" id="calc-ask" hidden>
       <label for="calc-depth">Depth</label>
-      <input type="number" id="calc-depth" min="0" max="11000" step="any" value="1000" inputmode="decimal">
+      <input type="number" id="calc-depth" min="0" max="36089" step="any" value="2000" inputmode="decimal">
       <div class="unit-toggle" role="radiogroup" aria-label="Units">
-        <label><input type="radio" name="cunit" value="m" checked> Meters</label>
-        <label><input type="radio" name="cunit" value="ft"> Feet</label>
+        <label><input type="radio" name="cunit" value="ft" checked> Feet</label>
+        <label><input type="radio" name="cunit" value="m"> Meters</label>
       </div>
+      </div>
+      <figure class="calc-balloon">
+        <div id="calc-balloon">{{ seaTool.balloon(d0) | safe }}</div>
+        <figcaption>A party balloon of air, taken down. Here it holds <b id="calc-vol">{{ seaTool.fraction(d0) }}</b>, and a balloon 12 inches (30 cm) wide at the surface is <b id="calc-wide">{{ seaTool.wide(d0) }}</b> wide.</figcaption>
+      </figure>
     </form>
     <div class="calc-out" aria-live="polite" aria-atomic="true">
-      <p class="calc-big"><span id="calc-atm"></span> <span class="calc-unit">atmospheres</span></p>
-      <p class="calc-times" id="calc-times"></p>
+      <p class="calc-at" id="calc-at">At 2,000 feet (610 meters)</p>
+      <p class="calc-big"><span id="calc-psi">{{ (a0 * 14.696) | num }}</span> <span class="calc-unit">psi</span></p>
+      <p class="calc-times" id="calc-times">About {{ a0 | num(1) }} times the pressure at the surface.</p>
       <dl class="readout-list">
-        <dt>Pounds per square inch</dt><dd id="calc-psi"></dd>
-        <dt>Bar</dt><dd id="calc-bar"></dd>
-        <dt>Ocean zone</dt><dd id="calc-zone"></dd>
+        <dt>Atmospheres</dt><dd id="calc-atm">{{ a0 | num(1) }}</dd>
+        <dt>Bar</dt><dd id="calc-bar">{{ (a0 * 1.01325) | num(1) }}</dd>
+        <dt>Ocean zone</dt><dd id="calc-zone">Twilight zone (mesopelagic)</dd>
       </dl>
-      <p class="readout-note" id="calc-note"></p>
+      <p class="readout-note" id="calc-note">Sunlight is very faint, and animals begin to make their own light.</p>
     </div>
-    <p class="source-note">This calculator uses a standard approximation for seawater. It is for learning, not for planning dives.</p>
+    <p class="source-note">For learning, not for planning dives.</p>
   </div>
-  <noscript><p>The calculator needs JavaScript. The table below gives the pressure at key depths.</p></noscript>
+  <noscript><p>The calculator needs JavaScript to change the depth. The picture above is for 2,000 feet, and the table below gives the pressure at other depths.</p></noscript>
 
   <div class="species-grid">
     <div class="species-main">
+      <h2>How to read the balloon</h2>
+      <p>Water hardly squeezes at all, but air does. At 33 feet (10 meters) the pressure has doubled, so the balloon holds half as much space. At 100 feet (30 meters) it is down to a quarter. Most of the shrinking happens near the top, which is why divers never hold their breath on the way up: the air in their lungs would swell just as fast (<a href="https://www.omao.noaa.gov/sites/default/files/documents/Boyles%2C%20Charles%2C%20Henry%27s%2C%20Daltons%2C%20Gay-Lussacs_Slides121316.pdf">NOAA Diving, the gas laws (PDF)</a>).</p>
+      <p>Below about 3,300 feet (1,000 meters) the balloon almost stops shrinking. The molecules of gas are packed so tightly that they push back. At the bottom of the Challenger Deep the pressure is more than a thousand times higher than at the surface, but the air still fills about 1/{{ (1 / seaTool.squeeze(10935)) | num }} of its first space, and is more than half as heavy as the water around it. Those figures are for nitrogen, which is four fifths of air (<a href="https://webbook.nist.gov/chemistry/fluid/">NIST Chemistry WebBook</a>).</p>
+
       <h2>Water pressure by depth</h2>
       <div class="table-scroll">
       <table class="facts facts--figures">
@@ -65,43 +66,36 @@ modified: 2026-12-24
         </tbody>
       </table>
       </div>
-      <p class="source-note">Pressure is in pounds per square inch (psi), atmospheres (atm) and bar. Worked out with the same rule as the calculator: one atmosphere at the surface, plus one more for every 33 feet (10.06 meters) of seawater (<a href="https://oceanservice.noaa.gov/facts/pressure.html">NOAA Ocean Service, water pressure</a>). The figures include the air pressing on the surface. One atmosphere is 14.696 psi or 1.01325 bar (<a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9">NIST, Guide to the SI, pressure conversion factors</a>). The last row, 35,876 feet, is the <a href="/deep-sea/challenger-deep/">Challenger Deep</a>.</p>
+      <p class="source-note">The figures include the air pressing on the surface. One atmosphere is 14.696 psi or 1.01325 bar (<a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9">NIST, Guide to the SI, pressure conversion factors</a>). 12,080 feet is the ocean's average depth, and 35,876 feet is the <a href="/deep-sea/challenger-deep/">Challenger Deep</a>. See what else is at each depth in the <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>.</p>
 
       {% set a1 = (1000 * 0.3048) | atm %}
       <h2 id="pressure-at-1000-feet">What is the water pressure at 1,000 feet?</h2>
-      <p><strong>About {{ (a1 * 14.696) | num }} pounds per square inch (psi).</strong> At 1,000 feet (305 meters) the pressure is about {{ a1 | num(1) }} atmospheres, or {{ (a1 * 1.01325) | num(1) }} bar. That is roughly 31 times the pressure of the air at sea level.</p>
-      <p>Northern elephant seals dive this deep. They go down to about 1,000 to 2,500 feet (305 to 762 meters) for 20 to 30 minutes at a time (<a href="https://www.fisheries.noaa.gov/species/northern-elephant-seal">NOAA Fisheries, northern elephant seal</a>). For people it is close to the limit: the deepest scuba dive on record reached 332.35 meters (1,090 feet) in the Red Sea in 2014 (<a href="https://www.guinnessworldrecords.com/world-records/deepest-scuba-dive-(male)">Guinness World Records</a>). <a href="{{ calcUrl }}?depth=1000&amp;unit=ft#calc">Open the calculator at 1,000 feet</a>.</p>
+      <p><strong>About {{ (a1 * 14.696) | num }} pounds per square inch (psi).</strong> At 1,000 feet (305 meters) the pressure is about {{ a1 | num(1) }} atmospheres, or {{ (a1 * 1.01325) | num(1) }} bar.</p>
+      <p>Northern elephant seals dive this deep. They go down to about 1,000 to 2,500 feet (305 to 762 meters) for 20 to 30 minutes at a time (<a href="https://www.fisheries.noaa.gov/species/northern-elephant-seal">NOAA Fisheries, northern elephant seal</a>). For people it is close to the limit: the deepest scuba dive on record reached 332.35 meters (1,090 feet) in the Red Sea in 2014 (<a href="https://www.guinnessworldrecords.com/world-records/deepest-scuba-dive-(male)">Guinness World Records</a>). <a href="{{ calcUrl }}?depth=1000&amp;unit=ft#calc">Set the calculator to 1,000 feet</a>.</p>
 
-      {% set a2 = (2000 * 0.3048) | atm %}
       <h2 id="pressure-at-2000-feet">What is the water pressure at 2,000 feet?</h2>
-      <p><strong>About {{ (a2 * 14.696) | num }} pounds per square inch (psi).</strong> At 2,000 feet (610 meters) the pressure is about {{ a2 | num(1) }} atmospheres, or {{ (a2 * 1.01325) | num(1) }} bar, close to twice the pressure at 1,000 feet.</p>
-      <p>Sperm whales hunt here. Their deep dives routinely reach 2,000 feet (610 meters) and can last 45 minutes (<a href="https://www.fisheries.noaa.gov/species/sperm-whale">NOAA Fisheries, sperm whale</a>; see our <a href="/marine-mammals/sperm-whale/">sperm whale profile</a>). It is dim down there. Significant sunlight rarely reaches past 200 meters (660 feet), a third of this depth (<a href="https://oceanservice.noaa.gov/facts/light_travel.html">NOAA Ocean Service, light in the ocean</a>). <a href="{{ calcUrl }}?depth=2000&amp;unit=ft#calc">Open the calculator at 2,000 feet</a>.</p>
+      <p><strong>About {{ (a0 * 14.696) | num }} pounds per square inch (psi).</strong> At 2,000 feet (610 meters) the pressure is about {{ a0 | num(1) }} atmospheres, or {{ (a0 * 1.01325) | num(1) }} bar. That is close to {{ (a0 * 14.696 * 144 / 2000) | num }} US tons on every square foot.</p>
+      <p>Sperm whales hunt here. Their deep dives routinely reach 2,000 feet and can last 45 minutes (<a href="https://www.fisheries.noaa.gov/species/sperm-whale">NOAA Fisheries, sperm whale</a>; see our <a href="/marine-mammals/sperm-whale/">sperm whale profile</a>). <a href="{{ calcUrl }}?depth=2000&amp;unit=ft#calc">Set the calculator to 2,000 feet</a>.</p>
 
-      <h2>Pressure at ocean landmarks</h2>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Depth</th><th scope="col">What is there</th><th scope="col">Pressure</th></tr></thead>
-        <tbody>
-          {% for m in marks %}<tr><th scope="row">{{ m[0] | num }} m<br><span class="finder-group">{{ (m[0] / 0.3048) | num }} ft</span></th><td><strong>{{ m[1] }}</strong><br>{{ m[2] }}</td><td>{{ (m[0] | atm) | num(0 if (m[0] | atm) >= 100 else 1) }} atm<br><span class="finder-group">{{ ((m[0] | atm) * 14.696) | num }} psi</span></td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      </div>
-      <p class="source-note">Dive depths are from our <a href="/marine-mammals/sperm-whale/">sperm whale</a> and <a href="/sea-turtles/leatherback-sea-turtle/">leatherback</a> profiles, zone depths from <a href="https://noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>, and the Challenger Deep from <a href="https://oceanservice.noaa.gov/facts/oceandepth.html">NOAA Ocean Service, ocean depth</a>.</p>
+      {% set a3 = (25000 * 0.3048) | atm %}
+      <h2 id="pressure-at-25000-feet">What is the water pressure at 25,000 feet?</h2>
+      <p><strong>About {{ (a3 * 14.696) | num }} pounds per square inch (psi).</strong> At 25,000 feet (7,620 meters) the pressure is about {{ a3 | num }} atmospheres, or {{ (a3 * 1.01325) | num }} bar. That is {{ (a3 / a0) | num }} times the pressure at 2,000 feet.</p>
+      <p>Only ocean trenches go this deep, and fish still live there. The Mariana snailfish has been caught between about 6,900 and 8,000 meters (22,600 and 26,200 feet). Meet it with the other <a href="/deep-sea/mariana-trench-animals/#mariana-snailfish">Mariana Trench animals</a>. <a href="{{ calcUrl }}?depth=25000&amp;unit=ft#calc">Set the calculator to 25,000 feet</a>.</p>
 
       <h2>How the calculator works</h2>
-      <p>At the surface, the air above presses down with one atmosphere, about 14.7 pounds on every square inch. NOAA's rule of thumb is that each 33 feet (10.06 meters) of seawater adds one more atmosphere. So the calculator divides the depth by 10.06 meters and adds one for the air.</p>
-      <p>You can link straight to a depth. Add the depth and the unit to the page address, as in <a href="{{ calcUrl }}?depth=2000&amp;unit=ft#calc">?depth=2000&amp;unit=ft</a> for 2,000 feet or <a href="{{ calcUrl }}?depth=610&amp;unit=m#calc">?depth=610&amp;unit=m</a> for 610 meters. The address also updates as you type, so you can copy it to share a result.</p>
-      <p>This is an estimate. Real pressure also depends on the water's temperature and saltiness and on latitude, so measured values differ slightly, especially at great depth.</p>
+      <p>Divide the depth in feet by 33, or in meters by 10.06, and add one for the air above the sea. That gives the pressure in atmospheres. Multiply by 14.7 for psi.</p>
+      <p>Real water is a little heavier at the bottom, because the sea above squeezes it, and it also changes with warmth and salt. So the rule reads slightly low at great depth. In 1992 an instrument lowered into the Challenger Deep to 10,877 meters (35,686 feet) measured about 2% more pressure than this calculator gives (<a href="https://link.springer.com/article/10.1007/s10872-005-0053-z">Taira and others, <cite>Journal of Oceanography</cite>, 2005</a>).</p>
+      <p>You can link straight to a depth. Add the depth and the unit to the page address, as in <a href="{{ calcUrl }}?depth=610&amp;unit=m#calc">?depth=610&amp;unit=m</a> for 610 meters. The address also updates as you type, so you can copy it to share a result.</p>
 
-      <h2>Why pressure matters to ocean life</h2>
-      <p>Pressure squeezes anything that holds air. Deep-diving whales and turtles cope with it in different ways, and fish that live in the trenches have bodies with no air spaces to crush. See how life changes with depth in our <a href="/ocean-zones/">ocean zones guide</a>, or scroll the whole water column in the <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>.</p>
+      <h2>Why are deep sea animals not crushed?</h2>
+      <p>Pressure crushes spaces that hold gas, like the balloon. Many deep animals have no such spaces, and water inside them pushes out as hard as the sea pushes in (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>). See how life changes with depth in our <a href="/ocean-zones/">ocean zones guide</a>.</p>
       {% include "go-deeper-mb.njk" %}
       {% include "page-tools.njk" %}
       <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
   </div>
 </div>
+<script>{% include "sea-render.js" %}</script>
 <script>
 (function () {
   var zones = [
@@ -114,19 +108,24 @@ modified: 2026-12-24
   var MAX = 10935, calc = document.getElementById("calc"), input = document.getElementById("calc-depth");
   var fmt = function (n, d) { return n.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }); };
   var $ = function (id) { return document.getElementById(id); };
-  calc.hidden = false;
+  $("calc-ask").hidden = false;
   function unit() { return document.querySelector('input[name="cunit"]:checked').value; }
   function update() {
     var v = parseFloat(input.value), m = unit() === "ft" ? v * 0.3048 : v;
-    if (!isFinite(m) || m < 0) { $("calc-atm").textContent = "—"; $("calc-times").textContent = "Enter a depth of zero or more."; $("calc-psi").textContent = $("calc-bar").textContent = $("calc-zone").textContent = ""; $("calc-note").textContent = ""; return; }
-    var atm = 1 + m / 10.06, zone;
+    if (!isFinite(m) || m < 0) { $("calc-psi").textContent = "?"; $("calc-times").textContent = "Enter a depth of zero or more."; $("calc-at").textContent = $("calc-atm").textContent = $("calc-bar").textContent = $("calc-zone").textContent = $("calc-note").textContent = ""; return; }
+    var atm = SEA.atm(m), zone;
     for (var i = 0; i < zones.length; i++) if (m <= zones[i][0]) { zone = zones[i]; break; }
     $("calc-atm").textContent = fmt(atm, atm >= 100 ? 0 : 1);
     $("calc-times").textContent = m === 0 ? "This is normal air pressure at sea level." : "About " + fmt(atm, atm >= 100 ? 0 : 1) + " times the pressure at the surface.";
-    $("calc-psi").textContent = fmt(atm * 14.696, 0) + " psi";
-    $("calc-bar").textContent = fmt(atm * 1.01325, atm >= 100 ? 0 : 1) + " bar";
+    $("calc-psi").textContent = fmt(atm * 14.696, 0);
+    $("calc-bar").textContent = fmt(atm * 1.01325, atm >= 100 ? 0 : 1);
+    var cm = 30 * Math.pow(SEA.squeeze(m), 1 / 3);
+    $("calc-at").textContent = "At " + SEA.both(m, unit());
+    $("calc-balloon").innerHTML = SEA.balloon(m);
+    $("calc-vol").textContent = SEA.fraction(SEA.squeeze(m));
+    $("calc-wide").textContent = fmt(cm / 2.54, 1) + " inches (" + fmt(cm, cm < 10 ? 1 : 0) + " cm)";
     $("calc-zone").textContent = zone[1];
-    $("calc-note").textContent = m > MAX ? "That is deeper than the Challenger Deep (10,935 m), the deepest known point in the ocean. " : zone[2];
+    $("calc-note").textContent = m > MAX + 1 ? "That is deeper than the Challenger Deep (10,935 m), the deepest known point in the ocean. " : zone[2];
   }
   // The field accepts depths down to 11,000 m, whichever unit is showing.
   function limit() { input.max = unit() === "ft" ? Math.round(11000 / 0.3048) : 11000; }

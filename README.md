@@ -290,11 +290,40 @@ The hub (`src/conservation/found-a-stranded-animal.njk`) and the five guides und
 - **People first.** Every card has a safety line and the emergency number. Never tell anyone to enter the water, or to cut rope off a whale.
 - Length: 400 to 700 words, counting one place card.
 
+## Deep-sea tools and guides
+
+Five pages share one set of drawings and figures. Each answers its own question and links to the others instead of repeating them.
+
+| Page | Its question |
+|---|---|
+| `/tools/ocean-depth-explorer/` | How deep is the ocean: average, deepest, in miles and feet |
+| `/tools/ocean-pressure-calculator/` | The pressure at any depth |
+| `/ocean-zones/` | The five layers, their light and who lives there |
+| `/deep-sea/challenger-deep/` | How deep it is, how we know, and who has been |
+| `/deep-sea/mariana-trench-animals/` | What lives at the bottom |
+
+| What | Where |
+|---|---|
+| The drawings a visitor can change: depth column, hanging building, balloon, color test | `src/_includes/sea-render.js`, used by the build and the browser, so the two cannot differ |
+| The finished drawings in the HTML, the trench at true proportions, the size line-up | `src/_data/seaTool.js` |
+| Our own animal drawings, 100 units long | `src/_data/deepShapes.js` |
+| Depth landmarks and things to hang, with sources | `src/_data/landmarks.json` |
+| Real cross-sections of the trench and of Everest | `src/_data/trenchShape.json` |
+| The descent, the measurements and every crewed dive | `src/_data/challengerDeep.json` |
+| The animals, with real sizes and sources | `src/_data/trenchAnimals.json`, `src/_data/zoneAnimals.json` |
+
+- **One figure for each depth.** The Challenger Deep is about 10,935 meters (35,876 feet) and the average depth 3,682 meters (12,080 feet), as NOAA gives them. Only the Challenger Deep page compares other measurements. `npm run check` stops the build if another page gives a different figure.
+- **Pressure** rises one atmosphere for every 10.06 meters (33 feet) on every page: use the `atm` filter.
+- **A new dive to the Challenger Deep** goes in `challengerDeep.json` with its source. Then change "at least 28 people" in the first paragraph.
+- **A new animal** needs a published size and depth. Without both, leave it out.
+- The 1960 descent counts from the moment the page opens and runs in the page only. Nothing is sent or stored.
+- When a photo is not at the top of the page, name it as `shareImage` in the front matter so shared links still show it.
+
 ## Commands
 
 ```
 npm run start     # local preview
-npm run check     # build + checks (rescue numbers against rescue.json, one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
+npm run check     # build + checks (rescue numbers against rescue.json, one figure for each ocean depth, one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
 npm run deploy    # check + wrangler deploy, for a manual deploy
 ```
 
