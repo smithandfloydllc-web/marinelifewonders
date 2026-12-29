@@ -325,7 +325,7 @@
       { "place": "Playa Grande, Las Baulas National Marine Park", "country": "Costa Rica, Pacific coast", "on": "110000000111", "months": "October to February", "note": "Guided watching runs from 20 October to 15 February." },
       { "place": "Gabon", "country": "Central Africa, Atlantic coast", "on": "111000001111", "months": "September to March", "note": "The season given by a satellite tracking study." },
       { "place": "iSimangaliso Wetland Park", "country": "South Africa", "on": "111000000111", "months": "Mid-October to mid-March", "note": "The season of the park's nightly beach patrols." },
-      { "place": "Bird's Head Peninsula, Papua", "country": "Indonesia", "on": "111222222111", "months": "All year, most from April to September", "note": "About 72% of nests are laid from April to September. Remote research beaches, with no public watching program that we could find." }
+      { "place": "Bird's Head Peninsula, Papua", "country": "Indonesia", "on": "111222222111", "months": "All year, most from April to September", "note": "About 72% of nests are laid from April to September. Remote research beaches." }
     ],
     "feeding": [
       { "place": "Nova Scotia and Atlantic Canada", "country": "Canada", "on": "000001111100", "months": "June to October", "note": "Leatherbacks come here to feed on jellyfish." },

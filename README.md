@@ -73,7 +73,7 @@ Use a display where a figure is easier to see than to read: the glance band, bar
 **Tone**
 
 - Say who said it ("NOAA says", "the IUCN says") only when sources disagree or the claim is surprising. The Sources links cover the rest.
-- When sources disagree, give both figures and say which the page follows.
+- When sources disagree, give both figures plainly. Which one the page follows, and why, goes in `RESEARCH-NOTES.md`, not on the page.
 - When no source supports a popular claim, say so plainly.
 - Before giving any legal penalty, check the current inflation-adjusted figure. US civil penalties are raised most years: 50 CFR 11.33 for the Fish and Wildlife Service and 15 CFR 6.3 for NOAA. Say which year's table the figure comes from, and do not give a ticket price or a fee, because those go out of date. Link to the park or agency instead.
 - Check rescue advice, such as what to do with a stranded turtle, against the newest official version, and never copy it from an older page. Advice changes: British rescuers now ask for a dry towel, where older pages say wet cloth.
