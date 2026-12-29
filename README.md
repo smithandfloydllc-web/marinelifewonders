@@ -17,10 +17,14 @@ redirects www, http:// and deepseaguide.com).
 
 `src/_data/site.json` holds two dates. They mean different things.
 
-- `updated` is the date of the last real content review. It drives the "Last reviewed" lines and the citations. Change it only after a real review.
+- `updated` is the date of the last real content review. It drives the "Last reviewed" lines and the citations of pages without a date of their own. Change it only after a real review.
 - `modified` is the date pages last changed. It is the `lastmod` of every page in `sitemap.xml`. Update it only when pages really change, not on every deploy.
 
-A page can set its own `modified: YYYY-MM-DD` in its front matter. The sitemap then uses that date for the page in place of the site-wide one. An animal profile sets it with a `"modified"` field on its entry in `src/_data/species.json`.
+A page can set its own `modified: YYYY-MM-DD` in its front matter. The sitemap then uses that date for the page in place of the site-wide one.
+
+A page that was reviewed on its own date sets `reviewed: YYYY-MM-DD` as well, and `{% set pageReviewed = reviewed | isoDay %}` as its first line. Its "Last reviewed" line and citations then use that date.
+
+**The date must move with the text.** `npm run check` keeps a fingerprint of each page's main text in `scripts/page-dates.json`, with the date the page showed. If the text changes and the date does not, the check fails. Review the page, set `reviewed` and `modified` to today, and commit the new `page-dates.json` with it. Links, drawings, the side column, the quiz and the citation box do not count as main text. An animal profile sets it with a `"modified"` field on its entry in `src/_data/species.json`.
 
 ## "What could I see?" tool
 
@@ -63,7 +67,10 @@ About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-wh
 **Sources**
 
 - Open and read every source. Never cite from memory, a search result or a snippet.
-- If a site refuses, use another source. An official second host of the same paper is fine: PubMed Central, Europe PMC, a university repository or the author's own page. Do not try to get past a browser check, and do not use a copy posted without permission.
+- **Say what you are.** Never use a browser-like name, and never hide that a tool is asking.
+- **A refusal ends it.** After a site refuses, make no more requests to that site, not even to another page. A bot check, a 403 and a 429 are all refusals.
+- An official second copy of the same paper is fine: PubMed Central, Europe PMC, a university repository or the author's own page. Do not use a copy posted without permission.
+- These rules bind every helper too. Put them, word for word, in every helper's instructions.
 - Use a paper only where it adds something a reader would want.
 
 **Displays**

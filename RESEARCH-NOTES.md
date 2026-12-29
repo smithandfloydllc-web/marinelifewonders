@@ -58,7 +58,8 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 - **1960 dive times.** The page uses EBSCO's: 8:23 a.m. to 1:06 p.m., which is 4 hours 43 minutes. "4 hours 48 minutes" is widely printed and does not fit those times. EBSCO gives 200 feet a minute for the first 26,000 feet; the slower pace after that is worked out from the landing time.
 - **Piccard's own dictated log,** at UC San Diego, has a time for each depth. The site shows a bot check to some requests, so nothing on the page rests on it.
 - **Dives.** One source each: Jim Kitchen and Dylan Taylor (their own accounts), and most of the Chinese crew names (Chinese Academy of Sciences). The days of the Lahey and Connor dive (April 2021) and the Taylor dive (July 2022) were not confirmed. Kathryn Sullivan's dive is June 7 in the scientific paper and June 6 in the press release.
-- **Aaron Newman, July 2022: not confirmed,** so not on the page. Only Wikipedia lists it, with no source.
+- **Victor Vescovo.** Guinness counts 15 dives. The table names 14 and the page says so.
+- **Aaron Newman, July 2022: not on the page.** Wikipedia lists the dive with no source. His own company says he went on July 3, 2022 (cloudstoragesecurity.com, October 13, 2025), but names neither the submersible nor the pilot. Blue Origin's biography refused us.
 - **Fendouzhe** made other dives in 2020 and 2021 whose crews and places we could not find. China's count of 32 people below 10,000 m includes another trench.
 - **2023 to 2026.** No report of a crewed dive to the bottom was found. That does not prove there was none.
 - **"At least 28 people"** is the number of different people named in the page's table. No official total exists. The often-repeated 27 counts three Chinese divers only.

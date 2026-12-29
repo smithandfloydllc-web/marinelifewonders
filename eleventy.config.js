@@ -35,7 +35,7 @@ export default function (eleventyConfig) {
     return dt.toISOString().slice(0, 10);
   };
   eleventyConfig.addFilter('isoDay', isoDay);
-  eleventyConfig.addFilter('longDate', (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }));
+  eleventyConfig.addFilter('longDate', (iso) => new Date(`${isoDay(iso)}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }));
 
   // Glossary links: the first mention of a glossary term in a guide's body text links to its
   // definition. Only plain <p> paragraphs are touched, never headings, tables, leads or existing links.
@@ -121,7 +121,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/robots.txt': 'robots.txt' });
 
   // Citation helpers for the "Cite this page" box.
-  const d = (iso) => new Date(`${iso}T12:00:00Z`);
+  const d = (iso) => new Date(`${isoDay(iso)}T12:00:00Z`);
   const month = (iso, style) => d(iso).toLocaleDateString('en-US', { month: style, timeZone: 'UTC' });
   eleventyConfig.addFilter('apaDate', (iso) => `${d(iso).getUTCFullYear()}, ${month(iso, 'long')} ${d(iso).getUTCDate()}`);
   eleventyConfig.addFilter('mlaDate', (iso) => {

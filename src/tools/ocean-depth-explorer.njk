@@ -7,7 +7,9 @@ metaTitle: "How Deep Is the Ocean? Interactive Ocean Depth Explorer | Marine Lif
 description: "The ocean is 12,080 feet (2.3 miles) deep on average and 35,876 feet (6.8 miles) at its deepest. Dive down to scale, and hang your own building, hill or dive in the water."
 permalink: /tools/ocean-depth-explorer/
 modified: 2026-12-29
+reviewed: 2026-12-29
 ---
+{% set pageReviewed = reviewed | isoDay %}
 {% set U = "ft" %}
 <div class="wrap">
   <header class="page-head">
@@ -90,7 +92,7 @@ modified: 2026-12-29
       <p class="source-note">Heights you can hang in the water: {% for i in landmarks.hang %}{% if i.src %}<a href="{{ i.src[1] }}">{{ i.src[0] }}</a> ({{ i.name }}{% if i.id == "donard" %}, Scafell Pike and Yr Wyddfa{% endif %}){{ "." if loop.last else "; " }}{% endif %}{% endfor %} The usual limit for scuba, 130 feet (40 meters), is from <a href="https://www.padi.com/blog/how-deep-can-open-water-vs-advanced-divers-go/">PADI</a>.</p>
       {% include "go-deeper-mb.njk" %}
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
   </div>
 </div>

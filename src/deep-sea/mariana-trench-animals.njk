@@ -5,10 +5,12 @@ title: "Mariana Trench Animals: What Lives in the Deepest Trench"
 metaTitle: "Mariana Trench Animals: What Lives at the Bottom? | Marine Life Wonders"
 description: "What lives at the bottom of the Mariana Trench: snailfish, giant amphipods, sea cucumbers and single cells as big as your hand, each drawn with its real size and the depth where it was found."
 modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Mariana Trench"
 aboutWiki: "https://en.wikipedia.org/wiki/Mariana_Trench"
 permalink: /deep-sea/mariana-trench-animals/
 ---
+{% set pageReviewed = reviewed | isoDay %}
 {% from "deep-art.njk" import animalCard %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 {% set marks = [] %}{% for a in trenchAnimals %}{% set marks = (marks.push({ n: loop.index, d: a.d }), marks) %}{% endfor %}
@@ -68,7 +70,7 @@ permalink: /deep-sea/mariana-trench-animals/
       <p>Much of it is protected. The Mariana Trench Marine National Monument, created by the United States in 2009, covers about 95,216 square miles (246,608 square kilometers), an area a little larger than the United Kingdom (<a href="https://www.fisheries.noaa.gov/pacific-islands/habitat-conservation/mariana-trench-marine-national-monument">NOAA Fisheries</a>).</p>
       <p>To see how the trench compares with the rest of the sea, visit the <a href="/ocean-zones/">five ocean zones</a>.</p>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "deep-side.njk" %}
   </div>

@@ -5,11 +5,13 @@ title: "Ocean Zones: The 5 Layers of the Ocean, Explained"
 metaTitle: "Ocean Zones: The 5 Layers of the Ocean (with Depths) | Marine Life Wonders"
 description: "The five ocean zones are sunlight, twilight, midnight, abyssal and hadal. See how deep each one goes, who lives there at real size, and test which colors vanish first underwater."
 modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Pelagic zone"
 aboutWiki: "https://en.wikipedia.org/wiki/Pelagic_zone"
 shareImage: deep-sea-jelly
 permalink: /ocean-zones/
 ---
+{% set pageReviewed = reviewed | isoDay %}
 {% from "pic.njk" import figPhoto %}{% from "deep-art.njk" import animalCard %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 {% set COLORS = ["red", "orange", "yellow", "green", "blue", "white"] %}{% set DEPTHS = [[0, "0"], [5, "16"], [10, "33"], [20, "66"], [50, "164"], [100, "328"]] %}
@@ -105,9 +107,9 @@ permalink: /ocean-zones/
 
       <h2 id="britain-and-ireland">Which zones are around Britain and Ireland?</h2>
       <p>The seas closest to England, Wales, Scotland, Northern Ireland and Ireland are nearly all sunlight zone. One exception is close to shore. Beaufort's Dyke, a deep trough between Scotland and Northern Ireland, drops to 1,024 feet (312 meters), well into twilight (<a href="https://nora.nerc.ac.uk/id/eprint/15229">NERC</a>).</p>
-      <p>Go west for the rest. Off the southwest tip of England the seabed falls from 330 to 6,600 feet (100 to 2,000 meters) in <a href="https://jncc.gov.uk/our-work/the-canyons-mpa/">The Canyons</a>, a protected area. West of Scotland, the waters around Rockall reach <a href="https://marine.gov.scot/sma/node/18236">8,451 feet (2,576 meters)</a>. Both are in the midnight zone. Ireland has a true abyss: scientists have run a research station on the Porcupine Abyssal Plain, <a href="https://projects.noc.ac.uk/pap/about">15,900 feet (4,850 meters) down</a>, for many years. We found no hadal trench near these islands, but one lies beside the South Sandwich Islands, a UK territory in the far South Atlantic. It is <a href="https://nora.nerc.ac.uk/id/eprint/530930/">27,116 feet (8,265 meters)</a> deep.</p>
+      <p>Go west for the rest. Off the southwest tip of England the seabed falls from 330 to 6,600 feet (100 to 2,000 meters) in <a href="https://jncc.gov.uk/our-work/the-canyons-mpa/">The Canyons</a>, a protected area. West of Scotland, the waters around Rockall reach <a href="https://marine.gov.scot/sma/node/18236">8,451 feet (2,576 meters)</a>. Both are in the midnight zone. Ireland has a true abyss: scientists have run a research station on the Porcupine Abyssal Plain, <a href="https://projects.noc.ac.uk/pap/about">15,900 feet (4,850 meters) down</a>, for many years. The fifth layer, the hadal zone, needs a trench. One runs beside the South Sandwich Islands, a UK territory in the far South Atlantic, and is <a href="https://nora.nerc.ac.uk/id/eprint/530930/">27,116 feet (8,265 meters)</a> deep.</p>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "deep-side.njk" %}
   </div>

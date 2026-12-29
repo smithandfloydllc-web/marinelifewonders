@@ -7,7 +7,9 @@ metaTitle: "Ocean Pressure Calculator: Water Pressure at Any Depth | Marine Life
 description: "Enter any ocean depth in meters or feet and get the water pressure in atmospheres, psi and bar, the ocean zone it falls in, and what lives there. Uses NOAA's rule of thumb."
 permalink: /tools/ocean-pressure-calculator/
 modified: 2026-12-29
+reviewed: 2026-12-29
 ---
+{% set pageReviewed = reviewed | isoDay %}
 {#- Round depths in feet for the "Water pressure by depth" table. The figures use the calculator's own rule and rounding. -#}
 {%- set feetMarks = [33, 100, 500, 1000, 2000, 5000, 10000, 12080, 20000, 25000, 35876] -%}
 {%- set calcUrl = "/tools/ocean-pressure-calculator/" -%}
@@ -32,7 +34,7 @@ modified: 2026-12-29
       </div>
       <figure class="calc-balloon">
         <div id="calc-balloon">{{ seaTool.balloon(d0) | safe }}</div>
-        <figcaption>A party balloon of air, taken down. Here it holds <b id="calc-vol">{{ seaTool.fraction(d0) }}</b>, and a balloon 12 inches (30 cm) wide at the surface is <b id="calc-wide">{{ seaTool.wide(d0) }}</b> wide.</figcaption>
+        <figcaption>A party balloon of air, taken down. Here it holds <b id="calc-vol">{{ seaTool.fraction(d0) }}</b>, and a balloon 12 inches (30 cm) wide at the surface is <b id="calc-wide">{{ seaTool.wide(d0) }}</b> wide. <span class="calc-dash">Dashed line: its size at the surface.</span></figcaption>
       </figure>
     </form>
     <div class="calc-out" aria-live="polite" aria-atomic="true">
@@ -42,7 +44,7 @@ modified: 2026-12-29
       <dl class="readout-list">
         <dt>Atmospheres</dt><dd id="calc-atm">{{ a0 | num(1) }}</dd>
         <dt>Bar</dt><dd id="calc-bar">{{ (a0 * 1.01325) | num(1) }}</dd>
-        <dt>Ocean zone</dt><dd id="calc-zone">Twilight zone (mesopelagic)</dd>
+        <dt id="calc-zone-dt">Ocean zone</dt><dd id="calc-zone">Twilight zone (mesopelagic)</dd>
       </dl>
       <p class="readout-note" id="calc-note">Sunlight is very faint, and animals begin to make their own light.</p>
     </div>
@@ -91,7 +93,7 @@ modified: 2026-12-29
       <p>Pressure crushes spaces that hold gas, like the balloon. Many deep animals have no such spaces, and water inside them pushes out as hard as the sea pushes in (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>). See how life changes with depth in our <a href="/ocean-zones/">ocean zones guide</a>.</p>
       {% include "go-deeper-mb.njk" %}
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
   </div>
 </div>
@@ -115,17 +117,19 @@ modified: 2026-12-29
     if (!isFinite(m) || m < 0) { $("calc-psi").textContent = "?"; $("calc-times").textContent = "Enter a depth of zero or more."; $("calc-at").textContent = $("calc-atm").textContent = $("calc-bar").textContent = $("calc-zone").textContent = $("calc-note").textContent = ""; return; }
     var atm = SEA.atm(m), zone;
     for (var i = 0; i < zones.length; i++) if (m <= zones[i][0]) { zone = zones[i]; break; }
-    $("calc-atm").textContent = fmt(atm, atm >= 100 ? 0 : 1);
-    $("calc-times").textContent = m === 0 ? "This is normal air pressure at sea level." : "About " + fmt(atm, atm >= 100 ? 0 : 1) + " times the pressure at the surface.";
-    $("calc-psi").textContent = fmt(atm * 14.696, 0);
-    $("calc-bar").textContent = fmt(atm * 1.01325, atm >= 100 ? 0 : 1);
+    var places = atm >= 100 ? 0 : atm < 2 ? 2 : 1, tooDeep = m > MAX + 0.01; // 35,876 feet is 10,935.005 m
+    $("calc-atm").textContent = fmt(atm, places);
+    $("calc-times").textContent = m === 0 ? "This is normal air pressure at sea level." : "About " + fmt(atm, places) + " times the pressure at the surface.";
+    $("calc-psi").textContent = fmt(atm * 14.696, atm * 14.696 < 100 ? 1 : 0);
+    $("calc-bar").textContent = fmt(atm * 1.01325, places);
     var cm = 30 * Math.pow(SEA.squeeze(m), 1 / 3);
-    $("calc-at").textContent = "At " + SEA.both(m, unit());
+    $("calc-at").textContent = "At " + SEA.typed(m, unit());
     $("calc-balloon").innerHTML = SEA.balloon(m);
     $("calc-vol").textContent = SEA.fraction(SEA.squeeze(m));
     $("calc-wide").textContent = fmt(cm / 2.54, 1) + " inches (" + fmt(cm, cm < 10 ? 1 : 0) + " cm)";
-    $("calc-zone").textContent = zone[1];
-    $("calc-note").textContent = m > MAX + 1 ? "That is deeper than the Challenger Deep (10,935 m), the deepest known point in the ocean. " : zone[2];
+    $("calc-zone").textContent = tooDeep ? "" : zone[1];
+    $("calc-zone").hidden = $("calc-zone-dt").hidden = tooDeep;
+    $("calc-note").textContent = tooDeep ? "That is deeper than any ocean. The deepest known point, the Challenger Deep, is about 35,876 feet (10,935 meters) down." : zone[2];
   }
   // The field accepts depths down to 11,000 m, whichever unit is showing.
   function limit() { input.max = unit() === "ft" ? Math.round(11000 / 0.3048) : 11000; }
@@ -149,7 +153,7 @@ modified: 2026-12-29
   document.querySelectorAll('input[name="cunit"]').forEach(function (r) {
     r.addEventListener("change", function () {
       var v = parseFloat(input.value);
-      if (isFinite(v)) input.value = Math.round(r.value === "ft" ? v / 0.3048 : v * 0.3048);
+      if (isFinite(v)) input.value = SEA.fine(r.value === "ft" ? v / 0.3048 : v * 0.3048).replace(/,/g, "");
       limit(); update(); share();
     });
   });

@@ -1636,6 +1636,7 @@ a.term:hover { color: var(--sea); }
 .calc-balloon svg { grid-row: 1; display: block; width: 100%; height: auto; }
 .calc-balloon figcaption { font-size: .92rem; line-height: 1.45; color: #dceaec; }
 .calc-balloon b { color: #fff; }
+.calc-dash { display: block; margin-top: .45rem; }
 @media (max-width: 760px) {
   .hang-body { grid-template-columns: 1fr; }
   .calc-form { display: contents; }

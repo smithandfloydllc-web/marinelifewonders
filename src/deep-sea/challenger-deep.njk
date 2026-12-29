@@ -5,11 +5,13 @@ title: "Challenger Deep: The Deepest Part of the Ocean"
 metaTitle: "Challenger Deep: How Deep Is the Deepest Part of the Ocean? | Marine Life Wonders"
 description: "The Challenger Deep is about 35,876 feet (10,935 meters) deep, give or take 20 feet. How we know, what the trench really looks like, and everyone known to have been to the bottom."
 modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Challenger Deep"
 aboutWiki: "https://en.wikipedia.org/wiki/Challenger_Deep"
 shareImage: trieste-1960
 permalink: /deep-sea/challenger-deep/
 ---
+{% set pageReviewed = reviewed | isoDay %}
 {% from "pic.njk" import figPhoto %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}{% set cd = challengerDeep %}
 <article class="wrap">
@@ -86,7 +88,7 @@ permalink: /deep-sea/challenger-deep/
       {{ figPhoto("trieste-1960", photos["trieste-1960"]) }}
 
       <h2>Who has been to the bottom?</h2>
-      <p>After 1960 nobody went back for 52 years. Then one submersible, the <em>Limiting Factor</em>, made most of the dives on this list. This is every crewed dive to the bottom that we found a source for.</p>
+      <p>After 1960 nobody went back for 52 years. Then one submersible, the <em>Limiting Factor</em>, made most of the dives on this list. Each dive here has its source beside it. A few may be missing, because not every crew has published a record.</p>
       <table class="facts facts--stack dives">
         <thead><tr><th scope="col">Date</th><th scope="col">Who</th><th scope="col">Vessel and source</th></tr></thead>
         {% for y in cd.dives %}<tbody>
@@ -95,12 +97,12 @@ permalink: /deep-sea/challenger-deep/
           {% endfor %}</tbody>
         {% endfor %}
       </table>
-      <p>Victor Vescovo has been most often: 15 times between April 2019 and July 2022 (<a href="https://www.guinnessworldrecords.com/world-records/629183-most-times-to-visit-the-challenger-deep-by-an-individual">Guinness World Records</a>). China's <em>Fendouzhe</em> made more dives than the two shown. By the end of 2022 it had passed 10,000 meters 25 times and carried 32 people that deep, but some of those dives were in other places (<a href="https://english.www.gov.cn/news/topnews/202301/18/content_WS63c737a5c6d0a757729e5bb7.html">Government of China</a>).</p>
+      <p>Victor Vescovo has been most often. Guinness counts 15 dives between April 2019 and July 2022, and this list names 14 of them (<a href="https://www.guinnessworldrecords.com/world-records/629183-most-times-to-visit-the-challenger-deep-by-an-individual">Guinness World Records</a>). China's <em>Fendouzhe</em> made more dives than the two shown. By the end of 2022 it had passed 10,000 meters 25 times and carried 32 people that deep, but some of those dives were in other places (<a href="https://english.www.gov.cn/news/topnews/202301/18/content_WS63c737a5c6d0a757729e5bb7.html">Government of China</a>).</p>
 
       <h2>What is down there?</h2>
       <p>Soft mud, water just above freezing, and no sunlight at all. The pressure is more than a thousand times that at the surface, which you can feel for yourself with the balloon in our <a href="/tools/ocean-pressure-calculator/?depth=35876&amp;unit=ft">pressure calculator</a>. There is also life. See who lives there, drawn at the depth where each was found, in <a href="/deep-sea/mariana-trench-animals/">Mariana Trench animals</a>.</p>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "deep-side.njk" %}
   </div>

@@ -9,6 +9,9 @@ var SEA = (function () {
   var ROUND = { 200: 660, 610: 2000, 1000: 3300, 4000: 13100, 6000: 19700 };
   function feet(m, ft) { return num(ft || ROUND[m] || m / FT); }
   function len(m, unit, ft) { return unit === 'ft' ? feet(m, ft) + ' ft' : num(m) + ' m'; }
+  // A depth someone typed: one decimal place below 100, so that 1.5 feet does not read as 2 feet (0 meters).
+  function fine(n) { return num(n, n < 100 ? 1 : 0).replace(/\.0$/, ''); }
+  function typed(m, unit) { var f = ROUND[Math.round(m)] && Math.abs(m - Math.round(m)) < 0.41 && m >= 200 ? feet(Math.round(m)) : fine(m / FT); return unit === 'ft' ? fine(m / FT) + ' feet (' + fine(m) + ' meters)' : fine(m) + ' meters (' + f + ' feet)'; }
   function both(m, unit, ft) { return unit === 'ft' ? feet(m, ft) + ' feet (' + num(m) + ' meters)' : num(m) + ' meters (' + feet(m, ft) + ' feet)'; }
 
   // Pressure, by NOAA's rule: one more atmosphere for every 33 feet (10.06 m) of seawater.
@@ -25,10 +28,9 @@ var SEA = (function () {
   function fraction(v) { var n = 1 / v; return n < 1.05 ? 'its full volume' : '1/' + num(n, n < 10 && Math.abs(n - Math.round(n)) > 0.06 ? 1 : 0) + ' of its volume'; }
   function balloon(m) {
     var v = squeeze(m), r = 92 * Math.pow(v, 1 / 3), k = Math.max(r / 92, 0.02);
-    return '<svg viewBox="0 0 240 250" role="img" aria-label="A balloon of air at this depth, drawn inside a dashed outline of its size at the surface">' +
+    return '<svg viewBox="0 0 240 224" role="img" aria-label="A balloon of air at this depth, drawn inside a dashed outline of its size at the surface">' +
       '<circle cx="120" cy="112" r="92" fill="none" stroke="#83C5BE" stroke-width="1.6" stroke-dasharray="5 5"/>' +
-      '<g transform="translate(120 112) scale(' + k.toFixed(4) + ')"><path d="M0-92C52-92 92-52 92-2C92 46 46 84 9 92L-9 92C-46 84-92 46-92-2C-92-52-52-92 0-92Z" fill="#E58B76"/><path d="M-9 91L9 91L14 106L-14 106Z" fill="#c96f5a"/><path d="M-60-20C-56-46-38-62-18-68" fill="none" stroke="#fbe3dc" stroke-width="9" stroke-linecap="round"/></g>' +
-      '<text x="120" y="240" text-anchor="middle" font-size="15" fill="#dceaec">Dashed: its size at the surface</text></svg>';
+      '<g transform="translate(120 112) scale(' + k.toFixed(4) + ')"><path d="M0-92C52-92 92-52 92-2C92 46 46 84 9 92L-9 92C-46 84-92 46-92-2C-92-52-52-92 0-92Z" fill="#E58B76"/><path d="M-9 91L9 91L14 106L-14 106Z" fill="#c96f5a"/><path d="M-60-20C-56-46-38-62-18-68" fill="none" stroke="#fbe3dc" stroke-width="9" stroke-linecap="round"/></g></svg>';
   }
 
   // The depth column: the whole ocean to scale, with landmarks. o: { marks, zones, depth, unit, width, hung }
@@ -104,7 +106,7 @@ var SEA = (function () {
     var tail = dive ? 'The average seafloor is ' + times(AVERAGE) + ' times deeper, and the Challenger Deep ' + times(DEEPEST) + ' times.'
       : 'You would need ' + times(AVERAGE) + ' of them, end to end, to touch the average seafloor, and ' + times(DEEPEST) + ' to touch the bottom of the Challenger Deep.';
     if (h > AVERAGE) tail = 'It goes past the average seafloor, ' + len(AVERAGE, unit) + ' down.';
-    return '<strong>' + esc(n) + ' reaches ' + both(h, unit, item.ft) + ' down.</strong> ' + zone + ' ' + tail;
+    return '<strong>' + esc(n) + ' reaches ' + (h < 30 ? typed(h, unit) : both(h, unit, item.ft)) + ' down.</strong> ' + zone + ' ' + tail;
   }
 
   // The color test. LIGHT: how fast each wavelength of light is lost, per meter.
@@ -175,5 +177,5 @@ var SEA = (function () {
     return s + '</svg>';
   }
 
-  return { left: left, look: look, colorText: colorText, scene: scene, FT: FT, AVERAGE: AVERAGE, DEEPEST: DEEPEST, num: num, len: len, both: both, atm: atm, squeeze: squeeze, fraction: fraction, balloon: balloon, column: column, readout: readout, hang: hang, hangText: hangText, paint: paint, sea: sea, light: light, colors: Object.keys(PAINT) };
+  return { left: left, look: look, colorText: colorText, scene: scene, FT: FT, AVERAGE: AVERAGE, DEEPEST: DEEPEST, num: num, len: len, both: both, typed: typed, fine: fine, atm: atm, squeeze: squeeze, fraction: fraction, balloon: balloon, column: column, readout: readout, hang: hang, hangText: hangText, paint: paint, sea: sea, light: light, colors: Object.keys(PAINT) };
 })();
