@@ -122,6 +122,8 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Richard Kemp.** NOAA's page says he sent the turtle in 1906. Garman described the species in 1880, so the page gives 1880.
 - **Cold-stun temperature.** NOAA says below 50°F (10°C), the recovery plan 8 to 10°C, and Mass Audubon says strandings start once the sea is below 55°F. The page follows NOAA.
 - **Rhossi.** The latest report found is from August 2026, with the turtle still in care. The zoo writes "he" and the Welsh aquarium "she", so the page uses the name.
+- **Rescue advice, Britain and Ireland (checked 28 December 2026).** The Marine Conservation Society's UK Turtle Code (2024) and British Divers Marine Life Rescue (2026) both say a dry towel. The rescue group adds: do not try to warm the turtle. Northern Ireland's own page still says wet clothing or seaweed, so readers there are told to call first. The Code's site refused our tools. Its wording was supplied by the site's owner, who read it. The green turtle page gives the same advice.
+- **Rescue advice, Cape Cod.** Mass Audubon's page says "seaweed or wrack". The page says dry seaweed, on the owner's instruction.
 - **Northern Ireland.** The phone number is from the 2025 British and Irish turtle report. The government's own page gives an email address.
 - **Penalty.** $65,653 is in both agencies' 2025 tables. The White House budget office cancelled the 2026 increase in April 2026.
 - **Not confirmed, so left out.** The width of its track; the share of its diet that is crab; its deepest dive and top speed; months for Veracruz and for each main Mexican beach; current Texas state penalties; deaths from beach lighting.
@@ -142,7 +144,7 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Breath hold.** NOAA's 3 hours cites no study. A dive of 10.2 hours is reported in a paper on green and loggerhead turtles whose abstract does not say which made it, so the page leaves it out.
 - **Dive depth.** The dives of more than 135 m were a record in 2008. Whether they still are was not confirmed.
 - **Basking.** NOAA names three places in the world. Hirth's longer list includes Namibia. The page says "few other places".
-- **Viewing distances.** They differ from 10 feet to 164 feet, and the chart names who gives each one.
+- **Viewing distances.** NOAA's 10 feet is for Hawaii only. It asks for 150 feet in the rest of the United States. The others differ from 10 feet to 164 feet, and the chart names who gives each one.
 - **Florida nests.** The totals are statewide, from the state's table. The figures for 27 index beaches are a separate, shorter count, and the page names them as such. No 2026 total was found.
 - **Grazing.** Heavy grazing has emptied meadows in India. In the Caribbean, short grass was probably normal. The page gives both.
 - **Britain and Ireland.** The 2025 report gives 17 records in all. An older review that ends in 2018 gives 11. Solstice's story is from RTE, the Irish broadcaster.

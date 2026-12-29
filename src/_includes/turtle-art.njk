@@ -178,7 +178,7 @@
     head and its label sits at the right edge, so neither crosses the turtle.
     o: { key: a hardTurtle key; name: "hawksbill"; shellM, shellFt, shellText: a typical adult's shell;
          recordM, recordFt, recordText: the largest shell we can source; recordLab: its label on the drawing
-         ("Largest measured"); recordSay: the same in a sentence ("the largest we found a measurement for");
+         ("Largest measured"); recordSay: the same in a sentence ("the longest measured"), which the tool follows with "would reach 83%";
          cm, feet, inches: the default person }.
     Without JavaScript the form stays hidden and the picture and sentence stand as they are. -#}
 {% macro youBesideShell(o) %}
@@ -212,7 +212,7 @@
     </svg>
     <figcaption>Drawn to scale. The turtle is seen from above and turned head up, and the rear tip of its shell is level with your feet. Lengths are of the shell, not the whole animal. Drawing: Marine Life Wonders.</figcaption>
   </figure>
-  <p class="you-out" data-you-out aria-live="polite">At {{ o.feet }} ft {{ o.inches }} in ({{ o.cm }} cm), you are {{ (h / o.shellM) | round(1) }} times as tall as a typical adult {{ o.name }}'s shell is long. Stood on end, that shell would come {{ (o.shellM / h * 100) | round | int }}% of the way up you, and {{ o.recordSay }} {{ (o.recordM / h * 100) | round | int }}%.</p>
+  <p class="you-out" data-you-out aria-live="polite">At {{ o.feet }} ft {{ o.inches }} in ({{ o.cm }} cm), you are {{ (h / o.shellM) | round(1) }} times as tall as a typical adult {{ o.name }}'s shell is long. Stood on end, that shell would come {{ (o.shellM / h * 100) | round | int }}% of the way up you, and {{ o.recordSay }} would reach {{ (o.recordM / h * 100) | round | int }}%.</p>
 </div>
 {% endmacro %}
 
@@ -237,7 +237,7 @@
     var times = (h / S).toFixed(1).replace(/\.0$/, "");
     var first = h >= S ? "you are " + times + " times as tall as a typical adult " + name + "'s shell is long." : "you are shorter than a typical adult " + name + "'s shell is long.";
     lab.textContent = "You: " + f + " ft " + i2 + " in";
-    out.textContent = "At " + tall + ", " + first + " Stood on end, that shell would come " + Math.round(S / h * 100) + "% of the way up you, and " + say + " " + Math.round(R / h * 100) + "%.";
+    out.textContent = "At " + tall + ", " + first + " Stood on end, that shell would come " + Math.round(S / h * 100) + "% of the way up you, and " + say + " would reach " + Math.round(R / h * 100) + "%.";
     alt.textContent = alt0.replace(/beside a standing person .*? tall\./, "beside a standing person " + tall + " tall.");
   };
   var fromImperial = function (e) { var c = ((parseFloat(ft.value) || 0) * 12 + (parseFloat(inch.value) || 0)) * 2.54; cm.value = Math.round(c); draw(c, e.type === "change"); };
