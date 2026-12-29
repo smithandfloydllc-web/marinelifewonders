@@ -109,3 +109,21 @@ What the pages rest on, and what could not be confirmed. Remarks such as "we cou
 - **Recording.** Hosted since 28 December 2026, unedited: `Phma-clicks-NOAA-PAGroup-01-sperm-clip.mp3` from the same page, 6 seconds, with three bursts of clicks. NOAA's own label is "clicks", so our caption says clicks and does not call them codas or echolocation. No place or date is given.
 - **Drawings.** The squid, the head cutaway and the dive are drawn from written descriptions. Nothing was traced. The spacing inside the coda strip is approximate and says so.
 - **Refused.** peerj.com, iwc.int, dosits.org, core.ac.uk, royalsocietypublishing.org, journals.biologists.com, several Smithsonian pages, amnh.org, the Azores government's tourism pages, regjeringen.no.
+
+## Kemp's ridley sea turtle
+
+- **Smallest.** NOAA says it is the smallest sea turtle outright. The binational recovery plan (2011) puts the olive ridley level with it. The page gives both and follows NOAA.
+- **Size.** NOAA's 2 feet does not say what is measured. Nesting females measured at Rancho Nuevo from 2018 to 2023 average 61.2 cm along the shell, so the drawing treats 2 feet as the shell. The longest, 77.5 cm, is Márquez's figure as cited by Zavala-Félix and others (2026). Márquez was not opened.
+- **The 1947 film.** The estimates differ because they count different things: 40,000 females on the day (Hildebrand), 26,000 to 40,000 nests (Wibbels and Bevan), 5,746 turtles in view at one moment (Dickerson and Dickerson, read in the recovery plan). The National Park Service tells it as one lucky flight and calls Herrera an architect. Wibbels and Bevan, who used his family's papers, say 33 search flights and call him a businessman. The page leaves his job out.
+- **Film rights.** No page opened says who owns the film, so nothing from it is shown or linked. Archie Carr's words are from a university podcast transcript that quotes him.
+- **Nest counts.** 1966 to 2012 are the three-beach totals in the 2013 stock assessment, and 22,415 for 2017 is from Arendt and others (2023), who use the same series. Totals for 2013 to 2016 and 2018 to 2022 were found only as percentage changes. The long count has been interrupted since 2023. The 12,129 nests for 2026 come from a Mexican newspaper and may not cover the same beaches.
+- **Texas.** No single source calls 697 the record. The Fish and Wildlife Service said in 2022 that 353, in 2017, was the most since 1978, and every total since is below 697. Totals for 2015, 2016 and 2018 to 2020 were not found.
+- **The 2010 halt.** The oil spill, food in the Gulf, climate and a one-off loss are all proposed. The page says it is not settled.
+- **Richard Kemp.** NOAA's page says he sent the turtle in 1906. Garman described the species in 1880, so the page corrects it.
+- **Cold-stun temperature.** NOAA says below 50°F (10°C), the recovery plan 8 to 10°C, and Mass Audubon says strandings start once the sea is below 55°F. The page follows NOAA.
+- **Rhossi.** The latest report found is from August 2026, with the turtle still in care. The zoo writes "he" and the Welsh aquarium "she", so the page uses the name.
+- **Northern Ireland.** The phone number is from the 2025 British and Irish turtle report. The government's own page gives an email address.
+- **Penalty.** $65,653 is in both agencies' 2025 tables. The White House budget office cancelled the 2026 increase in April 2026.
+- **Not confirmed, so left out.** The width of its track; the share of its diet that is crab; its deepest dive and top speed; months for Veracruz and for each main Mexican beach; current Texas state penalties; deaths from beach lighting.
+- **Drawings.** The turtles are the site's own, with colors from the recovery plan and the Texas wildlife agency. Nothing was traced.
+- **Refused.** repository.library.noaa.gov for three reports, esajournals.onlinelibrary.wiley.com (Bevan and others 2016, read through later papers), iucnredlist.org at times, mass.gov, bioone.org.

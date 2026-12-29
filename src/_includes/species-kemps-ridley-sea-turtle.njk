@@ -1,0 +1,367 @@
+{#- The Kemp's ridley page body. Included by src/sea-turtles/species.njk because the species has "custom": true in
+    turtles.json. It follows the animal page recipe in the README and leads with size, then how to tell a small one
+    from the other turtles, the year month by month, nesting by day, the lost film of 1947, the nest counts, the eggs
+    flown to Texas, cold-stunned turtles, Britain and Ireland, and the common questions, each answered once.
+    Each section's sources fold behind a "Sources" link, the long tables fold behind a "Table:" label, and the full
+    source list is at the end. Weights are in pounds and kilograms, because this animal weighs less than a tonne.
+    Data displays: src/_includes/displays.njk, reading src/_data/animalDisplays.json ("kemps-ridley-sea-turtle").
+    Drawings: src/_includes/turtle-art.njk (the turtle from above and the height tool). -#}
+{% from "displays.njk" import bars, threats, monthRows, figureRow, life, columns %}
+{% from "turtle-art.njk" import hardTurtle, youBesideShell, youShellScript %}
+{% set pageReviewed = sp.reviewed or site.updated %}
+{% set d = animalDisplays[sp.slug] %}
+<details class="toc" open data-fold="narrow">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">
+  <ol>
+    <li><a href="#size">How big it is</a></li>
+    <li><a href="#you">You beside a Kemp's ridley</a></li>
+    <li><a href="#grows">Black, then gray, then olive</a></li>
+    <li><a href="#tell">Telling it from other turtles</a></li>
+    <li><a href="#year">The year, month by month</a></li>
+    <li><a href="#nesting">Nesting in daylight</a></li>
+    <li><a href="#releases">Watching a hatchling release</a></li>
+    <li><a href="#film">The film that lay forgotten</a></li>
+    <li><a href="#numbers">How many are left</a></li>
+    <li><a href="#texas">The eggs that flew to Texas</a></li>
+    <li><a href="#cold">Cold-stunned turtles</a></li>
+    <li><a href="#found">If you find one</a></li>
+    <li><a href="#britain">Britain and Ireland</a></li>
+    <li><a href="#diet">What it eats</a></li>
+    <li><a href="#where">Where it lives</a></li>
+    <li><a href="#lifespan">Lifespan</a></li>
+    <li><a href="#threats">Threats and what helps</a></li>
+    <li><a href="#name">Who was Kemp?</a></li>
+    <li><a href="#quick-facts">Quick facts</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+</details>
+
+<h2 id="size">How big is a Kemp's ridley?</h2>
+<p>A grown Kemp's ridley is about 2 feet (0.61 m) long and weighs 70 to 100 pounds (32 to 45 kg). The shell is nearly as wide as it is long, so from above the turtle looks almost round.</p>
+<p>The females nesting today are smaller than those of 25 years ago. At Rancho Nuevo, the main beach in Mexico, shells averaged 25.8 inches (65.5 cm) in 1999 and 2000. Between 2018 and 2023 they averaged 24.1 inches (61.2 cm). The researchers think a wave of young first-time mothers, smaller than the rest, accounts for the smallest years, 2020 and 2022.</p>
+<p class="myth"><b>Is it the smallest sea turtle?</b> NOAA says yes, and this page follows NOAA. The recovery plan written by the United States and Mexico calls it a tie with the olive ridley, its closest relative.</p>
+
+<h3 id="you">You beside a Kemp's ridley</h3>
+{{ youBesideShell(d.you) }}
+{{ youShellScript() }}
+
+<h3 id="grows">Black, then gray, then olive</h3>
+<p>A Kemp's ridley changes color as it grows. Hatchlings are gray-black above and below. Young turtles keep a charcoal shell. Adults are olive green or gray on top and pale yellow underneath.</p>
+<figure class="scale-art scale-art--auto" style="--lab: 5.6px">
+  <svg viewBox="0 -45 214 97" role="img" aria-label="Scale drawing of a Kemp's ridley at three ages, seen from above and turned head up, beside a dinner plate 10.6 inches across. The hatchling is black and 1.8 inches long. The young turtle is charcoal gray, with a shell 10.7 inches long, the same as the plate. The adult is olive gray, with a shell 2 feet long and nearly as wide.">
+    <circle class="km-plate" cx="17.5" cy="4" r="13.5"/><circle class="km-plate" cx="17.5" cy="4" r="9"/>
+    <text class="sc-lab" x="17.5" y="47" text-anchor="middle">Plate</text>
+    {{ hardTurtle("kemps", "translate(47,1.8) rotate(90) scale(0.045)", "km-new") }}
+    <text class="sc-lab" x="47" y="47" text-anchor="middle">Hatchling</text>
+    {{ hardTurtle("kemps", "translate(84,-9) rotate(90) scale(0.273)", "km-young") }}
+    <text class="sc-lab" x="84" y="47" text-anchor="middle">Young</text>
+    {{ hardTurtle("kemps", "translate(160,-26) rotate(90) scale(0.61)") }}
+    <text class="sc-lab" x="160" y="47" text-anchor="middle">Adult</text>
+  </svg>
+  <figcaption>To one scale, beside a dinner plate 10.6 inches (27 cm) across. The young turtle is the average size of those found in Britain and Ireland. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<details class="more-fold">
+  <summary>Table: shell lengths and weights, from hatchling to the longest</summary>
+  <table class="size-table">
+    <thead><tr><th scope="col">Which turtles</th><th scope="col">Shell, in a straight line</th><th scope="col">Weight</th></tr></thead>
+    <tbody>
+      {% for r in d.sizes %}<tr><th scope="row">{{ r.who }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</th><td data-l="Shell">{{ r.length }}</td><td data-l="Weight">{{ r.weight }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</details>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, Kemp's ridley turtle</a>; <a href="https://www.energy.gov/documents/docket-no-26127lng-16-bi-national-recovery-plan-kemps-ridley-turtlepdf">US and Mexico recovery plan (2011)</a>; <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_4_Nos1-4(2001-2005)/Witzell_etal_2005.pdf">Witzell and others (2005)</a>, the 1999 and 2000 females; <a href="https://www.mdpi.com/2075-1729/16/4/631/htm">Zavala-Félix and others (2026)</a>, the 2018 to 2023 females and the longest; <a href="https://tpwd.texas.gov/huntwild/wild/species/ridley/">Texas Parks and Wildlife Department</a>; <a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell and others (2020)</a>, Britain and Ireland.</p></details>
+
+<h2 id="tell">How do you tell a Kemp's ridley from other sea turtles?</h2>
+<p>Count the big plates down one side of the shell, then look at its outline. On Cape Cod, where volunteers pick up stranded young turtles every winter, it comes down to these three.</p>
+<figure class="scale-art scale-art--auto" style="--lab: 12.5px">
+  <svg viewBox="0 -34 420 176" role="img" aria-label="Three young sea turtles drawn at the same shell length, seen from above and turned head up. Kemp's ridley: a dark, nearly round shell with five plates down each side. Loggerhead: a red-brown shell, longer than wide, with a large head and five plates down each side. Green turtle: a smooth oval shell with four plates down each side.">
+    {{ hardTurtle("kemps", "translate(72,0) rotate(90) scale(0.88)", "km-young") }}
+    <text class="sc-lab" x="72" y="116" text-anchor="middle">Kemp's ridley</text><text class="sc-lab km-n" x="72" y="132" text-anchor="middle">5 plates a side</text>
+    {{ hardTurtle("loggerhead", "translate(212,0) rotate(90) scale(0.88)") }}
+    <text class="sc-lab" x="212" y="116" text-anchor="middle">Loggerhead</text><text class="sc-lab km-n" x="212" y="132" text-anchor="middle">5 plates a side</text>
+    {{ hardTurtle("green", "translate(348,0) rotate(90) scale(0.88)") }}
+    <text class="sc-lab" x="348" y="116" text-anchor="middle">Green turtle</text><text class="sc-lab km-n" x="348" y="132" text-anchor="middle">4 plates a side</text>
+  </svg>
+  <figcaption>Drawn at the same length to compare their shapes, not to scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<ul class="orca-points">
+  <li><strong>Loggerhead.</strong> Red-brown, with a shell clearly longer than it is wide. The first plate on each side is very small.</li>
+  <li><strong>Green turtle.</strong> Four plates a side and a round face, with one pair of long scales between the eyes.</li>
+  <li><strong>Olive ridley.</strong> The hard one. It usually has six to nine plates a side, and the two sides may not match. But 26 of 116 olive ridleys checked in Puerto Rico had five pairs, just like a Kemp's.</li>
+  <li><strong>Turned over.</strong> Both ridleys have four plates on each side joining the top shell to the bottom one, each with a small hole. The holes lead to a gland whose purpose is unknown.</li>
+</ul>
+<p>Our <a href="/tools/sea-turtle-identifier/">sea turtle identifier</a> covers all seven species.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, Kemp's ridley turtle</a>; <a href="https://www.energy.gov/documents/docket-no-26127lng-16-bi-national-recovery-plan-kemps-ridley-turtlepdf">US and Mexico recovery plan (2011)</a>; <a href="https://www.seagrantfish.lsu.edu/pdfs/teds/TurtleID.pdf">Sea turtle identification key, SEATURTLE.ORG</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10886026/fullTextXML">Chevallier and others (2024)</a>, plate counts; <a href="https://www.neaq.org/?p=22920">Innis and others (2025)</a>, the turtles found on Cape Cod.</p></details>
+
+<h2 id="year">When and where can you find Kemp's ridleys?</h2>
+<p>Adults spend their lives around the Gulf of Mexico. The young ones travel, and each winter puts many of them in trouble.</p>
+{{ monthRows(d.year, ["Where", "Months", "What happens"]) }}
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, Kemp's ridley turtle</a>; <a href="https://www.energy.gov/documents/docket-no-26127lng-16-bi-national-recovery-plan-kemps-ridley-turtlepdf">US and Mexico recovery plan (2011)</a>; <a href="https://www.nps.gov/pais/learn/nature/nesting-and-emerging-habits.htm">National Park Service, nesting habits</a>, Texas; <a href="https://www.nps.gov/pais/planyourvisit/hatchlingreleases.htm">National Park Service, hatchling releases</a>; <a href="https://myfwc.com/wildlifehabitats/profiles/reptiles/sea-turtles/kemps-ridley/">Florida Fish and Wildlife Conservation Commission</a>; <a href="https://content.govdelivery.com/accounts/FLFFWCC/bulletins/3d4a0f7">Florida nesting bulletin, 2024</a>; <a href="https://extapps.dec.ny.gov/fs/programs/dfw/SWAP2025/Reptiles%20-%20Sea%20Turtles/Kemps%20ridley%20turtle.pdf">New York State (2024)</a>; <a href="https://www.massaudubon.org/news/press-room/2025/as-stranding-season-begins-mass-audubon-asks-for-the-public-s-help-in-keeping-sea-turtles-safe">Mass Audubon (November 2025)</a>, Cape Cod; <a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell and others (2020)</a>, Britain and Ireland.</p></details>
+
+<h2 id="nesting">Why do Kemp's ridleys nest in daylight?</h2>
+<p>Nobody has proved why. It is the only sea turtle that usually nests by day, and it often does so in a crowd. Hundreds or thousands of females gather offshore, then come up the same beach together. The Spanish name for this is <em>arribada</em>, "arrival". Of the other sea turtles, only the olive ridley does it.</p>
+<ul class="orca-points">
+  <li><strong>What starts it.</strong> Unknown. Strong wind, the moon and scent from the females have all been suggested. In the 2000 season the link with wind was real but weak.</li>
+  <li><strong>Why wind might suit them.</strong> A Kemp's ridley leaves shallow flipper marks, and a stiff breeze soon wipes them out. That may hide the nest from anything hunting for eggs.</li>
+  <li><strong>The dance.</strong> Once her eggs are covered, the female rocks from side to side and packs the sand down with her shell. The whole visit takes 30 minutes to an hour.</li>
+  <li><strong>Where.</strong> The Mexican state of Tamaulipas has 95% of all nests, mainly at Rancho Nuevo, Tepehuajes and Barra del Tordo.</li>
+</ul>
+{{ figureRow(d.breeding) }}
+<p>Warm sand makes females. Between about 84 and 90°F (29 and 32.5°C) a nest gives both sexes, and hotter sand gives more females.</p>
+<p>Now and then a turtle nests far from home. In July 2018 one dug her nest on West Beach in Queens, New York City. In 2022 nests turned up on Louisiana's Chandeleur Islands for the first time in 75 years.</p>
+
+<h3 id="releases">Can you watch Kemp's ridley hatchlings go to sea?</h3>
+<p>Yes, at Padre Island National Seashore in Texas. The park hatches eggs in safety, then lets the public watch some of the hatchlings leave. Most releases are at 6:45 a.m. on Malaquite Beach, from mid-June through August, and about 1,300 people come to each.</p>
+<ul class="orca-points">
+  <li><strong>Ring first.</strong> Eggs hatch when they are ready, so dates come at short notice. Call the recorded Hatchling Hotline, <a class="tel" href="tel:+13619497163">(361) 949-7163</a>, before you set out.</li>
+  <li><strong>What to wear.</strong> Anything but white, which can confuse the hatchlings.</li>
+  <li><strong>What to leave behind.</strong> Pets, food and flashlights. Turn off your camera flash.</li>
+  <li><strong>If a wave reaches you.</strong> Keep your feet planted. There may be a hatchling beside them.</li>
+</ul>
+<p>If you meet a nesting turtle on a Texas beach, stay at least 100 feet (30 m) back and call <a class="tel" href="tel:+18668878535">(866) 887-8535</a>.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, Kemp's ridley turtle</a>; <a href="https://www.energy.gov/documents/docket-no-26127lng-16-bi-national-recovery-plan-kemps-ridley-turtlepdf">US and Mexico recovery plan (2011)</a>; <a href="https://www.nps.gov/pais/learn/nature/nesting-and-emerging-habits.htm">National Park Service, nesting habits</a>; <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_4_Nos1-4(2001-2005)/Witzell_etal_2005.pdf">Witzell and others (2005)</a>, the wind; <a href="https://www.nps.gov/articles/000/despite-heroic-efforts-kemps-ridley-sea-turtles-remain-critically-endangered.htm">Frandsen (2023), Park Science</a>, the tracks; <a href="https://www.seaturtlestatus.org/articles/2010/solving-the-ridley-riddle">Safina and Wallace (2010)</a>, the dance; <a href="https://www.nps.gov/pais/learn/nature/egg-incubation.htm">National Park Service, egg incubation</a>; <a href="https://extapps.dec.ny.gov/fs/programs/dfw/SWAP2025/Reptiles%20-%20Sea%20Turtles/Kemps%20ridley%20turtle.pdf">New York State (2024)</a>, New York; <a href="https://www.fws.gov/story/nesting-kemps-ridley-sea-turtles-rediscover-louisianas-chandeleur-islands">US Fish and Wildlife Service, Chandeleur Islands</a>; <a href="https://www.nps.gov/pais/planyourvisit/hatchlingreleases.htm">National Park Service, hatchling releases</a>; <a href="https://www.fws.gov/story/2026-04/safeguarding-sea-turtle-nests-across-texas-coast">US Fish and Wildlife Service, guarding nests</a>; <a href="https://www.fws.gov/press-release/2026-11/kemps-ridley-sea-turtle-nests-increase-across-texas-beaches-2026">US Fish and Wildlife Service, 2026 nests</a>.</p></details>
+
+<h2 id="film">The film that lay forgotten</h2>
+<p>For years nobody who studied turtles could say where Kemp's ridleys bred. Fishermen caught them all around the Gulf. No scientist had found a nesting beach, and some thought the animal was a cross between two other species.</p>
+<p>Andrés Herrera, who flew his own small plane, went looking along the coast of Tamaulipas. Two researchers who later read his family's papers count 33 flights over two years. On 18 June 1947 he looked down near Rancho Nuevo and saw a beach covered with turtles in broad daylight. He found a place to land, took out his camera and filmed them in color.</p>
+<p>Then almost nothing happened. The reel stayed in Mexico for more than ten years, unknown to science. Henry Hildebrand, a Texas biologist, had been asking fishermen the same question from Belize to Louisiana. A friend of his came across the film in Tampico, and Herrera lent it to be copied.</p>
+<p>In 1961 Hildebrand showed it at a scientific meeting in Austin, Texas. Archie Carr, a celebrated turtle scientist, traveled from Florida to see it. The print was faded and scratched. To Carr it was still "the movie of all time".</p>
+<p>How many turtles were there? Hildebrand worked out 40,000 females in one day, and the official recovery plan still uses that. A later team, using Herrera's files, put it at 26,000 to 40,000 nests. A third study counted about 500 turtles in one frame and made it nearer 5,700, though only for the moment that frame was shot.</p>
+<p>The film also showed why the turtles were in trouble. People were taking the eggs as they were laid and loading them into trucks. Scientists who watched it judged that 90% of the nests were robbed the same day. By the time they reached the beach, the great crowds had gone. Mexico began protecting Rancho Nuevo in 1966.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.nps.gov/pais/learn/nature/Kempsridleystory.htm">National Park Service, the Kemp's ridley story</a>; <a href="https://texasfauna.org/wp-content/uploads/2021/02/Hildebrand_Henry_FlowerBluffTX_21February2000_Reels20702071_Transcript.pdf">Hildebrand interview (2000)</a>; <a href="https://library.tamucc.edu/exhibits/files/original/3911ec06bf52fbf7771dac6d3e0644876a4e3a54.pdf">Texas A&M University-Corpus Christi, the 1961 showing</a>; <a href="https://seaturtlestatus.org/articles/2018/2/15/the-conservation-status-of-the-kemps-ridley-worldwide">Wibbels and Bevan (2018)</a>; <a href="https://www.herpconbio.org/Volume_10/Symposium/Caillouet_etal_2015.pdf">Caillouet and others (2015)</a>, the date; <a href="https://www.energy.gov/documents/docket-no-26127lng-16-bi-national-recovery-plan-kemps-ridley-turtlepdf">US and Mexico recovery plan (2011)</a>, the estimates.</p></details>
+
+<h2 id="numbers">How many Kemp's ridleys are left?</h2>
+<p>About 22,300 adults, by the IUCN's 2019 assessment, which lists the species as Critically Endangered. The best yearly record is the count of nests in Mexico. It fell to 702 in 1985, the work of fewer than 250 females.</p>
+{{ columns(d.nests) }}
+<details class="more-fold">
+  <summary>Table: nests on Mexico's three main beaches, 1966 to 2012 and 2017</summary>
+  <ul class="oc-years">
+    {% for y, n in d.nests.cols %}<li><b>{{ y }}</b> {{ n | string | replace(r/\B(?=(\d{3})+$)/g, ",") }}</li>
+    {% endfor %}
+  </ul>
+</details>
+<p>With guards on the beach and safer trawl nets, nests rose by about 15% a year. In 2010 the rise stopped short. The Deepwater Horizon oil spill, too little food in the Gulf, and climate have each been blamed, and scientists have not settled it.</p>
+<p>No comparable total has been published since 2023, when the long Mexican count was interrupted. A Mexican newspaper quoted the state's environment secretary in July 2026: 12,129 nests protected so far that season.</p>
+<h3 class="oc-caption-head">Nests counted in Texas</h3>
+{{ bars(d.texas) }}
+<p class="oc-caption">All Texas beaches. In 1978 the state had about one nest every three years.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.iucnSrc[1] }}">IUCN Red List (2019)</a>; <a href="{{ sp.noaa }}">NOAA Fisheries, Kemp's ridley turtle</a>; <a href="https://www.gsmfc.org/publications/Miscellaneous/Kemp%20Ridley%20Stock%20Assessment%20Report%20Final%20June%2027%202013.pdf">Stock assessment (Gallaway and others, 2013)</a>, 1966 to 2012; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10475092/fullTextXML">Arendt and others (2023)</a>, 2017, and climate; <a href="https://seaturtlestatus.org/articles/2018/2/15/the-conservation-status-of-the-kemps-ridley-worldwide">Wibbels and Bevan (2018)</a>, food in the Gulf; <a href="https://www.gulfspillrestoration.noaa.gov/sites/default/files/wp-content/uploads/Chapter-4_Injury_to_Natural_Resources_508.pdf">Deepwater Horizon damage assessment (2016)</a>; <a href="https://www.mdpi.com/2075-1729/16/4/631/htm">Zavala-Félix and others (2026)</a>, the interrupted count; <a href="https://www.cronica.com.mx/estados/2026/07/08/tamaulipas-consolida-proteccion-de-la-tortuga-lora/">La Crónica (8 July 2026)</a>; <a href="https://www.herpconbio.org/Volume_10/Symposium/Shaver_Caillouet_2015.pdf">Shaver and Caillouet (2015)</a>, Texas to 2009; <a href="https://www.fws.gov/press-release/2022-03/sea-turtle-nesting-season-begins-texas-coast">US Fish and Wildlife Service, 2017 nests</a>; <a href="https://www.fws.gov/sites/default/files/documents/2025-12/texas-sea-turtle-nest-updates_dec-2025updated.pdf">US Fish and Wildlife Service, 2021 to 2025 nests</a>; <a href="https://www.fws.gov/press-release/2026-11/kemps-ridley-sea-turtle-nests-increase-across-texas-beaches-2026">US Fish and Wildlife Service, 2026 nests</a>.</p></details>
+
+<h3 id="texas">The eggs that flew to Texas</h3>
+<p>In 1978 Mexico and the United States tried something bold. The whole species depended on one stretch of coast, so they set out to start a second colony as a safeguard. Each summer until 1988, eggs were caught as they were laid, packed in sand from Padre Island and taken there to hatch. The hatchlings crawled down the Texas beach, in the hope that they would remember it. Then they were scooped up with nets and raised in tanks.</p>
+{{ bars(d.eggs) }}
+<p class="oc-caption">What became of the eggs. In the wild, fewer than 1 hatchling in 100 is thought to survive its first year. In the tanks 90 or more did.</p>
+<p>The first of these turtles came back to nest in 1996, and 53 raised in tanks had been seen nesting by 2014. Wild turtles have been the bigger help. They laid 89% of the nests found in south Texas from 1978 to 2014.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.energy.gov/documents/docket-no-26127lng-16-bi-national-recovery-plan-kemps-ridley-turtlepdf">US and Mexico recovery plan (2011)</a>; <a href="https://www.fws.gov/press-release/2026-11/kemps-ridley-sea-turtle-nests-increase-across-texas-beaches-2026">US Fish and Wildlife Service, 2026 nests</a>, the first return; <a href="https://www.herpconbio.org/Volume_10/Symposium/Shaver_Caillouet_2015.pdf">Shaver and Caillouet (2015)</a>, the 53; <a href="https://aquila.usm.edu/goms/vol33/iss2/4">Shaver and others (2016)</a>, wild turtles.</p></details>
+
+<h2 id="cold">Why do Kemp's ridleys wash up on Cape Cod?</h2>
+<p>Young ones spend the summer feeding along the northeastern coast. In fall they swim south, and the hooked arm of Cape Cod gets in the way. The bay cools around them. Below about 50°F (10°C) a sea turtle grows too weak to swim, and the wind pushes it ashore. This is called cold-stunning.</p>
+{{ figureRow(d.cold) }}
+<p>The numbers are climbing. NOAA puts the Massachusetts average at 739 a year over a recent five years, against 139 twenty years before. In 2025 volunteers had found 667 by 18 December, 573 of them Kemp's ridleys.</p>
+<p>The turtles are warmed to about 75°F (24°C) over the first few days. Volunteer pilots then fly many to hospitals farther south. Most survivors are back in the sea within three to eight months.</p>
+
+<h3 id="found">What should you do if you find a cold-stunned turtle?</h3>
+<p>These are the steps Mass Audubon gives for beaches on Cape Cod Bay.</p>
+<ol class="steps">
+  <li><strong>Do not decide it is dead.</strong> Turtles that look lifeless are often alive.</li>
+  <li><strong>Do not put it back in the water.</strong> It is too cold to swim.</li>
+  <li><strong>Move it above the high tide line.</strong> Hold the shell, never the head or a flipper.</li>
+  <li><strong>Cover it completely with seaweed.</strong> Never use sand.</li>
+  <li><strong>Mark the spot</strong> with driftwood or a buoy, so rescuers can see it.</li>
+  <li><strong>Call and wait for instructions.</strong> Anything more than this is against the law without a permit.</li>
+</ol>
+<table class="where-table">
+  <thead><tr><th scope="col">Where you are</th><th scope="col">Who to call</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Cape Cod Bay</th><td data-l="Call">Wellfleet Bay Wildlife Sanctuary, <a class="tel" href="tel:+15083492615">(508) 349-2615</a>, option 2</td></tr>
+    <tr><th scope="row">Boston to New Hampshire</th><td data-l="Call">New England Aquarium, <a class="tel" href="tel:+16179735247">(617) 973-5247</a>, day or night</td></tr>
+    <tr><th scope="row">New York</th><td data-l="Call">New York Marine Rescue Center, <a class="tel" href="tel:+16313699829">(631) 369-9829</a>, day or night. Leave the turtle where it is</td></tr>
+    <tr><th scope="row">Elsewhere, Maine to Virginia</th><td data-l="Call">NOAA, <a class="tel" href="tel:+18667556622">(866) 755-6622</a></td></tr>
+    <tr><th scope="row">Texas</th><td data-l="Call">Texas stranding network, <a class="tel" href="tel:+18668878535">(866) 887-8535</a>, day or night. Most stunned turtles there are green turtles</td></tr>
+  </tbody>
+</table>
+<p>For other states, and for a nest or hatchlings, see our guide to <a href="/conservation/stranded-or-nesting-sea-turtle/">a stranded or nesting sea turtle</a>.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fisheries.noaa.gov/national/marine-life-distress/cold-stunning-and-sea-turtles-frequently-asked-questions">NOAA Fisheries, cold-stunning questions</a>; <a href="https://www.fisheries.noaa.gov/feature-story/massachusetts-cold-stunned-sea-turtles-sign-climate-change">NOAA Fisheries, Massachusetts turtles</a>, the averages, and the flights; <a href="https://www.massaudubon.org/news/press-room/2025/as-stranding-season-begins-mass-audubon-asks-for-the-public-s-help-in-keeping-sea-turtles-safe">Mass Audubon (November 2025)</a>, the steps; <a href="https://www.massaudubon.org/news/latest/cold-stunned-on-cape-cod">Mass Audubon, why Cape Cod</a>; <a href="https://www.massaudubon.org/places-to-explore/wildlife-sanctuaries/wellfleet-bay/news/cold-stunned-sea-turtles-the-2025-rescue-season-in-review">Mass Audubon, 2025 season</a>; <a href="https://www.massaudubon.org/content/download/55008/file/Cold-stun%20Sea%20Turtles%20by%20Year%20%26%20Species%201979-2025.pdf?inLanguage=eng-US&amp;version=5">Mass Audubon, strandings by year</a>, the 2014 record; <a href="https://www.neaq.org/?p=22920">Innis and others (2025)</a>, survival; <a href="https://www.neaq.org/?p=4857">New England Aquarium</a>; <a href="https://nymarinerescue.org/our-animals/cold-stunning/">New York Marine Rescue Center</a>; <a href="https://www.fisheries.noaa.gov/report">NOAA Fisheries, stranding contacts</a>; <a href="https://www.nps.gov/pais/learn/nature/stranded-or-injured-wildlife.htm">National Park Service, stranded wildlife</a>.</p></details>
+
+<h2 id="britain">Do Kemp's ridleys reach Britain and Ireland?</h2>
+<p>A few do, by accident. The record for the two islands stood at 96 at the end of 2025. Almost all were young turtles that the Gulf Stream had carried across the Atlantic, and those with a date came ashore between October and February, mostly in the west.</p>
+<p>The best known is Tally. On 28 November 2021 a dog walker on Talacre beach in north Wales reported a dead turtle. The biologist who came from Anglesey Sea Zoo noticed that it was not dead. Tally was nursed there for 21 months, flown to Texas on 30 August 2023 and released off Galveston six days later. On arrival she weighed 32 pounds (14.6 kg).</p>
+<p>Another, Rhossi, weighed 2 pounds (0.9 kg) when a dog found it on Anglesey in December 2023. Rhossi reached Houston Zoo in August 2026 at 46 pounds (21 kg). A scan showed signs of pneumonia, so the vets kept treating the turtle before any release.</p>
+<p>In 2025 there were five: one alive on the Scottish island of Tiree, one dead in England and three dead in Ireland.</p>
+<p><strong>If you find one, do not put it back.</strong> These seas are too cold for it. Wrap it in wet cloth or seaweed, keep its nostrils clear, and call.</p>
+<table class="where-table">
+  <thead><tr><th scope="col">Where you are</th><th scope="col">Alive</th><th scope="col">Dead</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">England and Wales</th><td data-l="Alive">British Divers Marine Life Rescue, <a class="tel" href="tel:+441825765546">01825 765546</a>, day or night</td><td data-l="Dead">Strandings line, <a class="tel" href="tel:+448006520333">0800 652 0333</a></td></tr>
+    <tr><th scope="row">Scotland</th><td data-l="Alive">The same number, or the Scottish SPCA, <a class="tel" href="tel:+443000999999">03000 999 999</a></td><td data-l="Dead">Scottish strandings scheme, call or text <a class="tel" href="tel:+447979245893">07979 245893</a></td></tr>
+    <tr><th scope="row">Northern Ireland</th><td data-l="Alive">Environment department, <a class="tel" href="tel:+442890569421">028 9056 9421</a>. Live turtles go to the Exploris aquarium</td><td data-l="Dead">The same number, or <a class="tel" href="mailto:marine.wildlife@daera-ni.gov.uk">marine.wildlife@daera-ni.gov.uk</a></td></tr>
+    <tr><th scope="row">Ireland</th><td data-l="Alive">Irish Whale and Dolphin Group, <a class="tel" href="tel:+3539728118">(097) 28118</a></td><td data-l="Dead">Report it to the same group, in its app or at <a href="https://report.iwdg.ie/">report.iwdg.ie</a></td></tr>
+  </tbody>
+</table>
+<p>All four UK nations and Ireland protect sea turtles by law. Catching, hurting, keeping or selling one is an offense.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell and others (2020)</a>; <a href="https://strandings.com/wp-content/uploads/simple-file-list/2021-Turtle-Annual-Strandings-Report.pdf">British and Irish turtle report, 2021</a>; <a href="https://strandings.com/wp-content/uploads/simple-file-list/2023-Turtle-Annual-Strandings-Report.pdf">British and Irish turtle report, 2023</a>; <a href="https://strandings.com/wp-content/uploads/simple-file-list/2025-Turtle-Annual-Strandings-Report.pdf">British and Irish turtle report, 2025</a>; <a href="https://www.fws.gov/press-release/2023-08/endangered-sea-turtle-found-stranded-wales-returning-texas">US Fish and Wildlife Service, Tally</a>; <a href="https://www.houstonzoo.org/blog/kemps-ridley-sea-turtle-tally-receives-clean-bill-of-health/">Houston Zoo, Tally</a>; <a href="https://www.houstonzoo.org/about/newsroom/rhossi-road-home/">Houston Zoo, Rhossi</a>; <a href="https://strandings.com/turtle-information/">Marine Environmental Monitoring</a>; <a href="https://bdmlr.org.uk/contact">British Divers Marine Life Rescue</a>; <a href="https://strandings.org/?p=39">Scottish Marine Animal Stranding Scheme</a>; <a href="https://www.daera-ni.gov.uk/articles/other-marine-animals-sharks-marine-turtles-jellyfish">Northern Ireland environment department</a>; <a href="https://iwdg.ie/contact">Irish Whale and Dolphin Group</a>; <a href="https://www.legislation.gov.uk/uksi/2017/1012/schedule/2">Habitats Regulations 2017</a>, England and Wales; <a href="https://www.legislation.gov.uk/uksi/1994/2716/schedule/2">Habitats Regulations 1994</a>, Scotland; <a href="https://www.daera-ni.gov.uk/sites/default/files/2026-08/Marine%20Wildlife%20Licencing%20-%20Guidance%20%20Document_August_2026.pdf">Northern Ireland licensing guide (2026)</a>; <a href="https://www.irishstatutebook.ie/eli/1990/si/112/made/en/print">Irish regulations (1990)</a>.</p></details>
+
+<h2 id="diet">What does a Kemp's ridley eat?</h2>
+<p>Crabs, above all. Nearly every stomach examined in US waters has held some. In Virginia they were mostly blue crabs and spider crabs. Shrimp, snails, clams, jellyfish, sea stars and fish make up the rest.</p>
+<p>The youngest have a different table. For their first year or two they float among drifting mats of <em>Sargassum</em> seaweed, picking off small animals and plants.</p>
+
+<h3 id="where">Where do Kemp's ridleys live?</h3>
+<p>In the Gulf of Mexico and along the Atlantic coast of North America, the young ones as far north as Nova Scotia. They like shallow water over mud or sand, where the crabs are.</p>
+<ul class="orca-points">
+  <li><strong>Atlantic turtles do go home.</strong> One tagged as a youngster in Chesapeake Bay was found nesting at Rancho Nuevo, and again three years later.</li>
+  <li><strong>They are under water 92% of the time.</strong> In a Florida study they came up for about 18 seconds, then went down for more than 8 minutes.</li>
+  <li><strong>Winter dives are longer.</strong> They last more than half an hour on average, against less than 15 minutes in other seasons.</li>
+</ul>
+
+<h3 id="lifespan">How long does a Kemp's ridley live?</h3>
+<p>Nobody knows for certain. NOAA's estimate is at least 30 years. The oldest seen nesting after being raised in a tank, so that its age was sure, was 26.</p>
+{{ life(d.life) }}
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, Kemp's ridley turtle</a>; <a href="https://www.energy.gov/documents/docket-no-26127lng-16-bi-national-recovery-plan-kemps-ridley-turtlepdf">US and Mexico recovery plan (2011)</a>, diet, dives and the Chesapeake turtle; <a href="https://tpwd.texas.gov/huntwild/wild/species/ridley/">Texas Parks and Wildlife Department</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0173999">Avens and others (2017)</a>, ages; <a href="https://www.herpconbio.org/Volume_10/Symposium/Shaver_Caillouet_2015.pdf">Shaver and Caillouet (2015)</a>, the 26 year old.</p></details>
+
+<h2 id="threats">What threatens Kemp's ridleys, and what helps?</h2>
+{{ threats(d.threats) }}
+<p>The United States has listed the species as endangered since 1970. Harming one on purpose can bring a federal civil penalty of up to $65,653, the figure set for 2025 and still current in December 2026. The goal for full recovery is an average of 40,000 nesting females a season.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="{{ sp.noaa }}">NOAA Fisheries, Kemp's ridley turtle</a>; <a href="https://www.gsmfc.org/publications/Miscellaneous/Kemp%20Ridley%20Stock%20Assessment%20Report%20Final%20June%2027%202013.pdf">Stock assessment (Gallaway and others, 2013)</a>, trawls; <a href="https://www.gulfspillrestoration.noaa.gov/sites/default/files/wp-content/uploads/Chapter-4_Injury_to_Natural_Resources_508.pdf">Deepwater Horizon damage assessment (2016)</a>; <a href="https://www.fisheries.noaa.gov/feature-story/massachusetts-cold-stunned-sea-turtles-sign-climate-change">NOAA Fisheries, Massachusetts turtles</a>; <a href="https://www.massaudubon.org/news/press-room/2025/as-stranding-season-begins-mass-audubon-asks-for-the-public-s-help-in-keeping-sea-turtles-safe">Mass Audubon (November 2025)</a>; <a href="https://www.energy.gov/documents/docket-no-26127lng-16-bi-national-recovery-plan-kemps-ridley-turtlepdf">US and Mexico recovery plan (2011)</a>, nests, boats and the goal; <a href="https://www.govinfo.gov/content/pkg/FR-2025-08-18/html/2025-15720.htm">US Fish and Wildlife Service civil penalties (2025)</a>; <a href="https://www.govinfo.gov/content/pkg/FR-2024-12-30/html/2024-31310.htm">US Department of Commerce civil penalties (2025)</a>.</p></details>
+
+<h3 id="name">Who was Kemp?</h3>
+<p>Richard Moore Kemp of Key West, Florida, a fisherman, merchant and furniture dealer who liked natural history. He sent a specimen to Samuel Garman, who described the species in 1880. NOAA's page dates this to 1906, which cannot be right.</p>
+<p>"Ridley" is harder. Archie Carr took it in 1942 from the name people used in the Florida Keys. Carr's widow thought it came from "riddle". No one has found out for sure.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://reptile-database.reptarium.cz/Lepidochelys/kempii">The Reptile Database</a>; <a href="http://www.seaturtle.org/mtn/archives/mtn58/mtn58p10b.shtml">Dundee (1992)</a>; <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10475092/fullTextXML">Arendt and others (2023)</a>, the 1880 description; <a href="{{ sp.noaa }}">NOAA Fisheries, Kemp's ridley turtle</a>.</p></details>
+
+<aside class="go-deeper">
+  <p class="go-deeper-label">Go deeper</p>
+  <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers how sea turtles live, navigate and return to the beaches where they hatched, the threats they face, and practical ways anyone can help.</p>
+  {% include "start-with-mb.njk" %}
+</aside>
+
+<h2 class="sheet" id="quick-facts">Quick facts</h2>
+<table class="facts sheet">
+  <tbody>
+    {% for f in sp.facts %}<tr><th scope="row">{{ f[0] }}</th><td>{% if loop.first %}<em>{{ f[1] }}</em>{% else %}{{ f[1] }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<p class="source-note sheet">Sources: <a href="{{ sp.noaa }}">NOAA Fisheries, Kemp's ridley turtle</a>; <a href="https://www.energy.gov/documents/docket-no-26127lng-16-bi-national-recovery-plan-kemps-ridley-turtlepdf">US and Mexico recovery plan (2011)</a>; <a href="https://www.mdpi.com/2075-1729/16/4/631/htm">Zavala-Félix and others (2026)</a>; <a href="https://www.fws.gov/press-release/2026-11/kemps-ridley-sea-turtle-nests-increase-across-texas-beaches-2026">US Fish and Wildlife Service, 2026 nests</a>; <a href="{{ sp.iucnSrc[1] }}">IUCN Red List (2019)</a>.</p>
+<p class="sheet-actions"><button type="button" class="print-button" data-print-sheet>Print fact sheet</button> <span>One page: the quick facts and sources, for a classroom or notebook.</span></p>
+<p class="sheet-foot sheet">{{ site.name }} · {{ site.url }}{{ page.url }} · Last reviewed {{ pageReviewed | longDate }}</p>
+
+<h2 id="sources">Sources</h2>
+<p>Each section above lists the sources it draws on, behind its "Sources" link. Where sources disagree, the text says so.</p>
+{#- all-sources:start (every link in a section's Sources line is here; keep the count in the summary right) -#}
+<details class="src-fold src-all"><summary>Show all 64 sources</summary>
+<p class="sources-group">Agencies and official records</p>
+<ul class="sources">
+  <li><a href="{{ sp.noaa }}">NOAA Fisheries: Kemp's ridley turtle species profile</a></li>
+  <li><a href="{{ sp.iucnSrc[1] }}">{{ sp.iucnSrc[0] }}</a></li>
+  <li><a href="https://www.energy.gov/documents/docket-no-26127lng-16-bi-national-recovery-plan-kemps-ridley-turtlepdf">National Marine Fisheries Service, US Fish and Wildlife Service and SEMARNAT (2011). Bi-national recovery plan for the Kemp's ridley sea turtle, second revision. Copy hosted by the US Department of Energy</a></li>
+  <li><a href="https://www.gsmfc.org/publications/Miscellaneous/Kemp%20Ridley%20Stock%20Assessment%20Report%20Final%20June%2027%202013.pdf">Gallaway, Caillouet and others (2013). Kemp's ridley stock assessment project: final report. Gulf States Marine Fisheries Commission</a></li>
+  <li><a href="https://www.gulfspillrestoration.noaa.gov/sites/default/files/wp-content/uploads/Chapter-4_Injury_to_Natural_Resources_508.pdf">Deepwater Horizon Natural Resource Damage Assessment Trustees (2016). Final programmatic damage assessment and restoration plan, chapter 4</a></li>
+  <li><a href="https://www.govinfo.gov/content/pkg/FR-2025-08-18/html/2025-15720.htm">US Fish and Wildlife Service (18 August 2025). Civil penalties; 2025 inflation adjustments for civil monetary penalties (amends 50 CFR 11.33)</a></li>
+  <li><a href="https://www.govinfo.gov/content/pkg/FR-2024-12-30/html/2024-31310.htm">US Department of Commerce (30 December 2024). Civil monetary penalty adjustments for inflation, 2025 (amends 15 CFR 6.3)</a></li>
+  <li><a href="https://www.seagrantfish.lsu.edu/pdfs/teds/TurtleID.pdf">SEATURTLE.ORG: sea turtle identification key. Copy hosted by Louisiana Sea Grant</a></li>
+</ul>
+<p class="sources-group">Texas, Mexico and the nesting beaches</p>
+<ul class="sources">
+  <li><a href="https://www.nps.gov/pais/learn/nature/Kempsridleystory.htm">US National Park Service, Padre Island National Seashore: the Kemp's ridley story</a></li>
+  <li><a href="https://www.nps.gov/pais/learn/nature/nesting-and-emerging-habits.htm">US National Park Service, Padre Island National Seashore: nesting and emerging habits</a></li>
+  <li><a href="https://www.nps.gov/pais/planyourvisit/hatchlingreleases.htm">US National Park Service, Padre Island National Seashore: sea turtle hatchling releases</a></li>
+  <li><a href="https://www.nps.gov/pais/learn/nature/egg-incubation.htm">US National Park Service, Padre Island National Seashore: egg incubation</a></li>
+  <li><a href="https://www.nps.gov/articles/000/despite-heroic-efforts-kemps-ridley-sea-turtles-remain-critically-endangered.htm">Frandsen (2023). Despite heroic efforts, Kemp's ridley sea turtles remain critically endangered. Park Science 37(1), US National Park Service</a></li>
+  <li><a href="https://www.fws.gov/press-release/2026-11/kemps-ridley-sea-turtle-nests-increase-across-texas-beaches-2026">US Fish and Wildlife Service (November 2026). Kemp's ridley sea turtle nests increase across Texas beaches in 2026</a></li>
+  <li><a href="https://www.fws.gov/sites/default/files/documents/2025-12/texas-sea-turtle-nest-updates_dec-2025updated.pdf">US Fish and Wildlife Service, Texas Coastal office (December 2025). Texas sea turtle nest updates, 2021 to 2025</a></li>
+  <li><a href="https://www.fws.gov/press-release/2022-03/sea-turtle-nesting-season-begins-texas-coast">US Fish and Wildlife Service (2022). Sea turtle nesting season begins on the Texas coast</a></li>
+  <li><a href="https://www.fws.gov/story/2026-04/safeguarding-sea-turtle-nests-across-texas-coast">US Fish and Wildlife Service (10 April 2026). Safeguarding sea turtle nests across the Texas coast</a></li>
+  <li><a href="https://tpwd.texas.gov/huntwild/wild/species/ridley/">Texas Parks and Wildlife Department: Kemp's ridley sea turtle</a></li>
+  <li><a href="https://content.govdelivery.com/accounts/FLFFWCC/bulletins/3d4a0f7">Florida Fish and Wildlife Conservation Commission (2024). Sea turtle nesting bulletin, 2024 season</a></li>
+  <li><a href="https://myfwc.com/wildlifehabitats/profiles/reptiles/sea-turtles/kemps-ridley/">Florida Fish and Wildlife Conservation Commission: Kemp's ridley sea turtle</a></li>
+  <li><a href="https://www.fws.gov/story/nesting-kemps-ridley-sea-turtles-rediscover-louisianas-chandeleur-islands">US Fish and Wildlife Service (2022). Nesting Kemp's ridley sea turtles rediscover Louisiana's Chandeleur Islands</a></li>
+  <li><a href="https://www.cronica.com.mx/estados/2026/07/08/tamaulipas-consolida-proteccion-de-la-tortuga-lora/">La Crónica de Hoy (8 July 2026). Tamaulipas consolida protección de la tortuga lora. News report, in Spanish</a></li>
+</ul>
+<p class="sources-group">The film</p>
+<ul class="sources">
+  <li><a href="https://texasfauna.org/wp-content/uploads/2021/02/Hildebrand_Henry_FlowerBluffTX_21February2000_Reels20702071_Transcript.pdf">Henry Hildebrand, interviewed by David Todd and David Weisman (21 February 2000). Transcript, Conservation History Association of Texas</a></li>
+  <li><a href="https://library.tamucc.edu/exhibits/files/original/3911ec06bf52fbf7771dac6d3e0644876a4e3a54.pdf">Brown (2021). The riddle of the ridley. The Gulf Podcast, transcript. Texas A&M University-Corpus Christi library. Quotes Archie Carr</a></li>
+  <li><a href="https://seaturtlestatus.org/articles/2018/2/15/the-conservation-status-of-the-kemps-ridley-worldwide">Wibbels and Bevan (2018). The conservation status of the Kemp's ridley worldwide. SWOT Report 13</a></li>
+  <li><a href="https://www.herpconbio.org/Volume_10/Symposium/Caillouet_etal_2015.pdf">Caillouet, Shaver and Landry (2015). Kemp's ridley sea turtle head-start and reintroduction to Padre Island National Seashore, Texas. Herpetological Conservation and Biology 10 (Symposium): 309 to 377</a></li>
+</ul>
+<p class="sources-group">Cold-stunned turtles</p>
+<ul class="sources">
+  <li><a href="https://www.fisheries.noaa.gov/national/marine-life-distress/cold-stunning-and-sea-turtles-frequently-asked-questions">NOAA Fisheries: cold-stunning and sea turtles, frequently asked questions</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/feature-story/massachusetts-cold-stunned-sea-turtles-sign-climate-change">NOAA Fisheries: Massachusetts cold-stunned sea turtles, a sign of climate change</a></li>
+  <li><a href="https://www.massaudubon.org/news/press-room/2025/as-stranding-season-begins-mass-audubon-asks-for-the-public-s-help-in-keeping-sea-turtles-safe">Mass Audubon (10 November 2025). As stranding season begins, Mass Audubon asks for the public's help in keeping sea turtles safe</a></li>
+  <li><a href="https://www.massaudubon.org/news/latest/cold-stunned-on-cape-cod">Mass Audubon: cold-stunned on Cape Cod</a></li>
+  <li><a href="https://www.massaudubon.org/places-to-explore/wildlife-sanctuaries/wellfleet-bay/news/cold-stunned-sea-turtles-the-2025-rescue-season-in-review">Mass Audubon, Wellfleet Bay (December 2025). Cold-stunned sea turtles: the 2025 rescue season in review</a></li>
+  <li><a href="https://www.massaudubon.org/content/download/55008/file/Cold-stun%20Sea%20Turtles%20by%20Year%20%26%20Species%201979-2025.pdf?inLanguage=eng-US&amp;version=5">Mass Audubon (2026). Cold-stunned sea turtles by year and species, 1979 to 2025</a></li>
+  <li><a href="https://www.neaq.org/?p=22920">Innis, Sampson and others (2025). Stranding and outcome data for cold-stunned sea turtles in Massachusetts, 2008 to 2022. Chelonian Conservation and Biology. Abstract on the New England Aquarium's site</a></li>
+  <li><a href="https://www.neaq.org/?p=4857">New England Aquarium: cold-stunned sea turtle frequently asked questions</a></li>
+  <li><a href="https://nymarinerescue.org/our-animals/cold-stunning/">New York Marine Rescue Center: cold stunning</a></li>
+  <li><a href="https://extapps.dec.ny.gov/fs/programs/dfw/SWAP2025/Reptiles%20-%20Sea%20Turtles/Kemps%20ridley%20turtle.pdf">New York State Department of Environmental Conservation (2024). Species status assessment: Kemp's ridley turtle</a></li>
+  <li><a href="https://www.fisheries.noaa.gov/report">NOAA Fisheries: report a stranded or injured marine animal</a></li>
+  <li><a href="https://www.nps.gov/pais/learn/nature/stranded-or-injured-wildlife.htm">US National Park Service, Padre Island National Seashore: stranded or injured wildlife</a></li>
+</ul>
+<p class="sources-group">Britain, Ireland and Europe</p>
+<ul class="sources">
+  <li><a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell, Penrose, Witt and Godley (2020). Long-term insights into marine turtle sightings, strandings and captures around the UK and Ireland (1910 to 2018). Journal of the Marine Biological Association of the United Kingdom 100: 869 to 877</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2021-Turtle-Annual-Strandings-Report.pdf">Penrose and Westfield. British and Irish marine turtle strandings and sightings annual report 2021. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2023-Turtle-Annual-Strandings-Report.pdf">Penrose and Westfield. British and Irish marine turtle strandings and sightings annual report 2023. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/wp-content/uploads/simple-file-list/2025-Turtle-Annual-Strandings-Report.pdf">Penrose and Westfield. British and Irish marine turtle strandings and sightings annual report 2025. Marine Environmental Monitoring</a></li>
+  <li><a href="https://strandings.com/turtle-information/">Marine Environmental Monitoring: turtle information</a></li>
+  <li><a href="https://bdmlr.org.uk/contact">British Divers Marine Life Rescue: contact</a></li>
+  <li><a href="https://strandings.org/?p=39">Scottish Marine Animal Stranding Scheme: report a stranding</a></li>
+  <li><a href="https://www.daera-ni.gov.uk/articles/other-marine-animals-sharks-marine-turtles-jellyfish">Department of Agriculture, Environment and Rural Affairs, Northern Ireland: sharks, marine turtles and jellyfish</a></li>
+  <li><a href="https://iwdg.ie/contact">Irish Whale and Dolphin Group: contact</a></li>
+  <li><a href="https://www.legislation.gov.uk/uksi/2017/1012/schedule/2">UK Statutory Instrument 2017/1012. Conservation of Habitats and Species Regulations 2017, schedule 2</a></li>
+  <li><a href="https://www.legislation.gov.uk/uksi/1994/2716/schedule/2">UK Statutory Instrument 1994/2716. Conservation (Natural Habitats, etc.) Regulations 1994, schedule 2</a></li>
+  <li><a href="https://www.daera-ni.gov.uk/sites/default/files/2026-08/Marine%20Wildlife%20Licencing%20-%20Guidance%20%20Document_August_2026.pdf">Department of Agriculture, Environment and Rural Affairs, Northern Ireland (August 2026). Marine wildlife licensing: guidance for applicants</a></li>
+  <li><a href="https://www.irishstatutebook.ie/eli/1990/si/112/made/en/print">Ireland, Statutory Instrument 112/1990. Wildlife Act, 1976 (Protection of Wild Animals) Regulations, 1990</a></li>
+  <li><a href="https://www.fws.gov/press-release/2023-08/endangered-sea-turtle-found-stranded-wales-returning-texas">US Fish and Wildlife Service (August 2023). Endangered sea turtle found stranded in Wales returning to Texas</a></li>
+  <li><a href="https://www.houstonzoo.org/blog/kemps-ridley-sea-turtle-tally-receives-clean-bill-of-health/">Houston Zoo (2023). Kemp's ridley sea turtle Tally receives clean bill of health</a></li>
+  <li><a href="https://www.houstonzoo.org/about/newsroom/rhossi-road-home/">Houston Zoo (August 2026). Rhossi's road home: one more step toward the Gulf</a></li>
+</ul>
+<p class="sources-group">Research papers</p>
+<ul class="sources">
+  <li><a href="https://aquila.usm.edu/goms/vol33/iss2/4">Shaver, Rubio and others (2016). Kemp's ridley sea turtle nesting on the Texas coast: geographic, temporal, and demographic trends through 2014. Gulf of Mexico Science 33(2). Abstract</a></li>
+  <li><a href="https://www.mdpi.com/2075-1729/16/4/631/htm">Zavala-Félix and others (2026). Interannual fluctuations in mean straight carapace length of nesting Kemp's ridley sea turtles signal demographic shifts at Rancho Nuevo Sanctuary. Life 16(4): 631</a></li>
+  <li><a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_4_Nos1-4(2001-2005)/Witzell_etal_2005.pdf">Witzell, Salgado-Quintero and Garduño-Dionate (2005). Reproductive parameters of the Kemp's ridley sea turtle at Rancho Nuevo, Tamaulipas, Mexico. Chelonian Conservation and Biology 4: 781 to 787</a></li>
+  <li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10475092/fullTextXML">Arendt, Schwenter and Owens (2023). Climate-mediated population dynamics for the world's most endangered sea turtle species. Scientific Reports 13: 14444</a></li>
+  <li><a href="https://www.herpconbio.org/Volume_10/Symposium/Shaver_Caillouet_2015.pdf">Shaver and Caillouet (2015). Reintroduction of Kemp's ridley sea turtle to Padre Island National Seashore, Texas, and its connection to head-starting. Herpetological Conservation and Biology 10 (Symposium): 378 to 435</a></li>
+  <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0173999">Avens and others (2017). Variability in age and size at maturation, reproductive longevity, and long-term growth dynamics for Kemp's ridley sea turtles in the Gulf of Mexico. PLOS ONE 12(3): e0173999</a></li>
+  <li><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10886026/fullTextXML">Chevallier and others (2024). First record of Kemp's ridley sea turtle in the waters of Martinique Island. Animals 14(4): 596</a></li>
+  <li><a href="https://www.seaturtlestatus.org/articles/2010/solving-the-ridley-riddle">Safina and Wallace (2010). Solving the "Ridley Riddle". SWOT Report 5</a></li>
+  <li><a href="http://www.seaturtle.org/mtn/archives/mtn58/mtn58p10b.shtml">Dundee (1992). Etymology of the name ridley. Marine Turtle Newsletter 58: 10 to 12</a></li>
+  <li><a href="https://reptile-database.reptarium.cz/Lepidochelys/kempii">Uetz and others. Lepidochelys kempii. The Reptile Database</a></li>
+</ul>
+</details>
+{#- all-sources:end -#}
+{% include "page-tools.njk" %}
+<p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+<script>
+/* Folding. On phones the contents list starts closed; on wider screens it stays open.
+   Before printing, every folded list opens. Without this script everything is open. */
+(function () {
+  var narrow = window.matchMedia("(max-width: 760px)");
+  var folds = [].slice.call(document.querySelectorAll("details[data-fold='narrow']"));
+  var set = function () {
+    folds.forEach(function (el) {
+      var n = el.getAttribute("data-fold-name");
+      if (narrow.matches) { el.open = false; if (n) el.setAttribute("name", n); }
+      else { el.removeAttribute("name"); el.open = true; }
+    });
+  };
+  set();
+  if (narrow.addEventListener) narrow.addEventListener("change", set); else if (narrow.addListener) narrow.addListener(set);
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details[data-fold='narrow'] > summary");
+    if (s && !narrow.matches) e.preventDefault();
+  });
+  var shut = [];
+  window.addEventListener("beforeprint", function () {
+    shut = [].slice.call(document.querySelectorAll(".species-main details:not([open])"));
+    shut.forEach(function (el) { el.removeAttribute("name"); el.open = true; });
+  });
+  window.addEventListener("afterprint", function () { shut.forEach(function (el) { el.open = false; }); shut = []; set(); });
+})();
+</script>
+

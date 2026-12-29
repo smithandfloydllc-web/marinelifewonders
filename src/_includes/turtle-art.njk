@@ -358,3 +358,48 @@
   <circle class="l-rim" cx="60" cy="60" r="52"/>
 </svg>
 {% endmacro %}
+
+{#- A green turtle swimming, seen from the left side, head to the left, in the same units as the views from above: the
+    shell is 100 long, its front at x = 0 and its rear tip at x = 105. The shell's rim is close to y = 0, the back
+    rises to -25 and the near flipper reaches down to 60. Drawn from NOAA's description (small head, serrated jaw,
+    smooth heart-shaped shell, pale underside) and from the plate counts in Pritchard and Mortimer (1999): four pairs
+    of side plates. Not traced. Use it once on a page, because its head clip has a fixed id. -#}
+{% macro greenSide(transform) %}
+<g class="tu tu-green tu-side"{% if transform %} transform="{{ transform }}"{% endif %}>
+  <defs><clipPath id="green-side-head"><path d="M8,-11 C2,-13.4 -4,-15 -11,-15.4 C-18,-15.6 -24.6,-12.6 -27.4,-7.6 C-28.8,-5 -29,-2.4 -27.6,-.6 C-21,3.2 -10,5 -2,6.6 C4,7.6 8,7 10,4 Z"/></clipPath></defs>
+  <path class="tu-skin tu-far" d="M24,3 C30,17 43,32 61,42 C66,44.6 68.6,41.6 66.4,37 C60,25 50,11 42,2 Z"/>
+  <path class="tu-skin tu-far" d="M88,3 C97,10 108,12.6 117,9.6 C119.6,7 113,1.6 103,-1 Z"/>
+  <path class="tu-skin" d="M8,-11 C2,-13.4 -4,-15 -11,-15.4 C-18,-15.6 -24.6,-12.6 -27.4,-7.6 C-28.8,-5 -29,-2.4 -27.6,-.6 C-21,3.2 -10,5 -2,6.6 C4,7.6 8,7 10,4 Z"/>
+  <g clip-path="url(#green-side-head)">
+  <path class="tu-plate" d="M-24.4,-13 L-19.6,-15.8 L-15.4,-13.2 L-18,-10.9 L-22,-10.6 Z M-14.2,-13.4 L-9.4,-16 L-3,-15 L-4.4,-11.6 L-10,-10.6 Z M-13.4,-9.6 L-9.4,-9.3 L-8.6,-6 L-13.2,-6 Z M-13.4,-5 L-8.8,-5 L-9.6,-1.6 L-13.6,-2 Z M-15,-1.4 L-11,-.8 L-12,1.6 L-16.4,.8 Z M-7.8,-9.2 L-3,-10.4 L-1.4,-6 L-6,-4.6 L-7.4,-5.4 Z M-7.6,-3.8 L-2.6,-4 L-2,-.4 L-6.6,.8 L-8.4,-1.4 Z M-1.6,-10.8 L4,-12 L6,-6 L0,-6 Z M-.6,-4.6 L5,-4.6 L4,.4 L-.6,0 Z M-6,2 L-1.4,1 L3,2 L1,5 Z"/>
+  <path d="M-29,-7 C-26,-6.6 -24,-4 -20,-2.2 C-18,-1.2 -16.6,1 -15.6,3 L-29,1 Z" class="tu-beak"/>
+  </g>
+  <path class="tu-mouth" d="M-27.6,-.9 C-23,-1.8 -18.6,-.8 -14.6,2"/>
+  <path class="tu-edge" d="M8,-11 C2,-13.4 -4,-15 -11,-15.4 C-18,-15.6 -24.6,-12.6 -27.4,-7.6 C-28.8,-5 -29,-2.4 -27.6,-.6 C-21,3.2 -10,5 -2,6.6 C4,7.6 8,7 10,4"/>
+  <ellipse class="tu-eye" cx="-19" cy="-7.4" rx="2.5" ry="2.1"/><circle cx="-19.8" cy="-8.1" r=".6" class="tu-glint"/><circle class="tu-eye" cx="-26" cy="-8" r=".55"/>
+  <path class="tu-under" d="M4,1 C12,11 30,14.4 54,13.6 C74,12.8 90,8 101,2.6 Z"/>
+  <path class="tu-shell" d="M1,-6 C8,-16.6 25,-24.6 46,-25 C67,-25.4 88,-14.4 105.6,1 C105,3.4 101,4 98,3.4 C70,7.6 28,7 4,1 C0,-.8 -1,-3.6 1,-6 Z"/>
+  <path class="tu-ray" d="M36,-10 L33,-19 M40,-10 L42,-20 M45,-10 L50,-19 M20,-12 L23,-17 M25,-11 L28,-19 M58,-10 L58,-20 M62,-9.6 L66,-18 M75,-8 L78,-14 M79,-6.4 L85,-10 M22,-4 L20,0 M37,-6 L36,1 M57,-6 L58,1.4 M77,-4 L79,.6"/>
+  <path class="tu-seam" d="M4,-2.8 C28,3 70,3.4 102.6,1 M11,-13 C20,-8.6 28,-8.4 32,-7.6 L52,-9 L70,-7.4 L87,-2.6 M32,-7.6 L29.4,-21.6 M52,-9 L54,-24.6 M70,-7.4 L76,-19 M32,-7.6 L30,2.2 M52,-9 L53,3 M70,-7.4 L73,2.7 M16,-10.4 L14,-.4 M42,-8.4 L42,2.8 M62,-8.2 L64,3 M80,-4.6 L84,2.2 M93,-.6 L94,1.6"/>
+  <path class="tu-skin" d="M8,1.4 C8,17 15,38 32,57 C36.6,61.4 41.6,60 41,54.6 C39.4,40 37,24 33,5.4 C24,.4 14,-1 8,1.4 Z"/>
+  <path class="tu-plate" d="M11,6 L17,5 L18,11 L12.4,12 Z M13,14 L18.6,13 L20.6,20 L15,21 Z M15.8,23 L21.4,22 L24,29 L19,30.4 Z M20,32 L25,31 L28,38 L23.6,40 Z M25,42 L29,40 L32,47 L29,48.6 Z M30.4,50.4 L33.4,48.8 L37,55 L35,57 Z M20,5 L27,6 L27,11 L20.6,10.6 Z M21,13 L28,13 L29,18.6 L22.8,19.4 Z M24,21.6 L30.6,20.6 L32,27 L26,28 Z M27.4,30.4 L33.4,29 L34.6,35.6 L30,37 Z M31,39 L35.6,37.8 L37,44.6 L33.6,45.6 Z M35,47.6 L38.2,46.6 L39.4,54 L37.6,53.6 Z"/>
+  <path class="tu-skin" d="M80,5 C88,13.6 99,18.6 109,18.4 C113,17.4 111,11.4 100,3.2 Z"/>
+  <path class="tu-plate" d="M86,6 L93,5 L95,9 L89,9.6 Z M91.6,11 L97,10.4 L100,14 L96,14.4 Z M97,6 L101,6.6 L104,10 L99,9.4 Z M102.4,14.6 L104,11.6 L108,14 L107,16.4 Z"/>
+</g>
+{% endmacro %}
+
+{#- A snorkeler face down at the surface, from the side, head to the left. Units are centimeters, the water line is
+    y = 0, and the swimmer is about 1.7 m tall without fins. -#}
+{% macro snorkeler(transform) %}
+<g class="sw"{% if transform %} transform="{{ transform }}"{% endif %}>
+  <g class="sc-person">
+  <path d="M9,-8 C15,-12 24,-10 27,-3 C29,3 27,10 22,13.6 C16,16.6 8,14.6 5,8.6 C3,2.6 4,-4 9,-8 Z"/>
+  <path d="M22,-4 C32,-8 46,-8.6 60,-7 C74,-5.6 84,-3.4 94,-1.6 C102,-2.6 110,-1 118,1 C132,3.6 146,3.4 158,2 C163,2 163,8 158,9 C142,12.4 126,13 112,13 C100,16.6 88,15 76,14 C62,16.6 48,16.4 38,14 C32,13 26,13 22,10 Z"/>
+  <path d="M34,6 C35,17 39,28 46,35 C54,40 62,42.6 70,43.4 C75,43.4 77,40.6 75,38 C70,35.6 60,33.6 54,29 C50,22 48,14 46,6 Z"/>
+  <path d="M104,5 C120,11 140,17 156,20 C161,22 159.6,27.4 154,26.6 C136,25 116,20.6 100,13 Z"/>
+  </g>
+  <path d="M150,2 C158,0 166,-1.6 174,-2 L206,-7 C209,-7 209.6,-3.6 207,-3 L176,5 C168,8.6 158,10.4 150,11 Z M148,18 C156,18.6 166,21 172,23.6 L203,34 C206,35.4 205,39 202,38.4 L168,30.6 C160,29.6 152,28 147,26 Z" class="sw-kit"/>
+  <path d="M4,4 L5.4,12.6 L15,17 L17.4,12.6 L8.6,3.4 Z" class="sw-kit"/>
+  <path d="M17,15 C24,20 30.4,12 30,3 L31,-17" class="sw-tube"/>
+</g>
+{% endmacro %}

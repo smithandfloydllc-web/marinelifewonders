@@ -925,5 +925,49 @@
       {"icon": "drop", "name": "Oil", "harm": "The Deepwater Horizon spill of 2010 is thought to have shrunk the Gulf of Mexico population by up to 7%."},
       {"icon": "noise", "name": "Noise and rubbish", "harm": "Noise gets in the way of an animal that hunts and talks by sound. Litter turns up in their stomachs, 9 of 22 in one group.", "helps": "Safe areas. Dominica's reserve comes with rules for a ship corridor."}
     ]
+  },
+  "kemps-ridley-sea-turtle": {
+    "glance": {"title": "Kemp's ridleys at a glance", "items": [{"label": "Typical shell", "value": "2", "unit": "ft", "note": "61 centimeters"}, {"label": "Adult weight", "value": "70–100", "unit": "lb", "note": "32 to 45 kilograms"}, {"label": "Texas nests, 2026", "value": "697", "note": "the most counted there"}, {"label": "Fewest nests", "value": "702", "note": "Mexico's main beaches, 1985"}]},
+    "you": {"key": "kemps", "name": "Kemp's ridley", "shellM": 0.61, "shellFt": "2 ft", "shellText": "0.61 m", "recordM": 0.775, "recordFt": "2 ft 7 in", "recordText": "0.775 m", "recordLab": "Longest measured", "recordSay": "the longest we found a measurement for", "cm": 170, "feet": 5, "inches": 7},
+    "sizes": [
+      {"who": "Hatchling", "length": "1.7 to 1.9 in (42 to 48 mm)", "weight": "About 0.5 oz (15 g)"},
+      {"who": "Young turtles found in Britain and Ireland", "note": "31 measured, 1910 to 2018", "length": "Average 10.7 in (27.3 cm). From 3.5 in to 2 ft (9 to 62 cm)", "weight": "Not given"},
+      {"who": "Nesting females, Rancho Nuevo", "note": "69 measured, 1999 and 2000", "length": "Average 2 ft 2 in (65.5 cm). From 1 ft 11 in to 2 ft 4 in (58.8 to 71.9 cm)", "weight": "Average 77 lb (35.1 kg)"},
+      {"who": "Nesting females, Rancho Nuevo", "note": "191 measured, 2018 to 2023", "length": "Average 2 ft (61.2 cm). From 1 ft 9 in to 2 ft 2 in (54.6 to 65.9 cm)", "weight": "Not given"},
+      {"who": "Longest nesting female reported", "note": "Rancho Nuevo, between 1966 and 1992", "length": "2 ft 7 in (77.5 cm)", "weight": "Not given"}
+    ],
+    "year": [
+      {"place": "Tamaulipas", "country": "Mexico", "on": "000111100000", "months": "April into July", "note": "Nesting. A few nests come as early as March or as late as August."},
+      {"place": "Texas", "country": "United States", "on": "000111100000", "months": "April to mid-July", "note": "Nesting, mostly on the southern coast."},
+      {"place": "Padre Island", "country": "Texas", "on": "000001110000", "months": "Mid-June through August", "note": "Public hatchling releases, most at 6:45 a.m."},
+      {"place": "Florida", "country": "United States", "on": "000111100000", "months": "April to July", "note": "Nesting. The 34 nests of 2024 were a state record."},
+      {"place": "New York", "country": "United States", "on": "000001111100", "months": "June to October", "note": "Young turtles feeding along the coast."},
+      {"place": "Florida, south of Cape Canaveral", "country": "United States", "on": "110000000001", "months": "December to February", "note": "Young Atlantic turtles waiting out the winter."},
+      {"place": "Cape Cod", "country": "Massachusetts", "on": "100000000011", "months": "November to mid-January", "note": "Turtles stunned by cold wash ashore."},
+      {"place": "Britain and Ireland", "country": "", "on": "110000000111", "months": "October to February", "note": "Every record from 1910 to 2018 fell in these months."}
+    ],
+    "nests": {"max": 23000, "from": 1966, "to": 2017, "marks": [1970, 1985, 2000, 2010], "cols": {"1966": 5991, "1967": 5519, "1968": 5117, "1969": 4018, "1970": 3017, "1971": 2012, "1972": 1824, "1973": 1643, "1974": 1466, "1975": 1266, "1976": 1110, "1977": 1036, "1978": 924, "1979": 954, "1980": 868, "1981": 897, "1982": 750, "1983": 746, "1984": 798, "1985": 702, "1986": 744, "1987": 737, "1988": 842, "1989": 828, "1990": 992, "1991": 1178, "1992": 1275, "1993": 1241, "1994": 1562, "1995": 1930, "1996": 1981, "1997": 2221, "1998": 3482, "1999": 3369, "2000": 5834, "2001": 4927, "2002": 5525, "2003": 7604, "2004": 6309, "2005": 9236, "2006": 11322, "2007": 13849, "2008": 17131, "2009": 19163, "2010": 12377, "2011": 19368, "2012": 20197, "2017": 22415}, "hit": [1985, 2010], "notes": [{"year": 1977, "at": 3400, "text": "702", "sub": "nests in 1985"}, {"year": 2006, "at": 17600, "text": "12,377", "sub": "in 2010, after 19,163 in 2009", "right": true}], "alt": "Column chart of Kemp's ridley nests on Mexico's three main beaches from 1966 to 2017. The columns fall from 5,991 in 1966 to 702 in 1985, climb to 19,163 in 2009, drop to 12,377 in 2010 and reach 22,415 in 2017. The years 2013 to 2016 are blank.", "caption": "Nests counted at Rancho Nuevo, Tepehuajes and Playa Dos. Counting began in 1966 and spread to more beaches from 1990. The figures for 2011 and 2012 were preliminary, and 2013 to 2016 are blank because we have no published total for them."},
+    "texas": {"max": 697, "rows": [{"who": "1996", "sub": "The first head-started turtles return", "value": 6, "text": "6"}, {"who": "2006", "value": 102, "text": "102"}, {"who": "2017", "value": 353, "text": "353"}, {"who": "2021", "value": 198, "text": "198"}, {"who": "2022", "value": 284, "text": "284"}, {"who": "2023", "value": 256, "text": "256"}, {"who": "2024", "value": 340, "text": "340"}, {"who": "2025", "value": 449, "text": "449"}, {"who": "2026", "value": 697, "text": "697"}]},
+    "eggs": {"max": 22507, "rows": [{"who": "Eggs flown to Texas", "sub": "Packed at Rancho Nuevo, 1978 to 1988", "value": 22507, "text": "22,507"}, {"who": "Hatchlings", "sub": "77% of the eggs hatched", "value": 17358, "text": "17,358"}, {"who": "Yearlings set free", "sub": "After most of a year in tanks at Galveston", "value": 13275, "text": "13,275"}]},
+    "breeding": [
+      {"value": "2 to 3", "label": "nests in a season"},
+      {"about": true, "value": "100", "label": "eggs in a nest"},
+      {"value": "50 to 60", "unit": "days", "label": "to hatch"},
+      {"value": "1 to 3", "unit": "years", "label": "between nesting seasons"}
+    ],
+    "cold": [
+      {"value": "1,241", "label": "turtles of all kinds in Massachusetts in 2014, the record"},
+      {"value": "87%", "label": "were Kemp's ridleys, 2008 to 2022"},
+      {"value": "64%", "label": "were found alive"},
+      {"value": "75%", "label": "of the live Kemp's ridleys went back to sea"}
+    ],
+    "life": {"axisMax": 30, "ticks": [0, 10, 20, 30], "tracks": [{"name": "A female Kemp's ridley", "stages": [{"label": "Adrift", "from": 0, "to": 2, "kind": "g"}, {"label": "Coast, growing", "from": 2, "to": 13, "kind": "c"}, {"label": "Adult", "from": 13, "to": 30, "kind": "l"}], "points": [{"age": "0", "text": "Hatches at under 2 inches and swims for open water."}, {"age": "1 to 2", "text": "Leaves the drifting seaweed for the shallows at about 8 inches (20 cm) long."}, {"age": "About 13", "text": "First nests. Rings in the bones of stranded turtles put the start of adult life anywhere from 7 to 22 years."}, {"age": "30 or more", "text": "The estimated span. The oldest of 333 stranded turtles aged by their bones was 30."}]}]},
+    "threats": [
+      {"icon": "net", "name": "Fishing gear", "harm": "The greatest threat, NOAA says. Before trawls carried escape hatches, one model put shrimp trawls behind 76% of all deaths.", "helps": "Escape hatches, called turtle excluder devices, and less trawling. By 2009 the same model had the share down to 24%."},
+      {"icon": "drop", "name": "Oil", "harm": "Between 36,000 and 87,000 small young Kemp's ridleys are estimated to have died in the Deepwater Horizon spill of 2010."},
+      {"icon": "floe", "name": "Sudden cold", "harm": "Hundreds of young turtles are stunned on the Massachusetts coast each fall.", "helps": "Volunteers who walk the beaches, and hospitals that warm the turtles slowly over days."},
+      {"icon": "beach", "name": "Raided nests", "harm": "At Rancho Nuevo, animals dug up more than 90% of the nests that were left without a cover.", "helps": "Moving eggs to fenced corrals, or fitting covers to nests that stay where they are."},
+      {"icon": "ship", "name": "Boats", "harm": "Between 1996 and 2000, 99 females that came ashore at Rancho Nuevo carried propeller wounds."}
+    ]
   }
 }

@@ -170,6 +170,21 @@
 </table>
 {% endmacro %}
 
+{#- 13. Columns by year. d: { max, from, to, marks: [year,...], cols: { "1985": 702, ... }, hit: [years drawn in the
+    second color], label }. A year with no figure leaves a gap, so a gap never reads as zero. The columns are a
+    picture of the numbers, which the page must also give as text (a fold that starts "Table:"). -#}
+{% macro columns(d) %}
+<figure class="oc-cols">
+  <div class="oc-cols-plot" role="img" aria-label="{{ d.alt }}">
+    {% for y in range(d.from, d.to + 1) %}{% set v = d.cols[y] %}<i{% if v == undefined %} class="gap"{% elif d.hit and y in d.hit %} class="hit"{% endif %}{% if v != undefined %} style="height:{{ (v / d.max * 100) | round(1) }}%"{% endif %}></i>{% endfor %}
+    {% for n in d.notes %}<span style="{% if n.right %}right:{{ ((d.to - n.year) / (d.to - d.from + 1) * 100) | round(2) }}%{% else %}left:{{ ((n.year - d.from) / (d.to - d.from + 1) * 100) | round(2) }}%{% endif %};bottom:{{ (n.at / d.max * 100) | round(1) }}%"{% if n.right %} class="r"{% endif %}><b>{{ n.text }}</b> {{ n.sub }}</span>
+    {% endfor %}
+  </div>
+  <p class="oc-cols-axis" aria-hidden="true">{% for y in d.marks %}<span style="left:{{ ((y - d.from + 0.5) / (d.to - d.from + 1) * 100) | round(2) }}%">{{ y }}</span>{% endfor %}</p>
+  {% if d.caption %}<figcaption>{{ d.caption }}</figcaption>{% endif %}
+</figure>
+{% endmacro %}
+
 {#- 12. Ranges on one scale, one row for each source or group. d: { max, unit, ticks, rows: [{ who, sub?, from, to?, text }] }.
     A row with no "to" is drawn as a mark at "from". -#}
 {% macro ranges(d) %}
