@@ -8,13 +8,17 @@ pagination:
   alias: book
   addAllPagesToCollections: true
 permalink: "/books/{{ book.slug }}/"
+modified: 2026-12-30
+reviewed: 2026-12-30
 eleventyComputed:
   title: "{{ book.title | safe }} by {{ site.author | safe }}"
   metaTitle: "{{ book.title | safe }}: {{ book.subtitle | safe }} | {{ site.name | safe }}"
-  description: "{{ book.summary | safe }} A book by {{ site.author | safe }}{% if book.series %} in the {{ site.series | safe }} series{% endif %}, in paperback and Kindle."
+  description: "{{ book.summary | safe }} By {{ site.author | safe }}, in paperback and Kindle."
 ---
-{% from "pic.njk" import figPhoto %}
-{% set b = book %}
+{# The text, the chapter lists and the guides are in src/_data/books.json; src/_data/bookPages.js adds the drawings and checks the data. #}
+{% set pageReviewed = reviewed | isoDay %}
+{% from "pic.njk" import figPhoto %}{% from "gloss-art.njk" import glossArt %}
+{% set b = book %}{% set p = bookPages.pages[book.slug] %}
 <article class="wrap book-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/books/">Books</a> › {{ b.title }}</nav>
   <div class="book-hero">
@@ -25,6 +29,13 @@ eleventyComputed:
       <p class="subtitle">{{ b.subtitle }}</p>
       <p class="byline">By <a href="/lucas-s-smith/">{{ site.author }}</a> · Published by {{ site.publisher }}</p>
       <p class="lead">{{ b.summary }}</p>
+      <ul class="book-facts">
+        <li>Paperback and Kindle</li>
+        {% if p.count %}<li>{{ p.count }} chapters</li>{% endif %}
+        {% if b.pages %}<li>{{ b.pages }} pages in paperback</li>{% endif %}
+        {% if b.published %}<li>Published <time datetime="{{ b.published }}">{{ b.published | longDate }}</time></li>{% endif %}
+        <li>Reading level: {{ b.level | replace("Adults", "adults") }}</li>
+      </ul>
       <p class="buy">
         <a class="button" href="{{ b.paperback | amazonLink }}" rel="sponsored nofollow noopener">Paperback on Amazon</a>
         <a class="button button--ghost" href="{{ b.kindle | amazonLink }}" rel="sponsored nofollow noopener">Kindle edition</a>
@@ -33,40 +44,44 @@ eleventyComputed:
     </div>
   </div>
 
-  <div class="book-body">
-    <section>
-      <h2>Who it's for</h2>
-      <p>{{ b.forWho }}</p>
-      <p><strong>Reading level:</strong> {{ b.level }}.</p>
-    </section>
-    <section>
-      <h2>What's inside</h2>
-      <ul>{% for i in b.inside %}<li>{{ i }}</li>{% endfor %}</ul>
-      {% if b.chapters %}<p>{{ b.chapters }} chapters.</p>{% endif %}
-    </section>
-    {% if b.slug == "plankton" %}<section class="book-photos">
-      {{ figPhoto("zooplankton", photos["zooplankton"]) }}
-      {{ figPhoto("diatoms", photos["diatoms"]) }}
-    </section>{% endif %}
-    <section>
-      <h2>Formats</h2>
-      <table class="formats">
-        <thead><tr><th scope="col">Format</th><th scope="col">ASIN</th><th scope="col">Where</th></tr></thead>
-        <tbody>
-          <tr><td>Paperback</td><td>{{ b.paperback }}</td><td><a href="{{ b.paperback | amazonLink }}" rel="sponsored nofollow noopener">Amazon</a></td></tr>
-          <tr><td>Kindle eBook</td><td>{{ b.kindle }}</td><td><a href="{{ b.kindle | amazonLink }}" rel="sponsored nofollow noopener">Amazon</a></td></tr>
-        </tbody>
-      </table>
-      <p class="paid-note">Paid links. We publish these books and earn from purchases.</p>
-    </section>
-    <section>
-      <h2>Related books</h2>
-      <ul class="related">
-        {% for r in books | where("page", true) %}{% if r.slug != b.slug %}
-        <li><a href="/books/{{ r.slug }}/">{{ r.title }}</a>: {{ r.summary }}</li>
-        {% endif %}{% endfor %}
-      </ul>
-    </section>
-    <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
-  </div>
+  {% if p.right %}<section class="book-right">
+    <h2>Is this the right book?</h2>
+    <ul>
+      <li><strong>Choose this one</strong> if {{ p.right.this }}</li>
+      {% for o in p.right.other %}<li><strong>Choose {% for r in o.books %}<a href="{{ r.url }}"><cite>{{ r.title }}</cite></a>{% if loop.revindex == 2 %} or {% elif not loop.last %}, {% endif %}{% endfor %}</strong> if {{ o.line }}</li>
+      {% endfor %}
+    </ul>
+  </section>{% else %}<section class="book-right">
+    <h2>Who it’s for</h2>
+    <p>{{ b.forWho }}</p>
+  </section>{% endif %}
+
+  <section>
+    <h2>What’s inside</h2>
+    <ul class="book-inside">{% for i in b.inside %}<li>{{ i }}</li>{% endfor %}</ul>
+  </section>
+
+  {% if b.chapters.length %}<section>
+    <h2>The {{ p.count }} chapters</h2>
+    <ol class="book-chapters">{% for c in b.chapters %}<li>{{ c }}</li>{% endfor %}</ol>
+  </section>{% endif %}
+
+  <section>
+    <h2>Read about it free first</h2>
+    <ul class="tp-list book-free">{% for g in p.free %}
+      <li><a href="{{ g.url }}"><span class="tp-pic{% if not g.art.tool %} book-pic{% endif %}" aria-hidden="true">{% if g.art.gloss %}{{ glossArt(g.art.gloss) }}{% else %}{{ g.art.html | safe }}{% endif %}</span><span class="tp-name">{{ g.name }}</span><span class="tp-text">{{ g.line }}</span></a></li>{% endfor %}
+    </ul>
+  </section>
+  {% if b.slug == "plankton" %}<section class="book-photos">
+    {{ figPhoto("zooplankton", photos["zooplankton"]) }}
+    {{ figPhoto("diatoms", photos["diatoms"]) }}
+  </section>{% endif %}
+
+  <section>
+    <h2>Related books</h2>
+    <ul class="book-related">{% for r in p.related %}{% set b = r.b %}{% set coverSizes = "84px" %}
+      <li><span class="book-related-cover">{% include "cover.njk" %}</span><div><h3><a href="{{ r.url }}">{{ b.title }}</a></h3><p>{{ r.line }}</p></div></li>{% endfor %}
+    </ul>
+  </section>
+  <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
 </article>

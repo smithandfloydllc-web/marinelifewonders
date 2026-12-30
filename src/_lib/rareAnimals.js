@@ -6,7 +6,7 @@ import whales from '../_data/whaleShapes.js';
 const coral = { box: [0, 0, 40, 40], svg: '<path d="M1,40 C0,36 3,34 5,34 L5,18 C5,14.5 10,14.5 10,18 L10,30 L13,30 L13,6 C13,1.5 19,1.5 19,6 L19,28 L22,28 L22,12 C22,8 27.4,8 27.4,12 L27.4,31 L30,31 L30,21 C30,17.6 35,17.6 35,21 L35,34 C38,34 40,36 39,40 Z" fill="#8a5a2b"/>' };
 // A right whale small enough to draw 393 times: the outline only.
 const plain = (s) => ({ box: s.box, svg: (s.svg.match(/<path class="ws-b" d="[^"]+"/) || [''])[0].replace(' class="ws-b"', ' fill="#27313a"') + '/>' });
-const ART = { vaquita: dolphins.vaquita, orca: dolphins['orca-male'], coral, right: plain(whales['right-whale']), sei: whales['sei-whale'], maui: dolphins['hectors-dolphin'] };
+export const ART = { vaquita: dolphins.vaquita, orca: dolphins['orca-male'], coral, right: plain(whales['right-whale']), sei: whales['sei-whale'], maui: dolphins['hectors-dolphin'] };
 
 export const vaquita = { id: 'vaquita', art: 'vaquita', w: 58, low: 7, high: 10, unit: 'vaquitas' };
 export const rare = [

@@ -7,18 +7,56 @@
     "paperback": "B0H2N3XNKH",
     "series": true,
     "page": true,
-    "level": "Adults and teens; no science background needed",
-    "summary": "The broadest book in the series: a start-to-finish introduction to how life works in the ocean, from phytoplankton to migrating whales.",
-    "forWho": "Students starting marine science, nature lovers who want a proper foundation, and anyone who wants to know why the ocean matters to everyone on land.",
+    "topic": "Marine biology",
+    "level": "Adults and teens, no science background needed",
+    "pages": null,
+    "published": null,
+    "summary": "An introduction to life in the sea: what the ocean is like to live in, what lives there, how it feeds and survives, and how people study it and change it.",
+    "right": {
+      "this": "you are new to the subject and want all of it in one book: the water, the living things in it, the threats, and the work marine biologists do.",
+      "other": [
+        [["marine-mammals"], "whales, dolphins and seals are what you want to read about. Here they share their chapters with fish and other swimmers."],
+        [["coral-reefs", "plankton", "deep-sea-exploration"], "one part of the sea interests you most. Here each of those is one subject among many."]
+      ]
+    },
+    "forWho": "Students starting marine science, and anyone who wants to know how life in the sea works.",
     "inside": [
-      "How marine organisms cope with pressure, darkness and cold",
-      "Ocean zones, food webs and symbiotic relationships",
-      "How coral reefs work and why plankton blooms show up from space",
-      "Life at hydrothermal vents without sunlight",
-      "Climate change, acidification, plastic, overfishing and habitat loss, and what scientists are doing about them"
+      "What it takes to live in the sea: the weight of the water, cold, salt and fading light",
+      "The ocean’s zones, from the shore to the deep sea, and what lives in each",
+      "The living things themselves, from bacteria and plankton to fish, whales and the animals of the sea floor",
+      "Who eats what, and how energy passes along a food web",
+      "How sea life hunts, hides, breeds, travels and works together",
+      "How people change the ocean, how scientists study it, and what jobs there are"
     ],
-    "chapters": 14,
-    "topic": "Marine biology"
+    "chapters": [
+      "Welcome to the Blue Planet",
+      "The Ocean as a Living Space",
+      "Zones of the Ocean",
+      "The Smallest Ocean Dwellers",
+      "Drifters and Floaters",
+      "Swimmers of the Sea",
+      "Life on the Bottom",
+      "How Marine Organisms Get Their Energy",
+      "Marine Food Webs and Energy Flow",
+      "Survival Strategies in the Ocean",
+      "Partnerships and Cooperation",
+      "Marine Biodiversity and Classification",
+      "Human Impacts on Marine Ecosystems",
+      "Studying and Protecting Ocean Life"
+    ],
+    "free": [
+      ["Marine biology, explained", "/marine-biology/", "What does the subject cover, and what is the work like?", "fauna:green"],
+      ["Marine biology in eight steps", "/start-here/", "Where should a beginner start, and what comes next?", "deep:moonJelly"],
+      ["The five ocean zones", "/ocean-zones/", "What lives at each depth, and where does the light run out?", "deep:hatchetfish"],
+      ["Marine life A to Z", "/marine-life-a-z/", "What was that animal I saw?", "fauna:orca-male"],
+      ["Glossary", "/glossary/", "What does this word mean, and how do I say it?", "gloss:fluke"],
+      ["How to become a marine biologist", "/marine-biology/how-to-become-a-marine-biologist/", "What should I study, and what jobs are there?", "fauna:harbor-seal"]
+    ],
+    "related": [
+      ["plankton", "Chapters 4 and 5 of this book are about the smallest life in the sea. This is a whole book on the drifters among them."],
+      ["deep-sea-exploration", "What lives at the bottom of the ocean, and how people got there to see it."],
+      ["marine-conservation", "Chapters 13 and 14 look at harm and protection. This one goes on to planning a project of your own."]
+    ]
   },
   {
     "slug": "marine-mammals",
@@ -28,17 +66,34 @@
     "paperback": "B0H3FNJKKB",
     "series": true,
     "page": true,
-    "level": "Adults and teens; no science background needed",
-    "summary": "How mammals returned to the sea, and the adaptations that let whales out-dive submarines and dolphins hunt by sound.",
-    "forWho": "Students, whale watchers and lifelong nature lovers who want the biology behind the animals, in plain language.",
+    "topic": "Marine mammals",
+    "level": "Adults and teens, no science background needed",
+    "pages": null,
+    "published": null,
+    "summary": "How whales, dolphins, seals, sea otters and manatees came to live in the sea, how their bodies work there, and how they find food and call to each other.",
+    "forWho": "Students, whale watchers, and anyone who wants to know how these animals work.",
     "inside": [
-      "How whales, dolphins, seals, sea otters and manatees evolved for life in the sea",
-      "Anatomy and diving physiology",
-      "Echolocation, communication and intelligence",
-      "Why marine mammals matter to healthy oceans",
-      "Threats from ship strikes to climate change, and conservation successes"
+      "How mammals from the land came to live in the sea",
+      "How their bodies cope with long, deep dives",
+      "How dolphins and some whales use sound to find their way and their food",
+      "How marine mammals call to each other, and what is known about how they think",
+      "What they do for the rest of the ocean",
+      "What harms them, from ship strikes to a warming sea, and what has helped them recover"
     ],
-    "topic": "Marine mammals"
+    "chapters": [],
+    "free": [
+      ["Types of whales", "/marine-mammals/types-of-whales/", "Which whale did I see?", "fauna:humpback-whale"],
+      ["Whale size comparison", "/tools/whale-size-comparison/", "How big is each whale beside me?", "fauna:blue-whale"],
+      ["Sperm whale", "/marine-mammals/sperm-whale/", "How deep does it dive, and why does it click?", "fauna:sperm-whale"],
+      ["Dolphin or porpoise?", "/compare/dolphin-vs-porpoise/", "How do I tell the two apart?", "fauna:harbor-porpoise"],
+      ["Seal or sea lion?", "/compare/seal-vs-sea-lion/", "Which one is on the beach?", "fauna:california-sea-lion"],
+      ["When and where to see them", "/tools/when-and-where-to-see-marine-animals/", "What is in season on my dates, and how far back do I stay?", "fauna:gray-whale"]
+    ],
+    "related": [
+      ["marine-biology", "The wider picture: the sea these animals live in, and everything else that lives there."],
+      ["sea-turtles", "Another animal that breathes air, lives at sea and faces many of the same threats."],
+      ["marine-conservation", "What has worked to protect sea life, and how to plan a project of your own."]
+    ]
   },
   {
     "slug": "sea-turtles",
@@ -48,15 +103,31 @@
     "paperback": "B0H5T27R4C",
     "series": true,
     "page": true,
-    "level": "Adults and teens; no science background needed",
-    "summary": "A clear guide to an animal that has crossed the oceans for over 100 million years and now faces its hardest test.",
-    "forWho": "Beachgoers, students, teachers and new turtle-nesting volunteers.",
+    "topic": "Sea turtles",
+    "level": "Adults and teens, no science background needed",
+    "pages": null,
+    "published": null,
+    "summary": "How sea turtles live, how they find their way back to the beaches where they hatched, what threatens them, and what you can do to help.",
+    "forWho": "Beachgoers, students, teachers, and people new to helping at turtle nests.",
     "inside": [
-      "How sea turtles live, navigate and return to the beaches where they hatched",
-      "The threats they face, from bycatch and plastic to poaching and disappearing beaches",
-      "Simple, practical actions anyone can take to help"
+      "How sea turtles live and behave",
+      "How they find their way, and return to the beaches where they hatched",
+      "What threatens them: fishing gear, plastic, poaching and the loss of nesting beaches",
+      "Simple things anyone can do to help"
     ],
-    "topic": "Sea turtles"
+    "chapters": [],
+    "free": [
+      ["Types of sea turtles", "/sea-turtles/", "What are the seven kinds, and where do they nest?", "fauna:leatherback"],
+      ["The sea turtle life cycle", "/sea-turtles/life-cycle/", "What happens between the egg and the first nest?", "fauna:loggerhead"],
+      ["What do sea turtles eat?", "/sea-turtles/what-do-sea-turtles-eat/", "What does each kind eat, and at what age?", "fauna:green"],
+      ["Sea turtle identifier", "/tools/sea-turtle-identifier/", "Which turtle, or whose track, is this?", "fauna:hawksbill"],
+      ["Found a turtle or a nest?", "/conservation/stranded-or-nesting-sea-turtle/", "What should I do, and who do I call?", "fauna:kemps"]
+    ],
+    "related": [
+      ["marine-mammals", "The other air-breathing animals of the sea: whales, dolphins, seals and manatees."],
+      ["coral-reefs", "The home of the hawksbill, and where many green turtles feed."],
+      ["marine-conservation", "What has worked to protect sea life, and how to plan a project of your own."]
+    ]
   },
   {
     "slug": "marine-conservation",
@@ -66,15 +137,31 @@
     "paperback": "B0H36QLWF8",
     "series": false,
     "page": true,
-    "level": "Adults; students and practitioners",
-    "summary": "An action-oriented guide that moves from the state of the oceans to solutions that have worked, and how to repeat them.",
-    "forWho": "Students, conservation professionals and coastal community advocates who want to act, not just read about problems.",
+    "topic": "Marine conservation",
+    "level": "Adults, students and people who work in conservation",
+    "pages": null,
+    "published": null,
+    "summary": "What is harming the ocean, which ways of protecting it have worked, and how to plan a project of your own.",
+    "forWho": "Students, people who work in conservation, and people who want to protect their own stretch of coast.",
     "inside": [
-      "The pressures pushing ocean ecosystems toward tipping points: warming, acidification, plastic, overfishing, habitat loss",
-      "Case studies of what works and what does not",
-      "A final chapter on assessing local needs, setting goals, choosing interventions, finding funding and tracking progress"
+      "What is harming the ocean: warming, acidification, plastic, overfishing and lost habitat",
+      "Real projects: what worked and what did not",
+      "How to plan your own, in the last chapter: work out what a place needs, set goals, choose what to do, find the money and keep track of results"
     ],
-    "topic": "Marine conservation"
+    "chapters": [],
+    "free": [
+      ["Marine conservation", "/conservation/", "What can I join near me, and how much of the sea is protected?", "fauna:manatee"],
+      ["Overfishing", "/conservation/overfishing/", "Is the fish I eat being caught too fast?", "deep:mackerel"],
+      ["Ocean pollution", "/conservation/ocean-pollution/", "Where does it come from, and what reduces it?", "fauna:gray-seal-female"],
+      ["Ocean acidification", "/conservation/ocean-acidification/", "How far has the sea changed since I was born?", "tool"],
+      ["Endangered marine animals", "/conservation/endangered-marine-animals/", "Which are the rarest, and how many are left?", "rare:vaquita"],
+      ["Found an animal in trouble?", "/conservation/found-a-stranded-animal/", "Who do I call, and what do I do while I wait?", "fauna:common-dolphin"]
+    ],
+    "related": [
+      ["coral-reefs", "One habitat in detail, with the ways people are trying to restore it."],
+      ["sustainable-fisheries", "How fish stocks are managed: the science, the rules and the practice."],
+      ["marine-biology", "How life in the sea works, for anyone who wants the background first."]
+    ]
   },
   {
     "slug": "coral-reefs",
@@ -84,16 +171,31 @@
     "paperback": "B0H18N6HBX",
     "series": true,
     "page": true,
-    "level": "Adults and teens; no science background needed",
-    "summary": "How a tiny polyp builds structures visible from space, why reefs are disappearing, and what can still be done.",
-    "forWho": "First-time divers, students building a base in marine science, and readers looking for grounded hope.",
+    "topic": "Coral reefs",
+    "level": "Adults and teens, no science background needed",
+    "pages": null,
+    "published": null,
+    "summary": "How tiny animals called coral polyps build reefs, how the animals of a reef depend on each other, why reefs are dying, and what people can do.",
+    "forWho": "New divers, students starting marine science, and anyone who wants to know what can still be done for reefs.",
     "inside": [
-      "How coral polyps build reefs, generation by generation",
-      "The partnerships and food webs that make reefs so rich in life",
-      "Bleaching and the other threats reefs face",
-      "Restoration techniques and actions individuals and communities can take"
+      "How coral polyps build a reef, one generation on top of another",
+      "How reef animals feed on, shelter and help each other",
+      "What bleaching is, and what else threatens reefs",
+      "How reefs are being restored, and what people and towns can do"
     ],
-    "topic": "Coral reefs"
+    "chapters": [],
+    "free": [
+      ["Coral bleaching, in the glossary", "/glossary/#coral-bleaching", "Why do corals turn white, and can they recover?", "rare:coral"],
+      ["Ocean acidification", "/conservation/ocean-acidification/", "What does a changing sea do to corals and shells?", "tool"],
+      ["Hawksbill sea turtle", "/sea-turtles/hawksbill-sea-turtle/", "What does a turtle find to eat on a reef?", "fauna:hawksbill"],
+      ["How ocean habitats are destroyed", "/conservation/ocean-pollution/#habitats", "What else harms reefs and other places animals live?", "fauna:green"],
+      ["The sunlight zone", "/ocean-zones/", "How far down does the light reach?", "tool"]
+    ],
+    "related": [
+      ["coral-reef-animals", "The animals that live on reefs."],
+      ["marine-biology", "How the rest of the sea works, with reefs as one part of it."],
+      ["marine-conservation", "What has worked to protect sea life, and how to plan a project of your own."]
+    ]
   },
   {
     "slug": "deep-sea-exploration",
@@ -103,17 +205,32 @@
     "paperback": "B0H2B2W657",
     "series": true,
     "page": true,
-    "level": "Adults and teens; no science background needed",
-    "summary": "A guided descent through every layer of the ocean, from early submersibles to life at hydrothermal vents and the deepest trenches.",
-    "forWho": "Curious readers and marine science students who want an up-to-date guide to the last great wilderness on Earth.",
+    "topic": "The deep sea",
+    "level": "Adults and teens, no science background needed",
+    "pages": null,
+    "published": null,
+    "summary": "What lies at each depth of the ocean, the people and vehicles that went to see it, and how animals live there without sunlight.",
+    "forWho": "Marine science students, and anyone curious about the bottom of the sea.",
     "inside": [
-      "The explorers and vehicles that opened up the deep",
-      "Hydrothermal vents, trenches and the animals that live there",
-      "Chemosynthesis: life without sunlight",
-      "Seafloor mapping and the deep-sea mining debate",
-      "How studying our ocean floor helps the search for life on other moons"
+      "The explorers and the vehicles that reached the deep, from the first submersibles on",
+      "Hot springs on the sea floor, the deepest trenches, and the animals that live there",
+      "How life gets its energy where there is no sunlight",
+      "How the sea floor is mapped, and the argument over mining it",
+      "How studying the sea floor helps the search for life on other moons"
     ],
-    "topic": "The deep sea"
+    "chapters": [],
+    "free": [
+      ["Deep sea creatures", "/deep-sea/", "What lives down there, how big is it, and how deep?", "deep:anglerfish"],
+      ["Deep sea fish at life size", "/deep-sea/deep-sea-fish/", "How big is a real one, held up to my hand?", "deep:fangtooth"],
+      ["Mariana Trench animals", "/deep-sea/mariana-trench-animals/", "Is there a fish at the very bottom?", "deep:snailfish"],
+      ["Challenger Deep", "/deep-sea/challenger-deep/", "How deep is the deepest place, and who has been there?", "deep:amphipod"],
+      ["How deep is the ocean?", "/tools/ocean-depth-explorer/", "How far down is that, next to a building or a hill I know?", "tool"],
+      ["Ocean pressure calculator", "/tools/ocean-pressure-calculator/", "How hard does the water press at any depth?", "tool"]
+    ],
+    "related": [
+      ["marine-biology", "The rest of the ocean, from the shore down, for anyone starting out."],
+      ["plankton", "Much of the food in the deep sea starts as plankton that sinks from above."]
+    ]
   },
   {
     "slug": "plankton",
@@ -123,17 +240,33 @@
     "paperback": "B0H4ZLQ7XF",
     "series": true,
     "page": true,
-    "level": "Adults and teens; teachers",
-    "summary": "The microscopic drifters that make about half of the oxygen produced on Earth, feed the ocean food web and pull carbon out of the air.",
-    "forWho": "Students, teachers building a lesson and budding marine biologists.",
+    "topic": "Plankton",
+    "level": "Adults, teens and teachers",
+    "pages": null,
+    "published": null,
+    "summary": "What plankton are, how they feed the rest of the ocean, and what they have to do with the oxygen we breathe and the carbon in the air.",
+    "forWho": "Students, teachers planning a lesson, and anyone starting out in marine biology.",
     "inside": [
-      "What plankton are and how they are grouped",
-      "Their role at the base of the ocean food web",
-      "How plankton shape oxygen and the carbon cycle",
+      "What plankton are, and how they are sorted into groups",
+      "How they feed the rest of the ocean",
+      "How they make oxygen and move carbon",
       "What a changing ocean means for plankton, and for us"
     ],
-    "chapters": 16,
-    "topic": "Plankton"
+    "chapters": [],
+    "chapterCount": 16,
+    "free": [
+      ["Plankton, in the glossary", "/glossary/#plankton", "What counts as plankton, and how do I say the names?", "deep:copepod"],
+      ["The five ocean zones", "/ocean-zones/", "Where is there enough light for the drifters that need it?", "tool"],
+      ["Blue whale", "/marine-mammals/blue-whale/", "How does the largest animal of all live on krill?", "fauna:blue-whale"],
+      ["Deep sea creatures", "/deep-sea/", "What do animals eat where nothing can grow?", "deep:seaPig"],
+      ["Dead zones", "/conservation/ocean-pollution/#dead-zones", "What happens when tiny algae grow out of control?", "deep:mackerel"],
+      ["Ocean acidification", "/conservation/ocean-acidification/", "What does the change do to tiny shells?", "deep:foraminifera"]
+    ],
+    "related": [
+      ["marine-biology", "The whole of life in the sea, with plankton as one part of it."],
+      ["deep-sea-exploration", "Where much of the plankton ends up: the animals that live on what sinks."],
+      ["marine-mammals", "Includes the largest plankton eaters of all, the baleen whales."]
+    ]
   },
   { "slug": "coral-reef-animals", "title": "Coral Reef Animals", "subtitle": "Life in the Ocean's Most Vibrant Cities", "kindle": "B0H7QSDHY6", "paperback": "B0H7QRNGWM", "series": true, "page": false },
   { "slug": "marine-ecosystems", "title": "Marine Ecosystems", "subtitle": "Exploring the Complex Web of Life That Sustains Our Oceans", "kindle": "B0H38PZT67", "paperback": "B0H3BY7GCH", "series": true, "page": false },

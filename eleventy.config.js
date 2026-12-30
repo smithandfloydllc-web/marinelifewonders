@@ -244,8 +244,9 @@ export default function (eleventyConfig) {
       publisher: { '@id': org['@id'] },
       ...(b.series ? { isPartOf: { '@id': series['@id'] } } : {}),
       ...(b.page ? { url: `${site.url}/books/${b.slug}/` } : {}),
+      ...(b.published ? { datePublished: b.published } : {}),
       workExample: [
-        { '@type': 'Book', bookFormat: 'https://schema.org/Paperback', url: amazon(b.paperback) },
+        { '@type': 'Book', bookFormat: 'https://schema.org/Paperback', url: amazon(b.paperback), ...(b.pages ? { numberOfPages: b.pages } : {}) },
         { '@type': 'Book', bookFormat: 'https://schema.org/EBook', url: amazon(b.kindle) },
       ],
     });
