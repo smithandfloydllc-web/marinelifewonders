@@ -335,7 +335,7 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 - **Northern Territory hotline.** Marine WildWatch, 1800 453 941. The government's site (nt.gov.au) refuses our tools, so the page cites the government's identification guide of June 2020, which prints the same number. The site's owner has also read it on nt.gov.au. The Wildcare numbers are the RSPCA's (page dated 18 September 2026).
 - **Crocodiles.** The 5 m and the night warning are the Queensland Government's. Western Australia's guide puts saltwater crocodiles as far south as Gladstone in the east and Carnarvon in the west, so Mon Repos is outside their usual range.
 - **Thevenard Island flights.** The 2026 booklet says the department pays for flights from Perth. The program's volunteering page says volunteers book and pay first and are paid back, and pay a flat fee. The page follows the volunteering page. No amount is given, because fees change.
-- **Tours.** Bare Sand Island's are from a 2023 travel article. The operator's own page would not load.
+- **Tours.** Bare Sand Island: see the note in the last section.
 - **Not confirmed, so left out.** Mon Repos dates for 2026 to 2027; fines; state listings since 2017; visits to Curtis, Crab, Field and Barrow islands.
 - **Drawings.** The site's own, from written descriptions. The two shells seen from the front are by eye, and the caption says so.
 - **Refused.** nt.gov.au, csiro.au, parks.qld.gov.au, desi.qld.gov.au, phys.org and connectsci.au, among others. Other sources were used.
@@ -417,3 +417,16 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 
 **One slip.** After one address of the Queensland fisheries department refused, a request already waiting went to its older address, daf.qld.gov.au, which refused too. The shared function counts these as two sites. It now also treats an empty 202 answer as a refusal.
 
+## When and where, compare, marine mammals, A to Z (checked 29 December 2026)
+
+**Nothing was asked of NOAA.** Every NOAA fact on these pages was already on the site.
+
+**New sources, opened and read:** the Alaska Department of Fish and Game and Animal Diversity Web on the polar bear and the sea otter; BC Parks on Robson Bight, with its detailed description; Parks Canada on wildlife in the Gulf Islands and on polar bear country; Travel Manitoba on Churchill; Lincolnshire Wildlife Trust on Donna Nook; the New South Wales, Queensland and Victorian governments on distances; Visit Great Ocean Road on Logans Beach; the National Park Service on Padre Island.
+
+**Odd points.**
+- The dugong: a usual adult is about 3 m (Queensland Government) and the longest about 3.3 m (FAO). Animal Diversity Web gives 2.4 to 4 m, which does not agree. Not used.
+- No official distance in meters was found for polar bears. The page says to go with a guide.
+- Bare Sand Island: the operator's booking page (seadarwin.rezdy.com) refused our tool. The owner read it in a browser on 29 December 2026: no more tours in 2026. Look for the 2027 dates in the spring.
+- The Pembrokeshire Marine Code page returned no text to our tool. Not used.
+- Warrnambool City Council's site refused (403). The southern right whale season there rests on the Victorian Government and Visit Great Ocean Road.
+- The old month data for the US page (`sightings.json`) was removed. The page was its only user.

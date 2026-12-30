@@ -2,83 +2,81 @@
 layout: base.njk
 kind: page
 pageType: WebApplication
-title: "When and Where to See Whales, Sea Turtles and Manatees in the US"
+title: "When and Where to See Whales, Sea Turtles and Manatees"
 metaTitle: "When and Where to See Whales, Sea Turtles and Manatees | Marine Life Wonders"
-description: "Pick a month and a US coast to see which whales, sea turtles, manatees and seals are in season, where to watch them, and how far away the law says to stay."
+description: "Enter your travel dates and a coast in the US, Canada, Britain, Ireland or Australia. See which whales, seals, dolphins and turtles are in season, and how close you may go."
 modified: 2026-12-29
 reviewed: 2026-12-29
 permalink: /tools/when-and-where-to-see-marine-animals/
 ---
-{% set pageReviewed = reviewed | isoDay %}
-{%- set monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"] -%}
-{%- set monthLetters = ["J","F","M","A","M","J","J","A","S","O","N","D"] -%}
+{# Every season comes from src/_data/seasons.js, which takes most of them from the animal pages and the turtle finder. #}
+{% set pageReviewed = reviewed | isoDay %}{% set S = seasons %}
+{%- set letters = ["J","F","M","A","M","J","J","A","S","O","N","D"] -%}
+{% macro card(it, withId) %}<li class="see-card"{% if withId %} id="{{ it.id }}"{% endif %} data-see="{{ it.id }}">
+  <h3>{{ it.animal }}<span class="sr-only">, </span><span class="see-what">{{ it.where }}</span></h3>
+  <p class="see-when">{{ it.when }}</p>
+  <p class="see-strip" aria-hidden="true">{% for ch in it.strip %}<span class="{% if ch == "2" %}peak{% elif ch == "1" %}on{% endif %}">{{ letters[loop.index0] }}</span>{% endfor %}</p>
+  <p>{{ it.see | safe }}{% if it.url %} <a class="see-link" href="{{ it.url }}">{{ it.link }}</a>.{% endif %}</p>
+  <p class="see-rule"><strong>Stay back:</strong> {{ it.stay[0] }} (<a href="{{ it.stay[2] }}">{{ it.stay[1] }}</a>).</p>
+  <p class="source-note">{% for s in it.src %}<a href="{{ s[1] }}">{{ s[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</p>
+</li>{% endmacro %}
 <div class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › When and where to see marine animals</nav>
-  <p class="eyebrow">Interactive</p>
   <h1>When and where to see marine animals</h1>
-  <p class="lead">Whales, sea turtles and manatees keep to a calendar. Pick a month and a coast of the United States to see what is in season, where the agencies that manage these places say to look, and how far away to stay.</p>
+  <p class="lead">Put in your travel dates, then pick a coast or an animal. You get only what is in season then, best chance first.</p>
   </header>
 
-  <div class="compare-tool see-tool">
-    <div class="finder-controls" id="see-controls" hidden>
-      <label>Month <select id="see-month"><option value="0">Any month</option>{% for m in monthNames %}<option value="{{ loop.index }}">{{ m }}</option>{% endfor %}</select></label>
-      <label>Where <select id="see-region"><option value="">Anywhere in the US</option>{% for r in sightings.regions %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</select></label>
-      <label>Animal <select id="see-group"><option value="">Any animal</option>{% for g in sightings.groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></label>
+  <div class="compare-tool see-tool js-print" id="see-tool">
+    <div class="finder-controls">
+      <label>First day <input type="date" id="see-from"></label>
+      <label>Last day <input type="date" id="see-to"></label>
+      <label>Coast <select id="see-coast"><option value="">Pick a coast</option><option value="any">Any coast</option>{% for c in S.coasts %}<optgroup label="{{ c.name }}">{% for r in c.items %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+      <label>Animal <select id="see-group"><option value="">Any animal</option>{% for g in S.groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></label>
     </div>
-    <p class="finder-count" id="see-count" role="status">{{ sightings.items | length }} seasons listed.</p>
-    <h2 class="see-h">In season</h2>
-    <ul class="see-list" id="see-list">
-      {% for it in sightings.items %}
-      <li class="see-card" id="{{ it.id }}" data-months="{{ it.months | join(' ') }}" data-regions="{{ it.regions | join(" ") }}" data-group="{{ it.group }}">
-        <h3>{{ it.animal }}, {{ it.where }}<span class="sr-only">. </span><span class="see-what">{{ it.what }}</span></h3>
-        <p class="see-when"><strong>When:</strong> {{ it.when }}</p>
-        <p class="see-strip" aria-hidden="true">{% for l in monthLetters %}<span class="{% if loop.index in it.peak %}peak{% elif loop.index in it.months %}on{% endif %}">{{ l }}</span>{% endfor %}</p>
-        <p><strong>Where:</strong> {{ it.places | safe }}</p>
-        <p>{{ it.p | safe }}{% if it.url %} <a href="{{ it.url }}">Read more about the {{ it.readMore }}</a>.{% endif %}</p>
-        {% if it.rule %}<p class="see-rule"><strong>Keep your distance:</strong> {{ it.rule | safe }}</p>{% endif %}
-        <p class="source-note">Source{% if it.src | length > 1 %}s{% endif %}: {% for s in it.src %}<a href="{{ s[1] }}">{{ s[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.</p>
-      </li>
-      {% endfor %}
-    </ul>
-    <p id="see-none" hidden>Nothing on our list matches that month and place. Try "Any month" or "Anywhere in the US".</p>
-    <p class="source-note see-key" aria-hidden="true"><span class="see-strip"><span class="on">M</span></span> in season <span class="see-strip"><span class="peak">M</span></span> peak months, where the source names them</p>
+    <h2 class="see-h" id="see-count" role="status"></h2>
+    <ul class="see-list see-list--two" id="see-list"></ul>
+    <p class="see-buttons"><button type="button" class="button" id="see-more" hidden></button> <button type="button" class="button button--ghost" id="see-save" hidden>Save these to my calendar</button></p>
+    <p class="source-note" id="see-saved" role="status"></p>
   </div>
-
-  <p class="disclosure"><strong>Seasons shift.</strong> Animals do not keep exact dates, and weather, food and water temperature move them from year to year. The months here are the ones the managing agencies publish. Check with the park, refuge or sanctuary before you travel, and never count on a sighting.</p>
+  <p class="nojs-only">Picking dates needs JavaScript. Without it, every season is below, coast by coast.</p>
+  <p class="disclosure"><strong>No sighting is certain.</strong> Weather, food and warm or cold water move a season from year to year. Check with the park or the boat before you travel.</p>
 
   <div class="species-grid">
     <div class="species-main">
-      <h2 id="distances">How far away to stay</h2>
-      <p>{{ sightings.distanceIntro | safe }}</p>
+      <h2 id="read">How to read the list</h2>
+      <ul>
+        <li><strong>Best months</strong> come first: the ones a source calls the peak. Then the rest of the season. Then animals you need luck to see.</li>
+        <li>Within each step, an animal in season for more of your trip comes first.</li>
+        <li class="js-only">The calendar file is made on your own device. Your dates are not sent anywhere or kept.</li>
+        <li>These are the seasons that parks, agencies and wildlife groups publish. <a href="/tools/what-could-i-see/">What could I see?</a> is different: it counts what people photographed, month by month, on four coasts.</li>
+      </ul>
+
+      <div class="see-all">
+      <h2 id="all">Every season, by coast</h2>
+      {% for c in S.coasts %}<h3>{{ c.name }}</h3>
+      {% for r in c.items %}<details class="see-fold" id="coast-{{ r.id }}"><summary>{{ r.name }}{% set n = 0 %}{% for it in S.items %}{% if r.id in it.coasts %}{% set n = n + 1 %}{% endif %}{% endfor %} <span class="see-n">{{ n }}</span></summary>
+        <ul class="see-list see-list--two">{% for it in S.items %}{% if r.id in it.coasts %}{{ card(it, it.coasts[0] == r.id) }}{% endif %}{% endfor %}</ul>
+      </details>{% endfor %}
+      {% endfor %}
+      <p class="source-note see-key" aria-hidden="true"><span class="see-strip"><span class="on">M</span></span> in season <span class="see-strip"><span class="peak">M</span></span> best months, where a source names them</p>
+      </div>
+
+      <h2 id="distances">How close may you go?</h2>
+      <p>These are the closest you may go. If an animal changes what it is doing because of you, you are too close.</p>
       <div class="table-scroll">
-      <table class="facts" aria-labelledby="distances">
-        <thead><tr><th scope="col">Animal</th><th scope="col">Distance</th><th scope="col">Where it applies</th></tr></thead>
+      <table class="facts see-far" aria-labelledby="distances">
+        <thead><tr><th scope="col">Country</th><th scope="col">Whales</th><th scope="col">Dolphins</th><th scope="col">Seals</th><th scope="col">Sea turtles</th></tr></thead>
         <tbody>
-          {% for d in sightings.distances %}<tr><th scope="row">{{ d.animal }}</th><td>{{ d.distance }}</td><td>{{ d.applies }}</td></tr>
-          {% endfor %}
+          <tr><th scope="row"><a href="https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines">United States</a></th><td data-of="Whales">100 yards (91 m)</td><td data-of="Dolphins">50 yards (46 m)</td><td data-of="Seals">50 yards (46 m)</td><td data-of="Sea turtles">50 yards (46 m). In Hawaii, 10 feet (3 m)</td></tr>
+          <tr><th scope="row"><a href="https://www.dfo-mpo.gc.ca/species-especes/mammals-mammiferes/watching-observation/index-eng.html">Canada</a></th><td data-of="Whales">109 yards (100 m) by law, more for orcas, calves and the St. Lawrence</td><td data-of="Dolphins">109 yards (100 m) by law</td><td data-of="Seals">109 yards (100 m)</td><td data-of="Sea turtles">55 yards (50 m)</td></tr>
+          <tr><th scope="row"><a href="https://marinedevelopments.blog.gov.uk/2025/02/27/what-cornwalls-whale-sightings-mean-for-our-seas-and-how-to-watch-responsibly/">United Kingdom</a></th><td data-of="Whales">109 yards (100 m)</td><td data-of="Dolphins">109 yards (100 m). In Scotland, 55 yards (50 m)</td><td data-of="Seals">109 yards (100 m)</td><td data-of="Sea turtles">Give it room</td></tr>
+          <tr><th scope="row"><a href="https://iwdg.ie/?p=21950">Ireland</a></th><td data-of="Whales">109 yards (100 m)</td><td data-of="Dolphins">109 yards (100 m)</td><td data-of="Seals">109 yards (100 m)</td><td data-of="Sea turtles">Give it room</td></tr>
+          <tr><th scope="row"><a href="https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/approaching-marine-mammals-in-nsw">Australia</a></th><td data-of="Whales">109 yards (100 m) by law. In Victoria, 219 yards (200 m) by boat</td><td data-of="Dolphins">55 yards (50 m) by law</td><td data-of="Seals">44 yards (40 m) on land, by New South Wales law</td><td data-of="Sea turtles">50 feet (15 m) from a nesting turtle</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="source-note">Sources: {% for s in sightings.distanceSrc %}<a href="{{ s[1] }}">{{ s[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.</p>
-
-      <h2 id="calendar">The whole year at a glance</h2>
-      <div class="table-scroll">
-      <table class="facts" aria-labelledby="calendar">
-        <thead><tr><th scope="col">Animal</th><th scope="col">Where</th><th scope="col">When</th></tr></thead>
-        <tbody>
-          {% for it in sightings.items %}<tr><th scope="row"><a href="#{{ it.id }}" class="see-jump">{{ it.animal }}</a></th><td>{{ it.where }}</td><td>{{ it.when }}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      </div>
-
-      <h2>How we built this list</h2>
-      <p>Every season, place and distance on this page comes from the agency that manages the animal or the place: NOAA Fisheries, NOAA's national marine sanctuaries, the National Park Service, the US Fish and Wildlife Service, or a state wildlife or parks agency. Where a source gives seasons instead of months, as for orcas in Washington, the month filter counts spring as March to May and fall as September to November. The list covers the United States only and was checked against the sources on {{ sightings.checked }}.</p>
-      <p>If you find an animal in trouble while you are out, see <a href="/conservation/found-a-stranded-animal/">what to do if you find a stranded marine animal</a>.</p>
-
-      <h2>More to explore</h2>
-      <p>Tell the species apart with the <a href="/tools/sea-turtle-identifier/">sea turtle identifier</a> and the <a href="/marine-mammals/types-of-whales/#picker">whale picker</a>, or read about <a href="/compare/seal-vs-sea-lion/">seals and sea lions</a> and <a href="/sea-turtles/">the seven sea turtles</a>.</p>
+      <p>Found one in trouble? See <a href="/conservation/found-a-stranded-animal/">who to call</a>.</p>
       {% include "go-deeper-mb.njk" %}
       {% include "page-tools.njk" %}
       <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
@@ -88,27 +86,79 @@ permalink: /tools/when-and-where-to-see-marine-animals/
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var month = $("see-month"), region = $("see-region"), group = $("see-group");
-  var cards = [].slice.call(document.querySelectorAll("#see-list .see-card"));
-  var names = {{ monthNames | dump | safe }};
-  $("see-controls").hidden = false;
-  month.value = String(new Date().getMonth() + 1);
-  function apply() {
-    var m = month.value, r = region.value, g = group.value, n = 0;
-    cards.forEach(function (c) {
-      var ok = (m === "0" || (" " + c.getAttribute("data-months") + " ").indexOf(" " + m + " ") > -1) &&
-        (!r || (" " + c.getAttribute("data-regions") + " ").indexOf(" " + r + " ") > -1) && (!g || c.getAttribute("data-group") === g);
-      c.hidden = !ok; if (ok) n++;
-    });
-    $("see-none").hidden = n > 0;
-    var where = r ? region.options[region.selectedIndex].text : "the US";
-    var when = m === "0" ? "at some point in the year" : "in " + names[m - 1];
-    $("see-count").textContent = n + (n === 1 ? " season" : " seasons") + " listed " + when + " for " + where + ".";
+  var M = {{ S.months | dump | safe }};
+  /* id: [coasts, group, 24 half months, luck needed] */
+  var ROWS = [{% for it in S.items %}{{ [it.id, it.coasts, it.group, it.on, it.rare] | dump | safe }}{% if not loop.last %},{% endif %}{% endfor %}];
+  var from = $("see-from"), to = $("see-to"), coast = $("see-coast"), group = $("see-group"), list = $("see-list"), FIRST = 6, all = false, shown = [], ended = false; /* ended: the visitor has set the last day, so it is not moved for them */
+  var DAY = 864e5, pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var iso = function (d) { return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); };
+  var say = function (d) { return M[d.getUTCMonth()] + " " + d.getUTCDate(); };
+  var at = function (on, d) { return +on.charAt(d.getUTCMonth() * 2 + (d.getUTCDate() > 15 ? 1 : 0)); };
+  var card = function (id) { return document.querySelector('.see-fold [data-see="' + id + '"]'); };
+  var now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  from.value = iso(new Date(today)); to.value = iso(new Date(today + 6 * DAY));
+  var want = new URLSearchParams(location.search).get("coast");
+  if (want && $("coast-" + want)) coast.value = want;
+
+  function trip() {
+    var a = Date.parse(from.value), b = Date.parse(to.value);
+    if (isNaN(a)) return "Enter the first day of your trip.";
+    if (isNaN(b)) return "Enter the last day of your trip.";
+    if (b < a) return "The last day is before the first. Enter the last day again.";
+    return [a, Math.min(b, a + 365 * DAY)];
   }
-  [month, region, group].forEach(function (s) { s.addEventListener("change", apply); });
-  [].forEach.call(document.querySelectorAll(".see-jump"), function (a) {
-    a.addEventListener("click", function () { month.value = "0"; region.value = ""; group.value = ""; apply(); });
-  });
-  apply();
+  function show() {
+    var t = trip(); shown = []; list.innerHTML = "";
+    $("see-saved").textContent = "";
+    var wrong = typeof t === "string", where = coast.value === "any" ? "" : coast.value;
+    if (wrong && /last/.test(t)) to.setAttribute("aria-invalid", "true"); else to.removeAttribute("aria-invalid");
+    if (wrong || (!coast.value && !group.value)) { $("see-count").textContent = wrong ? t : "Pick a coast or an animal to see what is in season."; $("see-more").hidden = $("see-save").hidden = true; return; }
+    var days = Math.round((t[1] - t[0]) / DAY) + 1, hits = [], next = null;
+    ROWS.forEach(function (r, i) {
+      if ((where && r[1].indexOf(where) < 0) || (group.value && r[2] !== group.value)) return;
+      var best = 0, on = 0, first = null, last = null, d, v;
+      for (var k = 0; k < days; k++) { d = new Date(t[0] + k * DAY); v = at(r[3], d); if (v) { on++; if (!first) first = d; last = d; } if (v === 2) best++; }
+      if (on) hits.push({ r: r, i: i, tier: r[4] ? 0 : best ? 2 : 1, part: (best || on) / days, on: on, first: first, last: last });
+      else if (!r[4]) for (k = 0; k < 366; k++) { d = new Date(t[1] + (k + 1) * DAY); if (at(r[3], d)) { if (!next || d < next.d) next = { r: r, d: d }; break; } }
+    });
+    hits.sort(function (x, y) { return y.tier - x.tier || y.part - x.part || x.i - y.i; });
+    var place = where ? coast.options[coast.selectedIndex].text : "all the coasts we list";
+    var when = days === 1 ? "on " + say(new Date(t[0])) : say(new Date(t[0])) + " to " + say(new Date(t[1]));
+    $("see-count").textContent = hits.length ? hits.length + " in season, " + place + ", " + when : "Nothing on our list is in season there, " + when + (next ? ". Next: " + card(next.r[0]).querySelector("h3").firstChild.textContent.toLowerCase().replace(/^kemp/, "Kemp").replace(/^north atlantic/, "North Atlantic").replace(/^risso/, "Risso").replace(/^steller/, "Steller") + ", from about " + say(next.d) + "." : ".");
+    shown = all ? hits : hits.slice(0, FIRST);
+    shown.forEach(function (h) {
+      var li = card(h.r[0]).cloneNode(true), b = document.createElement("p"); li.removeAttribute("id");
+      b.className = "see-badge see-badge--" + h.tier;
+      b.textContent = ["Luck needed", "In season", "Best months"][h.tier] + (h.on < days ? ". " + h.on + (h.on === 1 ? " day" : " days") + " of your trip, " + (h.first > t[0] ? "from " + say(h.first) : "until " + say(h.last)) : "");
+      if (!where) { var w = li.querySelector(".see-what"), o = coast.querySelector('option[value="' + h.r[1][0] + '"]'); if (h.r[1].length === 1 && w.textContent.indexOf(o.text) < 0) w.textContent += ". " + o.text + (o.parentNode.label === "Australia" ? ", Australia" : o.parentNode.label === "Canada" ? ", Canada" : ""); }
+      li.insertBefore(b, li.firstChild); list.appendChild(li);
+    });
+    $("see-more").hidden = hits.length <= shown.length; $("see-more").textContent = "Show all " + hits.length;
+    $("see-save").hidden = !hits.length;
+  }
+  /* A calendar file, made here and handed straight to the visitor. */
+  function calendar() {
+    var clean = function (s) { return s.replace(/\s+/g, " ").trim().replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,"); };
+    var fold = function (s) { var out = "", n = 0; Array.from(s).forEach(function (c) { var w = unescape(encodeURIComponent(c)).length; if (n + w > 74) { out += "\r\n "; n = 1; } out += c; n += w; }); return out; };
+    var day = function (d) { return iso(d).replace(/-/g, ""); }, stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Marine Life Wonders//When and where//EN", "CALSCALE:GREGORIAN"];
+    shown.forEach(function (h) {
+      var c = card(h.r[0]), what = c.querySelector("h3").firstChild.textContent, where = c.querySelector(".see-what").textContent, p = c.querySelectorAll("p");
+      L.push("BEGIN:VEVENT", "UID:" + h.r[0] + "-" + day(h.first) + "@marinelifewonders.com", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + day(h.first), "DTEND;VALUE=DATE:" + day(new Date(+h.last + DAY)),
+        "SUMMARY:" + clean("In season: " + what), "LOCATION:" + clean(where),
+        "DESCRIPTION:" + clean(p[0].textContent + ". " + (function (x) { var l = x.querySelector(".see-link"); if (l) { l.nextSibling.remove(); l.remove(); } return x.textContent.trim(); })(p[2].cloneNode(true)) + " " + c.querySelector(".see-rule").textContent + " No sighting is certain."),
+        "URL:https://marinelifewonders.com/tools/when-and-where-to-see-marine-animals/#" + h.r[0], "TRANSP:TRANSPARENT", "END:VEVENT");
+    });
+    L.push("END:VCALENDAR");
+    var a = document.createElement("a"), u = URL.createObjectURL(new Blob([L.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
+    a.href = u; a.download = "marine-animals-in-season.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+    $("see-saved").textContent = "Saved " + shown.length + (shown.length === 1 ? " season" : " seasons") + " as marine-animals-in-season.ics. Open the file to add " + (shown.length === 1 ? "it" : "them") + " to your calendar.";
+  }
+  [from, to, coast, group].forEach(function (x) { x.addEventListener("change", function () { all = false; if (x === to) ended = true; if (x === from && !ended && from.value) to.value = iso(new Date(Date.parse(from.value) + 6 * DAY)); show(); }); });
+  $("see-more").addEventListener("click", function () { var n = shown.length; all = true; show(); var li = list.children[n]; if (li) { li.tabIndex = -1; li.focus(); } });
+  $("see-save").addEventListener("click", calendar);
+  function open() { var x = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), d = x && x.closest(".see-fold"); if (d) { d.open = true; x.scrollIntoView(); } }
+  window.addEventListener("hashchange", open); open();
+  show();
 })();
 </script>
