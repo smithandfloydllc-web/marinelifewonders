@@ -400,6 +400,27 @@ Four pages share one set of facts, so that they cannot disagree: `/sea-turtles/`
 - **A turtle on a beach by day, or one that looks hurt,** goes to the turtle rescue guide before any clue. Keep that first.
 - **Buttons that need JavaScript** in a `sheet-actions` line are hidden without it.
 
+## When and where, compare, marine mammals and the A to Z
+
+| What | Where |
+|---|---|
+| Every season on the when and where page | `src/_data/seasons.js` |
+| The 77 animals in the finder and the compare tool | `src/_data/fauna.js` |
+| Our own polar bear, sea otter and person drawings | `src/_data/otherShapes.js` |
+| The compare picture and its words, for the build and the browser | `src/_includes/pair-render.js` |
+| The first pair, the marine mammal line-up and the tool's data | `src/_data/pairTool.js` |
+| One small picture file for each drawing (`/img/art/`) | `src/tools/animal-art.njk` |
+
+- **Seasons are read, not typed.** `seasons.js` takes its months from the animal pages, the turtle map, the pickers and the rescue pages. Change the month there and this page follows. Where a season is only in words, `say` holds the words it was read from, and the build stops if they change.
+- **Two pages, two jobs.** When and where gives the seasons that parks, agencies and wildlife groups publish. "What could I see?" counts photographs. Each says so in one line and links to the other. Do not mix their data.
+- **Never promise a sighting.** "Best months" needs a source that names a peak. "Luck needed" marks an animal that is rarely seen even in season.
+- **The calendar file** is made in the browser. Dates, coast and height are never sent, stored or put in a link.
+- **Sizes have a kind.** In `fauna.js`, `cls` is `usual` or `most`. The compare tool starts with two of the same kind where it can, and warns when they differ. Never add a figure without its label, or a record as a usual size.
+- **Every figure in `fauna.js` comes from a page or data file already on the site**, except the sea otter and polar bear, whose sources are in the entry.
+- **A pair link** is `/tools/compare-animals/?a=orca&b=walrus`, with `as` and `bs` for a size other than the first shown. Do not rename an animal's id: links that people have shared would break.
+- **The finder rules out, it does not identify.** An animal with no note for a clue stays in the list.
+- `js-print` marks something a script fills in that should also print.
+
 ## When a page moves
 
 Add the old and new address to `MOVED` in `worker.js`. The old address then answers with a permanent redirect (301), with or without its last slash. `npm run check` fails if the old page is still built, if its new address does not exist, or if a page or the sitemap still names it. Test it with `npm run dev`, which runs on this computer only.

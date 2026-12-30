@@ -1,94 +1,139 @@
 ---
 layout: base.njk
-modified: 2026-12-24
+modified: 2026-12-29
+reviewed: 2026-12-29
 kind: page
 pageType: WebApplication
 title: "Compare Two Marine Animals Side by Side"
 metaTitle: "Compare Marine Animals: Size, Diet, Lifespan and Status Side by Side | Marine Life Wonders"
-description: "Pick any two whales, sea turtles or other marine animals and compare their size, weight, lifespan, diet, range and conservation status side by side, with sources."
+description: "Pick any two of 77 whales, dolphins, seals, sea turtles and other sea animals. See both drawn to one scale with you between them, at your own height."
 permalink: /tools/compare-animals/
 ---
-{%- set animals = species | animalList(turtles) -%}
+{# The list, the sizes and what kind of size each one is: src/_data/fauna.js. The picture: src/_includes/pair-render.js. #}
+{% set pageReviewed = reviewed | isoDay %}{% set P = pairTool %}
+{% macro options(on) %}{% for g in fauna.groups %}<optgroup label="{{ g }}">{% for a in fauna.items %}{% if a.group == g %}<option value="{{ a.id }}"{% if a.id == on %} selected{% endif %}>{{ a.name }}</option>{% endif %}{% endfor %}</optgroup>{% endfor %}{% endmacro %}
 <div class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Compare two animals</nav>
-  <p class="eyebrow">Interactive</p>
   <h1>Compare two marine animals</h1>
-  <p class="lead">Pick any two animals from our profiles and see their quick facts side by side: size, weight, lifespan, diet, range and conservation status.</p>
+  <p class="lead">Pick two. Both are drawn to one scale, with you between them.</p>
   </header>
 
-  <div class="compare-tool" id="compare-tool" hidden>
-    <div class="compare-picks">
-      <label>First animal <select id="cmp-a">{% for s in animals %}<option value="{{ s.slug }}">{{ s.name }}</option>{% endfor %}</select></label>
-      <button type="button" class="button button--ghost" id="cmp-swap" aria-label="Swap the two animals">⇄</button>
-      <label>Second animal <select id="cmp-b">{% for s in animals %}<option value="{{ s.slug }}">{{ s.name }}</option>{% endfor %}</select></label>
+  <p class="nojs-only">Picking needs JavaScript. Without it, here is one pair. Below are the animals with a page to one scale, and a table of every size.</p>
+  <div class="compare-tool" id="compare-tool">
+    <div class="compare-picks pair-picks js-only">
+      <label>First animal <select id="cmp-a">{{ options(P.a.id) }}</select></label>
+      <label>Which size <select id="cmp-as"></select></label>
+      <label>Second animal <select id="cmp-b">{{ options(P.b.id) }}</select></label>
+      <label>Which size <select id="cmp-bs"></select></label>
     </div>
-    <p class="compare-summary" id="cmp-summary" aria-live="polite"></p>
-    <div class="table-scroll">
-    <table class="facts compare-table">
-      <thead><tr><th scope="col">Fact</th><th scope="col" id="cmp-ha"></th><th scope="col" id="cmp-hb"></th></tr></thead>
-      <tbody id="cmp-body"></tbody>
-    </table>
+    <div class="pair-pic" id="cmp-pic">{{ P.picture | safe }}</div>
+    <div class="compare-picks pair-tall js-only">
+      <label>Your height, feet <input type="number" inputmode="numeric" min="1" max="8" id="cmp-ft" value="5"></label>
+      <label>inches <input type="number" inputmode="numeric" min="0" max="11" id="cmp-in" value="7"></label>
+      <label>or centimeters <input type="number" inputmode="numeric" min="50" max="250" id="cmp-cm" value="170"></label>
     </div>
-    <p class="source-note">Every figure comes from the animal's own profile, where its sources are listed. A dash means the profile does not give that fact.</p>
+    <div id="cmp-lines" aria-live="polite">{% for l in P.lines %}<p{% if loop.first %} class="compare-summary"{% endif %}>{{ l }}</p>{% endfor %}</div>
+    <p class="pair-warn" id="cmp-warn" role="status" hidden></p>
+    <p class="js-only pair-share"><button type="button" class="button button--ghost" id="cmp-copy">Copy a link to this pair</button> <span class="source-note" id="cmp-copied" role="status"></span></p>
+    <div class="js-print">
+      <div class="table-scroll"><table class="facts compare-table"><thead><tr><th scope="col">Fact</th><th scope="col" id="cmp-ha"></th><th scope="col" id="cmp-hb"></th></tr></thead><tbody id="cmp-body"></tbody></table></div>
+    </div>
   </div>
-  <noscript><p>This tool needs JavaScript. Every animal's quick facts are on its profile, listed in the <a href="/marine-life-a-z/#finder">species finder</a>.</p></noscript>
 
-  <div class="prose">
-    <h2>Animals you can compare</h2>
-    <ul>
-      {% for s in animals %}<li><a href="{{ s.url }}">{{ s.name }}</a> (<em>{{ s.sci }}</em>)</li>
-      {% endfor %}
-    </ul>
-    <h2>Written comparisons</h2>
-    <p>For animal groups that are often confused, we have full guides:</p>
-    <ul>
-      {% for c in comparisons %}<li><a href="/compare/{{ c.slug }}/">{{ c.a }} vs {{ c.b | lower }}</a></li>
-      {% endfor %}
-    </ul>
-    {% include "go-deeper-mb.njk" %}
-    {% include "page-tools.njk" %}
-    <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+  <div class="species-grid">
+    <div class="species-main">
+      <h2 id="read">How to read the sizes</h2>
+      <ul>
+        <li><strong>Usual adult</strong> is an ordinary grown animal. It says male or female where a source tells them apart. If a source gives a range, the animal is drawn at the middle of it.</li>
+        <li><strong>Can reach</strong> is the longest our source allows for the kind.</li>
+        <li><strong>Largest reported, longest measured, record:</strong> one animal, or one report. Most never come near it.</li>
+        <li>The tool starts with two figures of the same kind where it has them. If you mix kinds, it says so under the picture.</li>
+        <li>Whales, dolphins and seals are measured from snout to tail. Most sea turtles are measured by the shell alone.</li>
+      </ul>
+      <p class="js-only">A link to a pair holds the two animals and the sizes you picked. It never holds your height.</p>
+
+      <div class="nojs-only">
+      <h2 id="to-scale">The animals with a page here, to one scale</h2>
+      <ol class="mm-line">
+        <li><p class="mm-name"><b>A person</b> <span>{{ P.tall }}</span></p><div class="mm-row">{{ P.pagesYou | safe }}</div></li>
+        {% for l in P.pages %}<li><p class="mm-name"><b><a href="{{ l.x.url }}">{{ l.x.name }}</a></b> <span>{{ l.f.label }}: {{ l.f.text }}</span></p><div class="mm-row">{{ l.img | safe }}</div></li>
+        {% endfor %}
+      </ol>
+      </div>
+
+      <h2 id="all">Every size, in a table</h2>
+      <details class="src-fold"><summary>Table: all {{ fauna.items.length }} animals</summary>
+      <div class="table-scroll"><table class="facts"><thead><tr><th scope="col">Animal</th><th scope="col">Usual adult</th><th scope="col">The longest</th><th scope="col">Sources</th></tr></thead><tbody>
+        {% for a in fauna.items %}<tr><th scope="row">{% if a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}</th><td>{% for f in a.figs %}{% if f.cls == "usual" %}{% if f.sex or f.label == "Reported adults" %}{{ f.label }}: {% endif %}{{ f.text }}<br>{% endif %}{% endfor %}</td><td>{% for f in a.figs %}{% if f.cls != "usual" %}{{ f.label }}: {{ f.text }}<br>{% endif %}{% endfor %}</td><td class="source-note">{% if a.page %}On its page{% else %}{% for s in a.src.slice(0, 2) %}<a href="{{ s[1] }}">{{ s[0] }}</a>{{ "; " if not loop.last }}{% endfor %}{% endif %}</td></tr>
+        {% endfor %}
+      </tbody></table></div></details>
+
+      <h2 id="more">More ways to compare</h2>
+      <ul>
+        {% for c in comparisons %}<li><a href="/compare/{{ c.slug }}/">{{ c.a }} vs {{ c.b | lower }}</a></li>
+        {% endfor %}
+        <li><a href="/tools/whale-size-comparison/">Whale size comparison</a>: many whales at once</li>
+        <li><a href="/marine-life-a-z/#finder">Don't know the name?</a> Find it by what you saw</li>
+      </ul>
+      {% include "go-deeper-mb.njk" %}
+      {% include "page-tools.njk" %}
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+    </div>
   </div>
 </div>
 <script>
+{% include "pair-render.js" %}
 (function () {
-  var animals = {{ animals | dump | safe }};
-  var order = ["Scientific name", "Family", "Group", "Length", "Weight", "Lifespan", "Maturity", "Diet", "Dives", "Diving", "Water temperature", "Range", "Population", "IUCN Red List", "US Endangered Species Act"];
-  var tool = document.getElementById("compare-tool"), a = document.getElementById("cmp-a"), b = document.getElementById("cmp-b");
-  var by = {}; animals.forEach(function (x) { by[x.slug] = x; });
-  var params = new URLSearchParams(location.search);
-  a.value = by[params.get("a")] ? params.get("a") : "blue-whale";
-  b.value = by[params.get("b")] ? params.get("b") : "orca";
-  tool.hidden = false;
-  function fact(x, k) { for (var i = 0; i < x.facts.length; i++) if (x.facts[i][0] === k) return x.facts[i][1]; return null; }
-  function cell(tag, text, italic) { var c = document.createElement(tag); if (italic) { var e = document.createElement("em"); e.textContent = text; c.appendChild(e); } else c.textContent = text; return c; }
-  function head(el, x) { el.textContent = ""; var l = document.createElement("a"); l.href = x.url; l.textContent = x.name; el.appendChild(l); }
-  function render() {
-    var x = by[a.value], y = by[b.value], body = document.getElementById("cmp-body");
-    head(document.getElementById("cmp-ha"), x); head(document.getElementById("cmp-hb"), y);
-    body.textContent = "";
-    var keys = order.slice();
-    x.facts.concat(y.facts).forEach(function (f) { if (keys.indexOf(f[0]) < 0) keys.push(f[0]); });
-    keys.forEach(function (k) {
-      var fx = fact(x, k), fy = fact(y, k);
-      if (!fx && !fy) return;
-      var tr = document.createElement("tr"), th = cell("th", k); th.scope = "row";
-      tr.appendChild(th); tr.appendChild(cell("td", fx || "—", k === "Scientific name")); tr.appendChild(cell("td", fy || "—", k === "Scientific name"));
-      body.appendChild(tr);
-    });
-    var s = document.getElementById("cmp-summary");
-    if (x.slug === y.slug) s.textContent = "Pick two different animals to compare.";
-    else if (x.maxFt && y.maxFt && x.maxFt !== y.maxFt) {
-      var big = x.maxFt > y.maxFt ? x : y, small = big === x ? y : x, ratio = big.maxFt / small.maxFt;
-      var lc = function (n) { return /^Kemp/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); };
-      var len = function (o) { return o.maxFt + " ft" + (o.ftNote ? ", " + o.ftNote : ""); };
-      s.textContent = (big.ftNote || small.ftNote ? "By length, the " : "At maximum length, the ") + lc(big.name) + " (" + len(big) + ") is about " + (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + " times as long as the " + lc(small.name) + " (" + len(small) + ").";
-    } else s.textContent = "";
-    history.replaceState(null, "", "?a=" + x.slug + "&b=" + y.slug);
+  var D = {{ P.client | safe }};
+  var $ = function (id) { return document.getElementById(id); }, by = {}; D.animals.forEach(function (x) { by[x.id] = x; });
+  var a = $("cmp-a"), b = $("cmp-b"), as = $("cmp-as"), bs = $("cmp-bs"), ft = $("cmp-ft"), inch = $("cmp-in"), cmBox = $("cmp-cm"), cm = D.cm, chose = false;
+  var order = ["Weight", "Newborn", "Hatchling", "Lifespan", "Maturity", "Diet", "Dives", "Deepest dive", "Deepest dive found", "Diving", "Longest dive", "Range", "Population", "IUCN Red List", "US Endangered Species Act"], skip = ["Scientific name", "Group", "Family", "Length", "Shell length", "Longest measured", "Largest measured", "Largest reported", "Largest on record"];
+  var want = new URLSearchParams(location.search);
+  if (by[want.get("a")]) a.value = want.get("a");
+  if (by[want.get("b")]) b.value = want.get("b");
+  if (a.value === b.value) b.value = a.value === "orca" ? "blue-whale" : "orca";
+
+  function fill(sel, x, id) { sel.textContent = ""; x.figs.forEach(function (f) { var o = document.createElement("option"); o.value = f.id; o.textContent = f.label + ": " + f.text; sel.appendChild(o); }); sel.value = id; }
+  function sizes(x, y) { var p = PAIR.best(by[a.value], by[b.value]); fill(as, by[a.value], x || p[0].id); fill(bs, by[b.value], y || p[1].id); }
+  function row(body, k, x, y, italic) {
+    if (!x && !y) return;
+    var tr = document.createElement("tr"), th = document.createElement("th"); th.scope = "row"; th.textContent = k; tr.appendChild(th);
+    [x, y].forEach(function (v) { var td = document.createElement("td"), e = italic ? td.appendChild(document.createElement("em")) : td; if (v && v.nodeType) e.appendChild(v); else e.textContent = v || "Not listed"; tr.appendChild(td); });
+    body.appendChild(tr);
   }
-  a.addEventListener("change", render); b.addEventListener("change", render);
-  document.getElementById("cmp-swap").addEventListener("click", function () { var t = a.value; a.value = b.value; b.value = t; render(); });
-  render();
+  function fact(x, k) { var f = (x.facts || []).filter(function (f) { return f[0] === k; })[0]; return f ? f[1] : ""; }
+  function src(x) {
+    var s = document.createElement("span"); if (x.page) { var l = s.appendChild(document.createElement("a")); l.href = x.url; l.textContent = "On its page"; return s; }
+    s.appendChild(document.createTextNode("No page of its own yet. "));
+    x.src.slice(0, 3).forEach(function (p, i) { if (i) s.appendChild(document.createTextNode("; ")); var l = s.appendChild(document.createElement("a")); l.href = p[1]; l.textContent = p[0]; }); return s;
+  }
+  function show() {
+    var x = by[a.value], y = by[b.value], f = PAIR.fig(x, as.value), g = PAIR.fig(y, bs.value), body = $("cmp-body"), w = PAIR.warn(x, f, y, g);
+    $("cmp-pic").innerHTML = PAIR.picture(x, f, y, g, cm, D.arts);
+    $("cmp-lines").innerHTML = PAIR.lines(x, f, y, g, cm).map(function (l, i) { return "<p" + (i ? "" : ' class="compare-summary"') + ">" + l + "</p>"; }).join("");
+    if (w && f.cls !== g.cls) w += PAIR.best(x, y)[0].cls === PAIR.best(x, y)[1].cls ? " Pick the same kind of size for both to be fair." : " These two have no figures of the same kind.";
+    $("cmp-warn").textContent = w; $("cmp-warn").hidden = !w;
+    $("cmp-ha").textContent = x.name; $("cmp-hb").textContent = y.name; body.textContent = "";
+    row(body, "Scientific name", x.sci, y.sci, true); row(body, "Kind", x.group, y.group);
+    row(body, "Where we list it", x.where, y.where);
+    var keys = order.slice(); [x, y].forEach(function (z) { (z.facts || []).forEach(function (q) { if (keys.indexOf(q[0]) < 0 && skip.indexOf(q[0]) < 0) keys.push(q[0]); }); });
+    keys.forEach(function (k) { row(body, k, fact(x, k), fact(y, k)); });
+    row(body, "Sources", src(x), src(y));
+    var p = PAIR.best(x, y), q = "?a=" + x.id + "&b=" + y.id + (f.id !== p[0].id ? "&as=" + f.id : "") + (g.id !== p[1].id ? "&bs=" + g.id : "");
+    if (chose) { history.replaceState(null, "", q); $("cmp-copied").textContent = ""; }
+    $("cmp-copy").setAttribute("data-link", location.origin + location.pathname + q);
+  }
+  sizes(PAIR.fig(by[a.value], want.get("as")) && want.get("as"), PAIR.fig(by[b.value], want.get("bs")) && want.get("bs"));
+  [a, b].forEach(function (s) { s.addEventListener("change", function () { chose = true; sizes(); show(); }); });
+  [as, bs].forEach(function (s) { s.addEventListener("change", function () { chose = true; show(); }); });
+  function height(n) { if (!(n >= 50 && n <= 250)) return; cm = n; show(); }
+  [ft, inch].forEach(function (s) { s.addEventListener("input", function () { var n = (+ft.value * 12 + +inch.value) * 2.54; if (n >= 50 && n <= 250) cmBox.value = Math.round(n); height(n); }); });
+  cmBox.addEventListener("input", function () { var n = +cmBox.value, t = Math.round(n / 2.54); if (n >= 50 && n <= 250) { ft.value = Math.floor(t / 12); inch.value = t % 12; } height(n); });
+  $("cmp-copy").addEventListener("click", function () {
+    var link = this.getAttribute("data-link"), done = $("cmp-copied"), shown = function () { done.textContent = link; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function () { done.textContent = "Copied."; }, shown); else shown();
+  });
+  show();
 })();
 </script>

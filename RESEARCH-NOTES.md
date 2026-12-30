@@ -417,3 +417,16 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 
 **One slip.** After one address of the Queensland fisheries department refused, a request already waiting went to its older address, daf.qld.gov.au, which refused too. The shared function counts these as two sites. It now also treats an empty 202 answer as a refusal.
 
+## When and where, compare, marine mammals, A to Z (checked 29 December 2026)
+
+**Nothing was asked of NOAA.** Every NOAA fact on these pages was already on the site.
+
+**New sources, opened and read:** the Alaska Department of Fish and Game and Animal Diversity Web on the polar bear and the sea otter; BC Parks on Robson Bight, with its detailed description; Parks Canada on wildlife in the Gulf Islands and on polar bear country; Travel Manitoba on Churchill; Lincolnshire Wildlife Trust on Donna Nook; the New South Wales, Queensland and Victorian governments on distances; Visit Great Ocean Road on Logans Beach; the National Park Service on Padre Island.
+
+**Odd points.**
+- The dugong has only an upper length on the site (about 3.3 m), so the compare tool gives no usual size. Animal Diversity Web gives 2.4 to 4 m, which does not agree. Not used.
+- No official distance in meters was found for polar bears. The page says to go with a guide.
+- The Bare Sand Island turtle trips were last seen reported as running in 2023.
+- The Pembrokeshire Marine Code page returned no text to our tool. Not used.
+- Warrnambool City Council's site refused (403). The southern right whale season there rests on the Victorian Government and Visit Great Ocean Road.
+- The old month data for the US page (`sightings.json`) was removed. The page was its only user.
