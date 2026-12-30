@@ -468,7 +468,27 @@ Add the old and new address to `MOVED` in `worker.js`. The old address then answ
 ```
 npm run start     # local preview
 npm run check     # build + checks (rescue numbers against rescue.json, one figure for each ocean depth, one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
+npm run check:sheets  # build + print all 13 animal fact sheets, on Letter and A4: each must be one page
+npm run push:main     # the only way to push to main: runs both checks on the exact commit, then pushes it
 npm run deploy    # check + wrangler deploy, for a manual deploy
 ```
 
 Cloudflare Workers Builds: build command `npm run check`, deploy command `npx wrangler deploy`.
+
+## Merging to main
+
+**Never push to `main` unless `npm run check` has just passed on exactly what is being pushed.** A push to `main` goes live.
+
+1. Stop any preview server first (`npm run start`). It rebuilds `_site` while the check reads it, and the check then fails, or passes, on the wrong files.
+2. Merge the branch into `main` on this computer.
+3. Run `npm run push:main`. It stops if the preview server is running, if anything is not committed, or if GitHub has commits you do not have. It then runs `npm run check` and the fact sheet test, and pushes that one commit only if both pass. Add `-- --dry-run` to do everything but push.
+
+By hand, join the commands so that a failed check blocks the push: `npm run check && git push origin main`. Never send the check through another command (`npm run check | tail`): that hides the failure and the push goes ahead.
+
+## Printed fact sheets
+
+Each animal page has a "Print fact sheet" button. The sheet is the introduction, our drawing, the quick facts, the sources and the footer, and it must be **one page on Letter and A4**. The `body.print-sheet` rules in `src/css/style.css` set its layout. Keep the table at 9.5pt or more and the sources at 8pt or more. The drawings are `/img/art/sheet-{slug}.svg`, made by `src/tools/animal-art.njk`.
+
+`npm run check:sheets` prints every sheet and fails if one runs past a page, has text cut off or too small, or lacks its drawing, sources or footer. It takes about ten seconds and needs Edge or Chrome on this computer. Cloudflare's build has no browser, so it is not part of `npm run check`. It prints with half-inch margins and keeps another half inch free at the foot, because browsers differ. If a new fact makes a sheet fail, tighten the layout before you cut a fact or a source.
+
+A new animal page joins the test by itself. It needs a drawing in `src/_data/fauna.js`, or the build stops and says so.

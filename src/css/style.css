@@ -626,7 +626,7 @@ html:not(.js) .js-print { display: none; }
 /* Print fact sheet */
 .sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; font-size: .9rem; color: var(--muted); }
 .sheet-actions .print-button { margin-left: 0; } html:not(.js) .sheet-actions { display: none; }
-.sheet-foot { display: none; }
+.sheet-foot, .sheet-art { display: none; }
 @media (max-width: 760px) {
   .calc { grid-template-columns: 1fr; }
   .quiz-options { grid-template-columns: 1fr; }
@@ -640,7 +640,19 @@ html:not(.js) .js-print { display: none; }
   .page-head--photo .page-head-text { min-height: 0; }
   a.term { text-decoration: none; }
   body.print-sheet .key-stats, body.print-sheet .species-main > *:not(.sheet) { display: none !important; }
-  body.print-sheet .sheet-foot { display: block; font-size: 10pt; color: #444; border-top: 1px solid #999; padding-top: .5rem; margin-top: 1.5rem; }
+  /* The fact sheet is one page, on Letter and A4: npm run check:sheets prints all of them. Keep the table at 9.5pt or more and the sources at 8pt or more. */
+  body.print-sheet .page-head { display: flex; align-items: center; gap: 8mm; padding: 0; margin: 0 0 11pt; }
+  body.print-sheet .page-head-text { flex: 1; min-width: 0; max-width: none; padding: 0; }
+  body.print-sheet .page-head .eyebrow { margin: 0 0 4pt; font-size: 9pt; }
+  body.print-sheet .page-head h1 { margin: 0; padding: 0 0 6pt; font-size: 25pt; line-height: 1.1; }
+  body.print-sheet .page-head .lead { margin: 0; max-width: none; font-size: 11pt; line-height: 1.4; }
+  body.print-sheet .sheet-art { display: block; flex: none; width: 5.8cm; height: 3.5cm; object-fit: contain; object-position: right center; }
+  body.print-sheet h2.sheet { margin: 0 0 6pt; font-size: 15pt; }
+  body.print-sheet .facts.sheet { margin: 0; font-size: 10.5pt; line-height: 1.33; }
+  body.print-sheet .facts.sheet th, body.print-sheet .facts.sheet td { padding: 3.5pt 8pt 3.5pt 0; }
+  body.print-sheet .facts.sheet tbody th { width: 27%; }
+  body.print-sheet .source-note.sheet { margin: 8pt 0 0; font-size: 8.5pt; line-height: 1.38; }
+  body.print-sheet .sheet-foot { display: block; font-size: 8.5pt; line-height: 1.4; color: #444; border-top: 1px solid #999; padding-top: 5pt; margin: 8pt 0 0; }
 }
 /* Numbered process steps (conservation) */
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 1.2rem 0; }

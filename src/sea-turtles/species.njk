@@ -27,6 +27,7 @@ base: /sea-turtles/
   <p class="lead">{{ leadParts[0] }}{% if leadParts.length > 1 %}(<em>{{ sp.sci }}</em>){{ leadParts[1] }}{% endif %}</p>
   </div>
   {% if photos[sp.slug] %}{{ headPhoto(sp.slug, photos[sp.slug]) }}{% endif %}
+  {# Our drawing of the animal, for the printed fact sheet only. #}<img class="sheet-art" src="/img/art/sheet-{{ sp.slug }}.svg" alt="" width="200" height="120">
   </header>
 
   {#- An animal with a "glance" entry in src/_data/animalDisplays.json shows that band here in place of the key figures. -#}
