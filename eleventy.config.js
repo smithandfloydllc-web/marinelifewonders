@@ -74,19 +74,20 @@ export default function (eleventyConfig) {
   eleventyConfig.addTransform('shareImage', function (content) {
     if (!(this.page.outputPath || '').endsWith('.html')) return content;
     const slugsIn = (html) => [...html.matchAll(/\/img\/animals\/([a-z0-9-]+)-1200\.jpg"/g)].map((m) => m[1]);
-    const duo = content.match(/<div class="duo">[\s\S]*?<\/div>/);
+    const duo = content.match(/<div class="duo(?: duo--page)?">[\s\S]*?<\/div>/);
     const head = content.match(/<figure class="head-photo">[\s\S]*?<\/figure>/);
     let name, alt;
-    if (duo) {
+    const named = content.match(/<!-- share: ([a-z0-9-]+) -->/);
+    if (named) {
+      // A guide whose photo is further down names it in its front matter: shareImage: trieste-1960
+      [, name] = named;
+      alt = photos[name].alt;
+    } else if (duo) {
       const [a, b] = slugsIn(duo[0]);
       name = `${a}--${b}`;
       alt = `Left: ${photos[a].alt}. Right: ${photos[b].alt}.`;
     } else if (head) {
       [name] = slugsIn(head[0]);
-      alt = photos[name].alt;
-    } else if (content.includes('<!-- share: ')) {
-      // A guide whose photo is further down names it in its front matter: shareImage: trieste-1960
-      [, name] = content.match(/<!-- share: ([a-z0-9-]+) -->/);
       alt = photos[name].alt;
     }
     if (!name) return content;

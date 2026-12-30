@@ -9,7 +9,9 @@ aboutName: "Marine mammal"
 aboutWiki: "https://en.wikipedia.org/wiki/Marine_mammal"
 permalink: /marine-mammals/
 modified: 2026-12-29
+reviewed: 2026-12-29
 ---
+{% set pageReviewed = reviewed | isoDay %}
 {% from "pic.njk" import pic, thumb, headPhoto %}
 {% set b = books | bookBySlug("marine-mammals") %}
 <div class="wrap">
@@ -41,7 +43,7 @@ modified: 2026-12-29
           <tr><th scope="row">Marine carnivores</th><td>Sea otters and polar bears</td><td>Sea otters mostly in water; polar bears on sea ice</td></tr>
         </tbody>
       </table>
-      <p>Cetaceans are the largest group. The IUCN Cetacean Specialist Group tracks 93 species, and just over half of them (53%) are assessed as Least Concern (<a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN SSC Cetacean Specialist Group</a>).</p>
+      <p>Cetaceans are the largest group. The Society for Marine Mammalogy lists 94 species (<a href="https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/">list updated April 2026</a>). The IUCN Cetacean Specialist Group had assessed 93, just over half of them (53%) as Least Concern (<a href="https://iucn-csg.org/red-list-status-of-cetaceans/">IUCN SSC Cetacean Specialist Group</a>).</p>
 
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
@@ -87,7 +89,7 @@ modified: 2026-12-29
         <dt>Is a polar bear a marine mammal?</dt><dd>Yes. It depends on sea ice and the ocean for food, and US law protects it as a marine mammal.</dd>
       </dl>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time></p>
     </div>
     <aside class="species-side">
       <p class="side-head">Profiles</p>

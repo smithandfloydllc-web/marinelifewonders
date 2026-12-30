@@ -59,10 +59,10 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 - **Piccard's own dictated log,** at UC San Diego, has a time for each depth. The site shows a bot check to some requests, so nothing on the page rests on it.
 - **Dives.** One source each: Jim Kitchen and Dylan Taylor (their own accounts), and most of the Chinese crew names (Chinese Academy of Sciences). The days of the Lahey and Connor dive (April 2021) and the Taylor dive (July 2022) were not confirmed. Kathryn Sullivan's dive is June 7 in the scientific paper and June 6 in the press release.
 - **Victor Vescovo.** Guinness counts 15 dives. The table names 14 and the page says so.
-- **Aaron Newman, July 2022: not on the page.** Wikipedia lists the dive with no source. His own company says he went on July 3, 2022 (cloudstoragesecurity.com, October 13, 2025), but names neither the submersible nor the pilot. Blue Origin's biography refused us.
+- **Aaron Newman, July 3, 2022.** On the page since 29 December 2026, on the word of his own company (cloudstoragesecurity.com, October 13, 2025). It names no submersible and no pilot, and the page says so. Nothing connects his dive to the one of Vescovo's that the table does not name. Blue Origin's biography refused us.
 - **Fendouzhe** made other dives in 2020 and 2021 whose crews and places we could not find. China's count of 32 people below 10,000 m includes another trench.
 - **2023 to 2026.** No report of a crewed dive to the bottom was found. That does not prove there was none.
-- **"At least 28 people"** is the number of different people named in the page's table. No official total exists. The often-repeated 27 counts three Chinese divers only.
+- **"At least 29 people"** is the number of different people named in the page's table. No official total exists. The often-repeated 27 counts three Chinese divers only.
 
 **Mariana Trench animals**
 
@@ -83,6 +83,46 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 **Pressure and depth tools.** The balloon follows Boyle's law to about 1,000 m, then NIST's measured densities of nitrogen, because very squeezed gas resists.
 
 **Refused or behind a bot check, not used:** usni.org, research.noaa.gov, deeperblue.com, livescience.com, esri.com, 10tv.com, medium.com, apps.dtic.mil, bbc.com, eurekalert.org, sciencenet.cn, Optica, Smithsonian Ocean, AMNH, gov.scot, Museums Victoria, MDPI, EOL, PeerJ, ScienceDirect, Oxford Academic, University of Chicago Press, GBIF, phys.org. The US Navy history pages timed out.
+
+## Tell apart guides (checked 29 December 2026)
+
+**How many whales, dolphins and porpoises**
+
+- **94 species.** The Society for Marine Mammalogy's list, updated April 2026, has 94, one of them possibly extinct, and includes Tamanend's bottlenose dolphin. The site's owner read the list and supplied this. The page lists and counts all 94, 38 of them ocean dolphins. The IUCN Cetacean Specialist Group follows that list and had assessed 93. The World Cetacea Database said 92 in December 2026.
+- **Society for Marine Mammalogy.** Its site refuses our tools, so we have not opened the list ourselves. 93 of the names are as on the IUCN group's page, and the 94th is from the owner's reading.
+
+**Whales picker**
+
+- **No source found** for the blow of Rice's, short-finned pilot, false killer, beluga (only "small spray") or narwhal, or for the tail of Rice's, false killer, beluga or narwhal. Those clues are left out and never count against the animal.
+- **Sources disagree** on whether a blue whale lifts its tail (from "occasionally" to "regularly"), on the humpback's blow (bushy or tall) and on how easy a minke's blow is to see. The picker accepts either answer.
+- **US coasts** are mostly NOAA's lists of regions, which do not say how often a whale is seen there.
+- **England, Wales and Northern Ireland** have short lists, because few official pages name their whales. The picker says so.
+- **Australia.** Offshore species rest on a New South Wales review of 2001.
+- **Ireland's right whale.** Two official Irish sources give different years. The page gives neither.
+
+**Dolphins and porpoises**
+
+- Common dolphin in Atlantic Canada rests on a US source. Texas rests on NOAA's range for the whole Gulf.
+- That people in the southeastern US call dolphins "porpoises" was not on any page opened, so the page does not say it.
+- Scotland: the viewing code's site refused us. The page gives the law and no distance.
+
+**Seals and sea lions**
+
+- Not found: whether elephant seals come ashore in Washington, a plain statement that no seal is regular in the US Southeast or Gulf, and an official distance in meters for Ireland or Wales.
+- The Arctic Canada list rests on a report of 2004, the Atlantic one on a plan for 2011 to 2015.
+
+**Manatees and dugongs**
+
+- **The map** is drawn from written ranges, mainly Marsh and others (2025), the African manatee action plan and the US Fish and Wildlife Service. The Red List's terms page refused us; its partner IBAT counts any use "for the purposes of revenue generation" as commercial, so Red List map data was not used.
+- **Not found:** a reliable number of Amazonian or African manatees, a world total for dugongs, and whether dugongs live off Oman, Kuwait, Israel or Jordan today.
+- **Steller's sea cow.** The University of Michigan Museum of Zoology gives 7.5 m (24.6 ft) measured by Steller and about 7.9 m (26 ft) as Domning's upper limit in 1978. Both are on the manatee page. Its page on the order says "up to 10 meters", an older and larger claim that we no longer print.
+
+**Are orcas dolphins**
+
+- The tree follows McGowen and others (2020), read in part. Its figure could not be seen in the copy read, so the branches come from the text.
+- "Killers" is in Paul Dudley's paper of 1725. The first use of "killer whale" was not found, nor any early Spanish or Basque text behind the "whale killer" story.
+
+**Refused, not used:** marinemammalscience.org, iucnredlist.org, savethemanatee.org, pmc.ncbi.nlm.nih.gov (Europe PMC used instead), merriam-webster.com, etymonline.com, cites.org, ocean.si.edu, sealifebase.ca, gbrmpa.gov.au, rae.es, perseus.tufts.edu, howstuffworks.com, casrai.org, aims.gov.au, dcceew.gov.au, agriculture.gov.au, nature.scot, teara.govt.nz, wildlife.vic.gov.au, marineandcoasts.vic.gov.au, environment.vic.gov.au, pir.sa.gov.au, seawatchfoundation.org.uk, wwhandbook.iwc.int, floridastateparks.org, thecanadianencyclopedia.ca, marinemammalhabitat.org, core.ac.uk, amnh.org, csiro.au. In this batch some helpers sent more requests after a refusal, against the research rules: Sea Watch Foundation (8), the whale watching handbook (5 more), Smithsonian Ocean, the Spanish academy and the Great Barrier Reef authority (one more each). Nothing read from those sites in this batch is on a page.
 
 ## Hawksbill sea turtle
 

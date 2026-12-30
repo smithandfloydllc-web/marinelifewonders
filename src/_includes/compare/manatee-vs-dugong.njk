@@ -1,0 +1,70 @@
+{# Body of /compare/manatee-vs-dugong/. The map above it is compare/seacow-map.njk. #}
+{% macro part(id, alt) %}<svg viewBox="{{ seacowShapes[id].box | join(" ") }}" role="img" aria-label="{{ alt }}">{{ seacowShapes[id].svg | safe }}</svg>{% endmacro %}
+<h2 id="tail">The tail settles it</h2>
+<figure class="pair-art">
+  <div class="pair">
+    <div>{{ part("tail-manatee", "A manatee's tail from above: one broad, rounded paddle") }}{{ part("head-manatee", "A manatee's head from the side: a squarish snout with the nostrils at the front") }}<b>Manatee</b><p>Tail: one round paddle. Snout: squarish, with the nostrils at the front.</p></div>
+    <div>{{ part("tail-dugong", "A dugong's tail from above: two pointed flukes with a notch between them") }}{{ part("head-dugong", "A dugong's head from the side: the snout bends sharply down and the nostrils are on top") }}<b>Dugong</b><p>Tail: two pointed flukes with a notch. Snout: bent down to the sea floor, with the nostrils on top.</p></div>
+  </div>
+  <figcaption>Tails from above, heads from the side. Not to one scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<p>From a boat you may only get a back and a breath. These are the other clues, easiest first:</p>
+<div class="table-scroll"><table class="facts compare-table">
+  <thead><tr><th scope="col">Look at</th><th scope="col">Manatees</th><th scope="col">Dugong</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">The water</th><td>Rivers, springs, estuaries and shallow sea</td><td>The sea only, usually 20 meters (66 feet) deep or less, over seagrass</td></tr>
+    <tr><th scope="row">At the surface</th><td>A smooth swirl, then a snout, back or tail</td><td>Often only the nostrils, then the back and the base of the tail as it dives</td></tr>
+    <tr><th scope="row">Shape</th><td>Rounder</td><td>Slimmer, more like a dolphin</td></tr>
+    <tr><th scope="row">Company</th><td>Usually alone or a few. In winter, crowds at Florida's warm springs</td><td>Usually alone, or a mother and calf. Herds of 50 to several hundred in a few places</td></tr>
+    <tr><th scope="row">Skin</th><td>Wrinkled, but smooth on the Amazonian</td><td>Mostly smooth, slate gray</td></tr>
+    <tr><th scope="row">Nails and tusks</th><td>Nails on the flippers, except the Amazonian. No tusks</td><td>No nails. Adult males and some old females have short tusks that barely show</td></tr>
+  </tbody>
+</table></div>
+<details class="src-fold"><summary>Sources</summary><p class="source-note">Food and Agriculture Organization of the United Nations, Marine Mammals of the World: <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e31.pdf">key to sea cows</a> and <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e32.pdf">species</a>; Florida Fish and Wildlife Conservation Commission, <a href="https://myfwc.com/education/wildlife/manatee/for-boaters/">manatees, for boaters</a>; <a href="https://environment.gov.au/cgi-bin/sprat/public/publicspecies.pl?taxon_id=28">Australian Government, dugong profile</a>; <a href="https://library.dbca.wa.gov.au/FullTextFiles/021773.pdf">Western Australia, Shark Bay dugong report (2003)</a>; <a href="https://researchonline.jcu.edu.au/86161/1/A%20Global%20Assessment%20of%20Dugong%20Executive%20Summary.pdf">Marsh and others (2025)</a>.</p></details>
+
+<h2 id="see">Where you might see one</h2>
+<ul class="orca-points">
+  <li><strong>Manatees, Florida.</strong> Winter is best, when they crowd into warm springs. In the warm months some go as far as Texas and Delaware Bay.</li>
+  <li><strong>Dugongs, Australia.</strong> Shark Bay in the west and Moreton Bay, near Brisbane, are two places where herds gather. The whole northern coast between them has dugongs.</li>
+  <li><strong>Dugongs, Africa.</strong> The Bazaruto islands of Mozambique hold East Africa's main herd.</li>
+</ul>
+<p>Food explains where they turn up. A dugong eats mostly seagrass, and at low tide you can sometimes see the trails it has grazed across a bed. Manatees eat seagrass too, but also freshwater plants, so they can live far up a river. In West Africa that means as far inland as Mali and Niger. The Amazonian manatee never leaves fresh water.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fws.gov/species/manatee-trichechus-manatus">US Fish and Wildlife Service, manatee</a>; <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e32.pdf">FAO, Marine Mammals of the World</a>; <a href="https://environment.gov.au/cgi-bin/sprat/public/publicspecies.pl?taxon_id=28">Australian Government, dugong profile</a>; <a href="https://researchonline.jcu.edu.au/86161/1/A%20Global%20Assessment%20of%20Dugong%20Executive%20Summary.pdf">Marsh and others (2025)</a>; <a href="https://www.cms.int/sites/default/files/document/Inf.6_Chapter%202%20East%20Africa.pdf">dugongs of East Africa</a>; <a href="https://www.cms.int/sites/default/files/document/Afr_Cet_Man_Manatees_AP_e_0.pdf">African manatee action plan (2008)</a>; <a href="https://animaldiversity.org/accounts/Trichechus_inunguis/">University of Michigan Museum of Zoology, Amazonian manatee</a>.</p></details>
+
+<h2 id="fools">What fools people</h2>
+<ul class="orca-points">
+  <li><strong>A dugong's tail looks like a dolphin's.</strong> Check the back. A dolphin nearly always has a fin there. A dugong never does.</li>
+  <li><strong>Their ranges never meet.</strong> The African manatee stops in Angola, on the Atlantic. The nearest dugongs are in Mozambique, on the other side of southern Africa.</li>
+  <li><strong>Two manatees do meet.</strong> The West Indian and the Amazonian manatee may share the water near the mouth of the Amazon. Nails on the flippers mean West Indian.</li>
+  <li><strong>"Sea cow" means either one.</strong> So do the old mermaid stories, which probably began with these animals.</li>
+</ul>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e32.pdf">FAO, Marine Mammals of the World</a>; <a href="https://www.marinemammalcenter.org/animal-care/learn-about-marine-mammals/manatees-and-dugongs">The Marine Mammal Center</a>; <a href="https://www.cms.int/sites/default/files/document/Afr_Cet_Man_Manatees_AP_e_0.pdf">African manatee action plan (2008)</a>; <a href="https://www.cms.int/sites/default/files/document/Inf.6_Chapter%202%20East%20Africa.pdf">dugongs of East Africa (2025)</a>; <a href="https://animaldiversity.org/accounts/Sirenia/">University of Michigan Museum of Zoology, Sirenia</a>.</p></details>
+
+<h2 id="four">The four living sea cows</h2>
+<figure class="scale-art scale-art--auto pair-art" style="--lab: .3px">
+  <svg viewBox="-0.2 -2.3 8.7 3.1" role="img" aria-label="Scale drawing. A West Indian manatee 10 feet or 3 meters long, a dugong 10.8 feet or 3.3 meters long, and a person 5 feet 7 inches or 1.7 meters tall.">
+    <svg x="0" y="-1.5" width="3.09" height="1.35" viewBox="{{ seacowShapes.manatee.box | join(" ") }}">{{ seacowShapes.manatee.svg | replace('id="', 'id="z') | replace("url(#", "url(#z") | safe }}</svg>
+    <svg x="3.6" y="-1.4" width="3.4" height="1.254" viewBox="{{ seacowShapes.dugong.box | join(" ") }}">{{ seacowShapes.dugong.svg | replace('id="', 'id="z') | replace("url(#", "url(#z") | safe }}</svg>
+    <g transform="translate(7.8,0) scale(0.017)"><circle cx="0" cy="-91.6" r="8.4" fill="#a8452f"/><path fill="#a8452f" d="M-12,-79.6 C-12,-83.4 12,-83.4 12,-79.6 L13.9,-40.7 L8.3,-40.7 L7.4,-64.8 L6.5,-1.9 C6.5,0.9 0.9,0.9 0.9,-1.9 L0,-37 L-0.9,-1.9 C-0.9,0.9 -6.5,0.9 -6.5,-1.9 L-7.4,-64.8 L-8.3,-40.7 L-13.9,-40.7 Z"/></g>
+    <text class="sc-lab" x="0" y="0.45">Manatee, 10 ft (3 m)</text><text class="sc-lab" x="3.6" y="0.45">Dugong, 10.8 ft (3.3 m)</text><text class="sc-lab" x="8.4" y="0.45" text-anchor="end">Person</text>
+  </svg>
+  <figcaption>A typical adult West Indian manatee, a very large dugong, and a person 5 ft 7 in (170 cm) tall. All to one scale. Drawing: Marine Life Wonders.</figcaption>
+</figure>
+<div class="table-scroll"><table class="facts">
+  <thead><tr><th scope="col">Kind</th><th scope="col">Length</th><th scope="col">Weight</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="/marine-mammals/manatee/">West Indian manatee</a><br><em>Trichechus manatus</em></th><td>Usually 9 to 10 ft (about 3 m). Can pass 13 ft (4 m)</td><td>Usually about 1,000 lb (450 kg), up to 3,500 lb (1.6 tonnes)</td></tr>
+    <tr><th scope="row">Amazonian manatee<br><em>Trichechus inunguis</em></th><td>Up to about 9.8 ft (3 m)</td><td>990 lb (450 kg) or more</td></tr>
+    <tr><th scope="row">African manatee<br><em>Trichechus senegalensis</em></th><td>10 to 13 ft (3 to 4 m)</td><td>Up to 1,650 lb (750 kg)</td></tr>
+    <tr><th scope="row">Dugong<br><em>Dugong dugon</em></th><td>Up to about 10.8 ft (3.3 m)</td><td>Up to 1,257 lb (570 kg)</td></tr>
+  </tbody>
+</table></div>
+<p>All four are listed as Vulnerable. Some dugongs are far worse off than that: those of East Africa and of Japan's southern islands are rated Critically Endangered, and those of New Caledonia Endangered.</p>
+<p>A fifth kind, Steller's sea cow, was a giant relative of the dugong in the cold Bering Sea. It was hunted out by about 1768.</p>
+<h3 id="numbers">How many are left</h3>
+<p>There are at least 13,000 West Indian manatees, of which at least 8,350 live in Florida. Australia has about 166,000 dugongs, the Arabian (Persian) Gulf about 5,000, and Bazaruto about 400.</p>
+<p>Dugongs have probably gone from China, Taiwan and Mauritius. The last one recorded in China was found stranded in 2008.</p>
+<details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.fws.gov/species/manatee-trichechus-manatus">US Fish and Wildlife Service, manatee</a>; <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e32.pdf">FAO, Marine Mammals of the World</a>; <a href="https://environment.gov.au/cgi-bin/sprat/public/publicspecies.pl?taxon_id=28">Australian Government, dugong profile</a>; Mammal Diversity Database, <a href="https://www.mammaldiversity.org/taxon/1000531">Amazonian</a> and <a href="https://www.mammaldiversity.org/taxon/1000533">African</a> manatee; <a href="https://researchonline.jcu.edu.au/86161/1/A%20Global%20Assessment%20of%20Dugong%20Executive%20Summary.pdf">Marsh and others (2025)</a>; <a href="https://www.cms.int/sites/default/files/document/Inf.6_Chapter%202%20East%20Africa.pdf">dugongs of East Africa</a> and <a href="https://www.cms.int/sites/default/files/document/Inf.12_Chapter%208%20East%20Asia.pdf">East Asia</a>; <a href="https://discovery.ucl.ac.uk/id/eprint/10152877/15/Turvey_Functional%20extinction%20of%20dugongs%20in%20China_VoR.pdf">Lin and others (2022)</a>; <a href="https://animaldiversity.org/accounts/Hydrodamalis_gigas/">University of Michigan Museum of Zoology, Steller's sea cow</a>.</p></details>
+
+<h2 id="hurt">If the animal is on a beach or looks hurt</h2>
+<p>Do not push it back or pour water on its nose. In the southeastern United States, follow our steps for <a href="/conservation/injured-manatee/">a hurt, trapped or orphaned manatee</a>. Anywhere else, start with <a href="/conservation/found-a-stranded-animal/">who to call for a stranded animal</a>.</p>

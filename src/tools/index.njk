@@ -7,7 +7,9 @@ metaTitle: "Interactive Ocean Tools, Calculators and Quizzes | Marine Life Wonde
 description: "Free interactive ocean tools: whale size comparison, Ocean Depth Explorer, pressure calculator, sea turtle identifier, a when-and-where-to-see calendar, a what-could-I-see guide by coast and month, animal comparison and a whale quiz, all built on sourced figures."
 permalink: /tools/
 modified: 2026-12-29
+reviewed: 2026-12-29
 ---
+{% set pageReviewed = reviewed | isoDay %}
 {% from "pic.njk" import pic, credit %}
 <div class="wrap">
   <header class="page-head">
@@ -69,11 +71,11 @@ modified: 2026-12-29
       <span class="tool-more">Identify a sea turtle <span aria-hidden="true">→</span></span>
     </a>
     <p class="tool-credit">{{ credit(photos["hawksbill-sea-turtle"]) }}</p></li>
-    <li><a href="/tools/which-whale-quiz/">
+    <li><a href="/marine-mammals/types-of-whales/">
       {{ pic("sperm-whale", photos["sperm-whale"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
-      <span class="tool-name">Which whale is it?</span>
-      <span class="tool-text">Ten clues, five whales. Tell a blue whale from a sperm whale, an orca, a humpback and a beluga, with each answer explained.</span>
-      <span class="tool-more">Take the quiz <span aria-hidden="true">→</span></span>
+      <span class="tool-name">Which whale did I see?</span>
+      <span class="tool-text">Pick the blow, the back and the tail to put a name to a whale, on 15 coasts. Then take the ten-question whale quiz, or print it.</span>
+      <span class="tool-more">Name a whale <span aria-hidden="true">→</span></span>
     </a>
     <p class="tool-credit">{{ credit(photos["sperm-whale"]) }}</p></li>
   </ul>
@@ -81,13 +83,13 @@ modified: 2026-12-29
   <div class="prose">
     <h2>Guides that go with the tools</h2>
     <ul>
-      <li><a href="/marine-mammals/types-of-whales/">Types of whales</a>: the two groups every whale belongs to.</li>
+      <li><a href="/compare/dolphin-vs-porpoise/">Dolphin vs porpoise</a>: pick your coast and see which ones live there, to one scale.</li>
       <li><a href="/marine-mammals/blue-whale/">Blue whale</a>: the largest animal ever known to have lived.</li>
       <li><a href="/glossary/">Glossary</a>: the science terms used across the site, in plain English.</li>
       <li><a href="/ocean-zones/">Ocean zones</a>: the five layers, who lives in each, and a test of which color disappears first.</li>
       <li><a href="/deep-sea/challenger-deep/">Challenger Deep</a>: how deep it is, how we know, and who has been.</li>
     </ul>
     {% include "go-deeper-mb.njk" %}
-    <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
+    <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time></p>
   </div>
 </div>

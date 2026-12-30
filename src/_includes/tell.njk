@@ -1,0 +1,105 @@
+{#- "Which one did I see?" picker. Data: src/_data/tell.js, which joins the species in tellDolphins.js, tellSeals.js and
+    tellWhales.js with our own drawings.
+      {% from "tell.njk" import tellTool, tellScript %}
+      {{ tellTool(tell.dolphins) }} {{ tellScript() }}
+    A clue an animal has no data for (no source gave it) is not a match and not a miss: that animal goes under
+    "Can't be ruled out".
+    Without JavaScript the questions stay hidden and every animal is listed, each with the coasts it lives on.
+    Nothing a visitor picks is sent or stored. -#}
+{% from "whale-art.njk" import blueWhale %}
+{% macro tellTool(t) %}
+<section class="tell" id="picker" data-tell{% if t.live %} data-one="{{ t.live[0] }}" data-more="{{ t.live[1] }}"{% endif %} aria-labelledby="tell-title">
+  <h2 id="tell-title">{{ t.title }}</h2>
+  <div class="tell-ask" data-tell-ask hidden>
+    <label class="tell-place">Where were you?
+      <select data-tell-place><option value="">Pick a coast</option>{% for g in t.places %}<optgroup label="{{ g.name }}">{% for p in g.items %}<option value="{{ p.id }}"{% if p.note %} data-note="{{ p.note }}"{% endif %}>{{ p.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+    <div class="tell-qs">
+    {% for q in t.clues %}<fieldset class="tell-q" data-q="{{ q.id }}">
+      <legend>{{ q.ask }}</legend>
+      <div class="tell-picks">
+        {% for o in q.options %}<label class="tell-pick"><input type="radio" name="tell-{{ q.id }}" value="{{ o.id }}"><span>{{ o.svg | safe }}{{ o.name }}</span></label>
+        {% endfor %}<label class="tell-pick tell-pick--any"><input type="radio" name="tell-{{ q.id }}" value="" checked><span>Not sure</span></label>
+      </div>
+    </fieldset>{% endfor %}
+    </div>
+  </div>
+  <div class="tell-bar" data-tell-bar hidden><p role="status" data-tell-say></p><a href="#tell-list" data-tell-go>See them</a><button type="button" data-tell-all>Show all {{ t.animals.length }}</button><button type="button" data-tell-clear hidden>Start again</button></div>
+  <p class="tell-none" data-tell-none hidden></p>
+  <ol class="tell-list" id="tell-list" style="--max: {{ t.max }}">
+    <li class="tell-you"><div class="tell-art" style="--w: 0.48"><svg viewBox="-14 -100 28 100" aria-hidden="true" focusable="false">{{ t.person | safe }}</svg></div><p class="tell-names">A person, 5 ft 7 in (170 cm). Every drawing here is to the same scale.</p></li>
+    {% for a in t.animals %}<li class="tell-card" data-id="{{ a.id }}" data-name="{{ a.name }}" data-kind="{{ a.kind }}" data-places="{{ a.placeIds }}" data-w="{{ a.w }}"{% for k, v in a.clues %} data-{{ k }}="{{ v }}"{% endfor %}>
+      <div class="tell-art" style="--w: {{ a.w }}">{{ a.svg | replace("%MACRO%", blueWhale("tell")) | safe }}</div>
+      <h3>{% if a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %} <span class="tell-kind{% if a.tone %} tell-kind--{{ a.tone }}{% endif %}">{{ a.kind }}</span></h3>
+      <p class="tell-names"><em>{{ a.sci }}</em>{% if a.aka %}. {{ a.aka }}{% endif %}</p>
+      <p><strong>{{ a.size }}</strong></p>
+      <p>{{ a.look | safe }}</p>
+      {% if a.mix %}<p><strong>Not to be confused with:</strong> {{ a.mix | safe }}</p>{% endif %}
+      <p class="tell-here" data-tell-here hidden></p>
+      <details><summary>Where it lives, and sources</summary><p>{{ a.placeNames }}.</p><p class="source-note">{% for s in a.src %}<a href="{{ s[1] }}">{{ s[0] }}</a>{{ "; " if not loop.last else "." }}{% endfor %}</p></details>
+      {% if a.notes %}<script type="application/json" data-tell-notes>{{ a.notes | dump | safe }}</script>{% endif %}
+    </li>
+    {% endfor %}
+    <li class="tell-rest" data-tell-maybe hidden></li>
+    <li class="tell-rest" data-tell-rest hidden></li>
+  </ol>
+  <p class="tell-foot">{{ t.foot | safe }}</p>
+</section>
+{% endmacro %}
+
+{% macro tellScript() %}
+<script>
+(function () {
+  var box = document.querySelector("[data-tell]"); if (!box) return;
+  var $ = function (s) { return box.querySelector(s); }, all = function (s) { return [].slice.call(box.querySelectorAll(s)); };
+  var place = $("[data-tell-place]"), say = $("[data-tell-say]"), none = $("[data-tell-none]"), list = $(".tell-list"), rest = $("[data-tell-rest]"), perhaps = $("[data-tell-maybe]");
+  var qs = all("[data-q]"), cards = all(".tell-card");
+  var start = cards.slice(), showAll = false, go = $("[data-tell-go]"), allB = $("[data-tell-all]"), clear = $("[data-tell-clear]");
+  var has = function (c, k, v) { return (" " + (c.getAttribute("data-" + k) || "") + " ").indexOf(" " + v + " ") >= 0; };
+  var join = function (a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? ", and " : " and ") + a[a.length - 1]; };
+  var num = function (n) { return ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][n] || String(n); };
+  function apply() {
+    var p = place.value, picked = [];
+    qs.forEach(function (q) { var i = q.querySelector("input:checked"); if (i && i.value) picked.push([q.getAttribute("data-q"), i.value]); });
+    var here = start.filter(function (c) { return !p || has(c, "places", p); }), max = 0.48;
+    here.forEach(function (c) { c._miss = picked.filter(function (k) { return c.hasAttribute("data-" + k[0]) && !has(c, k[0], k[1]); }).length; });
+    here.forEach(function (c) { c._unknown = picked.filter(function (k) { return !c.hasAttribute("data-" + k[0]); }).length; });
+    var match = here.filter(function (c) { return !c._miss && !c._unknown; }), maybe = here.filter(function (c) { return !c._miss && c._unknown; }), others = here.filter(function (c) { return c._miss; }).sort(function (a, b) { return a._miss - b._miss; });
+    /* The widest animal on this coast sets the scale, so it does not jump as clues are picked. */
+    here.forEach(function (c) { max = Math.max(max, Number(c.getAttribute("data-w"))); });
+    list.style.setProperty("--max", max);
+    start.forEach(function (c) {
+      c.hidden = here.indexOf(c) < 0; c.classList.toggle("is-close", c._miss > 0 && !c.hidden);
+      var line = c.querySelector("[data-tell-here]"), notes = c.querySelector("[data-tell-notes]"), n = p && notes ? JSON.parse(notes.textContent)[p] : "";
+      line.hidden = !n; line.textContent = n || "";
+    });
+    match.forEach(function (c) { list.insertBefore(c, null); });
+    perhaps.hidden = !maybe.length; perhaps.textContent = "Can't be ruled out: at least one of your clues isn't known for " + (maybe.length === 1 ? "this one" : "these");
+    list.insertBefore(perhaps, null);
+    maybe.forEach(function (c) { list.insertBefore(c, null); });
+    rest.hidden = !(picked.length && others.length); rest.textContent = match.length || maybe.length ? (p ? "Also on this list, but not a match" : "Not a match") : "The nearest";
+    list.insertBefore(rest, null);
+    others.forEach(function (c) { list.insertBefore(c, null); });
+    var nameOf = function (c) { return c.getAttribute("data-name"); }, names = match.map(nameOf), kinds = [];
+    match.forEach(function (c) { var k = c.getAttribute("data-kind"); if (kinds.indexOf(k) < 0) kinds.push(k); });
+    var text;
+    if (!picked.length) text = p ? here.length + " " + (here.length === 1 ? box.getAttribute("data-one") || "kind lives on this coast" : box.getAttribute("data-more") || "kinds live on this coast") + ". Now pick what you saw." : "Pick a coast, then what you saw.";
+    else if (!match.length && maybe.length) text = "No full match" + (p ? " on this coast" : "") + ".";
+    else if (!match.length) text = "Nothing " + (p ? "on this coast" : "on this page") + " fits every clue. The nearest are first in the list. Try \"Not sure\" on the clue you trust least.";
+    else if (match.length === 1) text = "<b>" + names[0] + "</b> (" + kinds[0].toLowerCase() + ") is the only match.";
+    else if (match.length <= 4) text = num(match.length) + " match: <b>" + join(names) + "</b>." + (kinds.length === 1 ? " All " + kinds[0].toLowerCase() + "s." : "");
+    else text = match.length + " animals match." + (p ? "" : " Pick a coast to cut the list.");
+    if (picked.length && maybe.length) text += " Can't be ruled out: " + (maybe.length <= 3 ? "<b>" + join(maybe.map(nameOf)) + "</b>" : maybe.length + " more") + ".";
+    if (!here.length) text = "None is regular on this coast.";
+    say.innerHTML = text;
+    var note = p && place.options[place.selectedIndex].getAttribute("data-note"), idle = !p && !picked.length && !showAll;
+    none.hidden = !note; none.textContent = note || "";
+    list.classList.toggle("is-idle", idle || !here.length); go.hidden = idle || !here.length; allB.hidden = !idle; clear.hidden = idle;
+  }
+  $("[data-tell-ask]").hidden = false; $("[data-tell-bar]").hidden = false;
+  box.addEventListener("change", apply);
+  $("[data-tell-clear]").addEventListener("click", function () { place.value = ""; showAll = false; qs.forEach(function (q) { q.querySelector('input[value=""]').checked = true; }); apply(); place.focus(); });
+  allB.addEventListener("click", function () { showAll = true; apply(); list.scrollIntoView(); });
+  apply();
+})();
+</script>
+{% endmacro %}

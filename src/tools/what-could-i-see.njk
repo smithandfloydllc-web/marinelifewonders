@@ -7,7 +7,9 @@ metaTitle: "What Could I See? Whales and Dolphins by Coast and Month | Marine Li
 description: "Pick a coast and a month to see which whales and dolphins people have recorded there, what each one looks like from a boat, and what it gets confused with."
 permalink: /tools/what-could-i-see/
 modified: 2026-12-29
+reviewed: 2026-12-29
 ---
+{% set pageReviewed = reviewed | isoDay %}
 {# A link can set the coast and the month: /tools/what-could-i-see/?coast=salish-sea&month=9 (month is 1 to 12, or "all").
    Coast ids are in src/_data/seen.json. With no month in the link the page opens on the visitor's current month.
    The counts come from src/_data/seen.json, which scripts/fetch-seen.mjs writes. The notes on each animal are in src/_data/seenGuide.json. #}
@@ -122,8 +124,8 @@ modified: 2026-12-29
       <p>Photos are credited beside each animal; those from iNaturalist carry a CC0 or CC BY license. The sound clips were published by NOAA Fisheries and are credited to its Northeast Fisheries Science Center, Passive Acoustics Branch. They are here to help you get to know the animal, not as something to expect to hear from a deck.</p>
 
       <h2>More to explore</h2>
-      <p>Tell the species apart with the <a href="/tools/which-whale-quiz/">whale quiz</a>, compare their sizes in the <a href="/tools/whale-size-comparison/">whale size comparison</a>, or read about <a href="/marine-mammals/types-of-whales/">the types of whales</a>. If you find an animal in trouble, see <a href="/conservation/found-a-stranded-animal/">what to do if you find a stranded marine animal</a>.</p>
-      <p class="updated">Records fetched: <time datetime="{{ sp.fetched }}">{{ sp.fetched | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p>Tell the species apart with the <a href="/marine-mammals/types-of-whales/#picker">whale picker</a>, compare their sizes in the <a href="/tools/whale-size-comparison/">whale size comparison</a>, or read about <a href="/compare/dolphin-vs-porpoise/">dolphins and porpoises</a>. If you find an animal in trouble, see <a href="/conservation/found-a-stranded-animal/">what to do if you find a stranded marine animal</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Records fetched: <time datetime="{{ sp.fetched }}">{{ sp.fetched | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
   </div>
 </div>

@@ -1,6 +1,7 @@
 ---
 layout: base.njk
-modified: 2026-12-24
+modified: 2026-12-29
+reviewed: 2026-12-29
 kind: page
 pageType: CollectionPage
 title: "Marine Life A–Z: Every Animal and Guide on the Site"
@@ -8,6 +9,7 @@ metaTitle: "Marine Life A–Z: Ocean Animals and Guides | Marine Life Wonders"
 description: "An alphabetical index of every marine animal profile, comparison and guide on Marine Life Wonders, from the beluga whale to the sperm whale. Updated as new pages are added."
 permalink: /marine-life-a-z/
 ---
+{% set pageReviewed = reviewed | isoDay %}
 {% from "pic.njk" import thumb %}
 {%- set entries = [] -%}
 {%- for s in species -%}{%- set entries = (entries.push({ name: s.name, url: "/marine-mammals/" + s.slug + "/", note: s.group }), entries) -%}{%- endfor -%}
@@ -51,7 +53,7 @@ permalink: /marine-life-a-z/
 {%- set entries = (entries.push({ name: "Ocean pressure calculator", url: "/tools/ocean-pressure-calculator/", note: "Interactive tool" }), entries) -%}
 {%- set entries = (entries.push({ name: "When and where to see marine animals", url: "/tools/when-and-where-to-see-marine-animals/", note: "Interactive tool" }), entries) -%}
 {%- set entries = (entries.push({ name: "Sea turtle identifier", url: "/tools/sea-turtle-identifier/", note: "Interactive tool" }), entries) -%}
-{%- set entries = (entries.push({ name: "Which whale is it? quiz", url: "/tools/which-whale-quiz/", note: "Quiz" }), entries) -%}
+{%- set entries = (entries.push({ name: "Which whale is it? quiz", url: "/marine-mammals/types-of-whales/#quiz", note: "Quiz" }), entries) -%}
 {%- set entries = (entries.push({ name: "Glossary", url: "/glossary/", note: "Ocean terms explained" }), entries) -%}
 {%- set animals = species | animalList(turtles) -%}
 <div class="wrap">
@@ -89,7 +91,7 @@ permalink: /marine-life-a-z/
     <li><a href="{{ e.url }}">{{ e.name }}</a> <span>· {{ e.note }}</span></li>
   {%- endfor %}</ul>
   {% include "go-deeper-mb.njk" %}
-  <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time></p>
+  <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time></p>
 </div>
 <script>
 (function () {

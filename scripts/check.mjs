@@ -8,7 +8,9 @@
 //   or a #fragment that is neither an id on that page nor one of the node names in NODE_NAMES
 // - a page with an Amazon link but without the Associate sentence
 // - a number shown without its "press" text, or an Australian or New Zealand local-form number with a country code
+// - a page that tells the reader when we checked something ("when we checked in December 2026"): give the fact, and put the date in the sources
 // - a page whose main text changed while its date stayed the same (see "Dates" in the README)
+// - a redirect in worker.js that points to a page or #part that was not built, or from an address that is still a page
 // - a phone link, or a wildlife rescue address, that is not in src/_data/rescue.json, or a contact there without a source and date
 import fs from 'node:fs';
 import path from 'node:path';
@@ -128,6 +130,9 @@ for (const f of files) {
     if (was && was.text !== text && shown <= was.date && shown !== today) errors.push(`${rel}: the main text changed but its date is still ${shown}. Review the page, then set "reviewed" to today's date.`);
     seen[pageUrl] = { date: shown, text };
   }
+  // Our own checking stays out of the text. A dated source line (class "source-note") may say when a page was read.
+  const said = mainText(html.replace(/<p class="source-note[^"]*">[\s\S]*?<\/p>/g, ' ')).match(/\b(?:when|as|since) we (?:last )?(?:checked|looked|read)\b[^.]{0,40}|\bchecked in (?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d/i);
+  if (said) errors.push(`${rel}: "${said[0]}" is about our own checking. Give the fact, and put the date in the sources.`);
   if (/Invalid Date/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) errors.push(`${rel}: shows "Invalid Date"`);
   const h1s = (html.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) errors.push(`${rel}: ${h1s} <h1> elements`);
@@ -177,6 +182,17 @@ for (const f of files) {
   }
 }
 
+// Permanent redirects (MOVED in worker.js).
+const moved = [...(fs.readFileSync('worker.js', 'utf8').match(/const MOVED = \{([\s\S]*?)\n\};/) || [, ''])[1].matchAll(/'([^']+)': '([^']+)'/g)];
+if (!moved.length) errors.push('worker.js: no redirects found in MOVED');
+for (const [, from, to] of moved) {
+  const [page, part] = to.split('#');
+  if (exists(from)) errors.push(`worker.js: ${from} redirects, but it is still a page`);
+  if (sitemap.includes(`${site.url}${from}<`)) errors.push(`/sitemap.xml: lists ${from}, which redirects`);
+  if (!exists(page)) errors.push(`worker.js: ${from} redirects to ${to}, which was not built`);
+  else if (part && !idsOn(page).has(part)) errors.push(`worker.js: ${from} redirects to ${to}, but that page has no #${part}`);
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
@@ -186,4 +202,4 @@ if (!fs.existsSync(DATES) || fs.readFileSync(DATES, 'utf8').replace(/\r\n/g, '\n
   fs.writeFileSync(DATES, record);
   console.log(`check: page dates recorded in ${DATES}. Commit it with the pages.`);
 }
-console.log(`check: ${files.length} pages OK, ${schemaAddresses} structured data addresses checked, ${taggedLinks} Amazon links tagged on ${taggedPages.size} pages, ${telLinks} phone links match rescue.json`);
+console.log(`check: ${files.length} pages OK, ${schemaAddresses} structured data addresses checked, ${taggedLinks} Amazon links tagged on ${taggedPages.size} pages, ${telLinks} phone links match rescue.json, ${moved.length} redirect${moved.length === 1 ? '' : 's'}`);
