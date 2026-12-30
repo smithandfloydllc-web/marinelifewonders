@@ -2,8 +2,8 @@
  {
   "slug": "orca",
   "custom": true,
-  "modified": "2026-12-24",
-  "reviewed": "2026-12-24",
+  "modified": "2026-12-29",
+  "reviewed": "2026-12-29",
   "name": "Orca",
   "alt": "killer whale",
   "sci": "Orcinus orca",
@@ -201,8 +201,8 @@
  {
   "slug": "sperm-whale",
   "custom": true,
-  "reviewed": "2026-12-28",
-  "modified": "2026-12-28",
+  "reviewed": "2026-12-29",
+  "modified": "2026-12-29",
   "name": "Sperm whale",
   "sci": "Physeter macrocephalus",
   "wiki": "https://en.wikipedia.org/wiki/Sperm_whale",
@@ -275,8 +275,8 @@
  {
   "slug": "beluga-whale",
   "custom": true,
-  "reviewed": "2026-12-28",
-  "modified": "2026-12-28",
+  "reviewed": "2026-12-29",
+  "modified": "2026-12-29",
   "name": "Beluga whale",
   "sci": "Delphinapterus leucas",
   "wiki": "https://en.wikipedia.org/wiki/Beluga_whale",

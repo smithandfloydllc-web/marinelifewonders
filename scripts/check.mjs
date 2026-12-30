@@ -9,6 +9,8 @@
 // - a page with an Amazon link but without the Associate sentence
 // - a number shown without its "press" text, or an Australian or New Zealand local-form number with a country code
 // - a page that tells the reader when we checked something ("when we checked in December 2026"): give the fact, and put the date in the sources
+// - research remarks on a page ("we found", "we read", "we opened"): say what is not known instead. The editorial standards page may
+//   describe how we work
 // - a page whose main text changed while its date stayed the same (see "Dates" in the README)
 // - a redirect in worker.js that points to a page or #part that was not built, or from an address that is still a page
 // - a phone link, or a wildlife rescue address, that is not in src/_data/rescue.json, or a contact there without a source and date
@@ -133,6 +135,9 @@ for (const f of files) {
   // Our own checking stays out of the text. A dated source line (class "source-note") may say when a page was read.
   const said = mainText(html.replace(/<p class="source-note[^"]*">[\s\S]*?<\/p>/g, ' ')).match(/\b(?:when|as|since) we (?:last )?(?:checked|looked|read)\b[^.]{0,40}|\bchecked in (?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d/i);
   if (said) errors.push(`${rel}: "${said[0]}" is about our own checking. Give the fact, and put the date in the sources.`);
+  // Research remarks, anywhere on the page: scripts and quizzes hold words that are shown too.
+  const remark = rel.includes('editorial-standards') ? null : html.replace(/<[^>]+>/g, ' ').replace(/&#39;|’/g, "'").match(/.{0,30}\bwe(?:'ve| have| could)?(?: not)? (?:found|find|read|opened|open)\b.{0,30}/i);
+  if (remark) errors.push(`${rel}: "${remark[0].trim()}" is a research remark. Say what is not known instead.`);
   if (/Invalid Date/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) errors.push(`${rel}: shows "Invalid Date"`);
   const h1s = (html.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) errors.push(`${rel}: ${h1s} <h1> elements`);

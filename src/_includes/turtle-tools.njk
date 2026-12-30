@@ -1,0 +1,320 @@
+{#- The tools in the sea turtle guides. Data: src/_data/turtleGuides.js. Drawings: turtle-art.njk, turtle-food.njk.
+      sevenToScale(g)              the seven to one scale, each linked to its profile
+      nestFinder(n, g)             which turtles nest where I'm going, by region and month
+      eggTool(l, g), warmthTool    follow one egg, and how nest warmth sets the sex
+      enemyArt(id)                 a turtle at each stage of its life
+      foodTool(d, g)               a species, an age, and the food beside the beak
+      idTool(k, g)                 the identifier
+    Each works without JavaScript as a plain list or table. Nothing a visitor picks is sent or stored. -#}
+{% from "turtle-art.njk" import leatherback, hardTurtle, headSide, hatchling, track, plates, shellClue, browScales, belly %}
+{% from "turtle-food.njk" import food %}
+
+{% macro above(id, transform, cls) %}{% if id == "leatherback" %}{{ leatherback(transform, cls) }}{% else %}{{ hardTurtle(id, transform, cls, [7, 6] if id == "olive" else false) }}{% endif %}{% endmacro %}
+
+{#- One turtle from above, head up, in a box that fits it. -#}
+{% macro topView(id, alt) %}<svg class="scale-art tg-top" viewBox="{{ "-88 -30 176 142" if id == "leatherback" else "-86 -30 172 142" }}"{% if alt %} role="img" aria-label="{{ alt }}"{% else %} aria-hidden="true" focusable="false"{% endif %}>{{ above(id, "rotate(90)") }}</svg>{% endmacro %}
+{% macro babyView(id, alt) %}<svg class="tg-top" viewBox="-104 -44 208 160"{% if alt %} role="img" aria-label="{{ alt }}"{% else %} aria-hidden="true" focusable="false"{% endif %}>{{ hatchling(id, "rotate(90)") }}</svg>{% endmacro %}
+
+{#- Small scenes for the diet guide: one turtle at each stage, on sand or in the sea, growing down the list. -#}
+{% macro enemyArt(id) %}{% if id == "jelly" %}{{ food("jellyfish", "") }}{% elif id == "grass" %}{{ food("seagrass", "") }}{% else %}{% set S = { "eggs": ["sand", 0], "sand": ["sand", 0.13], "sea": ["sea", 0.13], "young": ["sea", 0.3], "adult": ["sea", 0.52], "ashore": ["sand", 0.52] }[id] %}
+<svg class="dt-art scale-art" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><rect class="eg-{{ S[0] }}" width="120" height="84"/>{% if id == "eggs" %}<g class="eg-egg"><circle cx="50" cy="50" r="7"/><circle cx="64" cy="52" r="7"/><circle cx="57" cy="39" r="7"/><circle cx="71" cy="40" r="7"/></g>{% elif S[1] < 0.2 %}{{ hatchling("green", "translate(48 42) scale(" + S[1] + ")") }}{% else %}{{ hardTurtle("green", "translate(" + (60 - 46 * S[1]) + " 42) scale(" + S[1] + ")", "", false) }}{% endif %}</svg>{% endif %}{% endmacro %}
+
+{#- Every drawing sits in a box as wide as the leatherback's, so the shells are to one scale at any screen width. -#}
+{% macro sevenToScale(kinds) %}
+<ul class="tg-seven">
+  {% for k in kinds %}<li><a href="{{ k.url }}">
+    <span class="tg-draw"><svg class="scale-art" viewBox="-1.5 -{{ (k.m * 0.27 + 0.06) | round(2) }} 3 {{ (k.m * 1.36 + 0.1) | round(2) }}" aria-hidden="true" focusable="false">{{ above(k.id, "rotate(90) scale(" + (k.m / 100) + ")") }}</svg></span>
+    <strong>{{ k.name }}</strong></a>
+    <span>Shell up to about {{ k.drawn }}</span><span>{{ k.food }}</span><span class="tg-status">Status: {{ k.status }}</span></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro strip(on) %}{% set L = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"] %}<span class="oc-strip" aria-hidden="true">{% for ch in on %}<i class="m{{ ch }}">{{ L[loop.index0] }}</i>{% endfor %}</span>{% endmacro %}
+
+{% macro nestFinder(n) %}
+<section class="nf" id="nesting" data-nf aria-labelledby="nf-title">
+  <h2 id="nf-title">Which turtles nest where I'm going?</h2>
+  <div class="nf-ask" data-nf-ask hidden>
+    <label class="tell-place">Where?
+      <select data-nf-place><option value="">Pick a place</option>{% for g in n.groups %}<optgroup label="{{ g.name }}">{% for r in g.regions %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+    <label class="tell-place">When?
+      <select data-nf-month><option value="">Any month</option>{% for m in n.months %}<option value="{{ loop.index0 }}">{{ m }}</option>{% endfor %}</select></label>
+  </div>
+  <p class="nf-say" role="status" data-nf-say hidden></p>
+  <details class="nf-all" data-nf-all><summary>The whole list, by place and month</summary>
+  <p class="oc-months-key"><i></i>Laying <i class="m2"></i>Most nests. Hatchlings follow about two months behind.</p>
+  <div class="nf-list">
+  {% for g in n.groups %}<h3 class="nf-group">{{ g.name }}</h3>{% for r in g.regions %}
+  <div class="nf-region" data-r="{{ r.id }}">
+    <h4>{{ r.name }}</h4>
+    {% if r.nobody %}<p>{{ r.nobody | safe }}</p>
+    <ul class="nf-visitors">{% for v in r.visitors %}<li><b>{{ v.count }}</b> <a href="{{ v.url }}">{{ v.short }}</a>{% if v.note %} <span>{{ v.note }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+    {% if r.nests.length %}<ul class="nf-nests">{% for x in r.nests %}<li data-on="{{ x.on }}" data-name="{{ x.short }}"{% if x.at %} data-at="{{ x.at }}"{% endif %}{% if x.rare %} data-rare{% endif %}{% if x.day %} data-day{% endif %}><a href="{{ x.url }}">{{ x.short }}</a>{% if x.at %} <small>{{ x.at }}</small>{% endif %}{% if x.rare %} <small>few</small>{% endif %}{% if x.on %}{{ strip(x.on) }}{% endif %}<span class="oc-when">{{ x.months }}</span>{% if x.basis %}<span class="nf-basis">{{ x.basis }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+    {% if r.watch %}<p class="nf-watch"><strong>To see one:</strong> {{ r.watch | safe }}</p>{% endif %}
+    {% if r.note %}<p class="nf-watch">{{ r.note | safe }}</p>{% endif %}
+    <p class="source-note">{% for s in r.src %}<a href="{{ s[1] }}">{{ s[0] }}</a>{{ "; " if not loop.last else "." }}{% endfor %}</p>
+  </div>{% endfor %}{% endfor %}
+  </div></details>
+</section>
+<script>
+(function () {
+  var box = document.querySelector("[data-nf]"); if (!box) return;
+  var $ = function (s) { return box.querySelector(s); }, all = function (s, r) { return [].slice.call((r || box).querySelectorAll(s)); };
+  var place = $("[data-nf-place]"), month = $("[data-nf-month]"), say = $("[data-nf-say]"), fold = $("[data-nf-all]"), regions = all(".nf-region"), heads = all(".nf-group");
+  var join = function (a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? ", and " : " and ") + a[a.length - 1]; };
+  var low = function (s) { return /^Kemp/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }, once = function (a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); };
+  function apply() {
+    var p = place.value, m = month.value === "" ? -1 : +month.value, here = null;
+    all(".oc-strip").forEach(function (s) { [].forEach.call(s.children, function (i, n) { i.classList.toggle("is-now", n === m); }); });
+    regions.forEach(function (r) { var on = !p || r.getAttribute("data-r") === p; r.hidden = !on; if (p && on) here = r; });
+    heads.forEach(function (h) { h.hidden = !!p; });
+    all(".nf-nests li").forEach(function (li) { var on = li.getAttribute("data-on"); li.classList.toggle("is-off", m >= 0 && on !== "" && on.charAt(m) === "0" && on.charAt((m + 10) % 12) === "0"); });
+    fold.classList.toggle("is-picked", !!p); if (p) fold.open = true;
+    say.hidden = !here; if (!here) return;
+    var name = place.options[place.selectedIndex].text, rows = all(".nf-nests li", here), text;
+    if (!rows.length) text = "<b>None.</b> No sea turtle is known to nest in " + name + ". These turn up at sea or on the shore.";
+    else if (m < 0) text = "<b>" + name + ":</b> " + join(once(rows.map(function (r) { return low(r.getAttribute("data-name")) + (r.hasAttribute("data-rare") ? " (few)" : ""); }))) + ". Pick a month to see what is nesting then.";
+    else {
+      var gaps = rows.filter(function (r) { return !r.getAttribute("data-on"); }).map(function (r) { return low(r.getAttribute("data-name")); }); rows = rows.filter(function (r) { return r.getAttribute("data-on"); });
+      var at = function (r, i) { return +r.getAttribute("data-on").charAt((i + 12) % 12); }, nm = function (r) { return low(r.getAttribute("data-name")) + (r.hasAttribute("data-at") ? " in " + r.getAttribute("data-at") : "") + (r.hasAttribute("data-rare") ? " (few)" : at(r, m) === 2 ? " (busiest time)" : ""); };
+      var lay = rows.filter(function (r) { return at(r, m); }), hatch = rows.filter(function (r) { return at(r, m - 2); }).map(function (r) { return low(r.getAttribute("data-name")); });
+      text = "<b>" + name + " in " + month.options[month.selectedIndex].text + ".</b> " + (lay.length ? "Nesting: " + join(lay.map(nm)) + "." : gaps.length ? "Nothing listed is laying." : "No sea turtle is known to be laying.") + (hatch.length ? " Hatchlings are likely from " + join(once(hatch)) + "." : "") + (gaps.length ? " Can't be ruled out, because the months aren't known: " + join(gaps) + "." : "");
+    }
+    say.innerHTML = text;
+  }
+  $("[data-nf-ask]").hidden = false; box.classList.add("is-live");
+  place.addEventListener("change", apply); month.addEventListener("change", apply); apply();
+})();
+</script>
+{% endmacro %}
+
+{% macro eggTool(l, kinds) %}
+{% set k0 = l.start %}
+<section class="egg" id="egg" data-egg aria-labelledby="egg-title">
+  <h2 id="egg-title">Follow one egg</h2>
+  <div class="egg-ask" data-egg-ask hidden>
+    <fieldset class="tell-q"><legend>Whose egg?</legend><div class="tell-picks egg-picks">
+      {% for k in kinds %}<label class="tell-pick"><input type="radio" name="egg-kind" value="{{ k.id }}"{% if k.id == k0.id %} checked{% endif %}><span>{{ topView(k.id) }}{{ k.short }}</span></label>{% endfor %}
+    </div></fieldset>
+    <label class="tell-place">Laid on <input type="date" data-egg-date value="{{ l.startDate }}" min="1950-01-01" max="2099-12-31"></label>
+    <p class="egg-warn" data-egg-warn hidden></p>
+  </div>
+  <div class="egg-sheet" id="egg-sheet">
+    <p class="tick-title" data-egg-name>{{ k0.title }}, laid {{ l.example.laid }}</p>
+    <p class="quiz-name sheet-only">Name</p>
+    <ol class="egg-line">
+      <li><svg viewBox="0 0 60 44" aria-hidden="true" focusable="false"><path class="eg-sand" d="M0,14 H60 V44 H0 Z"/><path class="eg-hole" d="M22,14 C22,24 18,28 18,33 C18,41 42,41 42,33 C42,28 38,24 38,14 Z"/><g class="eg-egg"><circle cx="25" cy="35" r="3.6"/><circle cx="32" cy="36" r="3.6"/><circle cx="37" cy="32" r="3.6"/><circle cx="29" cy="30" r="3.6"/><circle cx="34" cy="26" r="3.6"/></g></svg>
+        <div><h3>Laid</h3><p class="egg-when" data-e="laid">{{ l.example.laid }}</p><p data-t="eggs">{{ k0.eggsText }}</p></div></li>
+      <li><svg viewBox="0 0 60 44" aria-hidden="true" focusable="false"><path class="eg-sand" d="M0,0 H60 V44 H0 Z"/><circle class="eg-egg" cx="30" cy="22" r="15"/><path class="eg-yolk" d="M22,24 C22,17 28,14 33,16 C39,18 39,27 33,29 C28,31 22,29 22,24 Z"/></svg>
+        <div><h3>Becomes male or female</h3><p class="egg-when" data-e="sex">{{ l.example.sex }}</p><p>{{ l.sexText }}</p></div></li>
+      <li><svg viewBox="-104 -60 208 160" aria-hidden="true" focusable="false" data-egg-baby>{% for k in kinds %}<g data-b="{{ k.id }}"{% if k.id != k0.id %} hidden{% endif %}>{{ hatchling(k.baby, "rotate(90)") }}</g>{% endfor %}</svg>
+        <div><h3>Hatches</h3><p class="egg-when" data-e="hatch">{{ l.example.hatch }}</p><p data-t="hatchText">{{ k0.hatchText }}</p></div></li>
+      <li><svg viewBox="0 0 60 44" aria-hidden="true" focusable="false"><path class="eg-sky" d="M0,0 H60 V12 H0 Z"/><path class="eg-sea" d="M0,12 C8,9 14,15 22,12 C30,9 38,15 46,12 C52,10 56,12 60,12 V44 H0 Z"/><path class="eg-weed" d="M8,15 C18,20 28,14 38,18 C44,20 50,17 54,18 M16,18 v8 M28,17 v9 M42,19 v7"/></svg>
+        <div><h3>Young at sea</h3><p class="egg-when" data-e="sea">{{ l.example.sea }}</p><p data-t="seaNote">{{ k0.seaNote }}</p></div></li>
+      <li><svg viewBox="0 0 60 44" aria-hidden="true" focusable="false"><path class="eg-sky" d="M0,0 H60 V24 H0 Z"/><path class="eg-sand" d="M0,24 C16,18 40,20 60,26 V44 H0 Z"/><path class="eg-dig" d="M14,38 L28,29 M18,42 L32,33"/><circle class="eg-moon" cx="48" cy="8" r="4"/></svg>
+        <div><h3>First nest of her own</h3><p class="egg-when" data-e="first">{{ l.example.first }}</p><p class="egg-usual" data-e="usual">{{ l.example.usual }}</p><p data-t="firstText">{{ k0.firstText }}</p></div></li>
+      <li class="egg-unknown"><svg viewBox="0 0 60 44" aria-hidden="true" focusable="false"><text x="30" y="33" text-anchor="middle">?</text></svg>
+        <div><h3>What nobody knows</h3><p data-t="unknown">{{ k0.unknown }}</p></div></li>
+    </ol>
+    <div class="egg-tasks sheet-only"><p><strong>Try this</strong></p><ol>{% for t in l.tasks %}<li>{{ t }}</li>{% endfor %}</ol><p class="tick-foot">From marinelifewonders.com/sea-turtles/life-cycle/. The ranges come from published studies. No one egg can be dated exactly.</p></div>
+  </div>
+  <p class="sheet-actions"><button type="button" class="print-button" data-print-part="egg-sheet">Print the class timeline</button> <span>One page, with the egg you picked and four questions.</span></p>
+</section>
+<script>{{ l.script | safe }}
+(function () {
+  var box = document.querySelector("[data-egg]"), K = {{ l.client | dump | safe }}; if (!box) return;
+  var $ = function (s) { return box.querySelector(s); }, date = $("[data-egg-date]"), warn = $("[data-egg-warn]");
+  function apply() {
+    var id = box.querySelector("[name=egg-kind]:checked").value, k = K[id], iso = date.value;
+    if (!/^(19[5-9]\d|20\d\d)-\d\d-\d\d$/.test(iso)) { warn.hidden = false; warn.textContent = "Pick a date from 1950 to 2099."; return; }
+    var r = EGG.follow(k, iso), month = +iso.slice(5, 7) - 1;
+    warn.hidden = !k.when || k.when.charAt(month) !== "0"; warn.textContent = k.whenText || "";
+    $("[data-egg-name]").textContent = k.title + ", laid " + r.laid;
+    ["laid", "sex", "hatch", "sea", "first", "usual"].forEach(function (e) { $("[data-e=" + e + "]").textContent = r[e]; });
+    [].forEach.call(box.querySelectorAll("[data-t]"), function (e) { var v = k[e.getAttribute("data-t")]; e.textContent = v; });
+    $("[data-t=eggs]").textContent = k.eggsText;
+    [].forEach.call(box.querySelectorAll("[data-b]"), function (g) { if (g.getAttribute("data-b") === id) g.removeAttribute("hidden"); else g.setAttribute("hidden", ""); });
+  }
+  $("[data-egg-ask]").hidden = false; box.addEventListener("change", apply); apply();
+})();
+</script>
+{% endmacro %}
+
+{#- Leaving the nest, in three pictures, and one in a thousand. -#}
+{% macro emergeArt(id) %}<svg class="dt-art scale-art" viewBox="0 0 120 84" aria-hidden="true" focusable="false">
+  {%- if id == "pip" %}<rect class="eg-sand" width="120" height="84"/><circle class="eg-egg" cx="60" cy="46" r="27"/><path class="eg-crack" d="M39,30 L47,37 L52,28 L60,36 L66,26 L73,34 L81,29"/><path class="hb-limb" d="M50,33 C50,21 55,15 61,15 C68,15 72,22 71,32 Z"/><path class="eg-tooth" d="M58,15.5 L61,9 L64,15.5 Z"/>
+  {%- elif id == "climb" %}<rect class="eg-sand" width="120" height="84"/><path class="eg-hole" d="M44,14 C40,34 34,48 34,62 C34,80 86,80 86,62 C86,48 80,34 76,14 Z"/>{% for p in [[60, 24, 90], [50, 38, 70], [70, 40, 110], [48, 55, 95], [71, 57, 80], [60, 50, 90]] %}{{ hatchling("loggerhead", "translate(" + p[0] + " " + p[1] + ") rotate(" + p[2] + ") scale(0.15)") }}{% endfor %}<path class="eg-shells" d="M44,72 q6,-6 12,0 M58,74 q6,-6 12,0 M70,71 q5,-5 10,0"/>
+  {%- else %}<rect class="eg-night" width="120" height="30"/><rect class="eg-sea" y="26" width="120" height="16"/><path class="eg-sand" d="M0,44 C30,36 80,38 120,42 V84 H0 Z"/><circle class="eg-moon" cx="92" cy="12" r="6"/>{% for p in [[36, 54], [60, 50], [82, 58], [50, 70], [76, 74]] %}{{ hatchling("loggerhead", "translate(" + p[0] + " " + p[1] + ") rotate(90) scale(0.11)") }}{% endfor %}{% endif %}
+</svg>{% endmacro %}
+{% macro thousand() %}<svg class="lc-thousand" viewBox="0 0 500 200" role="img" aria-label="A thousand small dots, of which one is colored."><defs><pattern id="lc-dot" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.7"/></pattern></defs><rect width="500" height="200" fill="url(#lc-dot)"/><circle class="lc-one" cx="365" cy="85" r="4.6"/></svg>{% endmacro %}
+
+{#- Nest warmth and sex: a row for each species on one temperature axis, and a slider that reads down all seven. -#}
+{% macro warmthTool(w) %}
+<figure class="warm" id="warmth" data-warm data-min="{{ w.min }}" data-max="{{ w.max }}">
+  <div class="warm-ask" data-warm-ask hidden><label>Nest warmth <input type="range" min="{{ w.min }}" max="{{ w.max }}" step="0.5" value="{{ w.at }}" data-warm-in></label><output data-warm-out></output></div>
+  <div class="warm-rows">
+    <p class="warm-key" aria-hidden="true"><span>More males</span><span>More females</span></p>
+    {% for r in w.rows %}<div class="warm-row" data-lo="{{ r.pivot[0] }}" data-hi="{{ r.pivot[1] }}" data-name="{{ r.short }}"><b>{{ r.short }}</b><span class="warm-bar" style="--a: {{ r.a }}%; --b: {{ r.b }}%"><i></i></span><span class="warm-at">{{ r.label }}</span></div>
+    {% endfor %}
+    <p class="warm-axis" aria-hidden="true">{% for t in w.ticks %}<span style="left: {{ t.at }}%">{{ t.f }}°F<br>{{ t.c }}°C</span>{% endfor %}</p>
+  </div>
+  <p class="warm-say" role="status" data-warm-say hidden></p>
+  <figcaption>{{ w.caption | safe }}</figcaption>
+</figure>
+<script>
+(function () {
+  var box = document.querySelector("[data-warm]"); if (!box) return;
+  var $ = function (s) { return box.querySelector(s); }, input = $("[data-warm-in]"), rows = [].slice.call(box.querySelectorAll(".warm-row"));
+  var low = function (s) { return /^Kemp/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); };
+  var join = function (a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? ", and " : " and ") + a[a.length - 1]; };
+  function apply() {
+    var t = +input.value, min = +box.getAttribute("data-min"), max = +box.getAttribute("data-max"), m = [], e = [], f = [];
+    rows.forEach(function (r) { (t < +r.getAttribute("data-lo") ? m : t > +r.getAttribute("data-hi") ? f : e).push(low(r.getAttribute("data-name"))); });
+    box.style.setProperty("--at", (t - min) / (max - min) * 100 + "%");
+    var label = Math.round(t * 9 / 5 + 32) + "°F (" + t + "°C)";
+    $("[data-warm-out]").textContent = label; input.setAttribute("aria-valuetext", label);
+    $("[data-warm-say]").innerHTML = (m.length ? "<b>More males:</b> " + join(m) + ". " : "") + (e.length ? "<b>About even:</b> " + join(e) + ". " : "") + (f.length ? "<b>More females:</b> " + join(f) + "." : "");
+  }
+  $("[data-warm-ask]").hidden = false; $("[data-warm-say]").hidden = false; box.classList.add("is-live"); input.addEventListener("input", apply); apply();
+})();
+</script>
+{% endmacro %}
+
+{% macro foodTool(d, kinds) %}
+<section class="mn" id="menu" data-mn aria-labelledby="mn-title">
+  <h2 id="mn-title">What does it eat, and at what age?</h2>
+  <div class="mn-ask" data-mn-ask hidden>
+    <fieldset class="tell-q"><legend>Which turtle?</legend><div class="tell-picks egg-picks">
+      {% for k in kinds %}<label class="tell-pick"><input type="radio" name="mn-kind" value="{{ k.id }}"{% if k.id == "green" %} checked{% endif %}><span>{{ topView(k.id) }}{{ k.short }}</span></label>{% endfor %}
+    </div></fieldset>
+    <fieldset class="tell-q"><legend>How old?</legend><div class="mn-ages">
+      <label class="tell-pick"><input type="radio" name="mn-age" value="young"><span>Young, out at sea</span></label>
+      <label class="tell-pick"><input type="radio" name="mn-age" value="adult" checked><span>Growing up or adult</span></label>
+    </div></fieldset>
+  </div>
+  <p class="sr-only" role="status" data-mn-say></p>
+  <div class="mn-cards">
+  {% for m in d.meals %}<article class="mn-card" data-k="{{ m.id }}" data-a="{{ m.age }}" id="menu-{{ m.id }}-{{ m.age }}">
+    <h3>{{ m.title }}</h3>
+    <div class="mn-row">
+      <figure class="mn-beak">{{ headSide(m.head, m.beakAlt, m.id + "-" + m.age) }}<figcaption>{{ m.beak | safe }}</figcaption></figure>
+      <div class="mn-eats"><ul class="mn-foods">{% for f in m.foods %}<li>{{ food(f[0], "") }}<span>{{ f[1] }}</span></li>{% endfor %}</ul>
+      <p>{{ m.text | safe }} <a href="{{ m.url }}">{{ m.short }} profile</a></p></div>
+    </div>
+  </article>{% endfor %}
+  </div>
+  <p class="sheet-actions no-print"><button type="button" class="print-button" data-print-part="menu-sheet">Print the menu</button> <span>All seven species, young and grown, on one page.</span></p>
+  <div class="sheet-only" id="menu-sheet"><p class="tick-title">What sea turtles eat</p>
+    <table class="mn-sheet"><thead><tr><th scope="col">Species</th><th scope="col">Young, out at sea</th><th scope="col">Growing up or adult</th></tr></thead><tbody>
+    {% for k in kinds %}<tr><th scope="row">{{ k.short }}</th>{% for a in ["young", "adult"] %}{% for m in d.meals %}{% if m.id == k.id and m.age == a %}<td>{% if a == "adult" %}<div class="mn-mini">{{ food(m.foods[0][0], "") }}</div>{% endif %}{{ m.plain }}</td>{% endif %}{% endfor %}{% endfor %}</tr>{% endfor %}
+    </tbody></table><p class="tick-foot">From marinelifewonders.com/sea-turtles/what-do-sea-turtles-eat/</p></div>
+</section>
+<script>
+(function () {
+  var box = document.querySelector("[data-mn]"); if (!box) return;
+  var cards = [].slice.call(box.querySelectorAll(".mn-card")), first = true;
+  function apply() {
+    var k = box.querySelector("[name=mn-kind]:checked").value, a = box.querySelector("[name=mn-age]:checked").value;
+    cards.forEach(function (c) { c.hidden = c.getAttribute("data-k") !== k || c.getAttribute("data-a") !== a; if (!c.hidden && !first) box.querySelector("[data-mn-say]").textContent = c.querySelector("h3").textContent; });
+    first = false;
+  }
+  box.querySelector("[data-mn-ask]").hidden = false; box.classList.add("is-live"); box.addEventListener("change", apply); apply();
+})();
+</script>
+{% endmacro %}
+
+{#- One option's picture in the identifier: { t: "head"|"baby"|"track"|"above"|"plates"|"shell"|"scales"|"belly", k: which }. -#}
+{% macro clue(o, uid) %}{% if o.t == "head" %}{{ headSide(o.k, "", uid) }}{% elif o.t == "baby" %}{{ babyView(o.k) }}{% elif o.t == "track" %}{{ track(o.k, "") }}{% elif o.t == "above" %}{{ topView(o.k) }}{% elif o.t == "plates" %}{{ plates(o.k) }}{% elif o.t == "shell" %}{{ shellClue(o.k) }}{% elif o.t == "scales" %}{{ browScales(o.k) }}{% elif o.t == "belly" %}{{ belly(o.k) }}{% endif %}{% endmacro %}
+
+{% macro idTool(k, kinds) %}
+<section class="tell idt" id="picker" data-idt aria-labelledby="idt-title">
+  <h2 id="idt-title">What do you have?</h2>
+  <div data-idt-ask hidden>
+    <fieldset class="tell-q"><legend class="sr-only">What do you have?</legend><div class="idt-starts">
+      {% for s in k.starts %}<label class="tell-pick"><input type="radio" name="idt-start" value="{{ s.id }}"><span>{{ clue(s.art, "start") }}{{ s.name }}</span></label>{% endfor %}
+    </div></fieldset>
+    <p class="idt-first"><strong>On a beach by day, or hurt?</strong> <a href="/conservation/stranded-or-nesting-sea-turtle/">Get help for it first</a>. The name can wait.</p>
+    <div data-idt-more hidden>
+      <fieldset class="tell-q idt-where" data-idt-state data-for="above head"><legend>Where is the turtle?</legend><div class="mn-ages">
+        {% for o in k.states %}<label class="tell-pick"><input type="radio" name="idt-state" value="{{ o[0] }}"><span>{{ o[1] }}</span></label>{% endfor %}
+      </div></fieldset>
+      <div class="idt-help" data-idt-help hidden><p><strong>Help the turtle first.</strong> <span data-idt-why></span></p><p><a class="button" href="/conservation/stranded-or-nesting-sea-turtle/">Who to call, and what to do</a></p></div>
+      <p class="idt-leave" data-for="track" hidden>{{ k.leaveTrack | safe }}</p>
+      <p class="idt-leave" data-for="hatchling" hidden>{{ k.leaveBaby | safe }}</p>
+      <label class="tell-place">Which sea?
+        <select data-idt-sea><option value="">Not sure</option>{% for s in k.seas %}<option value="{{ s.id }}" data-swim="{{ s.swim }}" data-nest="{{ s.nest }}"{% if s.note %} data-note="{{ s.note }}"{% endif %}>{{ s.name }}</option>{% endfor %}</select></label>
+      <div class="tell-qs">
+      {% for s in k.starts %}{% for q in s.clues %}<fieldset class="tell-q" data-q="{{ q.id }}" data-start="{{ s.id }}" hidden>
+        <legend>{{ q.ask }}</legend>
+        <div class="tell-picks{% if q.big %} idt-big{% endif %}">
+          {% for o in q.options %}<label class="tell-pick"><input type="radio" name="idt-{{ q.id }}" value="{{ o.id }}"><span>{{ clue(o.art, q.id + "-" + o.id) }}{{ o.name }}</span></label>
+          {% endfor %}<label class="tell-pick tell-pick--any"><input type="radio" name="idt-{{ q.id }}" value="" checked><span>Not sure</span></label>
+        </div>
+      </fieldset>{% endfor %}{% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="tell-bar" data-idt-bar hidden><p role="status" data-idt-say></p><a href="#idt-list">See them</a><button type="button" data-idt-clear>Start again</button></div>
+  <p class="tell-none" data-idt-note hidden></p>
+  <ol class="tell-list idt-list" id="idt-list">
+    {% for a in k.animals %}<li class="tell-card" data-id="{{ a.id }}" data-name="{{ a.short }}"{% for q, v in a.clues %} data-{{ q }}="{{ v }}"{% endfor %}>
+      <div class="idt-arts"><div data-art="above">{{ topView(a.id, a.name + " from above") }}</div><div data-art="head">{{ headSide(a.head, a.short + " head", "card-" + a.id) }}</div><div data-art="hatchling">{{ babyView(a.baby, a.short + " hatchling") }}</div><div data-art="track">{{ track(a.id, a.short + " track") }}</div></div>
+      <h3><a href="{{ a.url }}">{{ a.name }}</a></h3>
+      <dl><div data-art="above"><dt>From above</dt><dd>{{ a.above | safe }}</dd></div><div data-art="head"><dt>Head</dt><dd>{{ a.headText | safe }}</dd></div><div data-art="track"><dt>Track</dt><dd>{{ a.trackText | safe }}</dd></div><div data-art="hatchling"><dt>Hatchling</dt><dd>{{ a.babyText | safe }}</dd></div></dl>
+      <p class="tell-names">{{ a.where | safe }}</p>
+    </li>
+    {% endfor %}
+    <li class="tell-rest" data-idt-maybe hidden></li><li class="tell-rest" data-idt-rest hidden></li>
+  </ol>
+</section>
+<script>
+(function () {
+  var box = document.querySelector("[data-idt]"); if (!box) return;
+  var $ = function (s) { return box.querySelector(s); }, all = function (s) { return [].slice.call(box.querySelectorAll(s)); };
+  var list = $(".idt-list"), cards = all(".tell-card"), order = cards.slice(), sea = $("[data-idt-sea]"), say = $("[data-idt-say]"), maybeLine = $("[data-idt-maybe]"), rest = $("[data-idt-rest]"), note = $("[data-idt-note]"), help = $("[data-idt-help]");
+  var words = {{ k.stateWords | dump | safe }}, last = "";
+  var has = function (c, q, v) { return (" " + c.getAttribute("data-" + q) + " ").indexOf(" " + v + " ") >= 0; };
+  var join = function (a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? ", and " : " and ") + a[a.length - 1]; };
+  var nameOf = function (c) { return c.getAttribute("data-name"); };
+  var val = function (n) { var i = box.querySelector("[name=idt-" + n + "]:checked"); return i ? i.value : ""; };
+  function reset(q) { var any = q.querySelector('input[value=""]'); if (any) any.checked = true; }
+  function apply() {
+    var start = val("start"), state = start === "above" || start === "head" ? val("state") : "", nests = start === "track" || start === "hatchling";
+    if (start !== last) { all("[data-q]").forEach(reset); last = start; }
+    $("[data-idt-more]").hidden = !start; $("[data-idt-bar]").hidden = !start; list.classList.toggle("is-idle", !start);
+    box.setAttribute("data-start", start);
+    all("[data-for]").forEach(function (e) { e.hidden = (" " + e.getAttribute("data-for") + " ").indexOf(" " + start + " ") < 0; });
+    all("[data-q]").forEach(function (q) { q.hidden = q.getAttribute("data-start") !== start; });
+    help.hidden = !words[state]; $("[data-idt-why]").textContent = words[state] || "";
+    if (!start) return;
+    var o = sea.options[sea.selectedIndex], ok = sea.value ? " " + o.getAttribute(nests ? "data-nest" : "data-swim") + " " : "", picked = [];
+    all("[data-q]").forEach(function (q) { var v = val(q.getAttribute("data-q")); if (v && !q.hidden) picked.push([q.getAttribute("data-q"), v]); });
+    var here = order.filter(function (c) { return !ok || ok.indexOf(" " + c.getAttribute("data-id") + " ") >= 0; });
+    here.forEach(function (c) {
+      c._miss = picked.filter(function (k) { return c.hasAttribute("data-" + k[0]) && !has(c, k[0], k[1]); }).length;
+      c._gap = picked.filter(function (k) { return !c.hasAttribute("data-" + k[0]); }).length;
+    });
+    var match = here.filter(function (c) { return !c._miss && !c._gap; }), maybe = here.filter(function (c) { return !c._miss && c._gap; }), others = here.filter(function (c) { return c._miss; }).sort(function (a, b) { return a._miss - b._miss; });
+    order.forEach(function (c) { c.hidden = here.indexOf(c) < 0; c.classList.toggle("is-close", !c.hidden && c._miss > 0); });
+    match.forEach(function (c) { list.insertBefore(c, null); });
+    maybeLine.hidden = !maybe.length; maybeLine.textContent = "Can't be ruled out: at least one of your clues isn't known for " + (maybe.length === 1 ? "this one" : "these"); list.insertBefore(maybeLine, null);
+    maybe.forEach(function (c) { list.insertBefore(c, null); });
+    rest.hidden = !others.length; rest.textContent = match.length || maybe.length ? "Not a match" : "The nearest"; list.insertBefore(rest, null);
+    others.forEach(function (c) { list.insertBefore(c, null); });
+    var names = match.map(nameOf), text;
+    if (!here.length) text = "No sea turtle nests there.";
+    else if (!picked.length) text = here.length + (here.length === 1 ? " kind " : " kinds ") + (sea.value ? (nests ? "could have nested there" : (here.length === 1 ? "is" : "are") + " found there") : "in the world") + ". Pick what you see.";
+    else if (match.length === 1) text = "<b>" + names[0] + "</b> is the only match.";
+    else if (match.length) text = "It could be " + join(names.map(function (n) { return "<b>" + n + "</b>"; })).replace(/ and (?!.* and )/, " or ") + ".";
+    else text = maybe.length ? "No full match." : "Nothing fits every clue. The nearest are first in the list.";
+    if (picked.length && maybe.length) text += " Can't be ruled out: <b>" + join(maybe.map(nameOf)) + "</b>.";
+    say.innerHTML = text; note.textContent = sea.value && o.getAttribute("data-note") || ""; note.hidden = !note.textContent;
+    $(".tell-bar a").hidden = !here.length;
+  }
+  $("[data-idt-ask]").hidden = false; box.classList.add("is-live"); box.addEventListener("change", apply);
+  $("[data-idt-clear]").addEventListener("click", function () { all("input:checked").forEach(function (i) { i.checked = false; }); all("[data-q]").forEach(reset); sea.value = ""; last = ""; apply(); $("[name=idt-start]").focus(); });
+  apply();
+})();
+</script>
+{% endmacro %}
