@@ -469,7 +469,8 @@ Add the old and new address to `MOVED` in `worker.js`. The old address then answ
 npm run start     # local preview
 npm run check     # build + checks (rescue numbers against rescue.json, one figure for each ocean depth, every drawing has its colors, one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
 npm run check:sheets  # build + print all 13 animal fact sheets, on Letter and A4: each must be one page
-npm run push:main     # the only way to push to main: runs both checks on the exact commit, then pushes it
+npm run check:hover   # build + open every page in a real browser: the text of every link and button must be readable when hovered, focused and tapped
+npm run push:main     # the only way to push to main: runs all three checks on the exact commit, then pushes it
 npm run deploy    # check + wrangler deploy, for a manual deploy
 ```
 
@@ -481,9 +482,17 @@ Cloudflare Workers Builds: build command `npm run check`, deploy command `npx wr
 
 1. Stop any preview server first (`npm run start`). It rebuilds `_site` while the check reads it, and the check then fails, or passes, on the wrong files.
 2. Merge the branch into `main` on this computer.
-3. Run `npm run push:main`. It stops if the preview server is running, if anything is not committed, or if GitHub has commits you do not have. It then runs `npm run check` and the fact sheet test, and pushes that one commit only if both pass. Add `-- --dry-run` to do everything but push.
+3. Run `npm run push:main`. It stops if the preview server is running, if anything is not committed, or if GitHub has commits you do not have. It then runs `npm run check`, the fact sheet test and the hover test, and pushes that one commit only if all three pass. Add `-- --dry-run` to do everything but push.
 
 By hand, join the commands so that a failed check blocks the push: `npm run check && git push origin main`. Never send the check through another command (`npm run check | tail`): that hides the failure and the push goes ahead.
+
+## Hover and focus colors
+
+`npm run check:hover` opens every page in a real browser, at phone and desktop width, and fails if the text of a link or button has less than 4.5 to 1 contrast with what is behind it when it is hovered, focused by keyboard or tapped. It opens every fold, clicks every glossary word and button, and makes every choice in the tools, so results and pop-ups are tested too. It fails as well if a link never shows, because then it was not tested. It takes about 45 seconds and needs Edge or Chrome on this computer, so it is not part of `npm run check`.
+
+The usual cause of a failure: `a:hover` in `src/css/style.css` outweighs a single class such as `.door`, so a link with its own background needs its own `:hover` color.
+
+A link over a photo has no single color behind it. Those are named in `ON_PHOTO` in `scripts/check-hover.mjs` and checked by eye when the photo or the color changes: `node scripts/check-hover.mjs --photos` lists them. A link over a photo that is not named there fails the test.
 
 ## Printed fact sheets
 

@@ -1,6 +1,7 @@
 // The only way to push to main: npm run push:main
 //
-// It pushes one exact commit, and only when `npm run check` and the fact sheet test have just passed on that commit.
+// It pushes one exact commit, and only when `npm run check`, the fact sheet test and the hover test have just passed on
+// that commit.
 // Anything that fails stops it before the push. `npm run push:main -- --dry-run` does everything but push.
 import { execFileSync, execSync } from 'node:child_process';
 import { connect } from 'node:net';
@@ -18,7 +19,7 @@ const commit = git('rev-parse', 'HEAD');
 git('fetch', '--quiet', 'origin', 'main');
 try { git('merge-base', '--is-ancestor', 'origin/main', commit); } catch { stop('GitHub has commits on main that are not here. Pull them first.'); }
 
-for (const command of ['npm run check', 'node scripts/check-sheets.mjs']) {
+for (const command of ['npm run check', 'node scripts/check-sheets.mjs', 'node scripts/check-hover.mjs']) {
   console.log(`push:main: ${command}`);
   try { execSync(command, { stdio: 'inherit' }); } catch { stop(`"${command}" failed.`); }
 }
