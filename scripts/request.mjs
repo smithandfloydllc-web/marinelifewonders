@@ -4,7 +4,7 @@
 //   import { request } from './request.mjs'         const { body, text, json, type, url } = await request(URL)
 //
 // Before every request, and before every redirect, it reads REFUSED-SITES.md. A site on the list is never asked. A refusal
-// (401, 403, 405, 406, 418, 429, 451, 503, a bot check, or a connection that is dropped or never answers) puts the site on the
+// (401, 403, 405, 406, 418, 429, 451, 503, an empty 202, a bot check, or a connection that is dropped or never answers) puts the site on the
 // list at once and stops. There is no retry. It says what it is, and asks any one site one thing at a time, across every
 // script running on this computer. `npm run check` fails if another script makes a request of its own.
 import { appendFileSync, mkdirSync, readFileSync, rmdirSync, statSync, writeFileSync } from 'node:fs';
@@ -81,6 +81,7 @@ export async function request(url, { accept = '*/*', list = LIST, ask = fetch } 
       } finally { await wait(PAUSE); }
       log(`${res.status} ${url}`);
       if (REFUSALS.has(res.status)) refuse(host, String(res.status), list);
+      if (res.status === 202 && !body.length) refuse(host, '202 with an empty page', list);
       const to = res.status >= 300 && res.status < 400 && res.headers.get('location');
       if (to) { url = new URL(to, url).href; continue; }
       const type = res.headers.get('content-type') || '';

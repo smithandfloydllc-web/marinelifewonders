@@ -12,7 +12,7 @@ const list = join(mkdtempSync(join(tmpdir(), 'refused-')), 'list.md');
 const asked = [];
 const server = createServer((q, s) => {
   asked.push(q.headers['x-site'] + q.url);
-  if (q.url === '/no') { s.writeHead(403); s.end(); } else if (q.url === '/slow-down') { s.writeHead(429); s.end(); } else if (q.url === '/drop') q.socket.destroy();
+  if (q.url === '/no') { s.writeHead(403); s.end(); } else if (q.url === '/slow-down') { s.writeHead(429); s.end(); } else if (q.url === '/drop') q.socket.destroy(); else if (q.url === '/empty') { s.writeHead(202); s.end(); }
   else if (q.url === '/robot') { s.writeHead(200, { 'Content-Type': 'text/html' }); s.end('<title>Just a moment...</title>'); } else if (q.url === '/move') { s.writeHead(302, { Location: 'http://refused.test/ok' }); s.end(); } else { s.writeHead(200, { 'Content-Type': 'text/plain' }); s.end('hello'); }
 });
 await new Promise((r) => { server.listen(0, r); });
@@ -25,7 +25,7 @@ test.after(() => server.close());
 test('a good answer comes back and the list is unchanged', async () => {
   reset(); assert.equal((await request(at('fine', '/ok'), { list, ask })).text, 'hello'); assert.equal(readFileSync(list, 'utf8'), '# list\n');
 });
-for (const path of ['/no', '/slow-down', '/drop', '/robot']) {
+for (const path of ['/no', '/slow-down', '/drop', '/robot', '/empty']) {
   test(`${path} is a refusal, asked once, and ends all requests to that site`, async () => {
     reset(); await assert.rejects(request(at('one', path), { list, ask }), Refused); assert.equal(asked.length, 1);
     assert.equal(refusedBy('one.test', list), 'one.test');

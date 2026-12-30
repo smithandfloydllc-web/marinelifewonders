@@ -62,6 +62,8 @@ const spots = (n, fill, size, x0, x1, y0, y1) => { let s = ''; for (let i = 0; i
 
 // Porpoises
 add('harbor-porpoise', { d: 23, face: 0.35, color: '#55626b', belly: '#eef1f1', line: 0.3, fin: ['tri', 45, 14, 6], flipper: 11, fluke: 8, marks: P('M12,3.4 C24,-3 50,-3 84,2 C60,6 30,6.6 12,3.4 Z', '#87949b'), eye: [8.4, -1.6], mouth: 5 });
+// Vaquita: a stout, small porpoise with a tall triangular fin, a dark ring round the eye and dark lips.
+add('vaquita', { d: 25, face: 0.42, color: '#77838a', belly: '#e9edee', line: 0.24, fin: ['tri', 40, 16, 11], finColor: '#66727a', flipper: 14, flipperColor: '#66727a', fluke: 8.6, marks: P('M6,-1.8 C6.6,-4.6 10.6,-4.8 11.4,-2 C11.4,0.4 6.4,0.8 6,-1.8 Z', '#2b343b') + P('M-0.4,-0.9 C1.8,-1 4.4,-0.6 6,0.6 C4.2,2.2 1.6,2.4 -0.4,1.6 Z', '#2b343b'), eye: [8.7, -1.9], eyeColor: '#f4f6f6', mouth: 5.4 });
 add('dalls-porpoise', { d: 27, face: 0.25, color: '#1d252c', belly: false, fin: ['tri', 40, 15, 7], finMark: P('M47.4,-19.4 C48.6,-20.6 50,-21 50.8,-19.6 C51.6,-17.6 52.2,-15.8 53,-14.2 L44.4,-14.2 Z', '#e9eeef'), flipper: 10, fluke: 7.4, marks: P('M34,15 C34,6 40,0.5 52,0.5 C62,0.5 68,4 70,8 L66,15 Z', '#f4f6f6'), eye: [7.4, -1.2], eyeColor: '#6b7880', mouth: 4.4, lineColor: '#6b7880' });
 
 // Dolphins with a beak

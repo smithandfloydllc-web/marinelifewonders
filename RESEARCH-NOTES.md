@@ -375,3 +375,41 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 **Photos.** The siphonophore, snailfish and bristlemouth photos show relatives, and NOAA does not name the sea pig's species. The captions say so. No clearly public domain photo was found of a giant or colossal squid, vampire squid, giant phantom jelly, light-vomiting shrimp, lanternfish, hatchetfish, loosejaw or humpback anglerfish, so those are our own drawings.
 
 **Britain and Ireland.** Presence only, from OBIS records between 50 and 60.5 degrees north and 5 and 15 degrees west. A missing record does not mean an animal is absent, so the pages say "at least" and list no animal as missing. The site's owner supplied two sources that refuse our tools: the Red List's European assessment of the humpback anglerfish, which names Ireland and the United Kingdom, and Mauchline and Harvey (1983), who found the Atolla jelly in the Rockall Trough. Both are linked and neither was requested. The fish counts were not checked for license, so the page gives none.
+
+## Conservation pages (checked 29 December 2026)
+
+**Terms.**
+- University of Hawaii pH record: free to use with its set citation (Dore and others, 2009, "Adapted from") and the National Science Foundation award number.
+- NOAA stock tables: US government work. NOAA refused our tool later the same day, so the script reads a PDF saved by hand.
+- ICES: its data policy puts public data under CC BY 4.0. The policy document with any exact wording for the credit is on a site that refused, and the license of the advice sheets was not confirmed. The page uses facts from the database and copies no text or chart.
+- Irish Marine Institute Stock Book 2025: no license found, so it is only linked. It reprints ICES advice. No 2026 edition was found.
+- Canada: the open data file has an open license. The department's own web pages do not allow commercial copying, so the page credits the file.
+- Australia: the national reports are CC BY 3.0 AU. The fisheries authority's document may not be copied, so it gives facts and a link only.
+- FAO 2026 report: CC BY 4.0.
+
+**How yes and no were decided.** ICES fishing pressure "above" FMSY is "caught too fast"; stock size "below" MSY B-trigger is "too small". The words were compared with ICES's own numbers for 17 stocks and with five printed 2025 sheets, and all agreed. Canada's cautious and critical zones are both "too small", and the note says which. Where Canada has set no limit on the catch rate, "too fast" is "not known". Australia's "depleted" does not say whether fishing is still too heavy, so that is "not known" too. NOAA's "rebuilding" is "no", with a note.
+
+**Odd points.**
+- North Sea horse mackerel has no trigger point but is below the lower limit, so it is "too small".
+- Canada's web table headed "2025 results" holds the 2024 totals. The page uses the 2025 file.
+- NOAA's table spells the Kasilof River "Kasliof". The page corrects it.
+- Canadian area codes were turned into place names from general knowledge.
+- The Australian fisheries figures repeat a 2024 report. A 2026 edition seems to exist, on a site that refuses us.
+- The FAO moved from 35.5% overfished (2021 data) to 37.6% (2023 data). The old figure was on two pages and is gone.
+
+**Rarest animals.**
+- North Atlantic right whale: 382 (371 to 393) at the start of 2025. The start of 2024 was revised from 384 to 389, so never compare 382 with 384.
+- Vaquita: 7 to 10 were seen in 2025, which is not a total. The May 2026 trip was training, not a count.
+- No range was found for Rice's whale or the Iberian orcas. The pages say so.
+- Red handfish: 101 adults is the sum of two reefs, and one of them could hold 40 to 231, so it is in the table and not drawn.
+- The Baltic porpoise (491, but 71 to 1,105) is too uncertain to draw. The Taiwanese white dolphin (about 50) rests on a news report.
+- New Zealand promised a new Maui dolphin figure for December 2026. It was not out on 29 December.
+- The sei whale moved from Endangered to Vulnerable on 3 December 2026.
+- Ireland's right whale: two more Irish sources, the 2026 cetacean checklist and the Irish Whale and Dolphin Group, both say July 2024.
+
+**Protected areas.** Protected Planet (10.01%, December 2026) also gives 46.76% for the UK and 2.36% for Ireland. The UK's own adviser uses a larger sea area, so the page takes its figures for the four nations. The Irish figure, over 9%, is from the European Environment Agency for 2022 to 2023. The US figure is Protected Planet's. NOAA's own could not be opened.
+
+**Things to join, left out because they could not be confirmed.** Great British Beach Clean, Shorewatch, the Wildlife Trusts' Shoresearch, Million Mile Clean, Great British Spring Clean, the Great Nurdle Hunt, National Whale and Dolphin Watch and Redmap (sites refused); Big Seaweed Search (newest dated notice July 2025); Great Reef Census and Reef Check Australia (empty pages). Do not link to romm.ca: its home page carries casino text.
+
+**One slip.** After one address of the Queensland fisheries department refused, a request already waiting went to its older address, daf.qld.gov.au, which refused too. The shared function counts these as two sites. It now also treats an empty 202 answer as a refusal.
+

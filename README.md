@@ -336,6 +336,23 @@ Seven pages share one set of drawings and figures. Each answers its own question
 - The 1960 descent counts from the moment the page opens and runs in the page only. Nothing is sent or stored.
 - When a photo is not at the top of the page, name it as `shareImage` in the front matter so shared links still show it.
 
+## Conservation pages
+
+| What | Where |
+|---|---|
+| Everything the pages draw or look up | `src/_data/consTool.js`, from `src/_lib/oceanPh.js`, `src/_lib/fishLook.js` and `src/_lib/rareAnimals.js` |
+| The Hawaii pH record (do not edit by hand) | `src/_data/oceanPh.json`, made by `node scripts/fetch-ph.mjs` |
+| US fish (do not edit by hand) | `src/_data/stocksUs.json`, made by `node scripts/read-noaa-stocks.mjs` from a PDF you save yourself |
+| UK, Irish, Canadian and Australian fish | `src/_data/stocksOther.json`, by hand |
+| Counts, surveys and beach cleans | `src/_data/joinIn.json`, by hand |
+
+- **Two findings for each fish.** `fast` is the catch and `small` is the population: `yes`, `no` or `unknown`. Never work one out from the other. `unknown` shows as "Not known" and is the official answer, not a gap. Say why in `fastNote` or `smallNote` when the source does.
+- **When to look again.** NOAA's tables: every three months (put its new totals in the script first). ICES: after its advice in June and October. Canada and Australia: once a year. The pH file: each January. The list of things to join: every three months, and change `checked`.
+- **Hawaii's citation is set by the University of Hawaii.** Keep its wording, "Adapted from", and the National Science Foundation award number.
+- **Things to join** need an official page that shows they still run. `months` is twelve digits, January first. Give `next` only when the organizer has announced the day.
+- **The rarest animals** are drawn one by one: `low` in full color, up to `high` in pale. Give the date, the source and the range of every count. If the source gives no range, the page says so. A Red List status for an animal with a profile comes from the profile, through `consTool.redList()`.
+- **The contact page** (`src/contact.njk`) gives the email address only. The street address stays off the site.
+
 ## Tell apart guides
 
 Four pages share one picker: `/compare/dolphin-vs-porpoise/`, `/compare/seal-vs-sea-lion/`, `/marine-mammals/types-of-whales/` and, with a map in place of the picker, `/compare/manatee-vs-dugong/`.

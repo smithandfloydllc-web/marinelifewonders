@@ -3,56 +3,73 @@ layout: base.njk
 kind: article
 title: "Overfishing: How Much of the Ocean Is Overfished, and Can Fish Stocks Recover?"
 metaTitle: "Overfishing: Facts, Causes and Recovery | Marine Life Wonders"
-description: "Overfishing means catching fish faster than they can replace themselves. The FAO's 2025 figures on overfished stocks, the difference between overfishing and overfished, bycatch, and the stocks that have recovered."
+description: "Look up a fish and its region to see if it is caught too fast and if its population is too small, from official data for the US, UK, Ireland, Canada and Australia. With the world figures, causes, effects and solutions."
+modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Overfishing"
 aboutWiki: "https://en.wikipedia.org/wiki/Overfishing"
-faq:
-  - ["What is overfishing?", "Catching fish faster than a population can replace itself. NOAA Fisheries defines overfishing as a harvest rate higher than the rate that produces the maximum sustainable yield (MSY), the largest catch that can be taken year after year."]
-  - ["What is the difference between overfishing and overfished?", "Overfishing describes the catch rate: too many fish are being taken now. Overfished describes the population: it is already too small to produce its maximum sustainable yield. A stock can be overfished even after overfishing has stopped, while it rebuilds."]
-  - ["How much of the world's fish is overfished?", "In its 2025 review of 2,570 marine fish stocks, the FAO found 35.5% overfished and 64.5% fished within biologically sustainable levels. Weighted by catch, 77.2% of fish landed came from sustainable stocks."]
-  - ["Can overfished stocks recover?", "Yes. The US has rebuilt 52 overfished stocks since 2000, and in the Northeast Pacific, 92.7% of assessed stocks are fished sustainably. Recovery depends on science-based catch limits that are enforced."]
-  - ["How does overfishing affect sharks?", "A 2021 global assessment found that 32.6% of shark, ray and chimaera species are threatened with extinction, and overfishing is a threat to every one of the threatened species."]
 permalink: /conservation/overfishing/
 ---
-{% from "pic.njk" import pic, thumb, headPhoto %}
+{% set pageReviewed = reviewed | isoDay %}
+{% from "pic.njk" import pic, thumb, figPhoto %}
 {% set b = books | bookBySlug("marine-conservation") %}
 {% set sf = books | bookBySlug("sustainable-fisheries") %}
+{% macro box(q, v, note) %}<div class="find find--{{ v }}"><span>{{ q }}</span><b>{{ consTool.say(v) }}</b>{% if note %}<small>{{ note }}</small>{% endif %}</div>{% endmacro %}
+{% macro card(r) %}<li><h3>{{ r.place }}</h3><div class="finds">{{ box("Caught too fast?", r.fast, r.fastNote) }}{{ box("Population too small?", r.small, r.smallNote) }}</div>{% if r.advice %}<p>Scientists’ advice: {{ r.advice }}.</p>{% endif %}<p class="source-note">{{ r.when }}. <a href="{{ r.url }}">{{ r.src }}</a></p></li>{% endmacro %}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head page-head--short">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/conservation/">Marine conservation</a> › Overfishing</nav>
-  <p class="eyebrow eyebrow--dark">Marine conservation</p>
   <h1>Overfishing</h1>
-  <p class="lead">Overfishing is catching fish faster than their populations can replace themselves. In the most detailed global assessment to date, the UN Food and Agriculture Organization (FAO) found in 2025 that 35.5% of the world's marine fish stocks are overfished. The same data show that well-managed fisheries recover.</p>
-  </div>
-  {{ headPhoto("purse-seine", photos["purse-seine"]) }}
+  <p class="lead">Overfishing means catching fish faster than they can breed. Look up a fish.</p>
   </header>
   <div class="species-grid">
     <div class="species-main">
-      <h2>Overfishing vs overfished</h2>
-      <p>Fisheries scientists use two related terms (<a href="https://www.fisheries.noaa.gov/national/sustainable-fisheries/status-stocks-2025">NOAA Fisheries</a>):</p>
-      <ul>
-        <li><strong>Overfishing</strong> is about the catch: a stock is being harvested at a rate higher than the one that produces its maximum sustainable yield (MSY), the largest catch it can support year after year.</li>
-        <li><strong>Overfished</strong> is about the population: the stock is already too small to produce its maximum sustainable yield.</li>
-      </ul>
-      <p>The two can differ. When fishing pressure is cut, a stock stops being subject to overfishing straight away but may stay overfished for years while it rebuilds.</p>
+      <div class="look" id="look">
+        <div class="look-pick js-only">
+          <label>Where <select id="look-land">{% for l in consTool.lands %}<option value="{{ l.id }}">{{ l.name }}</option>{% endfor %}</select></label>
+          <label>Fish <select id="look-fish">{% for f in consTool.lands[0].fish %}<option{% if f == consTool.lands[0].first %} selected{% endif %}>{{ f }}</option>{% endfor %}</select></label>
+          <label>Region <select id="look-place"><option value="">All of them</option>{% for r in consTool.firstCards %}<option>{{ r.place }}</option>{% endfor %}</select></label>
+        </div>
+        <h2 class="look-title" id="look-title" aria-live="polite">Cod, Atlantic: United States</h2>
+        <ul class="look-out" id="look-out">{% for r in consTool.firstCards %}{{ card(r) }}{% endfor %}</ul>
+      </div>
+      <p class="nojs-only">Every other fish is in the list below: open “Every fish in the look-up”.</p>
+      <p>“Not known” is the official answer where scientists have not been able to say. If a fish is missing from the list, that says nothing about how it is doing.</p>
+      <details class="more-fold look-all"><summary>Every fish in the look-up, by country</summary>
+      {% for l in consTool.lands %}<h3 id="fish-{{ l.id }}">{{ l.name }}</h3>
+      <div class="table-scroll"><table class="facts look-table" data-land="{{ l.id }}">
+        <thead><tr><th scope="col">Fish</th><th scope="col">Region</th><th scope="col">Caught too fast?</th><th scope="col">Population too small?</th><th scope="col">Date and source</th></tr></thead>
+        <tbody>{% for r in l.rows %}<tr><th scope="row">{{ r.fish }}</th><td>{{ r.place }}</td><td data-v="{{ r.fast }}">{{ consTool.say(r.fast) }}{% if r.fastNote %}. <small>{{ r.fastNote }}</small>{% endif %}</td><td data-v="{{ r.small }}">{{ consTool.say(r.small) }}{% if r.smallNote %}. <small>{{ r.smallNote }}</small>{% endif %}</td><td{% if r.advice %} data-advice="{{ r.advice }}"{% endif %}>{{ r.when }}. <a href="{{ r.url }}">{{ r.src }}</a></td></tr>{% endfor %}</tbody>
+      </table></div>{% endfor %}
+      </details>
+      <details class="src-fold"><summary>Where the answers come from</summary><div class="source-note">
+        <p><strong>US.</strong> <a href="{{ consTool.lands[0].rows[0].url }}">NOAA Fisheries, stock status tables, September 30, 2026 (PDF)</a>. Pacific salmon are listed river by river, so most are left out. American lobster and striped bass are run by the states and are not in the tables. NOAA writes “Gulf of America” for the Gulf of Mexico.</p>
+        <p><strong>UK and Ireland.</strong> Assessments by the International Council for the Exploration of the Sea (ICES), from its <a href="https://sag.ices.dk/">stock database</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ICES’s words were turned into yes, no and not known. “Too small” means below the level ICES wants (MSY B-trigger). Ireland’s <a href="https://oar.marine.ie/items/49420518-9236-4dfe-aa4a-d2b379be49d8">Stock Book</a> reprints the same advice.</p>
+        <p><strong>Canada.</strong> <a href="https://open.canada.ca/data/en/dataset/49f25051-3946-426e-a589-b7063f75bbd5">2025 Sustainability Survey for Fisheries</a>. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. “Too small” means below the healthy zone.</p>
+        <p><strong>Australia.</strong> <a href="https://fish.gov.au/reports/key-results">Status of Australian Fish Stocks Reports 2024</a>, Fisheries Research and Development Corporation, <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0 AU</a>; <a href="https://www.afma.gov.au/sites/default/files/2026-01/SESSF-Species-Summaries-2026.pdf">Australian Fisheries Management Authority, 2026 (PDF)</a>; and the <a href="https://www.ccsbt.org/en/content/latest-stock-assessment">southern bluefin tuna commission</a>. Only part of the national list could be read, so barramundi, rock lobster and many others are missing.</p>
+      </div></details>
 
-      <h2>The global picture</h2>
+      <h2 id="two-questions">Two questions, not one</h2>
+      <p>“Overfishing” is about the catch: too many fish are being taken now. “Overfished” is about the population: too few are left. One can be true without the other. These are all from the US list.</p>
       <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead>
+      <table class="two-by-two">
+        <thead><tr><td></td><th scope="col">Enough fish left</th><th scope="col">Too few left</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Marine fish stocks assessed</th><td>2,570</td></tr>
-          <tr><th scope="row">Within biologically sustainable levels</th><td>64.5%</td></tr>
-          <tr><th scope="row">Overfished</th><td>35.5%</td></tr>
-          <tr><th scope="row">Share of landings from sustainable stocks</th><td>77.2%</td></tr>
-          <tr><th scope="row">Best-performing region</th><td>Northeast Pacific, 92.7% sustainable (Antarctic stocks: 100%)</td></tr>
-          <tr><th scope="row">Trend</th><td>The share of overfished stocks has risen by about 1% a year</td></tr>
+          <tr><th scope="row">Not caught too fast</th><td class="q-ok"><b>Haddock</b> Georges Bank</td><td class="q-one"><b>Atlantic cod</b> Georges Bank. No longer caught too fast, but not back yet</td></tr>
+          <tr><th scope="row">Caught too fast</th><td class="q-one"><b>Swordfish</b> Eastern Pacific. Heading for trouble</td><td class="q-both"><b>Atlantic cod</b> Western Gulf of Maine. Both problems at once</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="source-note">Source: <a href="https://www.fao.org/newsroom/detail/fao-releases-the-most-detailed-global-assessment-of-marine-fish-stocks-to-date/en">FAO, Review of the state of world marine fishery resources, 2025</a>.</p>
-      <p>Demand keeps rising. The FAO's <cite>State of World Fisheries and Aquaculture 2024</cite> reported total fisheries and aquaculture production of 223.2 million tonnes in 2022, and for the first time aquaculture (fish farming) produced more aquatic animals than wild capture: 94.4 million tonnes, or 51% (<a href="https://doi.org/10.4060/cd0683en">FAO SOFIA 2024</a>).</p>
+
+      <h2 id="world">The world: 38 in every 100</h2>
+      <p>The UN’s food agency looked at 2,665 groups of fish, called stocks. Its “overfished” is the second question: are too few fish left?</p>
+      {{ consTool.worldFish() | safe }}
+      <ul class="wf-key"><li class="k-over"><b>37.6%</b> overfished</li><li class="k-full"><b>46.9%</b> fished to the limit</li><li class="k-under"><b>15.5%</b> could take more fishing</li></ul>
+      <p>Two years earlier 35.5% were overfished, so it is getting worse. But the biggest fisheries do better: 72.6% of the fish landed came from stocks that are not overfished.</p>
+      <h3>Which seas do best?</h3>
+      <p>The share of stocks that are not overfished:</p>
+      <ul class="mpa seas">{% for r in consTool.seas %}<li><span class="mpa-name">{{ r[0] }}{% if r[2] %} <small>{{ r[2] }}</small>{% endif %}</span><span class="mpa-bar mpa-bar--plain" aria-hidden="true"><i style="width:{{ r[1] }}%"></i></span><span class="mpa-say"><b>{{ r[1] }}%</b></span></li>{% endfor %}</ul>
+      <p class="source-note">Stocks as they were in 2023. Source: FAO, <a href="https://openknowledge.fao.org/3/cd8357en/online/sofia-2026/the-status-fishery-resources.html"><cite>The State of World Fisheries and Aquaculture 2026</cite></a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
@@ -61,25 +78,73 @@ permalink: /conservation/overfishing/
         <p class="paid-note">Paid links. We publish these books and earn from purchases.</p>
       </aside>
 
-      <h2>Bycatch: the animals caught by accident</h2>
-      <p>Fishing also catches animals nobody is targeting. For some species this is the main threat:</p>
+      <h2 id="causes">Why it happens</h2>
+      <p>Fish swim across borders, and each country wants its share. Mackerel show the problem.</p>
+      <ol class="steps-line">
+        <li><b>Scientists’ advice for 2026</b> <span>No more than 174,357 tonnes</span></li>
+        <li><b>December 2025</b> <span>The UK, Norway, Iceland and the Faroe Islands agree on 299,010 tonnes, without the EU</span></li>
+        <li><b>October 2026</b> <span>All of them, with the EU and Greenland, agree on 352,938 tonnes for 2027. That is the most the scientists advise</span></li>
+        <li><b>Still open</b> <span>Who gets how much of it</span></li>
+      </ol>
+      <p><strong>Each side’s case.</strong> The UK and its three partners said the 2025 deal was a stopgap to protect a shrinking stock, and that they were willing to keep talking. The EU said it was the only party that had kept pressing for the scientists’ limit.</p>
+      <p class="source-note">Sources: agreed records for <a href="https://www.gov.scot/publications/management-of-shared-fish-stocks-coastal-state-agreed-records-2026/pages/mackerel/">2026</a> and <a href="https://www.gov.scot/publications/management-of-shared-fish-stocks-coastal-state-agreed-records-2027/pages/mackerel/">2027</a>, Scottish Government; <a href="https://oceans-and-fisheries.ec.europa.eu/news/commission-regrets-lack-progress-coastal-states-consultations-mackerel-and-calls-efforts-continue-2026-03-09_en">European Commission, March 2026</a>.</p>
+
+      <h2 id="effects">What else it harms</h2>
+      <p>Nets and hooks catch animals nobody wanted. This is called bycatch.</p>
+      <ul class="acid-who">
+        <li><b>Sharks and rays</b> <span>Overfishing threatens every one of the 391 species at risk, out of 1,199. For two in three it is the only threat (<a href="https://doi.org/10.1016/j.cub.2021.08.062">Dulvy and others, 2021</a>).</span></li>
+        <li><b>The vaquita</b> <span>Nets set for other animals have <a href="/conservation/endangered-marine-animals/">left only a few alive</a>.</span></li>
+        <li><b>Sea turtles</b> <span>They breathe air, so a net that holds one under can <a href="/sea-turtles/loggerhead-sea-turtle/">drown it</a>.</span></li>
+      </ul>
+      {{ figPhoto("purse-seine", photos["purse-seine"]) }}
+
+      <h2 id="solutions">What brings fish back</h2>
+      <p>Fish can recover when people stop taking too many. The US has rebuilt 52 stocks since 2000. In 2025 it had 15 stocks being caught too fast, the fewest it has recorded (<a href="https://www.fisheries.noaa.gov/national/sustainable-fisheries/status-stocks-2025">NOAA Fisheries</a>). On September 30, 2026, it was 14.</p>
       <ul>
-        <li><strong>Sharks and rays.</strong> A 2021 global reassessment of 1,199 species of sharks, rays and chimaeras found 391 (32.6%) threatened with extinction. Overfishing was a threat to every one of them, and the sole threat for 67.3% (<a href="https://doi.org/10.1016/j.cub.2021.08.062">Dulvy and others, <cite>Current Biology</cite>, 2021</a>).</li>
-        <li><strong>The vaquita.</strong> The world's most endangered porpoise has been driven to the edge of extinction by entanglement in gillnets in Mexico's Upper Gulf of California. See <a href="/conservation/endangered-marine-animals/">endangered marine animals</a>.</li>
-        <li><strong>The North Atlantic right whale.</strong> Researchers logged 16 entanglements in fishing gear and 8 vessel strikes affecting right whales in 2024 (<a href="https://www.wbur.org/news/2025/10/21/right-whale-population-2024-increase-threats-entanglements">WBUR, reporting New England Aquarium data</a>).</li>
+        <li><b>A limit on the catch</b>, set from a count of the fish.</li>
+        <li><b>Checks at sea and in port</b>, so that the limit holds.</li>
+        <li><b>Gear that lets other animals out.</b></li>
+        <li><b>Areas closed to fishing.</b> See <a href="/conservation/#protected">how much of the sea is protected</a>.</li>
+      </ul>
+      <p><strong>How strict should limits be?</strong> People disagree.</p>
+      <ul class="sides">
+        <li><b>US government</b> <span>A 2025 order says most American stocks are healthy, that heavy regulation and tight catch limits hold fishing crews back, and that the US imports nearly 90% of its seafood (<a href="https://www.whitehouse.gov/presidential-actions/2025/04/restoring-american-seafood-competitiveness/">White House, April 2025</a>).</span></li>
+        <li><b>Ocean Conservancy</b> <span>The campaign group says the order raises the risk of overfishing and so would weaken the industry, and that the law already allows the largest catch science calls sustainable (<a href="https://oceanconservancy.org/newsroom/press-release/2025/04/17/statement-ocean-conservancy-responds-to-executive-order-impacting-sustainable-fisheries/">Ocean Conservancy, April 2025</a>).</span></li>
       </ul>
 
-      <h2>Fisheries that recovered</h2>
-      <p>In the United States, NOAA Fisheries tracks 522 stocks and stock complexes. Its 2025 report found the overfishing list at an all-time low of 15 stocks, the overfished list unchanged at 42, and 52 stocks rebuilt since 2000 (<a href="https://www.fisheries.noaa.gov/national/sustainable-fisheries/status-stocks-2025">NOAA Fisheries, Status of Stocks 2025</a>).</p>
-      <p>The main management tools are catch limits set from stock assessments, enforcement against illegal fishing, changes to gear that reduce bycatch, and <a href="/conservation/">marine protected areas</a>.</p>
-
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
+      <h2 id="uk-ireland">Britain and Ireland</h2>
+      <p>For 2027, scientists advise catching no cod at all in the North Sea, the Irish Sea, the Celtic Sea or west of Scotland. North Sea haddock and plaice are doing well. Of the {{ consTool.lands[1].rows.length }} stocks in the look-up:</p>
+      <ul class="mpa ukie">{% for r in consTool.ukBars %}<li><span class="mpa-name">{{ r[0] }}</span><span class="mpa-bar mpa-bar--plain" aria-hidden="true"><i style="width:{{ r[1] / consTool.lands[1].rows.length * 100 }}%"></i></span><span class="mpa-say"><b>{{ r[1] }}</b></span></li>{% endfor %}</ul>
+      <p>The UK government’s own check, on 2016 to 2021 data, found that 42% of its main stocks passed both tests, and 21% could not be judged (<a href="https://moat.cefas.co.uk/pressures-from-human-activities/commercial-fish-and-shellfish/">UK Marine Strategy, 2024</a>). For 2026, 31 of 79 UK catch limits followed the scientists’ advice, and 46 did not (<a href="https://assets.publishing.service.gov.uk/media/69cba39069dd81b3f213c610/Assessing_the_sustainability_of_fishing_catch_limits_for_2026.pdf">Cefas, 2026, PDF</a>).</p>
+      <p>These figures go by sea and not by nation. No separate official list for England, Scotland, Wales or Northern Ireland could be confirmed.</p>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "cons-side.njk" %}
   </div>
 </article>
+<script>
+(function () {
+  var land = document.getElementById('look-land'), fish = document.getElementById('look-fish'), place = document.getElementById('look-place'), out = document.getElementById('look-out'), title = document.getElementById('look-title');
+  var first = { {% for l in consTool.lands %}{{ l.id }}: {{ l.first | dump | safe }}{% if not loop.last %}, {% endif %}{% endfor %} };
+  function rows(f) { return [].filter.call(document.querySelectorAll('[data-land="' + land.value + '"] tbody tr'), function (r) { return !f || r.cells[0].textContent === f; }); }
+  function fill(sel, list, chosen) { sel.textContent = ''; list.forEach(function (t) { var o = document.createElement('option'); o.value = t[0]; o.textContent = t[1]; if (t[0] === chosen) o.selected = true; sel.appendChild(o); }); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function box(q, cell) { var d = el('div', 'find find--' + cell.dataset.v), n = cell.querySelector('small'); d.appendChild(el('span', '', q)); d.appendChild(el('b', '', { yes: 'Yes', no: 'No', unknown: 'Not known' }[cell.dataset.v])); if (n) d.appendChild(el('small', '', n.textContent)); return d; }
+  function show() {
+    out.textContent = '';
+    rows(fish.value).forEach(function (r) {
+      if (place.value && r.cells[1].textContent !== place.value) return;
+      var li = el('li'), f = el('div', 'finds'), s = el('p', 'source-note'); li.appendChild(el('h3', '', r.cells[1].textContent));
+      f.appendChild(box('Caught too fast?', r.cells[2])); f.appendChild(box('Population too small?', r.cells[3])); li.appendChild(f);
+      if (r.cells[4].dataset.advice) li.appendChild(el('p', '', 'Scientists\u2019 advice: ' + r.cells[4].dataset.advice + '.'));
+      [].forEach.call(r.cells[4].childNodes, function (n) { s.appendChild(n.cloneNode(true)); }); li.appendChild(s); out.appendChild(li);
+    });
+    title.textContent = fish.value + ': ' + land.options[land.selectedIndex].text;
+  }
+  function newFish() { fill(place, [['', 'All of them']].concat(rows(fish.value).map(function (r) { var t = r.cells[1].textContent; return [t, t]; })), ''); show(); }
+  function newLand() { var seen = {}; fill(fish, rows().map(function (r) { return r.cells[0].textContent; }).filter(function (f) { return !seen[f] && (seen[f] = 1); }).map(function (f) { return [f, f]; }), first[land.value]); newFish(); }
+  land.addEventListener('change', newLand); fish.addEventListener('change', newFish); place.addEventListener('change', show);
+  if (land.value !== 'us' || fish.value !== first.us || place.value) newLand();
+})();
+</script>
