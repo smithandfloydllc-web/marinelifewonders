@@ -56,7 +56,7 @@ permalink: /conservation/overfishing/
         <thead><tr><td></td><th scope="col">Enough fish left</th><th scope="col">Too few left</th></tr></thead>
         <tbody>
           <tr><th scope="row">Not caught too fast</th><td class="q-ok"><b>Haddock</b> Georges Bank</td><td class="q-one"><b>Atlantic cod</b> Georges Bank. No longer caught too fast, but not back yet</td></tr>
-          <tr><th scope="row">Caught too fast</th><td class="q-one"><b>Swordfish</b> Eastern Pacific. Heading for trouble</td><td class="q-both"><b>Atlantic cod</b> Western Gulf of Maine. Both problems at once</td></tr>
+          <tr><th scope="row">Caught too fast</th><td class="q-one"><b>Swordfish</b> Eastern Pacific. Enough left for now, but caught too fast</td><td class="q-both"><b>Atlantic cod</b> Western Gulf of Maine. Both problems at once</td></tr>
         </tbody>
       </table>
       </div>
@@ -65,7 +65,7 @@ permalink: /conservation/overfishing/
       <p>The UN’s food agency looked at 2,665 groups of fish, called stocks. Its “overfished” is the second question: are too few fish left?</p>
       {{ consTool.worldFish() | safe }}
       <ul class="wf-key"><li class="k-over"><b>37.6%</b> overfished</li><li class="k-full"><b>46.9%</b> fished to the limit</li><li class="k-under"><b>15.5%</b> could take more fishing</li></ul>
-      <p>Two years earlier 35.5% were overfished, so it is getting worse. But the biggest fisheries do better: 72.6% of the fish landed came from stocks that are not overfished.</p>
+      <p>The report before gave 35.5%. The new one counts 95 more stocks and revises some older results, so only part of the rise may be real. The biggest fisheries do better: 72.6% of the fish landed came from stocks that are not overfished.</p>
       <h3>Which seas do best?</h3>
       <p>The share of stocks that are not overfished:</p>
       <ul class="mpa seas">{% for r in consTool.seas %}<li><span class="mpa-name">{{ r[0] }}{% if r[2] %} <small>{{ r[2] }}</small>{% endif %}</span><span class="mpa-bar mpa-bar--plain" aria-hidden="true"><i style="width:{{ r[1] }}%"></i></span><span class="mpa-say"><b>{{ r[1] }}%</b></span></li>{% endfor %}</ul>
@@ -116,7 +116,7 @@ permalink: /conservation/overfishing/
       <p>For 2027, scientists advise catching no cod at all in the North Sea, the Irish Sea, the Celtic Sea or west of Scotland. North Sea haddock and plaice are doing well. Of the {{ consTool.lands[1].rows.length }} stocks in the look-up:</p>
       <ul class="mpa ukie">{% for r in consTool.ukBars %}<li><span class="mpa-name">{{ r[0] }}</span><span class="mpa-bar mpa-bar--plain" aria-hidden="true"><i style="width:{{ r[1] / consTool.lands[1].rows.length * 100 }}%"></i></span><span class="mpa-say"><b>{{ r[1] }}</b></span></li>{% endfor %}</ul>
       <p>The UK government’s own check, on 2016 to 2021 data, found that 42% of its main stocks passed both tests, and 21% could not be judged (<a href="https://moat.cefas.co.uk/pressures-from-human-activities/commercial-fish-and-shellfish/">UK Marine Strategy, 2024</a>). For 2026, 31 of 79 UK catch limits followed the scientists’ advice, and 46 did not (<a href="https://assets.publishing.service.gov.uk/media/69cba39069dd81b3f213c610/Assessing_the_sustainability_of_fishing_catch_limits_for_2026.pdf">Cefas, 2026, PDF</a>).</p>
-      <p>These figures go by sea and not by nation. No separate official list for England, Scotland, Wales or Northern Ireland could be confirmed.</p>
+      <p>These figures go by sea and not by nation, because fish cross the borders between them.</p>
       {% include "page-tools.njk" %}
       <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>

@@ -349,6 +349,7 @@ Seven pages share one set of drawings and figures. Each answers its own question
 - **Two findings for each fish.** `fast` is the catch and `small` is the population: `yes`, `no` or `unknown`. Never work one out from the other. `unknown` shows as "Not known" and is the official answer, not a gap. Say why in `fastNote` or `smallNote` when the source does.
 - **When to look again.** NOAA's tables: every three months (put its new totals in the script first). ICES: after its advice in June and October. Canada and Australia: once a year. The pH file: each January. The list of things to join: every three months, and change `checked`.
 - **Hawaii's citation is set by the University of Hawaii.** Keep its wording, "Adapted from", and the National Science Foundation award number.
+- **The things to join stay hidden until a visitor picks a place or a month.** Without JavaScript each country folds. On paper they all print.
 - **Things to join** need an official page that shows they still run. `months` is twelve digits, January first. Give `next` only when the organizer has announced the day.
 - **The rarest animals** are drawn one by one: `low` in full color, up to `high` in pale. Give the date, the source and the range of every count. If the source gives no range, the page says so. A Red List status for an animal with a profile comes from the profile, through `consTool.redList()`.
 - **The contact page** (`src/contact.njk`) gives the email address only. The street address stays off the site.

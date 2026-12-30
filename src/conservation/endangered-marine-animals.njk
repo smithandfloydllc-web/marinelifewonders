@@ -37,7 +37,7 @@ permalink: /conservation/endangered-marine-animals/
         <h3>{{ r.name }}</h3>
         <p class="rare-count"><b>{{ r.count }}</b> {% if r.range == "none given" %}<span>(estimate; the source gives no range)</span>{% elif r.range %}<span>(estimate; range {{ r.range }})</span>{% endif %}</p>
         {{ consTool.rareCrowd(r) | safe }}
-        <dl class="rare-facts"><div><dt>Counted</dt><dd>{{ r.when }}</dd></div><div><dt>Lives</dt><dd>{{ r.where }}</dd></div><div><dt>Red List</dt><dd>{{ r.status }}</dd></div><div><dt>Why</dt><dd>{{ r.why }}</dd></div></dl>
+        <dl class="rare-facts"><div><dt>Counted</dt><dd>{{ r.when }}</dd></div><div><dt>Lives</dt><dd>{{ r.where }}</dd></div><div><dt>{{ r.statusLabel or "Red List" }}</dt><dd>{{ r.status }}</dd></div><div><dt>Why</dt><dd>{{ r.why }}</dd></div></dl>
         <p class="source-note">{% if r.note %}{{ r.note }} {% endif %}Source: <a href="{{ r.url }}">{{ r.source }}</a>.</p>
       </section>
       {% endfor %}
@@ -79,7 +79,6 @@ permalink: /conservation/endangered-marine-animals/
         <li><b>England and Wales</b> <span>The angelshark is Critically Endangered. It is against the law to harm or disturb one within 12 nautical miles (14 miles, 22 km) of the coast (<a href="https://naturalresources.wales/guidance-and-advice/environmental-topics/wildlife-and-biodiversity/angelsharks-in-wales-your-help-needed/?lang=en">Natural Resources Wales</a>). Nobody has a total.</span></li>
         <li><b>Scotland</b> <span>The flapper skate is Critically Endangered. In the Firth of Lorn, where a protected area was made for it, the estimated number rose from 403 in 2016 to 848 in 2019 (<a href="https://blogs.gov.scot/marine-scotland/2024/05/02/targeted-protection-for-critically-endangered-flapper-skate-proves-effective/">Scottish Government</a>).</span></li>
         <li><b>Ireland</b> <span>Ireland’s own Red List has both the angelshark and the flapper skate as Critically Endangered. Reports of tagged angelsharks have fallen by more than 95% since the 1980s (<a href="https://www.npws.ie/sites/default/files/publications/pdf/Red%20List%2011%20Sharks%20et%20al.pdf">Irish Red List No. 11, 2016, PDF</a>).</span></li>
-        <li><b>Northern Ireland</b> <span>No official count of a rare sea animal for Northern Ireland alone could be confirmed.</span></li>
         <li><b>Australia</b> <span>The red handfish lives nowhere else. Australia’s flatback turtle is {{ consTool.redList("flatback-sea-turtle") | replace("(assessed 1996)", "on the world list (1996)") }}, but Vulnerable under Australian law (<a href="/sea-turtles/flatback-sea-turtle/">flatback page</a>).</span></li>
       </ul>
 

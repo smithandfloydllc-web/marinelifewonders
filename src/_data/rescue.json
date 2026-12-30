@@ -1390,7 +1390,7 @@
           ]
         ],
         "press": "This number is for Adelaide and the Mount Lofty Ranges. Other districts are listed below.",
-        "unsure": "No number for sea turtles could be confirmed for South Australia. Try the National Parks office for your district, which takes calls about whales and seals.",
+        "unsure": "This page has no sea turtle number for South Australia. Try the National Parks office for your district, which takes calls about whales and seals.",
         "unsureHub": "No turtle number confirmed. Try National Parks."
       },
       "tasmania": {
@@ -1428,7 +1428,7 @@
             "Northwest Territories, Inuvik"
           ]
         ],
-        "unsure": "No number for sea turtles could be confirmed for Nunavut or the Northwest Territories. Try Fisheries and Oceans Canada, which takes calls about whales and seals.",
+        "unsure": "This page has no sea turtle number for Nunavut or the Northwest Territories. Try Fisheries and Oceans Canada, which takes calls about whales and seals.",
         "unsureHub": "No turtle number confirmed. Try Fisheries and Oceans Canada."
       }
     },

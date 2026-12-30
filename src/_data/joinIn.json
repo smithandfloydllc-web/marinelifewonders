@@ -128,6 +128,15 @@
    "name": "All of the UK",
    "list": [
     {
+     "name": "Great British Beach Clean",
+     "type": "beach clean",
+     "url": "https://www.mcsuk.org/beach-clean",
+     "say": "Clean a beach and count what you pick up.",
+     "where": "Beaches across the UK",
+     "when": "September (18 to 27 in 2026)",
+     "months": "000000001000"
+    },
+    {
      "name": "Great Eggcase Hunt",
      "type": "survey",
      "url": "https://www.sharktrust.org/citizen-science/great-eggcase-hunt",
@@ -235,6 +244,15 @@
    "id": "ni",
    "name": "Northern Ireland",
    "list": [
+    {
+     "name": "BIG Spring Clean",
+     "type": "beach clean",
+     "url": "https://www.livehereloveherecommunity.org/cgi-bin/generic?instanceID=19",
+     "say": "Hold a litter pick, on the coast or inland, and record what you collect.",
+     "where": "Across Northern Ireland",
+     "when": "March and April",
+     "months": "001100000000"
+    },
     {
      "name": "Whale Watch Ireland",
      "type": "count",

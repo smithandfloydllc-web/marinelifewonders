@@ -407,9 +407,13 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 - The sei whale moved from Endangered to Vulnerable on 3 December 2026.
 - Ireland's right whale: two more Irish sources, the 2026 cetacean checklist and the Irish Whale and Dolphin Group, both say July 2024.
 
-**Protected areas.** Protected Planet (10.01%, December 2026) also gives 46.76% for the UK and 2.36% for Ireland. The UK's own adviser uses a larger sea area, so the page takes its figures for the four nations. The Irish figure, over 9%, is from the European Environment Agency for 2022 to 2023. The US figure is Protected Planet's. NOAA's own could not be opened.
+**Protected areas.** Protected Planet (10.01%, December 2026) also gives 46.76% for the UK and 2.36% for Ireland. The UK's own adviser uses a larger sea area, so the page takes its figures for the four nations. The Irish figure, 9.4% for 2025, is from Ireland's seventh national report to the UN, supplied by the owner. The report says it includes sites still under appeal. The US figure is Protected Planet's. NOAA's own could not be opened.
 
-**Things to join, left out because they could not be confirmed.** Great British Beach Clean, Shorewatch, the Wildlife Trusts' Shoresearch, Million Mile Clean, Great British Spring Clean, the Great Nurdle Hunt, National Whale and Dolphin Watch and Redmap (sites refused); Big Seaweed Search (newest dated notice July 2025); Great Reef Census and Reef Check Australia (empty pages). Do not link to romm.ca: its home page carries casino text.
+**Things to join, left out because they could not be confirmed.** Shorewatch, the Wildlife Trusts' Shoresearch, Million Mile Clean, Great British Spring Clean, the Great Nurdle Hunt, National Whale and Dolphin Watch and Redmap (sites refused); Big Seaweed Search (newest dated notice July 2025); Great Reef Census and Reef Check Australia (empty pages). Do not link to romm.ca: its home page carries casino text.
+
+**Supplied by the owner after review.** The Great British Beach Clean (Nation.Cymru, September 18, 2026, gives the dates and the address of the organizer's page; mcsuk.org refuses us, so it is linked and never requested) and the BIG Spring Clean in Northern Ireland (its own page, read).
+
+**The rise in overfishing, 35.5% to 37.6%.** FAO says the change "reflects both assessment revisions and the inclusion of new records". Its new method came in with the 2025 report, so both figures use it. The page says the new report counts 95 more stocks (2,665 against 2,570) and revises some older results, and does not say the method changed between them.
 
 **One slip.** After one address of the Queensland fisheries department refused, a request already waiting went to its older address, daf.qld.gov.au, which refused too. The shared function counts these as two sites. It now also treats an empty 202 answer as a refusal.
 

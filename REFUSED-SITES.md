@@ -6,6 +6,8 @@ The research rule: the first refusal, block or dropped connection from a site en
 
 Match the whole site, not one page: `nature.scot` covers every address that ends in it.
 
+**noaa.gov is refused as a whole.** Reuse NOAA facts that are already on the site. If a page needs a new one, put the page address and the question in a list in the report, and the owner will read it in a browser.
+
 ## Refused in batches 1 to 3
 
 - 10tv.com
