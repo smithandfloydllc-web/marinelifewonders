@@ -273,7 +273,7 @@
         { "label": "Typical adult", "value": "6½", "unit": "ft", "note": "2 meters, nose to tail" },
         { "label": "Average weight", "value": "860", "unit": "lb", "note": "390 kilograms" },
         { "label": "Heaviest weighed", "value": "2,016", "unit": "lb", "note": "914 kg, Wales, 1988" },
-        { "label": "Deepest dive", "value": "4,199", "unit": "ft", "note": "1,280 meters" }
+        { "label": "Deepest dive", "value": "4,409", "unit": "ft", "note": "1,344 meters, from a tag. In a scientific paper: 4,199 ft (1,280 m)" }
       ]
     },
     "you": { "totalM": 2, "totalFt": "6 ft 7 in", "recordM": 2.9, "recordFt": "9 ft 6 in", "cm": 170, "feet": 5, "inches": 7 },
@@ -338,13 +338,13 @@
     ],
     "depth": {
       "title": "How deep does a leatherback dive?",
-      "maxFt": 4199,
+      "maxFt": 4409,
       "marks": [
         { "ft": 0, "label": "Surface" },
         { "ft": 984, "label": "984 ft (300 m)", "text": "99.6% of 26,146 recorded dives were shallower than this" },
-        { "ft": 4199, "label": "4,199 ft (1,280 m)", "text": "Deepest dive in a scientific paper", "hit": true }
+        { "ft": 4409, "label": "4,409 ft (1,344 m)", "text": "Deepest dive on record", "hit": true }
       ],
-      "note": "From satellite tags. The longest dive on record, 86.5 minutes, went to 3,891 feet (1,186 m). NOAA rounds the deepest dive to nearly 4,000 feet."
+      "note": "All from tags. The Nature Conservancy reported the deepest in 2024. The deepest dive in a scientific paper is 4,199 feet (1,280 m). The longest dive on record, 86.5 minutes, went to 3,891 feet (1,186 m). NOAA gives nearly 4,000 feet as the deepest."
     },
     "regions": [
       { "name": "Northwest Atlantic", "note": "Florida, the Caribbean, the Guianas", "females": "20,659", "iucn": "Endangered (2019)" },

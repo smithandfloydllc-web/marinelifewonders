@@ -117,6 +117,7 @@ for (const [animal, places] of Object.entries(rescue.cards)) for (const [place, 
 const mainText = (html) => {
   const a = html.indexOf('<main'), b = html.indexOf('</main>');
   return html.slice(a, b)
+    .replace(/<a class="term"[^>]*>([^<]*)<\/a>/g, '$1') // A dotted glossary word is the same word.
     .replace(/<(script|style|svg|aside|noscript)\b[\s\S]*?<\/\1>/g, ' ')
     .replace(/<section class="quiz"[\s\S]*?<\/section>/g, ' ')
     .replace(/<details class="cite"[\s\S]*?<\/details>/g, ' ')
@@ -222,6 +223,16 @@ for (const c of JSON.parse(fs.readFileSync('src/_data/careers.json', 'utf8')).co
   }
 }
 if (passed.length) console.warn(`check: WARNING, career dates that have passed. Read each program's page and update src/_data/careers.json:\n  ${passed.join('\n  ')}`);
+
+// Glossary: every word opens in place on at least one guide, or is marked `lookup` (kept for people who look it up).
+const wordLinks = new Set(files.flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(/class="term" href="\/glossary\/#([\w-]+)"/g)].map((m) => m[1])));
+const words = JSON.parse(fs.readFileSync('src/_data/glossary.json', 'utf8'));
+for (const g of words) {
+  if (!g.src || !g.kind) errors.push(`glossary.json: ${g.id} has no source or no kind`);
+  if (g.nolink) continue;
+  if (g.lookup && wordLinks.has(g.id)) errors.push(`glossary.json: ${g.id} is linked on a page now, so remove its "lookup"`);
+  if (!g.lookup && !wordLinks.has(g.id)) errors.push(`glossary.json: no page uses "${g.term}" any more. Mark it "lookup" or take it out`);
+}
 
 // Permanent redirects (MOVED in worker.js).
 const moved = [...(fs.readFileSync('worker.js', 'utf8').match(/const MOVED = \{([\s\S]*?)\n\};/) || [, ''])[1].matchAll(/'([^']+)': '([^']+)'/g)];

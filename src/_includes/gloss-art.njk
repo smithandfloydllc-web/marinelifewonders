@@ -1,0 +1,46 @@
+{# Small drawings for the glossary. Drawing: Marine Life Wonders, made from written descriptions, never traced.
+   Red marks the part the word means. key: an id in src/_data/glossary.json. Prints nothing when there is no drawing. #}
+{%- set W = "#4b7389" -%}{%- set L = "#8db0be" -%}{%- set R = "#c4513a" -%}{%- set K = "#071D2B" -%}{%- set SEA = "#83C5BE" -%}
+{# A baleen whale from the side, head to the left. #}
+{% macro whale(o) %}<path d="M6 40C14 27 34 21 56 21C78 21 96 27 111 34C100 42 80 50 52 51C28 52 10 48 6 40Z" fill="{{ W }}"/><path d="M8 43C24 47 46 45 60 41C64 47 58 50.5 50 51C28 52 12 49 8 43Z" fill="{{ L }}"/>
+<path d="M108 34L117 24C119 30 117 34 115 36C118 38 120 42 118 47Z" fill="{{ R if o == "fluke" else W }}"/><path d="M82 25C86 19 90 18 93 18.6C90.6 22 90.8 25 92.6 28.6Z" fill="{{ R if o == "dorsal" else W }}"/><path d="M44 44C46 52 52 58 61 61C58 53 55 48 53 43Z" fill="{{ R if o == "flipper" else "#3a5d70" }}"/>
+<path d="M6 40C20 42 30 41 40 36" fill="none" stroke="{{ K }}" stroke-width="1.2"/><circle cx="42" cy="34" r="1.5" fill="{{ K }}"/>{% endmacro %}
+{# A toothed whale's head, cut to show what is inside. #}
+{% macro head() %}<path d="M4 44C10 40 22 38 30 34C34 18 52 10 78 10H118V62H74C52 62 34 56 22 51C14 49 8 48 4 44Z" fill="{{ W }}"/><path d="M4 44C22 47 40 47 54 44" fill="none" stroke="{{ K }}" stroke-width="1.4"/><circle cx="62" cy="38" r="2.2" fill="{{ K }}"/>{% endmacro %}
+{# The sea surface with a small whale doing something. #}
+{% macro waves(y) %}<path d="M0 {{ y }}Q7.5 {{ y - 4 }} 15 {{ y }}T30 {{ y }}T45 {{ y }}T60 {{ y }}T75 {{ y }}T90 {{ y }}T105 {{ y }}T120 {{ y }}V70H0Z" fill="{{ SEA }}"/>{% endmacro %}
+{% macro small(t, fill) %}<g transform="{{ t }}"><path d="M0 0C6 -9 22 -12 36 -10C46 -8 54 -4 60 0C52 6 38 10 22 9C10 8 2 5 0 0Z" fill="{{ fill or W }}"/><path d="M58 0L66 -7C67 -2 66 2 67 7Z" fill="{{ fill or W }}"/><path d="M36 -10L42 -16C42 -12 43 -10 45 -8Z" fill="{{ fill or W }}"/><path d="M1 3C10 9 24 10 34 7C24 5 10 5 1 3Z" fill="{{ L }}"/></g>{% endmacro %}
+{# The five layers, to scale, with one marked. top and foot in meters. #}
+{% macro zone(top, foot) %}<path d="M36 5Q42 1 48 5T60 5T72 5T84 5V68H36Z" fill="{{ SEA }}"/><rect x="36" y="{{ (5 + top / 10935 * 63) | round(1) }}" width="48" height="{{ ((foot - top) / 10935 * 63) | round(1) }}" fill="{{ R }}"/>{% endmacro %}
+{# A turtle from above, head to the left. #}
+{% macro turtle(o) %}{% set f = R if o == "flipper" else "#5f7f4d" %}<g fill="{{ f }}"><path d="M42 22C36 10 26 4 16 4C22 10 28 20 36 28Z"/><path d="M42 48C36 60 26 66 16 66C22 60 28 50 36 42Z"/><path d="M84 24C92 18 98 18 102 20C97 25 92 28 88 30ZM84 46C92 52 98 52 102 50C97 45 92 42 88 40Z"/></g><path d="M32 35C28 29 20 29 16 35C20 41 28 41 32 35Z" fill="#5f7f4d"/>
+<path d="M30 35C34 18 54 12 70 16C84 20 92 28 94 35C92 42 84 50 70 54C54 58 34 52 30 35Z" fill="{{ R if o == "shell" else "#8a6a3c" }}"/><g fill="none" stroke="#f3ece0" stroke-width="1.1"><path d="M40 28H86M40 42H86M46 28L42 35L46 42M58 28L54 35L58 42M70 28L66 35L70 42M81 28L78 35L81 42M44 28L41 21M56 28L55 16M69 28L70 17M81 28L83 21M44 42L41 49M56 42L55 54M69 42L70 53M81 42L83 49"/></g>{% if o == "scute" %}<path d="M58 28H70L66 35L70 42H58L54 35Z" fill="{{ R }}" stroke="#f3ece0" stroke-width="1.1"/>{% endif %}{% endmacro %}
+{% macro glossArt(key) %}{% set art %}
+{%- if key == "fluke" %}{{ whale("fluke") }}
+{%- elif key == "dorsal-fin" %}{{ whale("dorsal") }}
+{%- elif key in ["pectoral-fin", "flipper"] %}{{ whale("flipper") }}
+{%- elif key == "blowhole" %}{{ whale("") }}<path d="M47 21.6C48 19.6 52 19.6 53 21.2" fill="none" stroke="{{ R }}" stroke-width="3" stroke-linecap="round"/><path d="M50 17V8M47 17C45 11 41 8 37 7M53 17C55 11 59 8 63 7" fill="none" stroke="{{ L }}" stroke-width="1.6" stroke-linecap="round"/>
+{%- elif key == "baleen" %}<path d="M4 34C22 18 56 8 118 8V24C80 22 40 28 4 34Z" fill="{{ W }}"/><path d="M4 38C26 60 70 66 118 62V50C70 54 34 50 4 38Z" fill="{{ L }}"/><g stroke="{{ R }}" stroke-width="2.6" stroke-linecap="round">{% for x in range(26, 114, 6) %}<path d="M{{ x }} {{ (33 - x * 0.1) | round(1) }}L{{ x + 1 }} {{ (36 + x * 0.05) | round(1) }}"/>{% endfor %}</g>
+{%- elif key == "melon" %}{{ head() }}<ellipse cx="50" cy="26" rx="14" ry="8.5" transform="rotate(-24 50 26)" fill="{{ R }}"/>
+{%- elif key == "echolocation" %}{{ small("translate(66 38) scale(.78)") }}<g fill="none" stroke="{{ R }}" stroke-width="1.8" stroke-linecap="round"><path d="M56 30Q51 38 56 46M46 27Q40 38 46 49M36 24Q29 38 36 52"/></g><path d="M8 38C13 33 20 33 25 38C20 43 13 43 8 38ZM24 38L30 34V42Z" fill="#5f7f4d"/>
+{%- elif key == "carapace" %}{{ turtle("shell") }}
+{%- elif key == "scute" %}{{ turtle("scute") }}
+{%- elif key == "sunlight-zone" %}{{ zone(0, 200) }}
+{%- elif key == "twilight-zone" %}{{ zone(200, 1000) }}
+{%- elif key == "midnight-zone" %}{{ zone(1000, 4000) }}
+{%- elif key == "abyssal-zone" %}{{ zone(4000, 6000) }}
+{%- elif key == "hadal-zone" %}{{ zone(6000, 10935) }}
+{%- elif key == "breaching" %}{{ waves(52) }}{{ small("translate(24 16) rotate(38) scale(.86)") }}{{ waves(58) }}
+{%- elif key == "spyhopping" %}{{ waves(46) }}{{ small("translate(60 10) rotate(90) scale(.9)") }}{{ waves(50) }}
+{%- elif key == "lobtailing" %}{{ waves(46) }}<path d="M54 56C55 40 57 32 59 24L64 24C65 34 67 44 70 56Z" fill="{{ W }}"/><path d="M61.5 26C52 24 42 17 36 10C48 10 58 13 61.5 18C65 13 75 10 87 10C81 17 71 24 61.5 26Z" fill="{{ R }}"/>{{ waves(52) }}
+{%- elif key == "porpoising" %}{{ waves(50) }}<path d="M8 50Q28 8 50 44T96 50" fill="none" stroke="{{ L }}" stroke-width="1.6" stroke-dasharray="3 4"/>{{ small("translate(30 22) rotate(-8) scale(.62)") }}
+{%- elif key == "bubble-net-feeding" %}{{ waves(14) }}<g fill="none" stroke="#fff" stroke-width="1.8">{% for p in [[28, 58], [36, 62], [47, 64], [59, 65], [71, 64], [82, 62], [90, 58], [30, 46], [88, 46], [33, 35], [85, 35], [36, 25], [82, 25]] %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="2.6"/>{% endfor %}</g><g fill="{{ R }}">{% for p in [[52, 26], [62, 23], [70, 28], [56, 34], [66, 36]] %}<path d="M{{ p[0] }} {{ p[1] }}q4 -3 8 0l3 -2v4l-3 -2q-4 3 -8 0Z"/>{% endfor %}</g>{{ small("translate(59 44) rotate(80) scale(.36)") }}
+{%- elif key == "trench" %}<rect width="120" height="70" fill="{{ SEA }}"/><path d="M0 34C20 32 40 34 52 40L60 66L70 40C84 32 104 34 120 32V70H0Z" fill="#8a7355"/><path d="M52 40L60 66L70 40" fill="none" stroke="{{ R }}" stroke-width="2.6"/>
+{%- elif key == "seamount" %}<rect width="120" height="70" fill="{{ SEA }}"/><path d="M0 62C20 62 36 58 48 34C53 25 65 25 70 34C82 58 100 62 120 62V70H0Z" fill="#8a7355"/><path d="M34 57C41 50 45 41 48 34C53 25 65 25 70 34C74 43 79 51 86 57" fill="none" stroke="{{ R }}" stroke-width="2.6"/>
+{%- elif key == "continental-shelf" %}<path d="M30 12H120V70H30Z" fill="{{ SEA }}"/><path d="M0 8H28L36 20L78 25L98 62H120V70H0Z" fill="#8a7355"/><path d="M36 20L78 25" stroke="{{ R }}" stroke-width="3.4"/>
+{%- elif key == "abyssal-plain" %}<path d="M20 12H120V70H20Z" fill="{{ SEA }}"/><path d="M0 8H18L24 18L38 21L52 60H120V70H0Z" fill="#8a7355"/><path d="M52 60H120" stroke="{{ R }}" stroke-width="3.4"/>
+{%- elif key == "hydrothermal-vent" %}<rect width="120" height="70" fill="{{ SEA }}"/><path d="M50 26C46 18 54 14 50 6C58 6 66 6 72 2C68 12 74 18 66 26Z" fill="#46525a"/><path d="M0 62C24 60 40 60 46 58L51 26H65L71 58C80 60 100 60 120 62V70H0Z" fill="#8a7355"/><path d="M51 26H65" stroke="{{ R }}" stroke-width="3.4"/>
+{%- elif key == "saddle-patch" %}<path d="M6 42C14 30 34 25 54 25C56 14 60 6 66 3C67 12 69 20 74 27C90 30 102 36 110 41C98 50 76 56 50 56C26 56 10 51 6 42Z" fill="{{ K }}"/><path d="M107 41L117 34C117 40 117 44 118 50Z" fill="{{ K }}"/><path d="M8 45C22 51 42 50 58 47C62 53 56 56 48 56C26 56 12 52 8 45Z" fill="#fff"/><ellipse cx="29" cy="36" rx="6" ry="2.6" transform="rotate(-10 29 36)" fill="#fff"/><path d="M70 28C78 29 88 32 92 36C84 38 76 35 72 32Z" fill="{{ R }}"/>
+{%- elif key == "tubercle" %}<path d="M4 40C16 26 44 16 78 12H118V54H60C36 54 14 50 4 40Z" fill="{{ W }}"/><path d="M4 41C30 44 54 42 74 34" fill="none" stroke="{{ K }}" stroke-width="1.4"/><g fill="{{ R }}">{% for p in [[18, 32], [28, 27], [39, 23], [50, 20], [24, 37], [36, 32], [48, 28]] %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="2.6"/>{% endfor %}</g>
+{%- elif key == "photophore" %}<path d="M8 34C20 20 48 16 70 20C82 22 92 28 98 33L114 22C112 32 112 38 114 48L98 37C88 46 70 52 50 52C28 52 12 44 8 34Z" fill="#39454f"/><circle cx="22" cy="31" r="4" fill="#fff"/><circle cx="22" cy="31" r="2.2" fill="{{ K }}"/><g fill="{{ R }}">{% for x in range(28, 90, 8) %}<circle cx="{{ x }}" cy="{{ 46 if x < 70 else 42 }}" r="2.2"/>{% endfor %}</g>
+{%- endif %}{% endset %}{% if art | trim %}<svg class="gl-art" viewBox="0 0 120 70" aria-hidden="true">{{ art | trim | safe }}</svg>{% endif %}{% endmacro %}

@@ -1,570 +1,2606 @@
 [
-  {
-    "id": "abyssal-zone",
-    "term": "Abyssal zone",
-    "def": "The ocean layer from 4,000 to 6,000 meters deep, also called the abyssopelagic zone. It is pitch black and near freezing.",
-    "see": [
-      "Ocean zones",
-      "/ocean-zones/"
-    ],
-    "match": [
-      "abyssal zone",
-      "abyssopelagic zone"
-    ],
-    "src": [
-      "NOAA, Layers of the Ocean",
-      "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
-    ]
-  },
-  {
-    "id": "baleen",
-    "term": "Baleen",
-    "def": "Plates made of keratin, the same material as fingernails, that hang from the upper jaw of baleen whales and strain small prey such as krill from the water.",
-    "see": [
-      "Types of whales",
-      "/marine-mammals/types-of-whales/"
-    ],
-    "match": [
-      "baleen plates",
-      "baleen"
-    ],
-    "src": [
-      "NOAA Ocean Today, Whale Anatomy",
-      "https://oceantoday.noaa.gov/whaleanatomy/"
-    ]
-  },
-  {
-    "id": "baleen-whale",
-    "term": "Baleen whale",
-    "def": "A whale that feeds by filtering small prey through baleen instead of catching it with teeth. Blue whales and humpback whales are baleen whales.",
-    "see": [
-      "Types of whales",
-      "/marine-mammals/types-of-whales/"
-    ],
-    "match": [
-      "baleen whales",
-      "baleen whale"
-    ],
-    "src": [
-      "NOAA Fisheries, Whales",
-      "https://www.fisheries.noaa.gov/whales"
-    ]
-  },
-  {
-    "id": "bioluminescence",
-    "term": "Bioluminescence",
-    "def": "Light made by a living thing. In the deep sea, where little or no sunlight reaches, many animals make their own light to hunt, hide or signal.",
-    "see": [
-      "Deep sea creatures",
-      "/deep-sea/"
-    ],
-    "match": [
-      "bioluminescence",
-      "bioluminescent"
-    ],
-    "src": [
-      "NOAA Ocean Service, What is bioluminescence?",
-      "https://oceanservice.noaa.gov/facts/biolum.html"
-    ]
-  },
-  {
-    "id": "blowhole",
-    "term": "Blowhole",
-    "def": "The nostril on top of a whale's or dolphin's head, used to breathe at the surface. Baleen whales have two blowholes and toothed whales have one.",
-    "see": [
-      "Types of whales",
-      "/marine-mammals/types-of-whales/"
-    ],
-    "match": [
-      "blowholes",
-      "blowhole"
-    ],
-    "src": [
-      "NOAA Ocean Today, Whale Anatomy",
-      "https://oceantoday.noaa.gov/whaleanatomy/"
-    ]
-  },
-  {
-    "id": "bycatch",
-    "term": "Bycatch",
-    "def": "Animals caught by accident in fishing gear meant for other species. It is a major threat to sea turtles and many marine mammals.",
-    "see": [
-      "Loggerhead sea turtle",
-      "/sea-turtles/loggerhead-sea-turtle/"
-    ],
-    "match": [
-      "bycatch"
-    ],
-    "src": [
-      "NOAA Fisheries, Understanding Bycatch",
-      "https://www.fisheries.noaa.gov/insight/understanding-bycatch"
-    ]
-  },
-  {
-    "id": "cetacean",
-    "term": "Cetacean",
-    "def": "A whale, dolphin or porpoise. Cetaceans are marine mammals that spend their entire lives in the water.",
-    "see": [
-      "Marine mammals",
-      "/marine-mammals/"
-    ],
-    "match": [
-      "cetaceans",
-      "cetacean"
-    ],
-    "src": [
-      "NOAA Education, Marine Mammals",
-      "https://www.noaa.gov/education/resource-collections/marine-life/marine-mammals"
-    ]
-  },
-  {
-    "id": "chemosynthesis",
-    "term": "Chemosynthesis",
-    "def": "Making food from chemical energy instead of sunlight. Microbes at hydrothermal vents do this, and they are the base of the food web there.",
-    "see": [
-      "Deep sea creatures",
-      "/deep-sea/"
-    ],
-    "match": [
-      "chemosynthesis",
-      "chemosynthetic"
-    ],
-    "src": [
-      "NOAA Ocean Exploration",
-      "https://oceanexplorer.noaa.gov/facts/photochemo.html"
-    ]
-  },
-  {
-    "id": "data-deficient",
-    "term": "Data Deficient",
-    "def": "An IUCN Red List category meaning there is not enough information to judge a species' risk of extinction. It does not mean the species is safe.",
-    "see": [
-      "Orca",
-      "/marine-mammals/orca/"
-    ],
-    "match": [
-      "Data Deficient"
-    ],
-    "src": [
-      "IUCN Red List Categories and Criteria",
-      "https://portals.iucn.org/library/efiles/documents/RL-2001-001-2nd.pdf"
-    ]
-  },
-  {
-    "id": "echolocation",
-    "term": "Echolocation",
-    "def": "Finding objects by making sounds and listening for the echoes. Toothed whales, including dolphins and sperm whales, use it to find prey.",
-    "see": [
-      "Sperm whale",
-      "/marine-mammals/sperm-whale/"
-    ],
-    "match": [
-      "echolocation",
-      "echolocate"
-    ],
-    "src": [
-      "Woods Hole Oceanographic Institution, dolphin biosonar",
-      "https://www.whoi.edu/press-room/news-release/dolphin-biosonar/"
-    ]
-  },
-  {
-    "id": "ecotype",
-    "term": "Ecotype",
-    "def": "A population within a species that differs from others in diet, behavior or appearance. Orcas in the North Pacific have three main ecotypes: resident, transient and offshore.",
-    "see": [
-      "Orca",
-      "/marine-mammals/orca/"
-    ],
-    "match": [
-      "ecotypes",
-      "ecotype"
-    ],
-    "src": [
-      "NOAA Fisheries, Killer Whale",
-      "https://www.fisheries.noaa.gov/species/killer-whale"
-    ]
-  },
-  {
-    "id": "endangered-species-act",
-    "term": "Endangered Species Act",
-    "def": "The United States law that protects species listed as endangered or threatened and aims to conserve the ecosystems they depend on.",
-    "see": [
-      "Endangered marine animals",
-      "/conservation/endangered-marine-animals/"
-    ],
-    "match": [
-      "Endangered Species Act"
-    ],
-    "src": [
-      "NOAA Fisheries, Endangered Species Act",
-      "https://www.fisheries.noaa.gov/national/endangered-species-conservation/endangered-species-act"
-    ]
-  },
-  {
-    "id": "fluke",
-    "term": "Fluke",
-    "def": "One of the two lobes of a whale's tail. Whales swim by moving their flukes up and down.",
-    "see": [
-      "Manatee vs dugong",
-      "/compare/manatee-vs-dugong/"
-    ],
-    "match": [
-      "flukes",
-      "fluke"
-    ],
-    "src": [
-      "NOAA Ocean Today, Whale Anatomy",
-      "https://oceantoday.noaa.gov/whaleanatomy/"
-    ]
-  },
-  {
-    "id": "hadal-zone",
-    "term": "Hadal zone",
-    "def": "The deepest ocean layer, below 6,000 meters, which exists only in ocean trenches. It is also called the hadalpelagic zone.",
-    "see": [
-      "Ocean zones",
-      "/ocean-zones/"
-    ],
-    "match": [
-      "hadal zone",
-      "hadalpelagic zone"
-    ],
-    "src": [
-      "NOAA, Layers of the Ocean",
-      "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
-    ]
-  },
-  {
-    "id": "hatchling",
-    "term": "Hatchling",
-    "def": "A newly hatched animal. Sea turtle hatchlings dig out of the nest together and crawl to the sea with no help from a parent.",
-    "see": [
-      "Sea turtle life cycle",
-      "/sea-turtles/life-cycle/"
-    ],
-    "match": [
-      "hatchlings",
-      "hatchling"
-    ],
-    "src": [
-      "US National Park Service",
-      "https://www.nps.gov/pais/learn/nature/nesting-and-emerging-habits.htm"
-    ]
-  },
-  {
-    "id": "hydrothermal-vent",
-    "term": "Hydrothermal vent",
-    "def": "An opening in the seafloor that releases water heated inside the Earth's crust and rich in dissolved minerals.",
-    "see": [
-      "Deep sea creatures",
-      "/deep-sea/"
-    ],
-    "match": [
-      "hydrothermal vents",
-      "hydrothermal vent"
-    ],
-    "src": [
-      "NOAA Ocean Service, What is a hydrothermal vent?",
-      "https://oceanservice.noaa.gov/facts/vents.html"
-    ]
-  },
-  {
-    "id": "iucn-red-list",
-    "term": "IUCN Red List",
-    "def": "The global list of species' risk of extinction, kept by the International Union for Conservation of Nature. Its nine categories include a scale of risk from Least Concern to Extinct, plus Data Deficient and Not Evaluated.",
-    "see": [
-      "Editorial standards",
-      "/editorial-standards/"
-    ],
-    "match": [
-      "IUCN Red List"
-    ],
-    "src": [
-      "IUCN Red List, FAQs",
-      "https://www.iucnredlist.org/about/faqs"
-    ]
-  },
-  {
-    "id": "krill",
-    "term": "Krill",
-    "def": "Small, shrimp-like crustaceans that swim in huge swarms. They are the main food of blue whales.",
-    "see": [
-      "Blue whale",
-      "/marine-mammals/blue-whale/"
-    ],
-    "match": [
-      "krill"
-    ],
-    "src": [
-      "NOAA Fisheries, Blue Whale",
-      "https://www.fisheries.noaa.gov/species/blue-whale"
-    ]
-  },
-  {
-    "id": "marine-mammal",
-    "term": "Marine mammal",
-    "def": "A mammal that relies on the ocean to survive. Whales, dolphins, seals, sea lions, manatees, sea otters and polar bears are marine mammals.",
-    "see": [
-      "Marine mammals",
-      "/marine-mammals/"
-    ],
-    "match": [
-      "marine mammals",
-      "marine mammal"
-    ],
-    "src": [
-      "NOAA Fisheries, Marine Mammal Protection",
-      "https://www.fisheries.noaa.gov/topic/marine-mammal-protection"
-    ]
-  },
-  {
-    "id": "marine-snow",
-    "term": "Marine snow",
-    "def": "Bits of dead plankton, waste and other material that drift down from the upper ocean. It is the main food supply for much of the deep sea.",
-    "see": [
-      "Deep sea creatures",
-      "/deep-sea/"
-    ],
-    "match": [
-      "marine snow"
-    ],
-    "src": [
-      "NOAA Ocean Service, What is marine snow?",
-      "https://oceanservice.noaa.gov/facts/marinesnow.html"
-    ]
-  },
-  {
-    "id": "midnight-zone",
-    "term": "Midnight zone",
-    "def": "The ocean layer from 1,000 to 4,000 meters deep, also called the bathypelagic zone. It is in constant darkness.",
-    "see": [
-      "Ocean zones",
-      "/ocean-zones/"
-    ],
-    "match": [
-      "midnight zone",
-      "bathypelagic zone"
-    ],
-    "src": [
-      "NOAA, Layers of the Ocean",
-      "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
-    ]
-  },
-  {
-    "id": "migration",
-    "term": "Migration",
-    "def": "A regular journey between places, usually between feeding areas and breeding areas. Many whales and sea turtles migrate thousands of miles.",
-    "see": [
-      "Humpback whale",
-      "/marine-mammals/humpback-whale/"
-    ],
-    "match": [
-      "migration"
-    ],
-    "src": [
-      "NOAA Fisheries, Humpback Whale",
-      "https://www.fisheries.noaa.gov/species/humpback-whale"
-    ]
-  },
-  {
-    "id": "phytoplankton",
-    "term": "Phytoplankton",
-    "def": "Microscopic drifting organisms that, like plants, make food from sunlight. They are the base of many ocean food webs.",
-    "see": [
-      "Marine biology",
-      "/marine-biology/"
-    ],
-    "match": [
-      "phytoplankton"
-    ],
-    "src": [
-      "NOAA Ocean Service, What are phytoplankton?",
-      "https://oceanservice.noaa.gov/facts/phyto.html"
-    ]
-  },
-  {
-    "id": "pinniped",
-    "term": "Pinniped",
-    "def": "A seal, sea lion or walrus. Pinnipeds live mostly in the water but come onto land or ice to rest, give birth and molt.",
-    "see": [
-      "Marine mammals",
-      "/marine-mammals/"
-    ],
-    "match": [
-      "pinnipeds",
-      "pinniped"
-    ],
-    "src": [
-      "NOAA Education, Marine Mammals",
-      "https://www.noaa.gov/education/resource-collections/marine-life/marine-mammals"
-    ]
-  },
-  {
-    "id": "plankton",
-    "term": "Plankton",
-    "def": "Living things that drift with the currents because they cannot swim strongly enough to move against them. Most are tiny, but many jellyfish are plankton too.",
-    "see": [
-      "Marine biology",
-      "/marine-biology/"
-    ],
-    "match": [
-      "plankton"
-    ],
-    "src": [
-      "NOAA Ocean Service, What are plankton?",
-      "https://oceanservice.noaa.gov/facts/plankton.html"
-    ]
-  },
-  {
-    "id": "pod",
-    "term": "Pod",
-    "def": "A group of whales or dolphins that live and travel together. An orca pod is a family group related through the mothers.",
-    "see": [
-      "Orca",
-      "/marine-mammals/orca/"
-    ],
-    "match": [
-      "pods",
-      "pod"
-    ],
-    "src": [
-      "NOAA Fisheries, Killer Whale",
-      "https://www.fisheries.noaa.gov/species/killer-whale"
-    ]
-  },
-  {
-    "id": "rorqual",
-    "term": "Rorqual",
-    "def": "A family of baleen whales with pleated throats that expand to take in huge mouthfuls of water and prey. Blue whales and humpback whales are rorquals.",
-    "see": [
-      "Blue whale",
-      "/marine-mammals/blue-whale/"
-    ],
-    "match": [
-      "rorquals",
-      "rorqual"
-    ],
-    "src": [
-      "NOAA Fisheries, Blue Whale",
-      "https://www.fisheries.noaa.gov/species/blue-whale"
-    ]
-  },
-  {
-    "id": "scute",
-    "term": "Scute",
-    "def": "One of the hard plates that cover the shell of every sea turtle except the leatherback. Counting scutes is one way to tell species apart.",
-    "see": [
-      "Sea turtle identifier",
-      "/tools/sea-turtle-identifier/"
-    ],
-    "match": [
-      "scutes",
-      "scute"
-    ],
-    "src": [
-      "NOAA Fisheries, Leatherback Turtle",
-      "https://www.fisheries.noaa.gov/species/leatherback-turtle"
-    ]
-  },
-  {
-    "id": "sirenian",
-    "term": "Sirenian",
-    "def": "A manatee or dugong. Sirenians are plant-eating marine mammals, sometimes called sea cows.",
-    "see": [
-      "Manatee",
-      "/marine-mammals/manatee/"
-    ],
-    "match": [
-      "sirenians",
-      "sirenian"
-    ],
-    "src": [
-      "US Fish and Wildlife Service, Manatee",
-      "https://www.fws.gov/species/manatee-trichechus-manatus"
-    ]
-  },
-  {
-    "id": "sunlight-zone",
-    "term": "Sunlight zone",
-    "def": "The top ocean layer, from the surface to 200 meters, also called the epipelagic zone. Most of the ocean's visible light is found here.",
-    "see": [
-      "Ocean zones",
-      "/ocean-zones/"
-    ],
-    "match": [
-      "sunlight zone",
-      "epipelagic zone"
-    ],
-    "src": [
-      "NOAA, Layers of the Ocean",
-      "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
-    ]
-  },
-  {
-    "id": "toothed-whale",
-    "term": "Toothed whale",
-    "def": "A whale that has teeth and hunts individual prey such as fish and squid. Dolphins, porpoises, orcas, belugas and sperm whales are toothed whales.",
-    "see": [
-      "Types of whales",
-      "/marine-mammals/types-of-whales/"
-    ],
-    "match": [
-      "toothed whales",
-      "toothed whale"
-    ],
-    "src": [
-      "NOAA Fisheries, Whales",
-      "https://www.fisheries.noaa.gov/whales"
-    ]
-  },
-  {
-    "id": "trench",
-    "term": "Trench",
-    "def": "A long, narrow and very deep valley in the seafloor. The Mariana Trench holds the deepest known point in the ocean.",
-    "see": [
-      "Mariana Trench animals",
-      "/deep-sea/mariana-trench-animals/"
-    ],
-    "match": [
-      "ocean trenches",
-      "ocean trench"
-    ],
-    "src": [
-      "Woods Hole Oceanographic Institution, Ocean Trenches",
-      "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/seafloor-below/ocean-trenches/"
-    ]
-  },
-  {
-    "id": "twilight-zone",
-    "term": "Twilight zone",
-    "def": "The ocean layer from 200 to 1,000 meters deep, also called the mesopelagic zone. Sunlight here is very faint.",
-    "see": [
-      "Ocean zones",
-      "/ocean-zones/"
-    ],
-    "match": [
-      "twilight zone",
-      "mesopelagic zone"
-    ],
-    "src": [
-      "NOAA, Layers of the Ocean",
-      "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
-    ]
-  },
-  {
-    "id": "zooplankton",
-    "term": "Zooplankton",
-    "def": "Drifting animals, from microscopic larvae to krill and jellyfish. Many feed on phytoplankton and are eaten in turn by fish and whales.",
-    "see": [
-      "Deep sea fish",
-      "/deep-sea/deep-sea-fish/"
-    ],
-    "match": [
-      "zooplankton"
-    ],
-    "src": [
-      "Woods Hole Oceanographic Institution, Jellyfish and Other Zooplankton",
-      "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/jellyfish-other-zooplankton/"
-    ]
-  }
+ {
+  "id": "abyssal-zone",
+  "term": "Abyssal zone",
+  "def": "The ocean layer from 13,123 to 19,685 feet (4,000 to 6,000 meters) deep, also called the abyssopelagic zone. It is pitch black and near freezing.",
+  "see": [
+   "Ocean zones",
+   "/ocean-zones/"
+  ],
+  "match": [
+   "abyssal zone",
+   "abyssopelagic zone"
+  ],
+  "src": [
+   "NOAA, Layers of the Ocean",
+   "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
+  ],
+  "kind": "place",
+  "say": "uh-BISS-ul",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=abyssal"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "baleen",
+  "term": "Baleen",
+  "def": "Plates made of keratin, the same material as fingernails, that hang from the upper jaw of baleen whales and strain small prey such as krill from the water.",
+  "see": [
+   "Types of whales",
+   "/marine-mammals/types-of-whales/"
+  ],
+  "match": [
+   "baleen plates",
+   "baleen"
+  ],
+  "src": [
+   "NOAA Ocean Today, Whale Anatomy",
+   "https://oceantoday.noaa.gov/whaleanatomy/"
+  ],
+  "kind": "body",
+  "say": "buh-LEEN",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=baleen"
+  ]
+ },
+ {
+  "id": "baleen-whale",
+  "term": "Baleen whale",
+  "def": "A whale that feeds by filtering small prey through baleen instead of catching it with teeth. Blue whales and humpback whales are baleen whales.",
+  "see": [
+   "Types of whales",
+   "/marine-mammals/types-of-whales/"
+  ],
+  "match": [
+   "baleen whales",
+   "baleen whale"
+  ],
+  "src": [
+   "NOAA Fisheries, Whales",
+   "https://www.fisheries.noaa.gov/whales"
+  ],
+  "kind": "animal"
+ },
+ {
+  "id": "bioluminescence",
+  "term": "Bioluminescence",
+  "def": "Light made by a living thing. In the deep sea, where little or no sunlight reaches, many animals make their own light to hunt, hide or signal.",
+  "see": [
+   "Deep sea creatures",
+   "/deep-sea/"
+  ],
+  "match": [
+   "bioluminescence",
+   "bioluminescent"
+  ],
+  "src": [
+   "NOAA Ocean Service, What is bioluminescence?",
+   "https://oceanservice.noaa.gov/facts/biolum.html"
+  ],
+  "kind": "life",
+  "say": "bye-oh-loo-muh-NESS-uns",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=bioluminescence"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "blowhole",
+  "term": "Blowhole",
+  "def": "The nostril on top of a whale's or dolphin's head, used to breathe at the surface. Baleen whales have two blowholes and toothed whales have one.",
+  "see": [
+   "Types of whales",
+   "/marine-mammals/types-of-whales/"
+  ],
+  "match": [
+   "blowholes",
+   "blowhole"
+  ],
+  "src": [
+   "NOAA Ocean Today, Whale Anatomy",
+   "https://oceantoday.noaa.gov/whaleanatomy/"
+  ],
+  "kind": "body"
+ },
+ {
+  "id": "bycatch",
+  "term": "Bycatch",
+  "def": "Animals caught by accident in fishing gear meant for other species. It is a major threat to sea turtles and many marine mammals.",
+  "see": [
+   "Loggerhead sea turtle",
+   "/sea-turtles/loggerhead-sea-turtle/"
+  ],
+  "match": [
+   "bycatch"
+  ],
+  "src": [
+   "NOAA Fisheries, Understanding Bycatch",
+   "https://www.fisheries.noaa.gov/insight/understanding-bycatch"
+  ],
+  "kind": "threat"
+ },
+ {
+  "id": "cetacean",
+  "term": "Cetacean",
+  "def": "A whale, dolphin or porpoise. Cetaceans are marine mammals that spend their entire lives in the water.",
+  "see": [
+   "Marine mammals",
+   "/marine-mammals/"
+  ],
+  "match": [
+   "cetaceans",
+   "cetacean"
+  ],
+  "src": [
+   "NOAA Education, Marine Mammals",
+   "https://www.noaa.gov/education/resource-collections/marine-life/marine-mammals"
+  ],
+  "kind": "animal",
+  "say": "sih-TAY-shun",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=cetacean"
+  ]
+ },
+ {
+  "id": "chemosynthesis",
+  "term": "Chemosynthesis",
+  "def": "Making food from chemical energy instead of sunlight. Microbes at hydrothermal vents do this, and they are the base of the food web there.",
+  "see": [
+   "Deep sea creatures",
+   "/deep-sea/"
+  ],
+  "match": [
+   "chemosynthesis",
+   "chemosynthetic"
+  ],
+  "src": [
+   "NOAA Ocean Exploration",
+   "https://oceanexplorer.noaa.gov/facts/photochemo.html"
+  ],
+  "kind": "life",
+  "say": "kee-moh-SIN-thuh-sis",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=chemosynthesis"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "data-deficient",
+  "term": "Data Deficient",
+  "def": "An IUCN Red List category meaning there is not enough information to judge a species' risk of extinction. It does not mean the species is safe.",
+  "see": [
+   "Orca",
+   "/marine-mammals/orca/"
+  ],
+  "match": [
+   "Data Deficient"
+  ],
+  "src": [
+   "IUCN Red List Categories and Criteria",
+   "https://portals.iucn.org/library/efiles/documents/RL-2001-001-2nd.pdf"
+  ],
+  "kind": "protect"
+ },
+ {
+  "id": "echolocation",
+  "term": "Echolocation",
+  "def": "Finding objects by making sounds and listening for the echoes. Toothed whales, including dolphins and sperm whales, use it to find prey.",
+  "see": [
+   "Sperm whale",
+   "/marine-mammals/sperm-whale/"
+  ],
+  "match": [
+   "echolocation",
+   "echolocate"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, dolphin biosonar",
+   "https://www.whoi.edu/press-room/news-release/dolphin-biosonar/"
+  ],
+  "kind": "life",
+  "say": "ek-oh-loh-KAY-shun",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=echolocation"
+  ]
+ },
+ {
+  "id": "ecotype",
+  "term": "Ecotype",
+  "def": "A population within a species that differs from others in diet, behavior or appearance. Orcas in the North Pacific have three main ecotypes: resident, transient and offshore.",
+  "see": [
+   "Orca",
+   "/marine-mammals/orca/"
+  ],
+  "match": [
+   "ecotypes",
+   "ecotype"
+  ],
+  "src": [
+   "NOAA Fisheries, Killer Whale",
+   "https://www.fisheries.noaa.gov/species/killer-whale"
+  ],
+  "kind": "animal"
+ },
+ {
+  "id": "endangered-species-act",
+  "term": "Endangered Species Act",
+  "def": "The United States law that protects species listed as endangered or threatened and aims to conserve the ecosystems they depend on.",
+  "see": [
+   "Endangered marine animals",
+   "/conservation/endangered-marine-animals/"
+  ],
+  "match": [
+   "Endangered Species Act"
+  ],
+  "src": [
+   "NOAA Fisheries, Endangered Species Act",
+   "https://www.fisheries.noaa.gov/national/endangered-species-conservation/endangered-species-act"
+  ],
+  "kind": "protect"
+ },
+ {
+  "id": "fluke",
+  "term": "Fluke",
+  "def": "One of the two lobes of a whale's tail. Whales swim by moving their flukes up and down.",
+  "see": [
+   "Manatee vs dugong",
+   "/compare/manatee-vs-dugong/"
+  ],
+  "match": [
+   "flukes",
+   "fluke"
+  ],
+  "src": [
+   "NOAA Ocean Today, Whale Anatomy",
+   "https://oceantoday.noaa.gov/whaleanatomy/"
+  ],
+  "kind": "body"
+ },
+ {
+  "id": "hadal-zone",
+  "term": "Hadal zone",
+  "def": "The deepest ocean layer, below 19,685 feet (6,000 meters), which exists only in ocean trenches. It is also called the hadalpelagic zone.",
+  "see": [
+   "Ocean zones",
+   "/ocean-zones/"
+  ],
+  "match": [
+   "hadal zone",
+   "hadalpelagic zone"
+  ],
+  "src": [
+   "NOAA, Layers of the Ocean",
+   "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
+  ],
+  "kind": "place",
+  "say": "HAY-dul",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=hadal"
+  ]
+ },
+ {
+  "id": "hatchling",
+  "term": "Hatchling",
+  "def": "A newly hatched animal. Sea turtle hatchlings dig out of the nest together and crawl to the sea with no help from a parent.",
+  "see": [
+   "Sea turtle life cycle",
+   "/sea-turtles/life-cycle/"
+  ],
+  "match": [
+   "hatchlings",
+   "hatchling"
+  ],
+  "src": [
+   "US National Park Service",
+   "https://www.nps.gov/pais/learn/nature/nesting-and-emerging-habits.htm"
+  ],
+  "kind": "animal"
+ },
+ {
+  "id": "hydrothermal-vent",
+  "term": "Hydrothermal vent",
+  "def": "An opening in the seafloor that releases water heated inside the Earth's crust and rich in dissolved minerals.",
+  "see": [
+   "Deep sea creatures",
+   "/deep-sea/"
+  ],
+  "match": [
+   "hydrothermal vents",
+   "hydrothermal vent"
+  ],
+  "src": [
+   "NOAA Ocean Service, What is a hydrothermal vent?",
+   "https://oceanservice.noaa.gov/facts/vents.html"
+  ],
+  "kind": "place",
+  "lookup": true
+ },
+ {
+  "id": "iucn-red-list",
+  "term": "IUCN Red List",
+  "def": "The global list of species' risk of extinction, kept by the International Union for Conservation of Nature. Its nine categories include a scale of risk from Least Concern to Extinct, plus Data Deficient and Not Evaluated.",
+  "see": [
+   "Editorial standards",
+   "/editorial-standards/"
+  ],
+  "match": [
+   "IUCN Red List"
+  ],
+  "src": [
+   "IUCN Red List, FAQs",
+   "https://www.iucnredlist.org/about/faqs"
+  ],
+  "kind": "protect"
+ },
+ {
+  "id": "krill",
+  "term": "Krill",
+  "def": "Small, shrimp-like crustaceans that swim in huge swarms. They are the main food of blue whales.",
+  "see": [
+   "Blue whale",
+   "/marine-mammals/blue-whale/"
+  ],
+  "match": [
+   "krill"
+  ],
+  "src": [
+   "NOAA Fisheries, Blue Whale",
+   "https://www.fisheries.noaa.gov/species/blue-whale"
+  ],
+  "kind": "animal"
+ },
+ {
+  "id": "marine-mammal",
+  "term": "Marine mammal",
+  "def": "A mammal that relies on the ocean to survive. Whales, dolphins, seals, sea lions, manatees, sea otters and polar bears are marine mammals.",
+  "see": [
+   "Marine mammals",
+   "/marine-mammals/"
+  ],
+  "match": [
+   "marine mammals",
+   "marine mammal"
+  ],
+  "src": [
+   "NOAA Fisheries, Marine Mammal Protection",
+   "https://www.fisheries.noaa.gov/topic/marine-mammal-protection"
+  ],
+  "kind": "animal"
+ },
+ {
+  "id": "marine-snow",
+  "term": "Marine snow",
+  "def": "Bits of dead plankton, waste and other material that drift down from the upper ocean. It is the main food supply for much of the deep sea.",
+  "see": [
+   "Deep sea creatures",
+   "/deep-sea/"
+  ],
+  "match": [
+   "marine snow"
+  ],
+  "src": [
+   "NOAA Ocean Service, What is marine snow?",
+   "https://oceanservice.noaa.gov/facts/marinesnow.html"
+  ],
+  "kind": "place"
+ },
+ {
+  "id": "midnight-zone",
+  "term": "Midnight zone",
+  "def": "The ocean layer from 3,281 to 13,123 feet (1,000 to 4,000 meters) deep, also called the bathypelagic zone. It is in constant darkness.",
+  "see": [
+   "Ocean zones",
+   "/ocean-zones/"
+  ],
+  "match": [
+   "midnight zone",
+   "bathypelagic zone"
+  ],
+  "src": [
+   "NOAA, Layers of the Ocean",
+   "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
+  ],
+  "kind": "place"
+ },
+ {
+  "id": "migration",
+  "term": "Migration",
+  "def": "A regular journey between places, usually between feeding areas and breeding areas. Many whales and sea turtles migrate thousands of miles.",
+  "see": [
+   "Humpback whale",
+   "/marine-mammals/humpback-whale/"
+  ],
+  "match": [
+   "migration"
+  ],
+  "src": [
+   "NOAA Fisheries, Humpback Whale",
+   "https://www.fisheries.noaa.gov/species/humpback-whale"
+  ],
+  "kind": "life"
+ },
+ {
+  "id": "phytoplankton",
+  "term": "Phytoplankton",
+  "def": "Microscopic drifting organisms that, like plants, make food from sunlight. They are the base of many ocean food webs.",
+  "see": [
+   "Marine biology",
+   "/marine-biology/"
+  ],
+  "match": [
+   "phytoplankton"
+  ],
+  "src": [
+   "NOAA Ocean Service, What are phytoplankton?",
+   "https://oceanservice.noaa.gov/facts/phyto.html"
+  ],
+  "kind": "animal",
+  "say": "fye-toh-PLANK-tun",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=phytoplankton"
+  ]
+ },
+ {
+  "id": "pinniped",
+  "term": "Pinniped",
+  "def": "A seal, sea lion or walrus. Pinnipeds live mostly in the water but come onto land or ice to rest, give birth and molt.",
+  "see": [
+   "Marine mammals",
+   "/marine-mammals/"
+  ],
+  "match": [
+   "pinnipeds",
+   "pinniped"
+  ],
+  "src": [
+   "NOAA Education, Marine Mammals",
+   "https://www.noaa.gov/education/resource-collections/marine-life/marine-mammals"
+  ],
+  "kind": "animal",
+  "say": "PIN-uh-ped",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=pinniped"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "plankton",
+  "term": "Plankton",
+  "def": "Living things that drift with the currents because they cannot swim strongly enough to move against them. Most are tiny, but many jellyfish are plankton too.",
+  "see": [
+   "Marine biology",
+   "/marine-biology/"
+  ],
+  "match": [
+   "plankton"
+  ],
+  "src": [
+   "NOAA Ocean Service, What are plankton?",
+   "https://oceanservice.noaa.gov/facts/plankton.html"
+  ],
+  "kind": "animal"
+ },
+ {
+  "id": "pod",
+  "term": "Pod",
+  "def": "A group of whales or dolphins that live and travel together. An orca pod is a family group related through the mothers.",
+  "see": [
+   "Orca",
+   "/marine-mammals/orca/"
+  ],
+  "match": [
+   "pods",
+   "pod"
+  ],
+  "src": [
+   "NOAA Fisheries, Killer Whale",
+   "https://www.fisheries.noaa.gov/species/killer-whale"
+  ],
+  "kind": "life"
+ },
+ {
+  "id": "rorqual",
+  "term": "Rorqual",
+  "def": "A family of baleen whales with pleated throats that expand to take in huge mouthfuls of water and prey. Blue whales and humpback whales are rorquals.",
+  "see": [
+   "Blue whale",
+   "/marine-mammals/blue-whale/"
+  ],
+  "match": [
+   "rorquals",
+   "rorqual"
+  ],
+  "src": [
+   "NOAA Fisheries, Blue Whale",
+   "https://www.fisheries.noaa.gov/species/blue-whale"
+  ],
+  "kind": "animal",
+  "say": "ROR-kwul",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=rorqual"
+  ]
+ },
+ {
+  "id": "scute",
+  "term": "Scute",
+  "def": "One of the hard plates that cover the shell of every sea turtle except the leatherback. Counting scutes is one way to tell species apart.",
+  "see": [
+   "Sea turtle identifier",
+   "/tools/sea-turtle-identifier/"
+  ],
+  "match": [
+   "scutes",
+   "scute"
+  ],
+  "src": [
+   "NOAA Fisheries, Leatherback Turtle",
+   "https://www.fisheries.noaa.gov/species/leatherback-turtle"
+  ],
+  "kind": "body",
+  "say": "SKYOOT",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=scute"
+  ]
+ },
+ {
+  "id": "sirenian",
+  "term": "Sirenian",
+  "def": "A manatee or dugong. Sirenians are plant-eating marine mammals, sometimes called sea cows.",
+  "see": [
+   "Manatee",
+   "/marine-mammals/manatee/"
+  ],
+  "match": [
+   "sirenians",
+   "sirenian"
+  ],
+  "src": [
+   "US Fish and Wildlife Service, Manatee",
+   "https://www.fws.gov/species/manatee-trichechus-manatus"
+  ],
+  "kind": "animal",
+  "say": "sye-REE-nee-un",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=sirenian"
+  ]
+ },
+ {
+  "id": "sunlight-zone",
+  "term": "Sunlight zone",
+  "def": "The top ocean layer, from the surface to 656 feet (200 meters), also called the epipelagic zone. Most of the ocean's visible light is found here.",
+  "see": [
+   "Ocean zones",
+   "/ocean-zones/"
+  ],
+  "match": [
+   "sunlight zone",
+   "epipelagic zone"
+  ],
+  "src": [
+   "NOAA, Layers of the Ocean",
+   "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
+  ],
+  "kind": "place"
+ },
+ {
+  "id": "toothed-whale",
+  "term": "Toothed whale",
+  "def": "A whale that has teeth and hunts individual prey such as fish and squid. Dolphins, porpoises, orcas, belugas and sperm whales are toothed whales.",
+  "see": [
+   "Types of whales",
+   "/marine-mammals/types-of-whales/"
+  ],
+  "match": [
+   "toothed whales",
+   "toothed whale"
+  ],
+  "src": [
+   "NOAA Fisheries, Whales",
+   "https://www.fisheries.noaa.gov/whales"
+  ],
+  "kind": "animal"
+ },
+ {
+  "id": "trench",
+  "term": "Trench",
+  "def": "A long, narrow and very deep valley in the seafloor. The Mariana Trench holds the deepest known point in the ocean.",
+  "see": [
+   "Mariana Trench animals",
+   "/deep-sea/mariana-trench-animals/"
+  ],
+  "match": [
+   "ocean trenches",
+   "ocean trench"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, Ocean Trenches",
+   "https://www.whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/seafloor-below/ocean-trenches/"
+  ],
+  "kind": "place"
+ },
+ {
+  "id": "twilight-zone",
+  "term": "Twilight zone",
+  "def": "The ocean layer from 656 to 3,281 feet (200 to 1,000 meters) deep, also called the mesopelagic zone. Sunlight here is very faint.",
+  "see": [
+   "Ocean zones",
+   "/ocean-zones/"
+  ],
+  "match": [
+   "twilight zone",
+   "mesopelagic zone"
+  ],
+  "src": [
+   "NOAA, Layers of the Ocean",
+   "https://www.noaa.gov/jetstream/ocean/layers-of-ocean"
+  ],
+  "kind": "place"
+ },
+ {
+  "id": "zooplankton",
+  "term": "Zooplankton",
+  "def": "Drifting animals, from microscopic larvae to krill and jellyfish. Many feed on phytoplankton and are eaten in turn by fish and whales.",
+  "see": [
+   "Deep sea fish",
+   "/deep-sea/deep-sea-fish/"
+  ],
+  "match": [
+   "zooplankton"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, Jellyfish and Other Zooplankton",
+   "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/jellyfish-other-zooplankton/"
+  ],
+  "kind": "animal",
+  "say": "zoh-uh-PLANK-tun",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=zooplankton"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "carapace",
+  "term": "Carapace",
+  "def": "The upper shell of a turtle. Crabs, lobsters and some other crustaceans also have a shield called a carapace over the head and middle body.",
+  "match": [
+   "carapaces",
+   "carapace"
+  ],
+  "src": [
+   "Turtle Trax, glossary",
+   "https://turtles.org/glossary.htm"
+  ],
+  "kind": "body",
+  "say": "KARR-uh-payss",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=carapace"
+  ],
+  "see": [
+   "Sea turtle identifier",
+   "/tools/sea-turtle-identifier/"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "dorsal-fin",
+  "term": "Dorsal fin",
+  "def": "The fin on the back of a whale, dolphin or fish. In whales it works a little like the keel of a boat. Some species, such as belugas, have none.",
+  "match": [
+   "dorsal fins",
+   "dorsal fin"
+  ],
+  "src": [
+   "Baleines en direct, swimming",
+   "https://baleinesendirect.org/en/discover/life-of-whales/behaviour/swimming/"
+  ],
+  "kind": "body",
+  "see": [
+   "Dolphin vs porpoise",
+   "/compare/dolphin-vs-porpoise/"
+  ]
+ },
+ {
+  "id": "pectoral-fin",
+  "term": "Pectoral fin",
+  "def": "One of the pair of fins near the front of a whale, dolphin or fish. In whales, these fins help with balance and turning.",
+  "match": [
+   "pectoral fins",
+   "pectoral fin"
+  ],
+  "src": [
+   "Baleines en direct, swimming",
+   "https://baleinesendirect.org/en/discover/life-of-whales/behaviour/swimming/"
+  ],
+  "kind": "body",
+  "see": [
+   "What could I see?",
+   "/tools/what-could-i-see/"
+  ]
+ },
+ {
+  "id": "flipper",
+  "term": "Flipper",
+  "def": "A wide, flat limb used for swimming. Seals, whales, manatees and sea turtles have flippers.",
+  "match": [
+   "flippers",
+   "flipper"
+  ],
+  "src": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=flipper"
+  ],
+  "kind": "body",
+  "nolink": true,
+  "see": [
+   "Seal vs sea lion",
+   "/compare/seal-vs-sea-lion/"
+  ]
+ },
+ {
+  "id": "blubber",
+  "term": "Blubber",
+  "def": "A thick layer of fat under the skin of whales, seals and some other marine mammals. It keeps body heat from escaping into cold water.",
+  "match": [
+   "blubber"
+  ],
+  "src": [
+   "Baleines en direct, body temperature",
+   "https://baleinesendirect.org/en/discover/life-of-whales/physiology/thermoregulation/"
+  ],
+  "kind": "body",
+  "see": [
+   "Orca",
+   "/marine-mammals/orca/"
+  ]
+ },
+ {
+  "id": "melon",
+  "term": "Melon",
+  "def": "The rounded bulge on the forehead of a dolphin, beluga or other toothed whale. It gathers the whale’s sonar clicks into a beam.",
+  "match": [
+   "melons",
+   "melon"
+  ],
+  "src": [
+   "Baleines en direct, echolocation",
+   "https://baleinesendirect.org/en/discover/life-of-whales/behaviour/echolocation/"
+  ],
+  "kind": "body",
+  "notBefore": "-headed",
+  "see": [
+   "Beluga whale",
+   "/marine-mammals/beluga-whale/"
+  ]
+ },
+ {
+  "id": "saddle-patch",
+  "term": "Saddle patch",
+  "def": "The gray or white marking just behind an orca’s dorsal fin. No two are the same, so researchers use them to tell orcas apart.",
+  "match": [
+   "saddle patches",
+   "saddle patch"
+  ],
+  "src": [
+   "Hakai Magazine, saddle patches",
+   "https://hakaimagazine.com/videos-visuals/for-killer-whales-saddle-patches-are-like-fingerprints/"
+  ],
+  "kind": "body",
+  "see": [
+   "What could I see?",
+   "/tools/what-could-i-see/"
+  ]
+ },
+ {
+  "id": "photophore",
+  "term": "Photophore",
+  "def": "A small organ that gives off light. Many deep-sea fish have rows of them on their bodies.",
+  "match": [
+   "photophores",
+   "photophore"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, lanternfishes",
+   "https://twilightzone.whoi.edu/explore-the-otz/creature-features/lanternfishes/"
+  ],
+  "kind": "body",
+  "say": "FOH-tuh-for",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=photophore"
+  ],
+  "see": [
+   "Deep sea fish",
+   "/deep-sea/deep-sea-fish/"
+  ]
+ },
+ {
+  "id": "spermaceti",
+  "term": "Spermaceti",
+  "def": "A waxy liquid in the head of a sperm whale, held in an organ that helps the whale make sound. People once made candles from it.",
+  "match": [
+   "spermaceti"
+  ],
+  "src": [
+   "Hebridean Whale and Dolphin Trust, sperm whale",
+   "https://www.hwdt.org/sperm-whale"
+  ],
+  "kind": "body",
+  "say": "spur-muh-SEE-tee",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=spermaceti"
+  ],
+  "see": [
+   "Sperm whale",
+   "/marine-mammals/sperm-whale/"
+  ]
+ },
+ {
+  "id": "ambergris",
+  "term": "Ambergris",
+  "def": "A waxy lump that forms around squid beaks in the gut of a few sperm whales. Pieces sometimes wash ashore, and perfume makers have long prized it.",
+  "match": [
+   "ambergris"
+  ],
+  "src": [
+   "Natural History Museum, London, ambergris",
+   "https://www.nhm.ac.uk/discover/what-is-ambergris.html"
+  ],
+  "kind": "body",
+  "say": "AM-bur-griss",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=ambergris"
+  ],
+  "see": [
+   "Sperm whale",
+   "/marine-mammals/sperm-whale/"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "tubercle",
+  "term": "Tubercle",
+  "def": "A rounded bump on the skin. Humpback whales have tubercles on the head and along the front edge of each flipper.",
+  "match": [
+   "tubercles",
+   "tubercle"
+  ],
+  "src": [
+   "Duke University, humpback flippers",
+   "https://today.duke.edu/2004/05/design_0504.html"
+  ],
+  "kind": "body",
+  "say": "TOO-bur-kul",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=tubercle"
+  ],
+  "see": [
+   "Humpback whale",
+   "/marine-mammals/humpback-whale/"
+  ]
+ },
+ {
+  "id": "vertebrate",
+  "term": "Vertebrate",
+  "def": "An animal with a backbone. Fish, amphibians, reptiles, birds and mammals are vertebrates.",
+  "match": [
+   "vertebrates",
+   "vertebrate"
+  ],
+  "src": [
+   "Animal Diversity Web, University of Michigan",
+   "https://animaldiversity.org/glossary/v/"
+  ],
+  "kind": "animal",
+  "lookup": true
+ },
+ {
+  "id": "invertebrate",
+  "term": "Invertebrate",
+  "def": "An animal without a backbone, such as a crab, squid, jellyfish or sea star.",
+  "match": [
+   "invertebrates",
+   "invertebrate"
+  ],
+  "src": [
+   "Animal Diversity Web, University of Michigan",
+   "https://animaldiversity.org/glossary/i/"
+  ],
+  "kind": "animal",
+  "see": [
+   "Loggerhead sea turtle",
+   "/sea-turtles/loggerhead-sea-turtle/"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "crustacean",
+  "term": "Crustacean",
+  "def": "An animal with a hard outer covering, a body in segments and two pairs of antennae. Crabs, lobsters, shrimp, krill and barnacles are crustaceans.",
+  "match": [
+   "crustaceans",
+   "crustacean"
+  ],
+  "src": [
+   "Australian Museum, marine invertebrate groups",
+   "https://australian.museum/learn/collections/natural-science/marine-invertebrates/marine-invertebrate-collections-taxonomic-groups/"
+  ],
+  "kind": "animal",
+  "say": "kruh-STAY-shun",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=crustacean"
+  ],
+  "see": [
+   "What do sea turtles eat?",
+   "/sea-turtles/what-do-sea-turtles-eat/"
+  ]
+ },
+ {
+  "id": "mollusk",
+  "term": "Mollusk",
+  "def": "A soft-bodied animal without a backbone, often protected by a shell. Snails, clams, squid and octopuses are mollusks.",
+  "match": [
+   "mollusks",
+   "mollusk",
+   "molluscs",
+   "mollusc"
+  ],
+  "src": [
+   "Australian Museum, molluscs",
+   "https://australian.museum/learn/animals/molluscs/"
+  ],
+  "kind": "animal",
+  "see": [
+   "Olive ridley sea turtle",
+   "/sea-turtles/olive-ridley-sea-turtle/"
+  ]
+ },
+ {
+  "id": "cephalopod",
+  "term": "Cephalopod",
+  "def": "A mollusk with a large head, large eyes and grasping arms or tentacles. Squid, octopuses, cuttlefish and nautiluses are cephalopods.",
+  "match": [
+   "cephalopods",
+   "cephalopod"
+  ],
+  "src": [
+   "University of Hawaiʻi, Phylum Mollusca",
+   "https://manoa.hawaii.edu/exploringourfluidearth/biological/invertebrates/phylum-mollusca"
+  ],
+  "kind": "animal",
+  "say": "SEF-uh-luh-pod",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=cephalopod"
+  ],
+  "see": [
+   "Sperm whale",
+   "/marine-mammals/sperm-whale/"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "cnidarian",
+  "term": "Cnidarian",
+  "def": "A soft-bodied water animal with stinging cells. Jellyfish, corals, sea anemones and siphonophores are cnidarians.",
+  "match": [
+   "cnidarians",
+   "cnidarian"
+  ],
+  "src": [
+   "University of Hawaiʻi, Phylum Cnidaria",
+   "https://manoa.hawaii.edu/exploringourfluidearth/biological/invertebrates/phylum-cnidaria"
+  ],
+  "kind": "animal",
+  "say": "nye-DAIR-ee-un",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=cnidarian"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "echinoderm",
+  "term": "Echinoderm",
+  "def": "A sea animal whose body is built on a five-part pattern, often with spiny or bumpy skin. Sea stars, sea urchins and sea cucumbers are echinoderms.",
+  "match": [
+   "echinoderms",
+   "echinoderm"
+  ],
+  "src": [
+   "University of Hawaiʻi, Phylum Echinodermata",
+   "https://manoa.hawaii.edu/exploringourfluidearth/biological/invertebrates/phylum-echinodermata"
+  ],
+  "kind": "animal",
+  "say": "ih-KYE-nuh-durm",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=echinoderm"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "amphipod",
+  "term": "Amphipod",
+  "def": "A shrimp-like crustacean with a body flattened from side to side. Most are smaller than a fingernail, but a few deep-sea kinds grow much larger.",
+  "match": [
+   "amphipods",
+   "amphipod"
+  ],
+  "src": [
+   "MBARI, crystal amphipod",
+   "https://www.mbari.org/animal/crystal-amphipod/"
+  ],
+  "kind": "animal",
+  "say": "AM-fuh-pod",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=amphipod"
+  ],
+  "see": [
+   "Mariana Trench animals",
+   "/deep-sea/mariana-trench-animals/"
+  ]
+ },
+ {
+  "id": "copepod",
+  "term": "Copepod",
+  "def": "A tiny crustacean found in nearly all salt and fresh water. Many drift as plankton and are food for fish and some whales.",
+  "match": [
+   "copepods",
+   "copepod"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, copepod",
+   "https://twilightzone.whoi.edu/explore-the-otz/creature-features/copepod/"
+  ],
+  "kind": "animal",
+  "say": "KOH-puh-pod",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=copepod"
+  ],
+  "see": [
+   "Blue whale",
+   "/marine-mammals/blue-whale/"
+  ]
+ },
+ {
+  "id": "siphonophore",
+  "term": "Siphonophore",
+  "def": "A relative of jellyfish made of many linked parts that live as one animal. Each part has its own job, such as catching food or swimming.",
+  "match": [
+   "siphonophores",
+   "siphonophore"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, siphonophore",
+   "https://twilightzone.whoi.edu/explore-the-otz/creature-features/siphonophore/"
+  ],
+  "kind": "animal",
+  "say": "sye-FON-uh-for",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=siphonophore"
+  ],
+  "see": [
+   "Deep sea creatures",
+   "/deep-sea/"
+  ]
+ },
+ {
+  "id": "sea-cucumber",
+  "term": "Sea cucumber",
+  "def": "A soft, usually long animal related to sea stars, with tentacles around its mouth. Scientists also call it a holothurian.",
+  "match": [
+   "sea cucumbers",
+   "sea cucumber",
+   "holothurians",
+   "holothurian"
+  ],
+  "src": [
+   "University of California Museum of Paleontology, sea cucumbers",
+   "https://ucmp.berkeley.edu/echinodermata/holothuroidea.html"
+  ],
+  "kind": "animal",
+  "say": "holothurian: hol-uh-THOOR-ee-un",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=holothurian"
+  ],
+  "see": [
+   "Mariana Trench animals",
+   "/deep-sea/mariana-trench-animals/"
+  ]
+ },
+ {
+  "id": "nudibranch",
+  "term": "Nudibranch",
+  "def": "A kind of sea slug with no shell, often brightly colored. The name means \"naked gills\".",
+  "match": [
+   "nudibranchs",
+   "nudibranch"
+  ],
+  "src": [
+   "Western Australia Department of Biodiversity, Conservation and Attractions, nudibranchs",
+   "https://www.dbca.wa.gov.au/wildlife-and-ecosystems/marine/marine-parks/fun-facts/nudibranches-sea-slugs"
+  ],
+  "kind": "animal",
+  "say": "NOO-duh-brank",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=nudibranch"
+  ],
+  "see": [
+   "Marine biology",
+   "/marine-biology/"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "barnacle",
+  "term": "Barnacle",
+  "def": "A crustacean that glues itself head first to a rock, boat, whale or turtle, then builds a hard shell and filters food from the water.",
+  "match": [
+   "barnacles",
+   "barnacle"
+  ],
+  "src": [
+   "University of Hawaiʻi, Phylum Arthropoda",
+   "https://manoa.hawaii.edu/exploringourfluidearth/biological/invertebrates/phylum-arthropoda"
+  ],
+  "kind": "animal",
+  "see": [
+   "Loggerhead sea turtle",
+   "/sea-turtles/loggerhead-sea-turtle/"
+  ]
+ },
+ {
+  "id": "xenophyophore",
+  "term": "Xenophyophore",
+  "def": "A giant single-celled living thing found only on the deep seafloor. One cell is often more than 4 inches (10 cm) across.",
+  "match": [
+   "xenophyophores",
+   "xenophyophore"
+  ],
+  "src": [
+   "Scripps Institution of Oceanography, giant amoebas",
+   "https://scripps.ucsd.edu/news/scientists-id-giant-amoebas-extreme-deep"
+  ],
+  "kind": "animal",
+  "see": [
+   "Mariana Trench animals",
+   "/deep-sea/mariana-trench-animals/"
+  ]
+ },
+ {
+  "id": "breaching",
+  "term": "Breaching",
+  "def": "When a whale or dolphin leaps out of the water and crashes back down. Nobody is sure of all the reasons for it.",
+  "match": [
+   "breaching",
+   "breaches",
+   "breached"
+  ],
+  "src": [
+   "Baleines en direct, whale behaviors",
+   "https://baleinesendirect.org/en/discover/life-of-whales/behaviour/mysterious-behaviours/"
+  ],
+  "kind": "life",
+  "see": [
+   "Humpback whale",
+   "/marine-mammals/humpback-whale/"
+  ]
+ },
+ {
+  "id": "spyhopping",
+  "term": "Spyhopping",
+  "def": "When a whale or dolphin raises its head straight up out of the water and holds it there briefly, as if to look around.",
+  "match": [
+   "spyhopping",
+   "spyhops",
+   "spyhop"
+  ],
+  "src": [
+   "Baleines en direct, whale behaviors",
+   "https://baleinesendirect.org/en/discover/life-of-whales/behaviour/mysterious-behaviours/"
+  ],
+  "kind": "life",
+  "see": [
+   "Orca",
+   "/marine-mammals/orca/"
+  ]
+ },
+ {
+  "id": "lobtailing",
+  "term": "Lobtailing",
+  "def": "When a whale or dolphin slaps the water hard with its tail, often again and again. It is also called tail slapping.",
+  "match": [
+   "lobtailing",
+   "lobtail",
+   "tail slaps",
+   "tail slapping"
+  ],
+  "src": [
+   "Baleines en direct, whale behaviors",
+   "https://baleinesendirect.org/en/discover/life-of-whales/behaviour/mysterious-behaviours/"
+  ],
+  "kind": "life",
+  "see": [
+   "Orca",
+   "/marine-mammals/orca/"
+  ]
+ },
+ {
+  "id": "porpoising",
+  "term": "Porpoising",
+  "def": "Swimming fast near the surface with a series of low leaps. Dolphins do it as well as porpoises, and it may save energy.",
+  "match": [
+   "porpoising"
+  ],
+  "src": [
+   "Baleines en direct, whale behaviors",
+   "https://baleinesendirect.org/en/discover/life-of-whales/behaviour/mysterious-behaviours/"
+  ],
+  "kind": "life",
+  "see": [
+   "Dolphin vs porpoise",
+   "/compare/dolphin-vs-porpoise/"
+  ]
+ },
+ {
+  "id": "bubble-net-feeding",
+  "term": "Bubble-net feeding",
+  "def": "A way humpback whales hunt. They blow a ring of bubbles around a school of prey to crowd it together, then swim up through it with open mouths.",
+  "match": [
+   "bubble-net feeding",
+   "bubble nets",
+   "bubble net"
+  ],
+  "src": [
+   "Hebridean Whale and Dolphin Trust, humpback whale",
+   "https://www.hwdt.org/humpback-whale"
+  ],
+  "kind": "life",
+  "see": [
+   "Humpback whale",
+   "/marine-mammals/humpback-whale/"
+  ]
+ },
+ {
+  "id": "lunge-feeding",
+  "term": "Lunge feeding",
+  "def": "How blue whales and other rorquals eat. The whale speeds up, opens its mouth around a swarm of prey and water, then strains out the water through its baleen.",
+  "match": [
+   "lunge feeding",
+   "lunge-feeding"
+  ],
+  "src": [
+   "Potvin and others, PLOS One (2012)",
+   "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0044854"
+  ],
+  "kind": "life",
+  "see": [
+   "Blue whale",
+   "/marine-mammals/blue-whale/"
+  ]
+ },
+ {
+  "id": "arribada",
+  "term": "Arribada",
+  "def": "A mass nesting in which huge numbers of ridley sea turtles come ashore on the same beach within a few days. The word is Spanish for \"arrival\".",
+  "match": [
+   "arribadas",
+   "arribada"
+  ],
+  "src": [
+   "Sea Turtles of India, glossary",
+   "https://seaturtlesofindia.org/glossary/"
+  ],
+  "kind": "life",
+  "see": [
+   "Olive ridley sea turtle",
+   "/sea-turtles/olive-ridley-sea-turtle/"
+  ]
+ },
+ {
+  "id": "clutch",
+  "term": "Clutch",
+  "def": "All the eggs an animal lays at one time. A sea turtle usually lays several clutches in one nesting season.",
+  "match": [
+   "clutches",
+   "clutch"
+  ],
+  "src": [
+   "Sea Turtles of India, glossary",
+   "https://seaturtlesofindia.org/glossary/"
+  ],
+  "kind": "life",
+  "see": [
+   "Loggerhead sea turtle",
+   "/sea-turtles/loggerhead-sea-turtle/"
+  ]
+ },
+ {
+  "id": "molt",
+  "term": "Molt",
+  "def": "To shed an outer layer, such as skin, fur, feathers or shell, so a new one can replace it. The time when this happens is also called a molt.",
+  "match": [
+   "molting",
+   "molts",
+   "molt"
+  ],
+  "src": [
+   "Animal Diversity Web, University of Michigan",
+   "https://animaldiversity.org/glossary/m/"
+  ],
+  "kind": "life",
+  "see": [
+   "Beluga whale",
+   "/marine-mammals/beluga-whale/"
+  ]
+ },
+ {
+  "id": "matriline",
+  "term": "Matriline",
+  "def": "A family group related through its females: a mother, her young and her daughters’ young. It is the basic unit of a resident orca pod.",
+  "match": [
+   "matrilines",
+   "matriline"
+  ],
+  "src": [
+   "Animal Diversity Web, University of Michigan",
+   "https://animaldiversity.org/glossary/m/"
+  ],
+  "kind": "life",
+  "say": "MAT-ruh-line",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=matriline"
+  ],
+  "see": [
+   "Orca",
+   "/marine-mammals/orca/"
+  ]
+ },
+ {
+  "id": "coda",
+  "term": "Coda",
+  "def": "A short pattern of clicks that sperm whales use to communicate. Different clans of whales have their own codas.",
+  "match": [
+   "codas",
+   "coda"
+  ],
+  "src": [
+   "Massachusetts Institute of Technology, sperm whale codas",
+   "https://news.mit.edu/2024/csail-ceti-explores-sperm-whale-alphabet-0507"
+  ],
+  "kind": "life",
+  "see": [
+   "Sperm whale",
+   "/marine-mammals/sperm-whale/"
+  ]
+ },
+ {
+  "id": "calf",
+  "term": "Calf",
+  "def": "A young whale, dolphin, porpoise, manatee or dugong. The plural is calves.",
+  "match": [
+   "calves",
+   "calf"
+  ],
+  "src": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=calf"
+  ],
+  "kind": "animal",
+  "nolink": true,
+  "see": [
+   "Humpback whale",
+   "/marine-mammals/humpback-whale/"
+  ]
+ },
+ {
+  "id": "juvenile",
+  "term": "Juvenile",
+  "def": "A young animal that is not yet old enough to breed. A sea turtle can stay a juvenile for many years.",
+  "match": [
+   "juveniles",
+   "juvenile"
+  ],
+  "src": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=juvenile"
+  ],
+  "kind": "animal",
+  "see": [
+   "Loggerhead sea turtle",
+   "/sea-turtles/loggerhead-sea-turtle/"
+  ]
+ },
+ {
+  "id": "lost-years",
+  "term": "Lost years",
+  "def": "The years between a sea turtle’s hatching and its return to coastal waters as a juvenile. So few of these young turtles have been tracked that much is unknown.",
+  "match": [
+   "lost years"
+  ],
+  "src": [
+   "Turtle Trax, glossary",
+   "https://turtles.org/glossary.htm"
+  ],
+  "kind": "life",
+  "see": [
+   "The sea turtle life cycle",
+   "/sea-turtles/life-cycle/"
+  ]
+ },
+ {
+  "id": "rookery",
+  "term": "Rookery",
+  "def": "A place where many animals of one kind gather to breed or nest, such as a sea turtle nesting beach or a seal colony.",
+  "match": [
+   "rookeries",
+   "rookery"
+  ],
+  "src": [
+   "Sea Turtles of India, glossary",
+   "https://seaturtlesofindia.org/glossary/"
+  ],
+  "kind": "place",
+  "lookup": true
+ },
+ {
+  "id": "subspecies",
+  "term": "Subspecies",
+  "def": "A distinct group within a species, usually living in its own area. The Florida manatee and the Antillean manatee are two subspecies of the West Indian manatee.",
+  "match": [
+   "subspecies"
+  ],
+  "src": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=subspecies"
+  ],
+  "kind": "animal",
+  "see": [
+   "Blue whale",
+   "/marine-mammals/blue-whale/"
+  ]
+ },
+ {
+  "id": "species",
+  "term": "Species",
+  "def": "A group of living things that are closely alike and normally breed with one another. The blue whale is one species and the fin whale is another.",
+  "match": [
+   "species"
+  ],
+  "src": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=species"
+  ],
+  "kind": "animal",
+  "nolink": true,
+  "see": [
+   "Types of whales",
+   "/marine-mammals/types-of-whales/"
+  ]
+ },
+ {
+  "id": "genus",
+  "term": "Genus",
+  "def": "A group of closely related species, ranked below a family. It is the first word of a scientific name, such as <i>Balaenoptera</i> in <i>Balaenoptera musculus</i>, the blue whale.",
+  "match": [
+   "genera",
+   "genus"
+  ],
+  "src": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=genus"
+  ],
+  "kind": "animal",
+  "say": "JEE-nus",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=genus"
+  ],
+  "see": [
+   "Deep sea fish",
+   "/deep-sea/deep-sea-fish/"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "hybrid",
+  "term": "Hybrid",
+  "def": "An animal whose parents belong to two different species, such as a cross between a hawksbill and a loggerhead turtle.",
+  "match": [
+   "hybrids",
+   "hybrid"
+  ],
+  "src": [
+   "Animal Diversity Web, University of Michigan",
+   "https://animaldiversity.org/glossary/h/"
+  ],
+  "kind": "animal",
+  "see": [
+   "Hawksbill sea turtle",
+   "/sea-turtles/hawksbill-sea-turtle/"
+  ]
+ },
+ {
+  "id": "nekton",
+  "term": "Nekton",
+  "def": "Sea animals that swim strongly enough to move against a current, such as fish, squid, sea turtles and whales.",
+  "match": [
+   "nekton"
+  ],
+  "src": [
+   "Oregon State University, ocean life",
+   "https://dusk.geo.oregonstate.edu/oceans/productivity.html"
+  ],
+  "kind": "animal",
+  "say": "NEK-tun",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=nekton"
+  ],
+  "see": [
+   "Start here",
+   "/start-here/"
+  ]
+ },
+ {
+  "id": "benthos",
+  "term": "Benthos",
+  "def": "All the living things on, in or attached to the seafloor, from the shallows to the deepest trenches.",
+  "match": [
+   "benthos"
+  ],
+  "src": [
+   "Oregon State University, ocean life",
+   "https://dusk.geo.oregonstate.edu/oceans/productivity.html"
+  ],
+  "kind": "animal",
+  "say": "BEN-thoss",
+  "saySrc": [
+   "American Heritage Dictionary",
+   "https://ahdictionary.com/word/search.html?q=benthos"
+  ],
+  "see": [
+   "Start here",
+   "/start-here/"
+  ]
+ },
+ {
+  "id": "abyssal-plain",
+  "term": "Abyssal plain",
+  "def": "A wide, flat stretch of the deep ocean floor.",
+  "match": [
+   "abyssal plains",
+   "abyssal plain"
+  ],
+  "src": [
+   "University of Hawaiʻi, Exploring Our Fluid Earth",
+   "https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-floor/seafloor-features-and-mapping-seafloor"
+  ],
+  "kind": "place",
+  "see": [
+   "Ocean zones",
+   "/ocean-zones/"
+  ]
+ },
+ {
+  "id": "cold-seep",
+  "term": "Cold seep",
+  "def": "A place on the seafloor where cool fluid rich in natural gas and other chemicals slowly leaks out. Microbes live on the chemicals and feed a whole community of animals.",
+  "match": [
+   "cold seeps",
+   "cold seep"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, vents and seeps",
+   "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/ecosystems/life-at-vents-seeps/"
+  ],
+  "kind": "place",
+  "see": [
+   "Deep sea creatures",
+   "/deep-sea/"
+  ]
+ },
+ {
+  "id": "continental-shelf",
+  "term": "Continental shelf",
+  "def": "The shallow, underwater edge of a continent. It stretches out from the coast to where the seafloor starts to drop away more steeply.",
+  "match": [
+   "continental shelves",
+   "continental shelf"
+  ],
+  "src": [
+   "University of Hawaiʻi, Exploring Our Fluid Earth",
+   "https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-floor/seafloor-features-and-mapping-seafloor"
+  ],
+  "kind": "place",
+  "see": null
+ },
+ {
+  "id": "estuary",
+  "term": "Estuary",
+  "def": "A partly enclosed stretch of coastal water where fresh water from rivers mixes with salt water from the sea.",
+  "match": [
+   "estuaries",
+   "estuary"
+  ],
+  "src": [
+   "US EPA, about estuaries",
+   "https://www.epa.gov/nep/basic-information-about-estuaries"
+  ],
+  "kind": "place",
+  "say": "ES-choo-air-ee",
+  "saySrc": [
+   "Dictionary.com, estuary",
+   "https://www.dictionary.com/browse/estuary"
+  ],
+  "see": [
+   "Beluga whale",
+   "/marine-mammals/beluga-whale/"
+  ]
+ },
+ {
+  "id": "lagoon",
+  "term": "Lagoon",
+  "def": "A shallow body of water sheltered from the open sea by a sandbar, a barrier island or a coral reef.",
+  "match": [
+   "lagoons",
+   "lagoon"
+  ],
+  "src": [
+   "National Geographic, lagoon",
+   "https://education.nationalgeographic.org/resource/lagoon/"
+  ],
+  "kind": "place",
+  "see": [
+   "Manatee",
+   "/marine-mammals/manatee/"
+  ]
+ },
+ {
+  "id": "seagrass",
+  "term": "Seagrass",
+  "def": "A flowering plant that lives in shallow, clear seawater, with roots, stems and flowers like a plant on land. It can grow into wide underwater meadows.",
+  "match": [
+   "seagrasses",
+   "seagrass"
+  ],
+  "src": [
+   "US National Park Service, Biscayne Bay",
+   "https://www.nps.gov/bisc/learn/nature/biscaynebay.htm"
+  ],
+  "kind": "place",
+  "see": [
+   "Green sea turtle",
+   "/sea-turtles/green-sea-turtle/"
+  ]
+ },
+ {
+  "id": "mangrove",
+  "term": "Mangrove",
+  "def": "One of several kinds of tree that can grow in salty water along coasts. Mangrove forests are nurseries for many sea animals.",
+  "match": [
+   "mangroves",
+   "mangrove"
+  ],
+  "src": [
+   "US National Park Service, Everglades mangroves",
+   "https://www.nps.gov/ever/learn/nature/mangroves.htm"
+  ],
+  "kind": "place",
+  "see": [
+   "Hawksbill sea turtle",
+   "/sea-turtles/hawksbill-sea-turtle/"
+  ]
+ },
+ {
+  "id": "seamount",
+  "term": "Seamount",
+  "def": "A mountain or large hill that stands alone on the seafloor. It is usually shaped like a cone, and its top is under water.",
+  "match": [
+   "seamounts",
+   "seamount"
+  ],
+  "src": [
+   "University of Hawaiʻi, Exploring Our Fluid Earth",
+   "https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-floor/seafloor-features-and-mapping-seafloor"
+  ],
+  "kind": "place",
+  "lookup": true
+ },
+ {
+  "id": "upwelling",
+  "term": "Upwelling",
+  "def": "Cold water rising from the deep to the surface, often where wind pushes the warmer top water away from the coast. It brings up nutrients that feed ocean life.",
+  "match": [
+   "upwellings",
+   "upwelling"
+  ],
+  "src": [
+   "US National Park Service, Channel Islands upwelling",
+   "https://www.nps.gov/chis/learn/nature/currents-upwelling.htm"
+  ],
+  "kind": "place",
+  "see": [
+   "Blue whale",
+   "/marine-mammals/blue-whale/"
+  ]
+ },
+ {
+  "id": "food-web",
+  "term": "Food web",
+  "def": "All the linked food chains in one place, showing what eats what.",
+  "match": [
+   "food webs",
+   "food web"
+  ],
+  "src": [
+   "National Geographic, food web",
+   "https://education.nationalgeographic.org/resource/food-web/"
+  ],
+  "kind": "life",
+  "see": [
+   "Start here",
+   "/start-here/"
+  ]
+ },
+ {
+  "id": "dead-zone",
+  "term": "Dead zone",
+  "def": "An area of water with too little oxygen for most sea life to survive. Many form when nutrients washed off the land feed big blooms of algae.",
+  "match": [
+   "dead zones",
+   "dead zone"
+  ],
+  "src": [
+   "US EPA, dead zones and algal blooms",
+   "https://www.epa.gov/nutrientpollution/effects-dead-zones-and-harmful-algal-blooms"
+  ],
+  "kind": "threat",
+  "see": [
+   "Ocean pollution",
+   "/conservation/ocean-pollution/"
+  ]
+ },
+ {
+  "id": "sargassum",
+  "term": "Sargassum",
+  "def": "A brown seaweed. Some kinds float in large mats, held up by small air bladders, and shelter many animals, including young sea turtles.",
+  "match": [
+   "sargassum seaweed",
+   "sargassum"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, sargassum",
+   "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/ocean-plants/sargassum/"
+  ],
+  "kind": "place",
+  "say": "sar-GAS-um",
+  "saySrc": [
+   "American Heritage Dictionary, sargassum",
+   "https://ahdictionary.com/word/search.html?q=sargassum"
+  ],
+  "see": [
+   "What do sea turtles eat?",
+   "/sea-turtles/what-do-sea-turtles-eat/"
+  ]
+ },
+ {
+  "id": "intertidal",
+  "term": "Intertidal",
+  "def": "The part of the shore that is under water at high tide and out in the air at low tide.",
+  "match": [
+   "intertidal zone",
+   "intertidal"
+  ],
+  "src": [
+   "US National Park Service, intertidal zone",
+   "https://www.nps.gov/subjects/oceans/intertidal.htm"
+  ],
+  "kind": "place",
+  "lookup": true
+ },
+ {
+  "id": "benthic",
+  "term": "Benthic",
+  "def": "Living on the seafloor, or to do with the seafloor. Sea stars, sponges and corals are benthic animals.",
+  "match": [
+   "benthic"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, benthic life",
+   "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/ecosystems/benthic-life/"
+  ],
+  "kind": "place",
+  "say": "BEN-thik",
+  "saySrc": [
+   "American Heritage Dictionary, benthic",
+   "https://ahdictionary.com/word/search.html?q=benthic"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "pelagic",
+  "term": "Pelagic",
+  "def": "Living in open water, away from the seafloor. The word is also part of the scientific names of the ocean zones, such as epipelagic.",
+  "match": [
+   "pelagic"
+  ],
+  "src": [
+   "Australian Museum, glossary of fish terms",
+   "https://australian.museum/learn/animals/fishes/glossary-of-fish-terms/"
+  ],
+  "kind": "place",
+  "say": "puh-LAJ-ik",
+  "saySrc": [
+   "American Heritage Dictionary, pelagic",
+   "https://ahdictionary.com/word/search.html?q=pelagic"
+  ],
+  "see": [
+   "Deep sea creatures",
+   "/deep-sea/"
+  ]
+ },
+ {
+  "id": "coral-reef",
+  "term": "Coral reef",
+  "def": "An underwater structure built up slowly from the hard skeletons of tiny animals called corals. It gives a home to a huge variety of sea life.",
+  "match": [
+   "coral reefs",
+   "coral reef"
+  ],
+  "src": [
+   "US EPA, about coral reefs",
+   "https://www.epa.gov/coral-reefs/basic-information-about-coral-reefs"
+  ],
+  "kind": "place",
+  "see": [
+   "Hawksbill sea turtle",
+   "/sea-turtles/hawksbill-sea-turtle/"
+  ]
+ },
+ {
+  "id": "sea-ice",
+  "term": "Sea ice",
+  "def": "Ice that forms when the sea itself freezes.",
+  "match": [
+   "sea ice"
+  ],
+  "src": [
+   "National Snow and Ice Data Center, sea ice",
+   "https://nsidc.org/learn/cryosphere-glossary/sea-ice"
+  ],
+  "kind": "place",
+  "see": [
+   "Marine mammals",
+   "/marine-mammals/"
+  ]
+ },
+ {
+  "id": "cold-stunning",
+  "term": "Cold-stunning",
+  "def": "What happens when a sea turtle’s body gets too cold. Its body slows down, and it can no longer swim or feed.",
+  "match": [
+   "cold-stunning",
+   "cold-stunned",
+   "cold stunned"
+  ],
+  "src": [
+   "New England Aquarium, cold-stunned turtles",
+   "https://www.neaq.org/cold-stunned-sea-turtle-frequently-asked-questions/"
+  ],
+  "kind": "threat",
+  "see": [
+   "Kemp's ridley sea turtle",
+   "/sea-turtles/kemps-ridley-sea-turtle/"
+  ]
+ },
+ {
+  "id": "overfishing",
+  "term": "Overfishing",
+  "def": "Catching fish faster than they can breed, so the number left in the sea may shrink or collapse.",
+  "match": [
+   "overfishing",
+   "overfished"
+  ],
+  "src": [
+   "FAO, fisheries glossary",
+   "https://www.fao.org/4/y3427e/y3427e0c.htm"
+  ],
+  "kind": "threat",
+  "see": [
+   "Overfishing",
+   "/conservation/overfishing/"
+  ]
+ },
+ {
+  "id": "trawling",
+  "term": "Trawling",
+  "def": "Fishing by towing a cone-shaped net behind one or two boats, either along the seafloor or through the water above it.",
+  "match": [
+   "bottom trawling",
+   "trawling",
+   "trawls",
+   "trawl"
+  ],
+  "src": [
+   "FAO, fishing gears (PDF)",
+   "https://openknowledge.fao.org/server/api/core/bitstreams/d194ba36-af7a-48ed-9e58-563143b96863/content"
+  ],
+  "kind": "threat",
+  "see": [
+   "Kemp's ridley sea turtle",
+   "/sea-turtles/kemps-ridley-sea-turtle/"
+  ]
+ },
+ {
+  "id": "gillnet",
+  "term": "Gillnet",
+  "def": "A long wall of netting that hangs in the water and traps fish by the gills or tangles them. It can also catch turtles and whales.",
+  "match": [
+   "gillnets",
+   "gillnet"
+  ],
+  "src": [
+   "FAO, fishing gears (PDF)",
+   "https://openknowledge.fao.org/server/api/core/bitstreams/d194ba36-af7a-48ed-9e58-563143b96863/content"
+  ],
+  "kind": "threat",
+  "see": [
+   "Leatherback sea turtle",
+   "/sea-turtles/leatherback-sea-turtle/"
+  ]
+ },
+ {
+  "id": "longline",
+  "term": "Longline",
+  "def": "A fishing line with many baited hooks hanging from it on short side lines. The biggest stretch about 50 miles (80 km) or more.",
+  "match": [
+   "longlines",
+   "longline"
+  ],
+  "src": [
+   "FAO, fishing gears (PDF)",
+   "https://openknowledge.fao.org/server/api/core/bitstreams/d194ba36-af7a-48ed-9e58-563143b96863/content"
+  ],
+  "kind": "threat",
+  "see": [
+   "What do sea turtles eat?",
+   "/sea-turtles/what-do-sea-turtles-eat/"
+  ]
+ },
+ {
+  "id": "purse-seine",
+  "term": "Purse seine",
+  "def": "A long net set in a circle around a school of fish near the surface. A line then pulls the bottom shut, like a drawstring purse.",
+  "match": [
+   "purse seines",
+   "purse seiners",
+   "purse seiner",
+   "purse seine"
+  ],
+  "src": [
+   "FAO, fishing gears (PDF)",
+   "https://openknowledge.fao.org/server/api/core/bitstreams/d194ba36-af7a-48ed-9e58-563143b96863/content"
+  ],
+  "kind": "threat",
+  "say": "purse SAYN",
+  "saySrc": [
+   "Dictionary.com, seine",
+   "https://www.dictionary.com/browse/seine"
+  ],
+  "see": [
+   "Overfishing",
+   "/conservation/overfishing/"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "turtle-excluder-device",
+  "term": "Turtle excluder device",
+  "def": "A grid fitted inside a trawl net that guides a caught turtle to an escape hole.",
+  "match": [
+   "turtle excluder devices",
+   "turtle excluder device"
+  ],
+  "src": [
+   "Australian Fisheries Management Authority, turtle excluder devices",
+   "https://www.afma.gov.au/reducing-bycatch/bycatch-reduction-devices/turtle-excluder-devices"
+  ],
+  "kind": "protect",
+  "see": [
+   "Loggerhead sea turtle",
+   "/sea-turtles/loggerhead-sea-turtle/"
+  ]
+ },
+ {
+  "id": "ship-strike",
+  "term": "Ship strike",
+  "def": "When a ship or boat hits a whale or another sea animal. The crew often sees the whale too late, or not at all.",
+  "match": [
+   "ship strikes",
+   "ship strike",
+   "vessel strikes",
+   "vessel strike"
+  ],
+  "src": [
+   "Laist and others (2001), ships and whales (PDF)",
+   "https://www.mmc.gov/wp-content/uploads/shipstrike.pdf"
+  ],
+  "kind": "threat",
+  "see": [
+   "Humpback whale",
+   "/marine-mammals/humpback-whale/"
+  ]
+ },
+ {
+  "id": "entanglement",
+  "term": "Entanglement",
+  "def": "When rope or netting, often fishing gear, wraps around an animal’s body. It can cut the skin, make swimming and feeding hard, or stop the animal reaching the surface to breathe.",
+  "match": [
+   "entanglements",
+   "entanglement",
+   "entangled"
+  ],
+  "src": [
+   "New England Aquarium, right whale questions",
+   "https://www.neaq.org/conservation-and-research/anderson-cabot-center-for-ocean-life/right-whale-faqs/"
+  ],
+  "kind": "threat",
+  "see": [
+   "If you see an entangled whale",
+   "/conservation/entangled-whale/"
+  ]
+ },
+ {
+  "id": "stranding",
+  "term": "Stranding",
+  "def": "When a sea animal is found dead, or alive and in trouble, on shore or in the water. A live whale, dolphin or seal counts if it is stuck on shore, needs care there, or cannot get back to its habitat. A live sea turtle counts if it is hurt, sick or acting strangely.",
+  "match": [
+   "strandings",
+   "stranding",
+   "stranded"
+  ],
+  "src": [
+   "US law on marine mammals, 16 U.S.C. 1421h(6)",
+   "https://www.law.cornell.edu/uscode/text/16/1421h"
+  ],
+  "also": [
+   "NOAA Fisheries, understanding strandings",
+   "https://www.fisheries.noaa.gov/insight/understanding-marine-wildlife-stranding-and-response"
+  ],
+  "kind": "threat",
+  "see": [
+   "Found a stranded animal",
+   "/conservation/found-a-stranded-animal/"
+  ]
+ },
+ {
+  "id": "coral-bleaching",
+  "term": "Coral bleaching",
+  "def": "When stressed corals, often in water that is too warm, push out the tiny algae that feed them and turn white. Corals can recover, but long bleaching can kill them.",
+  "match": [
+   "coral bleaching",
+   "bleaching"
+  ],
+  "src": [
+   "US EPA, threats to coral reefs",
+   "https://www.epa.gov/coral-reefs/threats-coral-reefs"
+  ],
+  "kind": "threat",
+  "see": [
+   "Ocean pollution",
+   "/conservation/ocean-pollution/"
+  ]
+ },
+ {
+  "id": "ocean-acidification",
+  "term": "Ocean acidification",
+  "def": "The slow change in seawater as it soaks up carbon dioxide from the air and becomes more acidic. It makes it harder for corals and shellfish to build their skeletons and shells.",
+  "match": [
+   "ocean acidification",
+   "acidification"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, ocean acidification",
+   "https://www.whoi.edu/ocean-learning-hub/ocean-topics/how-the-ocean-works/ocean-chemistry/ocean-acidification/"
+  ],
+  "kind": "threat",
+  "see": [
+   "Ocean acidification",
+   "/conservation/ocean-acidification/"
+  ]
+ },
+ {
+  "id": "microplastic",
+  "term": "Microplastic",
+  "def": "A piece of plastic smaller than about 0.2 inches (5 mm), the width of a pencil eraser. Some are made small, and others break off bigger plastic.",
+  "match": [
+   "microplastics",
+   "microplastic"
+  ],
+  "src": [
+   "US EPA, microplastics research",
+   "https://www.epa.gov/water-research/microplastics-research"
+  ],
+  "kind": "threat",
+  "see": [
+   "Ocean pollution",
+   "/conservation/ocean-pollution/"
+  ]
+ },
+ {
+  "id": "algal-bloom",
+  "term": "Algal bloom",
+  "def": "A fast overgrowth of algae in the water. It can block the light that underwater plants need, and use up oxygen when the algae die.",
+  "match": [
+   "algal blooms",
+   "algae blooms",
+   "blooms of algae",
+   "algal bloom",
+   "algae bloom"
+  ],
+  "src": [
+   "US EPA, dead zones and algal blooms",
+   "https://www.epa.gov/nutrientpollution/effects-dead-zones-and-harmful-algal-blooms"
+  ],
+  "kind": "threat",
+  "see": [
+   "Ocean pollution",
+   "/conservation/ocean-pollution/"
+  ]
+ },
+ {
+  "id": "red-tide",
+  "term": "Red tide",
+  "def": "A harmful bloom of tiny algae in the sea. Florida’s red tides, mostly caused by <i>Karenia brevis</i>, make poisons that can kill fish, manatees and other animals.",
+  "match": [
+   "red tides",
+   "red tide"
+  ],
+  "src": [
+   "Florida Fish and Wildlife, red tide questions",
+   "https://myfwc.com/research/redtide/faq/"
+  ],
+  "kind": "threat",
+  "see": [
+   "Manatee",
+   "/marine-mammals/manatee/"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "eutrophication",
+  "term": "Eutrophication",
+  "def": "When too many nutrients, such as farm fertilizer, get into water and feed big blooms of algae. The oxygen in the water can then run low.",
+  "match": [
+   "eutrophication"
+  ],
+  "src": [
+   "US EPA, estuary monitoring glossary (PDF)",
+   "https://19january2021snapshot.epa.gov/sites/static/files/2015-09/documents/2009_03_13_estuaries_monitor_back_1.pdf"
+  ],
+  "kind": "threat",
+  "say": "yoo-truh-fih-KAY-shun",
+  "saySrc": [
+   "Dictionary.com, eutrophication",
+   "https://www.dictionary.com/browse/eutrophication"
+  ],
+  "see": [
+   "Ocean pollution",
+   "/conservation/ocean-pollution/"
+  ]
+ },
+ {
+  "id": "fibropapillomatosis",
+  "term": "Fibropapillomatosis",
+  "def": "A disease that gives sea turtles, mostly green turtles, tumors that can grow large. They can make it hard to swim, see or feed.",
+  "match": [
+   "fibropapillomatosis"
+  ],
+  "src": [
+   "Florida Fish and Wildlife, fibropapillomatosis",
+   "https://myfwc.com/research/wildlife/sea-turtles/threats/fibropapillomatosis/"
+  ],
+  "kind": "threat",
+  "see": [
+   "Green sea turtle",
+   "/sea-turtles/green-sea-turtle/"
+  ]
+ },
+ {
+  "id": "marine-protected-area",
+  "term": "Marine protected area",
+  "def": "A part of the sea set aside, usually by law, to protect its wildlife. What people may do there, including fishing, is limited or banned.",
+  "match": [
+   "marine protected areas",
+   "marine protected area"
+  ],
+  "src": [
+   "FAO, fisheries glossary",
+   "https://www.fao.org/4/y3427e/y3427e0c.htm"
+  ],
+  "kind": "protect",
+  "see": [
+   "Marine conservation",
+   "/conservation/"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "fish-stock",
+  "term": "Fish stock",
+  "def": "A group of one kind of fish that lives in one area and breeds mostly within itself. Fishing limits are often set stock by stock.",
+  "match": [
+   "fish stocks",
+   "fish stock"
+  ],
+  "src": [
+   "FAO, fisheries glossary",
+   "https://www.fao.org/4/y3427e/y3427e0c.htm"
+  ],
+  "kind": "protect",
+  "see": [
+   "Overfishing",
+   "/conservation/overfishing/"
+  ]
+ },
+ {
+  "id": "critically-endangered",
+  "term": "Critically Endangered",
+  "def": "The IUCN Red List category for species facing an extremely high risk of dying out in the wild. It is the highest risk level for species still living in the wild.",
+  "match": [
+   "Critically Endangered"
+  ],
+  "src": [
+   "IUCN Red List Categories and Criteria (PDF)",
+   "https://portals.iucn.org/library/sites/library/files/documents/RL-2001-001-2nd.pdf"
+  ],
+  "kind": "protect",
+  "near": "IUCN|Red List",
+  "notBefore": " (Species|Wildlife|under|in Canada|in the US|in the United States|and threatened|by the United States)",
+  "see": [
+   "Endangered marine animals",
+   "/conservation/endangered-marine-animals/"
+  ]
+ },
+ {
+  "id": "endangered",
+  "term": "Endangered",
+  "def": "The IUCN Red List category for species facing a very high risk of dying out in the wild. It is one step below Critically Endangered.",
+  "match": [
+   "Endangered"
+  ],
+  "src": [
+   "IUCN Red List Categories and Criteria (PDF)",
+   "https://portals.iucn.org/library/sites/library/files/documents/RL-2001-001-2nd.pdf"
+  ],
+  "kind": "protect",
+  "near": "IUCN|Red List",
+  "notBefore": " (Species|Wildlife|under|in Canada|in the US|in the United States|and threatened|by the United States)",
+  "see": [
+   "Endangered marine animals",
+   "/conservation/endangered-marine-animals/"
+  ],
+  "notAfter": "Critically "
+ },
+ {
+  "id": "vulnerable",
+  "term": "Vulnerable",
+  "def": "The IUCN Red List category for species facing a high risk of dying out in the wild. It is one step below Endangered.",
+  "match": [
+   "Vulnerable"
+  ],
+  "src": [
+   "IUCN Red List Categories and Criteria (PDF)",
+   "https://portals.iucn.org/library/sites/library/files/documents/RL-2001-001-2nd.pdf"
+  ],
+  "kind": "protect",
+  "near": "IUCN|Red List",
+  "notBefore": " (Species|Wildlife|under|in Canada|in the US|in the United States|and threatened|by the United States)",
+  "see": [
+   "Endangered marine animals",
+   "/conservation/endangered-marine-animals/"
+  ],
+  "notAfter": "Australia lists the species as "
+ },
+ {
+  "id": "near-threatened",
+  "term": "Near Threatened",
+  "def": "The IUCN Red List category for species that do not count as threatened now, but come close or probably will soon.",
+  "match": [
+   "Near Threatened"
+  ],
+  "src": [
+   "IUCN Red List Categories and Criteria (PDF)",
+   "https://portals.iucn.org/library/sites/library/files/documents/RL-2001-001-2nd.pdf"
+  ],
+  "kind": "protect",
+  "see": [
+   "Endangered marine animals",
+   "/conservation/endangered-marine-animals/"
+  ]
+ },
+ {
+  "id": "least-concern",
+  "term": "Least Concern",
+  "def": "The IUCN Red List category for species that were checked and are not close to being at risk of dying out. Many are widespread and common.",
+  "match": [
+   "Least Concern"
+  ],
+  "src": [
+   "IUCN Red List Categories and Criteria (PDF)",
+   "https://portals.iucn.org/library/sites/library/files/documents/RL-2001-001-2nd.pdf"
+  ],
+  "kind": "protect",
+  "see": [
+   "Endangered marine animals",
+   "/conservation/endangered-marine-animals/"
+  ]
+ },
+ {
+  "id": "cites",
+  "term": "CITES",
+  "def": "An agreement between countries that controls trade in wild animals and plants, so that buying and selling does not wipe them out. All sea turtles are on its strictest list.",
+  "match": [
+   "CITES"
+  ],
+  "src": [
+   "US Fish and Wildlife Service, CITES",
+   "https://www.fws.gov/international-affairs/cites/cites-appendices"
+  ],
+  "kind": "protect",
+  "see": [
+   "Hawksbill sea turtle",
+   "/sea-turtles/hawksbill-sea-turtle/"
+  ]
+ },
+ {
+  "id": "marine-mammal-protection-act",
+  "term": "Marine Mammal Protection Act",
+  "def": "The 1972 United States law that bans harassing, hunting, capturing or killing marine mammals, with some exceptions.",
+  "match": [
+   "Marine Mammal Protection Act"
+  ],
+  "src": [
+   "Marine Mammal Commission, the law in brief (PDF)",
+   "https://www.mmc.gov/wp-content/uploads/MMPA-Fundamentals-Factsheet_May-2025.pdf"
+  ],
+  "kind": "protect",
+  "see": [
+   "Manatee",
+   "/marine-mammals/manatee/"
+  ]
+ },
+ {
+  "id": "atmosphere",
+  "term": "Atmosphere (unit)",
+  "def": "A unit of pressure equal to 14.7 pounds per square inch (1.01 bar). In the sea, pressure rises by about one atmosphere for every 33 feet (10 meters) of depth.",
+  "match": [
+   "atmospheres"
+  ],
+  "src": [
+   "NOAA Ocean Service, ocean pressure",
+   "https://oceanservice.noaa.gov/facts/pressure.html"
+  ],
+  "kind": "measure",
+  "see": [
+   "Ocean pressure calculator",
+   "/tools/ocean-pressure-calculator/"
+  ]
+ },
+ {
+  "id": "decibel",
+  "term": "Decibel",
+  "def": "A unit for comparing how strong sounds are. Underwater and in-air decibels start from different points, so the two numbers cannot be compared directly.",
+  "match": [
+   "decibels",
+   "decibel"
+  ],
+  "src": [
+   "Chapman and Ellis (1998), the elusive decibel (PDF)",
+   "https://jcaa.caa-aca.ca/index.php/jcaa/article/download/1125/857/1247"
+  ],
+  "kind": "measure",
+  "see": [
+   "Ocean animal records",
+   "/ocean-animal-records/"
+  ]
+ },
+ {
+  "id": "knot",
+  "term": "Knot",
+  "def": "A unit of speed used at sea and in the air. One knot is one nautical mile an hour, about 1.15 miles (1.85 km) an hour.",
+  "match": [
+   "knots",
+   "knot"
+  ],
+  "src": [
+   "NIST, Guide to the SI, conversion factors",
+   "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+  ],
+  "kind": "measure",
+  "see": [
+   "When and where to see marine animals",
+   "/tools/when-and-where-to-see-marine-animals/"
+  ]
+ },
+ {
+  "id": "fathom",
+  "term": "Fathom",
+  "def": "An old unit for measuring the depth of water. One fathom is 6 feet (1.83 meters).",
+  "match": [
+   "fathoms",
+   "fathom"
+  ],
+  "src": [
+   "American Heritage Dictionary, fathom",
+   "https://ahdictionary.com/word/search.html?q=fathom"
+  ],
+  "kind": "measure",
+  "see": [
+   "Challenger Deep",
+   "/deep-sea/challenger-deep/"
+  ]
+ },
+ {
+  "id": "satellite-tag",
+  "term": "Satellite tag",
+  "def": "A small transmitter fixed to an animal. It sends signals to satellites when the animal is at the surface, so scientists can follow where it goes.",
+  "match": [
+   "satellite tags",
+   "satellite tag"
+  ],
+  "src": [
+   "Seaturtle.org, satellite tracking questions",
+   "https://www.seaturtle.org/tracking/faq.shtml"
+  ],
+  "kind": "measure",
+  "see": [
+   "Flatback sea turtle",
+   "/sea-turtles/flatback-sea-turtle/"
+  ]
+ },
+ {
+  "id": "hydrophone",
+  "term": "Hydrophone",
+  "def": "A microphone made to work under water. Scientists use it to listen to whales, ships and other sounds in the sea.",
+  "match": [
+   "hydrophones",
+   "hydrophone"
+  ],
+  "src": [
+   "Monterey Bay Aquarium Research Institute, ocean sounds",
+   "https://www.mbari.org/project/soundscape-listening-room/"
+  ],
+  "kind": "measure",
+  "say": "HY-druh-fohn",
+  "saySrc": [
+   "American Heritage Dictionary, hydrophone",
+   "https://ahdictionary.com/word/search.html?q=hydrophone"
+  ],
+  "see": [
+   "Orca",
+   "/marine-mammals/orca/"
+  ]
+ },
+ {
+  "id": "remotely-operated-vehicle",
+  "term": "Remotely operated vehicle",
+  "def": "An underwater robot joined to a ship by a cable. A pilot at the surface steers it and uses it to film, take samples and do experiments.",
+  "match": [
+   "remotely operated vehicles",
+   "remotely operated vehicle",
+   "rovs",
+   "rov"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, underwater vehicles",
+   "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-tech/underwater-vehicles/"
+  ],
+  "kind": "measure",
+  "lookup": true
+ },
+ {
+  "id": "sonar",
+  "term": "Sonar",
+  "def": "A way to find things or measure depth under water by sending out sound and timing how long the echo takes to come back.",
+  "match": [
+   "sonar"
+  ],
+  "src": [
+   "University of Hawaiʻi, Exploring Our Fluid Earth",
+   "https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-floor/seafloor-features-and-mapping-seafloor"
+  ],
+  "kind": "measure",
+  "see": [
+   "Challenger Deep",
+   "/deep-sea/challenger-deep/"
+  ]
+ },
+ {
+  "id": "photo-identification",
+  "term": "Photo-identification",
+  "def": "Telling one animal from another by its natural marks in photos. Humpback whales, for example, each have their own pattern on the underside of the tail.",
+  "match": [
+   "photo-identification",
+   "photo-id"
+  ],
+  "src": [
+   "US National Park Service, Glacier Bay whales",
+   "https://www.nps.gov/glba/learn/nature/whales.htm"
+  ],
+  "kind": "measure",
+  "see": [
+   "Humpback whale",
+   "/marine-mammals/humpback-whale/"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "bathyscaphe",
+  "term": "Bathyscaphe",
+  "def": "A deep-diving craft with a small crew cabin hung under a big float. The <i>Trieste</i>, which reached the Challenger Deep in 1960, was one.",
+  "match": [
+   "bathyscaphes",
+   "bathyscaphe"
+  ],
+  "src": [
+   "American Heritage Dictionary, bathyscaphe",
+   "https://ahdictionary.com/word/search.html?q=bathyscaphe"
+  ],
+  "kind": "measure",
+  "say": "BATH-ih-skaf",
+  "saySrc": [
+   "American Heritage Dictionary, bathyscaphe",
+   "https://ahdictionary.com/word/search.html?q=bathyscaphe"
+  ],
+  "see": [
+   "Challenger Deep",
+   "/deep-sea/challenger-deep/"
+  ],
+  "lookup": true
+ },
+ {
+  "id": "the-bends",
+  "term": "The bends",
+  "def": "An illness, also called decompression sickness, that strikes when a diver comes up too fast. Nitrogen in the body turns into bubbles, which can block blood flow and damage bone.",
+  "match": [
+   "decompression sickness",
+   "the bends"
+  ],
+  "src": [
+   "Woods Hole Oceanographic Institution, sperm whales and the bends",
+   "https://www.whoi.edu/oceanus/feature/even-sperm-whales-get-the-bends/?id=4720"
+  ],
+  "kind": "measure",
+  "see": [
+   "Sperm whale",
+   "/marine-mammals/sperm-whale/"
+  ]
+ }
 ]

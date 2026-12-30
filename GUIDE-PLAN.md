@@ -2,6 +2,8 @@
 
 Written on 29 December 2026 and approved with changes the same day.
 
+**Finished on 29 December 2026.** All nine batches are approved and merged. The one thing left is the review in March 2027 of the four pages kept apart.
+
 It covers the 39 guide, hub and tool pages that have not had the full upgrade. Three already have: ocean pollution, whale size comparison and "What could I see?". Three on the list are partly done and say so: Start here, ocean animal records, and when and where to see marine animals. The book pages, legal pages, home, about and search are not guides and are left out.
 
 **How the counts were made.** Words are what a visitor sees with the folds closed, without the quiz or the citation box. Sources are links to other sites, without photo credits. "What they came to do" is a reading of each page, written before the search figures below arrived.
@@ -340,4 +342,4 @@ One branch per batch, each from the latest `main`, stopping for review as with t
 | 6 | `guides-6` | Overfishing, acidification, endangered animals, conservation hub, and a contact page | Approved with fixes, merged 29 December 2026 |
 | 7 | `guides-7` | When and where, marine mammals, A to Z, compare two animals | Approved with fixes, merged 29 December 2026 |
 | 8a | `guides-8a` | Marine biology with the comparison, careers, best books, start here | Approved with fixes, merged 29 December 2026 |
-| 8b | `guides-8b` | Records, glossary, tools. Last, because they link to everything else | |
+| 8b | `guides-8b` | Records, glossary, tools. Last, because they link to everything else | Approved with fixes, merged 29 December 2026 |
