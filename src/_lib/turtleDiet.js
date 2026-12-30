@@ -5,9 +5,9 @@ const BEAKS = {
   leatherback: ['A leatherback\'s head from the side, with two points on the upper jaw', '<strong>For holding jelly.</strong> Two tooth-like points and sharp edges, with nothing to crush with. Spines up to 3 inches (8 cm) long line the throat and point backward.', 'backward-pointing spines up to 3 inches (8 cm) long'],
   green: ['A green turtle\'s head from the side, with a short, saw-edged beak', '<strong>For cutting plants.</strong> Short and blunt, with a saw-toothed edge.', 'a saw-toothed jaw'],
   loggerhead: ['A loggerhead\'s large head from the side, with a thick beak', '<strong>For crushing shells.</strong> A thick beak with a broad grinding surface inside, and big jaw muscles behind it.', 'the jaws behind it crack whelks and conch'],
-  flatback: ['A flatback\'s head from the side', '<strong>No study we found says what it is for.</strong> The lower edge is a little saw-toothed.', ''],
+  flatback: ['A flatback\'s head from the side', '<strong>What it is for is not known.</strong> The lower edge is a little saw-toothed.', ''],
   hawksbill: ['A hawksbill\'s narrow head from the side, with a hooked beak', '<strong>For reaching into cracks.</strong> Narrow and hooked, with a smooth edge.', 'The narrow head and pointed beak reach into holes and cracks in the reef'],
-  olive: ['An olive ridley\'s head from the side', '<strong>Heavy, for a mixed menu.</strong> Pointed in front, with a wide plate inside. No study we found says what it is for.', ''],
+  olive: ['An olive ridley\'s head from the side', '<strong>Heavy, for a mixed menu.</strong> Pointed in front, with a wide plate inside. What that is for is not known.', ''],
   kemps: ['A Kemp\'s ridley\'s head from the side, with a slightly hooked beak', '<strong>For crushing crabs.</strong> Slightly hooked, with a wide crushing plate inside.', ''],
 };
 
@@ -25,7 +25,7 @@ const MEALS = [
   { id: 'loggerhead', age: 'adult', foods: [['whelk', 'Whelks and conch'], ['crab', 'Crabs'], ['horseshoe', 'Horseshoe crabs']], plain: 'Whelks, conch, crabs and horseshoe crabs',
     text: 'Animals with shells, taken from the seabed. It eats plants only now and then.', proof: ['Animals with shells, for most of its life', 'plants only now and then'] },
   { id: 'flatback', age: 'young', title: 'Flatback, young and over the shelf', foods: [['jellyfish', 'Jellyfish'], ['whelk', 'Snails and clams']], plain: 'Little known. Two young ones held jellyfish, snails, clams and relatives of the squid',
-    text: 'Nearly unknown. The one list we found is from two young turtles, which held jellyfish, snails, clams and relatives of the squid. Flatbacks never go through an open-ocean stage, so all of it came from shallow seas.' },
+    text: 'Nearly unknown. Two young turtles have been examined. They held jellyfish, snails, clams and relatives of the squid. Flatbacks never go through an open-ocean stage, so all of it came from shallow seas.' },
   { id: 'flatback', age: 'adult', foods: [['cucumber', 'Sea cucumbers'], ['softcoral', 'Soft corals'], ['jellyfish', 'Jellyfish']], plain: 'Sea cucumbers, soft corals, jellyfish, cuttlefish and feather stars',
     text: 'Soft animals from the seabed and the water above it. Cuttlefish and feather stars are on the list too.', proof: 'sea cucumbers, soft corals, jellyfish, cuttlefish and feather stars' },
   { id: 'hawksbill', age: 'young', foods: [['raft', 'Plants and animals in drifting seaweed'], ['drift', 'Floating animals']], plain: 'Little known. Thought to be a mix of floating plants and animals',

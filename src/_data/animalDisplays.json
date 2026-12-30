@@ -320,9 +320,9 @@
     },
     "nesting": [
       { "place": "Florida, Atlantic coast", "country": "United States", "on": "001111100000", "months": "March to July", "note": "Most nests are in Martin, Palm Beach and St. Lucie counties. Florida's permitted turtle walks are for loggerheads, not leatherbacks." },
-      { "place": "Sandy Point, St. Croix", "country": "US Virgin Islands", "on": "000111110000", "months": "About mid-April to August", "note": "The wildlife refuge closes its beach to visitors in these months to protect the nests." },
-      { "place": "Matura, Fishing Pond and Grande Riviere", "country": "Trinidad", "on": "001111110000", "months": "1 March to 31 August", "note": "In the season nobody may enter these beaches without a government permit." },
-      { "place": "Playa Grande, Las Baulas National Marine Park", "country": "Costa Rica, Pacific coast", "on": "110000000111", "months": "October to February", "note": "Guided watching runs from 20 October to 15 February." },
+      { "place": "Sandy Point, St. Croix", "country": "US Virgin Islands", "on": "001111100000", "months": "March to July", "note": "The wildlife refuge closes its beach to visitors from about mid-April to August to protect the nests." },
+      { "place": "Matura, Fishing Pond and Grande Riviere", "country": "Trinidad", "on": "001111110000", "months": "March to August", "note": "The government's official season. In it nobody may enter these beaches without a permit." },
+      { "place": "Playa Grande, Las Baulas National Marine Park", "country": "Costa Rica, Pacific coast", "on": "111000001111", "months": "September to March", "note": "The nesting months for this coast. Guided watching in the park runs from October 20 to February 15." },
       { "place": "Gabon", "country": "Central Africa, Atlantic coast", "on": "111000001111", "months": "September to March", "note": "The season given by a satellite tracking study." },
       { "place": "iSimangaliso Wetland Park", "country": "South Africa", "on": "111000000111", "months": "Mid-October to mid-March", "note": "The season of the park's nightly beach patrols." },
       { "place": "Bird's Head Peninsula, Papua", "country": "Indonesia", "on": "111222222111", "months": "All year, most from April to September", "note": "About 72% of nests are laid from April to September. Remote research beaches." }
@@ -499,7 +499,7 @@
       { "place": "Masirah Island", "country": "Oman", "on": "000011111000", "months": "May to September", "note": "In some years the first nests come in mid to late April. About 55,000 nests a year from 2008 to 2016." },
       { "place": "Maio Island", "country": "Cape Verde", "on": "000001121110", "months": "Early June to early November, most in August", "note": "7,937 nests in 2019." },
       { "place": "Japan", "country": "All North Pacific nesting", "on": "000111111000", "months": "April to September", "note": "Hatchlings from July to September." },
-      { "place": "Southern Queensland", "country": "Australia", "on": "111000000011", "months": "November to March", "note": "Nesting turtles are best seen from November to January, and hatchlings from mid-January to late March." },
+      { "place": "Southern Queensland", "country": "Australia", "on": "211000000112", "months": "October to March, most in December and January", "note": "Nesting turtles are best seen from November to January, and hatchlings from mid-January to late March." },
       { "place": "Maputaland", "country": "South Africa", "on": "211000000122", "months": "Mid-October to mid-March, most from November to January", "note": "Nests on the 13 km (8 mile) index beach rose from about 250 a year to more than 1,700." },
       { "place": "Bahia and Espirito Santo", "country": "Brazil", "on": "110000001121", "months": "September to February, most in November", "note": "Bahia holds about 55% of Brazil's loggerhead nests." }
     ],
@@ -651,10 +651,10 @@
     },
     "watching": [
       { "place": "Blue Spring State Park", "country": "Orange City", "on": "221000000011", "months": "Mid-November to March, most in January and early February", "note": "Boardwalk along a 72°F (22°C) spring run. The record for one day is 859." },
-      { "place": "Crystal River refuge and Three Sisters Springs", "country": "Crystal River", "on": "111000000011", "months": "15 November to 31 March", "note": "Boardwalk, and snorkeling outside the closed sanctuaries. More than 600 manatees, and nearly 1,000 on the coldest days." },
-      { "place": "Homosassa Springs Wildlife State Park", "country": "Homosassa", "on": "111000000011", "months": "15 November to the end of March", "note": "A floating underwater room. More than 100 wild manatees in winter, and resident manatees all year." },
-      { "place": "Manatee Viewing Center", "country": "Apollo Beach, Tampa Bay", "on": "111100000011", "months": "Open 1 November to 15 April", "note": "Boardwalks over a power station's warm canal. Hundreds of manatees, and webcams." },
-      { "place": "Manatee Lagoon", "country": "West Palm Beach", "on": "111000000011", "months": "15 November to 31 March", "note": "Observation deck beside a power plant. Dozens at a time. Open all year, with a webcam." },
+      { "place": "Crystal River refuge and Three Sisters Springs", "country": "Crystal River", "on": "111000000011", "months": "November 15 to March 31", "note": "Boardwalk, and snorkeling outside the closed sanctuaries. More than 600 manatees, and nearly 1,000 on the coldest days." },
+      { "place": "Homosassa Springs Wildlife State Park", "country": "Homosassa", "on": "111000000011", "months": "November 15 to the end of March", "note": "A floating underwater room. More than 100 wild manatees in winter, and resident manatees all year." },
+      { "place": "Manatee Viewing Center", "country": "Apollo Beach, Tampa Bay", "on": "111100000011", "months": "Open November 1 to April 15", "note": "Boardwalks over a power station's warm canal. Hundreds of manatees, and webcams." },
+      { "place": "Manatee Lagoon", "country": "West Palm Beach", "on": "111000000011", "months": "November 15 to March 31", "note": "Observation deck beside a power plant. Dozens at a time. Open all year, with a webcam." },
       { "place": "Haulover Canal", "country": "Merritt Island National Wildlife Refuge", "on": "001111110000", "months": "Spring and summer", "note": "The reverse of the rest: a viewing deck where manatees gather once the water is warm." }
     ],
     "blueSpring": {
@@ -698,8 +698,8 @@
             { "label": "At the museum in Bradenton", "from": 1, "to": 69, "kind": "c" }
           ],
           "points": [
-            { "age": "0", "text": "Born on 21 July 1948 at a Miami aquarium." },
-            { "age": "69", "text": "Died on 23 July 2017, the oldest manatee known." }
+            { "age": "0", "text": "Born on July 21, 1948, at a Miami aquarium." },
+            { "age": "69", "text": "Died on July 23, 2017, the oldest manatee known." }
           ] }
       ]
     },
@@ -720,7 +720,7 @@
       { "icon": "floe", "name": "Cold, and lost warm water", "harm": "About 529 manatees died in the cold of early 2010. Florida's biologists rank the loss of warm-water sites among the greatest long-term threats.", "helps": "Protecting springs and their flow. Springs shield manatees from cold better than any other refuge." },
       { "icon": "food", "name": "Lost seagrass", "harm": "Starvation killed most of the 1,255 manatees lost on the Atlantic coast from late 2020 to spring 2022. Florida has less than half the seagrass it had in the 1950s.", "helps": "Cleaner water, so that seagrass can grow back. Parts of Mosquito Lagoon have recovered strongly." },
       { "icon": "drop", "name": "Red tide", "harm": "Blooms of toxic algae poison manatees. The worst year, 2018, killed at least 288. A bloom in southwest Florida killed 50 in 2025." },
-      { "icon": "seawall", "name": "Flood gates and locks", "harm": "Water-control gates and canal locks killed 17 manatees in 2024, the second highest year on record, and 16 by 11 December 2026." }
+      { "icon": "seawall", "name": "Flood gates and locks", "harm": "Water-control gates and canal locks killed 17 manatees in 2024, the second highest year on record, and 16 by December 11, 2026." }
     ]
   },
   "beluga-whale": {
@@ -984,8 +984,8 @@
       {"place": "Tortuguero", "country": "Costa Rica", "on": "000001122110", "months": "Mid-June to November", "note": "The Caribbean's largest colony, about 30,000 females a season. You must go with an authorized guide."},
       {"place": "Oahu", "country": "Hawaii", "on": "111111111111", "months": "All year", "note": "Turtles resting ashore at Laniakea Beach, four a day at most as a rule. Volunteers are there from 10 a.m. to sunset."},
       {"place": "Florida", "country": "United States", "on": "000001221000", "months": "June to late September", "note": "Nesting. The state counted 66,476 nests in 2025."},
-      {"place": "Heron and Lady Elliot Islands", "country": "Australia", "on": "111000000011", "months": "November to March", "note": "Nesting after dark until January. Hatchlings from mid-January."},
-      {"place": "Ascension Island", "country": "South Atlantic", "on": "112110000000", "months": "January to May", "note": "Nesting. The busiest month is March."},
+      {"place": "Heron and Lady Elliot Islands", "country": "Australia", "on": "211100000112", "months": "October to April, most in late December and early January", "note": "Nesting after dark. Visitors see it best until January, and hatchlings from mid-January."},
+      {"place": "Ascension Island", "country": "South Atlantic", "on": "112110000011", "months": "November to May, most in March", "note": "Nesting. Few come before late December."},
       {"place": "Cyprus and Turkey", "country": "Mediterranean", "on": "000001110000", "months": "June to August", "note": "Nesting."},
       {"place": "Ras al Hadd", "country": "Oman", "on": "111111122222", "months": "All year", "note": "Nesting. The peak runs from August to December."},
       {"place": "Colola", "country": "Pacific Mexico", "on": "100000001221", "months": "September to January", "note": "Nesting of the small, dark green turtles known as black turtles."}
@@ -1026,7 +1026,7 @@
       {"place": "Eighty Mile Beach", "country": "Western Australia", "on": "211100000112", "months": "October to April", "note": "Females until February, hatchlings about eight weeks behind them. There is a caravan park to stay at."},
       {"place": "Thevenard Island", "country": "Western Australia", "on": "000000000011", "months": "Mid-November to mid-December", "note": "Volunteers stay at least a week to help the state's turtle team."},
       {"place": "Bare Sand Island", "country": "Northern Territory", "on": "000012221000", "months": "May to September", "note": "Boat trips from Darwin, 90 minutes each way, when last reported in 2023. Nesting peaks from June to August."},
-      {"place": "Mon Repos", "country": "Queensland", "on": "111000000122", "months": "October to March", "note": "Ranger-led night tours. Mainly loggerheads: 516 of them nested here in 2024 to 2025, and 12 flatbacks. The best weeks for flatbacks are late November and early December."}
+      {"place": "Mon Repos", "country": "Queensland", "on": "111000000122", "months": "October to March", "note": "Ranger-led night tours. Mainly loggerheads: 516 of them nested here in 2024 to 2025, and 12 flatbacks. The best weeks for flatbacks are late November and early December. Nesting is mostly over by the end of January, and hatchlings come out until March."}
     ],
     "breeding": [
       {"about": true, "value": "50", "label": "eggs in a nest"},

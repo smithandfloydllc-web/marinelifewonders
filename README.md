@@ -368,7 +368,7 @@ Four pages share one set of facts, so that they cannot disagree: `/sea-turtles/`
 - **Helper files that need to be given something live in `src/_lib/`.** Eleventy runs everything in `src/_data/` as page data.
 - **The profiles come first.** Each fact a profile gives is listed as a proof: words that must be in that profile. The build stops when they are not. Change the profile and the guide together.
 - **Every answer in "follow one egg" is a range, or "not known".** The build stops on a single date.
-- **A nesting row needs a source for its months.** With no months, set `on: null`: the finder says "Can't be ruled out". Never guess a month.
+- **A nesting row needs a source for its months.** With no months, set `on: null`: the finder says "Can't be ruled out". Never guess a month. A beach closure, a patrol or an "official season" is not a laying date: find the laying dates, or say what the months are in `basis`.
 - **The identifier lists an animal under "Can't be ruled out"** when a clue isn't known for it.
 - **A turtle on a beach by day, or one that looks hurt,** goes to the turtle rescue guide before any clue. Keep that first.
 - **Buttons that need JavaScript** in a `sheet-actions` line are hidden without it.

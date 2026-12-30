@@ -23,9 +23,9 @@
 {% macro sevenToScale(kinds) %}
 <ul class="tg-seven">
   {% for k in kinds %}<li><a href="{{ k.url }}">
-    <svg class="scale-art" viewBox="-1.5 -{{ (k.m * 0.27 + 0.06) | round(2) }} 3 {{ (k.m * 1.36 + 0.1) | round(2) }}" aria-hidden="true" focusable="false">{{ above(k.id, "rotate(90) scale(" + (k.m / 100) + ")") }}</svg>
+    <span class="tg-draw"><svg class="scale-art" viewBox="-1.5 -{{ (k.m * 0.27 + 0.06) | round(2) }} 3 {{ (k.m * 1.36 + 0.1) | round(2) }}" aria-hidden="true" focusable="false">{{ above(k.id, "rotate(90) scale(" + (k.m / 100) + ")") }}</svg></span>
     <strong>{{ k.name }}</strong></a>
-    <span>Shell up to about {{ k.drawn }}</span><span>{{ k.food }}</span><span class="tg-status">{{ k.status }}</span></li>
+    <span>Shell up to about {{ k.drawn }}</span><span>{{ k.food }}</span><span class="tg-status">Status: {{ k.status }}</span></li>
   {% endfor %}
 </ul>
 {% endmacro %}
@@ -50,7 +50,7 @@
     <h4>{{ r.name }}</h4>
     {% if r.nobody %}<p>{{ r.nobody | safe }}</p>
     <ul class="nf-visitors">{% for v in r.visitors %}<li><b>{{ v.count }}</b> <a href="{{ v.url }}">{{ v.short }}</a>{% if v.note %} <span>{{ v.note }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
-    {% if r.nests.length %}<ul class="nf-nests">{% for x in r.nests %}<li data-on="{{ x.on }}" data-name="{{ x.short }}"{% if x.at %} data-at="{{ x.at }}"{% endif %}{% if x.rare %} data-rare{% endif %}{% if x.day %} data-day{% endif %}><a href="{{ x.url }}">{{ x.short }}</a>{% if x.at %} <small>{{ x.at }}</small>{% endif %}{% if x.rare %} <small>few</small>{% endif %}{% if x.on %}{{ strip(x.on) }}{% endif %}<span class="oc-when">{{ x.months }}</span></li>{% endfor %}</ul>{% endif %}
+    {% if r.nests.length %}<ul class="nf-nests">{% for x in r.nests %}<li data-on="{{ x.on }}" data-name="{{ x.short }}"{% if x.at %} data-at="{{ x.at }}"{% endif %}{% if x.rare %} data-rare{% endif %}{% if x.day %} data-day{% endif %}><a href="{{ x.url }}">{{ x.short }}</a>{% if x.at %} <small>{{ x.at }}</small>{% endif %}{% if x.rare %} <small>few</small>{% endif %}{% if x.on %}{{ strip(x.on) }}{% endif %}<span class="oc-when">{{ x.months }}</span>{% if x.basis %}<span class="nf-basis">{{ x.basis }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
     {% if r.watch %}<p class="nf-watch"><strong>To see one:</strong> {{ r.watch | safe }}</p>{% endif %}
     {% if r.note %}<p class="nf-watch">{{ r.note | safe }}</p>{% endif %}
     <p class="source-note">{% for s in r.src %}<a href="{{ s[1] }}">{{ s[0] }}</a>{{ "; " if not loop.last else "." }}{% endfor %}</p>
@@ -73,7 +73,7 @@
     fold.classList.toggle("is-picked", !!p); if (p) fold.open = true;
     say.hidden = !here; if (!here) return;
     var name = place.options[place.selectedIndex].text, rows = all(".nf-nests li", here), text;
-    if (!rows.length) text = "<b>None.</b> No sea turtle nests in " + name + ". These turn up at sea or on the shore.";
+    if (!rows.length) text = "<b>None.</b> No sea turtle is known to nest in " + name + ". These turn up at sea or on the shore.";
     else if (m < 0) text = "<b>" + name + ":</b> " + join(once(rows.map(function (r) { return low(r.getAttribute("data-name")) + (r.hasAttribute("data-rare") ? " (few)" : ""); }))) + ". Pick a month to see what is nesting then.";
     else {
       var gaps = rows.filter(function (r) { return !r.getAttribute("data-on"); }).map(function (r) { return low(r.getAttribute("data-name")); }); rows = rows.filter(function (r) { return r.getAttribute("data-on"); });
@@ -113,7 +113,7 @@
       <li><svg viewBox="0 0 60 44" aria-hidden="true" focusable="false"><path class="eg-sky" d="M0,0 H60 V12 H0 Z"/><path class="eg-sea" d="M0,12 C8,9 14,15 22,12 C30,9 38,15 46,12 C52,10 56,12 60,12 V44 H0 Z"/><path class="eg-weed" d="M8,15 C18,20 28,14 38,18 C44,20 50,17 54,18 M16,18 v8 M28,17 v9 M42,19 v7"/></svg>
         <div><h3>Young at sea</h3><p class="egg-when" data-e="sea">{{ l.example.sea }}</p><p data-t="seaNote">{{ k0.seaNote }}</p></div></li>
       <li><svg viewBox="0 0 60 44" aria-hidden="true" focusable="false"><path class="eg-sky" d="M0,0 H60 V24 H0 Z"/><path class="eg-sand" d="M0,24 C16,18 40,20 60,26 V44 H0 Z"/><path class="eg-dig" d="M14,38 L28,29 M18,42 L32,33"/><circle class="eg-moon" cx="48" cy="8" r="4"/></svg>
-        <div><h3>First nest of her own</h3><p class="egg-when" data-e="first">{{ l.example.first }}</p><p data-t="firstText">{{ k0.firstText }}</p></div></li>
+        <div><h3>First nest of her own</h3><p class="egg-when" data-e="first">{{ l.example.first }}</p><p class="egg-usual" data-e="usual">{{ l.example.usual }}</p><p data-t="firstText">{{ k0.firstText }}</p></div></li>
       <li class="egg-unknown"><svg viewBox="0 0 60 44" aria-hidden="true" focusable="false"><text x="30" y="33" text-anchor="middle">?</text></svg>
         <div><h3>What nobody knows</h3><p data-t="unknown">{{ k0.unknown }}</p></div></li>
     </ol>
@@ -131,7 +131,7 @@
     var r = EGG.follow(k, iso), month = +iso.slice(5, 7) - 1;
     warn.hidden = !k.when || k.when.charAt(month) !== "0"; warn.textContent = k.whenText || "";
     $("[data-egg-name]").textContent = k.title + ", laid " + r.laid;
-    ["laid", "sex", "hatch", "sea", "first"].forEach(function (e) { $("[data-e=" + e + "]").textContent = r[e]; });
+    ["laid", "sex", "hatch", "sea", "first", "usual"].forEach(function (e) { $("[data-e=" + e + "]").textContent = r[e]; });
     [].forEach.call(box.querySelectorAll("[data-t]"), function (e) { var v = k[e.getAttribute("data-t")]; e.textContent = v; });
     $("[data-t=eggs]").textContent = k.eggsText;
     [].forEach.call(box.querySelectorAll("[data-b]"), function (g) { if (g.getAttribute("data-b") === id) g.removeAttribute("hidden"); else g.setAttribute("hidden", ""); });

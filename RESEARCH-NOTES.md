@@ -128,16 +128,19 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 
 **Which turtles nest where**
 
-- **Months not found,** so the finder says "Can't be ruled out": Georgia (only the rangers' patrol months), hawksbills and green turtles in Puerto Rico and the US Virgin Islands, olive ridleys, green turtles and hawksbills in Gabon, hawksbills in Kenya, and a few rare nesters.
-- **Places left out** because their months could not be sourced, or the source refused us: Alabama, the Caribbean coast of Panama, Belize, the Maldives, Malaysia, Bali and Thailand. Ogasawara in Japan was left out because the only copy of the paper was on a third party's site.
-- **Britain and Ireland.** That no sea turtle nests there is from the site's owner. The British sources describe turtles there as visitors, but none read says outright that none nest.
+- **Months not found,** so the finder says "Can't be ruled out": olive ridleys, green turtles and hawksbills in Gabon, hawksbills in Kenya, hawksbills on Redang (its source says only that the season mostly overlaps the green turtle's), and a few rare nesters.
+- **Places left out** because their months could not be sourced, or the source refused us: the Caribbean coast of Panama, Belize and Bali (only travel and dive sites). Ogasawara in Japan was left out because the only copy of the paper was on a third party's site.
+- **Closures, patrols and official seasons are not laying dates.** Corrected on 29 December 2026: Sandy Point (mid-April to August is the refuge's closure; NOAA gives March to July for the US Virgin Islands), Playa Grande (October to February was the tour season; the tourist board gives September to March for that coast), Heron and Lady Elliot Islands, Mon Repos flatbacks, Bare Sand Island and Ascension.
+- **Kept, and labeled in the finder:** Trinidad and Bonaire (official seasons), Jumby Bay in Antigua (patrol months), iSimangaliso leatherbacks (patrol season), Brazil's olive ridleys and hawksbills (one season for every turtle), Texas green turtles and loggerheads (whole US), rare nesters in Georgia and the Carolinas (whole mainland US), and Alabama (May to October may include hatching). Whether the Maputaland loggerhead dates also rest on patrols is not confirmed.
+- **Alabama** rests on a local news report of the state nest patrol's count, and **Redang** on a newspaper quoting the turtle project there.
+- **Britain and Ireland.** North Wales Wildlife Trust says sea turtles do not nest on UK beaches. No source read says so for Ireland; the Irish records cited are all of turtles at sea or washed ashore, and the pages say only that.
 - A month on the list means nests are laid then. It does not mean a visitor will see one.
 
 **Life cycle**
 
 - **The day ranges join studies that counted in different ways:** some to hatching, others to the young reaching the surface.
 - **Flatback, 47 to 64 days,** is our own sum: 43 to 60 days in a laboratory, plus the 4 days before the count began. Only averages were found for beaches.
-- **Loggerhead, first nest.** 22.5 is the youngest found and 38 the top of an average, so older first nesters exist. The page says so.
+- **First nests.** An average is not a limit. The loggerhead, green turtle and hawksbill have a youngest age found but no known upper limit, so the tool says "or later" and gives the averages beside it. The leatherback, flatback, olive ridley and Kemp's ridley show the youngest and oldest ages found in bone. Whether the flatback's 12 and 23 are single turtles or modeled ages could not be confirmed.
 - **When warmth sets the sex.** Many sources say the middle third. A 2024 study says that is wrong by calendar days in real nests. The tool gives a wide band and the page says "around the middle".
 - **Not found:** where young leatherbacks and olive ridleys live, the range of warmth in which hawksbill nests give both sexes, and how long the climb out takes for any species but the loggerhead.
 - **Survival.** NOAA gives one in 1,000 to one in 10,000 hatchlings. A 1986 study worked from eggs and got about 1 to 2 in 1,000.
@@ -146,7 +149,7 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 
 - **Unknown or nearly so:** the first food of olive ridleys; young flatbacks, known from two animals; young leatherbacks, known only from trials with turtles raised by people.
 - **How much a day** was found for two species only.
-- **The beaks of the flatback and olive ridley.** No study found says what they are for, and the page says so.
+- **The beaks of the flatback and olive ridley.** No study found says what they are for. The page says it is not known.
 
 **Read only as abstracts:** Witherington and others (2012), Boyle and Limpus (2008), Maruyama and others (2023), Gulick and others (2022), Schuyler and others (2016), Wedemeyer-Strombel and others (2015), Marshall on bite force, Frazer (1986), Gyuris (1994), and the Tern Island green turtle and Hawaii hawksbill carbon dating studies.
 
@@ -159,7 +162,7 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 - **Tortoiseshell under a magnifier.** Hainschwang and Leggio (2006) photographed the pigment spots at 25 and 60 times magnification. The study does not say whether a 10-power pocket lens shows them.
 - **Popular tests.** Holding a piece to the light, and checking whether a pattern repeats, are suggested widely online. We found no museum, agency or journal that backs them.
 - **Nesting counts.** The counts in the table date from 2000 to 2018. We found no newer totals in sources we could open.
-- **Nesting months.** For Nicaragua and El Salvador our source gives the busiest months only. We could not open a source that gives the months for Mona Island, Buck Island or Barbados, so they are not in the month table.
+- **Nesting months.** For Nicaragua and El Salvador our source gives the busiest months only. No source read gives the months for Barbados. The 1993 US recovery plan gives the busiest months for Mona Island and Buck Island, which are in the nesting finder.
 - **Britain and Ireland.** The yearly strandings reports we opened were those for 2019, 2020, 2022 and 2024. None lists a hawksbill.
 - **Cousin Island.** The review that reports the 13 unprotected islands does not give the years of their two counts.
 - **A diet of glass.** No source we read explains how the turtle copes with silica and sponge toxins.

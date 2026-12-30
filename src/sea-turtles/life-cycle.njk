@@ -58,7 +58,7 @@ permalink: /sea-turtles/life-cycle/
 
       <h2 id="lost-years">Where do the young ones go?</h2>
       <p>Out to sea, for years. People call them the lost years, because so few have been followed. For two species nobody can put a number on them.</p>
-      <div class="dt-split lc-sea">{% for s in g.life.seaBars %}<div class="dt-row"><b>{{ s.short }}</b><span class="dt-bar">{% if s.to %}<i class="t" style="margin-left: {{ s.from / 16 * 100 }}%; width: {{ (s.to - s.from) / 16 * 100 }}%"></i>{% endif %}<em>{{ s.text }}</em></span></div>
+      <div class="dt-split lc-sea">{% for s in g.life.seaBars %}<div class="dt-row"><p><b>{{ s.short }}</b> {{ s.text }}</p><span class="dt-bar" aria-hidden="true">{% if s.to %}<i class="t" style="margin-left: {{ s.from / 16 * 100 }}%; width: {{ (s.to - s.from) / 16 * 100 }}%"></i>{% endif %}</span></div>
         {% endfor %}</div>
       <p>Then most move to the coast, and <a href="/sea-turtles/what-do-sea-turtles-eat/">their adult diet begins</a>.</p>
       <p>Most of the loggerheads and Kemp's ridleys that turn up in Britain and Ireland are young ones, thought to have been carried over by Atlantic currents. They come mainly in winter. The shells of 86 loggerheads found there averaged only 11.7 inches (29.6 cm) long.</p>
@@ -68,7 +68,7 @@ permalink: /sea-turtles/life-cycle/
       <p>Only the females come ashore to nest, and they do it again and again.</p>
       <div class="table-scroll">
       <table class="facts">
-        <thead><tr><th scope="col">Species</th><th scope="col">Eggs in a nest</th><th scope="col">Age at first nest, in years</th><th scope="col">Nests again after</th></tr></thead>
+        <thead><tr><th scope="col">Species</th><th scope="col">Eggs in a nest</th><th scope="col">Usual age at first nest, in years</th><th scope="col">Nests again after</th></tr></thead>
         <tbody>{% for k in g.life.kinds %}<tr><th scope="row"><a href="{{ k.url }}">{{ k.short }}</a></th><td>{{ k.eggs }}</td><td>{{ k.rowText }}</td><td>{{ k.back }}</td></tr>
         {% endfor %}</tbody>
       </table>

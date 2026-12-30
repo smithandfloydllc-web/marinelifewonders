@@ -63,7 +63,7 @@ const seas = [
   { id: 'carib', name: 'Caribbean', swim: ALL5, also: 'olive' },
   { id: 'pac-e', name: 'Pacific coast, US to South America', swim: ALL5 },
   { id: 'hawaii', name: 'Hawaii', swim: ALL5, also: ALL5 },
-  { id: 'europe', name: 'Britain, Ireland and northwest Europe', swim: ALL5 + ' kemps', note: 'No sea turtle nests in Britain or Ireland, and any turtle on the shore there needs help. Nearly all of those named so far were leatherbacks or loggerheads.' },
+  { id: 'europe', name: 'Britain, Ireland and northwest Europe', swim: ALL5 + ' kemps', note: 'No sea turtle nests in the UK, and none is known to nest in Ireland. Any turtle on the shore there needs help. Nearly all of those named so far were leatherbacks or loggerheads.' },
   { id: 'med', name: 'Mediterranean', swim: 'loggerhead green leatherback' },
   { id: 'atl-s', name: 'West Africa, Brazil and the Atlantic islands', swim: ALL5 },
   { id: 'ind', name: 'Indian Ocean', swim: ALL5, also: ALL5 },

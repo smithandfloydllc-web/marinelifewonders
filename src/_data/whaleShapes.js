@@ -44,7 +44,7 @@ const shapes = {};
 }
 
 // Humpback: stout, with flippers about a third of its length (28.3% to 34.1%: Clapham and Mead, 1999) and a small
-// fin on a hump. No source we read gives a height for the fin.
+// fin on a hump. The fin's height is not sourced.
 {
   const body = 'M0,21 C2,18 6,15.4 11,13.6 C16,11.6 22,9.6 30,8.6 C40,7.6 50,8.2 58,10.2 C59.6,9.2 61.4,8 63.4,7.8 C63.2,9 63.8,10.4 65.2,11.8 C74,14.2 84,17.2 93.4,19' + tail(20, 9) +
     ' C86,23.4 78,26 68,28 C56,30.4 42,31 32,30.2 C22,29.4 12,27 6,24.4 C3,23.2 0.8,22.2 0,21 Z';

@@ -583,7 +583,7 @@
       "why": "The leatherback is the largest. A typical adult is about 6 and a half feet (2 m) from nose to tail and weighs 750 to 1,000 pounds (340 to 454 kg)."
     },
     {
-      "q": "Which sea turtles nest in Britain and Ireland?",
+      "q": "Which sea turtles nest on UK beaches?",
       "options": [
         "Leatherbacks",
         "Loggerheads",
@@ -591,7 +591,7 @@
         "None of them"
       ],
       "answer": 3,
-      "why": "None nest there. Six species have turned up at sea or on the shore, most often the leatherback."
+      "why": "None nest there. Six species have turned up at sea or on the shores of Britain and Ireland, most often the leatherback."
     }
   ],
   "/sea-turtles/life-cycle/": [
@@ -618,7 +618,7 @@
       "why": "Hatchlings find the water by moving away from the dark silhouette of the dunes and toward the brightest horizon."
     },
     {
-      "q": "Where do young sea turtles spend their first years after leaving the beach?",
+      "q": "Where do most young sea turtles spend their first years after leaving the beach?",
       "options": [
         "Buried in the beach sand",
         "Far out in the open ocean",
@@ -626,7 +626,7 @@
         "In caves on the seafloor"
       ],
       "answer": 1,
-      "why": "Young turtles spend years far out at sea, feeding near the surface, before they move to coastal feeding grounds."
+      "why": "Most young turtles spend years far out at sea before they move to the coast. The flatback is the exception: it stays in shallow water."
     }
   ],
   "/sea-turtles/what-do-sea-turtles-eat/": [
