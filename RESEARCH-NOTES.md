@@ -433,11 +433,10 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 
 ## Marine biology, careers, books and start here (checked 29 December 2026)
 
-**NOAA questions for the owner to read in a browser**
-1. noaa.gov/node/14906, Hollings Undergraduate Scholarship: when do applications open and close, for which year, who may apply, and is it funded this year?
-2. seagrant.noaa.gov/prospective, Knauss Marine Policy Fellowship: is there a 2028 fellowship, and what are its dates?
-3. fisheries.noaa.gov/topic/fishery-observers/fishery-observer-providers: which companies hire observers now, and where?
-4. fisheries.noaa.gov/topic/fishery-observers: what education do observers need outside Alaska, how long are the contracts, and when do classes run?
+**NOAA facts read by the owner in a browser, 29 December 2026.** Our tool never asked noaa.gov.
+- Hollings scholarship: opened 1 September 2026, closes 31 January 2027; $9,500 a year for two years and a paid 10-week summer internship.
+- Knauss fellowship: the 2027 round is closed and no 2028 dates are posted. The page gives both 3 June and 1 July 2026 as the last deadline, so our page says "early summer".
+- Fishery observers: the list of companies by region; usually a natural science degree with 30 hours of biology; training of 2 to 3 weeks. NOAA gives no class dates or contract lengths there, so we give none.
 
 **Named the year you were born.** Terms read at marinespecies.org/about.php. The year is the one in the species' authority, which is the year of its first description. Animals were chosen from the register's lists for about 80 groups (fish, sharks, rays, whales, octopuses, sea slugs, sea stars, shrimps, jellyfish). Photos are from iNaturalist observations marked research grade, under CC0 or CC BY, and each was looked at. No free photo was found for 1930, 1934, 1942, 1965, 2019 or 2024. English names come from the register or iNaturalist. Where neither has one, the card says what kind of animal it is.
 

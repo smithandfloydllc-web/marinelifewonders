@@ -54,7 +54,7 @@
     "degree": [
      {
       "do": "Apply for a paid summer of research",
-      "text": "The National Science Foundation pays for summer places at labs across the country. You apply to each lab. This one is at the University of Delaware and comes with pay, housing and help with travel.",
+      "text": "The National Science Foundation pays for summer places at labs across the country. You apply to each lab. This one is at the University of Delaware and comes with pay, housing and help with travel. <a href=\"https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/\">Woods Hole Oceanographic Institution</a> runs its own for students who will have finished their junior year. It opens in December and closes February 1.",
       "url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-sciences-summer-program/",
       "prog": "Research Experiences for Undergraduates, marine sciences",
       "when": "Closes in February",
@@ -62,12 +62,12 @@
       "src": ""
      },
      {
-      "do": "Try for a summer at Woods Hole",
-      "text": "You work on your own ocean science or engineering project beside a scientist.",
-      "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
-      "prog": "Summer Student Fellowship, Woods Hole Oceanographic Institution",
-      "when": "Opens in December, closes February 1",
-      "who": "Students who will have finished their junior year",
+      "do": "Apply for a NOAA scholarship",
+      "text": "It pays $9,500 a year for two years, plus a paid 10-week summer internship at NOAA.",
+      "url": "https://www.noaa.gov/office-education/undergraduate-scholarships",
+      "prog": "Hollings Undergraduate Scholarship, NOAA",
+      "when": "Opened September 1, 2026; closes January 31, 2027",
+      "who": "US citizens with a GPA of 3.0 or more: full-time sophomores, third-years in a five-year degree, and community college students moving to a four-year university",
       "src": ""
      },
      {
@@ -83,11 +83,11 @@
     "graduate": [
      {
       "do": "Work as a fishery observer",
-      "text": "You live on a fishing boat and record what it catches. Training comes first. The hours are long, the seas are rough and the bunks are shared, and it is real field data on your record.",
-      "url": "https://www.saltwaterinc.com/working-as-an-observer/",
-      "prog": "Fishery observer jobs, Saltwater Inc., one of the companies that hires",
+      "text": "You live on a fishing boat and record what it catches. The hours are long, the seas are rough and the bunks are shared (<a href=\"https://www.saltwaterinc.com/working-as-an-observer/\">Saltwater Inc.</a>), and it is real field data on your record. Training takes 2 to 3 weeks, and it can be weeks or months from applying to your first trip (<a href=\"https://www.fisheries.noaa.gov/topic/fishery-observers/become-a-fishery-observer\">NOAA Fisheries</a>).",
+      "url": "https://www.fisheries.noaa.gov/topic/fishery-observers/fishery-observer-providers",
+      "prog": "Companies that hire observers, by region, NOAA Fisheries",
       "when": "All year, as jobs come up",
-      "who": "NOAA Fisheries looks for a bachelor’s degree in biology; each program sets its own rules",
+      "who": "Usually a bachelor’s degree in a natural science, with at least 30 hours of biology courses; each program sets its own rules",
       "src": ""
      },
      {
@@ -101,7 +101,7 @@
      },
      {
       "do": "Ask for the money for a master’s or PhD",
-      "text": "It pays for three years of graduate study. You can apply before you have a place. Marine biology is one of its listed fields.",
+      "text": "It pays for three years of graduate study. You can apply before you have a place. Marine biology is one of its listed fields. Once you are in a US graduate program, the <a href=\"https://seagrant.noaa.gov/communities/students/graduate-fellows/knauss-fellowship-program/prospective/\">Knauss Fellowship</a> offers US citizens and permanent residents a paid year of ocean policy work in the Washington, D.C. area. The 2027 round closed in early summer 2026 and no 2028 dates are posted, so ask your state Sea Grant program.",
       "url": "https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program/nsf26-526/solicitation",
       "prog": "NSF Graduate Research Fellowship",
       "when": "The call comes out in late summer and closes in October",
@@ -281,7 +281,7 @@
       "text": "Volunteers at a rescue center in Vancouver make fish formula and clean pools, one shift a week from July to early September. You will not handle animals at first.",
       "url": "https://www.vammr.org/how-to-help/volunteer",
       "prog": "Marine Mammal Rescue Centre, Vancouver",
-      "when": "Sign up now to hear when next summer opens",
+      "when": "Sign up on its page to hear when next summer opens",
       "who": "Age 18 or over, able to lift 26 pounds (12 kg)",
       "src": ""
      },
@@ -360,7 +360,7 @@
       "text": "Cefas is the UK government’s marine science agency. It runs one week of work experience each July, in Lowestoft and Weymouth. You cannot apply yourself, so ask your careers department whether your college takes part. In Northern Ireland, <a href=\"https://www.afbini.gov.uk/page/work-experience-placements-afbi\">AFBI</a> takes students from age 16; its placements are unpaid.",
       "url": "https://www.cefas.co.uk/about-us/jobs/",
       "prog": "Cefas Year 12 work experience",
-      "when": "Advertised around British Science Week. AFBI opens in October and February.",
+      "when": "Cefas advertises around British Science Week. Northern Ireland’s Agri-Food and Biosciences Institute (AFBI) opens in October and February.",
       "who": "Year 12 students at colleges that take part",
       "src": ""
      },
@@ -404,7 +404,7 @@
      },
      {
       "do": "Plan a year in industry",
-      "text": "If your course allows a placement year, Natural Resources Wales advertises places on its jobs page. In Northern Ireland, <a href=\"https://www.afbini.gov.uk/page/work-experience-placements-afbi\">AFBI</a> takes undergraduates for up to a year, unpaid.",
+      "text": "If your course allows a placement year, Natural Resources Wales advertises places on its jobs page. In Northern Ireland, the <a href=\"https://www.afbini.gov.uk/page/work-experience-placements-afbi\">Agri-Food and Biosciences Institute (AFBI)</a> takes undergraduates for up to a year, unpaid.",
       "url": "https://naturalresources.wales/about-us/jobs-apprenticeships-and-placements/early-careers-placements-apprenticeships-and-graduate-roles/?lang=en",
       "prog": "Natural Resources Wales student placements",
       "when": "Usually advertised from November to January",
@@ -453,7 +453,7 @@
      },
      {
       "do": "Study part-time",
-      "text": "The marine science degree taught at SAMS, near Oban, can be done part-time over eight years, and it looks at other experience case by case. If you lack the usual grades, look first at an <a href=\"https://www.accesstohe.ac.uk/\">Access to Higher Education Diploma</a> in England or Wales, or <a href=\"https://swap-east.ed.ac.uk/join/am-i-eligible\">SWAP</a> in Scotland if you have no degree.",
+      "text": "The marine science degree taught at the Scottish Association for Marine Science (SAMS), near Oban, can be done part-time over eight years, and it looks at other experience case by case. If you lack the usual grades, look first at an <a href=\"https://www.accesstohe.ac.uk/\">Access to Higher Education Diploma</a> in England or Wales, or the <a href=\"https://swap-east.ed.ac.uk/join/am-i-eligible\">Scottish Wider Access Programme (SWAP)</a> in Scotland if you have no degree.",
       "url": "https://uhi.ac.uk/en/courses/bsc-hons-marine-science/",
       "prog": "BSc Marine Science, University of the Highlands and Islands",
       "when": "Ask the college for its part-time dates",
