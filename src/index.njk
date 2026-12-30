@@ -137,7 +137,7 @@ inhabitants: [orca, sperm-whale, green-sea-turtle, manatee]
     <div class="section-head section-head--books">
       <div>
         <h2>Go deeper with the books</h2>
-        <p>{{ site.series }} is a series of 13 science-based guides by {{ site.author }}, published by {{ site.publisher }}. Each book stands on its own. New to the subject? Start with <a href="/books/marine-biology/"><cite>Marine Biology</cite></a>.</p>
+        <p>{{ site.series }} is a series of {{ books | where("series", true) | length }} science-based guides by {{ site.author }}, published by {{ site.publisher }}. Each book stands on its own. New to the subject? Start with <a href="/books/marine-biology/"><cite>Marine Biology</cite></a>.</p>
       </div>
       <a class="button button--dark" href="/books/">See all the books</a>
     </div>
