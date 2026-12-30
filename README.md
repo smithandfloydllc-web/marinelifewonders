@@ -467,7 +467,7 @@ Add the old and new address to `MOVED` in `worker.js`. The old address then answ
 
 ```
 npm run start     # local preview
-npm run check     # build + checks (rescue numbers against rescue.json, one figure for each ocean depth, one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
+npm run check     # build + checks (rescue numbers against rescue.json, one figure for each ocean depth, every drawing has its colors, one h1, title, description, valid JSON-LD, no broken internal links, no structured data naming a page or id that was not built)
 npm run check:sheets  # build + print all 13 animal fact sheets, on Letter and A4: each must be one page
 npm run push:main     # the only way to push to main: runs both checks on the exact commit, then pushes it
 npm run deploy    # check + wrangler deploy, for a manual deploy

@@ -10,4 +10,4 @@ eleventyExcludeFromCollections: true
     The drawings and their boxes are gathered in src/_data/fauna.js. Drawing: Marine Life Wonders. -#}
 {%- from "whale-art.njk" import blueWhale -%}{%- from "orca-art.njk" import orca -%}{%- from "turtle-art.njk" import leatherback, hardTurtle -%}
 {%- set g -%}{% if drawing.kind == "blue" %}{{ blueWhale("a", "", "", true) }}{% elif drawing.kind == "orca" %}{{ orca("a", "longest", "") }}{% elif drawing.kind == "leatherback" %}{{ leatherback("") }}{% elif drawing.kind == "turtle" %}{{ hardTurtle(drawing.key, "") }}{% else %}{{ drawing.svg | safe }}{% endif %}{%- endset -%}
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ drawing.box | join(" ") }}" width="{{ (drawing.box[2] * 6) | round }}" height="{{ (drawing.box[3] * 6) | round }}"><style>{{ (fauna.sheetStyle(g | string) if drawing.sheet else fauna.style(g | string)) | safe }}</style>{{ g | safe }}</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="{{ drawing.box | join(" ") }}" width="{{ (drawing.box[2] * 6) | round }}" height="{{ (drawing.box[3] * 6) | round }}"><style>{{ fauna.style(g | string) | safe }}</style>{{ g | safe }}</svg>
