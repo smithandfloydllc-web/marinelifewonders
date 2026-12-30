@@ -438,6 +438,26 @@ Four pages share one set of facts, so that they cannot disagree: `/sea-turtles/`
 - **Books.** Say what a book is for, who wrote it and which edition. Never say or hint that we read or tested one, and quote no reviews. Our own book may be the answer to one set of answers at most, and its card must name another publisher's book. `npm run check` stops the build if not. Every other book has a library link (WorldCat, by ISBN) and an Amazon search by ISBN with our tag.
 - **Start here** is the only page that saves anything. It keeps the names of the ticked steps under `mlw-start-here` in the browser's local storage. Nothing is sent. Never rename a step's id, or people lose their ticks. If this changes, change `/privacy/#saved` with it.
 
+## Records, glossary and tools
+
+| What | Where |
+|---|---|
+| Every record, in five groups | `src/_data/records.json` |
+| The bars, and the sums for "You against the records", for the build and the browser | `src/_data/recordTool.js` |
+| Every glossary word | `src/_data/glossary.json` |
+| The small glossary drawings | `src/_includes/gloss-art.njk` |
+| The code that puts the dotted line under a word | `glossaryLinks` in `eleventy.config.js` |
+| The pop-up that shows a meaning | the script in `src/_includes/base.njk` |
+| The list of tools, and the numbers in their previews | `src/_data/toolsPage.js` |
+
+- **Records.** `n` is the number the bar is drawn from, in the group's own unit. It must match `figure`. Keep the words "Never try this in water" and their two sources beside the breath timer. Nothing typed there is sent or saved.
+- **A glossary word** needs `id`, `term`, `def`, `src` and `kind`. `match` lists the forms to look for in the guides. The first one on each page gets a dotted line, in paragraphs and lists only. Without JavaScript the dotted word is a plain link to the glossary.
+- **`lookup: true`** marks a word that no guide uses. `npm run check` fails if a word is neither linked nor marked, or is both. If you change a guide's text and the check complains, add or remove the mark.
+- **`near`, `notBefore` and `notAfter`** stop a wrong meaning. "Endangered" shows the Red List's meaning, so it is never dotted where the page means a country's own law. Test a new word that has two meanings the same way.
+- **`say`** is how to say the word, with the loud part in capitals. Give it only when a dictionary we have read shows it, and name that page in `saySrc`. Otherwise leave it out.
+- **Emergency pages have no dotted words**: Found a stranded animal and the six guides under it. Nor has any paragraph with a phone number.
+- **A new tool** goes in `src/_data/toolsPage.js`, under the question a visitor would ask.
+
 ## When a page moves
 
 Add the old and new address to `MOVED` in `worker.js`. The old address then answers with a permanent redirect (301), with or without its last slash. `npm run check` fails if the old page is still built, if its new address does not exist, or if a page or the sitemap still names it. Test it with `npm run dev`, which runs on this computer only.

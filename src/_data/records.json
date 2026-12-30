@@ -2,28 +2,45 @@
  {
   "id": "size",
   "h": "Biggest and smallest",
+  "say": "Lengths, all to one scale. A plain bar stands in where we have no drawing.",
+  "unit": "m",
   "items": [
    {
+    "id": "longest-animal",
+    "record": "Longest animal",
+    "holder": "A siphonophore",
+    "figure": "About 150 feet (46 m), estimated",
+    "p": "Filmed off Western Australia in 2020. It is a colony of many linked units that live as one animal. The length was judged from video, not measured.",
+    "src": [
+     [
+      "Schmidt Ocean Institute, 2020",
+      "https://schmidtocean.org/new-species-discovered-during-exploration-of-abyssal-deep-sea-canyons-off-ningaloo/"
+     ]
+    ],
+    "n": 45.7
+   },
+   {
     "id": "largest-animal",
-    "record": "Largest animal",
+    "record": "Largest animal ever",
     "holder": "Blue whale",
-    "figure": "Up to 110 feet and 330,000 pounds",
-    "url": "/marine-mammals/blue-whale/",
-    "p": "NOAA Fisheries calls the blue whale the largest animal on Earth and says blue whales are the largest animals ever to live on the planet. The top figures, up to 110 feet (33.5 m) and 330,000 pounds, are for Antarctic blue whales.",
+    "figure": "About 110 feet (33.5 m) and 330,000 pounds (150 tonnes)",
+    "p": "NOAA Fisheries calls blue whales the largest animals ever to live on the planet. The top figures come from the Antarctic.",
     "src": [
      [
       "NOAA Fisheries, blue whale",
       "https://www.fisheries.noaa.gov/species/blue-whale"
      ]
-    ]
+    ],
+    "url": "/marine-mammals/blue-whale/",
+    "n": 33.5,
+    "art": "blue-whale"
    },
    {
     "id": "largest-toothed-whale",
     "record": "Largest toothed whale",
     "holder": "Sperm whale",
     "figure": "Males about 52 feet (16 m) and 99,000 pounds (45 tonnes)",
-    "url": "/marine-mammals/sperm-whale/",
-    "p": "Sperm whales are the largest of the toothed whales. Males are about 52 feet (16 m) long and 99,000 pounds (45 tonnes). Females are smaller, about 36 feet (11 m) and 33,000 pounds (15 tonnes).",
+    "p": "That is a usual adult male. Females are smaller, about 36 feet (11 m).",
     "src": [
      [
       "NOAA Fisheries, sperm whale",
@@ -33,28 +50,17 @@
       "NOAA Fisheries, Sperm Whales: Revealing the Mysteries of the Deep",
       "https://www.fisheries.noaa.gov/feature-story/sperm-whales-revealing-mysteries-deep"
      ]
-    ]
-   },
-   {
-    "id": "largest-dolphin",
-    "record": "Largest dolphin",
-    "holder": "Orca",
-    "figure": "Up to 32 feet and 11 tons",
-    "url": "/marine-mammals/orca/",
-    "p": "The orca, or killer whale, is the largest member of the dolphin family.",
-    "src": [
-     [
-      "NOAA Fisheries, killer whale",
-      "https://www.fisheries.noaa.gov/species/killer-whale"
-     ]
-    ]
+    ],
+    "url": "/marine-mammals/sperm-whale/",
+    "n": 16,
+    "art": "sperm-whale"
    },
    {
     "id": "largest-fish",
     "record": "Largest fish",
     "holder": "Whale shark",
-    "figure": "About 40 feet or more; sources differ",
-    "p": "NOAA Fisheries calls whale sharks the biggest fish in the ocean. NOAA's own pages do not agree on a maximum size: one says they can grow to 12.2 meters (40 feet) and weigh as much as 40 tons by some estimates, and another says more than 50 feet.",
+    "figure": "About 40 feet (12.2 m) or more",
+    "p": "NOAA’s own pages differ. One gives 40 feet and another says more than 50.",
     "src": [
      [
       "NOAA Fisheries, 12 shark facts",
@@ -64,46 +70,45 @@
       "NOAA Fisheries, fun facts about fish",
       "https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-fascinating-fish"
      ]
-    ]
+    ],
+    "n": 12.2
    },
    {
-    "id": "largest-turtle",
-    "record": "Largest turtle",
-    "holder": "Leatherback sea turtle",
-    "figure": "About 6.5 feet (2 m) and 750 to 1,000 pounds; the record is 2,016 pounds (914 kg)",
-    "url": "/sea-turtles/leatherback-sea-turtle/",
-    "p": "Leatherbacks are the largest turtle in the world, on land or at sea. A typical adult is about 6.5 feet (2 m) from nose to tail. The heaviest ever weighed, a male found dead in Wales in 1988, was 2,016 pounds (914 kg) and 9.5 feet (2.9 m) long.",
+    "id": "basking-shark",
+    "record": "Second-largest shark",
+    "holder": "Basking shark",
+    "figure": "Some grow to 39 feet (12 m)",
+    "p": "It eats plankton. It visits the shores of Ireland from April to August.",
     "src": [
      [
-      "NOAA Fisheries, leatherback turtle",
-      "https://www.fisheries.noaa.gov/species/leatherback-turtle"
-     ],
-     [
-      "Morgan (1989), the original report on the record turtle",
-      "https://repository.library.noaa.gov/view/noaa/5891/noaa_5891_DS1.pdf"
+      "Trinity College Dublin, 2021",
+      "https://www.tcd.ie/news_events/articles/researchers-tag-basking-sharks-to-learn-more-about-irelands-gentle-giants/"
      ]
-    ]
+    ],
+    "n": 12
    },
    {
-    "id": "smallest-sea-turtle",
-    "record": "Smallest sea turtle",
-    "holder": "Kemp's ridley sea turtle",
-    "figure": "About 2 feet and 70 to 100 pounds",
-    "url": "/sea-turtles/kemps-ridley-sea-turtle/",
-    "p": "NOAA Fisheries calls Kemp's ridleys the smallest sea turtle in the world.",
+    "id": "largest-dolphin",
+    "record": "Largest dolphin",
+    "holder": "Orca",
+    "figure": "Up to 32 feet (9.8 m) and 11 tons (10 tonnes)",
+    "p": "Orcas are also called killer whales, but they belong to the dolphin family.",
     "src": [
      [
-      "NOAA Fisheries, Kemp's ridley turtle",
-      "https://www.fisheries.noaa.gov/species/kemps-ridley-turtle"
+      "NOAA Fisheries, killer whale",
+      "https://www.fisheries.noaa.gov/species/killer-whale"
      ]
-    ]
+    ],
+    "url": "/marine-mammals/orca/",
+    "n": 9.8,
+    "art": "orca-longest"
    },
    {
     "id": "heaviest-invertebrate",
-    "record": "Heaviest invertebrate",
+    "record": "Heaviest animal with no backbone",
     "holder": "Colossal squid",
-    "figure": "About 470 to 495 kg (about 1,040 to 1,090 pounds)",
-    "p": "The colossal squid held by New Zealand's national museum, Te Papa, was weighed at about 495 kg while still frozen. The museum says about 470 kg is a more accurate estimate, because the frozen animal still held some ice. Its total length was 4.2 meters (about 14 feet). When it arrived in 2008, Te Papa described it as the largest known invertebrate on the planet.",
+    "figure": "About 1,040 pounds (470 kg)",
+    "p": "New Zealand’s national museum weighed this one at 495 kg with ice still in it, so it gives 470 kg as the better figure. It was about 14 feet (4.2 m) long. Bigger beaks have been found in sperm whales, so bigger squid must exist.",
     "src": [
      [
       "Te Papa, the colossal squid",
@@ -117,119 +122,210 @@
       "Te Papa blog, 2008",
       "https://blog.tepapa.govt.nz/2008/04/29/the-largest-invertebrate-on-the-planet/"
      ]
-    ]
-   },
-   {
-    "id": "longest-animal",
-    "record": "Longest animal (estimated)",
-    "holder": "A siphonophore",
-    "figure": "An estimated 150 feet (about 46 m)",
-    "p": "In 2020 a Schmidt Ocean Institute expedition off Western Australia filmed a siphonophore it estimated at 150 feet long, which it described as seemingly the longest animal ever recorded. Two cautions apply: the length is an estimate made from video, not a measurement, and a siphonophore is a colony of many linked units that live as one animal.",
-    "src": [
-     [
-      "Schmidt Ocean Institute, 2020",
-      "https://schmidtocean.org/new-species-discovered-during-exploration-of-abyssal-deep-sea-canyons-off-ningaloo/"
-     ]
-    ]
+    ],
+    "n": 4.2
    },
    {
     "id": "narwhal-tusk",
-    "record": "A tooth up to 9.8 feet long",
+    "record": "A giant tooth",
     "holder": "Narwhal",
-    "figure": "Up to 9.8 feet",
-    "p": "A narwhal's tusk is a tooth that grows out through the front of the jaw. NOAA Fisheries says it may grow up to 9.8 feet long and weigh over 20 pounds.",
+    "figure": "Up to 9.8 feet (3 m)",
+    "p": "The tusk is a tooth that grows out through the front of the jaw. It can weigh more than 20 pounds (9 kg).",
     "src": [
      [
       "NOAA Fisheries, narwhal",
       "https://www.fisheries.noaa.gov/species/narwhal"
      ]
-    ]
+    ],
+    "n": 3
+   },
+   {
+    "id": "largest-turtle",
+    "record": "Largest turtle",
+    "holder": "Leatherback sea turtle",
+    "figure": "The record is 2,016 pounds (914 kg) and 9.5 feet (2.9 m)",
+    "p": "A male, found dead at Harlech in Wales in 1988. A usual adult is about 6.5 feet (2 m) and 750 to 1,000 pounds (340 to 450 kg).",
+    "src": [
+     [
+      "NOAA Fisheries, leatherback turtle",
+      "https://www.fisheries.noaa.gov/species/leatherback-turtle"
+     ],
+     [
+      "Morgan (1989), the original report on the record turtle",
+      "https://repository.library.noaa.gov/view/noaa/5891/noaa_5891_DS1.pdf"
+     ]
+    ],
+    "url": "/sea-turtles/leatherback-sea-turtle/",
+    "n": 2.9,
+    "art": "leatherback"
+   },
+   {
+    "id": "smallest-sea-turtle",
+    "record": "Smallest sea turtle",
+    "holder": "Kemp’s ridley sea turtle",
+    "figure": "About 2 feet (0.6 m) and 70 to 100 pounds (32 to 45 kg)",
+    "p": "NOAA Fisheries calls it the smallest sea turtle in the world.",
+    "src": [
+     [
+      "NOAA Fisheries, Kemp's ridley turtle",
+      "https://www.fisheries.noaa.gov/species/kemps-ridley-turtle"
+     ]
+    ],
+    "url": "/sea-turtles/kemps-ridley-sea-turtle/",
+    "n": 0.61,
+    "art": "kemps"
    }
   ]
  },
  {
   "id": "depth",
   "h": "Deepest",
+  "say": "Depths below the surface, all to one scale.",
+  "unit": "down",
   "items": [
    {
-    "id": "deepest-mammal-dive",
-    "record": "Deepest dive by a mammal",
-    "holder": "Cuvier's beaked whale",
-    "figure": "2,992 m (9,816 feet)",
-    "p": "Satellite tags on Cuvier's beaked whales off Southern California recorded a dive to 2,992 meters and another lasting 137.5 minutes. The researchers reported both as new records for a mammal in 2014. A later study off North Carolina recorded one whale staying under for 222 minutes, or 3 hours 42 minutes.",
-    "src": [
-     [
-      "Schorr and others, 2014, PLOS ONE",
-      "https://doi.org/10.1371/journal.pone.0092633"
-     ],
-     [
-      "Quick and others, 2020, Journal of Experimental Biology",
-      "https://doi.org/10.1242/jeb.222109"
-     ]
-    ]
-   },
-   {
     "id": "deepest-turtle-dive",
-    "record": "Deepest-diving turtle",
+    "record": "Deepest dive by a turtle",
     "holder": "Leatherback sea turtle",
-    "figure": "4,199 feet (1,280 m); the longest dive lasted 86.5 minutes",
-    "url": "/sea-turtles/leatherback-sea-turtle/",
-    "p": "The deepest leatherback dive in a scientific paper reached 4,199 feet (1,280 m), deeper than any other turtle. NOAA Fisheries rounds the figure to nearly 4,000 feet and notes that this is deeper than most marine mammals go.",
+    "figure": "4,199 feet (1,280 m)",
+    "p": "Most of its dives are far shallower.",
     "src": [
      [
       "Doyle and others (2008), Endangered Species Research",
       "https://www.int-res.com/abstracts/esr/v4/n1-2/p23-31"
-     ],
-     [
-      "López-Mendilaharsu and others (2009), Marine Biodiversity Records",
-      "https://doi.org/10.1017/S1755267208000390"
-     ],
-     [
-      "NOAA Fisheries, leatherback turtle",
-      "https://www.fisheries.noaa.gov/species/leatherback-turtle"
      ]
-    ]
+    ],
+    "url": "/sea-turtles/leatherback-sea-turtle/",
+    "n": 1280
+   },
+   {
+    "id": "deepest-mammal-dive",
+    "record": "Deepest dive by a mammal",
+    "holder": "Cuvier’s beaked whale",
+    "figure": "9,816 feet (2,992 m)",
+    "p": "Measured by a satellite tag off Southern California.",
+    "src": [
+     [
+      "Schorr and others, 2014, PLOS ONE",
+      "https://doi.org/10.1371/journal.pone.0092633"
+     ]
+    ],
+    "n": 2992
    },
    {
     "id": "deepest-fish",
     "record": "Deepest fish",
-    "holder": "A snailfish (genus Pseudoliparis)",
-    "figure": "8,336 m (27,349 feet)",
-    "url": "/deep-sea/deep-sea-fish/",
-    "p": "In 2022 scientists filmed a snailfish at 8,336 meters in the Izu-Ogasawara Trench south of Japan, the deepest fish ever recorded. Days later they caught two snailfish from 8,022 meters in the Japan Trench, the deepest fish ever collected.",
+    "holder": "A snailfish",
+    "figure": "27,349 feet (8,336 m)",
+    "p": "Filmed in 2022 in the Izu-Ogasawara Trench, south of Japan. The deepest ever caught were two more snailfish, from 26,319 feet (8,022 m) in the Japan Trench.",
     "src": [
      [
       "University of Western Australia",
       "https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish"
      ]
-    ]
+    ],
+    "url": "/deep-sea/deep-sea-fish/",
+    "n": 8336
    },
    {
     "id": "deepest-point",
-    "record": "Deepest point in the ocean",
+    "record": "The bottom",
     "holder": "Challenger Deep, Mariana Trench",
-    "figure": "About 10,935 m (35,876 feet)",
-    "url": "/deep-sea/challenger-deep/",
-    "p": "Not an animal, but the limit for everything else on this page. The Challenger Deep lies at the southern end of the Mariana Trench in the western Pacific.",
+    "figure": "About 35,876 feet (10,935 m)",
+    "p": "Not an animal, but the limit for all of them.",
     "src": [
      [
       "NOAA Ocean Service",
       "https://oceanservice.noaa.gov/facts/oceandepth.html"
      ]
-    ]
+    ],
+    "url": "/deep-sea/challenger-deep/",
+    "n": 10935
+   }
+  ]
+ },
+ {
+  "id": "breath",
+  "h": "Longest on one breath",
+  "say": "Time under water without a breath, to one scale.",
+  "unit": "h",
+  "items": [
+   {
+    "id": "longest-breath",
+    "record": "Longest dive on one breath",
+    "holder": "Loggerhead sea turtle",
+    "figure": "10.2 hours",
+    "p": "A female resting off Tunisia in winter. Loggerheads can slow their bodies down, so they need little oxygen. The team that tracked her called it the longest breath-holding dive recorded for a marine animal with a backbone.",
+    "src": [
+     [
+      "Broderick and others, 2007, Proceedings of the Royal Society B",
+      "https://doi.org/10.1098/rspb.2007.0211"
+     ],
+     [
+      "Guinness World Records, longest dive by a marine vertebrate",
+      "https://www.guinnessworldrecords.com/world-records/85869-longest-dive-by-a-marine-vertebrate"
+     ]
+    ],
+    "url": "/sea-turtles/loggerhead-sea-turtle/",
+    "n": 10.2
+   },
+   {
+    "id": "longest-mammal-dive",
+    "record": "Longest dive by a mammal",
+    "holder": "Cuvier’s beaked whale",
+    "figure": "3 hours 42 minutes",
+    "p": "One whale off North Carolina. It is the same kind that holds the mammal depth record.",
+    "src": [
+     [
+      "Quick and others, 2020, Journal of Experimental Biology",
+      "https://doi.org/10.1242/jeb.222109"
+     ]
+    ],
+    "n": 3.7
+   },
+   {
+    "id": "longest-leatherback-dive",
+    "record": "Longest dive by a leatherback",
+    "holder": "Leatherback sea turtle",
+    "figure": "86.5 minutes",
+    "p": "Nearly an hour and a half, by the same kind of turtle that holds the depth record.",
+    "src": [
+     [
+      "López-Mendilaharsu and others (2009), Marine Biodiversity Records",
+      "https://doi.org/10.1017/S1755267208000390"
+     ]
+    ],
+    "n": 1.44,
+    "url": "/sea-turtles/leatherback-sea-turtle/"
    }
   ]
  },
  {
   "id": "age",
   "h": "Longest-lived",
+  "say": "Years, to one scale.",
+  "unit": "y",
   "items": [
    {
+    "id": "oldest-clam",
+    "record": "A very old clam",
+    "holder": "Ocean quahog",
+    "figure": "507 years",
+    "p": "Scientists at Bangor University counted the growth lines in its shell, much as you count the rings of a tree. Quahogs live in the cool North Atlantic.",
+    "src": [
+     [
+      "Bangor University, 2013",
+      "https://www.bangor.ac.uk/news/archive/clams-reveal-secrets-of-changing-marine-climate-16220"
+     ]
+    ],
+    "n": 507
+   },
+   {
     "id": "oldest-vertebrate",
-    "record": "Longest-lived vertebrate",
+    "record": "Longest-lived animal with a backbone",
     "holder": "Greenland shark",
     "figure": "At least 272 years",
-    "p": "A 2016 study dated the eye lenses of 28 Greenland sharks and found a life span of at least 272 years. The largest shark, 502 cm long, was estimated at 392 years old, give or take 120 years. The authors concluded that the Greenland shark is the longest-lived vertebrate known. NOAA's summary is more cautious: at least 250 years, and possibly over 500.",
+    "p": "The age came from the lens of the eye. The biggest shark was put at 392 years, give or take 120.",
     "src": [
      [
       "Nielsen and others, 2016, Science",
@@ -239,72 +335,55 @@
       "NOAA Ocean Service",
       "https://oceanservice.noaa.gov/facts/greenland-shark.html"
      ]
-    ]
+    ],
+    "n": 272
    },
    {
     "id": "bowhead-lifespan",
     "record": "A mammal that may pass 200 years",
     "holder": "Bowhead whale",
-    "figure": "Over 200 years, on current evidence",
-    "p": "NOAA Fisheries lists the bowhead whale's life span as unknown, but says the evidence suggests bowheads can live over 200 years.",
+    "figure": "Perhaps over 200 years",
+    "p": "NOAA Fisheries lists its life span as unknown, but says the evidence points past 200.",
     "src": [
      [
       "NOAA Fisheries, bowhead whale",
       "https://www.fisheries.noaa.gov/species/bowhead-whale"
      ]
-    ]
-   },
-   {
-    "id": "oldest-clam",
-    "record": "A clam that lived 507 years",
-    "holder": "Ocean quahog",
-    "figure": "507 years",
-    "p": "An ocean quahog can be aged from the growth rings in its shell, much as a tree is aged from the rings in its trunk. Scientists at Bangor University say the oldest shell they have aged had lived for 507 years.",
-    "src": [
-     [
-      "Bangor University, 2013",
-      "https://www.bangor.ac.uk/news/archive/clams-reveal-secrets-of-changing-marine-climate-16220"
-     ]
-    ]
+    ],
+    "n": 200
    }
   ]
  },
  {
   "id": "sound-travel",
   "h": "Loudest, farthest and fastest",
+  "say": "",
+  "unit": "",
   "items": [
    {
     "id": "loudest-animal",
-    "record": "Loudest animal sound",
+    "record": "Loudest animal",
     "holder": "Sperm whale",
-    "figure": "Clicks up to 236 dB, measured underwater",
-    "url": "/marine-mammals/sperm-whale/",
-    "p": "A 2003 study recorded sperm whale clicks with source levels up to 236 decibels (re 1 micropascal, rms) and called them by far the loudest sounds recorded from any biological source. Each click lasts about 100 millionths of a second and is aimed in a narrow beam. The figure is an underwater measurement, so it should not be set beside decibel figures for sounds in air.",
+    "figure": "Clicks up to 236 decibels, under water",
+    "p": "The click is aimed in a narrow beam and is over in about 100 millionths of a second. Decibels in water and in air are counted differently, so do not set this beside a jet or a rock band.",
     "src": [
      [
       "Møhl and others, 2003, Journal of the Acoustical Society of America",
       "https://pubmed.ncbi.nlm.nih.gov/12942991/"
      ]
-    ]
+    ],
+    "url": "/marine-mammals/sperm-whale/"
    },
    {
     "id": "longest-migration",
-    "record": "Longest documented mammal migration",
-    "holder": "A gray whale",
-    "figure": "22,511 km (about 13,988 miles) round trip",
-    "p": "A female western gray whale tagged off Sakhalin Island, Russia, swam to the breeding areas off Baja California, Mexico, and back. The researchers called her 22,511 km round trip the longest documented mammal migration. For whole populations, NOAA Fisheries says gray whales make one of the longest annual migrations of any mammal, about 10,000 miles round trip, and says the same of humpback whales, some of which swim 5,000 miles each way.",
+    "record": "Longest journey by one mammal",
+    "holder": "Gray whale",
+    "figure": "13,988 miles (22,511 km), there and back",
+    "p": "A female tagged off Sakhalin Island, Russia, swam to Baja California in Mexico and home again.",
     "src": [
      [
       "Mate and others, 2015, Biology Letters",
       "https://pubmed.ncbi.nlm.nih.gov/25878049/"
-     ],
-     [
-      "NOAA Fisheries, gray whale",
-      "https://www.fisheries.noaa.gov/species/gray-whale"
-     ],
-     [
-      "NOAA Fisheries, humpback whale",
-      "https://www.fisheries.noaa.gov/species/humpback-whale"
      ]
     ]
    },
@@ -312,8 +391,8 @@
     "id": "fastest-fish",
     "record": "Fastest fish",
     "holder": "Not settled",
-    "figure": "The often-quoted 70 mph for sailfish is not supported by measurement",
-    "p": "Sailfish are often said to swim at close to 70 miles per hour. Two studies that measured them found far less. One filmed sailfish hunting and found bursts of about 7 meters per second (about 16 mph), never above 10 meters per second. Another, based on how fast their muscles can contract, concluded that sailfish cannot exceed 10 to 15 meters per second (about 22 to 34 mph). NOAA Fisheries says only that tunas, billfish and certain sharks are the speed champions, reaching 50 miles per hour in short bursts.",
+    "figure": "Sailfish are quoted at 70 mph (110 km/h). No measurement supports that.",
+    "p": "Sailfish filmed while hunting reached bursts of about 16 mph (7 meters per second). A study of their muscles put the limit at 22 to 34 mph (10 to 15 meters per second).",
     "src": [
      [
       "Marras and others, 2015, Integrative and Comparative Biology",
@@ -322,10 +401,6 @@
      [
       "Svendsen and others, 2016, Biology Open",
       "https://doi.org/10.1242/bio.019919"
-     ],
-     [
-      "NOAA Fisheries, fun facts about fish",
-      "https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-fascinating-fish"
      ]
     ]
    }

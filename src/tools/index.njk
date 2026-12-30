@@ -4,92 +4,41 @@ kind: page
 pageType: CollectionPage
 title: "Interactive Ocean Tools"
 metaTitle: "Interactive Ocean Tools, Calculators and Quizzes | Marine Life Wonders"
-description: "Free interactive ocean tools: whale size comparison, Ocean Depth Explorer, pressure calculator, sea turtle identifier, a when-and-where-to-see calendar, a what-could-I-see guide by coast and month, animal comparison and a whale quiz, all built on sourced figures."
+description: "Free ocean tools, listed by the question you came with: what did I see, what could I see and when, how big is it, how deep is it, how can I help, and where do I start."
 permalink: /tools/
 modified: 2026-12-29
 reviewed: 2026-12-29
 ---
+{# The list and its previews are built in src/_data/toolsPage.js. #}
 {% set pageReviewed = reviewed | isoDay %}
-{% from "pic.njk" import pic, credit %}
 <div class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Tools</nav>
-  <p class="eyebrow">Interactive</p>
   <h1>Interactive ocean tools</h1>
-  <p class="lead">Some things about the ocean are easier to see than to read. These free tools and quizzes let you compare, measure, identify and test yourself, using the same sourced figures as our guides.</p>
+  <p class="lead">What do you want to know?</p>
+  <nav class="tp-ask" aria-label="Questions">{% for g in toolsPage.groups %}<a href="#{{ g.id }}">{{ g.q }}</a>{% endfor %}</nav>
   </header>
 
-  <ul class="tool-cards">
-    <li class="tool-lead"><a href="/tools/whale-size-comparison/">
-      {{ pic("blue-whale", photos["blue-whale"], "(min-width: 900px) 640px, (min-width: 560px) 54vw, 100vw", true, true) }}
-      <span class="tool-body">
-      <span class="tool-name">Whale size comparison</span>
-      <span class="tool-text">See 16 animals, from the dwarf sperm whale to the blue whale, drawn to one scale beside a person of your height, and compare any two.</span>
-      <span class="tool-more">Compare whale sizes <span aria-hidden="true">→</span></span>
-      </span>
-    </a>
-    <p class="tool-credit">{{ credit(photos["blue-whale"]) }}</p></li>
-    <li><a href="/tools/ocean-depth-explorer/">
-      {{ pic("deep-sea-jelly", photos["deep-sea-jelly"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
-      <span class="tool-name">Ocean Depth Explorer</span>
-      <span class="tool-text">See how deep the ocean is, from the surface to the Challenger Deep. Hang your own building, hill or deepest dive in the water, to scale.</span>
-      <span class="tool-more">Explore the depths <span aria-hidden="true">→</span></span>
-    </a>
-    <p class="tool-credit">{{ credit(photos["deep-sea-jelly"]) }}</p></li>
-    <li><a href="/tools/compare-animals/">
-      {{ pic("orca", photos["orca"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
-      <span class="tool-name">Compare two animals</span>
-      <span class="tool-text">Pick any two of 77 sea animals. See both drawn to one scale with you between them, and their facts side by side.</span>
-      <span class="tool-more">Compare animals <span aria-hidden="true">→</span></span>
-    </a>
-    <p class="tool-credit">{{ credit(photos["orca"]) }}</p></li>
-    <li><a href="/tools/ocean-pressure-calculator/">
-      {{ pic("trieste-1960", photos["trieste-1960"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
-      <span class="tool-name">Ocean pressure calculator</span>
-      <span class="tool-text">Enter any depth in feet or meters, get the pressure, and watch a balloon shrink to its true size there.</span>
-      <span class="tool-more">Calculate pressure <span aria-hidden="true">→</span></span>
-    </a>
-    <p class="tool-credit">{{ credit(photos["trieste-1960"]) }}</p></li>
-    <li><a href="/tools/when-and-where-to-see-marine-animals/">
-      {{ pic("humpback-whale", photos["humpback-whale"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
-      <span class="tool-name">When and where to see them</span>
-      <span class="tool-text">Enter your travel dates and a coast in the US, Canada, Britain, Ireland or Australia. See what is in season, best chance first, and how far away to stay.</span>
-      <span class="tool-more">Find what is in season <span aria-hidden="true">→</span></span>
-    </a>
-    <p class="tool-credit">{{ credit(photos["humpback-whale"]) }}</p></li>
-    <li><a href="/tools/what-could-i-see/">
-      {{ pic("gray-whale", photos["gray-whale"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
-      <span class="tool-name">What could I see?</span>
-      <span class="tool-text">Pick one of four coasts and a month to see which whales and dolphins people have recorded there, how to tell each one from a boat, and what it gets confused with.</span>
-      <span class="tool-more">See what has been recorded <span aria-hidden="true">→</span></span>
-    </a>
-    <p class="tool-credit">{{ credit(photos["gray-whale"]) }}</p></li>
-    <li><a href="/tools/sea-turtle-identifier/">
-      {{ pic("hawksbill-sea-turtle", photos["hawksbill-sea-turtle"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
-      <span class="tool-name">Sea turtle identifier</span>
-      <span class="tool-text">Start from a view from above, a head, a track or a hatchling, and choose by drawing. There are only seven species to pick from.</span>
-      <span class="tool-more">Identify a sea turtle <span aria-hidden="true">→</span></span>
-    </a>
-    <p class="tool-credit">{{ credit(photos["hawksbill-sea-turtle"]) }}</p></li>
-    <li><a href="/marine-mammals/types-of-whales/">
-      {{ pic("sperm-whale", photos["sperm-whale"], "(min-width: 900px) 370px, (min-width: 560px) 46vw, 100vw", false, true) }}
-      <span class="tool-name">Which whale did I see?</span>
-      <span class="tool-text">Pick the blow, the back and the tail to put a name to a whale, on 15 coasts. Then take the ten-question whale quiz, or print it.</span>
-      <span class="tool-more">Name a whale <span aria-hidden="true">→</span></span>
-    </a>
-    <p class="tool-credit">{{ credit(photos["sperm-whale"]) }}</p></li>
-  </ul>
+  {% for g in toolsPage.groups %}<section class="tp">
+    <h2 id="{{ g.id }}">{{ g.q }}</h2>
+    <ul class="tp-list">{% for t in g.tools %}
+      <li><a href="{{ t[1] }}"><span class="tp-pic" aria-hidden="true">{{ t[3] | safe }}</span><span class="tp-name">{{ t[0] }}</span><span class="tp-text">{{ t[2] }}</span></a></li>{% endfor %}
+    </ul>
+  </section>{% endfor %}
 
   <div class="prose">
-    <h2>Guides that go with the tools</h2>
-    <ul>
-      <li><a href="/compare/dolphin-vs-porpoise/">Dolphin vs porpoise</a>: pick your coast and see which ones live there, to one scale.</li>
-      <li><a href="/marine-mammals/blue-whale/">Blue whale</a>: the largest animal ever known to have lived.</li>
-      <li><a href="/glossary/">Glossary</a>: the science terms used across the site, in plain English.</li>
-      <li><a href="/ocean-zones/">Ocean zones</a>: the five layers, who lives in each, and a test of which color disappears first.</li>
-      <li><a href="/deep-sea/challenger-deep/">Challenger Deep</a>: how deep it is, how we know, and who has been.</li>
-    </ul>
+    <p>Every tool is free. What you type or pick stays on your own device.</p>
     {% include "go-deeper-mb.njk" %}
     <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time></p>
   </div>
 </div>
+<script>
+/* The previews that show a month move to this month. */
+(function () {
+  var D = {{ toolsPage.client | safe }}, m = new Date().getMonth(), all = function (s) { return document.querySelectorAll(s); };
+  all("[data-month]").forEach(function (n) { n.textContent = D.months[m]; });
+  all("[data-count]").forEach(function (n) { n.textContent = D[n.getAttribute("data-count")][m]; });
+  all(".tp-bars").forEach(function (b) { Array.prototype.forEach.call(b.children, function (i, k) { i.className = k === m ? "on" : ""; }); });
+  document.getElementById("tp-top").innerHTML = D.art[m];
+})();
+</script>

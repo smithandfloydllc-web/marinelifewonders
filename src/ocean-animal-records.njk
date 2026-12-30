@@ -3,72 +3,121 @@ layout: base.njk
 kind: article
 title: "Ocean Animal Records: Largest, Deepest, Oldest and Loudest"
 metaTitle: "Ocean Animal Records: Largest, Deepest, Oldest, Loudest | Marine Life Wonders"
-description: "19 ocean records with the source for each: the largest animal, the deepest-diving mammal, the deepest fish, the longest-lived vertebrate, the loudest animal and the truth about the fastest fish."
+description: "Try yourself against the records of the sea: the largest animal, the longest breath, the deepest dive, the oldest clam and the truth about the fastest fish, each with its source."
 modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Marine life"
 aboutWiki: "https://en.wikipedia.org/wiki/Marine_life"
-faq:
-  - ["What is the largest animal in the ocean?", "The blue whale. NOAA Fisheries says blue whales are the largest animals ever to live on the planet, reaching up to 110 feet and 330,000 pounds in the Antarctic."]
-  - ["What is the deepest-diving mammal?", "Cuvier's beaked whale. A 2014 study recorded a dive to 2,992 meters (9,816 feet), and a 2020 study recorded a dive lasting 222 minutes."]
-  - ["What is the longest-living animal in the ocean?", "Among animals with backbones, the Greenland shark: a 2016 study found a life span of at least 272 years. An ocean quahog clam aged by Bangor University had lived for 507 years."]
-  - ["What is the loudest animal in the ocean?", "The sperm whale. A 2003 study measured its clicks at up to 236 decibels underwater and called them by far the loudest sounds recorded from any biological source."]
-  - ["What is the fastest fish in the ocean?", "It is not settled. Sailfish are often said to reach about 70 miles per hour, but two studies that measured them found bursts of about 16 to 19 mph and a limit of 10 to 15 meters per second (about 22 to 34 mph)."]
+shareImage: blue-whale
 permalink: /ocean-animal-records/
 ---
-{% from "pic.njk" import headPhoto %}
+{% set pageReviewed = reviewed | isoDay %}{% set T = recordTool %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Ocean animal records</nav>
   <p class="eyebrow eyebrow--dark">Record holders</p>
-  <h1>Ocean animal records: largest, deepest, oldest and loudest</h1>
-  <p class="lead">The blue whale is the largest animal ever known, Cuvier's beaked whale has made the deepest dive recorded for any mammal, and the Greenland shark is the longest-lived animal with a backbone that science knows of. Below are {% set n = 0 %}{% for g in records %}{% set n = n + g.items.length %}{% endfor %}{{ n }} ocean records, each with the figure and the source it comes from.</p>
-  </div>
-  {{ headPhoto("blue-whale", photos["blue-whale"]) }}
+  <h1>Ocean animal records</h1>
+  <p class="lead">The largest animal ever, a turtle that held its breath for ten hours, and {{ T.total - 2 }} more. See how you measure up.</p>
   </header>
-
   <div class="species-grid">
     <div class="species-main">
-      <h2 id="glance">The records at a glance</h2>
-      <div class="table-scroll">
-      <table class="facts" aria-labelledby="glance">
-        <thead><tr><th scope="col">Record</th><th scope="col">Holder</th><th scope="col">Figure</th></tr></thead>
-        <tbody>
-          {% for g in records %}{% for r in g.items %}<tr><th scope="row"><a href="#{{ r.id }}">{{ r.record }}</a></th><td>{{ r.holder }}</td><td>{{ r.figure }}</td></tr>
-          {% endfor %}{% endfor %}
-        </tbody>
-      </table>
+      <section class="yr" id="you" aria-labelledby="yr-h">
+        <h2 id="yr-h">You against the records</h2>
+        <div class="you-form js-only" role="group" aria-label="About you">
+          <label>Feet <input type="number" inputmode="numeric" min="1" max="8" step="1" value="5" id="yr-ft"></label>
+          <label>Inches <input type="number" inputmode="numeric" min="0" max="11" step="1" value="7" id="yr-in"></label>
+          <label>or cm <input type="number" inputmode="numeric" min="50" max="250" step="1" value="{{ T.start.cm }}" id="yr-cm"></label>
+          <label>Your age <input type="number" inputmode="numeric" min="1" max="120" step="1" value="{{ T.start.age }}" id="yr-age"></label>
+        </div>
+        <p class="nojs-only">For a person {{ T.tall }} tall, aged {{ T.start.age }}.</p>
+        <div class="yr-grid">
+          <div class="yr-card yr-card--wide"><h3>Size</h3>
+            <div class="yr-pic" aria-hidden="true">{{ T.whale | safe }}<span id="yr-me">{{ T.you | safe }}</span></div>
+            <p id="yr-size">{{ T.mine.size | safe }}</p></div>
+          <div class="yr-card"><h3>Age</h3>
+            <div class="yr-line" aria-hidden="true"><i style="width:100%"><span>Clam, 507</span></i><i style="width:{{ T.sharkPct | round(1) }}%"><span>Shark, 272</span></i><i class="me" id="yr-agebar" style="width:{{ T.agePct | round(1) }}%"><span>You</span></i></div>
+            <p id="yr-agesay">{{ T.mine.age | safe }}</p></div>
+          <div class="yr-card yr-card--tall"><h3>Breath</h3>
+            <p>Sit on a chair, on dry land. Breathe normally, then hold. Stop when you want to breathe.</p>
+            <p class="yr-go js-only"><button type="button" class="button" id="yr-start">Start holding</button> <output id="yr-clock">0.0 s</output></p>
+            <p id="yr-breath" role="status">A Cuvier’s beaked whale: <b>3 hours 42 minutes</b>. A loggerhead turtle: <b>10.2 hours</b>.</p>
+            <p class="js-only" id="yr-up"></p>
+            <p class="yr-warn"><strong>Never try this in water.</strong> Long breath-holding in water, or fast deep breathing first, can make you black out and drown (<a href="https://www.redcross.org/content/dam/redcross/training-services/scientific-advisory-council/2022%20Hypoxic%20Blackout%20-%20Joint%20Statement%20-%20Red%20Cross%20Y%20USA%20Swimming%2010-31-2022.pdf">American Red Cross</a>; <a href="https://www.rlss.org.uk/swimming-pool-activities-involving-extended-breath-holding-gs012">Royal Life Saving Society UK</a>).</p></div>
+          <div class="yr-card"><h3>Speed</h3>
+            <p class="js-only"><label class="yr-run">Your best 100 meters, in seconds <input type="number" inputmode="decimal" min="9" max="120" step="0.1" id="yr-run"></label></p>
+            <p id="yr-runsay">{{ T.mine.run | safe }}</p></div>
+        </div>
+        <p class="sheet-actions"><button type="button" class="button button--ghost" data-print-part="score-card">Print a score card</button></p>
+        <p class="source-note">Nothing you type is sent or saved. The source for each record is below.</p>
+      </section>
+      <div class="score-card" id="score-card">
+        <h2>Us against the ocean</h2>
+        <table class="facts"><thead><tr><th>Test</th><th>The record</th><th>Name</th><th>Name</th><th>Name</th><th>Name</th></tr></thead><tbody>
+          <tr><th>How tall?</th><td>Blue whale, 110 ft (33.5 m)</td><td></td><td></td><td></td><td></td></tr>
+          <tr><th>How old?</th><td>Ocean quahog, 507 years</td><td></td><td></td><td></td><td></td></tr>
+          <tr><th>One breath, sitting on a chair</th><td>Loggerhead turtle, 10.2 hours. Cuvier’s beaked whale, 3 hours 42 minutes</td><td></td><td></td><td></td><td></td></tr>
+          <tr><th>100 meters, on land</th><td>Sailfish, filmed bursts, about 14 seconds</td><td></td><td></td><td></td><td></td></tr>
+        </tbody></table>
+        <p><strong>Never hold your breath for a test in water.</strong> You can black out and drown.</p>
+        <p>marinelifewonders.com/ocean-animal-records/</p>
       </div>
 
+      <nav class="az-jump rec-jump" aria-label="Kinds of record">{% for g in records %}<a href="#{{ g.id }}">{{ g.h }}</a>{% endfor %}</nav>
+
       {% for g in records %}
-      <h2 id="{{ g.id }}">{{ g.h }}</h2>
-      {% for r in g.items %}
-      <h3 id="{{ r.id }}">{{ r.record }}: {{ r.holder | replace("A ", "a ") if r.holder.startsWith("A ") else r.holder }}</h3>
-      <p class="record-figure">{{ r.figure }}</p>
-      <p>{{ r.p }}{% if r.url %} <a href="{{ r.url }}">Read more about {% if r.url.startsWith('/deep-sea/deep-sea-fish') %}deep sea fish{% elif r.url.startsWith('/deep-sea/') %}the Challenger Deep{% else %}the {{ r.holder | lower | replace("kemp's", "Kemp's") }}{% endif %}</a>.{% endif %}</p>
-      <p class="source-note">Source{% if r.src.length > 1 %}s{% endif %}: {% for s in r.src %}<a href="{{ s[1] }}">{{ s[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.</p>
-      {% endfor %}
-      {% if loop.index == 2 %}
+      <section class="rec rec--{{ g.id }}"><h2 id="{{ g.id }}">{{ g.h }}</h2>
+      {% if g.say %}<p>{{ g.say }}</p>{% endif %}
+      {% if g.id == "size" %}<div class="rec-bar rec-you" aria-hidden="true">{{ T.bars.you | safe }}<span>A person, {{ T.tall }}</span></div>{% endif %}
+      <ul class="rec-list">
+      {% for r in g.items %}<li id="{{ r.id }}">
+        {% if T.bars[r.id] %}<div class="rec-bar" aria-hidden="true">{{ T.bars[r.id] | safe }}</div>{% endif %}
+        <h3><span>{{ r.record }}</span> {% if r.url %}<a href="{{ r.url }}">{{ r.holder }}</a>{% else %}{{ r.holder }}{% endif %}</h3>
+        <p class="record-figure">{{ r.figure }}</p>
+        <p>{{ r.p }}</p>
+        <p class="source-note">{% for s in r.src %}<a href="{{ s[1] }}">{{ s[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</p>
+      </li>{% endfor %}
+      </ul></section>
+      {% if g.id == "depth" %}<p>Fall past all four in the <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>.</p>
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
-        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} follows the exploration of the ocean all the way down to its deepest trenches.</p>
-      </aside>
-      {% endif %}
+        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }}, which we publish, follows the exploration of the ocean down to its deepest trenches.</p>
+      </aside>{% elif g.id == "size" %}<p>Set any two side by side with the <a href="/tools/compare-animals/">compare tool</a>.</p>{% endif %}
       {% endfor %}
 
-      <h2>How we chose these records</h2>
-      <p>Every record here comes from a government science agency, a museum, a university or a peer-reviewed study, checked on December 22, 2026. Records in the ocean are records of what has been measured so far: most of the deep sea has never been explored, and a new tag or camera can replace any of these figures.</p>
-      <p>See how the animals compare in the <a href="/tools/whale-size-comparison/">whale size comparison</a> and <a href="/tools/compare-animals/">compare animals</a> tools, or see how far down these dives go in the <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>.</p>
-
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
-      {% include "go-deeper-mb.njk" %}
+      <h2 id="how-sure">How sure are these records?</h2>
+      <p>A record is the most that anyone has measured so far. A new tag or camera can beat it. The turtle’s ten hours came from a tag, and so did the whale’s dives. Other figures are weaker: one is judged from video, and one is still argued over. Where that is so, the record says it.</p>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "deep-side.njk" %}
   </div>
 </article>
+<script>
+/* Nothing typed here is sent, saved or put in the address. */
+(function () {
+  {{ T.source | safe }}
+  var N = {{ T.num | safe }}, $ = function (id) { return document.getElementById(id); };
+  var ft = $("yr-ft"), inch = $("yr-in"), cm = $("yr-cm"), age = $("yr-age"), run = $("yr-run"), tall = {{ T.start.cm }};
+  function show() {
+    var a = Math.round(+age.value), s = parseFloat(run.value);
+    var m = mine({ cm: tall, age: a >= 1 && a <= 120 ? a : 0, year: new Date().getFullYear(), run: s >= 9 && s <= 120 ? s : 0 }, N);
+    $("yr-size").innerHTML = m.size; $("yr-agesay").innerHTML = m.age || "Type an age from 1 to 120."; $("yr-runsay").innerHTML = m.run;
+    $("yr-me").firstChild.style.width = {{ T.youPer }} * tall + "%"; $("yr-agebar").style.width = (m.age ? a / N.clam * 100 : 0) + "%";
+  }
+  function fromFeet() { var c = Math.round((+ft.value * 12 + +inch.value) * 2.54); if (c >= 50 && c <= 250) { tall = c; cm.value = c; show(); } }
+  ft.addEventListener("input", fromFeet); inch.addEventListener("input", fromFeet);
+  cm.addEventListener("input", function () { var c = +cm.value, t = Math.round(c / 2.54); if (c >= 50 && c <= 250) { tall = c; ft.value = Math.floor(t / 12); inch.value = t % 12; show(); } });
+  age.addEventListener("input", show); run.addEventListener("input", show);
+  var from = 0, tick, go = $("yr-start"), clock = $("yr-clock");
+  go.addEventListener("click", function () {
+    if (tick) {
+      clearInterval(tick); tick = 0; var s = (Date.now() - from) / 1000; clock.value = s.toFixed(1) + " s"; go.textContent = "Try again"; $("yr-breath").innerHTML = breath(Math.max(s, 1), N);
+      return;
+    }
+    from = Date.now(); go.textContent = "Stop"; tick = setInterval(function () { clock.value = ((Date.now() - from) / 1000).toFixed(1) + " s"; }, 100);
+  });
+  $("yr-up").innerHTML = "If the whale had gone down when you opened this page, it could stay under until <b>" + new Date(Date.now() + N.beaked * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + "</b>.";
+  show();
+})();
+</script>

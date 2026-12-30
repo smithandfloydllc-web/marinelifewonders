@@ -456,3 +456,21 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 - Left out: Nybakken and Bertness, Karleskint, and Edgar's Australian Marine Life, whose latest editions are unclear.
 - No guide was confirmed for the US shore from New York to Virginia, or for tropical Australia.
 - The WorldCat link form is from OCLC's own help page, and one was opened to test it. Amazon links were not opened.
+
+## Records, glossary and tools (checked 29 December 2026)
+
+**Nothing was asked of NOAA.** Every NOAA fact on these pages was already on the site.
+
+**Records, new sources read:** Broderick and others (2007) and Guinness World Records on the loggerhead's 10.2-hour dive; Trinity College Dublin on the basking shark; the American Red Cross and the Royal Life Saving Society UK on holding your breath in water.
+
+**Records, not read again in full this time.** All three were on the site already.
+- The leatherback's 1,280 m. The abstract of Doyle and others (2008) says "300-1250 m". The 1,280 m is from the full paper.
+- The Cuvier's beaked whale's 222 minutes. The abstract of Quick and others (2020) does not give it, and journals.biologists.com now refuses our tool.
+- The leatherback's 86.5 minutes (López-Mendilaharsu and others, 2009). No second copy was found.
+
+**Glossary, not confirmed**
+- No dictionary page we could open shows how to say xenophyophore, arribada or fibropapillomatosis, so they have no sound. For CITES only a charity's page gives one, so it has none either.
+- Cnidarian follows the American Heritage Dictionary. The University of Hawaiʻi says it another way.
+- Estuary, seine and eutrophication follow Dictionary.com.
+- The meaning of "stranding" rests on slides from a Marine Mammal Commission meeting.
+- Diatom, polyp and symbiosis were researched and left out, because no guide uses them.

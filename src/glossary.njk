@@ -4,38 +4,77 @@ kind: page
 pageType: CollectionPage
 title: "Marine Life Glossary: Ocean Terms Explained"
 metaTitle: "Marine Life Glossary: Ocean Science Terms in Plain English | Marine Life Wonders"
-description: "Plain-English definitions of the ocean science terms used in our guides, from baleen and bioluminescence to pinniped, scute and the hadal zone, each linked to the guide that explains it."
+description: "What the ocean words in our guides mean, in plain English, with how to say the hard ones and small drawings: from baleen and bioluminescence to scute and the hadal zone."
 modified: 2026-12-29
 reviewed: 2026-12-29
 permalink: /glossary/
 ---
-<div class="wrap prose">
+{#- Terms: src/_data/glossary.json. Drawings: src/_includes/gloss-art.njk. The same terms open in place on every guide
+    (the glossaryLinks transform in eleventy.config.js and the script in base.njk). -#}
+{%- from "gloss-art.njk" import glossArt -%}
+{%- set kinds = [["body", "Body parts"], ["animal", "Kinds of animal"], ["life", "Life and behavior"], ["place", "Places and water"], ["threat", "Threats"], ["protect", "Protection"], ["measure", "Tools and measures"]] -%}
+{%- set sorted = glossary | sort(false, false, "term") -%}
+<div class="wrap prose gl">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Glossary</nav>
-  <p class="eyebrow">Reference</p>
   <h1>Marine life glossary</h1>
-  <p class="lead">Short, plain-English definitions of the science terms used across Marine Life Wonders. Each one links to a guide that uses the term and to the source the definition was checked against.</p>
+  <p class="lead">{{ glossary | length }} ocean words in plain English, and how to say the hard ones.</p>
   </header>
 
-  {%- set letters = [] -%}
-  {%- for g in glossary | sort(false, false, "term") -%}{%- if g.term[0] not in letters -%}{%- set letters = (letters.push(g.term[0]), letters) -%}{%- endif -%}{%- endfor %}
-  <nav class="az-jump" aria-label="Jump to letter">{% for l in letters %}<a href="#letter-{{ l | lower }}">{{ l }}</a>{% endfor %}</nav>
-
-  {%- set last = "" -%}
-  {%- for g in glossary | sort(false, false, "term") -%}
-  {%- if g.term[0] != last %}{% if last %}</dl>{% endif %}
-  <h2 class="az-letter" id="letter-{{ g.term[0] | lower }}">{{ g.term[0] }}</h2>
-  <dl class="glossary">{% set last = g.term[0] %}{% endif %}
-    <div class="glossary-entry" id="{{ g.id }}">
-      <dt>{{ g.term }}</dt>
-      <dd>{{ g.def }}{% if g.see %} <a class="glossary-see" href="{{ g.see[1] }}">See: {{ g.see[0] }} <span aria-hidden="true">→</span></a>{% endif %}{% if g.src %} <span class="glossary-src">Source: <a href="{{ g.src[1] }}">{{ g.src[0] }}</a></span>{% endif %}</dd>
+  <div class="gl-find js-only">
+    <label for="gl-q">Find a word</label>
+    <input type="search" id="gl-q" autocomplete="off" spellcheck="false">
+    <div class="gl-kinds" role="group" aria-label="Show">
+      <button type="button" data-kind="" aria-pressed="true">All</button>
+      {% for k in kinds %}<button type="button" data-kind="{{ k[0] }}" aria-pressed="false">{{ k[1] }}</button>
+      {% endfor %}
     </div>
-  {%- endfor %}
-  </dl>
+    <p class="sr-only" id="gl-n" role="status"></p>
+    <p id="gl-none" hidden>No word here matches that. Try <a href="/search/">searching the whole site</a>.</p>
+  </div>
 
-  <h2>About these definitions</h2>
-  <p>Every term here is used in at least one of our guides, and each definition was checked against the source linked beside it, mainly NOAA, the IUCN and the Woods Hole Oceanographic Institution. The definitions are written in plain English, so they are simpler than the technical ones. If one is unclear or wrong, see our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+  {%- set letters = [] -%}
+  {%- for g in sorted -%}{%- if (g.term[0] | upper) not in letters -%}{%- set letters = (letters.push(g.term[0] | upper), letters) -%}{%- endif -%}{%- endfor %}
+  <nav class="az-jump" id="gl-az" aria-label="Jump to letter">{% for l in letters %}<a href="#letter-{{ l | lower }}">{{ l }}</a>{% endfor %}</nav>
+  <p class="gl-tip js-only">Many of these words have a dotted line in our guides. Tap one there to see its meaning on the spot.</p>
+
+  {% for l in letters %}<section class="gl-letter">
+  <h2 class="az-letter" id="letter-{{ l | lower }}">{{ l }}</h2>
+  <dl class="glossary">{% for g in sorted %}{% if (g.term[0] | upper) == l %}
+    <div class="glossary-entry" id="{{ g.id }}" data-kind="{{ g.kind }}" data-find="{{ (g.term + " " + (g.match | join(" ")) + " " + (g.find or "")) | lower }}">{% set art = glossArt(g.id) %}
+      <dt>{{ g.term }}{% if g.say %} <span class="gl-say">{{ g.say }}</span>{% endif %}</dt>
+      <dd>{% if art | trim %}{{ art | trim | safe }}{% endif %}{{ g.def | safe }}{% if g.see %} <a class="glossary-see" href="{{ g.see[1] }}">See: {{ g.see[0] }} <span aria-hidden="true">→</span></a>{% endif %}{% if g.src %} <span class="glossary-src">Source: <a href="{{ g.src[1] }}">{{ g.src[0] }}</a></span>{% endif %}</dd>
+    </div>{% endif %}{% endfor %}
+  </dl></section>{% endfor %}
+
+  <h2>How to read the sounds</h2>
+  <p>Say the part in capitals the loudest. They follow the <a href="https://ahdictionary.com/">American Heritage Dictionary</a>, or <a href="https://www.dictionary.com/">Dictionary.com</a> for a few.</p>
+  <p class="sheet-actions"><button type="button" class="button button--ghost" onclick="print()">Print the list</button></p>
   {% include "go-deeper-mb.njk" %}
-  <p class="updated">Last reviewed: <time datetime="{{ reviewed | isoDay }}">{{ reviewed | isoDay | longDate }}</time></p>
+  <p class="updated">Last reviewed: <time datetime="{{ reviewed | isoDay }}">{{ reviewed | isoDay | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
 </div>
 <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "DefinedTermSet", "@id": site.url + "/glossary/#terms", "name": "Marine life glossary", "url": site.url + "/glossary/" } | dump | safe }}</script>
+<script>
+/* Nothing typed here is sent or saved. */
+(function () {
+  var q = document.getElementById("gl-q"), kind = "", all = [].slice.call(document.querySelectorAll(".glossary-entry"));
+  var buttons = [].slice.call(document.querySelectorAll(".gl-kinds button")), parts = [].slice.call(document.querySelectorAll(".gl-letter"));
+  function show() {
+    var w = q.value.trim().toLowerCase(), n = 0;
+    function run(text) {
+      all.forEach(function (e) {
+        var on = (!kind || e.dataset.kind === kind) && (!w || (" " + text(e)).indexOf((w.length < 3 ? " " : "") + w) >= 0);
+        e.hidden = !on; if (on) n++;
+      });
+    }
+    run(function (e) { return e.dataset.find; });
+    if (!n) run(function (e) { return e.querySelector("dd").textContent.toLowerCase(); }); // No word like that: look in the meanings.
+    parts.forEach(function (p) { p.hidden = !p.querySelector(".glossary-entry:not([hidden])"); });
+    document.getElementById("gl-az").hidden = !!(w || kind);
+    document.getElementById("gl-none").hidden = n > 0;
+    document.getElementById("gl-n").textContent = n + (n === 1 ? " word" : " words");
+  }
+  q.addEventListener("input", show);
+  buttons.forEach(function (b) { b.addEventListener("click", function () { kind = b.dataset.kind; buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); show(); }); });
+})();
+</script>

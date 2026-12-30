@@ -9,12 +9,18 @@ import crypto from 'node:crypto';
 const siteData = JSON.parse(fs.readFileSync(new URL('./src/_data/site.json', import.meta.url), 'utf8'));
 const glossary = JSON.parse(fs.readFileSync(new URL('./src/_data/glossary.json', import.meta.url), 'utf8'));
 // Longest phrases first, so "baleen whale" wins over "baleen".
-const glossaryMatchers = glossary
+// `nolink` words are everyday ones (species, calf, flipper): in the glossary, but not dotted on every page.
+const glossaryMatchers = glossary.filter((g) => !g.nolink)
   .flatMap((g) => (g.match || [g.term]).map((m) => ({ g, m })))
   .sort((a, b) => b.m.length - a.m.length)
-  .map(({ g, m }) => ({ g, re: new RegExp(`\\b(${m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'i') }));
-const GLOSSARY_SECTIONS = ['/marine-mammals/', '/sea-turtles/', '/deep-sea/', '/marine-biology/', '/compare/', '/ocean-zones/'];
-const GLOSSARY_MAX_LINKS = 6;
+  .map(({ g, m }) => ({ g, re: new RegExp(`${g.notAfter ? `(?<!${g.notAfter})` : ''}\\b(${m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b${g.notBefore ? `(?!${g.notBefore})` : ''}`, /[A-Z]/.test(m) ? '' : 'i'), near: g.near && new RegExp(g.near) }));
+// A phrase with a capital, such as "Vulnerable", matches only with it. `near` is what the same paragraph must also say, and
+// `notBefore` and `notAfter` what must not stand next to it, so that "Endangered under US law" never shows the Red List's meaning.
+// Every guide, hub and tool. Not the legal, book and about pages, and not the glossary itself.
+const GLOSSARY_SECTIONS = ['/marine-mammals/', '/sea-turtles/', '/deep-sea/', '/marine-biology/', '/compare/', '/ocean-zones/', '/conservation/', '/tools/', '/ocean-animal-records/', '/start-here/'];
+// Never on the pages people open with an animal in trouble in front of them.
+const GLOSSARY_NEVER = new Set(['/conservation/found-a-stranded-animal/', ...JSON.parse(fs.readFileSync(new URL('./src/_data/helpGuides.json', import.meta.url), 'utf8')).map((h) => `/conservation/${h.slug}/`)]);
+const GLOSSARY_MAX_LINKS = 30;
 const photos = JSON.parse(fs.readFileSync(new URL('./src/_data/photos.json', import.meta.url), 'utf8'));
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -37,34 +43,41 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('isoDay', isoDay);
   eleventyConfig.addFilter('longDate', (iso) => new Date(`${isoDay(iso)}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }));
 
-  // Glossary links: the first mention of a glossary term in a guide's body text links to its
-  // definition. Only plain <p> paragraphs are touched, never headings, tables, leads or existing links.
+  // Glossary terms: the first mention of each term in a guide's body text becomes a link to its definition. The script in
+  // base.njk opens the definition right there, from the link's own attributes. Without JavaScript it is a plain link.
+  // Only <p>, <li> and <dd> text is touched, never headings, tables, leads, sources, scripts, drawings or existing links.
   eleventyConfig.addTransform('glossaryLinks', function (content) {
     const url = this.page.url || '';
-    if (!(this.page.outputPath || '').endsWith('.html') || !GLOSSARY_SECTIONS.some((s) => url.startsWith(s))) return content;
+    if (!(this.page.outputPath || '').endsWith('.html') || !GLOSSARY_SECTIONS.some((s) => url.startsWith(s)) || GLOSSARY_NEVER.has(url)) return content;
     const start = content.indexOf('<main'), end = content.indexOf('</main>');
     if (start < 0 || end < 0) return content;
     const used = new Set();
     const links = [];
-    const body = content.slice(start, end).replace(/<p>([\s\S]*?)<\/p>/g, (whole, inner) => {
-      if (links.length >= GLOSSARY_MAX_LINKS) return whole;
+    const link = (whole, tag, attrs, inner) => {
+      // Not in leads, source lines and small print, and never beside a phone number: a tap there should call.
+      if (links.length >= GLOSSARY_MAX_LINKS || /href="tel:/.test(inner) || /class="[^"]*(lead|quiz|source|src|note|credit|updated|eyebrow|label|disclosure|go-deeper|-warn)/.test(attrs)) return whole;
       let inLink = 0;
       const tokens = inner.split(/(<[^>]+>)/).map((t) => {
-        if (t.startsWith('<')) { if (/^<a[\s>]/.test(t)) inLink++; else if (t === '</a>') inLink--; return t; }
+        if (t.startsWith('<')) { if (/^<(a|button|label|select|cite|svg|script|style|template)[\s>]/.test(t)) inLink++; else if (/^<\/(a|button|label|select|cite|svg|script|style|template)>/.test(t)) inLink--; return t; }
         if (inLink > 0) return t;
-        for (const { g, re } of glossaryMatchers) {
+        for (const { g, re, near } of glossaryMatchers) {
           if (links.length >= GLOSSARY_MAX_LINKS) break;
-          if (used.has(g.id) || (g.see && g.see[1] === url)) continue;
+          if (used.has(g.id) || (near && !near.test(inner))) continue;
           const m = re.exec(t);
           if (!m) continue;
           used.add(g.id);
-          links.push(`<a class="term" href="/glossary/#${g.id}" title="${g.def.replace(/"/g, '&quot;')}">${m[1]}</a>`);
+          links.push(`<a class="term" href="/glossary/#${g.id}" data-term="${attr(g.term)}"${g.say ? ` data-say="${attr(g.say)}"` : ''} title="${attr(g.def.replace(/<[^>]+>/g, ''))}">${m[1]}</a>`);
           t = `${t.slice(0, m.index)}\u0000${links.length - 1}\u0000${t.slice(m.index + m[1].length)}`;
         }
         return t;
       });
-      return `<p>${tokens.join('')}</p>`;
-    }).replace(/\u0000(\d+)\u0000/g, (_, i) => links[Number(i)]);
+      return `<${tag}${attrs}>${tokens.join('')}</${tag}>`;
+    };
+    // The first two alternatives are stepped over whole; the third is a block of text to look through.
+    const body = content.slice(start, end)
+      .replace(/<(script|style|svg|template|select|aside|nav)\b[\s\S]*?<\/\1>|<ul class="sources">[\s\S]*?<\/ul>|<(p|li|dd)( [^>]*)?>((?:(?!<(?:p|li|dd|ul|ol|div|table|h\d|dl|details|aside|nav)[\s>]|<\/(?:p|li|dd)>)[\s\S])*)<\/\2>/g,
+        (whole, skip, tag, attrs, inner) => (tag ? link(whole, tag, attrs || '', inner) : whole))
+      .replace(/\u0000(\d+)\u0000/g, (_, i) => links[Number(i)]);
     return content.slice(0, start) + body + content.slice(end);
   });
 
