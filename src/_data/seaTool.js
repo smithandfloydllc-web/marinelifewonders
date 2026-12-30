@@ -2,6 +2,8 @@
 // plus the trench drawn at its true proportions, which never changes in the browser.
 import fs from 'node:fs';
 import shapes from './deepShapes.js';
+import { fish, symbols, sheets, ruler, bar } from '../_lib/deepFish.js';
+import { depthPanel, depths, feet, meters, longest } from '../_lib/deepDepths.js';
 
 const read = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 const SEA = new Function(`${read('../_includes/sea-render.js')}; return SEA;`)();
@@ -52,9 +54,10 @@ function trench({ from, to, w, marks = [], everest = false, id = 't' }) {
 // One of our drawings (src/_data/deepShapes.js), on its own.
 const art = (id, extra = '') => { const s = shapes[id]; return `<svg viewBox="${s.box.join(' ')}" aria-hidden="true"${extra}>${s.svg}</svg>`; };
 
-// Animals side by side with a hand, all to one scale. items: [{ shape, cm, label, size }]; cm is the length of the drawing's
-// long side. The page's --cm sets how many pixels one centimeter gets, so phones and desktops both keep the scale true.
-const lineup = (items) => `<ul class="lineup">${[{ shape: 'hand', cm: 19, label: 'An adult hand', size: '7.5 in (19 cm)' }, ...items].map((i) => {
+// Animals side by side with a hand (or a person), all to one scale. items: [{ shape, cm, label, size }]; cm is the length of the
+// drawing's long side. The page's --cm sets how many pixels one centimeter gets, so phones and desktops both keep the scale true.
+const HAND = { shape: 'hand', cm: 19, label: 'An adult hand', size: '7.5 in (19 cm)' }, PERSON = { shape: 'person', cm: 170, label: 'A person', size: '5 ft 7 in (1.7 m)' };
+const lineup = (items, person = false) => `<ul class="lineup${person ? ' lineup--person' : ''}">${[person ? PERSON : HAND, ...items].map((i) => {
   const [, , w, h] = shapes[i.shape].box, k = i.cm / 100;
   return `<li><span class="lineup-art">${art(i.shape, ` style="width:max(3px,calc(var(--cm) * ${(w * k).toFixed(2)}));height:max(3px,calc(var(--cm) * ${(h * k).toFixed(2)}))"`)}</span><b>${i.label}</b><small>${i.size}</small></li>`;
 }).join('')}</ul>`;
@@ -75,7 +78,7 @@ function zones(w) {
 }
 
 export default () => ({
-  art, lineup, zones,
+  art, lineup, zones, fish, symbols, sheets, ruler, bar, feet, meters, depthPanel, depths, depthCount: SEA.num(depths.reduce((s, d) => s + d.n, 0)), longest: (w) => longest(w, shapes.person),
   scene: (color, what, z, water) => SEA.scene({ color, what, z, water }),
   colorText: (color, what, z, water) => SEA.colorText(color, what, z, water),
   look: (color, z, water) => SEA.look(color, z, water),

@@ -300,7 +300,7 @@ The hub (`src/conservation/found-a-stranded-animal.njk`) and the five guides und
 
 ## Deep-sea tools and guides
 
-Five pages share one set of drawings and figures. Each answers its own question and links to the others instead of repeating them.
+Seven pages share one set of drawings and figures. Each answers its own question and links to the others instead of repeating them.
 
 | Page | Its question |
 |---|---|
@@ -309,6 +309,8 @@ Five pages share one set of drawings and figures. Each answers its own question 
 | `/ocean-zones/` | The five layers, their light and who lives there |
 | `/deep-sea/challenger-deep/` | How deep it is, how we know, and who has been |
 | `/deep-sea/mariana-trench-animals/` | What lives at the bottom |
+| `/deep-sea/` | Ten deep-sea animals that are not fish: how big and how deep |
+| `/deep-sea/deep-sea-fish/` | Nine fish at life size, on the screen and on paper |
 
 | What | Where |
 |---|---|
@@ -318,12 +320,17 @@ Five pages share one set of drawings and figures. Each answers its own question 
 | Depth landmarks and things to hang, with sources | `src/_data/landmarks.json` |
 | Real cross-sections of the trench and of Everest | `src/_data/trenchShape.json` |
 | The descent, the measurements and every crewed dive | `src/_data/challengerDeep.json` |
-| The animals, with real sizes and sources | `src/_data/trenchAnimals.json`, `src/_data/zoneAnimals.json` |
+| The animals, with real sizes and sources | `src/_data/trenchAnimals.json`, `src/_data/zoneAnimals.json`, `src/_data/deepSea.json` (`creatures` and `fish`) |
+| Recorded depths of the ten creatures, and the data sets to credit (do not edit by hand) | `src/_data/deepDepths.json`, drawn by `src/_lib/deepDepths.js` |
+| Life sizes, the print sheet and its ruler | `src/_lib/deepFish.js` |
 
 - **One figure for each depth.** The Challenger Deep is about 10,935 meters (35,876 feet) and the average depth 3,682 meters (12,080 feet), as NOAA gives them. Only the Challenger Deep page compares other measurements. `npm run check` stops the build if another page gives a different figure.
 - **Pressure** rises one atmosphere for every 10.06 meters (33 feet) on every page: use the `atm` filter.
 - **A new dive to the Challenger Deep** goes in `challengerDeep.json` with its source. Then change "at least 29 people" in the first paragraph. A dive known only from the diver's own account or company goes in on that basis, and the page says so.
 - **A new animal** needs a published size and depth. Without both, leave it out.
+- **Fish go on the fish page only.** The creatures page links to them. Old links to a fish on `/deep-sea/` still land on that link.
+- **A life-size fish** (`life` in `deepSea.json`) has a length in millimeters. Add `sl: true` when the source measured it without the tail fin. Say which sex was measured when the source does. On the page, the variable `--mm` holds how many CSS pixels make a millimeter; the bank-card match sets it, and print uses true millimeters. After any change, print to PDF and measure the ruler.
+- **The depth chart** shows records, not where an animal lives, and says so. The counts are stored in the site, so the page never calls the Ocean Biodiversity Information System. RESEARCH-NOTES.md has the rules for which records count.
 - The 1960 descent counts from the moment the page opens and runs in the page only. Nothing is sent or stored.
 - When a photo is not at the top of the page, name it as `shareImage` in the front matter so shared links still show it.
 

@@ -691,12 +691,12 @@
       "q": "Why are red animals hard to see in the deep sea?",
       "options": [
         "Deep sea predators have no eyes",
-        "Red light is absorbed quickly in seawater, so red animals look colorless",
+        "Red light is absorbed quickly in seawater, so red animals look black",
         "The seafloor is bright red",
         "Red skin glows and blinds attackers"
       ],
       "answer": 1,
-      "why": "Red light is absorbed quickly in seawater, so red animals look colorless, and effectively invisible, at depth."
+      "why": "Red light is absorbed quickly in seawater, so a red animal looks black in the deep."
     }
   ],
   "/deep-sea/challenger-deep/": [
@@ -744,7 +744,7 @@
         "Rise to the surface to feed, then sink back down by dawn"
       ],
       "answer": 3,
-      "why": "Many twilight-zone fish, such as lanternfish, rise to the surface at night to feed and sink back down by dawn."
+      "why": "Most lanternfish rise to the surface every night to feed, then sink back before sunrise."
     },
     {
       "q": "Where does the light in a deep-sea anglerfish's lure come from?",

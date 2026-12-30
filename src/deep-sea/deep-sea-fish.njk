@@ -3,69 +3,135 @@ layout: base.njk
 kind: article
 title: "Deep Sea Fish: 9 Fish That Live in the Dark"
 metaTitle: "Deep Sea Fish: 9 Real Species and Their Adaptations | Marine Life Wonders"
-description: "Lanternfish, bristlemouths, anglerfish, fangtooth, viperfish, hatchetfish, stoplight loosejaw and the record-breaking snailfish: 9 deep sea fish and how they survive, with sources."
+description: "See nine deep sea fish at life size on your screen, from a bristlemouth shorter than your finger to a viperfish. Match a bank card once, or print them. With depths and sources."
 modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Deep-sea fish"
 aboutWiki: "https://en.wikipedia.org/wiki/Deep-sea_fish"
-faq:
-  - ["What is the most common deep sea fish?", "Bristlemouths, tiny fish mostly 2 to 3 centimeters long, are widely considered the most abundant animal on Earth, with numbers estimated in the quadrillions. Lanternfish are also hugely abundant, making up an estimated 60% of all deep-sea fish."]
-  - ["What is the deepest fish ever found?", "A snailfish of the genus Pseudoliparis, filmed at 8,336 meters in the Izu-Ogasawara Trench south of Japan in 2022."]
-  - ["How do deep sea fish make light?", "Many have light organs called photophores. Some, like anglerfish, grow glowing bacteria in special organs instead."]
-  - ["Which fish has the biggest teeth?", "For its size, the fangtooth: it has the greatest teeth-to-body-size ratio of any fish in the ocean."]
+shareImage: viperfish
 permalink: /deep-sea/deep-sea-fish/
 ---
-{% from "pic.njk" import pic, thumb, headPhoto %}
+{% set pageReviewed = reviewed | isoDay %}
+{% from "pic.njk" import pic, credit %}
+{% from "deep-art.njk" import fishCard, lifeFish %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
+{{ seaTool.symbols(deepSea.fish) | safe }}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Deep sea fish</nav>
   <p class="eyebrow eyebrow--dark">The deep sea</p>
   <h1>Deep sea fish</h1>
-  <p class="lead">Deep sea fish live below the reach of sunlight, where food is scarce and the only light comes from animals. Many are small, dark and armed with oversized jaws, light-up lures or upward-pointing eyes, and some of them, like lanternfish and bristlemouths, are among the most numerous animals on Earth.</p>
-  </div>
-  {{ headPhoto("goosefish", photos["goosefish"]) }}
+  <p class="lead">They look like monsters, but five of these nine are no longer than an adult's hand, even at their biggest. See them all at life size.</p>
   </header>
+  <section class="match" id="match" hidden aria-labelledby="match-title">
+    <div class="match-open">
+      <h2 id="match-title">Match a bank card first</h2>
+      <p>Hold any bank card flat on the screen, in the corner of the outline. Move the slider until the outline is the same size as the card.</p>
+      <div class="match-row"><button type="button" data-step="-1" aria-label="Outline smaller">&minus;</button><input type="range" id="match-range" min="2.4" max="9" step="0.01" aria-label="Size of the card outline"><button type="button" data-step="1" aria-label="Outline bigger">+</button><button type="button" class="match-done">It matches</button></div>
+      <div class="match-card" aria-hidden="true"><i></i><span>Bank card</span></div>
+      <p class="match-note">You only do this once. We never see the card, and nothing here is saved or sent.</p>
+    </div>
+    <p class="match-shut" hidden tabindex="-1"><b>Matched.</b> Every fish below is life-size on this screen. <button type="button" class="match-again">Match again</button></p>
+  </section>
+  <div class="nojs-hand">
+    <h2>How big are they?</h2>
+    <p>Here are the nine beside a hand, all to one scale. With JavaScript switched on, this page can show each one at life size.</p>
+    {{ seaTool.lineup([
+      { shape: "bristlemouth", cm: 7.6, label: "Bristlemouth", size: "3 in (7.6 cm)" }, { shape: "hatchetfish", cm: 9, label: "Hatchetfish", size: "3.5 in (9 cm)" }, { shape: "lanternfish", cm: 13.1, label: "Lanternfish", size: "4.3 in (11 cm) without the tail" }, { shape: "fangtooth", cm: 18, label: "Fangtooth", size: "7 in (18 cm)" },
+      { shape: "anglerfish", cm: 18, label: "Anglerfish, female", size: "7 in (18 cm)" }, { shape: "anglerMale", cm: 2.9, label: "Anglerfish, male", size: "1.1 in (2.9 cm)" }, { shape: "snailfish", cm: 24.7, label: "Mariana snailfish", size: "9.3 in (23.5 cm) without the tail" }, { shape: "loosejaw", cm: 25.6, label: "Stoplight loosejaw", size: "10 in (25.6 cm)" }, { shape: "searobin", cm: 30, label: "Armored searobin", size: "12 in (30 cm)" }, { shape: "viperfish", cm: 39.8, label: "Viperfish", size: "14 in (35 cm) without the tail" } ]) | safe }}
+  </div>
   <div class="species-grid">
     <div class="species-main">
-      <h2>9 deep sea fish at a glance</h2>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Fish</th><th scope="col">Size</th><th scope="col">Depth</th><th scope="col">Known for</th></tr></thead>
-        <tbody>
-          {% for f in deepSea.fish %}<tr><th scope="row"><a href="#{{ f.id }}">{{ f.name }}</a><br><em>{{ f.sci }}</em></th><td>{{ f.size }}</td><td>{{ f.depth }}</td><td>{{ f.trait }}</td></tr>{% endfor %}
-        </tbody>
-      </table>
-      </div>
-
-      <h2>How deep sea fish survive</h2>
-      <p><strong>Making light.</strong> More than 75% of animals in the open ocean's water column make their own light (<a href="https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf">NOAA Ocean Exploration</a>). Fish use it as lures, as signals, and as camouflage: hatchetfish and viperfish shine dim light from their bellies to hide their silhouettes from predators below.</p>
-      <p><strong>Big mouths, rare meals.</strong> With food scarce, many deep sea fish can swallow large prey when they find it. A viperfish can eat prey more than half again its own size and then go days without eating (<a href="https://twilightzone.whoi.edu/explore-the-otz/creature-features/sloanes-viperfish/">WHOI</a>).</p>
-      <p><strong>The nightly commute.</strong> Many twilight-zone fish, such as lanternfish, rise to the surface at night to feed and sink back down by dawn (<a href="https://twilightzone.whoi.edu/explore-the-otz/creature-features/lanternfishes/">WHOI</a>).</p>
-
+      <h2>The nine, from the smallest up</h2>
+      <p>Each is drawn at the largest size on record, so most of the ones in the sea are smaller. Only the anglerfish and Mariana snailfish records say which sex was measured. The drawings are ours.<span class="js-only"> The marks under them are centimeters.</span></p>
+      <p class="sheet-actions"><button type="button" class="print-button" data-print-part="life-sheet">Print them at life size</button> <span>{{ seaTool.sheets(deepSea.fish).length }} pages, with a ruler on each to check the size.</span></p>
+      <ol class="fcs">
+        {% for f in deepSea.fish %}{{ fishCard(f, loop.index, seaTool.fish, photos, pic, credit) }}{% if loop.index == 4 %}
+      </ol>
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
         <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} is a guided descent through every layer of the ocean and the life in it.</p>
         {% include "start-with-mb.njk" %}
       </aside>
+      <ol class="fcs" start="5">{% endif %}{% endfor %}
+      </ol>
 
-      <h2>Meet the fish</h2>
-      {% for f in deepSea.fish %}
-      <section class="creature" id="{{ f.id }}">
-        <h3>{{ loop.index }}. {{ f.name }} <em class="creature-sci">{{ f.sci }}</em></h3>
-        <p>{{ f.text | safe }} <span class="creature-src">Source{% if f.src2 %}s{% endif %}: <a href="{{ f.src[1] }}">{{ f.src[0] }}</a>{% if f.src2 %}; <a href="{{ f.src2[1] }}">{{ f.src2[0] }}</a>{% endif %}</span></p>
-      </section>
-      {% endfor %}
+      <h2>How deep do they live?</h2>
+      <p>Each bar shows where that fish is usually found. Several swim up toward the surface at night.</p>
+      <figure class="fd">
+        <ul>{% for f in deepSea.fish %}{% set z = seaTool.bar(f.depth) %}<li><b>{{ f.name }}</b><span class="fd-line"><i style="left:{{ z.left }}%;width:{{ z.width }}%"></i>{% if f.id == "snailfish" %}<em style="left:92.6%"></em>{% endif %}</span><small>{{ seaTool.feet(f.depth[0]) }} to {{ seaTool.feet(f.depth[1]) }} ft ({{ seaTool.meters(f.depth[0]) }} to {{ seaTool.meters(f.depth[1]) }} m)</small></li>{% endfor %}</ul>
+        <p class="fd-axis" aria-hidden="true"><span>Surface</span><span>4,500 m</span><span>9,000 m</span></p>
+        <figcaption>The dot is the deepest fish ever filmed. Depths are from the sources on each card. The hatchetfish and lanternfish bars are for the daytime.</figcaption>
+      </figure>
+      <p id="deepest"><strong>The deepest fish ever filmed was a snailfish, 27,349 feet (8,336 meters) down.</strong> It was a relative of the Mariana one, seen in 2022 in the Izu-Ogasawara Trench south of Japan. Days later the same team caught two from 26,319 feet (8,022 meters) in the Japan Trench, the deepest fish ever caught (<a href="https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish">University of Western Australia</a>). No fish has been found below about 27,600 feet (8,400 meters), and the <a href="/deep-sea/mariana-trench-animals/">Mariana Trench page</a> explains why.</p>
 
-      <p>For other animals of the dark, from giant squid to tubeworms, see <a href="/deep-sea/">deep sea creatures</a>.</p>
+      <h2>How do they make light, and what for?</h2>
+      <p>Most grow their own light organs, called photophores. An anglerfish keeps glowing bacteria in its lure instead: it feeds them and they shine (<a href="https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf">NOAA Ocean Exploration</a>).</p>
+      <ul class="ways">
+        <li>{{ seaTool.art("anglerfish") | safe }}<b>To bring food closer</b>The anglerfish and the viperfish dangle a light in front of their teeth.</li>
+        <li>{{ seaTool.art("hatchetfish") | safe }}<b>To hide</b>The hatchetfish glows dimly underneath, to match the faint light from above. A hunter below sees no shadow.</li>
+        <li>{{ seaTool.art("lanternfish") | safe }}<b>To find each other</b>Every kind of lanternfish wears its own pattern of lights.</li>
+      </ul>
 
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
+      <h2>How can a fish swallow one bigger than itself?</h2>
+      <p>Meals are rare down there, so many of these fish can stretch their jaws and stomachs around whatever turns up. A humpback anglerfish 2.6 inches (6.6 centimeters) long was found with a viperfish 9.4 inches (24 centimeters) long in its stomach (<a href="https://www.fishbase.se/summary/Melanocetus-johnsonii">FishBase</a>). Here they are to scale:</p>
+      {{ seaTool.lineup([ { shape: "anglerfish", cm: 7.8, label: "The anglerfish", size: "2.6 in (6.6 cm)" }, { shape: "viperfish", cm: 27.3, label: "Its dinner", size: "9.4 in (24 cm)" } ]) | safe }}
+      <p class="source-note">Both lengths leave out the tail fin.</p>
+
+      <h2>Which is the most common?</h2>
+      <p>By number, bristlemouths. Lanternfish win by weight: they are thought to make up about 60 percent of all deep-sea fish, some 600 million tons of them.</p>
+      <p>Most lanternfish rise to the surface every night to feed, then sink back before sunrise. In the 1950s ships using the new sonar saw the seafloor seem to rise each night, all over the world. It was a crowd of small fish (<a href="https://twilightzone.whoi.edu/explore-the-otz/creature-features/lanternfishes/">Woods Hole Oceanographic Institution</a>).</p>
+
+      <h2>Do any live off Britain and Ireland?</h2>
+      <p>Six of the nine have been recorded in the deep water west of Ireland and Scotland.</p>
+      <table class="facts">
+        <thead><tr><th scope="col">Recorded there</th><th scope="col">Not recorded there</th></tr></thead>
+        <tbody><tr><td>Bristlemouth, hatchetfish, spotted lanternfish, fangtooth, stoplight loosejaw and Sloane's viperfish</td><td>Humpback anglerfish, armored searobin (western Atlantic only) and Mariana snailfish (Mariana Trench only)</td></tr></tbody>
+      </table>
+      <p class="source-note">Source: records held by the <a href="https://obis.org/">Ocean Biodiversity Information System</a>, checked on December 29, 2026.</p>
+
+      <p>For squid, jellies and worms of the dark, see <a href="/deep-sea/">deep sea creatures</a>.</p>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "deep-side.njk" %}
   </div>
+  <div class="ls" id="life-sheet">
+    {% for page1 in seaTool.sheets(deepSea.fish) %}<section class="ls-page">
+      <p class="ls-head"><b>Deep sea fish at life size</b> marinelifewonders.com. Page {{ loop.index }} of {{ loop.length }}</p>
+      {% for i in page1 %}<div class="ls-fish"><p><span><b>{{ i.name }}</b> <em>{{ i.sci }}</em>. {{ i.label }}: {{ i.say }}.{% if i.cut %} Too long for the paper, so the head is life-size and the whole fish is small, at the side.{% endif %}</span>{% if i.cut %}<svg class="ls-small" viewBox="{{ i.box }}" style="width:{{ i.small.w }}mm;height:{{ i.small.h }}mm" aria-hidden="true"><use href="#f-{{ i.shape }}"/></svg>{% endif %}</p>
+        <div class="ls-art">{{ lifeFish(i, seaTool.fish) }}</div></div>{% endfor %}
+      <div class="ls-foot">{{ seaTool.ruler() | safe }}<p>Check this against a real ruler: centimeters below, inches above. If it is wrong, print again at 100% or "actual size".</p></div>
+    </section>{% endfor %}
+  </div>
 </article>
+<script>
+(function () {
+  var box = document.getElementById('match'), range = document.getElementById('match-range'), root = document.querySelector('article.wrap'), card = box.querySelector('.match-card'), open = box.querySelector('.match-open'), shut = box.querySelector('.match-shut'), done = false;
+  var lives = [].slice.call(document.querySelectorAll('[data-life]')), dpr = window.devicePixelRatio || 1;
+  // A first guess: phones pack about 5.8 CSS pixels into a millimeter, computers about 4.2.
+  var mm = Math.min(screen.width, screen.height) < 600 ? 5.8 : 4.2;
+  function cm(v) { return (v / 25.4).toFixed(1).replace('.0', '') + ' in (' + (v / 10).toFixed(1).replace('.0', '') + ' cm)'; }
+  function draw() {
+    root.style.setProperty('--mm', mm + 'px');
+    range.value = mm;
+    if (!open.hidden) card.classList.toggle('is-tall', 85.6 * mm > open.clientWidth);
+    lives.forEach(function (l) {
+      var w = Number(l.dataset.w), room = l.querySelector('.life-box').clientWidth / mm, rest = l.querySelector('.life-rest'), cut = room < w - 1;
+      rest.hidden = !cut;
+      if (cut) { rest.querySelector('i').style.width = (room / w * 100) + '%'; rest.querySelector('small').textContent = 'The whole fish, small. The frame is the part you can see at life size.'; }
+      l.querySelector('[data-life-note]').innerHTML = !done ? '<a href="#match">Match a card</a> to see it at life size.' : cut ? 'Life-size. Only the first ' + cm(room) + ' fits on this screen.' : 'Life-size.';
+    });
+  }
+  function finish(on) { done = on; open.hidden = on; shut.hidden = !on; draw(); if (on) shut.focus(); else range.focus(); }
+  range.addEventListener('input', function () { mm = Number(range.value); draw(); });
+  box.addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.step) { mm = Math.min(9, Math.max(2.4, mm + t.dataset.step * 0.02)); draw(); }
+    else finish(t.classList.contains('match-done'));
+  });
+  // Zooming the page changes how many CSS pixels make a millimeter, so the match follows it.
+  window.addEventListener('resize', function () { var d = window.devicePixelRatio || 1; if (d !== dpr) { mm = mm * dpr / d; dpr = d; } draw(); });
+  box.hidden = false; draw();
+})();
+</script>

@@ -3,78 +3,132 @@ layout: base.njk
 kind: article
 title: "Deep Sea Creatures: 10 Animals of the Ocean's Dark Depths"
 metaTitle: "Deep Sea Creatures: 10 Real Animals and How They Survive | Marine Life Wonders"
-description: "Meet 10 real deep sea creatures, from the giant squid and anglerfish to the deepest fish ever filmed, and learn how animals survive darkness, cold and crushing pressure. With NOAA sources."
+description: "Ten real deep sea creatures in pictures, from the giant squid to a sea cucumber that swims. See each one beside a person or a hand, and the depths where it has really been recorded."
 modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Deep sea"
 aboutWiki: "https://en.wikipedia.org/wiki/Deep_sea"
-faq:
-  - ["What animals live in the deep sea?", "Fish such as anglerfish and snailfish, squid including the giant squid and vampire squid, jellyfish, siphonophores, sea cucumbers, shrimp, and whole communities of tubeworms, mussels and shrimp around hydrothermal vents."]
-  - ["How do deep sea creatures survive the pressure?", "Many lack the air-filled spaces that pressure would crush. Sea cucumbers, for example, have no lungs or gas-filled spaces and breathe through internal respiratory trees instead."]
-  - ["Why do so many deep sea animals glow?", "Light is rare below 200 meters, so animals make their own to find food, attract prey, hide, warn off or distract predators, attract mates and communicate. More than 75% of animals in the open ocean's water column produce light."]
-  - ["What is the deepest fish ever found?", "A snailfish of the genus Pseudoliparis, filmed at 8,336 meters (27,349 feet) in the Izu-Ogasawara Trench south of Japan in 2022."]
+shareImage: headless-chicken-monster
 permalink: /deep-sea/
 ---
-{% from "pic.njk" import pic, thumb, headPhoto, figPhoto %}
+{% set pageReviewed = reviewed | isoDay %}
+{% from "pic.njk" import pic, credit %}
+{% from "deep-art.njk" import creatureCard %}
 {% set b = books | bookBySlug("deep-sea-exploration") %}
-<div class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+<article class="wrap">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Deep sea</nav>
   <p class="eyebrow eyebrow--dark">The deep sea</p>
   <h1>Deep sea creatures</h1>
-  <p class="lead">Below about 200 meters (656 feet), sunlight fades out, the water averages a cold 4°C (39°F), and pressure keeps climbing with every meter. Food is scarce, and the only light comes from animals themselves. Yet the deep sea is full of life, from giant squid to fish living more than eight kilometers down (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>).</p>
-  </div>
-  {{ headPhoto("deep-sea-jelly", photos["deep-sea-jelly"]) }}
+  <p class="lead">Below about 200 meters (656 feet), sunlight fades out. The water is close to freezing and food is scarce. Squid, jellies, sea cucumbers and worms live there all the same. Meet ten of them.</p>
   </header>
+  <ul class="ten">
+    {% for c in deepSea.creatures %}<li><a href="#{{ c.id }}"><div class="ten-art">{% if c.photo %}<img src="/img/animals/{{ c.photo }}-600.webp" width="600" height="400" alt=""{% if loop.index > 4 %} loading="lazy"{% endif %} decoding="async">{% else %}{{ seaTool.art(c.shape) | safe }}{% endif %}</div><span>{{ c.name }}</span></a></li>
+    {% endfor %}
+  </ul>
   <div class="species-grid">
     <div class="species-main">
-      <h2>10 deep sea creatures at a glance</h2>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Creature</th><th scope="col">Where it lives</th><th scope="col">Known for</th></tr></thead>
-        <tbody>
-          {% for c in deepSea.creatures %}<tr><th scope="row"><a href="#{{ c.id }}">{{ c.name }}</a><br><em>{{ c.sci }}</em></th><td>{{ c.where }}</td><td>{{ c.trait }}</td></tr>{% endfor %}
-        </tbody>
-      </table>
-      </div>
-
+      <h2>The ten, from the shallowest down</h2>
+      <p>They are in order of the middle depth of all their records. Some of the photos show a close relative, and their captions say so. Where no free photo exists, the drawing is ours.</p>
+      <ol class="das">
+        {% for c in deepSea.creatures %}{{ creatureCard(c, seaTool.art, seaTool.depths[loop.index0], loop.index, photos, pic, credit) }}{% if loop.index == 5 %}
+      </ol>
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
         <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} takes a guided descent through every layer of the ocean, from early submersibles to life at hydrothermal vents and the deepest trenches.</p>
         {% include "start-with-mb.njk" %}
       </aside>
+      <ol class="das" start="6">{% endif %}{% endfor %}
+      </ol>
 
-      <h2>How animals survive the deep</h2>
-      <p><strong>Pressure.</strong> Water pressure rises by one atmosphere, about 14.7 pounds per square inch, for every 10 meters of depth. At the bottom of the Mariana Trench it is about a thousand times the pressure at sea level. Many deep animals have no air-filled spaces for that pressure to crush (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>).</p>
-      <p><strong>Darkness.</strong> Red light is absorbed quickly in seawater, so red animals look colorless, and effectively invisible, at depth. Being red is a way to hide. Other animals make their own light: more than 75% of the animals living in the open ocean's water column are bioluminescent (<a href="https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf">NOAA Ocean Exploration</a>).</p>
-      <p><strong>Food.</strong> With no sunlight there is no photosynthesis, so food is scarce. Most deep animals depend on <em>marine snow</em>, the steady fall of dead plankton, animals and other material from the waters above. In a few places, bacteria make food from chemicals instead of light, supporting rich communities at hydrothermal vents, cold seeps and whale carcasses (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>).</p>
+      <h2>How big are they?</h2>
+      <p>One is longer than a blue whale. Here it is beside a person, with nothing stretched except its thickness.</p>
+      <figure class="longest">
+        <div class="wide">{{ seaTool.longest(720) | safe }}</div><div class="narrow">{{ seaTool.longest(328) | safe }}</div>
+        <figcaption>The giant siphonophore. The solid line is 130 feet (40 meters) long and the dashes run on to 160 feet (50 meters), the two lengths our sources give.</figcaption>
+      </figure>
+      <p>Four more are big enough to stand beside a person, all to one scale:</p>
+      {{ seaTool.lineup([
+        { shape: "tubeworm", cm: 300, label: "Giant tubeworm", size: "10 ft (3 m) tube" }, { shape: "colossalSquid", cm: 420, label: "Colossal squid", size: "14 ft (4.2 m)" },
+        { shape: "phantomJelly", cm: 1100, label: "Giant phantom jelly", size: "36 ft (11 m), bell and arms" }, { shape: "giantSquid", cm: 1200, label: "Giant squid", size: "39 ft (12 m), the longest" } ], true) | safe }}
+      <p>The other five would fit in a kitchen sink:</p>
+      {{ seaTool.lineup([
+        { shape: "vampireSquid", cm: 30, label: "Vampire squid", size: "12 in (30 cm)" }, { shape: "enypniastes", cm: 25, label: "Headless chicken monster", size: "10 in (25 cm)" }, { shape: "seaPig", cm: 17, label: "Sea pig", size: "6.5 in (17 cm)" },
+        { shape: "atolla", cm: 15, label: "Atolla jelly", size: "6 in (15 cm) bell" }, { shape: "shrimp", cm: 13, label: "Light-vomiting shrimp", size: "5 in (13 cm)" } ]) | safe }}
+      <p class="source-note">These are the largest sizes our sources give, not everyday ones. None of the sources says whether its record was a male or a female.</p>
 
-      <h2>Meet the creatures</h2>
-      {% for c in deepSea.creatures %}
-      <section class="creature" id="{{ c.id }}">
-        <h3>{{ loop.index }}. {{ c.name }} <em class="creature-sci">{{ c.sci }}</em></h3>
-        <p>{{ c.text }} <span class="creature-src">Source: <a href="{{ c.src[1] }}">{{ c.src[0] }}</a></span></p>
-        {% if c.id == "tubeworms" %}{{ figPhoto("tubeworms", photos["tubeworms"]) }}{% endif %}
-      </section>
-      {% endfor %}
+      <h2 id="depths">How deep do they live?</h2>
+      <p>Scientists, museums and fishing surveys share their finds with the Ocean Biodiversity Information System (OBIS). This chart shows {{ seaTool.depthCount }} of its records.</p>
+      <figure class="depth-chart">
+        <div class="depth-panels">{{ seaTool.depthPanel(["siphonophores", "giant-squid", "light-vomiting-shrimp", "giant-phantom-jelly", "atolla-jellyfish"]) | safe }}{{ seaTool.depthPanel(["vampire-squid", "colossal-squid", "headless-chicken-monster", "tubeworms", "sea-pig"]) | safe }}</div>
+        <figcaption>Each shape is widest at the depth where that animal has the most records. The white line is its middle record. Compare depths between animals, not widths: the colossal squid has 20 records and the Atolla jelly has 332.</figcaption>
+      </figure>
+      <p><strong>Records show where people have looked, not only where the animal lives.</strong> An empty patch may only mean that nobody has looked there. A net can also catch an animal on its way down or up, and is logged at one depth.</p>
+      <details class="more-fold"><summary>Table: the depths in numbers</summary>
+        <table class="facts facts--stack">
+          <thead><tr><th scope="col">Animal</th><th scope="col">Records</th><th scope="col">Shallowest</th><th scope="col">Half of them between</th><th scope="col">Deepest</th></tr></thead>
+          <tbody>{% for d in seaTool.depths %}<tr><th scope="row"><em>{{ d.name }}</em></th><td data-label="Records">{{ d.n }}</td><td data-label="Shallowest">{{ d.first }}</td><td data-label="Half of them between">{{ d.half }}</td><td data-label="Deepest">{{ d.last }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </details>
+      <details class="more-fold"><summary>Credits: the {{ deepDepths.datasets.length }} sets of records</summary>
+        <p>Taken from <a href="https://obis.org/">OBIS</a> on {{ deepDepths.accessed | longDate }}. We counted each place, depth and year once. We left out records with no depth, records that cover more than 200 meters of depth, animals known only from traces of DNA in the water, and every set whose license does not clearly allow any use. The number after each set is how many of its records are in the chart.</p>
+        <ul class="data-credits">{% for d in deepDepths.datasets %}<li><a href="https://obis.org/dataset/{{ d.id }}">{{ d.title }}</a>, {{ d.license }}, {{ d.n }}</li>{% endfor %}</ul>
+      </details>
 
-      <h2>More from the deep</h2>
-      <ul class="related">
-        <li><a href="/deep-sea/deep-sea-fish/">Deep sea fish</a>: lanternfish, fangtooth, viperfish and more</li>
-        <li><a href="/deep-sea/mariana-trench-animals/">Mariana Trench animals</a>: what lives in the deepest trench, at real size</li>
-        <li><a href="/deep-sea/challenger-deep/">Challenger Deep</a>: how deep it is, how we know, and who has been</li>
+      <h2>Why doesn't the pressure crush them?</h2>
+      <p>Pressure crushes air. It hardly squeezes water, and a body made of water presses back as hard as the sea presses in. Many deep animals have no air space in them at all. A sea cucumber breathes with two branching tubes inside its body and has no lungs to collapse (<a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>).</p>
+      <table class="facts">
+        <thead><tr><th scope="col">Where</th><th scope="col">Pressure, compared with the surface</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">656 ft (200 m), where sunlight fades out</th><td>About 21 times</td></tr>
+          <tr><th scope="row">2,490 ft (759 m), where the giant squid was filmed</th><td>About 77 times</td></tr>
+          <tr><th scope="row">8,270 ft (2,520 m), the middle record for giant tubeworms</th><td>About 250 times</td></tr>
+          <tr><th scope="row">The <a href="/deep-sea/challenger-deep/">Challenger Deep</a>, the bottom of the ocean</th><td>More than 1,000 times</td></tr>
+        </tbody>
+      </table>
+      <p>Work out any other depth with the <a href="/tools/ocean-pressure-calculator/">ocean pressure calculator</a>.</p>
+
+      <h2>Why do so many of them glow?</h2>
+      <p>Below 3,300 feet (1,000 meters) the only light is what animals make. More than three-quarters of the animals in open water can do it (<a href="https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf">NOAA Ocean Exploration</a>). Three of the ten use it to get out of trouble, each in its own way:</p>
+      <ul class="ways">
+        <li>{{ seaTool.art("shrimp") | safe }}<b>Blind them</b>The light-vomiting shrimp leaves a glowing cloud and swims off.</li>
+        <li>{{ seaTool.art("atolla") | safe }}<b>Call for help</b>The Atolla jelly flashes until something bigger comes to look.</li>
+        <li>{{ seaTool.art("vampireSquid") | safe }}<b>Confuse them</b>The vampire squid waves glowing arm tips and hides the rest of itself.</li>
       </ul>
+      <p>Many are also deep red. Red light is absorbed quickly in seawater, so a red animal looks black down there. The <a href="/ocean-zones/">ocean zones guide</a> shows why, with a color test you can try.</p>
 
-      <h2>Deep divers from the surface</h2>
-      <p>Some familiar animals visit the deep to feed. <a href="/marine-mammals/sperm-whale/">Sperm whales</a> routinely dive to around 2,000 feet to hunt squid, and <a href="/sea-turtles/leatherback-sea-turtle/">leatherback sea turtles</a> have dived to 4,199 feet (1,280 m), deeper than any other turtle. See how they compare with the rest of the ocean in the <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>.</p>
+      <h2>What do they eat, with no plants?</h2>
+      <p>Plants need sunlight, so nothing grows down there. That leaves three ways to get a meal.</p>
+      <ul class="ways">
+        <li>{{ seaTool.art("seaPig") | safe }}<b>Wait for scraps</b>Marine snow is a steady fall of dead plankton, animals and other material from the waters above. The vampire squid, the sea pig and the headless chicken monster live on it.</li>
+        <li>{{ seaTool.art("atolla") | safe }}<b>Catch something</b>The siphonophore and the Atolla jelly snag prey on their tentacles. The giant squid came to what looked like a jellyfish.</li>
+        <li>{{ seaTool.art("tubeworm") | safe }}<b>Farm bacteria</b>At hot springs, cold seeps and whale carcasses, bacteria make food from chemicals. The giant tubeworm keeps them inside its body.</li>
+      </ul>
+      <p class="source-note">Source: <a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>, with the sources on each card.</p>
 
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
+      <h2>Do any live off Britain and Ireland?</h2>
+      <p>Yes, in the deep water west and southwest of Ireland. Three of the ten have been recorded there.</p>
+      <table class="facts">
+        <thead><tr><th scope="col">Animal</th><th scope="col">Records in OBIS</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Giant squid</th><td>Trawlers caught several west of Ireland in 1995, 360 to 980 feet (110 to 300 meters) down</td></tr>
+          <tr><th scope="row">Giant siphonophore</th><td>Research nets caught it many times southwest of Ireland between 1979 and 1994</td></tr>
+          <tr><th scope="row">Headless chicken monster</th><td>One was trawled up in 1991 from 15,900 feet (4,844 meters), southwest of Ireland</td></tr>
+        </tbody>
+      </table>
+      <p class="source-note">Sources: <a href="https://obis.org/dataset/4a058eda-7edc-400b-a5a2-49dc8c193412">Sizing Ocean Giants</a>, <a href="https://obis.org/dataset/2e9e9830-d7cf-43f3-ba38-12ac06a7c0ba">Discovery Collections Midwater Database</a> and <a href="https://obis.org/dataset/273f8cab-9272-400a-b0e9-10c7e2dc635b">Porcupine Abyssal Plain trawls</a>, through OBIS.</p>
+
+      <h2>Where are the fish?</h2>
+      <p id="anglerfish">They have <a href="/deep-sea/deep-sea-fish/">a page of their own</a>. It shows the <a href="/deep-sea/deep-sea-fish/#anglerfish">anglerfish</a>, the <span id="deep-snailfish"><a href="/deep-sea/deep-sea-fish/#snailfish">Mariana snailfish</a></span>, the <span id="armored-searobin"><a href="/deep-sea/deep-sea-fish/#armored-searobin">armored searobin</a></span> and six more at their real size on your screen.</p>
+      <ul class="related">
+        <li><a href="/deep-sea/mariana-trench-animals/">Mariana Trench animals</a>: what lives in the deepest trench of all</li>
+        <li><a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a>: go down past animals, wrecks and divers</li>
+        <li><a href="/marine-mammals/sperm-whale/">Sperm whales</a>: they routinely dive to around 2,000 feet (610 meters) to hunt squid</li>
+        <li><a href="/sea-turtles/leatherback-sea-turtle/">Leatherback sea turtles</a>: one dived to 4,199 feet (1,280 meters)</li>
+      </ul>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "deep-side.njk" %}
   </div>
-</div>
+</article>

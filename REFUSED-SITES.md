@@ -81,3 +81,9 @@ Match the whole site, not one page: `nature.scot` covers every address that ends
 - environment.desi.qld.gov.au (403, batch 4)
 - library.sprep.org (403, batch 4)
 - usgs.gov (403, batch 4)
+
+## Refused in batch 5
+
+- wikimedia.org (answered the image search with something other than data, probably a rate limit, batch 5)
+- repository.si.edu (403, batch 5)
+- bioone.org (bot check (incapsula incident), batch 5)

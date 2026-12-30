@@ -339,3 +339,24 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 - **Not confirmed, so left out.** Mon Repos dates for 2026 to 2027; fines; state listings since 2017; visits to Curtis, Crab, Field and Barrow islands.
 - **Drawings.** The site's own, from written descriptions. The two shells seen from the front are by eye, and the caption says so.
 - **Refused.** nt.gov.au, csiro.au, parks.qld.gov.au, desi.qld.gov.au, phys.org and connectsci.au, among others. Other sources were used.
+
+## Deep sea creatures and deep sea fish (checked 29 December 2026)
+
+**The depth chart.** `deepDepths.json` holds 1,334 records of ten animals from the Ocean Biodiversity Information System (OBIS), read on 29 December 2026.
+- Kept: a record with a depth range no wider than 200 meters, from a data set whose license allows commercial use (CC BY 4.0, CC0, the Open Data Commons attribution license or Canada's Open Government Licence).
+- Left out: 2,624 records from sets that forbid commercial use or state no clear license, 528 with no depth, 355 with a depth range wider than 200 meters, 248 repeats (same place to 0.01 degree, same depth to 10 meters, same year), 21 known only from DNA in the water, and 16 at depth zero.
+- DNA records had to go: one put a giant squid at 5,140 meters from traces in seawater.
+- Two sets were labeled CC BY by OBIS but carry other open licenses in their own terms. The credits give the license in the terms.
+- MBARI's own video records are not in the chart, because no license that allows our use was found. They would add many deep records of jellies and vampire squid.
+
+**Sizes that rest on less than a paper.** Giant siphonophore: Guinness World Records (40 to 50 m) and BBC Wildlife (more than 40 m); no measured paper was found. Headless chicken monster, 25 cm: BBC Science Focus only. Light-vomiting shrimp, 13 cm: the largest of 147 in one study off Colombia; larger ones may exist.
+
+**Sex.** No source for the ten creatures gives the sex of its largest animal. FishBase marks the longest bristlemouth, hatchetfish, lanternfish, fangtooth, loosejaw, searobin and viperfish as "male or unsexed", which tells a reader nothing, so the page says only the other two records give a sex.
+
+**Mariana snailfish.** FishBase gives 22.6 cm. The paper that named the species gives 226 mm preserved and 235 mm fresh for the same female, so the site uses 23.5 cm, without the tail fin.
+
+**Anglerfish.** In the humpback anglerfish the male does not fuse with the female. The page says so and says that other kinds do.
+
+**Photos.** The siphonophore, snailfish and bristlemouth photos show relatives, and NOAA does not name the sea pig's species. The captions say so. No clearly public domain photo was found of a giant or colossal squid, vampire squid, giant phantom jelly, light-vomiting shrimp, lanternfish, hatchetfish, loosejaw or humpback anglerfish, so those are our own drawings.
+
+**Britain and Ireland.** Presence only, from OBIS records between 50 and 60.5 degrees north and 5 and 15 degrees west. The fish counts were not checked for license, so the page gives none.

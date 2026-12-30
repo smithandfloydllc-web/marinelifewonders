@@ -1,3 +1,5 @@
+import more from './deepShapesMore.js';
+
 // Our own drawings of deep sea animals, made from written descriptions (see RESEARCH-NOTES.md), never traced.
 // Each is drawn 100 units long, or 100 units tall where `tall` is set, so scale(length / 100) puts it to scale.
 // `box` is [x, y, width, height] and holds the whole drawing, legs, feelers and lures included.
@@ -20,8 +22,9 @@ ${plates}
 };
 
 export default {
+  ...more,
   snailfish: {
-    box: [0, 0, 100, 34],
+    body: 95, box: [0, 0, 100, 34],
     svg: `<path d="M30 7C45 1 70 6 100 16C72 23 48 32 30 27Z" fill="#f2cdc8" opacity=".75"/>
 <path d="M2 17C2 7 13 3 25 5C44 8 66 12 99 16C68 19 48 24 32 27C16 30 2 27 2 17Z" fill="#eeb9b4"/>
 <path d="M26 8C44 11 66 14 95 16.2C66 17 46 19 28 20Z" fill="#f8dcd7"/>
@@ -76,7 +79,7 @@ ${legs([[17, 23, 8, 31, 13, 40], [21, 24, 13, 34, 18, 43], [25, 24, 21, 36, 26, 
 <g fill="#b98f58" opacity=".55"><ellipse cx="17" cy="30" rx="8" ry="7"/><circle cx="65" cy="16" r="4.6"/><circle cx="78" cy="13" r="3"/><ellipse cx="68" cy="47" rx="6" ry="4.5"/></g>`,
   },
   lanternfish: {
-    box: [0, 0, 100, 34],
+    body: 84, box: [0, 0, 100, 34],
     svg: `<path d="M40 6L46 0L58 8ZM52 26L56 33L68 23ZM80 16L100 4L93 17L100 30Z" fill="#5f7f92"/>
 <path d="M1 17C5 8 18 4 34 5C54 7 70 12 84 15L84 19C70 22 54 28 34 28C16 29 4 26 1 17Z" fill="#6f93a6"/>
 <path d="M3 20C16 21 40 20 84 18C70 22 54 28 34 28C18 29 7 26 3 20Z" fill="#c9dbe3"/>

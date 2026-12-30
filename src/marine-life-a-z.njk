@@ -18,7 +18,7 @@ permalink: /marine-life-a-z/
 {%- for t in turtles -%}{%- set entries = (entries.push({ name: t.name, url: "/sea-turtles/" + t.slug + "/", note: "Sea turtle" }), entries) -%}{%- endfor -%}
 {%- for c in deepSea.creatures -%}{%- set entries = (entries.push({ name: c.name | replace('"',''), url: "/deep-sea/#" + c.id, note: "Deep sea creature" }), entries) -%}{%- endfor -%}
 {%- set entries = (entries.push({ name: "Deep sea creatures", url: "/deep-sea/", note: "Overview" }), entries) -%}
-{%- for f in deepSea.fish -%}{%- if f.id != "anglerfish" and f.id != "armored-searobin" -%}{%- set entries = (entries.push({ name: f.name, url: "/deep-sea/deep-sea-fish/#" + f.id, note: "Deep sea fish" }), entries) -%}{%- endif -%}{%- endfor -%}
+{%- for f in deepSea.fish -%}{%- set entries = (entries.push({ name: f.name, url: "/deep-sea/deep-sea-fish/#" + f.id, note: "Deep sea fish" }), entries) -%}{%- endfor -%}
 {%- set entries = (entries.push({ name: "Deep sea fish", url: "/deep-sea/deep-sea-fish/", note: "Guide" }), entries) -%}
 {%- set entries = (entries.push({ name: "Mariana Trench animals", url: "/deep-sea/mariana-trench-animals/", note: "Guide" }), entries) -%}
 {%- set entries = (entries.push({ name: "Marine conservation", url: "/conservation/", note: "Overview" }), entries) -%}

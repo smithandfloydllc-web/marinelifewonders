@@ -76,6 +76,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
     for slug, ph in photos.items():
+        if ph.get("small"):  # too small for a sharing image
+            continue
         save(cover(source(slug), W, H, *pos_of(ph)), OUT / f"{slug}.jpg")
 
     gap = 8

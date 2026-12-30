@@ -332,5 +332,86 @@
   "license": "CC BY 4.0",
   "page": "https://www.inaturalist.org/observations/231040631",
   "pos": "55% 50%"
+ },
+ "headless-chicken-monster": {
+  "alt": "A pink, see-through sea cucumber swimming upright in black water, with a frilled veil around its top and a dark gut showing through its body",
+  "caption": "A headless chicken monster swimming 3,947 feet (1,203 meters) down off Oahu, Hawaii, in 2025.",
+  "credit": "NOAA Ocean Exploration",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://oceanexplorer.noaa.gov/multimedia/swimming-sea-cucumber/",
+  "pos": "50% 50%"
+ },
+ "siphonophore": {
+  "alt": "Part of a siphonophore: a clear tube filled with red feeding parts curves past a see-through column of swimming bells",
+  "caption": "Part of a deep-sea siphonophore, a relative of the giant kind, seen in the central Pacific in 2017. The red parts feed and the clear bells swim.",
+  "credit": "NOAA Ocean Exploration",
+  "license": "Public domain",
+  "pos": "12% 50%", "cropped": true,
+  "page": "https://oceanexplorer.noaa.gov/multimedia/siphonophore-6/",
+  "pos": "50% 50%"
+ },
+ "sea-pig": {
+  "alt": "The front end of a white sea pig on pale mud, with many soft leg-like tube feet",
+  "caption": "A white sea pig about 13,780 feet (4,200 meters) down in the Gulf of Alaska. NOAA does not name the species.",
+  "credit": "NOAA Ocean Exploration",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-seascape-alaska-ex2306-gallery-media-dive02-sea-pig/",
+  "pos": "50% 50%"
+ },
+ "viperfish": {
+  "alt": "A dark, slender viperfish hanging still in green water, with one long thin ray rising from its back",
+  "caption": "A Sloane's viperfish hanging motionless 2,674 feet (815 meters) down off the southeastern United States in 2021.",
+  "credit": "NOAA Ocean Exploration",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-ex2107-gallery-media-dive12-viperfish-2/",
+  "pos": "50% 50%"
+ },
+ "armored-searobin": {
+  "alt": "An orange-red armored searobin on the seafloor, with a forked snout, feathery whiskers and fan-shaped fins",
+  "caption": "An armored searobin about 1,617 feet (493 meters) down near Hawaii in 2025.",
+  "credit": "NOAA Ocean Exploration",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://oceanexplorer.noaa.gov/multimedia/armored-sea-robin/",
+  "pos": "50% 50%"
+ },
+ "deep-snailfish": {
+  "alt": "A pink and white snailfish with a tapering tail swimming over dark boulders",
+  "caption": "A snailfish seen 4,480 feet (1,365 meters) down in the Gulf of Alaska in 2023. It is a relative of the snailfish that live in trenches.",
+  "credit": "NOAA Ocean Exploration",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://oceanexplorer.noaa.gov/multimedia/deep-sea-snailfish-2/",
+  "pos": "50% 50%"
+ },
+ "fangtooth": {
+  "alt": "A dark fangtooth facing the camera in deep blue water, its long teeth showing",
+  "caption": "A fangtooth 2,625 feet (800 meters) down in the central Pacific in 2017.",
+  "credit": "NOAA Ocean Exploration",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://oceanexplorer.noaa.gov/ocean-fact/what-deep-sea-creature-has-the-biggest-teeth/",
+  "pos": "50% 50%"
+ },
+ "bristlemouth": {
+  "alt": "A small, silvery, see-through bristlemouth with a row of dots along its side",
+  "caption": "A bristlemouth less than half an inch (1 centimeter) long, seen 1,640 feet (500 meters) down off the southeastern United States in 2021. It belongs to the genus Bonapartia.",
+  "credit": "NOAA Ocean Exploration",
+  "license": "Public domain",
+  "cropped": true,
+  "page": "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-ex2107-gallery-media-dive13-bristlemouth/",
+  "pos": "50% 50%"
+ },
+ "atolla-jelly": {
+  "alt": "A bright red Atolla jelly with a clear dome and orange tentacles against black water",
+  "caption": "An Atolla jelly collected at least 4,920 feet (1,500 meters) down in the Celebes Sea in 2007.",
+  "credit": "NOAA Ocean Exploration",
+  "license": "Public domain",
+  "small": true,
+  "page": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20210117/",
+  "pos": "50% 50%"
  }
 }
