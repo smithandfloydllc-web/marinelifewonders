@@ -1,246 +1,476 @@
 {
  "creatures": [
   {
+   "id": "siphonophores",
+   "name": "Giant siphonophore",
+   "sci": "Praya dubia",
+   "photo": "siphonophore",
+   "size": "Reaches about 130 to 160 ft (40 to 50 m) long, and only as thick as a coin",
+   "text": "It moves like one animal but it is a colony, a chain of small units that each do one job: some swim, some sting, some breed. It hangs out a curtain of stinging tentacles and hauls up whatever touches them. About 175 kinds of siphonophore are known, and only one, the Portuguese man o' war, lives at the surface.",
+   "src": [
+    [
+     "Guinness World Records",
+     "https://www.guinnessworldrecords.com/world-records/675993-longest-bioluminescent-animal"
+    ],
+    [
+     "BBC Wildlife",
+     "https://www.discoverwildlife.com/animal-facts/marine-animals/praya-dubia-giant-siphonophore"
+    ],
+    [
+     "NOAA Ocean Exploration",
+     "https://oceanexplorer.noaa.gov/explainers/marine-life/"
+    ]
+   ]
+  },
+  {
    "id": "giant-squid",
    "name": "Giant squid",
-   "sci": "Architeuthis",
-   "where": "Midnight zone; one was filmed at 759 m (2,490 ft)",
-   "trait": "Rarely seen alive",
-   "text": "In June 2019 a NOAA-funded expedition filmed a giant squid at least 10 to 12 feet long at 759 meters (2,490 feet) in the Gulf of Mexico. It was the first giant squid ever filmed in US waters and only the second filmed alive anywhere. The squid approached the camera's glowing lure, an electronic imitation of a bioluminescent jellyfish, before realizing it was not food and retreating.",
+   "sci": "Architeuthis dux",
+   "shape": "giantSquid",
+   "size": "39 ft (12 m), tentacles included, is the longest reliably measured. Half of those measured were 24 ft (7.3 m) or less",
+   "text": "Longer ones have been claimed, but nobody measured them first-hand. In June 2019 an expedition funded by NOAA filmed one at least 10 to 12 feet long, 2,490 feet (759 meters) down in the Gulf of Mexico. It was the first filmed in US waters and only the second filmed alive anywhere. It came to a glowing lure built to look like a jellyfish, found it was not food, and left.",
    "src": [
-    "NOAA Ocean Exploration",
-    "https://oceanexplorer.noaa.gov/video_playlist/best_5_squid.html"
-   ]
-  },
-  {
-   "id": "anglerfish",
-   "name": "Anglerfish",
-   "sci": "Order Lophiiformes",
-   "where": "Twilight and midnight zones",
-   "trait": "Glowing lure",
-   "text": "Deep-sea anglerfish fish with a light. They grow bioluminescent bacteria inside special light organs: the fish supplies the bacteria with nutrients, and the bacteria supply light that attracts prey.",
-   "src": [
-    "NOAA Ocean Exploration, Bioluminescence fact sheet",
-    "https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf"
-   ]
-  },
-  {
-   "id": "deep-snailfish",
-   "name": "Deep snailfish",
-   "sci": "Pseudoliparis",
-   "where": "Hadal trenches; filmed at 8,336 m (27,349 ft)",
-   "trait": "Deepest fish ever filmed",
-   "text": "In 2022, scientists from the University of Western Australia and Japan filmed a snailfish of the genus Pseudoliparis at 8,336 meters in the Izu-Ogasawara Trench south of Japan, the deepest fish ever recorded. Days later, in the Japan Trench, they caught two snailfish from 8,022 meters, the deepest fish ever collected.",
-   "src": [
-    "University of Western Australia",
-    "https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish"
-   ]
-  },
-  {
-   "id": "vampire-squid",
-   "name": "Vampire squid",
-   "sci": "Vampyroteuthis infernalis",
-   "where": "Deep open ocean",
-   "trait": "Light show defense",
-   "text": "The vampire squid is covered in light organs called photophores. When threatened, it uses them to put on a disorienting light display that distracts attackers.",
-   "src": [
-    "NOAA Ocean Exploration, Bioluminescence fact sheet",
-    "https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf"
-   ]
-  },
-  {
-   "id": "atolla-jellyfish",
-   "name": "Atolla jellyfish",
-   "sci": "Atolla",
-   "where": "Deep sea",
-   "trait": "Burglar alarm",
-   "text": "When attacked, the Atolla jellyfish flashes a bright ring of light. Scientists call it a burglar alarm: the light may draw in bigger predators that will go after the jellyfish's attacker.",
-   "src": [
-    "NOAA Ocean Exploration, Bioluminescence fact sheet",
-    "https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf"
+    [
+     "McClain and others, 2015",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4304853/"
+    ],
+    [
+     "NOAA Ocean Exploration",
+     "https://oceanexplorer.noaa.gov/expedition-feature/19biolum-logs-jun20/"
+    ]
    ]
   },
   {
    "id": "light-vomiting-shrimp",
    "name": "Light-vomiting shrimp",
    "sci": "Heterocarpus ensifer",
-   "where": "Deep sea",
-   "trait": "Spews glowing fluid",
-   "text": "This pandalid shrimp can \"vomit\" light from glands near its mouth. The glowing cloud is thought to distract predators while the shrimp makes a quick getaway.",
+   "shape": "shrimp",
+   "size": "5 in (13 cm) for the largest of 147 measured off Colombia",
+   "text": "When something attacks, this shrimp spits glowing fluid from glands near its mouth. The bright cloud seems to distract the attacker while the shrimp gets away.",
    "src": [
-    "NOAA Ocean Exploration, Bioluminescence fact sheet",
-    "https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf"
+    [
+     "Paramo and others, 2024",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10795526/"
+    ],
+    [
+     "NOAA Ocean Exploration",
+     "https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "giant-phantom-jelly",
+   "name": "Giant phantom jelly",
+   "sci": "Stygiomedusa gigantea",
+   "shape": "phantomJelly",
+   "size": "Bell more than 3.3 ft (1 m) wide; four arms that can pass 33 ft (10 m)",
+   "text": "Four long arms like ribbons trail from its bell. A small fish, the pelagic brotula, has been seen hovering over the bell and swimming in and out of the arms. In thousands of dives, the robot submarines of the Monterey Bay Aquarium Research Institute (MBARI) have met this jelly nine times.",
+   "src": [
+    [
+     "MBARI",
+     "https://www.mbari.org/animal/giant-phantom-jelly/"
+    ]
+   ]
+  },
+  {
+   "id": "atolla-jellyfish",
+   "name": "Atolla jelly",
+   "sci": "Atolla wyvillei",
+   "photo": "atolla-jelly",
+   "size": "Bell up to 6 in (15 cm) wide. One tentacle can be six times that",
+   "text": "Its extra-long tentacle probably helps it catch food. When attacked, the jelly sends rings of blue light spinning around its bell. Scientists call this a burglar alarm: the light may bring in something big enough to scare off the attacker.",
+   "src": [
+    [
+     "MBARI",
+     "https://www.mbari.org/animal/deep-sea-crown-jelly/"
+    ],
+    [
+     "NOAA Ocean Exploration",
+     "https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "vampire-squid",
+   "name": "Vampire squid",
+   "sci": "Vampyroteuthis infernalis",
+   "shape": "vampireSquid",
+   "size": "Up to 12 in (30 cm)",
+   "text": "It is neither a vampire nor a squid but the last of an ancient group of its own. It does not hunt. Two sticky threads collect falling scraps, and it eats those. In danger it turns its webbed arms inside out over its body, and the tips of the arms glow blue.",
+   "src": [
+    [
+     "MBARI",
+     "https://www.mbari.org/animal/vampire-squid/"
+    ]
    ]
   },
   {
    "id": "headless-chicken-monster",
-   "name": "\"Headless chicken monster\"",
+   "name": "Headless chicken monster",
    "sci": "Enypniastes eximia",
-   "where": "Abyssal zone, worldwide",
-   "trait": "A sea cucumber that swims",
-   "text": "This deep-sea sea cucumber can lift off the seafloor and swim. It has been recorded in the Gulf of Mexico, the Atlantic, off New Zealand and in the Southern Ocean. Like other sea cucumbers it breathes through two internal \"respiratory trees\" and has no gas-filled spaces for the crushing pressure to squeeze.",
+   "photo": "headless-chicken-monster",
+   "size": "About 10 in (25 cm)",
+   "text": "The people who steer deep-sea robots named it for its likeness to a plucked chicken. It is a sea cucumber that swims. It pulses its fin-like flaps to lift off the bottom and travel, then sinks back down to scoop food from the mud.",
    "src": [
-    "NOAA Ocean Exploration",
-    "https://oceanexplorer.noaa.gov/explainers/marine-life/"
+    [
+     "BBC Science Focus",
+     "https://www.sciencefocus.com/nature/spanish-dancer-sea-cucumber"
+    ],
+    [
+     "NOAA Ocean Exploration",
+     "https://oceanexplorer.noaa.gov/ocean-fact/what-is-a-headless-chicken-monster/"
+    ]
+   ]
+  },
+  {
+   "id": "colossal-squid",
+   "name": "Colossal squid",
+   "sci": "Mesonychoteuthis hamiltoni",
+   "shape": "colossalSquid",
+   "size": "14 ft (4.2 m) and about 1,040 lb (470 kg) for the one in a New Zealand museum",
+   "text": "The one on show is shorter than a giant squid and far heavier. Its two tentacles may have shrunk after it died. Bigger beaks than its own have turned up in the stomachs of sperm whales, so the species grows larger than this. An earlier one, caught in 2003, was 18 feet (5.4 meters) long but weighed only 660 pounds (300 kilograms).",
+   "src": [
+    [
+     "Te Papa, the colossal squid",
+     "https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/colossal-squid/colossal-squid-te-papa"
+    ],
+    [
+     "Te Papa, how big it is",
+     "https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/colossal-squid/colossal-squid-te-papa/how-big-colossal-squid-on"
+    ]
    ]
   },
   {
    "id": "tubeworms",
-   "name": "Tubeworms",
-   "sci": "Lamellibrachia and relatives",
-   "where": "Hydrothermal vents and cold seeps",
-   "trait": "Live without sunlight",
-   "text": "Tubeworms live in communities powered by chemistry rather than sunlight. Their red tentacles get their color from hemoglobin-rich blood. Around them, vent mussels host food-making bacteria in their tissues, and vent shrimp about 4 inches long eat bacteria they grow on their own bodies.",
+   "name": "Giant tubeworm",
+   "sci": "Riftia pachyptila",
+   "photo": "tubeworms",
+   "size": "Tubes up to 10 ft (3 m) tall and 2 in (5 cm) wide",
+   "text": "Giant tubeworms crowd around hot springs on the seafloor. They live on food made by bacteria packed inside their bodies. The red plume is full of blood rich in hemoglobin, the same red substance that is in your blood. They are among the fastest-growing animals without a backbone.",
    "src": [
-    "NOAA Ocean Exploration",
-    "https://oceanexplorer.noaa.gov/explainers/marine-life/"
+    [
+     "McClain and others, 2015",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4304853/"
+    ],
+    [
+     "NOAA Ocean Exploration",
+     "https://oceanexplorer.noaa.gov/explainers/marine-life/"
+    ]
    ]
   },
   {
-   "id": "siphonophores",
-   "name": "Siphonophores",
-   "sci": "Order Siphonophorae",
-   "where": "Midwater; some anchor to the seafloor",
-   "trait": "A colony that acts like one animal",
-   "text": "A siphonophore is a colony of specialized units called zooids that work together like a single animal. About 175 species have been described. The Portuguese man o' war is the only species that lives at the surface; the rest live below it.",
+   "id": "sea-pig",
+   "name": "Sea pig",
+   "sci": "Scotoplanes",
+   "photo": "sea-pig",
+   "size": "Up to 6.5 in (17 cm)",
+   "text": "A sea pig is a sea cucumber on stilts. Long tube feet hold its body up off the soft mud while it snuffles along for scraps. Crowds of them gather near sunken whales. Young king crabs sometimes ride along, and nobody knows what the sea pig gets out of it.",
    "src": [
-    "NOAA Ocean Exploration",
-    "https://oceanexplorer.noaa.gov/explainers/marine-life/"
-   ]
-  },
-  {
-   "id": "armored-searobin",
-   "name": "Armored searobin",
-   "sci": "Family Peristediidae",
-   "where": "Deep seafloor",
-   "trait": "Walks on its fins",
-   "text": "Found only in the deep ocean, the armored searobin walks along the seafloor on thickened rays of its pectoral fins. It has four rows of spiny bony plates, horn-like projections on its snout, and barbels lined with taste buds for finding food.",
-   "src": [
-    "NOAA Ocean Exploration",
-    "https://oceanexplorer.noaa.gov/explainers/marine-life/"
+    [
+     "MBARI",
+     "https://www.mbari.org/animal/sea-pig/"
+    ]
    ]
   }
  ],
  "fish": [
   {
-   "id": "lanternfish",
-   "name": "Lanternfish",
-   "sci": "Family Myctophidae",
-   "size": "2–30 cm; most under 15 cm",
-   "depth": "Twilight zone by day; surface at night",
-   "trait": "Most of the deep sea's fish",
-   "text": "With more than 245 species, lanternfish are the most diverse family of fish in the deep ocean, and WHOI estimates they make up about 60% of all deep-sea fish. Most rise to the surface each night to feed on zooplankton and sink back by sunrise. In the 1950s, ship sonar showed what looked like a seafloor rising every night around the world: a \"false bottom\" made mostly of migrating lanternfish. Each species has its own pattern of light organs along its belly and sides.",
-   "src": [
-    "Woods Hole Oceanographic Institution",
-    "https://twilightzone.whoi.edu/explore-the-otz/creature-features/lanternfishes/"
-   ]
-  },
-  {
    "id": "bristlemouth",
    "name": "Bristlemouth",
-   "sci": "Genus Cyclothone and relatives",
-   "size": "Most 2–3 cm",
-   "depth": "Around 1,000 m (3,280 ft)",
-   "trait": "Perhaps the most abundant animal on Earth",
-   "text": "Bristlemouths are tiny, most just 2 to 3 centimeters long, but WHOI says they are widely considered the most abundant animal on Earth, with numbers estimated in the quadrillions. They are named for the needle-like fangs bristling from their wide jaws, and many start life as males and become females.",
+   "sci": "Cyclothone microdon",
+   "photo": "bristlemouth",
+   "life": [
+    {
+     "shape": "bristlemouth",
+     "mm": 76,
+     "label": "The largest on record",
+     "say": "3 in (7.6 cm)"
+    },
+    {
+     "shape": "bristlemouth",
+     "mm": 30,
+     "label": "The usual size of a bristlemouth",
+     "say": "1.2 in (3 cm) or less"
+    }
+   ],
+   "size": "3 in (7.6 cm)",
+   "who": "Largest on record. Sex not given",
+   "usual": "Most bristlemouths are 0.8 to 1.2 in (2 to 3 cm).",
+   "depth": [
+    500,
+    2700
+   ],
+   "text": "Bristlemouths are widely thought to be the most numerous animals on Earth, with numbers in the quadrillions. They are named for the needle-like teeth in their wide jaws. This kind starts life male and turns female at a little under an inch (22 to 24 millimeters).",
    "src": [
-    "Woods Hole Oceanographic Institution",
-    "https://twilightzone.whoi.edu/explore-the-otz/creature-features/bristlemouth/"
+    [
+     "Woods Hole Oceanographic Institution",
+     "https://twilightzone.whoi.edu/explore-the-otz/creature-features/bristlemouth/"
+    ],
+    [
+     "FishBase",
+     "https://www.fishbase.se/summary/Cyclothone-microdon"
+    ]
    ]
   },
   {
-   "id": "anglerfish",
-   "name": "Anglerfish",
-   "sci": "Order Lophiiformes",
-   "size": "Varies by species",
-   "depth": "Twilight and midnight zones",
-   "trait": "Fishes with a glowing lure",
-   "text": "Deep-sea anglerfish grow bioluminescent bacteria inside special light organs. The fish supplies the bacteria with nutrients, and the bacteria supply the light that attracts prey.",
+   "id": "hatchetfish",
+   "name": "Hatchetfish",
+   "sci": "Argyropelecus olfersii",
+   "life": [
+    {
+     "shape": "hatchetfish",
+     "mm": 90,
+     "label": "The largest on record",
+     "say": "3.5 in (9 cm)"
+    }
+   ],
+   "size": "3.5 in (9 cm)",
+   "who": "Largest on record. Sex not given",
+   "usual": "Its family has 74 members, from 1.1 to 4.7 in (2.8 to 12 cm) long.",
+   "depth": [
+    200,
+    800
+   ],
+   "text": "Its body is as thin as a blade. Its big eyes point up, to spot prey against the last of the light, which gives it a look of permanent surprise.",
    "src": [
-    "NOAA Ocean Exploration",
-    "https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf"
+    [
+     "Woods Hole Oceanographic Institution",
+     "https://twilightzone.whoi.edu/explore-the-otz/creature-features/hatchetfish/"
+    ],
+    [
+     "FishBase",
+     "https://www.fishbase.se/summary/Argyropelecus-olfersii"
+    ]
+   ]
+  },
+  {
+   "id": "lanternfish",
+   "name": "Spotted lanternfish",
+   "sci": "Myctophum punctatum",
+   "life": [
+    {
+     "shape": "lanternfish",
+     "mm": 110,
+     "sl": true,
+     "label": "The largest on record",
+     "say": "4.3 in (11 cm) without the tail fin"
+    }
+   ],
+   "size": "4.3 in (11 cm)",
+   "sl": true,
+   "who": "Largest on record. Sex not given",
+   "usual": "All the kinds together run from 0.8 to 12 in (2 to 30 cm), and most are under 5.9 in (15 cm).",
+   "depth": [
+    225,
+    750
+   ],
+   "text": "Lanternfish are named for the rows of light organs on their bellies and sides. Each kind has its own pattern. They are food for tuna, squid, whales, penguins and one another.",
+   "src": [
+    [
+     "Woods Hole Oceanographic Institution",
+     "https://twilightzone.whoi.edu/explore-the-otz/creature-features/lanternfishes/"
+    ],
+    [
+     "FishBase",
+     "https://www.fishbase.se/summary/Myctophum-punctatum"
+    ]
    ]
   },
   {
    "id": "fangtooth",
    "name": "Fangtooth",
    "sci": "Anoplogaster cornuta",
-   "size": "About 16 cm",
-   "depth": "Twilight zone (adults)",
-   "trait": "Biggest teeth for its size",
-   "text": "The fangtooth has the greatest teeth-to-body-size ratio of any fish in the ocean. Its fangs are so long that sockets in the roof of its mouth keep it from piercing its own brain when it closes its jaws. Its ultra-black skin absorbs 99.5% of light, and it finds prey partly by smell.",
+   "photo": "fangtooth",
+   "life": [
+    {
+     "shape": "fangtooth",
+     "mm": 180,
+     "label": "The largest on record",
+     "say": "7 in (18 cm)"
+    }
+   ],
+   "size": "7 in (18 cm)",
+   "who": "Largest on record. Sex not given",
+   "usual": "An average adult is 6.3 in (16 cm).",
+   "depth": [
+    500,
+    2000
+   ],
+   "text": "For its size, no fish in the ocean has bigger teeth. Sockets in the roof of its mouth take the longest ones, so they miss its brain when the mouth shuts. Its skin soaks up 99.5 percent of the light that hits it.",
    "src": [
-    "Woods Hole Oceanographic Institution",
-    "https://twilightzone.whoi.edu/explore-the-otz/creature-features/fangtooth/"
+    [
+     "Woods Hole Oceanographic Institution",
+     "https://twilightzone.whoi.edu/explore-the-otz/creature-features/fangtooth/"
+    ],
+    [
+     "FishBase",
+     "https://www.fishbase.se/summary/Anoplogaster-cornuta"
+    ]
+   ]
+  },
+  {
+   "id": "anglerfish",
+   "name": "Humpback anglerfish",
+   "sci": "Melanocetus johnsonii",
+   "life": [
+    {
+     "shape": "anglerfish",
+     "mm": 180,
+     "label": "The largest female on record",
+     "say": "7 in (18 cm)"
+    },
+    {
+     "shape": "anglerMale",
+     "mm": 29,
+     "label": "The largest male on record",
+     "say": "1.1 in (2.9 cm)"
+    }
+   ],
+   "size": "Female 7 in (18 cm). Male 1.1 in (2.9 cm)",
+   "who": "Largest female and largest male on record",
+   "depth": [
+    100,
+    1500
+   ],
+   "text": "The biggest male on record is about a sixth as long as the biggest female. Only the female has the glowing lure and the huge mouth. The male is a slim little fish whose job is to find her. In some other anglerfish he bites on and never lets go: his body joins hers and he shares her blood. The male of this kind swims free all his life.",
+   "src": [
+    [
+     "Woods Hole Oceanographic Institution",
+     "https://twilightzone.whoi.edu/explore-the-otz/creature-features/anglerfish/"
+    ],
+    [
+     "Australian Museum",
+     "https://australian.museum/learn/animals/fishes/humpback-blackdevil-melanocetus-johnsonii-gunther-1864/"
+    ],
+    [
+     "FishBase",
+     "https://www.fishbase.se/summary/Melanocetus-johnsonii"
+    ]
+   ]
+  },
+  {
+   "id": "snailfish",
+   "name": "Mariana snailfish",
+   "sci": "Pseudoliparis swirei",
+   "photo": "deep-snailfish",
+   "life": [
+    {
+     "shape": "snailfish",
+     "mm": 235,
+     "sl": true,
+     "label": "The largest on record, a female",
+     "say": "9.3 in (23.5 cm) without the tail fin"
+    }
+   ],
+   "size": "9.3 in (23.5 cm)",
+   "sl": true,
+   "who": "Largest on record, a female",
+   "usual": "",
+   "depth": [
+    6898,
+    8178
+   ],
+   "text": "A small, pink, soft fish with no scales, found only in the Mariana Trench. The smallest one measured was 3.5 in (8.9 cm). There is <a href=\"/deep-sea/mariana-trench-animals/#mariana-snailfish\">more about its life in the trench</a> on another page.",
+   "src": [
+    [
+     "Gerringer and others, <cite>Zootaxa</cite>, 2017 (PDF)",
+     "https://mapress.com/zt/article/download/zootaxa.4358.1.7/13080"
+    ]
+   ]
+  },
+  {
+   "id": "stoplight-loosejaw",
+   "name": "Stoplight loosejaw",
+   "sci": "Malacosteus niger",
+   "life": [
+    {
+     "shape": "loosejaw",
+     "mm": 256,
+     "label": "The largest on record",
+     "say": "10 in (25.6 cm)"
+    }
+   ],
+   "size": "10 in (25.6 cm)",
+   "who": "Largest on record. Sex not given",
+   "depth": [
+    500,
+    2000
+   ],
+   "text": "A red light under each eye works as a private flashlight, because most other deep-sea fish cannot see red. Its lower jaw is a quarter as long as its body and has no floor, so it can swing wide open around large prey.",
+   "src": [
+    [
+     "Woods Hole Oceanographic Institution",
+     "https://twilightzone.whoi.edu/explore-the-otz/creature-features/stoplight-loosejaw/"
+    ],
+    [
+     "FishBase",
+     "https://www.fishbase.se/summary/Malacosteus-niger"
+    ]
+   ]
+  },
+  {
+   "id": "armored-searobin",
+   "name": "Armored searobin",
+   "sci": "Peristedion miniatum",
+   "photo": "armored-searobin",
+   "life": [
+    {
+     "shape": "searobin",
+     "mm": 300,
+     "label": "The largest on record",
+     "say": "12 in (30 cm)"
+    }
+   ],
+   "size": "12 in (30 cm)",
+   "who": "Largest on record. Sex not given",
+   "depth": [
+    64,
+    910
+   ],
+   "text": "It walks. The first few rays of its side fins are thick and stiff, and it steps along the seafloor on them. Four rows of spiny plates cover its body, and the whiskers under its snout taste the mud for food. This one lives in the western Atlantic.",
+   "src": [
+    [
+     "NOAA Ocean Exploration",
+     "https://oceanexplorer.noaa.gov/explainers/marine-life/"
+    ],
+    [
+     "FishBase",
+     "https://www.fishbase.se/summary/Peristedion-miniatum"
+    ]
    ]
   },
   {
    "id": "viperfish",
    "name": "Sloane's viperfish",
    "sci": "Chauliodus sloani",
-   "size": "6–26 cm",
-   "depth": "200–1,000 m; many rise to the surface at night",
-   "trait": "A jaw that opens 90 degrees",
-   "text": "The viperfish dangles a glowing light from a fin ray in front of its mouth to lure prey, then snaps shut a jaw that can open up to 90 degrees. Its first vertebra works as a shock absorber for the bite. It can eat prey 20% to more than 50% larger than itself and then go days between meals.",
-   "src": [
-    "Woods Hole Oceanographic Institution",
-    "https://twilightzone.whoi.edu/explore-the-otz/creature-features/sloanes-viperfish/"
-   ]
-  },
-  {
-   "id": "hatchetfish",
-   "name": "Hatchetfish",
-   "sci": "Family Sternoptychidae",
-   "size": "2.8–12 cm",
-   "depth": "Some migrate up from 1,500 m at night",
-   "trait": "Hides its shadow with light",
-   "text": "Hatchetfish have light organs on their bellies that point downward and glow pale blue, matching the faint light from above so predators below cannot see their silhouette. Their large eyes point upward to spot prey, giving them a permanently surprised look. There are 74 species.",
-   "src": [
-    "Woods Hole Oceanographic Institution",
-    "https://twilightzone.whoi.edu/explore-the-otz/creature-features/hatchetfish/"
-   ]
-  },
-  {
-   "id": "stoplight-loosejaw",
-   "name": "Stoplight loosejaw",
-   "sci": "Genus Malacosteus",
-   "size": "Up to 25.6 cm",
-   "depth": "500–2,000 m",
-   "trait": "Sees in red light",
-   "text": "A red patch under each eye lets the stoplight loosejaw make and see red light, which most other deep-sea fish cannot see. Its hinged lower jaw, a quarter of its body length, has no floor, so it can open extremely wide to swallow large prey.",
-   "src": [
-    "Woods Hole Oceanographic Institution",
-    "https://twilightzone.whoi.edu/explore-the-otz/creature-features/stoplight-loosejaw/"
-   ]
-  },
-  {
-   "id": "armored-searobin",
-   "name": "Armored searobin",
-   "sci": "Family Peristediidae",
-   "size": "Varies by species",
-   "depth": "Deep seafloor",
-   "trait": "Walks on its fins",
-   "text": "Found only in the deep ocean, the armored searobin walks along the seafloor on thickened rays of its pectoral fins. It is covered in four rows of spiny bony plates and uses barbels lined with taste buds to find food.",
-   "src": [
-    "NOAA Ocean Exploration",
-    "https://oceanexplorer.noaa.gov/explainers/marine-life/"
-   ]
-  },
-  {
-   "id": "snailfish",
-   "name": "Hadal snailfish",
-   "sci": "Genus Pseudoliparis",
-   "size": "About 23 cm (Mariana snailfish)",
-   "depth": "Trenches; filmed at 8,336 m",
-   "trait": "The deepest fish known",
-   "text": "Snailfish hold the records for the deepest fish ever filmed (8,336 meters, Izu-Ogasawara Trench, 2022) and caught (8,022 meters, Japan Trench). See <a href=\"/deep-sea/mariana-trench-animals/#mariana-snailfish\">the Mariana snailfish</a> for how they survive.",
-   "src": [
-    "University of Western Australia",
-    "https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish"
+   "photo": "viperfish",
+   "life": [
+    {
+     "shape": "viperfish",
+     "mm": 350,
+     "sl": true,
+     "label": "The largest on record",
+     "say": "14 in (35 cm) without the tail fin"
+    }
    ],
-   "src2": [
-    "FishBase, Mariana snailfish",
-    "https://fishbase.se/summary/68464"
+   "size": "14 in (35 cm)",
+   "sl": true,
+   "who": "Largest on record. Sex not given",
+   "usual": "Most are 2.4 to 10 in (6 to 26 cm).",
+   "depth": [
+    494,
+    1000
+   ],
+   "text": "A long fin ray on its back hangs a light in front of its mouth. Its jaw opens to 90 degrees, and its first neck bone takes the shock when it snaps shut. After a big meal it can go for days without another.",
+   "src": [
+    [
+     "Woods Hole Oceanographic Institution",
+     "https://twilightzone.whoi.edu/explore-the-otz/creature-features/sloanes-viperfish/"
+    ],
+    [
+     "FishBase",
+     "https://www.fishbase.se/summary/Chauliodus-sloani"
+    ]
    ]
   }
  ]

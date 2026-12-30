@@ -6,3 +6,30 @@
     <p class="da-size"><b>Found</b> {{ a.where }}</p>{% endif %}
     <p>{{ a.text | safe }} <span class="creature-src">{% for s in a.src %}<a href="{{ s[1] }}">{{ s[0] | safe }}</a>{{ "; " if not loop.last }}{% endfor %}</span></p></div>
 </li>{% endmacro %}
+
+{# A card on the deep sea creatures page: a photo where there is a public domain one, our own drawing where there is not. d: its depths from seaTool.depths. #}
+{% macro creatureCard(c, art, d, n, photos, pic, credit) %}<li class="da da--big" id="{{ c.id }}">
+  {% if c.photo %}<div class="da-photo"><b>{{ n }}</b>{{ pic(c.photo, photos[c.photo], "(min-width: 760px) 300px, 100vw") }}</div>{% else %}<div class="da-art"><b>{{ n }}</b>{{ art(c.shape) | safe }}</div>{% endif %}
+  <div class="da-text"><h3>{{ c.name }} <em>{{ c.sci }}</em></h3>
+    <p class="da-size"><b>Size</b> {{ c.size }}</p>
+    <p class="da-size"><b>Depth</b> Half of its records are from {{ d.half }}</p>
+    <p>{{ c.text }} <span class="creature-src">{% for s in c.src %}<a href="{{ s[1] }}">{{ s[0] }}</a>{{ "; " if not loop.last }}{% endfor %}</span></p>
+    {% if c.photo %}<p class="da-credit">{{ photos[c.photo].caption }} {{ credit(photos[c.photo]) }}</p>{% endif %}</div>
+</li>{% endmacro %}
+
+{# One fish at life size. --mm is how many CSS pixels make a real millimeter: the bank-card match sets it, and print uses true millimeters. #}
+{% macro lifeFish(l, fish) %}{% set z = fish(l) %}<svg class="lf" viewBox="{{ z.box }}" style="--w:{{ z.w }};--h:{{ z.h }}" aria-hidden="true"><use href="#f-{{ l.shape }}"/></svg>{% endmacro %}
+
+{# A card on the deep sea fish page. With JavaScript the drawing is life-size once the bank card is matched, and slides sideways where the screen is too narrow for it; without it the size is in words. #}
+{% macro fishCard(f, n, fish, photos, pic, credit) %}<li class="fc" id="{{ f.id }}">
+  <h3><b>{{ n }}</b> {{ f.name }} <em>{{ f.sci }}</em></h3>
+  {% for l in f.life %}{% set z = fish(l) %}<div class="life" data-life data-w="{{ z.w }}">
+    <div class="life-box"><div class="life-run">{{ lifeFish(l, fish) }}</div></div>
+    <p class="life-hint" hidden>Swipe sideways to see the rest of the fish. Arrow keys work too. <span aria-hidden="true">&rarr;</span></p>
+    <div class="life-rest" hidden><span class="life-small"><svg viewBox="{{ z.box }}" aria-hidden="true"><use href="#f-{{ l.shape }}"/></svg><i></i></span><small>The whole fish, small. The frame is the part you can see at life size, and it moves as you swipe.</small></div>
+    <p class="life-say"><b>{{ l.label }}:</b> {{ l.say }}. <span data-life-note></span></p>
+  </div>{% endfor %}
+  <p class="da-size nojs-size"><b>Size</b> {{ f.size }}{{ " without the tail fin" if f.sl }}. {{ f.who }}</p>
+  <div class="fc-text"><p>{{ f.text | safe }}{% if f.usual %} {{ f.usual }}{% endif %} <span class="creature-src">{% for s in f.src %}<a href="{{ s[1] }}">{{ s[0] | safe }}</a>{{ "; " if not loop.last }}{% endfor %}</span></p>
+  {% if f.photo %}<figure class="fc-photo">{{ pic(f.photo, photos[f.photo], "(min-width: 760px) 300px, 100vw") }}<figcaption>{{ photos[f.photo].caption }} {{ credit(photos[f.photo]) }}</figcaption></figure>{% endif %}</div>
+</li>{% endmacro %}

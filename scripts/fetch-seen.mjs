@@ -11,13 +11,12 @@
 // read December 24, 2026) ask for about one request a second, no more than about 10,000 a day, a
 // User-Agent that names the application, no sign-in unless it is needed, and no bulk downloading.
 // This script makes one small counting request per box per month, and one more per box to count the
-// records left out by the license filter (78 in all). It waits between requests,
-// stops for a minute if it is told to slow down, and downloads no photos or sounds.
+// records left out by the license filter (78 in all). It asks through scripts/request.mjs, which waits between
+// requests, says it is a script, and stops for good if it is refused or told to slow down.
 import fs from 'node:fs';
+import { request } from './request.mjs';
 
 const API = 'https://api.inaturalist.org/v1/observations';
-const USER_AGENT = 'whale-sightings-static-site-build/0.1 (one-off monthly totals)';
-const WAIT_MS = 1200;
 const CETACEA = 152871;
 
 // Boxes are [south, west, north, east] in decimal degrees. Scotland needs three so that it
@@ -37,20 +36,11 @@ const coasts = [
     boxes: [[55.85, -8.7, 61.0, -0.5], [55.4, -6.6, 55.85, -5.65], [54.72, -5.65, 55.85, -4.0]] },
 ];
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let requests = 0;
 
 async function ask(path, params) {
-  const q = new URLSearchParams(params);
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    await sleep(WAIT_MS);
-    requests++;
-    const res = await fetch(`${API}${path}?${q}`, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' } });
-    if (res.status === 429) { console.warn('Asked to slow down. Waiting a minute.'); await sleep(60000); continue; }
-    if (!res.ok) throw new Error(`iNaturalist answered ${res.status} for ${q}`);
-    return res.json();
-  }
-  throw new Error('Still being asked to slow down. Try again later.');
+  requests++;
+  return (await request(`${API}${path}?${new URLSearchParams(params)}`, { accept: 'application/json' })).json;
 }
 
 const place = ([swlat, swlng, nelat, nelng]) => ({ taxon_id: CETACEA, quality_grade: 'research', captive: 'false', swlat, swlng, nelat, nelng });

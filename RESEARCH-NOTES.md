@@ -339,3 +339,39 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 - **Not confirmed, so left out.** Mon Repos dates for 2026 to 2027; fines; state listings since 2017; visits to Curtis, Crab, Field and Barrow islands.
 - **Drawings.** The site's own, from written descriptions. The two shells seen from the front are by eye, and the caption says so.
 - **Refused.** nt.gov.au, csiro.au, parks.qld.gov.au, desi.qld.gov.au, phys.org and connectsci.au, among others. Other sources were used.
+
+## Deep sea creatures and deep sea fish (checked 29 December 2026)
+
+**The depth chart.** `deepDepths.json` holds 1,302 records of ten animals from the Ocean Biodiversity Information System (OBIS), read on 29 December 2026. `scripts/fetch-depths.mjs` makes it and holds every rule below.
+- Kept: a record with a depth range no wider than 200 meters, from a data set whose license allows commercial use (CC BY 4.0, CC0, the Open Data Commons attribution license or Canada's Open Government Licence).
+- Left out for the usual reasons: 2,624 from sets that forbid commercial use or state no clear license, 528 with no depth, 349 with a depth range wider than 200 meters, 262 repeats of the same catch, 21 known only from DNA in the water, and 16 at depth zero.
+- Left out as clear mistakes, 24 in all:
+  - 7 vampire squid entered as *Stephanomia rubra*. The World Register of Marine Species gives that as an old name for a siphonophore, *Halistemma rubrum*. OBIS filed them under the wrong animal. One of them was the old shallowest record, 60 m.
+  - 8 Atolla jellies entered as *Phialidium simplex*, an old name for a small jellyfish, *Clytia simplex*.
+  - 8 colossal squid from the tropics, the north Atlantic, the Caribbean and the Gulf of Alaska. A 2017 review (Rosa and others) says the animal lives only in the Southern Ocean. They included the old shallowest (91 m) and deepest (3,111 m) records.
+  - 1 giant tubeworm at Broken Spur, on the Mid-Atlantic Ridge (3,050 m). The 2007 review of vent animals in *Oceanography* gives that ridge to shrimp and mussels and *Riftia* to the East Pacific Rise and the Galapagos Rift.
+- Odd, looked up, and kept. The page lists them under the table:
+  - Sea pig, 26 m: Smithsonian specimen E33219, off the South Shetland Islands, 26 January 1958. The sea is about 95 m deep there on the chart OBIS uses, so the depth is possible. The Smithsonian's own record was not asked for, because two of its addresses have refused us.
+  - Headless chicken monster, 75 m: Museums Victoria F98720, Wanganella Bank, 5 June 2003. 75 is the middle of a net haul from 0 to 150 m. The 100 m record, from McMurdo Sound in 1961, is kept too.
+  - Giant phantom jelly, 1 m and 13 m: both from the Ross Sea, in the review by Benfield and Graham (2010). It says the animal is found higher in the water near Antarctica. Only the summary could be read.
+  - Giant phantom jelly, 6,669 m: one catch from May 1963, east of Saunders Island, listed twice, by the Smithsonian (6,661 to 6,669 m) and by the same review (6,669 m). It is now counted once, at the middle of the net's range, 6,665 m. OBIS maps the seabed there at 4,655 to 5,332 m. The South Sandwich Trench is close by, so the position may be off by a little. The dataset does not say.
+  - Giant squid, 20 m and 75 m: bodies 13 mm and 19.8 mm long.
+  - Giant siphonophore, 3,500 to 3,560 m: three nets of the ship *Discovery*, 29 May 1984.
+  - Vampire squid, 71 m: a Spanish bottom trawl survey off Mallorca, 2009. No source we could reach says that the animal is or is not in the Mediterranean, so it stays.
+  - Light-vomiting shrimp: 18 records from Canadian trawl surveys off Newfoundland and Labrador, 77 to 1,350 m. A 2024 paper puts the northern limit in the western Atlantic at North Carolina. They may be a different shrimp, but nothing proves it.
+  - Atolla jelly, 5,203 m (1904) and vampire squid, 4,400 m (1952): deep, but within what other nets found.
+- DNA records had to go: one put a giant squid at 5,140 meters from traces in seawater.
+- Two sets were labeled CC BY by OBIS but carry other open licenses in their own terms. The credits give the license in the terms.
+- MBARI's own video records are not in the chart, because no license that allows our use was found. They would add many deep records of jellies and vampire squid.
+
+**Sizes that rest on less than a paper.** Giant siphonophore: Guinness World Records (40 to 50 m) and BBC Wildlife (more than 40 m); no measured paper was found. Headless chicken monster, 25 cm: BBC Science Focus only. Light-vomiting shrimp, 13 cm: the largest of 147 in one study off Colombia; larger ones may exist.
+
+**Sex.** No source for the ten creatures gives the sex of its largest animal. FishBase marks the longest bristlemouth, hatchetfish, lanternfish, fangtooth, loosejaw, searobin and viperfish as "male or unsexed", which tells a reader nothing, so the page says only the other two records give a sex.
+
+**Mariana snailfish.** FishBase gives 22.6 cm. The paper that named the species gives 226 mm preserved and 235 mm fresh for the same female, so the site uses 23.5 cm, without the tail fin.
+
+**Anglerfish.** In the humpback anglerfish the male does not fuse with the female. The page says so and says that other kinds do.
+
+**Photos.** The siphonophore, snailfish and bristlemouth photos show relatives, and NOAA does not name the sea pig's species. The captions say so. No clearly public domain photo was found of a giant or colossal squid, vampire squid, giant phantom jelly, light-vomiting shrimp, lanternfish, hatchetfish, loosejaw or humpback anglerfish, so those are our own drawings.
+
+**Britain and Ireland.** Presence only, from OBIS records between 50 and 60.5 degrees north and 5 and 15 degrees west. A missing record does not mean an animal is absent, so the pages say "at least" and list no animal as missing. The site's owner supplied two sources that refuse our tools: the Red List's European assessment of the humpback anglerfish, which names Ireland and the United Kingdom, and Mauchline and Harvey (1983), who found the Atolla jelly in the Rockall Trough. Both are linked and neither was requested. The fish counts were not checked for license, so the page gives none.

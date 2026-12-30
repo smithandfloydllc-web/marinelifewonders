@@ -13,6 +13,7 @@
 //   describe how we work
 // - a page whose main text changed while its date stayed the same (see "Dates" in the README)
 // - a redirect in worker.js that points to a page or #part that was not built, or from an address that is still a page
+// - a script that asks another site for anything without scripts/request.mjs, which reads REFUSED-SITES.md first
 // - a phone link, or a wildlife rescue address, that is not in src/_data/rescue.json, or a contact there without a source and date
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,6 +34,14 @@ const exists = (href) => {
   const p = path.join(root, clean);
   return fs.existsSync(p) && (fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html')));
 };
+
+// Every request goes through scripts/request.mjs. worker.js is the site itself: it only serves our own files.
+const ASKS = /\bfetch\s*\(|\bhttps?\.(get|request)\b|from ['"](node:)?https?['"]|XMLHttpRequest|\b(curl|wget)\b|urllib|urlopen|\brequests\.(get|post|Session)|http\.client|Invoke-(WebRequest|RestMethod)|\b(axios|undici|playwright|puppeteer)\b/;
+const badAsks = [];
+for (const f of fs.readdirSync('scripts', { recursive: true }).map(String)) {
+  if (!/\.(mjs|cjs|js|py|sh|ps1)$/.test(f) || ['request.mjs', 'request.test.mjs', 'check.mjs'].includes(f)) continue;
+  if (ASKS.test(fs.readFileSync(path.join('scripts', f), 'utf8'))) badAsks.push(`scripts/${f} makes a request of its own. Use request() from scripts/request.mjs, so REFUSED-SITES.md is read first.`);
+}
 
 const site = JSON.parse(fs.readFileSync('src/_data/site.json', 'utf8'));
 const TAG = site.amazonTag;
@@ -83,6 +92,7 @@ const validDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.pars
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const urls = (sitemap.match(/<url>/g) || []).length;
 const lastmods = [...sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]);
+errors.push(...badAsks);
 if (lastmods.length !== urls) errors.push(`/sitemap.xml: ${urls} pages but ${lastmods.length} lastmod dates`);
 for (const d of lastmods) if (!validDay(d)) errors.push(`/sitemap.xml: lastmod is not a valid date (${d})`);
 const realDay = /^\d{4}-\d{2}-\d{2}$/;
