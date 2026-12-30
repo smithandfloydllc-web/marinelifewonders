@@ -24,7 +24,7 @@ eleventyComputed:
   <div class="book-hero">
     {% include "cover.njk" %}
     <div>
-      {% if b.series %}<p class="eyebrow eyebrow--dark">{{ site.series }}</p>{% endif %}
+      <p class="eyebrow eyebrow--dark">{{ site.series if b.series else site.seriesProtect }}</p>
       <h1>{{ b.title }}</h1>
       <p class="subtitle">{{ b.subtitle }}</p>
       <p class="byline">By <a href="/lucas-s-smith/">{{ site.author }}</a> · Published by {{ site.publisher }}</p>
@@ -32,8 +32,8 @@ eleventyComputed:
       <ul class="book-facts">
         <li>Paperback and Kindle</li>
         {% if p.count %}<li>{{ p.count }} chapters</li>{% endif %}
-        {% if b.pages %}<li>{{ b.pages }} pages in paperback</li>{% endif %}
-        {% if b.published %}<li>Published <time datetime="{{ b.published }}">{{ b.published | longDate }}</time></li>{% endif %}
+        {% if b.pages %}<li>{{ b.pages }} pages</li>{% endif %}
+        {% if b.published %}<li>Published <time datetime="{{ b.published }}">{{ b.published | monthYear }}</time></li>{% endif %}
         <li>Reading level: {{ b.level | replace("Adults", "adults") }}</li>
       </ul>
       <p class="buy">
@@ -44,17 +44,14 @@ eleventyComputed:
     </div>
   </div>
 
-  {% if p.right %}<section class="book-right">
+  <section class="book-right">
     <h2>Is this the right book?</h2>
     <ul>
       <li><strong>Choose this one</strong> if {{ p.right.this }}</li>
       {% for o in p.right.other %}<li><strong>Choose {% for r in o.books %}<a href="{{ r.url }}"><cite>{{ r.title }}</cite></a>{% if loop.revindex == 2 %} or {% elif not loop.last %}, {% endif %}{% endfor %}</strong> if {{ o.line }}</li>
       {% endfor %}
     </ul>
-  </section>{% else %}<section class="book-right">
-    <h2>Who it’s for</h2>
-    <p>{{ b.forWho }}</p>
-  </section>{% endif %}
+  </section>
 
   <section>
     <h2>What’s inside</h2>

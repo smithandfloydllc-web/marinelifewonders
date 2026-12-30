@@ -428,8 +428,10 @@ Everything on a book page comes from its entry in `src/_data/books.json`. The la
 - **A new edition** needs a change to `books.json` only: `chapters`, `pages` and `published`.
 - `chapters`: the chapter titles from the book's own contents page, in order, without the word "Chapter". The page counts them. Copy no other text from a book. An empty list hides the section.
 - `chapterCount`: the number of chapters, used only while `chapters` is empty.
-- `pages` (a whole number, paperback) and `published` (`YYYY-MM-DD`): `null` until known, and then nothing shows.
-- `right`: "Is this the right book?" `this` finishes "Choose this one if", and each line of `other` names one or more books and finishes "Choose it if". Base it on the chapter lists. Until a book has both, its page shows `forWho` instead.
+- `pages` (a whole number) and `published` (`YYYY-MM-DD`), from the book's Amazon listing: `null` until known, and nothing shows until then. The page gives the month and year.
+- `right`: "Is this the right book?" `this` finishes "Choose this one if". `other` has one or two lines, and each names one or more books and finishes "Choose it if". Base it on the chapter lists and the books' own listings.
+- `series`: `true` for Ocean Life Explained, `false` for Protecting Our Oceans. The names are in `site.json`.
+- The comparison of similar titles on `/books/` is the `ALIKE` list in `bookPages.js`.
 - `free`: three to six of our guides or tools: name, address, the question it answers, drawing. The drawings are listed at the top of `bookPages.js`.
 - `related`: two or three books that fit, each with its reason.
 - Say what a reader will learn. No sales talk, and nothing about accuracy, reviews, prices or ratings. Set `reviewed` and `modified` in `book.njk` when the text changes.

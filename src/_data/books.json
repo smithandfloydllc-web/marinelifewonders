@@ -9,8 +9,8 @@
     "page": true,
     "topic": "Marine biology",
     "level": "Adults and teens, no science background needed",
-    "pages": null,
-    "published": null,
+    "pages": 460,
+    "published": "2026-05-22",
     "summary": "An introduction to life in the sea: what the ocean is like to live in, what lives there, how it feeds and survives, and how people study it and change it.",
     "right": {
       "this": "you are new to the subject and want all of it in one book: the water, the living things in it, the threats, and the work marine biologists do.",
@@ -19,7 +19,6 @@
         [["coral-reefs", "plankton", "deep-sea-exploration"], "one part of the sea interests you most. Here each of those is one subject among many."]
       ]
     },
-    "forWho": "Students starting marine science, and anyone who wants to know how life in the sea works.",
     "inside": [
       "What it takes to live in the sea: the weight of the water, cold, salt and fading light",
       "The ocean’s zones, from the shore to the deep sea, and what lives in each",
@@ -68,10 +67,16 @@
     "page": true,
     "topic": "Marine mammals",
     "level": "Adults and teens, no science background needed",
-    "pages": null,
-    "published": null,
+    "pages": 424,
+    "published": "2026-05-29",
     "summary": "How whales, dolphins, seals, sea otters and manatees came to live in the sea, how their bodies work there, and how they find food and call to each other.",
-    "forWho": "Students, whale watchers, and anyone who wants to know how these animals work.",
+    "right": {
+      "this": "you want to know how whales, dolphins, seals, sea otters and manatees dive, use sound, and live in the sea.",
+      "other": [
+        [["marine-wildlife-wonders"], "you want all the animals of the sea, group by group, and not only the mammals."],
+        [["marine-biology"], "you want the whole subject, from the water itself to the people who study it."]
+      ]
+    },
     "inside": [
       "How mammals from the land came to live in the sea",
       "How their bodies cope with long, deep dives",
@@ -105,10 +110,16 @@
     "page": true,
     "topic": "Sea turtles",
     "level": "Adults and teens, no science background needed",
-    "pages": null,
-    "published": null,
+    "pages": 381,
+    "published": "2026-06-17",
     "summary": "How sea turtles live, how they find their way back to the beaches where they hatched, what threatens them, and what you can do to help.",
-    "forWho": "Beachgoers, students, teachers, and people new to helping at turtle nests.",
+    "right": {
+      "this": "sea turtles are what you want to read about: how they live, how they find their way, and how to help them.",
+      "other": [
+        [["marine-wildlife-wonders"], "you want all the animals of the sea, group by group."],
+        [["marine-conservation"], "you want to protect the sea as a whole, and plan a project of your own."]
+      ]
+    },
     "inside": [
       "How sea turtles live and behave",
       "How they find their way, and return to the beaches where they hatched",
@@ -139,10 +150,16 @@
     "page": true,
     "topic": "Marine conservation",
     "level": "Adults, students and people who work in conservation",
-    "pages": null,
-    "published": null,
+    "pages": 373,
+    "published": "2026-05-27",
     "summary": "What is harming the ocean, which ways of protecting it have worked, and how to plan a project of your own.",
-    "forWho": "Students, people who work in conservation, and people who want to protect their own stretch of coast.",
+    "right": {
+      "this": "you want to know what has worked to protect the sea, and to plan a project of your own.",
+      "other": [
+        [["marine-biodiversity"], "you want to read about the variety of life in the sea as well as how it is protected."],
+        [["sustainable-fisheries", "aquaculture"], "fishing or fish farming is your main interest."]
+      ]
+    },
     "inside": [
       "What is harming the ocean: warming, acidification, plastic, overfishing and lost habitat",
       "Real projects: what worked and what did not",
@@ -173,10 +190,16 @@
     "page": true,
     "topic": "Coral reefs",
     "level": "Adults and teens, no science background needed",
-    "pages": null,
-    "published": null,
+    "pages": 422,
+    "published": "2026-05-10",
     "summary": "How tiny animals called coral polyps build reefs, how the animals of a reef depend on each other, why reefs are dying, and what people can do.",
-    "forWho": "New divers, students starting marine science, and anyone who wants to know what can still be done for reefs.",
+    "right": {
+      "this": "you want to know how reefs are built, what is harming them and how they are being restored.",
+      "other": [
+        [["coral-reef-animals"], "the animals that live on reefs interest you more than the reefs themselves."],
+        [["marine-ecosystems"], "you want to read about many habitats, from estuaries and kelp forests to the deep sea."]
+      ]
+    },
     "inside": [
       "How coral polyps build a reef, one generation on top of another",
       "How reef animals feed on, shelter and help each other",
@@ -207,10 +230,16 @@
     "page": true,
     "topic": "The deep sea",
     "level": "Adults and teens, no science background needed",
-    "pages": null,
-    "published": null,
+    "pages": 351,
+    "published": "2026-05-19",
     "summary": "What lies at each depth of the ocean, the people and vehicles that went to see it, and how animals live there without sunlight.",
-    "forWho": "Marine science students, and anyone curious about the bottom of the sea.",
+    "right": {
+      "this": "you want the deep sea and nothing else: who went there, what lives there, and the argument over mining it.",
+      "other": [
+        [["marine-ecosystems"], "you want the deep sea as one habitat among several."],
+        [["amazing-sea-animals"], "you are a beginner and want record breakers and odd abilities."]
+      ]
+    },
     "inside": [
       "The explorers and the vehicles that reached the deep, from the first submersibles on",
       "Hot springs on the sea floor, the deepest trenches, and the animals that live there",
@@ -242,10 +271,16 @@
     "page": true,
     "topic": "Plankton",
     "level": "Adults, teens and teachers",
-    "pages": null,
-    "published": null,
+    "pages": 421,
+    "published": "2026-06-12",
     "summary": "What plankton are, how they feed the rest of the ocean, and what they have to do with the oxygen we breathe and the carbon in the air.",
-    "forWho": "Students, teachers planning a lesson, and anyone starting out in marine biology.",
+    "right": {
+      "this": "you want to know what plankton are, and what they do for the ocean, for the air and for us.",
+      "other": [
+        [["marine-biology"], "you want the whole of life in the sea, with plankton as one part of it."],
+        [["aquatic-life"], "you want to read about rivers, lakes and ponds as well as the sea."]
+      ]
+    },
     "inside": [
       "What plankton are, and how they are sorted into groups",
       "How they feed the rest of the ocean",
@@ -268,13 +303,13 @@
       ["marine-mammals", "Includes the largest plankton eaters of all, the baleen whales."]
     ]
   },
-  { "slug": "coral-reef-animals", "title": "Coral Reef Animals", "subtitle": "Life in the Ocean's Most Vibrant Cities", "kindle": "B0H7QSDHY6", "paperback": "B0H7QRNGWM", "series": true, "page": false },
-  { "slug": "marine-ecosystems", "title": "Marine Ecosystems", "subtitle": "Exploring the Complex Web of Life That Sustains Our Oceans", "kindle": "B0H38PZT67", "paperback": "B0H3BY7GCH", "series": true, "page": false },
-  { "slug": "marine-biodiversity", "title": "Marine Biodiversity", "subtitle": "Exploring the Richness of Ocean Life and the Science of Protecting It", "kindle": "B0H2BTJT5R", "paperback": "B0H2DPNFFC", "series": true, "page": false },
-  { "slug": "ocean-life", "title": "Ocean Life", "subtitle": "Discovering the Extraordinary Creatures and Habitats of the Sea", "kindle": "B0GT2NHBPY", "paperback": "B0GT5G2PD4", "series": true, "page": false },
-  { "slug": "aquatic-life", "title": "Aquatic Life", "subtitle": "A Complete Guide to Freshwater and Marine Organisms and Their Environments", "kindle": "B0GX33TK5G", "paperback": "B0H1J4QHQN", "series": true, "page": false },
-  { "slug": "amazing-sea-animals", "title": "Amazing Sea Animals", "subtitle": "Incredible Abilities and Astonishing Lives Beneath the Waves", "kindle": "B0H8B99V45", "paperback": "B0H8BJ7ZN1", "series": true, "page": false },
-  { "slug": "marine-wildlife-wonders", "title": "Marine Wildlife Wonders", "subtitle": "A Visual and Scientific Journey Through Ocean Fauna", "kindle": "B0H4G38183", "paperback": "B0H4JCHJ61", "series": true, "page": false },
-  { "slug": "aquaculture", "title": "Aquaculture", "subtitle": "A Modern Guide to Sustainable Fish and Seafood Farming for a Growing World", "kindle": "B0H1LPPG16", "paperback": "B0H1PWWS3D", "series": false, "page": false },
-  { "slug": "sustainable-fisheries", "title": "Sustainable Fisheries", "subtitle": "Science, Policy, and Practice for Managing the World's Fish Stocks Responsibly", "kindle": "B0H6KWFJD5", "paperback": "B0H6L1SKBG", "series": false, "page": false }
+  { "slug": "coral-reef-animals", "title": "Coral Reef Animals", "subtitle": "Life in the Ocean's Most Vibrant Cities", "kindle": "B0H7QSDHY6", "paperback": "B0H7QRNGWM", "series": true, "page": false, "pages": 238, "published": "2026-07-06", "summary": "It is about the animals that live on coral reefs." },
+  { "slug": "marine-ecosystems", "title": "Marine Ecosystems", "subtitle": "Exploring the Complex Web of Life That Sustains Our Oceans", "kindle": "B0H38PZT67", "paperback": "B0H3BY7GCH", "series": true, "page": false, "pages": 376, "published": "2026-05-29", "summary": "It takes one habitat at a time, from estuaries and kelp forests to the deep sea." },
+  { "slug": "marine-biodiversity", "title": "Marine Biodiversity", "subtitle": "Exploring the Richness of Ocean Life and the Science of Protecting It", "kindle": "B0H2BTJT5R", "paperback": "B0H2DPNFFC", "series": true, "page": false, "pages": 375, "published": "2026-05-19", "summary": "It covers the variety of life in the sea, what is reducing it, and how it is protected." },
+  { "slug": "ocean-life", "title": "Ocean Life", "subtitle": "Discovering the Extraordinary Creatures and Habitats of the Sea", "kindle": "B0GT2NHBPY", "paperback": "B0GT5G2PD4", "series": true, "page": false, "pages": 263, "published": "2026-03-19", "summary": "It covers much the same ground as Marine Biology, in a shorter book." },
+  { "slug": "aquatic-life", "title": "Aquatic Life", "subtitle": "A Complete Guide to Freshwater and Marine Organisms and Their Environments", "kindle": "B0GX33TK5G", "paperback": "B0H1J4QHQN", "series": true, "page": false, "pages": 435, "published": "2026-05-11", "summary": "It covers life in rivers, lakes and ponds as well as in the sea." },
+  { "slug": "amazing-sea-animals", "title": "Amazing Sea Animals", "subtitle": "Incredible Abilities and Astonishing Lives Beneath the Waves", "kindle": "B0H8B99V45", "paperback": "B0H8BJ7ZN1", "series": true, "page": false, "pages": 272, "published": "2026-07-09", "summary": "It is a book for beginners about record breakers and animals with odd abilities." },
+  { "slug": "marine-wildlife-wonders", "title": "Marine Wildlife Wonders", "subtitle": "A Visual and Scientific Journey Through Ocean Fauna", "kindle": "B0H4G38183", "paperback": "B0H4JCHJ61", "series": true, "page": false, "pages": 540, "published": "2026-06-08", "summary": "It goes through the animals of the sea group by group.", "chapterCount": 16 },
+  { "slug": "aquaculture", "title": "Aquaculture", "subtitle": "A Modern Guide to Sustainable Fish and Seafood Farming for a Growing World", "kindle": "B0H1LPPG16", "paperback": "B0H1PWWS3D", "series": false, "page": false, "pages": 504, "published": "2026-05-13", "summary": "It explains how fish and other seafood are farmed, and how to do it in a way that can last." },
+  { "slug": "sustainable-fisheries", "title": "Sustainable Fisheries", "subtitle": "Science, Policy, and Practice for Managing the World's Fish Stocks Responsibly", "kindle": "B0H6KWFJD5", "paperback": "B0H6L1SKBG", "series": false, "page": false, "pages": 345, "published": "2026-06-24", "summary": "It explains how the world’s fish stocks are managed: the science, the rules and the practice." }
 ]
