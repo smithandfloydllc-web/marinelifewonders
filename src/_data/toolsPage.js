@@ -16,7 +16,7 @@ export default () => {
   const F = fauna(), S = get(seasons), P = get(seenPage), C = get(consTool), sea = get(seaTool);
   const box = Object.fromEntries(F.arts.map((a) => [a.key, a.box]));
   const months = P.months;
-  const img = (key, w) => { if (!box[key]) throw new Error(`toolsPage: no drawing called ${key}`); return `<img src="/img/art/${key}.svg" alt="" width="${Math.round(box[key][2] * 6)}" height="${Math.round(box[key][3] * 6)}" loading="lazy" style="width:${w}%">`; };
+  const img = (key, w) => { if (!box[key]) throw new Error(`toolsPage: no drawing called ${key}`); return `<img src="/img/art/${key}.svg" alt="" width="${Math.round(box[key][2] * 6)}" height="${Math.round(box[key][3] * 6)}" style="width:${w}%">`; };
   const bars = (list, id) => { const top = Math.max(...list); return `<span class="tp-bars"${id ? ` id="${id}"` : ''}>${list.map((n, i) => `<i${i === START_MONTH ? ' class="on"' : ''} style="height:${Math.round(n / top * 100)}%"></i>`).join('')}</span>`; };
   // How many seasons are under way in each month, from the calendar's own list.
   const inSeason = months.map((_, m) => S.items.filter((i) => i.strip[m] !== '0').length);

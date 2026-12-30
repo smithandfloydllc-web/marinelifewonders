@@ -43,7 +43,7 @@ permalink: /glossary/
   <dl class="glossary">{% for g in sorted %}{% if (g.term[0] | upper) == l %}
     <div class="glossary-entry" id="{{ g.id }}" data-kind="{{ g.kind }}" data-find="{{ (g.term + " " + (g.match | join(" ")) + " " + (g.find or "")) | lower }}">{% set art = glossArt(g.id) %}
       <dt>{{ g.term }}{% if g.say %} <span class="gl-say">{{ g.say }}</span>{% endif %}</dt>
-      <dd>{% if art | trim %}{{ art | trim | safe }}{% endif %}{{ g.def | safe }}{% if g.see %} <a class="glossary-see" href="{{ g.see[1] }}">See: {{ g.see[0] }} <span aria-hidden="true">→</span></a>{% endif %}{% if g.src %} <span class="glossary-src">Source: <a href="{{ g.src[1] }}">{{ g.src[0] }}</a></span>{% endif %}</dd>
+      <dd>{% if art | trim %}{{ art | trim | safe }}{% endif %}{{ g.def | safe }}{% if g.see %} <a class="glossary-see" href="{{ g.see[1] }}">See: {{ g.see[0] }} <span aria-hidden="true">→</span></a>{% endif %}{% if g.src %} <span class="glossary-src">Source: <a href="{{ g.src[1] }}">{{ g.src[0] }}</a>{% if g.also %}; <a href="{{ g.also[1] }}">{{ g.also[0] }}</a>{% endif %}</span>{% endif %}</dd>
     </div>{% endif %}{% endfor %}
   </dl></section>{% endfor %}
 

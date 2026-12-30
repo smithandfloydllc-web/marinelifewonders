@@ -39,11 +39,11 @@ permalink: /ocean-animal-records/
             <div class="yr-line" aria-hidden="true"><i style="width:100%"><span>Clam, 507</span></i><i style="width:{{ T.sharkPct | round(1) }}%"><span>Shark, 272</span></i><i class="me" id="yr-agebar" style="width:{{ T.agePct | round(1) }}%"><span>You</span></i></div>
             <p id="yr-agesay">{{ T.mine.age | safe }}</p></div>
           <div class="yr-card yr-card--tall"><h3>Breath</h3>
+            <p class="yr-warn"><strong>Never try this in water.</strong> Long breath-holding in water, or fast deep breathing first, can make you black out and drown (<a href="https://www.redcross.org/content/dam/redcross/training-services/scientific-advisory-council/2022%20Hypoxic%20Blackout%20-%20Joint%20Statement%20-%20Red%20Cross%20Y%20USA%20Swimming%2010-31-2022.pdf">American Red Cross</a>; <a href="https://www.rlss.org.uk/swimming-pool-activities-involving-extended-breath-holding-gs012">Royal Life Saving Society UK</a>).</p>
             <p>Sit on a chair, on dry land. Breathe normally, then hold. Stop when you want to breathe.</p>
-            <p class="yr-go js-only"><button type="button" class="button" id="yr-start">Start holding</button> <output id="yr-clock">0.0 s</output></p>
+            <p class="yr-go js-only"><button type="button" class="button" id="yr-start">Start holding</button> <output id="yr-clock" aria-live="off">0.0 s</output> <span id="yr-rest" hidden>Rest first.</span></p>
             <p id="yr-breath" role="status">A Cuvier’s beaked whale: <b>3 hours 42 minutes</b>. A loggerhead turtle: <b>10.2 hours</b>.</p>
-            <p class="js-only" id="yr-up"></p>
-            <p class="yr-warn"><strong>Never try this in water.</strong> Long breath-holding in water, or fast deep breathing first, can make you black out and drown (<a href="https://www.redcross.org/content/dam/redcross/training-services/scientific-advisory-council/2022%20Hypoxic%20Blackout%20-%20Joint%20Statement%20-%20Red%20Cross%20Y%20USA%20Swimming%2010-31-2022.pdf">American Red Cross</a>; <a href="https://www.rlss.org.uk/swimming-pool-activities-involving-extended-breath-holding-gs012">Royal Life Saving Society UK</a>).</p></div>
+            <p class="js-only" id="yr-up"></p></div>
           <div class="yr-card"><h3>Speed</h3>
             <p class="js-only"><label class="yr-run">Your best 100 meters, in seconds <input type="number" inputmode="decimal" min="9" max="120" step="0.1" id="yr-run"></label></p>
             <p id="yr-runsay">{{ T.mine.run | safe }}</p></div>
@@ -109,13 +109,18 @@ permalink: /ocean-animal-records/
   ft.addEventListener("input", fromFeet); inch.addEventListener("input", fromFeet);
   cm.addEventListener("input", function () { var c = +cm.value, t = Math.round(c / 2.54); if (c >= 50 && c <= 250) { tall = c; ft.value = Math.floor(t / 12); inch.value = t % 12; show(); } });
   age.addEventListener("input", show); run.addEventListener("input", show);
-  var from = 0, tick, go = $("yr-start"), clock = $("yr-clock");
+  // The timer stops by itself at 2 minutes, and no result is longer than that, even if the browser slept in between.
+  var MOST = 120, from = 0, tick, go = $("yr-start"), clock = $("yr-clock");
+  function held() { return Math.min((Date.now() - from) / 1000, MOST); }
+  function stop() {
+    clearInterval(tick); tick = 0; var s = held();
+    clock.value = s.toFixed(1) + " s"; go.textContent = "Start over"; $("yr-rest").hidden = false;
+    $("yr-breath").innerHTML = (s >= MOST ? "<strong>Time to breathe.</strong> " : "") + breath(Math.max(s, 1), N);
+  }
   go.addEventListener("click", function () {
-    if (tick) {
-      clearInterval(tick); tick = 0; var s = (Date.now() - from) / 1000; clock.value = s.toFixed(1) + " s"; go.textContent = "Try again"; $("yr-breath").innerHTML = breath(Math.max(s, 1), N);
-      return;
-    }
-    from = Date.now(); go.textContent = "Stop"; tick = setInterval(function () { clock.value = ((Date.now() - from) / 1000).toFixed(1) + " s"; }, 100);
+    if (tick) { stop(); return; }
+    from = Date.now(); go.textContent = "Stop"; $("yr-rest").hidden = true;
+    tick = setInterval(function () { if (held() >= MOST) stop(); else clock.value = held().toFixed(1) + " s"; }, 100);
   });
   $("yr-up").innerHTML = "If the whale had gone down when you opened this page, it could stay under until <b>" + new Date(Date.now() + N.beaked * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + "</b>.";
   show();

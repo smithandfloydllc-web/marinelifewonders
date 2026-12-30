@@ -62,7 +62,7 @@ reviewed: 2026-12-29
       <div class="table-scroll">
       <table class="facts facts--stack">
         <thead><tr><th scope="col">Depth</th><th scope="col">What is there</th><th scope="col">Source</th></tr></thead>
-        <tbody>{% for m in landmarks.marks %}{% if m.d %}<tr><th scope="row">{{ (m.ft or m.d / 0.3048) | num }} ft<br><span class="finder-group">{{ m.d | num }} m</span></th><td>{% if m.url %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}<strong>{{ m.name }}</strong>{% endif %}<br>{{ m.note }}</td><td><a href="{{ m.src[1] }}">{{ m.src[0] }}</a></td></tr>
+        <tbody>{% for m in landmarks.marks %}{% if m.d %}<tr><th scope="row">{{ (m.ft or m.d / 0.3048) | num }} ft<br><span class="finder-group">{{ m.d | num }} m</span></th><td>{% if m.url %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}<strong>{{ m.name }}</strong>{% endif %}<br>{{ m.note }}</td><td><a href="{{ m.src[1] }}">{{ m.src[0] }}</a>{% if m.also %}; <a href="{{ m.also[1] }}">{{ m.also[0] }}</a>{% endif %}</td></tr>
         {% endif %}{% endfor %}</tbody>
       </table>
       </div>

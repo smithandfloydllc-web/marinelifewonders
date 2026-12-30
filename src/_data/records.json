@@ -187,16 +187,20 @@
     "id": "deepest-turtle-dive",
     "record": "Deepest dive by a turtle",
     "holder": "Leatherback sea turtle",
-    "figure": "4,199 feet (1,280 m)",
-    "p": "Most of its dives are far shallower.",
+    "figure": "4,409 feet (1,344 m)",
+    "p": "The Nature Conservancy reported it in 2024. It comes from a tag on a female from the Solomon Islands, accurate to within 48 feet (14.5 m). The deepest dive in a scientific paper is 4,199 feet (1,280 m), from Doyle and others (2008). Most dives are far shallower.",
     "src": [
+     [
+      "The Nature Conservancy, 2024",
+      "https://blog.nature.org/2024/05/26/meet-the-leatherback-a-giant-deep-diving-migrant-of-the-open-seas/"
+     ],
      [
       "Doyle and others (2008), Endangered Species Research",
       "https://www.int-res.com/abstracts/esr/v4/n1-2/p23-31"
      ]
     ],
     "url": "/sea-turtles/leatherback-sea-turtle/",
-    "n": 1280
+    "n": 1344
    },
    {
     "id": "deepest-mammal-dive",
@@ -276,6 +280,10 @@
     "figure": "3 hours 42 minutes",
     "p": "One whale off North Carolina. It is the same kind that holds the mammal depth record.",
     "src": [
+     [
+      "Duke University, 2020",
+      "https://nicholas.duke.edu/node/25552"
+     ],
      [
       "Quick and others, 2020, Journal of Experimental Biology",
       "https://doi.org/10.1242/jeb.222109"

@@ -181,7 +181,7 @@ The leatherback page (`src/_includes/species-leatherback-sea-turtle.njk`) leads 
 - The A to Z list, the sea turtles index and the compare tool read the largest "feet" figure from each animal's "Length" quick fact. The leatherback's is its typical adult length, 6.5 feet from nose to tail, and the record sits in a separate "Largest on record" fact, so that those pages compare ordinary adults. Its `lengthNote` in `turtles.json` ("typical adult, nose to tail") is shown beside the figure wherever it appears.
 - A bar can carry a short outlined `tag` of one or two words, which never breaks across lines, or a longer `sub` line, shown in plain text under the name.
 - Every phone number in the who-to-call table is a `tel:` link with the class `tel`, which also keeps the number on one line. The numbers come from `src/_data/rescue.json` (see Act now guides).
-- The record turtle's weight is 2,016 pounds (914 kg) on every page, from the original report (Morgan, 1989). The deepest dive is 4,199 feet (1,280 m) on every page, from Doyle and others (2008).
+- The record turtle's weight is 2,016 pounds (914 kg) on every page, from the original report (Morgan, 1989). The deepest dive is 4,409 feet (1,344 m), from a tag, reported by The Nature Conservancy in 2024. The deepest in a scientific paper is 4,199 feet (1,280 m), from Doyle and others (2008). Give both, and say which is which. Never call the second one the deepest of any turtle or reptile.
 
 ### Hard-shelled turtle pages
 
@@ -450,8 +450,9 @@ Four pages share one set of facts, so that they cannot disagree: `/sea-turtles/`
 | The pop-up that shows a meaning | the script in `src/_includes/base.njk` |
 | The list of tools, and the numbers in their previews | `src/_data/toolsPage.js` |
 
-- **Records.** `n` is the number the bar is drawn from, in the group's own unit. It must match `figure`. Keep the words "Never try this in water" and their two sources beside the breath timer. Nothing typed there is sent or saved.
+- **Records.** `n` is the number the bar is drawn from, in the group's own unit. It must match `figure`. Keep the words "Never try this in water", the reason and its two sources above the Start button. The timer stops itself at 2 minutes and says "Time to breathe." Never show a longer result. Nothing typed there is sent or saved.
 - **A glossary word** needs `id`, `term`, `def`, `src` and `kind`. `match` lists the forms to look for in the guides. The first one on each page gets a dotted line, in paragraphs and lists only. Without JavaScript the dotted word is a plain link to the glossary.
+- **`also`** is a second source, where one does not cover the whole meaning.
 - **`lookup: true`** marks a word that no guide uses. `npm run check` fails if a word is neither linked nor marked, or is both. If you change a guide's text and the check complains, add or remove the mark.
 - **`near`, `notBefore` and `notAfter`** stop a wrong meaning. "Endangered" shows the Red List's meaning, so it is never dotted where the page means a country's own law. Test a new word that has two meanings the same way.
 - **`say`** is how to say the word, with the loud part in capitals. Give it only when a dictionary we have read shows it, and name that page in `saySrc`. Otherwise leave it out.

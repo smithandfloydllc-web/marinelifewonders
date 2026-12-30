@@ -459,18 +459,17 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 
 ## Records, glossary and tools (checked 29 December 2026)
 
-**Nothing was asked of NOAA.** Every NOAA fact on these pages was already on the site.
+**Nothing was asked of NOAA by our tool.** Every NOAA fact on these pages was already on the site, except the sea turtle part of "stranding" (below).
 
 **Records, new sources read:** Broderick and others (2007) and Guinness World Records on the loggerhead's 10.2-hour dive; Trinity College Dublin on the basking shark; the American Red Cross and the Royal Life Saving Society UK on holding your breath in water.
 
-**Records, not read again in full this time.** All three were on the site already.
-- The leatherback's 1,280 m. The abstract of Doyle and others (2008) says "300-1250 m". The 1,280 m is from the full paper.
-- The Cuvier's beaked whale's 222 minutes. The abstract of Quick and others (2020) does not give it, and journals.biologists.com now refuses our tool.
-- The leatherback's 86.5 minutes (López-Mendilaharsu and others, 2009). No second copy was found.
+**Dive records**
+- The leatherback's deepest dive is now the 1,344 m that The Nature Conservancy reported in 2024 (blog.nature.org, read). The female was tagged in the Solomon Islands in December 2023, and the tag is accurate to within 14.5 m. It has the older 1,280 m as the previous record.
+- The 1,280 m is from the full paper by Doyle and others (2008). It was not read again in full this time: its abstract says "300-1250 m".
 
 **Glossary, not confirmed**
 - No dictionary page we could open shows how to say xenophyophore, arribada or fibropapillomatosis, so they have no sound. For CITES only a charity's page gives one, so it has none either.
 - Cnidarian follows the American Heritage Dictionary. The University of Hawaiʻi says it another way.
 - Estuary, seine and eutrophication follow Dictionary.com.
-- The meaning of "stranding" rests on slides from a Marine Mammal Commission meeting.
+- The meaning of "stranding" follows 16 U.S.C. 1421h(6), which covers marine mammals only, and for sea turtles NOAA Fisheries, read by the owner in a browser search on 29 December 2026.
 - Diatom, polyp and symbiosis were researched and left out, because no guide uses them.

@@ -2079,15 +2079,19 @@
  {
   "id": "stranding",
   "term": "Stranding",
-  "def": "When a sea animal is on the shore, or stuck in the water, and cannot get back to its normal life. Dead animals that wash ashore are counted too.",
+  "def": "When a sea animal is found dead, or alive and in trouble, on shore or in the water. A live whale, dolphin or seal counts if it is stuck on shore, needs care there, or cannot get back to its habitat. A live sea turtle counts if it is hurt, sick or acting strangely.",
   "match": [
    "strandings",
    "stranding",
    "stranded"
   ],
   "src": [
-   "Marine Mammal Commission meeting slides, stranding response (PDF)",
-   "https://www.mmc.gov/wp-content/uploads/Schofield_2019_04_11_TDS_MMC_.pdf"
+   "US law on marine mammals, 16 U.S.C. 1421h(6)",
+   "https://www.law.cornell.edu/uscode/text/16/1421h"
+  ],
+  "also": [
+   "NOAA Fisheries, understanding strandings",
+   "https://www.fisheries.noaa.gov/insight/understanding-marine-wildlife-stranding-and-response"
   ],
   "kind": "threat",
   "see": [

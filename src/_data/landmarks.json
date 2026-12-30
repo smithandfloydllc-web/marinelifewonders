@@ -106,16 +106,20 @@
    "ft": 3300
   },
   {
-   "d": 1280,
+   "d": 1344,
    "name": "Deepest leatherback turtle dive",
    "short": "Leatherback dive",
-   "note": "A tagged leatherback dived to 4,199 feet (1,280 m), deeper than any other turtle.",
+   "note": "The Nature Conservancy reported this dive to 4,409 feet (1,344 m) in 2024, from a tag on a female from the Solomon Islands. The deepest in a scientific paper is 4,199 feet (1,280 m).",
    "src": [
+    "The Nature Conservancy, 2024",
+    "https://blog.nature.org/2024/05/26/meet-the-leatherback-a-giant-deep-diving-migrant-of-the-open-seas/"
+   ],
+   "also": [
     "Doyle and others, 2008",
     "https://www.int-res.com/abstracts/esr/v4/n1-2/p23-31"
    ],
    "url": "/sea-turtles/leatherback-sea-turtle/",
-   "ft": 4199
+   "ft": 4409
   },
   {
    "d": 2086,
@@ -382,9 +386,9 @@
    "ft": 3300
   },
   {
-   "d": 1280,
+   "d": 1344,
    "name": "Leatherback dive",
-   "ft": 4199
+   "ft": 4409
   },
   {
    "d": 2992,
