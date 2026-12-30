@@ -201,6 +201,13 @@ for (const f of files) {
   }
 }
 
+// The book finder never favors our own book: it may be the answer to one set of answers at most, and its card must name another publisher's book.
+const picks = JSON.parse(fs.readFileSync('src/_data/bookPicks.json', 'utf8')), answers = picks.questions.flatMap((a) => a.opts.flatMap((q) => q.opts.map((o) => o[2])));
+for (const id of answers) if (!picks.books[id]) errors.push(`bookPicks.json: no book called ${id}`);
+const mine = Object.keys(picks.books).filter((id) => picks.books[id].ours);
+if (answers.filter((id) => mine.includes(id)).length > 1) errors.push('bookPicks.json: our own book is the answer more than once');
+for (const id of mine) if (!picks.books[picks.books[id].alt] || picks.books[picks.books[id].alt].ours) errors.push(`bookPicks.json: ${id} is ours and names no book from another publisher`);
+
 // Permanent redirects (MOVED in worker.js).
 const moved = [...(fs.readFileSync('worker.js', 'utf8').match(/const MOVED = \{([\s\S]*?)\n\};/) || [, ''])[1].matchAll(/'([^']+)': '([^']+)'/g)];
 if (!moved.length) errors.push('worker.js: no redirects found in MOVED');

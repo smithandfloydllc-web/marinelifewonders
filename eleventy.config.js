@@ -193,6 +193,8 @@ export default function (eleventyConfig) {
   // Visible book links carry the Amazon Associates ID (site.json: amazonTag). Structured data keeps the plain
   // `amazon` URL above, and scripts/check.mjs fails the build if the two are mixed up.
   eleventyConfig.addFilter('amazonLink', (asin) => `${amazon(asin)}?tag=${siteData.amazonTag}`);
+  // Other publishers' books are looked up by ISBN: a search page never breaks, and finds every format on sale.
+  eleventyConfig.addFilter('amazonFind', (isbn) => `https://www.amazon.com/s?k=${isbn}&i=stripbooks&tag=${siteData.amazonTag}`);
   eleventyConfig.addFilter('bookBySlug', (books, slug) => books.find((b) => b.slug === slug));
   // A rescue number or address from src/_data/rescue.json, as a link to tap, followed by its "press" text if it has one: {{ rescue.contacts["bdmlr"] | contact | safe }}.
   eleventyConfig.addFilter('contact', (c) => (c.tel ? `<a class="tel" href="tel:${c.tel}">${c.show}</a>${c.press ? `, <span class="tel-press">${c.press.charAt(0).toLowerCase()}${c.press.slice(1)}</span>` : ''}` : `<a class="tel" href="mailto:${c.email}">${c.email}</a>`));

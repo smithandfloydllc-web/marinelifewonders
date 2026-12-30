@@ -413,5 +413,45 @@
   "small": true,
   "page": "https://oceanexplorer.noaa.gov/multimedia/daily-image-media-20210117/",
   "pos": "50% 50%"
+ },
+ "aristotle": {
+  "alt": "An engraved portrait of Aristotle in profile, bearded and wearing a cap and a fur collar",
+  "caption": "Aristotle, as an engraver in the 1600s pictured him.",
+  "credit": "Wellcome Collection",
+  "license": "Public domain",
+  "small": true,
+  "cropped": true,
+  "page": "https://wellcomecollection.org/works/gsny2r5d",
+  "pos": "50% 40%"
+ },
+ "darwin-reefs-1842": {
+  "alt": "An engraving of a tall rock peak with palm trees, ringed by a lagoon and a low reef",
+  "caption": "The picture that opens Darwin’s 1842 book: a peak inside a ring of reef.",
+  "credit": "Wellcome Collection",
+  "license": "Public domain",
+  "small": true,
+  "cropped": true,
+  "page": "https://wellcomecollection.org/works/y2wwchag",
+  "pos": "50% 50%"
+ },
+ "challenger-fish-1887": {
+  "alt": "A detailed drawing of a deep-sea fish with a large eye, a chin barbel and a long tapering tail",
+  "caption": "One of the deep-sea fish in the Challenger reports, drawn for the volume of 1887.",
+  "credit": "Challenger report, volume 22, on the Internet Archive",
+  "license": "Public domain",
+  "small": true,
+  "cropped": true,
+  "page": "https://archive.org/details/reportonscientif22grea",
+  "pos": "50% 50%"
+ },
+ "rachel-carson-1952": {
+  "alt": "Rachel Carson and a colleague wade knee-deep in clear shallow water, bending to collect sea life",
+  "caption": "Rachel Carson, right, and Bob Hines at work in Florida, about 1952.",
+  "credit": "US Fish and Wildlife Service",
+  "license": "Public domain",
+  "small": true,
+  "cropped": true,
+  "page": "https://www.fws.gov/media/rachel-carson-bob-hines-conducts-marine-biology-research",
+  "pos": "50% 40%"
  }
 }

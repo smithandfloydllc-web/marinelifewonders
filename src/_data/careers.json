@@ -1,0 +1,866 @@
+{
+ "stages": [
+  {
+   "id": "school",
+   "name": "In high school"
+  },
+  {
+   "id": "degree",
+   "name": "Studying for a degree"
+  },
+  {
+   "id": "graduate",
+   "name": "Just graduated"
+  },
+  {
+   "id": "change",
+   "name": "Changing career"
+  }
+ ],
+ "countries": [
+  {
+   "id": "us",
+   "name": "United States",
+   "steps": {
+    "school": [
+     {
+      "do": "Join an ocean science team",
+      "text": "Four or five students and a coach enter as a team. Most regional events are in February and March, and there is an online one for schools far from any of them.",
+      "url": "https://nosb.org/",
+      "prog": "National Ocean Sciences Bowl",
+      "when": "Teams sign up from September. The online event closes in January.",
+      "who": "Grades 9 to 12, homeschoolers included",
+      "src": ""
+     },
+     {
+      "do": "Spend part of a summer at a marine lab",
+      "text": "Four weeks in Alabama with boats, lab work and a project of your own. Thirty students get in, and there are scholarships.",
+      "url": "https://www.disl.edu/dhp/summer-camps/marine-science-class/",
+      "prog": "Residential Marine Science Class, Dauphin Island Sea Lab",
+      "when": "Opens in January, closes April 1",
+      "who": "Students going into grades 9 to 12",
+      "src": ""
+     },
+     {
+      "do": "Get paid summer work outdoors",
+      "text": "Crews work on trails, streams and wildlife habitat at national parks, refuges and fish hatcheries. Most go home each night, so look for one near you.",
+      "url": "https://www.nps.gov/subjects/youthprograms/ycc.htm",
+      "prog": "Youth Conservation Corps",
+      "when": "Opens in late January or early February",
+      "who": "Ages 15 to 18, living permanently in the US",
+      "src": ""
+     }
+    ],
+    "degree": [
+     {
+      "do": "Apply for a paid summer of research",
+      "text": "The National Science Foundation pays for summer places at labs across the country. You apply to each lab. This one is at the University of Delaware and comes with pay, housing and help with travel.",
+      "url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-sciences-summer-program/",
+      "prog": "Research Experiences for Undergraduates, marine sciences",
+      "when": "Closes in February",
+      "who": "Undergraduates, community college included; US citizens and permanent residents",
+      "src": ""
+     },
+     {
+      "do": "Try for a summer at Woods Hole",
+      "text": "You work on your own ocean science or engineering project beside a scientist.",
+      "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
+      "prog": "Summer Student Fellowship, Woods Hole Oceanographic Institution",
+      "when": "Opens in December, closes February 1",
+      "who": "Students who will have finished their junior year",
+      "src": ""
+     },
+     {
+      "do": "Learn the technical side at sea",
+      "text": "You help the technicians who run the equipment on research ships, for 2 to 10 weeks. You need no time at sea to apply.",
+      "url": "https://www.unols.org/unols-mate-marine-technical-internship-program",
+      "prog": "UNOLS-MATE Marine Technical Internship",
+      "when": "Closes in January",
+      "who": "Age 18 or over, at a US college or just finished; US citizens, nationals and permanent residents",
+      "src": ""
+     }
+    ],
+    "graduate": [
+     {
+      "do": "Work as a fishery observer",
+      "text": "You live on a fishing boat and record what it catches. Training comes first. The hours are long, the seas are rough and the bunks are shared, and it is real field data on your record.",
+      "url": "https://www.saltwaterinc.com/working-as-an-observer/",
+      "prog": "Fishery observer jobs, Saltwater Inc., one of the companies that hires",
+      "when": "All year, as jobs come up",
+      "who": "NOAA Fisheries looks for a bachelor’s degree in biology; each program sets its own rules",
+      "src": ""
+     },
+     {
+      "do": "Take an internship while you look",
+      "text": "Three to four months in the Florida Keys, teaching the public and helping with conservation work. Housing and a small monthly payment are included.",
+      "url": "https://www.reef.org/internship",
+      "prog": "REEF Marine Education and Conservation Internship",
+      "when": "Closes February 1 for summer, May 1 for fall, September 1 for spring",
+      "who": "Two years of college or more",
+      "src": ""
+     },
+     {
+      "do": "Ask for the money for a master’s or PhD",
+      "text": "It pays for three years of graduate study. You can apply before you have a place. Marine biology is one of its listed fields.",
+      "url": "https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program/nsf26-526/solicitation",
+      "prog": "NSF Graduate Research Fellowship",
+      "when": "The call comes out in late summer and closes in October",
+      "who": "US citizens, nationals and permanent residents, up to the first year of graduate study",
+      "src": ""
+     }
+    ],
+    "change": [
+     {
+      "do": "Try real survey work first",
+      "text": "Volunteers on the Pacific coast walk one beach a month and record the seabirds that wash up. The training is online or in person, and it shows you what careful field data feels like.",
+      "url": "https://coasst.org/join-our-team/",
+      "prog": "COASST, University of Washington",
+      "when": "All year",
+      "who": "Anyone who can reach an ocean beach from northern California to Alaska",
+      "src": ""
+     },
+     {
+      "do": "Fill the gaps in your science",
+      "text": "A certificate can add the biology that government jobs ask for, without a second degree. This one is taught on campus and online, and has a course on marine mammals.",
+      "url": "https://fwcs.oregonstate.edu/undergrad-certificate",
+      "prog": "Fisheries, Wildlife, and Conservation Sciences Certificate, Oregon State University",
+      "when": "",
+      "who": "People who already have a bachelor’s degree in anything",
+      "src": ""
+     },
+     {
+      "do": "Look at jobs that need no science degree",
+      "text": "State agencies hire seasonal technicians to count fish and take samples. This Alaska job asks for a high school diploma or a few months of related work. Search your own state for the same title.",
+      "url": "https://www.governmentjobs.com/careers/alaska/jobs/newprint/5420471",
+      "prog": "Fish and Wildlife Technician 2, Alaska",
+      "when": "Varies. In 2026 it was open for ten days, from July 28.",
+      "who": "In 2026 it took Alaska residents only",
+      "src": ""
+     }
+    ]
+   },
+   "jobs": [
+    [
+     "Wildlife biologist or fisheries biologist",
+     "runs surveys and writes reports.",
+     "Bachelor’s degree to start."
+    ],
+    [
+     "Biological technician",
+     "takes samples, runs lab equipment, keeps records.",
+     "Usually a bachelor’s degree."
+    ],
+    [
+     "Fishery observer",
+     "records the catch on fishing boats.",
+     "Usually a science degree, then training."
+    ],
+    [
+     "Fish and wildlife technician",
+     "counts fish and collects samples, by the season.",
+     "Often a high school diploma."
+    ],
+    [
+     "Marine technician",
+     "keeps the science equipment running on research ships.",
+     "A two-year or four-year degree helps."
+    ]
+   ],
+   "pay": [
+    [
+     "Zoologists and wildlife biologists",
+     "$76,780 a year in the middle; most earn $49,100 to $126,440",
+     "Marine biologists are counted in this group. May 2025.",
+     "Bureau of Labor Statistics",
+     "https://www.bls.gov/ooh/life-physical-and-social-science/zoologists-and-wildlife-biologists.htm"
+    ],
+    [
+     "Biological technicians",
+     "$57,510 a year in the middle; most earn $40,330 to $84,940",
+     "All fields, medical labs included. May 2025.",
+     "Bureau of Labor Statistics",
+     "https://www.bls.gov/ooh/life-physical-and-social-science/biological-technicians.htm"
+    ]
+   ],
+   "odds": "About 19,500 people worked as zoologists and wildlife biologists in 2025, in the whole country, and marine biologists are only some of them. About 1,400 places open each year, mostly because someone left (<a href=\"https://www.bls.gov/ooh/life-physical-and-social-science/zoologists-and-wildlife-biologists.htm\">Bureau of Labor Statistics</a>). Seasonal state jobs in Oregon usually last 3 to 10 months (<a href=\"https://naturalsciences.uoregon.edu/OIMB/undergraduate-programs/explore-careers\">Oregon Institute of Marine Biology</a>)."
+  },
+  {
+   "id": "canada",
+   "name": "Canada",
+   "steps": {
+    "school": [
+     {
+      "do": "Take the subjects universities ask for",
+      "text": "Dalhousie University, which has a marine biology degree, recommends biology, chemistry, calculus and English. In Quebec you go to CEGEP first, and universities ask for set courses there in biology, chemistry, math and physics.",
+      "url": "https://www.dal.ca/faculty/science/biology/marine-biology/programs.html",
+      "prog": "",
+      "when": "",
+      "who": "",
+      "src": "Dalhousie University"
+     },
+     {
+      "do": "Put your name in for a federal student job",
+      "text": "One application can be seen by more than 200 departments and agencies, and Fisheries and Oceans Canada is one that hires through it.",
+      "url": "https://www.canada.ca/en/public-service-commission/jobs/services/recruitment/students/federal-student-work-program.html",
+      "prog": "Federal Student Work Experience Program",
+      "when": "Open all year",
+      "who": "Full-time students, high school included; citizens and permanent residents come first",
+      "src": ""
+     },
+     {
+      "do": "Look for a funded summer job",
+      "text": "The government helps to pay for the wages, and environmental work is a priority for 2027. The jobs last 6 to 16 weeks and are listed on Job Bank.",
+      "url": "https://www.canada.ca/en/employment-social-development/news/2026/10/canada-summer-jobs-2027-application-period-for-employers-open-now-until-december-3-2026.html",
+      "prog": "Canada Summer Jobs",
+      "when": "Look from spring. Employers start to hear in April.",
+      "who": "Ages 15 to 30",
+      "src": ""
+     }
+    ],
+    "degree": [
+     {
+      "do": "Get paid to do research at your university",
+      "text": "It pays for 14 to 16 weeks of full-time research with a supervisor. You apply through your university, so ask its scholarship office early.",
+      "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/undergraduate-student-research-awards",
+      "prog": "Undergraduate Student Research Awards, NSERC",
+      "when": "Each university sets its own dates",
+      "who": "Citizens, permanent residents and protected persons who have finished first year",
+      "src": ""
+     },
+     {
+      "do": "Take a field course by the ocean",
+      "text": "Two to six weeks at a marine station on Vancouver Island, for university credit. Apply by the scholarship date to be considered for help with the cost.",
+      "url": "https://bamfieldmsc.com/education/how-to-apply/",
+      "prog": "University field courses, Bamfield Marine Sciences Centre",
+      "when": "Summer courses open in January; scholarship date February 21",
+      "who": "Students at any university, third year and up first",
+      "src": ""
+     },
+     {
+      "do": "Work part-time for a federal science team",
+      "text": "Federal departments hire students whose program includes research, during term as well as in summer.",
+      "url": "https://www.canada.ca/en/public-service-commission/jobs/services/recruitment/students/research-affiliate-program.html",
+      "prog": "Research Affiliate Program",
+      "when": "All year, job by job",
+      "who": "Full-time students; citizens and permanent residents come first",
+      "src": ""
+     }
+    ],
+    "graduate": [
+     {
+      "do": "Start with fisheries monitoring",
+      "text": "Companies hire people to check catches at the dock and at sea. This one, in British Columbia, trains its observers for government certification.",
+      "url": "https://www.archipelago.ca/careers",
+      "prog": "Dockside and at-sea observers, Archipelago Marine Research",
+      "when": "All year, as jobs come up",
+      "who": "",
+      "src": ""
+     },
+     {
+      "do": "Look for a first job with help from the government",
+      "text": "It helps employers to pay recent graduates for 6 to 12 months of environmental work. Past interns have studied fish and noise under water.",
+      "url": "https://youth-jeunesse.service.canada.ca/en/programs/a0b89da3-e4b3-411c-93bd-d29ae9c6a723",
+      "prog": "Science Horizons Youth Internship Program",
+      "when": "Places come up through the year, so keep checking",
+      "who": "Under 30, with a college, CEGEP or university qualification",
+      "src": ""
+     },
+     {
+      "do": "Ask for the money for a master’s",
+      "text": "It supports a research master’s at a Canadian university. You can apply before you have a place, but the university has its own date too.",
+      "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/canada-graduate-research-scholarship-masters-program",
+      "prog": "Canada Graduate Research Scholarship, Master’s",
+      "when": "Closes December 1",
+      "who": "Citizens, permanent residents and protected persons, usually with top grades",
+      "src": ""
+     }
+    ],
+    "change": [
+     {
+      "do": "Volunteer where the animals are",
+      "text": "Volunteers at a rescue center in Vancouver make fish formula and clean pools, one shift a week from July to early September. You will not handle animals at first.",
+      "url": "https://www.vammr.org/how-to-help/volunteer",
+      "prog": "Marine Mammal Rescue Centre, Vancouver",
+      "when": "Sign up now to hear when next summer opens",
+      "who": "Age 18 or over, able to lift 26 pounds (12 kg)",
+      "src": ""
+     },
+     {
+      "do": "Train for technical work",
+      "text": "A three-year diploma in St. John’s in marine biology, oceanography and sampling, with a work term. It leads to jobs such as aquatic science technician.",
+      "url": "https://www.mi.mun.ca/programs/marineenvironmental/",
+      "prog": "Marine Environmental diploma, Marine Institute",
+      "when": "Closes April 15, for a September start",
+      "who": "High school graduates, including people who have worked since",
+      "src": ""
+     },
+     {
+      "do": "Consider a job that needs no science degree",
+      "text": "Fishery officers protect fish and enforce the rules, at sea and on land. It is law enforcement: officers are armed and must pass fitness and security checks.",
+      "url": "https://www.dfo-mpo.gc.ca/career-carriere/enf-loi/recruitment-fo-ap-recrutement-eng.htm",
+      "prog": "Fishery Officer, Fisheries and Oceans Canada",
+      "when": "Closed in December 2026. Fill in the form to be told when it opens.",
+      "who": "Age 18 or over, with a high school diploma or related experience",
+      "src": ""
+     }
+    ]
+   },
+   "jobs": [
+    [
+     "Marine biologist",
+     "studies sea life and helps to manage it.",
+     "Bachelor’s degree; a master’s or PhD to lead research."
+    ],
+    [
+     "Fisheries technologist",
+     "runs field surveys and lab tests.",
+     "Two to three years of college."
+    ],
+    [
+     "Fisheries technician",
+     "helps to collect samples.",
+     "One to two years of college."
+    ],
+    [
+     "Dockside observer",
+     "checks and records catches.",
+     "Usually a college program."
+    ],
+    [
+     "Fishery officer",
+     "enforces fishing and habitat rules.",
+     "High school diploma, then federal training."
+    ]
+   ],
+   "pay": [
+    [
+     "Biologists of every kind",
+     "C$42.00 an hour in the middle, from C$26.75 to C$71.79",
+     "Marine biologist is one job title in the group. 2024 to 2025.",
+     "Job Bank",
+     "https://www.jobbank.gc.ca/marketreport/wages-occupation/2618/ca"
+    ],
+    [
+     "Biological technologists and technicians",
+     "C$28.85 an hour in the middle, from C$18.50 to C$42.31",
+     "2024 to 2025.",
+     "Job Bank",
+     "https://www.jobbank.gc.ca/marketreport/wages-occupation/3115/ca"
+    ]
+   ],
+   "odds": "Job Bank’s marine biologist page showed 18 jobs in the whole country on December 29, 2026 (<a href=\"https://www.jobbank.gc.ca/marketreport/summary-occupation/2618/ca\">Job Bank</a>). It rates the next three years “limited” for biologists in British Columbia and Quebec, and “moderate” in Nova Scotia (<a href=\"https://www.jobbank.gc.ca/marketreport/outlook-occupation/2618/ca\">outlook</a>). Of 33,201 people the federal public service hired from outside in 2025 to 2026, in every kind of work, 4,630 got permanent jobs (<a href=\"https://www.canada.ca/en/public-service-commission/services/publications/annual-reports/annual-report-2025-2026.html\">Public Service Commission</a>)."
+  },
+  {
+   "id": "uk",
+   "name": "United Kingdom",
+   "steps": {
+    "school": [
+     {
+      "do": "Ask your school about a week at Cefas",
+      "text": "Cefas is the UK government’s marine science agency. It runs one week of work experience each July, in Lowestoft and Weymouth. You cannot apply yourself, so ask your careers department whether your college takes part. In Northern Ireland, <a href=\"https://www.afbini.gov.uk/page/work-experience-placements-afbi\">AFBI</a> takes students from age 16; its placements are unpaid.",
+      "url": "https://www.cefas.co.uk/about-us/jobs/",
+      "prog": "Cefas Year 12 work experience",
+      "when": "Advertised around British Science Week. AFBI opens in October and February.",
+      "who": "Year 12 students at colleges that take part",
+      "src": ""
+     },
+     {
+      "do": "Keep biology, and join the Marine Biological Association",
+      "text": "A biology degree usually asks for two or three A levels, or equivalent, with biology among them (<a href=\"https://nationalcareers.service.gov.uk/job-profiles/biologist\">National Careers Service</a>). The association has a membership for people still at school.",
+      "url": "https://mymba.mba.ac.uk/membership/membership-frequently-asked-questions.html",
+      "prog": "Young Marine Biologist, Marine Biological Association",
+      "when": "All year",
+      "who": "Under 18; aimed at ages 12 to 18",
+      "src": ""
+     },
+     {
+      "do": "Apply to university",
+      "text": "One service, UCAS, handles full-time degrees across the UK. Some courses, such as those at Oxford and Cambridge, close in October.",
+      "url": "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications",
+      "prog": "UCAS application",
+      "when": "Opens in May. Most courses close in January (January 13, 2027, for the next year).",
+      "who": "Anyone applying for a full-time first degree",
+      "src": ""
+     }
+    ],
+    "degree": [
+     {
+      "do": "Spend a summer at the Marine Biological Association",
+      "text": "You plan a project with one of its researchers in Plymouth and are paid to do it, usually for six to eight weeks. Write to the researcher first.",
+      "url": "https://mymba.mba.ac.uk/member-homepage/discounts-and-bursaries/molly-spooner-studentship.html",
+      "prog": "Molly Spooner Studentship",
+      "when": "Closes in January (January 15, 2027)",
+      "who": "Undergraduates who are student members of the association",
+      "src": ""
+     },
+     {
+      "do": "Look for a paid research placement",
+      "text": "Universities advertise their own places, for six to ten weeks in summer, so dates differ. We give the dates for the group led by Southampton.",
+      "url": "https://ignite-dla.soton.ac.uk/research-experience-placements/",
+      "prog": "Research Experience Placements, Natural Environment Research Council",
+      "when": "Southampton’s open in late March. In 2026 they closed on April 20.",
+      "who": "Students on a first degree or integrated master’s",
+      "src": ""
+     },
+     {
+      "do": "Plan a year in industry",
+      "text": "If your course allows a placement year, Natural Resources Wales advertises places on its jobs page. In Northern Ireland, <a href=\"https://www.afbini.gov.uk/page/work-experience-placements-afbi\">AFBI</a> takes undergraduates for up to a year, unpaid.",
+      "url": "https://naturalresources.wales/about-us/jobs-apprenticeships-and-placements/early-careers-placements-apprenticeships-and-graduate-roles/?lang=en",
+      "prog": "Natural Resources Wales student placements",
+      "when": "Usually advertised from November to January",
+      "who": "Students on a degree, usually one with a placement year",
+      "src": ""
+     }
+    ],
+    "graduate": [
+     {
+      "do": "Try for a six-month paid internship",
+      "text": "The Crown Estate pays for full-time marine internships from June to December, in Cumbria, Lincolnshire, Wales, and London and Kent. Each program takes two people.",
+      "url": "https://www.thecrownestate.co.uk/careers/marine-internship-programmes",
+      "prog": "Crown Estate marine internships",
+      "when": "Opens in March, closes in April",
+      "who": "People who want to work in the marine environment",
+      "src": ""
+     },
+     {
+      "do": "Set an alert for government marine jobs",
+      "text": "Cefas posts its openings on Civil Service Jobs, where you can ask for an email when a new one appears. In December 2026 it listed a laboratory scientist and a laboratory support technician.",
+      "url": "https://www.cefas.co.uk/about-us/jobs/",
+      "prog": "Cefas jobs",
+      "when": "All year, as jobs come up",
+      "who": "Each job sets its own rules",
+      "src": ""
+     },
+     {
+      "do": "Look at a funded PhD",
+      "text": "A PhD is the usual way into research. This group’s partners include the National Oceanography Centre and the Marine Biological Association. You can study full-time or part-time.",
+      "url": "https://ignite-dla.soton.ac.uk/ignite-apply/",
+      "prog": "IGNITE funded PhDs, led by Southampton",
+      "when": "Closes in January (January 7, 2027)",
+      "who": "A 2:1 degree or equivalent",
+      "src": ""
+     }
+    ],
+    "change": [
+     {
+      "do": "Start recording sea life",
+      "text": "Volunteers record what lives around the coasts of Britain and Ireland. You can snorkel, search rock pools or walk the shore; you do not need to dive. It is a good test of your interest before you pay for a degree.",
+      "url": "https://www.seasearch.org.uk/volunteer/",
+      "prog": "Seasearch Observer course",
+      "when": "Courses ran from April to November in 2026",
+      "who": "Anyone",
+      "src": ""
+     },
+     {
+      "do": "Study part-time",
+      "text": "The marine science degree taught at SAMS, near Oban, can be done part-time over eight years, and it looks at other experience case by case. If you lack the usual grades, look first at an <a href=\"https://www.accesstohe.ac.uk/\">Access to Higher Education Diploma</a> in England or Wales, or <a href=\"https://swap-east.ed.ac.uk/join/am-i-eligible\">SWAP</a> in Scotland if you have no degree.",
+      "url": "https://uhi.ac.uk/en/courses/bsc-hons-marine-science/",
+      "prog": "BSc Marine Science, University of the Highlands and Islands",
+      "when": "Ask the college for its part-time dates",
+      "who": "",
+      "src": ""
+     },
+     {
+      "do": "Look at jobs that need no science degree",
+      "text": "Seagoing technician and scientific support jobs can be open to people without one. Another way in is a job as a <a href=\"https://nationalcareers.service.gov.uk/job-profiles/biologist\">laboratory technician</a>, training as a biologist while you work.",
+      "url": "https://www.prospects.ac.uk/job-profiles/marine-biologist/",
+      "prog": "",
+      "when": "",
+      "who": "",
+      "src": "Prospects"
+     }
+    ]
+   },
+   "jobs": [
+    [
+     "Laboratory support technician",
+     "supports the scientists in a marine laboratory.",
+     "Check each notice."
+    ],
+    [
+     "Research assistant",
+     "helps a research team, often on a fixed contract.",
+     "Usually a science degree."
+    ],
+    [
+     "Marine conservation officer",
+     "works to protect habitats and wildlife.",
+     "Usually a science degree."
+    ],
+    [
+     "Fishery data manager",
+     "looks after data on fish and catches.",
+     "Data skills."
+    ],
+    [
+     "Fishing vessel observer",
+     "estimates and samples the catch at sea.",
+     "Fisheries knowledge, sea training and a medical."
+    ]
+   ],
+   "pay": [
+    [
+     "Biological scientists of every kind",
+     "£45,962 a year in the middle; one in five earns under £30,070",
+     "Year to April 5, 2026, provisional.",
+     "Office for National Statistics",
+     "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14"
+    ],
+    [
+     "Laboratory technicians of every kind",
+     "£27,751 a year in the middle; one in five earns under £21,515",
+     "Year to April 5, 2026, provisional.",
+     "Office for National Statistics",
+     "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14"
+    ]
+   ],
+   "odds": "Research jobs are usually contracts of 6 to 36 months, and most people work through several before a permanent university job (<a href=\"https://www.prospects.ac.uk/job-profiles/marine-biologist/\">Prospects</a>). The University of Exeter tells its own students that competition for first jobs is high (<a href=\"https://www.exeter.ac.uk/students/careers/research/explore/employmentsectors/environmentconservationandecology/marinebiology/\">Exeter careers service</a>)."
+  },
+  {
+   "id": "ireland",
+   "name": "Ireland",
+   "steps": {
+    "school": [
+     {
+      "do": "Spend a week at the Marine Institute",
+      "text": "The Marine Institute is the state’s marine science agency. Its week of work experience is at Oranmore, Co. Galway, and Newport, Co. Mayo.",
+      "url": "https://marine.ie/site-area/news-events/press-releases/ty-students-dive-marine-science-marine-institute",
+      "prog": "Marine Institute Transition Year Programme",
+      "when": "Watch its news page; it does not give a fixed month",
+      "who": "Transition Year students from any school in Ireland",
+      "src": ""
+     },
+     {
+      "do": "Keep a lab science for your Leaving Cert",
+      "text": "The marine science degree at the University of Galway asks for math, English, Irish and a laboratory science: biology, chemistry, physics, computer science or agricultural science. Check what each course asks for before you choose subjects.",
+      "url": "https://www.universityofgalway.ie/courses/undergraduate-courses/marine-science.html",
+      "prog": "",
+      "when": "",
+      "who": "",
+      "src": "University of Galway"
+     },
+     {
+      "do": "Apply to college",
+      "text": "One office, the CAO, handles applications for first degrees.",
+      "url": "https://www.cao.ie/",
+      "prog": "CAO application",
+      "when": "Closes February 1",
+      "who": "Anyone applying for a first degree",
+      "src": ""
+     }
+    ],
+    "degree": [
+     {
+      "do": "Apply for a summer at the Marine Institute",
+      "text": "Summer work at the national marine research agency. The time to apply can be short: about two weeks in 2026.",
+      "url": "https://marine.ie/site-area/news-events/press-releases/marine-institute-welcomes-undergraduate-students-2026-summer",
+      "prog": "Marine Institute Summer Bursary Programme",
+      "when": "Opens in spring; in 2026, February 11 to 27",
+      "who": "Undergraduates who have finished two years of a relevant course",
+      "src": ""
+     },
+     {
+      "do": "Look for a season of fisheries research",
+      "text": "You help scientists to study fish and their habitats, with a lot of travel. In 2026 the agency hired 19 people.",
+      "url": "https://www.fisheriesireland.ie/careers/seasonal-opportunities",
+      "prog": "Seasonal Fisheries Research Assistant, Inland Fisheries Ireland",
+      "when": "Opened in February in 2026",
+      "who": "Read the notice for the rules, and check the start date against your exams",
+      "src": ""
+     },
+     {
+      "do": "Record whales and dolphins from the shore",
+      "text": "Reporting what you see, with careful notes, is good practice in telling species apart. The records go back to 1991.",
+      "url": "https://iwdg.ie/recording-schemes/",
+      "prog": "Irish Whale and Dolphin Group recording schemes",
+      "when": "All year",
+      "who": "Anyone",
+      "src": ""
+     }
+    ],
+    "graduate": [
+     {
+      "do": "Apply for a season with seabirds",
+      "text": "Wardens count and protect tern colonies from April to August. The 2027 job, in Co. Wexford, depends on the project winning its funding.",
+      "url": "https://birdwatchireland.ie/get-involved/jobs/",
+      "prog": "Tern Warden, Lady’s Island Lake, BirdWatch Ireland",
+      "when": "Opens in December (closes January 11, 2027). Its other seabird jobs closed in March in 2026.",
+      "who": "Read the job description for the skills it asks for",
+      "src": ""
+     },
+     {
+      "do": "Check the Marine Institute’s jobs page",
+      "text": "It hires scientists, analysts and technicians. The one job listed on December 29, 2026, was temporary and asked for three years in a lab, so a first job may have to be elsewhere.",
+      "url": "https://www.marine.ie/site-area/working-us/vacancies",
+      "prog": "Marine Institute vacancies",
+      "when": "All year, as jobs come up",
+      "who": "",
+      "src": ""
+     },
+     {
+      "do": "Look at a funded PhD",
+      "text": "A government scholarship for PhD students, of any nationality and any age. Each university runs its own call; these dates are for Trinity College Dublin.",
+      "url": "https://www.tcd.ie/graduatestudies/awards/empower/",
+      "prog": "Government of Ireland EMPOWER scholarships",
+      "when": "Opens in December, closes in January (January 29, 2027)",
+      "who": "A first or upper second class honors degree",
+      "src": ""
+     }
+    ],
+    "change": [
+     {
+      "do": "Train to help stranded dolphins",
+      "text": "One-day courses on helping a dolphin or small whale that is stranded alive. In 2026 they ran in Sligo, Clare, Kerry, Waterford and Cork. You work in water up to your waist.",
+      "url": "https://iwdg.ie/live-stranding-training/",
+      "prog": "Live Stranding Response Training, Irish Whale and Dolphin Group",
+      "when": "Courses ran from April to August in 2026",
+      "who": "Age 18 or over, fit, and comfortable in the sea",
+      "src": ""
+     },
+     {
+      "do": "Go back to study",
+      "text": "You can apply for the marine science degree at Galway as a mature student if you are 23 or over on January 1 of the year you start.",
+      "url": "https://www.universityofgalway.ie/courses/undergraduate-courses/marine-science.html",
+      "prog": "Mature entry, BSc Marine Science, University of Galway",
+      "when": "Apply through the CAO by February 1",
+      "who": "Age 23 or over",
+      "src": ""
+     },
+     {
+      "do": "Apply for a season as a fisheries officer",
+      "text": "Officers patrol rivers, lakes and coasts for about six months to protect fish from illegal fishing and pollution. The agency says it wants people from diverse backgrounds, and hired 47 in 2026.",
+      "url": "https://www.fisheriesireland.ie/news/media-releases/ifi-launches-new-recruitment-drive-for-66-seasonal-posts",
+      "prog": "Seasonal Fisheries Officer, Inland Fisheries Ireland",
+      "when": "Opens and closes in February",
+      "who": "Read the notice for the rules",
+      "src": ""
+     }
+    ]
+   },
+   "jobs": [
+    [
+     "Laboratory analyst",
+     "tests shellfish, fish and mud for pollution.",
+     "A science degree and lab experience."
+    ],
+    [
+     "Scientific and technical officer",
+     "does survey, field and data work.",
+     "A science degree."
+    ],
+    [
+     "Seasonal fisheries research assistant",
+     "collects data on fish and water.",
+     "See the notice."
+    ],
+    [
+     "Seasonal fisheries officer",
+     "patrols to protect fish.",
+     "See the notice."
+    ],
+    [
+     "Tern warden",
+     "counts and guards seabird colonies.",
+     "See the notice."
+    ]
+   ],
+   "pay": [
+    [
+     "Scientific and technical officer",
+     "€39,974 to €80,414 a year",
+     "New staff start at the bottom. February 2026.",
+     "Marine Institute",
+     "https://marine.ie/sites/default/files/MIFiles/Docs/HR/Final%20Job%20Description%20FEAS%20%20Post%209%20-%20STO%20Seafloor%20Integrity.pdf"
+    ],
+    [
+     "Laboratory analyst",
+     "€42,098 to €69,098 a year",
+     "New staff start at the bottom. January 2027 job.",
+     "Marine Institute",
+     "https://www.marine.ie/sites/default/files/MIFiles/Docs/HR/Final%20External-%20Job%20Description%20-%20LA%20WFD%20-%20Dec%202026%20to%20Jan%202027_0.pdf"
+    ],
+    [
+     "Seasonal fisheries jobs",
+     "from €32,299 a year, paid only for the months worked",
+     "February 2026.",
+     "Inland Fisheries Ireland",
+     "https://www.fisheriesireland.ie/news/media-releases/ifi-launches-new-recruitment-drive-for-66-seasonal-posts"
+    ]
+   ],
+   "odds": "The Marine Institute, the main state employer, had one job open on December 29, 2026, and it was temporary (<a href=\"https://www.marine.ie/site-area/working-us/vacancies\">vacancies page</a>). Inland Fisheries Ireland hired 66 temporary staff for the 2026 season (<a href=\"https://www.fisheriesireland.ie/news/media-releases/ifi-launches-new-recruitment-drive-for-66-seasonal-posts\">announcement</a>). BirdWatch Ireland’s 2026 seabird jobs depended on funding that was not yet confirmed (<a href=\"https://birdwatchireland.ie/get-involved/jobs/\">jobs page</a>)."
+  },
+  {
+   "id": "australia",
+   "name": "Australia",
+   "steps": {
+    "school": [
+     {
+      "do": "Apply for a summer of science",
+      "text": "Science visits and talks with students from around the country, in January, just before Year 12. There are scholarships.",
+      "url": "https://nysf.edu.au/how-to-apply/",
+      "prog": "National Youth Science Forum",
+      "when": "Opens in April",
+      "who": "Year 11 students",
+      "src": ""
+     },
+     {
+      "do": "Help survey a reef without diving",
+      "text": "Reef Life Survey counts the animals on reefs. Its divers need training and experience, but people who do not dive can help too.",
+      "url": "https://reeflifesurvey.com/how-to/",
+      "prog": "Reef Life Survey",
+      "when": "All year",
+      "who": "Ask first whether there is an age limit",
+      "src": ""
+     },
+     {
+      "do": "Apply to university through your state",
+      "text": "Each state or territory has its own center: UAC for New South Wales and the ACT, <a href=\"https://www.qtac.edu.au/key-info/\">QTAC</a> for Queensland, and others elsewhere.",
+      "url": "https://uac.edu.au/key-dates",
+      "prog": "UAC application",
+      "when": "UAC opens in April and closes in early February. QTAC opens in August.",
+      "who": "Year 12 students and other first-degree applicants",
+      "src": ""
+     }
+    ],
+    "degree": [
+     {
+      "do": "Join a research team in the break",
+      "text": "Ask what your own university offers. At the University of Queensland, students spend six weeks in summer or four in winter on a project, with a grant.",
+      "url": "https://employability.uq.edu.au/summer-winter-research",
+      "prog": "UQ Summer and Winter Research Programs",
+      "when": "Winter opens in March, summer in September",
+      "who": "University of Queensland students",
+      "src": ""
+     },
+     {
+      "do": "Volunteer for a turtle season",
+      "text": "Volunteers monitor flatback turtles in Western Australia from late November to late December. You need no experience, but you walk several kilometers (a few miles) a day in sand and heat.",
+      "url": "https://flatbacks.dbca.wa.gov.au/get-involved/volunteering",
+      "prog": "North West Shelf Flatback Turtle Conservation Program",
+      "when": "Opens in June. In 2025 it closed in September.",
+      "who": "Over 18",
+      "src": ""
+     },
+     {
+      "do": "Build up your dives",
+      "text": "Skilled volunteers count fish and other reef animals under water. You need an Advanced Open Water certificate and 50 logged dives.",
+      "url": "https://reeflifesurvey.com/how-to/",
+      "prog": "Reef Life Survey volunteer diver",
+      "when": "Takes names in October and November only",
+      "who": "Certified divers",
+      "src": ""
+     }
+    ],
+    "graduate": [
+     {
+      "do": "Add an honors year",
+      "text": "In Australia this is often a separate research year after a three-year degree, and it can lead to a PhD. You need an average of 75% and a supervisor who agrees, so write to people early.",
+      "url": "https://www.uow.edu.au/study/courses/bachelor-of-science-honours---smah/?major=44441",
+      "prog": "Honours in marine science, University of Wollongong",
+      "when": "Closes in December, or January through UAC",
+      "who": "Graduates of a three-year science degree",
+      "src": ""
+     },
+     {
+      "do": "Go to sea as a fisheries observer",
+      "text": "Observers record the catch, and any contact with protected species, on commercial fishing boats. The work is casual, it is paid by the day, and a trip can last three months.",
+      "url": "https://www.afma.gov.au/careers-us/observer-program",
+      "prog": "Fisheries Observer, Australian Fisheries Management Authority",
+      "when": "All year, through its temporary employment register",
+      "who": "Australian citizens who pass a medical",
+      "src": ""
+     },
+     {
+      "do": "Apply for a funded PhD",
+      "text": "The government pays for research degrees, and each university runs its own round. These dates are for Curtin University in Perth.",
+      "url": "https://www.curtin.edu.au/research/hdr-r-projects/central-scholarship-round-rtp-scholarship/",
+      "prog": "Research Training Program scholarship",
+      "when": "Opens July 1; first form due July 31",
+      "who": "Australian and international applicants",
+      "src": ""
+     }
+    ],
+    "change": [
+     {
+      "do": "Try a week on a turtle beach",
+      "text": "Most volunteers stay one week. The work is at night, in heat and humidity, and you are trained first.",
+      "url": "https://flatbacks.dbca.wa.gov.au/get-involved/volunteering",
+      "prog": "North West Shelf Flatback Turtle Conservation Program",
+      "when": "Opens in June. In 2025 it closed in September.",
+      "who": "Over 18, from any background",
+      "src": ""
+     },
+     {
+      "do": "Take a practical course",
+      "text": "A certificate that can lead to work as a park ranger, in a year or less, instead of a degree.",
+      "url": "https://tafeqld.edu.au/course/17/17702/certificate-iii-in-conservation-and-ecosystem-management",
+      "prog": "Certificate III in Conservation and Ecosystem Management, TAFE Queensland",
+      "when": "Several start dates a year, the first in January",
+      "who": "Year 10 or equivalent",
+      "src": ""
+     },
+     {
+      "do": "Look at sea work that needs no degree",
+      "text": "For fisheries observers, a certificate, a degree or relevant experience will all help, and none is a must (<a href=\"https://www.afma.gov.au/sites/default/files/2025-04/Position-Description-APS-2-Fisheries-Observers.docx\">job description</a>). Think hard about the conditions: cold, wet and cramped, for up to three months.",
+      "url": "https://www.afma.gov.au/careers-us/observer-program",
+      "prog": "Fisheries Observer, Australian Fisheries Management Authority",
+      "when": "All year, through its temporary employment register",
+      "who": "Australian citizens who pass a medical",
+      "src": ""
+     }
+    ]
+   },
+   "jobs": [
+    [
+     "Marine biologist",
+     "studies sea life and its habitats.",
+     "A bachelor’s degree or equal experience."
+    ],
+    [
+     "Fisheries observer",
+     "records catches at sea.",
+     "Citizenship and a medical."
+    ],
+    [
+     "Fisheries officer",
+     "checks boats, gear, licenses and catches.",
+     "Each state sets its rules."
+    ],
+    [
+     "Environmental scientist",
+     "studies habitats, pollution and the effects of building.",
+     "Usually a science degree."
+    ],
+    [
+     "Aquaculture worker",
+     "feeds and grades fish and checks the water.",
+     "A certificate can help."
+    ]
+   ],
+   "pay": [
+    [
+     "Life scientists, marine biologists among them",
+     "A$1,544 a week in the middle, full-time",
+     "May 2025.",
+     "Jobs and Skills Australia",
+     "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2345-life-scientists"
+    ],
+    [
+     "Environmental scientists",
+     "A$1,953 a week in the middle, full-time",
+     "May 2025.",
+     "Jobs and Skills Australia",
+     "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2343-environmental-scientists"
+    ],
+    [
+     "Fisheries observers",
+     "A$316.53 to A$376.51 a day, plus an allowance at sea",
+     "April 2025.",
+     "Australian Fisheries Management Authority",
+     "https://www.afma.gov.au/sites/default/files/2025-04/Position-Description-APS-2-Fisheries-Observers.docx"
+    ]
+   ],
+   "odds": "The 2021 census found about 410 marine biologists in the whole country by the <a href=\"https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-osca/244634-marine-biologist\">newest way of sorting jobs</a>, or 760 by the <a href=\"https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/234516-marine-biologists\">older one</a>. In a 2025 survey of 334 researchers early in their careers, in all sciences, 55% were on fixed-term contracts (<a href=\"https://science.org.au/sites/default/files/2026-05/EMCR%20Survey%20Report%20V6.pdf\">Australian Academy of Science</a>)."
+  }
+ ]
+}

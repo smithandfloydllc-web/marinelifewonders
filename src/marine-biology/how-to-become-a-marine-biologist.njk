@@ -3,79 +3,66 @@ layout: base.njk
 kind: article
 title: "How to Become a Marine Biologist: Education, Skills, Pay and Outlook"
 metaTitle: "How to Become a Marine Biologist (Steps, Pay, Outlook) | Marine Life Wonders"
-description: "How to become a marine biologist: the degrees you need, the experience and skills employers look for, and the latest US pay and job outlook figures from the Bureau of Labor Statistics."
+description: "Pick your country and your stage and get your next three steps: named programs, the months they open and close, real job titles and official pay in the US, Canada, the UK, Ireland and Australia."
 aboutName: "Marine biologist"
 aboutWiki: "https://en.wikipedia.org/wiki/Marine_biology"
-faq:
-  - ["What degree do you need to be a marine biologist?", "A bachelor's degree is the usual starting point, typically in biology, zoology, wildlife biology or a related field. A master's may be needed for higher-level jobs, and a PhD is typically needed to lead research projects."]
-  - ["How much do marine biologists make?", "The Bureau of Labor Statistics does not track marine biologists separately. It counts them with zoologists and wildlife biologists, whose median pay was $76,780 a year in May 2025."]
-  - ["How long does it take to become a marine biologist?", "About four years for a bachelor's degree, which qualifies you for entry-level jobs. Research roles usually need a master's or PhD on top of that."]
-  - ["Is marine biology a growing field?", "Modestly. The Bureau of Labor Statistics projects 4 percent growth for zoologists and wildlife biologists from 2025 to 2035, about as fast as average, with about 1,400 openings a year."]
+modified: 2026-12-29
+reviewed: 2026-12-29
 permalink: /marine-biology/how-to-become-a-marine-biologist/
 ---
-{% set b = books | bookBySlug("marine-biology") %}
+{% set pageReviewed = reviewed | isoDay %}
+{% set b = books | bookBySlug("marine-biology") %}{% set C = careers %}
+{% macro step(s) %}<li class="plan-step">
+  <h4>{{ s.do }}</h4>
+  {% if s.prog %}<p class="plan-prog"><a href="{{ s.url }}">{{ s.prog }}</a><span class="sheet-only plan-web"> {{ s.url.split("/")[2] | replace("www.", "") }}</span></p>{% endif %}
+  {% if s.when %}<p class="plan-when"><b>When</b> {{ s.when }}</p>{% endif %}
+  {% if s.who %}<p class="plan-who"><b>For</b> {{ s.who }}</p>{% endif %}
+  <p>{{ s.text | safe }}{% if not s.prog %} (<a href="{{ s.url }}">{{ s.src }}</a>){% endif %}</p>
+</li>{% endmacro %}
 <article class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-biology/">Marine biology</a> › How to become a marine biologist</nav>
-  <p class="eyebrow eyebrow--dark">Career guide</p>
+  <p class="eyebrow eyebrow--dark">Career planner</p>
   <h1>How to become a marine biologist</h1>
-  <p class="lead">Most marine biologists start with a bachelor's degree in biology or a related science, build experience through internships, volunteering or field jobs, and learn statistics and data skills. A master's degree opens higher-level jobs, and a PhD is usually needed to lead research (<a href="https://www.bls.gov/ooh/life-physical-and-social-science/zoologists-and-wildlife-biologists.htm">US Bureau of Labor Statistics</a>).</p>
+  <p class="lead">Most people start with a science degree and a lot of hands-on experience. The jobs are few and many are short-term. Pick your country and stage for your next three steps.</p>
   </header>
   <div class="species-grid">
     <div class="species-main">
-      <h2>Pay and job outlook</h2>
-      <p>The US Bureau of Labor Statistics (BLS) does not have a separate category for marine biologists. It counts them with zoologists and wildlife biologists, the group that includes scientists who study fish and other ocean wildlife. Its latest figures:</p>
-      <table class="facts">
-        <tbody>
-          <tr><th scope="row">Median pay</th><td>$76,780 a year ($36.91 an hour), May 2025</td></tr>
-          <tr><th scope="row">Typical entry-level education</th><td>Bachelor's degree</td></tr>
-          <tr><th scope="row">Jobs</th><td>About 19,500 in 2025</td></tr>
-          <tr><th scope="row">Job outlook</th><td>4% growth from 2025 to 2035 (about as fast as average), or about 700 more jobs</td></tr>
-          <tr><th scope="row">Openings each year</th><td>About 1,400, many from people retiring or changing careers</td></tr>
-        </tbody>
-      </table>
-      <p class="source-note">Source: <a href="https://www.bls.gov/ooh/life-physical-and-social-science/zoologists-and-wildlife-biologists.htm">BLS Occupational Outlook Handbook, Zoologists and Wildlife Biologists</a>.</p>
+      <section class="plan" id="plan" aria-labelledby="plan-h">
+        <div class="finder-controls js-only">
+          <label>Country <select id="plan-country">{% for c in C.countries %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+          <label>Where are you now? <select id="plan-stage">{% for s in C.stages %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+        </div>
+        <div class="js-print" id="plan-now">
+          <h2 id="plan-h" role="status">Your next three steps</h2>
+          <ol class="plan-steps" id="plan-steps"></ol>
+          <div id="plan-facts"></div>
+          <p class="plan-foot sheet-only">Read on December 29, 2026. Dates move, so check each program’s own page. marinelifewonders.com/marine-biology/how-to-become-a-marine-biologist/</p>
+        </div>
+        <p class="see-buttons js-only"><button type="button" class="button button--ghost" id="plan-print">Print my plan on one page</button></p>
+      </section>
+      <p class="nojs-only">Every plan is below, country by country.</p>
+      <p class="source-note">Months are from each program’s own page, read December 29, 2026. They move a little each year, so check before you count on one. Your choices are not sent or saved.</p>
 
-      <h2>Step 1: Build a broad science base in school</h2>
-      <p>Take biology, chemistry, math and as much statistics as you can. Don't narrow too soon: NOAA Fisheries advises students to keep their options open, warning that specializing too early can limit choices later (<a href="https://www.fisheries.noaa.gov/insight/looking-career-marine-life-look-noaa">NOAA Fisheries</a>). Our <a href="/start-here/">Start here</a> path is a good way to learn the basics of ocean life alongside school science.</p>
+      <div class="plan-all">
+      <h2 id="all">Every plan, by country</h2>
+      {% for c in C.countries %}<details class="see-fold" id="plan-{{ c.id }}"><summary>{{ c.name }}</summary>
+        {% for s in C.stages %}<section data-plan="{{ c.id }}-{{ s.id }}"><h3>{{ s.name }}</h3>
+        <ol class="plan-steps">{% for x in c.steps[s.id] %}{{ step(x) }}{% endfor %}</ol></section>{% endfor %}
+        <div data-facts="{{ c.id }}">
+          <h3 class="plan-sub">Jobs to search for</h3>
+          <ul class="plan-jobs">{% for j in c.jobs %}<li><b>{{ j[0] }}</b>: {{ j[1] }} <span class="plan-need">{{ j[2] }}</span></li>{% endfor %}</ul>
+          <h3 class="plan-sub">What it pays</h3>
+          <ul class="plan-pay">{% for p in c.pay %}<li><b>{{ p[0] }}</b>: {{ p[1] }}. {{ p[2] }} (<a href="{{ p[4] }}">{{ p[3] }}</a>)</li>{% endfor %}</ul>
+          <h3 class="plan-sub">How hard is it?</h3>
+          <p class="plan-odds">{{ c.odds | safe }}</p>
+        </div>
+      </details>{% endfor %}
+      </div>
 
-      <h2>Step 2: Earn a bachelor's degree</h2>
-      <p>A bachelor's degree in biology, zoology, wildlife biology or natural resources is the typical starting point. Expect lab and field work, plus math and statistics (<a href="https://www.bls.gov/ooh/life-physical-and-social-science/zoologists-and-wildlife-biologists.htm">BLS</a>). A degree in marine biology itself helps but is not required: most NOAA Fisheries staff have a bachelor's degree in some field, and many have a master's or PhD.</p>
-
-      <aside class="go-deeper">
-        <p class="go-deeper-label">Go deeper</p>
-        <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} gives a start-to-finish grounding in ocean life, from phytoplankton to whales, for readers with no science background.</p>
-      </aside>
-
-      <h2>Step 3: Get hands-on experience</h2>
-      <p>The BLS recommends internships or volunteer work. NOAA Fisheries offers scholarships, internships and fellowships for students, and suggests specific routes in: volunteering or interning with a local marine mammal stranding network, or working as a fisheries observer, a job NOAA describes as a stepping stone to marine biologist, fisheries research scientist or NOAA Corps officer (<a href="https://www.fisheries.noaa.gov/insight/looking-career-marine-life-look-noaa">NOAA Fisheries</a>). Fieldwork can mean remote places and long stays away from home (<a href="https://www.bls.gov/ooh/life-physical-and-social-science/zoologists-and-wildlife-biologists.htm">BLS</a>).</p>
-
-      <h2>Step 4: Learn data and statistics skills</h2>
-      <p>Much of modern marine biology is data analysis. NOAA Fisheries says fisheries biologists need statistics and calculus, and that writing computer code, especially in the R language, is a key skill. Its fisheries biologists use computer models to study how fish interact with their environment and how fishing affects their numbers (NOAA Fisheries: <a href="https://www.fisheries.noaa.gov/insight/looking-career-marine-life-look-noaa">careers</a>, <a href="https://www.fisheries.noaa.gov/national/careers-more/science-careers">science careers</a>).</p>
-
-      <h2>Step 5: Go to graduate school for research jobs</h2>
-      <p>A master's degree may be needed for higher-level jobs, and a PhD is typically needed to lead research projects (<a href="https://www.bls.gov/ooh/life-physical-and-social-science/zoologists-and-wildlife-biologists.htm">BLS</a>). At NOAA Fisheries, most research and fisheries biologists hold an advanced degree, and almost all marine mammal biologists have at least a bachelor's, with most holding a master's or doctorate (NOAA Fisheries: <a href="https://www.fisheries.noaa.gov/national/careers-more/science-careers">science careers</a>, <a href="https://www.fisheries.noaa.gov/insight/looking-career-marine-life-look-noaa">careers</a>).</p>
-
-      <h2>Jobs in marine biology</h2>
-      <p>"Marine biologist" covers many jobs. NOAA Fisheries alone hires for these roles, among others (<a href="https://www.fisheries.noaa.gov/insight/looking-career-marine-life-look-noaa">NOAA Fisheries</a>):</p>
-      <ul>
-        <li><strong>Fisheries biologist:</strong> models fish populations and the effects of fishing</li>
-        <li><strong>Marine mammal biologist:</strong> studies whales, dolphins, seals and other marine mammals</li>
-        <li><strong>Fisheries observer:</strong> needs a bachelor's in biology, patience and sharp observation</li>
-        <li><strong>Stranding coordinator:</strong> works with different groups when marine animals strand</li>
-        <li><strong>Resource manager:</strong> works with fishery management councils</li>
-        <li><strong>Social scientist:</strong> draws on fields such as sociology, psychology and anthropology</li>
-      </ul>
-
-      <h2>Skills that matter</h2>
-      <p>The BLS lists attention to detail, communication, critical thinking, interpersonal skills, outdoor skills and problem-solving as the important qualities for zoologists and wildlife biologists. Some field jobs also call for practical skills such as driving an ATV or running a generator (<a href="https://www.bls.gov/ooh/life-physical-and-social-science/zoologists-and-wildlife-biologists.htm">BLS</a>).</p>
-
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
+      {% include "careers-body.njk" %}
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Pay and outlook figures are from the BLS Occupational Outlook Handbook. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">Marine biology</p>
@@ -89,3 +76,22 @@ permalink: /marine-biology/how-to-become-a-marine-biologist/
     </aside>
   </div>
 </article>
+<script>
+/* Shows one plan, copied from the folded list below it. Nothing picked here is sent, saved or put in the address. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, country = $("plan-country"), stage = $("plan-stage");
+  function show() {
+    var from = document.querySelector('[data-plan="' + country.value + "-" + stage.value + '"] .plan-steps'), facts = document.querySelector('[data-facts="' + country.value + '"]');
+    $("plan-steps").innerHTML = from.innerHTML.replace(/<(\/?)h4>/g, "<$1h3>");
+    $("plan-facts").innerHTML = facts.innerHTML;
+    $("plan-h").textContent = "Your next three steps: " + country.options[country.selectedIndex].text + ", " + stage.options[stage.selectedIndex].text.toLowerCase();
+  }
+  country.addEventListener("change", show); stage.addEventListener("change", show);
+  $("plan-print").addEventListener("click", function () {
+    document.body.classList.add("print-career");
+    window.addEventListener("afterprint", function () { document.body.classList.remove("print-career"); }, { once: true });
+    window.print();
+  });
+  show();
+})();
+</script>

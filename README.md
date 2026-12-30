@@ -421,6 +421,23 @@ Four pages share one set of facts, so that they cannot disagree: `/sea-turtles/`
 - **The finder rules out, it does not identify.** An animal with no note for a clue stays in the list.
 - `js-print` marks something a script fills in that should also print.
 
+## Marine biology, careers, books and start here
+
+| What | Where |
+|---|---|
+| The 101 animals in "Named the year you were born" | `src/_lib/bornYears.json` |
+| The card that shows one, for the build and the browser | `src/_data/born.js` |
+| Their photos, one for each year, 600 by 400 | `src/img/named/` |
+| Every plan, job title and pay figure in the career planner | `src/_data/careers.json` |
+| The rest of the careers page | `src/_includes/careers-body.njk` |
+| The three questions and the 30 books | `src/_data/bookPicks.json` |
+| The eight steps, and the script that saves ticks | `src/start-here.njk` |
+
+- **Named the year you were born** comes from the World Register of Marine Species. Its text is CC BY, so keep the credit. Its pictures are not free for this site. Each photo is CC0, CC BY or public domain, with its owner and page in the row. A year without one has no picture. Add a row for the new year each January, once the register has an animal for it. Never copy the register as a whole.
+- **Careers.** `when` gives the month a program opens or closes, from its own page. Read every page again once a year, in December. Every pay figure carries its date and says which group it covers. Give no fees. Each plan must print on one page.
+- **Books.** Say what a book is for, who wrote it and which edition. Never say or hint that we read or tested one, and quote no reviews. Our own book may be the answer to one set of answers at most, and its card must name another publisher's book. `npm run check` stops the build if not. Every other book has a library link (WorldCat, by ISBN) and an Amazon search by ISBN with our tag.
+- **Start here** is the only page that saves anything. It keeps the names of the ticked steps under `mlw-start-here` in the browser's local storage. Nothing is sent. Never rename a step's id, or people lose their ticks. If this changes, change `/privacy/#saved` with it.
+
 ## When a page moves
 
 Add the old and new address to `MOVED` in `worker.js`. The old address then answers with a permanent redirect (301), with or without its last slash. `npm run check` fails if the old page is still built, if its new address does not exist, or if a page or the sitemap still names it. Test it with `npm run dev`, which runs on this computer only.

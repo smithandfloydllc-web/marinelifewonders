@@ -1,0 +1,519 @@
+{
+ "books": {
+  "reefs-kids": {
+   "title": "Explore My World: Coral Reefs",
+   "by": "Jill Esbaum",
+   "ed": "National Geographic Kids, 2018. The publisher says ages 3 to 5.",
+   "isbn": "9781426329852",
+   "use": "A photo picture book to read aloud, about reefs and the animals that live on them.",
+   "note": "",
+   "src": "https://www.penguinrandomhouse.com/books/557976/explore-my-world-coral-reefs-by-jill-esbaum/"
+  },
+  "first-big": {
+   "title": "Little Kids First Big Book of the Ocean",
+   "by": "Catherine D. Hughes",
+   "ed": "National Geographic Kids, 2013. The publisher says ages 3 to 7.",
+   "isbn": "9781426313684",
+   "use": "A first reference book: sea animals one at a time, with photos and tips for parents.",
+   "note": "",
+   "src": "https://www.penguinrandomhouse.com/books/225816/national-geographic-little-kids-first-big-book-of-the-ocean-by-catherine-d-hughes-and-national-geographic-kids/9781426313684/"
+  },
+  "brilliant-deep": {
+   "title": "The Brilliant Deep",
+   "by": "Kate Messner, with pictures by Matthew Forsythe",
+   "ed": "Chronicle Books, 2018. The publisher says ages 5 to 8.",
+   "isbn": "9781452133508",
+   "use": "The true story of Ken Nedimyer, who found a way to grow and plant new coral.",
+   "note": "",
+   "src": "https://www.chroniclebooks.com/products/the-brilliant-deep"
+  },
+  "very-important": {
+   "title": "My Encyclopedia of Very Important Oceans",
+   "by": "DK",
+   "ed": "DK Children, 2026. The publisher says ages 5 to 9.",
+   "isbn": "9798217305681",
+   "use": "A first encyclopedia: animals, habitats, explorers, scientists and looking after the sea.",
+   "note": "",
+   "src": "https://www.penguinrandomhouse.com/books/815791/my-encyclopedia-of-very-important-oceans-by-dk/"
+  },
+  "oceanarium": {
+   "title": "Oceanarium",
+   "by": "Loveday Trinick, with pictures by Teagan White",
+   "ed": "Big Picture Press, 2022. The publisher says ages 8 to 12.",
+   "isbn": "9781536223811",
+   "use": "A large illustrated book laid out like a museum, from the shore to the deep sea.",
+   "note": "",
+   "src": "https://www.penguinrandomhouse.com/books/706353/oceanarium-by-loveday-trinick-illustrated-by-teagan-white/9781536223811/"
+  },
+  "knowledge": {
+   "title": "Knowledge Encyclopedia Ocean!",
+   "by": "DK",
+   "ed": "DK Children, 2020. The publisher says ages 9 to 12.",
+   "isbn": "9781465491473",
+   "use": "Facts, maps and cutaway pictures: reefs, kelp forests, polar seas, deep-sea vents.",
+   "note": "",
+   "src": "https://www.penguinrandomhouse.com/books/764528/knowledge-encyclopedia-ocean-by-dk/"
+  },
+  "around-us": {
+   "title": "The Sea Around Us",
+   "by": "Rachel Carson",
+   "ed": "Oxford University Press, 2018. First published in 1951.",
+   "isbn": "9780190906764",
+   "use": "How the ocean formed and how it works, from the scientist who brought the sea to a wide public.",
+   "note": "The science has moved on since 1951. Read it for the writing and the big picture.",
+   "src": "https://www.rachelcarson.org/books-1"
+  },
+  "trilogy": {
+   "title": "The Sea Trilogy",
+   "by": "Rachel Carson, edited by Sandra Steingraber",
+   "ed": "Library of America, 2021.",
+   "isbn": "9781598537055",
+   "use": "All three of Carson’s sea books in one volume. The last, The Edge of the Sea, is about the small animals of the shore.",
+   "note": "",
+   "src": "https://www.loa.org/books/699-the-sea-trilogy/"
+  },
+  "abyss": {
+   "title": "The Brilliant Abyss",
+   "by": "Helen Scales",
+   "ed": "Grove Atlantic, paperback, 2022.",
+   "isbn": "9780802158239",
+   "use": "Life in the deep sea, what the deep does for the climate, and the case for protecting it. The author is a marine biologist.",
+   "note": "",
+   "src": "https://groveatlantic.com/book/the-brilliant-abyss/"
+  },
+  "spying": {
+   "title": "Spying on Whales",
+   "by": "Nick Pyenson",
+   "ed": "Penguin Books, paperback, 2019.",
+   "isbn": "9780735224582",
+   "use": "How land animals the size of a dog became ocean giants. The author studies fossil whales at the Smithsonian.",
+   "note": "",
+   "src": "https://www.penguinrandomhouse.com/books/556686/spying-on-whales-by-nick-pyenson/"
+  },
+  "rocks": {
+   "title": "Life on the Rocks",
+   "by": "Juli Berwald",
+   "ed": "Riverhead Books, paperback, 2023.",
+   "isbn": "9780593087312",
+   "use": "Why coral reefs are dying, and the people trying to save them. It is also about the author’s family and her daughter’s mental illness.",
+   "note": "",
+   "src": "https://www.penguinrandomhouse.com/books/621177/life-on-the-rocks-by-juli-berwald/"
+  },
+  "octopus": {
+   "title": "The Soul of an Octopus",
+   "by": "Sy Montgomery",
+   "ed": "Atria Books, paperback, 2016.",
+   "isbn": "9781451697728",
+   "use": "Getting to know single octopuses, in an aquarium and in the sea, and what they say about animal minds.",
+   "note": "",
+   "src": "https://symontgomery.com/soul-of-an-octopus/"
+  },
+  "fish": {
+   "title": "What a Fish Knows",
+   "by": "Jonathan Balcombe",
+   "ed": "Scientific American / Farrar, Straus and Giroux, 2017.",
+   "isbn": "9780374537098",
+   "use": "How fish think, feel, learn and live together. The author studies animal behavior.",
+   "note": "",
+   "src": "https://www.jonathanbalcombe.com/what-a-fish-knows/"
+  },
+  "intertidal": {
+   "title": "Life on Intertidal Rocks",
+   "by": "Cherie Hunter Day",
+   "ed": "Nature Study Guild, 2nd edition, 2025.",
+   "isbn": "9780912550558",
+   "use": "Nearly 100 plants and animals of rocky shores and tide pools, from Rhode Island north to Nova Scotia. It fits a pocket.",
+   "note": "",
+   "src": "https://shop.adventurewithkeen.com/product/life-on-intertidal-rocks-2/"
+  },
+  "southeast": {
+   "title": "Seashore Animals of the Southeast",
+   "by": "Edward E. Ruppert and Richard S. Fox",
+   "ed": "University of South Carolina Press, 1988.",
+   "isbn": "9780872495357",
+   "use": "More than 300 animals without backbones, from crabs to worms, with a picture key.",
+   "note": "It dates from 1988, so some scientific names will have changed.",
+   "src": "https://uscpress.com/Seashore-Animals-of-the-Southeast"
+  },
+  "pnw": {
+   "title": "The New Beachcomber’s Guide to the Pacific Northwest",
+   "by": "J. Duane Sept",
+   "ed": "Harbour Publishing, second revised edition, 2024.",
+   "isbn": "9781990776731",
+   "use": "Photos of the common beach plants and animals from southeast Alaska to northern California, British Columbia included.",
+   "note": "",
+   "src": "https://harbourpublishing.com/products/9781990776731"
+  },
+  "california": {
+   "title": "The New Beachcomber’s Guide to Seashore Life of California",
+   "by": "J. Duane Sept",
+   "ed": "Harbour Publishing, revised edition, 2023.",
+   "isbn": "9781990776076",
+   "use": "Photos of more than 270 common plants and animals of the California shore.",
+   "note": "",
+   "src": "https://harbourpublishing.com/products/9781990776076"
+  },
+  "gb": {
+   "title": "Great British Marine Animals",
+   "by": "Paul Naylor",
+   "ed": "Sound Diving Publications, 4th edition, 2021.",
+   "isbn": "9780952283171",
+   "use": "Photos of 320 sea animals around Britain, with how they behave and where they live.",
+   "note": "",
+   "src": "https://marinephoto.co.uk/great-british-marine-animals-book/"
+  },
+  "ireland": {
+   "title": "Ireland’s Seashore",
+   "by": "Lucy Taylor and Emma Nickelsen",
+   "ed": "The Collins Press, 2018.",
+   "isbn": "9781848893412",
+   "use": "The common plants and animals of Irish shores. Simple questions, such as whether it has a shell, take you to the right pages.",
+   "note": "",
+   "src": "https://www.ucc.ie/en/sefs/news/2018/irelands-seashore---a-field-guide.html"
+  },
+  "se-aus": {
+   "title": "Field Guide to the Seashores of South-Eastern Australia",
+   "by": "Christine Porter, Ty G. Matthews, Alecia Bellgrove and Geoff Wescott",
+   "ed": "CSIRO Publishing, 2023.",
+   "isbn": "9781486315123",
+   "use": "Around 240 plants and animals of rock, sand and mud, from Port Lincoln to the Hawkesbury River, and Tasmania.",
+   "note": "",
+   "src": "https://newsouthbooks.com.au/books/field-guide-to-the-seashores-of-south-eastern-australia/"
+  },
+  "whale-guide": {
+   "title": "Field Guide to Whales, Dolphins and Porpoises",
+   "by": "Mark Carwardine, with pictures by Martin Camm",
+   "ed": "Bloomsbury Wildlife, 2022.",
+   "isbn": "9781472969972",
+   "use": "Putting a name to a whale, dolphin or porpoise at sea.",
+   "note": "",
+   "src": "https://www.canadianfieldnaturalist.ca/index.php/cfn/article/download/3235/3003/15047"
+  },
+  "sharks": {
+   "title": "A Pocket Guide to Sharks of the World",
+   "by": "David A. Ebert, Sarah Fowler and Marc Dando",
+   "ed": "Princeton University Press, 2nd edition, 2021.",
+   "isbn": "9780691218748",
+   "use": "Every shark species known in 2021, pictured and described, with help on fins and teeth.",
+   "note": "",
+   "src": "https://newsouthbooks.com.au/books/a-pocket-guide-to-sharks-of-the-world/"
+  },
+  "shells": {
+   "title": "Shells",
+   "by": "DK",
+   "ed": "DK, 2022.",
+   "isbn": "9780744048407",
+   "use": "More than 500 seashells in photographs, each with a map of where it is found.",
+   "note": "",
+   "src": "https://www.penguinrandomhouse.com/books/365897/shells-by-dk/"
+  },
+  "reef-fish": {
+   "title": "Reef Fish Identification: Florida, Caribbean, Bahamas",
+   "by": "Paul Humann and Ned DeLoach",
+   "ed": "New World Publications, 4th edition, updated in 2024.",
+   "isbn": "9781878348579",
+   "use": "Photos of 683 fish, for divers and snorkelers.",
+   "note": "",
+   "src": "https://fishid.com/store/product/reef-fish-identification-florida-caribbean-bahamas/"
+  },
+  "a-level": {
+   "title": "Cambridge International AS & A Level Marine Science Coursebook",
+   "by": "Matthew Parkin, Melissa Lorenz, Claire Brown and Julian Robson",
+   "ed": "Cambridge University Press, 2nd edition, 2020.",
+   "isbn": "9781108866064",
+   "use": "A high school textbook written for the Cambridge International marine science exams, with practical work.",
+   "note": "",
+   "src": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-marine-science-9693/endorsed-resources/"
+  },
+  "castro": {
+   "title": "Marine Biology",
+   "by": "Peter Castro and Michael E. Huber",
+   "ed": "McGraw Hill, 12th edition, 2023. A 2027 release is announced.",
+   "isbn": "9781260722192",
+   "use": "A one-term college textbook for students who are not biology majors: the basic science, sea life group by group, and habitats.",
+   "note": "",
+   "src": "https://www.mheducation.com/highered/product/marine-biology-castro.html"
+  },
+  "morrissey": {
+   "title": "Introduction to the Biology of Marine Life",
+   "by": "John F. Morrissey, James L. Sumich and Deanna R. Pinkard-Meier",
+   "ed": "Jones & Bartlett Learning, 11th edition, 2018.",
+   "isbn": "9781284090505",
+   "use": "A first college textbook for students who have never studied marine biology, with a study guide.",
+   "note": "",
+   "src": "https://www.jblearning.com/catalog/productdetails/9781284090505"
+  },
+  "levinton": {
+   "title": "Marine Biology: Function, Biodiversity, Ecology",
+   "by": "Jeffrey S. Levinton",
+   "ed": "Oxford University Press, 6th edition, 2022.",
+   "isbn": "9780197543504",
+   "use": "A textbook for a full college course: how sea life works and how ecosystems fit together, with evolution as the thread.",
+   "note": "",
+   "src": "https://learninglink.oup.com/access/levinton6e"
+  },
+  "kaiser": {
+   "title": "Marine Ecology: Processes, Systems, and Impacts",
+   "by": "Michel J. Kaiser and others",
+   "ed": "Oxford University Press, 3rd edition, 2020.",
+   "isbn": "9780198717850",
+   "use": "A college textbook on marine ecology alone.",
+   "note": "",
+   "src": "https://search.ub.tum.de/vufind/Record/DE-604.BV046694632?lng=en"
+  },
+  "ours": {
+   "title": "Marine Biology: A Comprehensive Guide to the Science of Ocean Life and Underwater Ecosystems",
+   "by": "Lucas S. Smith",
+   "ed": "14 chapters.",
+   "ours": true,
+   "use": "An introduction from the beginning, in plain language, for adults and teens with no science background. It is not a textbook.",
+   "alt": "castro"
+  }
+ },
+ "questions": [
+  {
+   "id": "child",
+   "name": "A child",
+   "ask": "How old?",
+   "opts": [
+    {
+     "id": "3",
+     "name": "Under 5",
+     "ask": "What would they like?",
+     "opts": [
+      [
+       "aloud",
+       "A picture book to read aloud",
+       "reefs-kids"
+      ],
+      [
+       "dip",
+       "A big book of animals to dip into",
+       "first-big"
+      ]
+     ]
+    },
+    {
+     "id": "5",
+     "name": "5 to 7",
+     "ask": "What would they like?",
+     "opts": [
+      [
+       "story",
+       "A true story",
+       "brilliant-deep"
+      ],
+      [
+       "facts",
+       "Lots of facts",
+       "very-important"
+      ]
+     ]
+    },
+    {
+     "id": "8",
+     "name": "8 to 12",
+     "ask": "What would they like?",
+     "opts": [
+      [
+       "wander",
+       "Big pictures to wander through",
+       "oceanarium"
+      ],
+      [
+       "facts",
+       "Facts, maps and cutaways",
+       "knowledge"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adult",
+   "name": "A teenager or adult, for interest",
+   "ask": "What should it do?",
+   "opts": [
+    {
+     "id": "read",
+     "name": "Be a good read",
+     "ask": "About what?",
+     "opts": [
+      [
+       "ocean",
+       "The ocean as a whole",
+       "around-us"
+      ],
+      [
+       "shore",
+       "The shore and tide pools",
+       "trilogy"
+      ],
+      [
+       "deep",
+       "The deep sea",
+       "abyss"
+      ],
+      [
+       "whales",
+       "Whales",
+       "spying"
+      ],
+      [
+       "reefs",
+       "Coral reefs",
+       "rocks"
+      ],
+      [
+       "octopus",
+       "Octopuses",
+       "octopus"
+      ],
+      [
+       "fish",
+       "Fish",
+       "fish"
+      ]
+     ]
+    },
+    {
+     "id": "name",
+     "name": "Help me name what I see",
+     "ask": "What, or where?",
+     "opts": [
+      [
+       "ne",
+       "Shore: New England and Atlantic Canada",
+       "intertidal"
+      ],
+      [
+       "se",
+       "Shore: southeastern US",
+       "southeast"
+      ],
+      [
+       "pnw",
+       "Shore: Pacific Northwest and British Columbia",
+       "pnw"
+      ],
+      [
+       "ca",
+       "Shore: California",
+       "california"
+      ],
+      [
+       "gb",
+       "Britain",
+       "gb"
+      ],
+      [
+       "ie",
+       "Ireland",
+       "ireland"
+      ],
+      [
+       "au",
+       "Shore: southeastern Australia",
+       "se-aus"
+      ],
+      [
+       "whales",
+       "Whales and dolphins",
+       "whale-guide"
+      ],
+      [
+       "sharks",
+       "Sharks",
+       "sharks"
+      ],
+      [
+       "shells",
+       "Seashells",
+       "shells"
+      ],
+      [
+       "reef",
+       "Reef fish: Florida and the Caribbean",
+       "reef-fish"
+      ]
+     ]
+    },
+    {
+     "id": "learn",
+     "name": "Teach me the subject",
+     "ask": "How?",
+     "opts": [
+      [
+       "plain",
+       "In plain language, not a textbook",
+       "ours"
+      ],
+      [
+       "book",
+       "With a textbook",
+       "castro"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "student",
+   "name": "A student on a course",
+   "ask": "Which level?",
+   "opts": [
+    {
+     "id": "school",
+     "name": "High school",
+     "ask": "Which course?",
+     "opts": [
+      [
+       "cam",
+       "Cambridge International AS or A Level",
+       "a-level"
+      ],
+      [
+       "other",
+       "Any other",
+       "castro"
+      ]
+     ]
+    },
+    {
+     "id": "first",
+     "name": "First year of college",
+     "ask": "Which course?",
+     "opts": [
+      [
+       "non",
+       "Science for non-science students",
+       "castro"
+      ],
+      [
+       "bio",
+       "A first marine biology course",
+       "morrissey"
+      ]
+     ]
+    },
+    {
+     "id": "later",
+     "name": "Later years of a biology degree",
+     "ask": "Which course?",
+     "opts": [
+      [
+       "all",
+       "Marine biology",
+       "levinton"
+      ],
+      [
+       "eco",
+       "Marine ecology",
+       "kaiser"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
