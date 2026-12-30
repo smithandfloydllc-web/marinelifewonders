@@ -1,0 +1,39 @@
+---
+layout: base.njk
+kind: page
+pageType: ContactPage
+title: "Contact Marine Life Wonders"
+metaTitle: "Contact Us: Corrections, Books and Permissions | Marine Life Wonders"
+description: "How to reach Marine Life Wonders: report a mistake, ask about a book, ask to use something from the site, or tell us a page is hard to use."
+modified: 2026-12-29
+reviewed: 2026-12-29
+permalink: /contact/
+---
+{% set pageReviewed = reviewed | isoDay %}
+{% set mail = "hello@marinelifewonders.com" %}
+<div class="wrap prose">
+  <header class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Contact</nav>
+  <h1>Contact us</h1>
+  <p class="lead">Marine Life Wonders is run by {{ site.publisher }}. Email is the best way to reach us.</p>
+  </header>
+
+  <p class="contact-mail"><a href="mailto:{{ mail }}">{{ mail }}</a></p>
+
+  <p class="contact-urgent"><strong>Is an animal hurt, stranded or tangled?</strong> Don’t email us, because we can’t send help. <a href="/conservation/found-a-stranded-animal/">Find the rescue number for where you are.</a></p>
+
+  <h2>What to include</h2>
+  <ul class="contact-why">
+    <li><h3>A mistake on a page</h3><p>Send the page address, what is wrong, and a source if you have one. We check every report. Our <a href="/editorial-standards/#corrections">corrections policy</a> says what happens next.</p><p><a href="mailto:{{ mail }}?subject=Correction">Email a correction</a></p></li>
+    <li><h3>A question about a book</h3><p>Tell us which book, and whether it is the print or Kindle edition. Amazon handles orders, deliveries and refunds, so ask Amazon about those.</p><p><a href="mailto:{{ mail }}?subject=Book%20question">Email about a book</a></p></li>
+    <li><h3>Using something from this site</h3><p>Say what you want to use and where. The <a href="/terms/#reuse">terms of use</a> explain what you can do without asking.</p><p><a href="mailto:{{ mail }}?subject=Permission">Email about permission</a></p></li>
+    <li><h3>A page that is hard to use</h3><p>Send the page address and what went wrong. We aim to reply within five business days. See <a href="/accessibility/">accessibility</a>.</p><p><a href="mailto:{{ mail }}?subject=Accessibility">Email about a problem</a></p></li>
+    <li><h3>Your privacy</h3><p>Ask what information we hold about you, or ask us to delete it. See the <a href="/privacy/">privacy policy</a>.</p><p><a href="mailto:{{ mail }}?subject=Privacy">Email about privacy</a></p></li>
+    <li><h3>Anything else</h3><p>Teachers, students and librarians are welcome to write. If you are under 13, please ask an adult to write for you.</p><p><a href="mailto:{{ mail }}">Email us</a></p></li>
+  </ul>
+
+  <h2>What happens to your email</h2>
+  <p>We use your address and message only to reply and to make corrections. The <a href="/privacy/">privacy policy</a> says how long we keep them.</p>
+
+  <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time></p>
+</div>
