@@ -105,3 +105,4 @@ Match the whole site, not one page: `nature.scot` covers every address that ends
 - fish.gov.au (429, 29 December 2026)
 - data.gov.au (503, 29 December 2026)
 - eunis.eea.europa.eu (503, 29 December 2026)
+- dpi.nsw.gov.au (403, 29 December 2026)

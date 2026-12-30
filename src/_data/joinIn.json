@@ -1,0 +1,373 @@
+{
+ "checked": "2026-12-29",
+ "places": [
+  {
+   "id": "us",
+   "name": "United States",
+   "list": [
+    {
+     "name": "Sanctuary Ocean Count",
+     "type": "count",
+     "url": "https://oceancount.org/",
+     "say": "Count humpback whales from the shore for a morning.",
+     "where": "Oahu, Hawaii Island and Kauai",
+     "when": "Last Saturday of January, February and March",
+     "months": "111000000000",
+     "next": "January 30, 2027"
+    },
+    {
+     "name": "Great Whale Count",
+     "type": "count",
+     "url": "https://pacificwhale.org/volunteer-opportunities/great-whale-count/",
+     "say": "Count humpbacks from the shore on the same days.",
+     "where": "Maui",
+     "when": "Last Saturday of January, February and March",
+     "months": "111000000000",
+     "next": "January 30, 2027"
+    },
+    {
+     "name": "Horseshoe Crab Spawning Survey",
+     "type": "count",
+     "url": "https://dnrec.delaware.gov/coastal-programs/education-outreach/horseshoe-crab-survey/",
+     "say": "Count crabs on the beach on spring evenings, after training. Age 13 and over.",
+     "where": "Delaware Bay",
+     "when": "Late April to June",
+     "months": "000111000000"
+    },
+    {
+     "name": "Great Annual Fish Count",
+     "type": "count",
+     "url": "https://www.reef.org/news/enews/1042-surveys-18-events-one-great-annual-fish-count",
+     "say": "Snorkel or dive and list the fish you know.",
+     "where": "Nationwide",
+     "when": "July",
+     "months": "000000100000"
+    },
+    {
+     "name": "California Coastal Cleanup Day",
+     "type": "beach clean",
+     "url": "https://www.coastal.ca.gov/publiced/ccd/ccd.html",
+     "say": "Pick up and log trash for a morning.",
+     "where": "California",
+     "when": "A Saturday in September",
+     "months": "000000001000"
+    },
+    {
+     "name": "International Coastal Cleanup",
+     "type": "beach clean",
+     "url": "https://oceanconservancy.org/work/plastics/cleanups-icc/",
+     "say": "Join a cleanup and count each piece of trash.",
+     "where": "Nationwide",
+     "when": "September",
+     "months": "000000001000"
+    },
+    {
+     "name": "Marine Debris Monitoring",
+     "type": "survey",
+     "url": "https://marinedebris.noaa.gov/our-work/monitoring",
+     "say": "Survey the litter on one stretch of shore, again and again.",
+     "where": "Any US shore",
+     "when": "All year",
+     "months": "111111111111"
+    },
+    {
+     "name": "Whale Sighting Network",
+     "type": "count",
+     "url": "https://orcanetwork.org/our-programs/whale-sighting-network/",
+     "say": "Report the whales you see.",
+     "where": "Salish Sea, Washington",
+     "when": "All year",
+     "months": "111111111111"
+    }
+   ]
+  },
+  {
+   "id": "ca",
+   "name": "Canada",
+   "list": [
+    {
+     "name": "Spring Forage Fish Sampling",
+     "type": "survey",
+     "url": "https://thescca.ca/spring-forage-fish-sampling-2026/",
+     "say": "Sift beach sand for tiny fish eggs. Training is on the beach.",
+     "where": "Sunshine Coast, British Columbia",
+     "when": "Late April to mid-June",
+     "months": "000111000000"
+    },
+    {
+     "name": "Ocean Wise Shoreline Cleanup",
+     "type": "beach clean",
+     "url": "https://ocean.org/pollution-plastics/shoreline-cleanup/",
+     "say": "Lead or join a cleanup on any shore and record the litter.",
+     "where": "Across Canada",
+     "when": "All year",
+     "months": "111111111111"
+    },
+    {
+     "name": "Ocean Wise Sightings Network",
+     "type": "count",
+     "url": "https://ocean.org/whales/whales/ocean-wise-sightings-network/",
+     "say": "Report whales, dolphins and sea turtles in an app.",
+     "where": "Across Canada",
+     "when": "All year",
+     "months": "111111111111"
+    },
+    {
+     "name": "Canadian Sea Turtle Network",
+     "type": "count",
+     "url": "https://seaturtle.ca/",
+     "say": "Report any sea turtle, alive or dead.",
+     "where": "Mainly Atlantic Canada",
+     "when": "All year",
+     "months": "111111111111"
+    }
+   ]
+  },
+  {
+   "id": "uk",
+   "name": "All of the UK",
+   "list": [
+    {
+     "name": "Great Eggcase Hunt",
+     "type": "survey",
+     "url": "https://www.sharktrust.org/citizen-science/great-eggcase-hunt",
+     "say": "Look for empty shark and skate eggcases on the beach.",
+     "where": "Any beach",
+     "when": "All year",
+     "months": "111111111111"
+    },
+    {
+     "name": "Seasearch",
+     "type": "survey",
+     "url": "https://www.seasearch.org.uk/organising-surveys/",
+     "say": "Record sea-floor life while diving or snorkeling. Organized dives need a qualification.",
+     "where": "Britain and Ireland",
+     "when": "All year; group dives May to August",
+     "months": "111111111111"
+    },
+    {
+     "name": "ORCA OceanWatchers",
+     "type": "count",
+     "url": "https://orca.org.uk/become-a-citizen-scientist",
+     "say": "Record whales and dolphins from land or a boat.",
+     "where": "UK waters",
+     "when": "All year",
+     "months": "111111111111"
+    }
+   ]
+  },
+  {
+   "id": "en",
+   "name": "England",
+   "list": [
+    {
+     "name": "Seaquest Southwest",
+     "type": "count",
+     "url": "https://www.cornwallwildlifetrust.org.uk/what-we-do/our-conservation-work/at-sea/seaquest-southwest",
+     "say": "Join a public sea watch on a headland.",
+     "where": "Cornwall",
+     "when": "Third Sunday of the month",
+     "months": "111111111111"
+    }
+   ]
+  },
+  {
+   "id": "sc",
+   "name": "Scotland",
+   "list": [
+    {
+     "name": "Spring Clean Scotland",
+     "type": "beach clean",
+     "url": "https://www.keepscotlandbeautiful.org/clean-up-scotland/spring-clean-scotland/",
+     "say": "Hold or join a litter pick, on the coast or inland.",
+     "where": "Across Scotland",
+     "when": "March and April",
+     "months": "001100000000",
+     "next": "March 12, 2027"
+    },
+    {
+     "name": "Whale Track",
+     "type": "count",
+     "url": "https://www.hwdt.org/whale-track",
+     "say": "Report whales, dolphins and porpoises in an app.",
+     "where": "West coast",
+     "when": "All year",
+     "months": "111111111111"
+    }
+   ]
+  },
+  {
+   "id": "wa",
+   "name": "Wales",
+   "list": [
+    {
+     "name": "Plast Off!",
+     "type": "beach clean",
+     "url": "https://www.northwaleswildlifetrust.org.uk/events/2027-01-16-plast-off-beach-clean-2027",
+     "say": "Clear the plastic from one beach and weigh it.",
+     "where": "Rhosneigr, Anglesey",
+     "when": "January",
+     "months": "100000000000",
+     "next": "January 16, 2027"
+    },
+    {
+     "name": "Winter beach cleans",
+     "type": "beach clean",
+     "url": "https://www.northwaleswildlifetrust.org.uk/events",
+     "say": "Pick up what the storms leave.",
+     "where": "Criccieth and Llandudno",
+     "when": "January",
+     "months": "100000000000",
+     "next": "January 24, 2027"
+    },
+    {
+     "name": "Spring Clean Cymru",
+     "type": "beach clean",
+     "url": "https://keepwalestidy.cymru/caru-cymru/spring-clean-cymru/",
+     "say": "Hold or join a litter pick, on the coast or inland.",
+     "where": "Across Wales",
+     "when": "March",
+     "months": "001000000000"
+    }
+   ]
+  },
+  {
+   "id": "ni",
+   "name": "Northern Ireland",
+   "list": [
+    {
+     "name": "Whale Watch Ireland",
+     "type": "count",
+     "url": "https://iwdg.ie/whale-watch-ireland-2026-results/",
+     "say": "Join a guided watch from land.",
+     "where": "Bloody Bridge, County Down",
+     "when": "May",
+     "months": "000010000000"
+    },
+    {
+     "name": "Shore NI",
+     "type": "survey",
+     "url": "https://www.ulsterwildlife.org/shore-ni",
+     "say": "Photograph the life on your shore at low tide.",
+     "where": "Any shore",
+     "when": "All year",
+     "months": "111111111111"
+    }
+   ]
+  },
+  {
+   "id": "ie",
+   "name": "Ireland",
+   "list": [
+    {
+     "name": "Whale Watch Ireland",
+     "type": "count",
+     "url": "https://iwdg.ie/whale-watch-ireland-2026-results/",
+     "say": "Join a guided watch from land.",
+     "where": "Sites in 14 coastal counties",
+     "when": "May",
+     "months": "000010000000"
+    },
+    {
+     "name": "Big Beach Clean",
+     "type": "beach clean",
+     "url": "https://cleancoasts.org/our-initiatives/big-beach-clean/",
+     "say": "Hold or join a cleanup and log the litter.",
+     "where": "All 26 counties",
+     "when": "September",
+     "months": "000000001000"
+    },
+    {
+     "name": "Coastwatch survey",
+     "type": "survey",
+     "url": "https://www.coastwatch.org/surveys",
+     "say": "Walk 1,640 feet (500 meters) of shore at low tide and fill in a form.",
+     "where": "Any shore",
+     "when": "September 15 to October 15",
+     "months": "000000001100"
+    },
+    {
+     "name": "Irish Whale and Dolphin Group",
+     "type": "count",
+     "url": "https://iwdg.ie/report-a-sighting/",
+     "say": "Report whales, dolphins and basking sharks.",
+     "where": "All Irish waters",
+     "when": "All year",
+     "months": "111111111111"
+    },
+    {
+     "name": "Big Beach Biodiversity Survey",
+     "type": "survey",
+     "url": "https://exploreyourshore.ie/surveys/the-big-beach-biodiversity-survey/",
+     "say": "Photograph sea life washed up on the beach.",
+     "where": "Any beach",
+     "when": "All year",
+     "months": "111111111111"
+    }
+   ]
+  },
+  {
+   "id": "au",
+   "name": "Australia",
+   "list": [
+    {
+     "name": "Sea Slug Census",
+     "type": "survey",
+     "url": "https://vnpa.org.au/programs/sea-slug-census/",
+     "say": "Photograph sea slugs in rockpools or under water.",
+     "where": "Victoria",
+     "when": "January and September",
+     "months": "100000001000",
+     "next": "January 15, 2027"
+    },
+    {
+     "name": "Clean Up Australia Day",
+     "type": "beach clean",
+     "url": "https://www.cleanup.org.au/clean-up-australia-day/",
+     "say": "Clean up a beach, park or waterway.",
+     "where": "Across Australia",
+     "when": "First Sunday in March",
+     "months": "001000000000",
+     "next": "March 7, 2027"
+    },
+    {
+     "name": "ORRCA Whale Census",
+     "type": "count",
+     "url": "https://www.orrca.org.au/pages/census",
+     "say": "Count humpbacks from a headland.",
+     "where": "Any headland",
+     "when": "June",
+     "months": "000001000000"
+    },
+    {
+     "name": "SealSpotter Challenge",
+     "type": "count",
+     "url": "https://www.penguins.org.au/conservation/research/sealspotter-citizen-science-portal",
+     "say": "Count seals in drone photos, at home.",
+     "where": "Online, from anywhere",
+     "when": "June",
+     "months": "000001000000"
+    },
+    {
+     "name": "Port Stephens Dolphin Census",
+     "type": "count",
+     "url": "https://www.orrca.org.au/pages/2026-port-stephens-dolphin-census",
+     "say": "Count dolphins for one hour, from shore or a boat.",
+     "where": "New South Wales",
+     "when": "November",
+     "months": "000000000010"
+    },
+    {
+     "name": "Tangaroa Blue clean-ups",
+     "type": "beach clean",
+     "url": "https://tangaroablue.org/",
+     "say": "Help sort and count debris for a national database.",
+     "where": "Queensland and New South Wales",
+     "when": "All year",
+     "months": "111111111111",
+     "next": "January 9, 2027"
+    }
+   ]
+  }
+ ]
+}
