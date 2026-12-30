@@ -12,10 +12,12 @@
 // - our own searching on a page ("could not be confirmed", "we could confirm"): give the fact or leave the line out
 // - research remarks on a page ("we found", "we read", "we opened"): say what is not known instead. The editorial standards page may
 //   describe how we work
+// - a drawing in /img/art/ that lacks one of its colors (scripts/check-art.mjs)
 // - a page whose main text changed while its date stayed the same (see "Dates" in the README)
 // - a redirect in worker.js that points to a page or #part that was not built, or from an address that is still a page
 // - a script that asks another site for anything without scripts/request.mjs, which reads REFUSED-SITES.md first
 // - a phone link, or a wildlife rescue address, that is not in src/_data/rescue.json, or a contact there without a source and date
+import { checkArt } from './check-art.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -234,6 +236,10 @@ for (const g of words) {
   if (!g.lookup && !wordLinks.has(g.id)) errors.push(`glossary.json: no page uses "${g.term}" any more. Mark it "lookup" or take it out`);
 }
 
+// The colors of the drawings in /img/art/ (scripts/check-art.mjs).
+const art = checkArt('_site/img/art', 'src/css/style.css');
+errors.push(...art.errors);
+
 // Permanent redirects (MOVED in worker.js).
 const moved = [...(fs.readFileSync('worker.js', 'utf8').match(/const MOVED = \{([\s\S]*?)\n\};/) || [, ''])[1].matchAll(/'([^']+)': '([^']+)'/g)];
 if (!moved.length) errors.push('worker.js: no redirects found in MOVED');
@@ -254,4 +260,4 @@ if (!fs.existsSync(DATES) || fs.readFileSync(DATES, 'utf8').replace(/\r\n/g, '\n
   fs.writeFileSync(DATES, record);
   console.log(`check: page dates recorded in ${DATES}. Commit it with the pages.`);
 }
-console.log(`check: ${files.length} pages OK, ${schemaAddresses} structured data addresses checked, ${taggedLinks} Amazon links tagged on ${taggedPages.size} pages, ${telLinks} phone links match rescue.json, ${moved.length} redirect${moved.length === 1 ? '' : 's'}`);
+console.log(`check: ${files.length} pages OK, ${schemaAddresses} structured data addresses checked, ${taggedLinks} Amazon links tagged on ${taggedPages.size} pages, ${telLinks} phone links match rescue.json, ${art.count} drawings have their colors, ${moved.length} redirect${moved.length === 1 ? '' : 's'}`);
