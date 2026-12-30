@@ -6,6 +6,8 @@ The research rule: the first refusal, block or dropped connection from a site en
 
 Match the whole site, not one page: `nature.scot` covers every address that ends in it.
 
+**noaa.gov is refused as a whole.** Reuse NOAA facts that are already on the site. If a page needs a new one, put the page address and the question in a list in the report, and the owner will read it in a browser.
+
 ## Refused in batches 1 to 3
 
 - 10tv.com
@@ -88,3 +90,25 @@ Match the whole site, not one page: `nature.scot` covers every address that ends
 - repository.si.edu (403, batch 5)
 - bioone.org (bot check (incapsula incident), batch 5)
 - ejournals.epublishing.ekt.gr (403, 29 December 2026)
+- mcsuk.org (403, 29 December 2026)
+- wildlifetrusts.org (403, 29 December 2026)
+- uk.whales.org (403, 29 December 2026)
+- redmap.org.au (503, 29 December 2026)
+- ices-library.figshare.com (202 with an empty page, taken as a bot check, 29 December 2026)
+- utas.edu.au (403, 29 December 2026)
+- sas.org.uk (403, 29 December 2026)
+- noaa.gov (403, 29 December 2026)
+- keepbritaintidy.org (403, 29 December 2026)
+- nurdlehunt.org.uk (403, 29 December 2026)
+- gov.ie (403, 29 December 2026)
+- marine-conservation.org (403, 29 December 2026)
+- abs.gov.au (503, 29 December 2026)
+- fairseas.ie (403, 29 December 2026)
+- fish.gov.au (429, 29 December 2026)
+- data.gov.au (503, 29 December 2026)
+- eunis.eea.europa.eu (503, 29 December 2026)
+- dpi.nsw.gov.au (403, 29 December 2026)
+- dpi.qld.gov.au (403, 29 December 2026)
+- daf.qld.gov.au (403, 29 December 2026)
+- library.dpird.wa.gov.au (403, 29 December 2026)
+- gov.scot (202 with an empty page, taken as a bot check, 29 December 2026)

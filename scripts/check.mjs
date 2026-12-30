@@ -9,6 +9,7 @@
 // - a page with an Amazon link but without the Associate sentence
 // - a number shown without its "press" text, or an Australian or New Zealand local-form number with a country code
 // - a page that tells the reader when we checked something ("when we checked in December 2026"): give the fact, and put the date in the sources
+// - our own searching on a page ("could not be confirmed", "we could confirm"): give the fact or leave the line out
 // - research remarks on a page ("we found", "we read", "we opened"): say what is not known instead. The editorial standards page may
 //   describe how we work
 // - a page whose main text changed while its date stayed the same (see "Dates" in the README)
@@ -148,6 +149,9 @@ for (const f of files) {
   // Research remarks, anywhere on the page: scripts and quizzes hold words that are shown too.
   const remark = rel.includes('editorial-standards') ? null : html.replace(/<[^>]+>/g, ' ').replace(/&#39;|’/g, "'").match(/.{0,30}\bwe(?:'ve| have| could)?(?: not)? (?:found|find|read|opened|open)\b.{0,30}/i);
   if (remark) errors.push(`${rel}: "${remark[0].trim()}" is a research remark. Say what is not known instead.`);
+  // Our own searching, on every page: "could not be confirmed", "we could confirm", "no page could be found".
+  const hunt = rel.includes('editorial-standards') ? null : html.replace(/<[^>]+>/g, ' ').replace(/&#39;|’/g, "'").match(/.{0,40}(?:\b(?:could|can|cannot|can't|couldn't)(?: not)? be (?:confirmed|verified|traced|sourced)\b|\bwe (?:could|can|cannot|can't|couldn't|did|didn't|were|have|are)(?: not| never)?(?: able to| unable to)? ?(?:confirm|confirmed|verify|verified|check|checked|trace|traced|source|sourced|locate|located)\b|\bno (?:official |reliable )?(?:page|source|record|figure|count|list)s? (?:could be |was |were )(?:found|confirmed|located)\b).{0,30}/i);
+  if (hunt) errors.push(`${rel}: "${hunt[0].trim()}" is about our own searching. Give the fact, or leave the line out.`);
   if (/Invalid Date/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) errors.push(`${rel}: shows "Invalid Date"`);
   const h1s = (html.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) errors.push(`${rel}: ${h1s} <h1> elements`);

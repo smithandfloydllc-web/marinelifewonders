@@ -3,53 +3,71 @@ layout: base.njk
 kind: article
 title: "Ocean Acidification: What It Is, Why It Happens and What It Does"
 metaTitle: "Ocean Acidification Explained: Causes and Effects | Marine Life Wonders"
-description: "Ocean acidification is the drop in seawater pH caused by carbon dioxide the ocean absorbs. The chemistry in four steps, how much pH has changed, and what it means for shells, corals and crabs."
+description: "Pick the year you were born and see how far the sea off Hawaii has changed since, on a chart of every reading. Then the chemistry, the effects on shells and corals, and the figures by country."
+modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Ocean acidification"
 aboutWiki: "https://en.wikipedia.org/wiki/Ocean_acidification"
-faq:
-  - ["What is ocean acidification?", "A long-term drop in the pH of seawater, caused mainly by carbon dioxide the ocean absorbs from the atmosphere. The dissolved CO2 forms carbonic acid, which releases hydrogen ions that make the water more acidic."]
-  - ["How much has ocean pH changed?", "Surface ocean pH has fallen by about 0.1 units since the industrial revolution, from about 8.2 to about 8.1. Because the pH scale is logarithmic, that is roughly a 26–30% increase in acidity, according to NOAA."]
-  - ["Is the ocean becoming acidic?", "Not literally. At about pH 8.1 seawater is still basic (above 7). Acidification means the ocean is moving toward the acidic end of the scale, not that it has become an acid."]
-  - ["Which animals are affected by ocean acidification?", "Animals that build shells or skeletons from calcium carbonate are most at risk, including oysters, clams, sea urchins, corals, pteropods (sea butterflies) and calcareous plankton. NOAA-funded research has also found effects on the shells and sensory organs of young Dungeness crabs."]
 permalink: /conservation/ocean-acidification/
 ---
-{% from "pic.njk" import headPhoto %}
+{% set pageReviewed = reviewed | isoDay %}
+{% from "pic.njk" import figPhoto %}
 {% set b = books | bookBySlug("marine-conservation") %}
+{% set ph = consTool.ph %}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/conservation/">Marine conservation</a> › Ocean acidification</nav>
   <p class="eyebrow eyebrow--dark">Marine conservation</p>
   <h1>Ocean acidification</h1>
-  <p class="lead">Ocean acidification is the gradual drop in the pH of seawater caused by carbon dioxide (CO2) that the ocean absorbs from the air. The ocean takes up about 30% of the CO2 people release, and as it does, its surface water has become roughly 26–30% more acidic since the industrial revolution. That makes it harder for many animals to build shells and skeletons.</p>
-  </div>
-  {{ headPhoto("coral-reef", photos["coral-reef"]) }}
+  <p class="lead">The sea takes in about a quarter of the carbon dioxide people release. That is slowly making seawater less alkaline.</p>
   </header>
+  <section class="born" aria-labelledby="born">
+    <h2 id="born">Since you were born</h2>
+    <label class="js-only born-pick">Year you were born <select id="born-year"><option value="1988">1988 or earlier</option>{% for y in ph.years %}<option{% if y.y == 1989 %} selected{% endif %}>{{ y.y }}</option>{% endfor %}</select></label>
+    <p class="born-say" id="born-say" aria-live="polite">Since <b>1989</b>, the sea off Hawaii has become <b>{{ ph.acid }} more acidic</b>. Its pH fell from {{ ph.first.ph.toFixed(2) }} to {{ ph.last.ph.toFixed(2) }}.</p>
+    <figure class="ph-fig">
+      <div class="wide">{{ consTool.phChart(1040) | safe }}</div><div class="narrow">{{ consTool.phChart(340) | safe }}</div>
+      <figcaption><span class="ph-read" id="ph-read">pH of the surface water. Each dot is one of {{ ph.count }} readings, 1988 to 2024. The line joins the yearly averages.</span> This chart shows only a thin slice of the pH scale.</figcaption>
+    </figure>
+    <p class="nojs-only">Find your year in the table below.</p>
+    <details class="more-fold"><summary>Table: every year since 1989</summary>
+      <table class="facts facts--stack">
+        <thead><tr><th scope="col">Year</th><th scope="col">Average pH</th><th scope="col">Lowest to highest</th><th scope="col">Readings</th><th scope="col">Change in acidity by 2024</th></tr></thead>
+        <tbody>{% for y in ph.years %}<tr><th scope="row">{{ y.y }}</th><td data-label="Average pH">{{ y.show }}</td><td data-label="Lowest to highest">{{ y.range }}</td><td data-label="Readings">{{ y.n }}</td><td data-label="Change by 2024">{{ y.acid }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </details>
+    <p class="source-note">Adapted from: Dore, J.E., R. Lukas, D.W. Sadler, M.J. Church, and D.M. Karl. 2009. Physical and biogeochemical modulation of ocean acidification in the central North Pacific. <em>Proc Natl Acad Sci USA</em> 106:12235-12240. Data: <a href="https://hahana.soest.hawaii.edu/hot/hotco2/hotco2.html">Hawaii Ocean Time-series, University of Hawaii</a>, file updated January 1, 2026, supported by the U.S. National Science Foundation under Award #2241005. The averages and percentages are our own sums from that file.</p>
+  </section>
   <div class="species-grid">
     <div class="species-main">
-      <h2>The chemistry in four steps</h2>
-      <ol class="steps">
-        <li><strong>CO2 dissolves.</strong> Carbon dioxide from the atmosphere dissolves into surface seawater. As CO2 in the air rises, CO2 in the ocean rises with it.</li>
-        <li><strong>Carbonic acid forms.</strong> Water and CO2 combine to form carbonic acid (H2CO3), a weak acid.</li>
-        <li><strong>Hydrogen ions are released.</strong> Carbonic acid breaks apart into hydrogen ions (H+) and bicarbonate ions (HCO3−). More hydrogen ions means lower pH: the water is more acidic.</li>
-        <li><strong>Carbonate becomes scarcer.</strong> Some of those hydrogen ions react with carbonate ions (CO3²−) to form more bicarbonate. Carbonate ions are a building block of calcium carbonate, the mineral in shells and coral skeletons, so less is left for animals to use.</li>
-      </ol>
-      <p class="source-note">Sources: <a href="https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification">NOAA Education</a>; <a href="https://oceanacidification.noaa.gov/what-is-ocean-acidification/">NOAA Ocean Acidification Program</a>.</p>
+      <h2>One place, 36 years</h2>
+      <p>The readings come from Station ALOHA, in deep water north of Oahu. A ship has gone back about ten times a year since October 1988.</p>
+      <p>pH goes up and down with the seasons, so two single readings can mislead you. That is why the chart shows every one. Over the whole record, a straight line through them falls by {{ ph.perDecade }} every ten years.</p>
 
-      <h2>How much the ocean has changed</h2>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Measure</th><th scope="col">Figure</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Share of human CO2 emissions the ocean absorbs</th><td>About 30%</td></tr>
-          <tr><th scope="row">Drop in surface pH since the industrial revolution</th><td>About 0.1 units (to about 8.1 today)</td></tr>
-          <tr><th scope="row">Increase in acidity</th><td>About 30% (NOAA Education); about 26% over the past 250 years (NOAA Ocean Acidification Program)</td></tr>
-          <tr><th scope="row">Possible pH by 2100</th><td>About 7.8 (NOAA projection)</td></tr>
-          <tr><th scope="row">Last time ocean pH was this low</th><td>The middle Miocene, 14–17 million years ago</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p class="source-note">Sources: <a href="https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification">NOAA Education</a>; <a href="https://oceanacidification.noaa.gov/OurChangingOcean.aspx">NOAA Ocean Acidification Program</a>. The pH scale is logarithmic, which is why a 0.1 drop is a large change in acidity. At about 8.1, seawater is still basic, not acidic; "acidification" describes the direction of change.</p>
+      <h2>The sea is not turning into acid</h2>
+      <p>pH runs from 0 to 14. Anything below 7 is an acid, and anything above 7 is alkaline. The sea is alkaline, and it will very likely stay that way. “Acidification” names the direction, in the way that a rise from −20° to −10° is warming, though it is still freezing.</p>
+      <figure class="ph-scale">
+        <div class="wide">{{ consTool.phScale(720) | safe }}</div><div class="narrow">{{ consTool.phScale(328) | safe }}</div>
+        <figcaption>The two marks for 1989 and 2024 almost touch. On this scale the change looks like nothing.</figcaption>
+      </figure>
+      <p class="source-note">Source: <a href="https://www.dfo-mpo.gc.ca/science/oceanography-oceanographie/accasp-psaccma/chemistry-chimie/index-eng.html">Fisheries and Oceans Canada</a>.</p>
+
+      <h2>So why does a small change matter?</h2>
+      <p>Because the pH scale counts in tens. Water at pH 7 holds ten times as many hydrogen ions as water at pH 8, and those ions are what makes water acidic. A small step down in pH is a big step up in acidity.</p>
+      <figure class="ph-steps">
+        <ul>{% for s in consTool.steps %}<li><p><b>pH down {{ s.drop }}</b> {{ s.what }}</p><div class="ph-bar" aria-hidden="true"><i class="ph-was"></i><i class="ph-add" style="width:{{ (s.more * 100 / 3.2) | round(1) }}%"></i></div><p class="ph-more"><b>{{ s.say }}</b> more acidic</p></li>{% endfor %}</ul>
+        <figcaption>The dark part of each bar is the acidity before the change. The coral part is what the change adds.</figcaption>
+      </figure>
+      <p class="source-note">Sources: <a href="https://oceanacidification.noaa.gov/what-is-ocean-acidification/">NOAA Ocean Acidification Program</a> (about 26% over the past 250 years); <a href="https://www.eea.europa.eu/en/analysis/indicators/ocean-acidification">European Environment Agency</a> (0.15 to 0.5 lower by 2100, depending on how much carbon dioxide is released). The percentages follow from the pH scale itself.</p>
+
+      <h2>What happens in the water</h2>
+      <ol class="chem">
+        <li><p class="chem-eq"><b>CO<sub>2</sub></b> + <b>H<sub>2</sub>O</b> → <b class="chem-out">H<sub>2</sub>CO<sub>3</sub></b></p><p>Carbon dioxide from the air dissolves in the sea. With water it makes <strong>carbonic acid</strong>.</p></li>
+        <li><p class="chem-eq"><b>H<sub>2</sub>CO<sub>3</sub></b> → <b class="chem-bad">H<sup>+</sup></b> + <b>HCO<sub>3</sub><sup>−</sup></b></p><p>The acid splits. It lets go of a <strong>hydrogen ion</strong>, and more of those means a lower pH.</p></li>
+        <li><p class="chem-eq"><b class="chem-bad">H<sup>+</sup></b> + <b class="chem-good">CO<sub>3</sub><sup>2−</sup></b> → <b>HCO<sub>3</sub><sup>−</sup></b></p><p>The spare hydrogen grabs <strong>carbonate</strong>, which shells and coral skeletons are made with. Less is left for the animals.</p></li>
+      </ol>
+      <p>The third step is also a brake. It mops up some of the hydrogen, so the pH falls less than it would. But it uses up carbonate to do so.</p>
+      <p class="source-note">Source: <a href="https://oceanacidification.noaa.gov/what-is-ocean-acidification/">NOAA Ocean Acidification Program</a>.</p>
 
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
@@ -57,25 +75,73 @@ permalink: /conservation/ocean-acidification/
         {% include "start-with-mb.njk" %}
       </aside>
 
-      <h2>What it does to ocean life</h2>
-      <p>NOAA lists the animals most at risk as those that build shells and other structures from calcium carbonate: oysters, clams, sea urchins, shallow-water and deep-sea corals, and calcareous plankton (<a href="https://oceanservice.noaa.gov/facts/acidification.html">NOAA Ocean Service</a>).</p>
-      <ul>
-        <li><strong>Pteropods.</strong> These tiny swimming snails are sometimes called sea butterflies. In NOAA laboratory images, a pteropod shell placed in seawater with the pH and carbonate levels projected for 2100 slowly dissolved over 45 days (<a href="https://pmel.noaa.gov/co2/story/What+is+Ocean+Acidification%3F">NOAA PMEL</a>).</li>
-        <li><strong>Corals.</strong> Researchers have reported that acidification could compromise fertilization, larval settlement and survival in elkhorn coral, a Critically Endangered Caribbean species (<a href="https://pmel.noaa.gov/co2/story/What+is+Ocean+Acidification%3F">NOAA PMEL</a>). The IUCN lists future acidification among the threats to the deep-water white coral, assessed as Vulnerable (<a href="https://iucn.org/press-release/202411/over-40-coral-species-face-extinction-iucn-red-list">IUCN</a>).</li>
-        <li><strong>Crabs.</strong> A NOAA-funded study found that acidification is affecting the shells and sensory organs of young Dungeness crabs (<a href="https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification">NOAA Education</a>).</li>
+      <h2>What it does to animals</h2>
+      {{ figPhoto("coral-reef", photos["coral-reef"], "Reef corals build their skeletons from calcium carbonate, so they need the carbonate that acidification uses up.") }}
+      <ul class="acid-who">
+        <li><b>Sea butterflies, Scotland</b><span>In a three-year study off Stonehaven, these tiny swimming snails had damaged shells. The worst damage came in winter, when carbonate was scarcest.</span></li>
+        <li><b>Cold-water corals, UK</b><span>By 2060, about 85% of the UK’s known deep reefs could sit in water that eats into them.</span></li>
+        <li><b>Coral reefs, Australia</b><span>Reefs are expected to grow more slowly and take longer to recover from bleaching.</span></li>
+        <li><b>Lobsters, Canada</b><span>Shells dissolve more easily in cold water, so lobsters in the cold Atlantic are more exposed.</span></li>
       </ul>
+      <p><strong>Not every animal will suffer.</strong> Some live corals already grow in water that eats into bare shell. Animals on the coast, where pH swings a lot, may cope better. The UK report says that a chemical limit is not the same as a limit for life.</p>
+      <p class="source-note">Sources: <a href="https://nora.nerc.ac.uk/id/eprint/539153/">Findlay and others, Marine Climate Change Impacts Partnership, 2025</a>; <a href="https://www.bom.gov.au/weather-and-climate/past-weather-and-climate/state-of-the-climate-2026/oceans">Bureau of Meteorology, State of the Climate 2026</a>; <a href="https://www.dfo-mpo.gc.ca/science/oceanography-oceanographie/accasp-psaccma/chemistry-chimie/index-eng.html">Fisheries and Oceans Canada</a>.</p>
 
-      <h2>What can be done</h2>
-      <p>Because acidification is driven by carbon dioxide the ocean absorbs from the air, slowing it depends on reducing CO2 emissions. Scientists track it by measuring pH, total alkalinity and other carbon parameters in seawater (<a href="https://oceanacidification.noaa.gov/what-is-ocean-acidification/">NOAA Ocean Acidification Program</a>).</p>
-      <p>See also: <a href="/conservation/ocean-pollution/">ocean pollution</a> and <a href="/conservation/endangered-marine-animals/">endangered marine animals</a>.</p>
+      <h2>How fast, and where</h2>
+      <table class="facts facts--stack">
+        <thead><tr><th scope="col">Where</th><th scope="col">Change</th><th scope="col">When</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The world’s sea surface</th><td data-label="Change">pH 8.11 to 8.04, or 18% more acidic</td><td data-label="When">1985 to 2024</td></tr>
+          <tr><th scope="row">Off Hawaii, US</th><td data-label="Change">pH {{ ph.first.ph.toFixed(2) }} to {{ ph.last.ph.toFixed(2) }}, or {{ ph.acid }} more acidic</td><td data-label="When">1989 to 2024</td></tr>
+          <tr><th scope="row">Around Australia</th><td data-label="Change">17% more acidic in the north, 21% in the Coral Sea and Southern Ocean</td><td data-label="When">1982 to 2024</td></tr>
+          <tr><th scope="row">West of Ireland, in the Rockall Trough</th><td data-label="Change">pH down about 0.02 every ten years</td><td data-label="When">Since the 1990s (2012 study)</td></tr>
+          <tr><th scope="row">Seas around Britain and Ireland</th><td data-label="Change">pH down about 0.02 every ten years, and up to 0.05 near the bottom in places. This comes from a computer model.</td><td data-label="When">1990 to 2015</td></tr>
+          <tr><th scope="row">Deep St. Lawrence Estuary, Canada</th><td data-label="Change">pH 7.8 or 7.9 to about 7.5, which is 100 to 150% more acidic</td><td data-label="When">Early 1930s to today</td></tr>
+        </tbody>
+      </table>
+      <p>The St. Lawrence changed most because carbon dioxide from the air is not the only cause there. The deep water is losing oxygen, and rotting matter adds carbon dioxide of its own.</p>
+      <p>The UK report covers all the seas around Britain and Ireland together. It gives no separate figure for England, Scotland, Wales or Northern Ireland, and says that readings over time are too sparse for a measured trend.</p>
+      <p>Its forecast is less gentle. From about 2030, water on the seabed around Britain and Ireland could at times turn hostile to some kinds of shell. If the world keeps releasing a lot of carbon dioxide, that could happen for at least a month a year across up to 90% of these shallow seas by 2100.</p>
+      <p class="source-note">Sources: <a href="https://www.eea.europa.eu/en/analysis/indicators/ocean-acidification">European Environment Agency</a>, with Copernicus data; <a href="https://www.bom.gov.au/weather-and-climate/past-weather-and-climate/state-of-the-climate-2026/oceans">Bureau of Meteorology</a>; <a href="https://nora.nerc.ac.uk/id/eprint/539153/">Findlay and others, 2025</a>; <a href="https://www.canada.ca/en/canada-water-agency/freshwater-ecosystem-initiatives/st-lawrence-river/publications/deoxygenation-acidification-st-lawrence-estuary.html">Canada Water Agency</a>.</p>
 
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
+      <h2>What can slow it?</h2>
+      <ul class="acid-do">
+        <li><b>Releasing less carbon dioxide.</b> This is the only thing that treats the cause. Even then, the sea would take a very long time to recover.</li>
+        <li><b>Keeping fertilizer and sewage out of the sea.</b> They feed algae, and when algae rot they add carbon dioxide. This helps on the coast, close to where it is done.</li>
+      </ul>
+      <p class="source-note">Sources: <a href="https://www.eea.europa.eu/en/analysis/indicators/ocean-acidification">European Environment Agency</a>; <a href="https://oceanacidification.noaa.gov/what-is-ocean-acidification/">NOAA Ocean Acidification Program</a>.</p>
+      <p>Next: <a href="/conservation/ocean-pollution/">ocean pollution</a>, or <a href="/conservation/">ways to help</a>.</p>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "cons-side.njk" %}
   </div>
 </article>
+<script>
+(function () {
+  var D = {{ ph.client | dump | safe }}, pick = document.getElementById('born-year'), say = document.getElementById('born-say'), read = document.getElementById('ph-read'), rest = read.textContent;
+  var last = D.y[D.y.length - 1], M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], charts = document.querySelectorAll('.ph-svg');
+  function place(svg, x, v) { var d = svg.dataset; return [+d.left + (x - 1988) * d.kx, +d.top + (8.14 - v) * d.ky]; }
+  function show() {
+    var y = +pick.value, old = y < 1989, row = D.y.filter(function (r) { return r[0] === Math.max(y, 1989); })[0], more = Math.round((Math.pow(10, row[1] - last[1]) - 1) * 100);
+    var from = 'Its average pH was ' + row[1].toFixed(2) + ' in ' + row[0] + ' and ' + last[1].toFixed(2) + ' in 2024.';
+    say.innerHTML = row === last ? 'The record ends in <b>2024</b>, so there is nothing to compare with yet. The average pH that year was ' + last[1].toFixed(2) + '.'
+      : last[0] - row[0] < 10 ? 'From <b>' + row[0] + '</b> to 2024 is too short a time to tell. pH goes up and down from year to year. ' + from
+      : (old ? 'The record starts in October 1988, so this counts from the first full year. ' : '') + 'Since <b>' + row[0] + '</b>, the sea off Hawaii has become <b>' + more + '% more acidic</b>. Its pH fell from ' + row[1].toFixed(2) + ' to ' + last[1].toFixed(2) + '.';
+    charts.forEach(function (s) {
+      var p = place(s, row[0] + 0.5, row[1]), e = place(s, 2025, 8.1), c = s.querySelector('.ph-you'), r = s.querySelector('.ph-since');
+      c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); r.setAttribute('x', p[0]); r.setAttribute('width', Math.max(0, e[0] - p[0]));
+    });
+  }
+  pick.addEventListener('change', show); show();
+  // Point at the chart to read the nearest dot.
+  charts.forEach(function (s) {
+    var dot = s.querySelector('.ph-at');
+    s.addEventListener('pointermove', function (e) {
+      var b = s.getBoundingClientRect(), k = s.viewBox.baseVal.width / b.width, x = (e.clientX - b.left) * k, y = (e.clientY - b.top) * k, best, far = 1e9;
+      D.p.forEach(function (p) { var q = place(s, p[0] + (p[1] - 0.5) / 12, p[2]), d = (q[0] - x) * (q[0] - x) + (q[1] - y) * (q[1] - y); if (d < far) { far = d; best = [p, q]; } });
+      dot.setAttribute('cx', best[1][0]); dot.setAttribute('cy', best[1][1]); read.textContent = M[best[0][1] - 1] + ' ' + best[0][0] + ': pH ' + best[0][2].toFixed(2) + '.';
+    });
+    s.addEventListener('pointerleave', function () { dot.setAttribute('cx', -20); read.textContent = rest; });
+  });
+})();
+</script>

@@ -3,74 +3,91 @@ layout: base.njk
 kind: article
 title: "Marine Conservation: The Threats to Ocean Life and What Is Working"
 metaTitle: "Marine Conservation: Threats to the Ocean and What Works | Marine Life Wonders"
-description: "Marine conservation protects ocean species and habitats. The five biggest threats, from overfishing to ocean acidification, the latest figures on each, and the protections that are working."
+description: "Found an animal, want to help, or want to understand? Start here. Wildlife counts, shore surveys and beach cleans you can join, by country and month, and how much of the sea is protected."
+modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Marine conservation"
 aboutWiki: "https://en.wikipedia.org/wiki/Marine_conservation"
-faq:
-  - ["What is marine conservation?", "The protection of ocean species, habitats and ecosystems, through measures such as fisheries management, marine protected areas, pollution control and protection of endangered species."]
-  - ["What are the biggest threats to the ocean?", "Overfishing, pollution, climate change (including ocean warming and acidification), the loss of habitats such as coral reefs, and bycatch, the accidental capture of animals in fishing gear."]
-  - ["How much of the ocean is protected?", "As of April 2026, 10.01% of the ocean is within officially designated protected and conserved areas, according to the IUCN. Governments have agreed to a target of 30% by 2030."]
-  - ["Is marine conservation working?", "In places, yes. The US has rebuilt 52 overfished fish stocks since 2000, the green sea turtle has recovered enough to be moved to Least Concern, and the North Atlantic right whale population has grown slowly for four years. Other species, such as the vaquita, remain on the edge of extinction."]
 permalink: /conservation/
 ---
-{% from "pic.njk" import pic, thumb, headPhoto %}
+{% set pageReviewed = reviewed | isoDay %}
 {% set b = books | bookBySlug("marine-conservation") %}
+{% set M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] %}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head page-head--short">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Marine conservation</nav>
   <p class="eyebrow eyebrow--dark">Protecting ocean life</p>
   <h1>Marine conservation</h1>
-  <p class="lead">Marine conservation is the work of protecting ocean species and the habitats they depend on. The threats are large: more than a third of the world's fish stocks are overfished, and 44% of reef-building corals are threatened with extinction. But the record also shows that protection works where it is applied, from recovering sea turtles to rebuilt fisheries.</p>
-  </div>
-  {{ headPhoto("kemps-ridley-sea-turtle", photos["kemps-ridley-sea-turtle"]) }}
+  <p class="lead">What brings you here?</p>
   </header>
+  <ul class="doors">
+    <li><a class="door door--now" href="/conservation/found-a-stranded-animal/"><b>I found an animal</b><span>Who to call, and what to do first</span></a></li>
+    <li><a class="door" href="#help"><b>I want to help</b><span>Counts, surveys and beach cleans to join</span></a></li>
+    <li><a class="door" href="#understand"><b>I want to understand</b><span>The threats, and what is being done</span></a></li>
+  </ul>
   <div class="species-grid">
     <div class="species-main">
-      <h2>The five biggest threats</h2>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Threat</th><th scope="col">The latest figure</th><th scope="col">Source</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><a href="/conservation/overfishing/">Overfishing</a></th><td>35.5% of assessed marine fish stocks are overfished</td><td><a href="https://www.fao.org/newsroom/detail/fao-releases-the-most-detailed-global-assessment-of-marine-fish-stocks-to-date/en">FAO, 2025</a></td></tr>
-          <tr><th scope="row"><a href="/conservation/ocean-pollution/">Pollution</a></th><td>19–23 million tonnes of plastic waste entered lakes, rivers and seas in 2016</td><td><a href="https://malaysia.un.org/sites/default/files/2022-02/POLSOLSum_1.pdf">UN Environment Programme, 2021 (PDF)</a></td></tr>
-          <tr><th scope="row">Ocean warming</th><td>Bleaching-level heat stress hit about 84% of the world's coral reef area in the 2023–2025 global bleaching event, the largest on record</td><td><a href="https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php">NOAA Coral Reef Watch</a></td></tr>
-          <tr><th scope="row"><a href="/conservation/ocean-acidification/">Ocean acidification</a></th><td>Surface seawater is roughly 26–30% more acidic than before the industrial revolution</td><td><a href="https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification">NOAA</a></td></tr>
-          <tr><th scope="row">Threatened species</th><td>44% of reef-building corals and more than a third of sharks and rays are threatened with extinction</td><td><a href="https://iucn.org/press-release/202411/over-40-coral-species-face-extinction-iucn-red-list">IUCN</a>; <a href="https://doi.org/10.1016/j.cub.2021.08.062">Dulvy and others, 2021</a></td></tr>
-        </tbody>
-      </table>
+      <h2 id="help">I want to help</h2>
+      <p>Each link goes to the organizer’s own page. <span class="nojs-only">Open a country to see its list.</span></p>
+      <div class="join-pick js-only">
+        <label>Where <select id="join-where"><option value="">Everywhere</option>{% for p in joinIn.places %}{% if p.id != "uk" %}<option value="{{ p.id }}">{{ p.name }}</option>{% endif %}{% endfor %}</select></label>
+        <label>Month <select id="join-month"><option value="">Any month</option>{% for m in ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] %}<option value="{{ loop.index0 }}">{{ m }}</option>{% endfor %}</select></label>
       </div>
+      <p class="join-count js-only" id="join-count" role="status"></p>
+      <div id="join-list" class="join-list">
+        {% for p in joinIn.places %}<details class="join" data-place="{{ p.id }}"><summary><h3>{{ p.name }}</h3></summary>
+        <ul>{% for x in p.list %}<li data-months="{{ x.months }}"><p><a href="{{ x.url }}">{{ x.name }}</a> <span class="join-type">{{ x.type }}</span></p><p>{{ x.say }}</p><p class="join-when">{{ x.where }}. <b>{{ x.when }}</b>{% if x.next %}, next on {{ x.next }}{% endif %}.</p></li>{% endfor %}</ul></details>
+        {% endfor %}
+      </div>
+      <p class="source-note">Last checked {{ joinIn.checked | longDate }}. Dates for 2027 are shown only where the organizer has announced them, so check before you travel.</p>
+
+      <h2 id="understand">I want to understand</h2>
+      <ul class="know">
+        <li><a href="/conservation/overfishing/"><b>Overfishing</b><span>Look up a fish and see how its population is doing</span></a></li>
+        <li><a href="/conservation/ocean-acidification/"><b>Ocean acidification</b><span>How far the sea has changed since you were born</span></a></li>
+        <li><a href="/conservation/ocean-pollution/"><b>Ocean pollution</b><span>What gets into the sea, and where it comes from</span></a></li>
+        <li><a href="/conservation/endangered-marine-animals/"><b>Endangered animals</b><span>The rarest, drawn one by one</span></a></li>
+      </ul>
+
+      <h2 id="protected">How much of the sea is protected?</h2>
+      <p>Countries have agreed to protect 30% of the ocean by 2030. By December 2026 the figure was <b>10.01%</b>. Most of it is close to land: 22.85% of national waters are covered, but only 1.45% of the high seas.</p>
+      <ul class="mpa">
+        {% for r in [["Australia", 52, "52%", "June 2026"], ["Wales", 50.29, "50%", "March 2026"], ["England", 40.34, "40%", "March 2026"], ["Scotland", 36.48, "36%", "March 2026"], ["Northern Ireland", 35.57, "36%", "March 2026"], ["United States", 19.02, "19%", "December 2026"], ["Canada", 18.1, "18%", "December 2026"], ["World", 10.01, "10%", "December 2026"], ["Ireland", 9.4, "9.4%", "2025"]] %}<li{% if r[0] == "World" %} class="mpa-world"{% endif %}><span class="mpa-name">{{ r[0] }}</span><span class="mpa-bar" aria-hidden="true"><i style="width:{{ r[1] }}%"></i></span><span class="mpa-say"><b>{{ r[2] }}</b> {{ r[3] }}</span></li>{% endfor %}
+      </ul>
+      <p>The black line marks 30%. Each country counts in its own way, so small differences mean little. The US figure is from the world database and not from the US government. Ireland’s includes sites that are still being appealed.</p>
+      <p><strong>People disagree about what counts as protected.</strong></p>
+      <ul class="sides">
+        <li><b>UK</b> <span>Oceana, a campaign group, says 90% of UK protected areas are open to bottom trawling in some or all of the site. The Marine Management Organisation says its rules protect the features each English site was made for, over almost 18,000 square kilometers (6,950 square miles), and that 42 more sites are under review.</span></li>
+        <li><b>US</b> <span>In June 2026 the president reopened parts of the Pacific marine monuments to commercial fishing, and said that well-managed fishing would not harm them. The head of the Marine Conservation Institute says such decisions could cut the world’s fully or highly protected area.</span></li>
+        <li><b>Australia</b> <span>The government says it is proud of its 52%. More than 275 marine scientists want stronger rules, because only 9.6% of federal waters around the mainland are highly protected.</span></li>
+      </ul>
+      <p><strong>The High Seas Treaty</strong> lets countries set up protected areas far from any coast. It came into force on January 17, 2026. Ireland, the UK, Canada and Australia have joined. The US has signed it but not ratified it.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note"><a href="https://www.protectedplanet.net/en/thematic-areas/marine-protected-areas">Protected Planet, world</a> and <a href="https://www.protectedplanet.net/country/USA">United States</a>; <a href="https://jncc.gov.uk/our-work/uk-bi-area-protected/">Joint Nature Conservation Committee, UK nations</a>; <a href="https://www.dfo-mpo.gc.ca/oceans/conservation/areas-zones/index-eng.html">Fisheries and Oceans Canada</a>; <a href="https://ministers.dfat.gov.au/minister/nita-green/speech/100-cent-sustainable-ocean">Australian Government</a>; <a href="https://cdn.climatepolicyradar.org/navigator/IRL/2026/ireland-7th-national-report-nr7-2026_0c79bbcbc3e5f6c7851fdc6acc6d1a17.pdf">Ireland’s seventh national report to the UN, 2026 (PDF)</a>; <a href="https://uk.oceana.org/wp-content/uploads/sites/14/2025/05/Oceana-UK-The-Trawled-Truth-2025-UPDATED.pdf">Oceana UK, 2025 (PDF)</a>; <a href="https://marinedevelopments.blog.gov.uk/2026/03/23/two-years-of-mpa-protection-reflecting-on-a-milestone-for-englands-marine-protected-areas/">Marine Management Organisation, March 2026</a>; <a href="https://public-inspection.federalregister.gov/2026-12283.pdf">US proclamation, June 2026 (PDF)</a>; <a href="https://news.mongabay.com/2026/04/10-of-the-ocean-is-protected-now-just-20-more-to-go/">Mongabay, quoting the Marine Conservation Institute</a>; <a href="https://biodiversitycouncil.org.au/news/top-marine-scientists-urge-australia-to-expand-marine-sanctuaries-and-remove-industrial-threats">Biodiversity Council, August 2026</a>; <a href="https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&amp;mtdsg_no=XXI-10&amp;chapter=21&amp;clang=_en">UN Treaty Collection</a>.</p></details>
 
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
         <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} explains the threats facing the ocean and the conservation tools that are making a difference.</p>
         {% include "start-with-mb.njk" %}
       </aside>
-
-      <h2>How the ocean is protected</h2>
-      <p><strong>Marine protected areas.</strong> As of April 2026, 10.01% of the ocean lies within officially designated protected and conserved areas, up from 8.6% in 2024. Designation is not the same as protection on the water, though: only 1.3% of the ocean is covered by protected areas whose management effectiveness has been assessed and reported (<a href="https://iucn.org/press-release/202604/world-reaches-milestone-nature-10-ocean-now-officially-protected">IUCN</a>, citing the Protected Planet Report 2024). Under Target 3 of the Kunming-Montreal Global Biodiversity Framework, agreed in December 2022, governments committed to conserve 30% of Earth's land and sea by 2030, a goal known as "30x30."</p>
-      <p><strong>The High Seas Treaty.</strong> About two-thirds of the ocean lies beyond any country's jurisdiction. The Agreement on Biodiversity Beyond National Jurisdiction, known as the High Seas Treaty, reached its 60th ratification in September 2025 and entered into force on January 17, 2026, creating the first legal framework for protecting marine life in those waters (<a href="https://news.un.org/en/story/2025/09/1165901">UN News</a>).</p>
-      <p><strong>Fisheries management.</strong> Where fishing is managed on scientific advice, stocks recover. In the Northeast Pacific, 92.7% of assessed stocks are fished sustainably (<a href="https://www.fao.org/newsroom/detail/fao-releases-the-most-detailed-global-assessment-of-marine-fish-stocks-to-date/en">FAO</a>), and the US has rebuilt 52 overfished stocks since 2000 (<a href="https://www.fisheries.noaa.gov/national/sustainable-fisheries/status-stocks-2025">NOAA Fisheries</a>). See <a href="/conservation/overfishing/">overfishing</a>.</p>
-      <p><strong>Species protection.</strong> Laws such as the US Endangered Species Act and Marine Mammal Protection Act, and international trade bans, protect the most threatened animals. See <a href="/conservation/endangered-marine-animals/">endangered marine animals</a>.</p>
-
-      <h2>Signs of recovery</h2>
-      <ul>
-        <li><strong>Green sea turtle:</strong> moved from Endangered to Least Concern on the IUCN Red List in October 2025, after its global population grew about 28% since the 1970s (<a href="https://iucn.org/press-release/202510/arctic-seals-threatened-climate-change-birds-decline-globally-iucn-red-list">IUCN</a>). <a href="/sea-turtles/green-sea-turtle/">Read the profile</a>.</li>
-        <li><strong>Humpback whale:</strong> 9 of its 14 populations no longer need listing under the US Endangered Species Act (<a href="https://www.fisheries.noaa.gov/species/humpback-whale">NOAA Fisheries</a>). <a href="/marine-mammals/humpback-whale/">Read the profile</a>.</li>
-        <li><strong>North Atlantic right whale:</strong> estimated at 384 whales at the start of 2024, the fourth straight year of slow growth, though still critically endangered (<a href="https://repository.library.noaa.gov/view/noaa/72014">NOAA</a>; <a href="https://www.neaq.org/?p=20662">New England Aquarium</a>).</li>
-        <li><strong>Hawaiian monk seal:</strong> about 1,600 seals and growing slowly since 2013 thanks to recovery efforts (<a href="https://www.fisheries.noaa.gov/species/hawaiian-monk-seal">NOAA Fisheries</a>).</li>
-      </ul>
-
-      <h2>If you find an animal in trouble</h2>
-      <p>If you come across a stranded whale or dolphin, a seal pup alone on the beach, a sea turtle or a manatee in distress, keep back and call the hotline for your region. See <a href="/conservation/found-a-stranded-animal/">what to do and who to call</a>.</p>
-
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     {% include "cons-side.njk" %}
   </div>
 </article>
+<script>
+(function () {
+  var where = document.getElementById('join-where'), month = document.getElementById('join-month'), list = document.getElementById('join-list'), count = document.getElementById('join-count'), all = [].slice.call(document.querySelectorAll('.join'));
+  function show() {
+    var w = where.value, m = month.value, n = 0, picked = !!w || m !== '';
+    all.forEach(function (s) {
+      var here = !w || s.dataset.place === w || (s.dataset.place === 'uk' && /^(en|sc|wa|ni)$/.test(w)), some = 0;
+      s.querySelectorAll('li').forEach(function (l) { var on = here && (m === '' || l.dataset.months[m] === '1'); l.hidden = !on; if (on) some++; });
+      s.hidden = !some; s.open = true; n += some;
+    });
+    list.classList.toggle('on', picked);
+    count.textContent = !picked ? n + ' to join. Pick a place or a month to see them.' : n ? n + ' to join.' : 'Nothing listed for that month. Try “Any month”.';
+  }
+  where.addEventListener('change', show); month.addEventListener('change', show); show();
+})();
+</script>
