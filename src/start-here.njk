@@ -3,116 +3,93 @@ layout: base.njk
 kind: article
 title: "Start Here: Marine Biology for Beginners"
 metaTitle: "Start Here: Learn Marine Biology for Beginners, in Order | Marine Life Wonders"
-description: "New to marine biology? What the science is, six ideas to learn first, a step-by-step path through ocean life, and free ways to study it at home. No science background needed."
+description: "New to marine biology? A free course in eight steps, with a checklist that remembers where you got to and a course sheet to print. No science background needed."
 aboutName: "Marine biology"
 aboutWiki: "https://en.wikipedia.org/wiki/Marine_biology"
-modified: 2026-12-28
+modified: 2026-12-29
+reviewed: 2026-12-29
 permalink: /start-here/
 ---
-{% from "pic.njk" import headPhoto %}
+{% set pageReviewed = reviewed | isoDay %}
 {% set b = books | bookBySlug("marine-biology") %}
-{#- Every figure on this page was read at its source on this date. -#}
-{% set pageReviewed = "2026-12-28" %}
+{#- The ids are saved on visitors' own devices. Never rename one: a tick that somebody saved would be lost. -#}
+{% set course = [
+  { id: "science", name: "The science", ask: "How is marine biology different from oceanography?",
+    pages: [["Marine biology, explained", "/marine-biology/"]] },
+  { id: "layers", name: "The ocean’s layers", ask: "What are the five zones, from the top down?",
+    pages: [["Ocean zones", "/ocean-zones/"], ["Ocean Depth Explorer", "/tools/ocean-depth-explorer/"], ["Pressure calculator", "/tools/ocean-pressure-calculator/"]] },
+  { id: "mammals", name: "Marine mammals", ask: "What are the two main groups of whales, and how does each one feed?",
+    pages: [["Marine mammals", "/marine-mammals/"], ["Types of whales", "/marine-mammals/types-of-whales/"], ["Whale size comparison", "/tools/whale-size-comparison/"]] },
+  { id: "turtles", name: "Sea turtles", ask: "Which sea turtle has no hard shell?",
+    pages: [["Types of sea turtles", "/sea-turtles/"], ["Life cycle", "/sea-turtles/life-cycle/"], ["What they eat", "/sea-turtles/what-do-sea-turtles-eat/"]] },
+  { id: "deep", name: "The deep sea", ask: "How do animals find food where no plant can grow?",
+    pages: [["Deep sea creatures", "/deep-sea/"], ["Deep sea fish", "/deep-sea/deep-sea-fish/"], ["Challenger Deep", "/deep-sea/challenger-deep/"]] },
+  { id: "lookalikes", name: "Look-alikes", ask: "Which one clue would you use to tell a dolphin from a porpoise?",
+    pages: [["Dolphin vs porpoise", "/compare/dolphin-vs-porpoise/"], ["Seal vs sea lion", "/compare/seal-vs-sea-lion/"], ["Manatee vs dugong", "/compare/manatee-vs-dugong/"]] },
+  { id: "threats", name: "What threatens the sea", ask: "What are the main threats, and which one could you do something about?",
+    pages: [["Conservation", "/conservation/"], ["Overfishing", "/conservation/overfishing/"], ["Ocean acidification", "/conservation/ocean-acidification/"], ["Ocean pollution", "/conservation/ocean-pollution/"]] },
+  { id: "outside", name: "See it for yourself", ask: "What is in season near you, and how far back should you stay?",
+    pages: [["When and where to see marine animals", "/tools/when-and-where-to-see-marine-animals/"], ["What could I see?", "/tools/what-could-i-see/"]] }
+] %}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Start here</nav>
-  <p class="eyebrow eyebrow--dark">Beginner's guide</p>
+  <p class="eyebrow eyebrow--dark">Beginner’s course</p>
   <h1>Start here: marine biology for beginners</h1>
-  <p class="lead">Marine biology is the study of life in the ocean, from bacteria to whales. You need no science background to begin. Learn six ideas first, then follow the steps below in order.</p>
-  </div>
-  {{ headPhoto("green-sea-turtle", photos["green-sea-turtle"]) }}
+  <p class="lead">Marine biology is the science of life in the sea. Learn it here in eight steps, in order. You need no science background, and it is free.</p>
   </header>
   <div class="species-grid">
     <div class="species-main">
-      <h2 id="what-is-marine-biology">What is marine biology?</h2>
-      <p>Marine biology is the science of living things in the sea. Marine biologists study how ocean plants, animals and microbes grow, relate to one another and adapt to where they live. Some study a single kind of life, from microscopic bacteria to giant whales. Others study a whole ecosystem, such as a coral reef or a seagrass bed (<a href="https://oceanexplorer.noaa.gov/explainers/careers/">NOAA Ocean Exploration</a>; <a href="https://oceanservice.noaa.gov/facts/oceanographer.html">NOAA Ocean Service</a>).</p>
-      <p>Oceanography is the wider science of the ocean. It covers marine life too, along with currents, the geology of the seafloor and the chemistry of seawater (<a href="https://oceanservice.noaa.gov/facts/oceanographer.html">NOAA Ocean Service</a>). For more, see <a href="/marine-biology/">marine biology, explained</a>.</p>
-
-      <aside class="go-deeper go-deeper--book">
-        <a class="go-deeper-cover" href="/books/{{ b.slug }}/" tabindex="-1" aria-hidden="true">{% set coverSizes = "110px" %}{% include "cover.njk" %}{% set coverSizes = "" %}</a>
-        <div>
-          <p class="go-deeper-label">The book for this path</p>
-          <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }} covers the same ground as this page in one book. It is written for teens and adults with no science background, not for a college course: a student who needs a textbook should use our <a href="/marine-biology/best-books/">reading guide</a>.</p>
+      <section class="course" id="course" aria-labelledby="path">
+        <p class="tick-title sheet-only">Marine biology for beginners: course sheet</p>
+        <p class="course-name sheet-only"><span>Name</span><span>Started</span></p>
+        <h2 id="path">Eight steps, in order</h2>
+        <div class="course-bar js-only" id="course-bar">
+          <p id="course-say" role="status">Tick a step when you have done it.</p>
+          <progress id="course-done" max="{{ course.length }}" value="0" aria-label="Steps done"></progress>
         </div>
-      </aside>
+        <ol class="course-list">
+          {% for s in course %}<li id="step-{{ s.id }}">
+            <label class="course-tick"><input type="checkbox" data-step="{{ s.id }}" autocomplete="off"> <span>{{ s.name }}</span></label>
+            <p class="course-pages">{% for p in s.pages %}<a href="{{ p[1] }}">{{ p[0] }}</a>{% if not loop.last %}&nbsp;· {% endif %}{% endfor %}</p>
+            <p class="course-ask"><b>Can you answer this?</b> {{ s.ask }}</p>
+            <p class="course-line sheet-only"></p>
+          </li>{% endfor %}
+        </ol>
+        <p class="tick-foot sheet-only">Every page is free at marinelifewonders.com. Start at marinelifewonders.com/start-here/.</p>
+      </section>
+      <p class="course-acts js-only"><button type="button" class="button button--ghost" data-print-part="course">Print the course sheet</button> <button type="button" class="button button--ghost" id="course-clear" hidden>Clear my progress</button></p>
+      <p class="source-note js-only" id="course-kept">Your ticks are saved in this browser, on this device. They are not sent to us. <a href="/privacy/#saved">What is saved</a>.</p>
+      <p class="source-note nojs-only">You can tick the boxes, but remembering them needs JavaScript. To keep a record, print this page: it prints as a course sheet.</p>
 
-      <h2 id="ideas">Six ideas to learn first</h2>
+      <h2 id="ideas">Six ideas behind it all</h2>
+      <details class="see-fold"><summary>Read the six ideas</summary>
       <ol class="steps">
         <li><strong>The ocean is most of the room for life.</strong> It covers more than 70% of Earth's surface and holds about 97% of its water (<a href="https://oceanservice.noaa.gov/facts/oceanwater.html">NOAA</a>).</li>
-        <li><strong>Sunlight sets the rules.</strong> Below 200 meters (660 feet) there is too little light for plants and algae to grow, and below 1,000 meters (3,300 feet) there is no sunlight at all (<a href="https://oceanservice.noaa.gov/facts/light_travel.html">NOAA Ocean Service</a>; <a href="https://www.noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>). This is why the ocean is studied in <a href="/ocean-zones/">layers</a>.</li>
+        <li><strong>Sunlight sets the rules.</strong> Below 200 meters (660 feet) there is too little light for plants and algae to grow, and below 1,000 meters (3,300 feet) there is no sunlight at all (<a href="https://oceanservice.noaa.gov/facts/light_travel.html">NOAA Ocean Service</a>; <a href="https://www.noaa.gov/jetstream/ocean/layers-of-ocean">NOAA, Layers of the Ocean</a>).</li>
         <li><strong>The smallest life feeds the rest.</strong> Plankton are living things that drift with the tides and currents. Phytoplankton, the plant-like ones, make their own food from sunlight. With algae and some bacteria they are the base of the ocean food web (<a href="https://oceanservice.noaa.gov/facts/plankton.html">NOAA, plankton</a>; <a href="https://www.noaa.gov/education/resource-collections/marine-life/aquatic-food-webs">NOAA, food webs</a>). Roughly half of the oxygen made on Earth comes from the ocean, most of it from plankton (<a href="https://oceanservice.noaa.gov/facts/ocean-oxygen.html">NOAA</a>).</li>
         <li><strong>Sea life is grouped by how it moves.</strong> Plankton drift. Nekton, such as fish, squid and marine mammals, swim well enough to move against a current. Benthos live on or in the seabed (<a href="https://coast.noaa.gov/estuaries/estuary-resources/glossary.html">NOAA estuary glossary</a>; <a href="https://dusk.geo.oregonstate.edu/oceans/productivity.html">Oregon State University</a>).</li>
-        <li><strong>Pressure and salt shape every body.</strong> Pressure rises by one atmosphere, the pressure of the air at sea level, for every 33 feet (10 meters) of depth (<a href="https://oceanservice.noaa.gov/facts/pressure.html">NOAA</a>). Seawater is about 3.5% salt by weight (<a href="https://oceanservice.noaa.gov/facts/whysalty.html">NOAA</a>). Try our <a href="/tools/ocean-pressure-calculator/">pressure calculator</a>.</li>
+        <li><strong>Pressure and salt shape every body.</strong> Pressure rises by one atmosphere, the pressure of the air at sea level, for every 33 feet (10 meters) of depth (<a href="https://oceanservice.noaa.gov/facts/pressure.html">NOAA</a>). Seawater is about 3.5% salt by weight (<a href="https://oceanservice.noaa.gov/facts/whysalty.html">NOAA</a>).</li>
         <li><strong>Most of the ocean has not been seen.</strong> As of April 2026, 28.7% of the seafloor had been mapped in detail, and explorers had seen less than 0.001% of the deep seafloor (<a href="https://oceanexplorer.noaa.gov/facts/explored.html">NOAA Ocean Exploration</a>).</li>
       </ol>
+      </details>
 
-      <h2 id="path">Learn it in order</h2>
-      <p>Each step builds on the one before.</p>
-      <ol class="path">
-        <li>
-          <h3>What is marine life?</h3>
-          <p>Start with the big picture: what counts as marine life, and how many species scientists have found so far.</p>
-          <p><a href="/#explore">Marine life, explained</a> · <a href="/compare/marine-life-vs-marine-biology/">Marine life vs marine biology</a></p>
-        </li>
-        <li>
-          <h3>The science: marine biology</h3>
-          <p>What marine biologists study, how the field differs from oceanography, and the moments that shaped it.</p>
-          <p><a href="/marine-biology/">Marine biology, explained</a></p>
-        </li>
-        <li>
-          <h3>The ocean's layers</h3>
-          <p>Light, temperature and pressure change with depth, and they shape what can live where. Learn the five depth zones.</p>
-          <p><a href="/ocean-zones/">Ocean zones</a> · <a href="/tools/ocean-depth-explorer/">Ocean Depth Explorer</a> · <a href="/deep-sea/">Deep sea creatures</a> · <a href="/ocean-animal-records/">Ocean animal records</a></p>
-        </li>
-        <li>
-          <h3>Marine mammals</h3>
-          <p>Mammals that live in the sea: the four groups, the two types of whales, and profiles of six species.</p>
-          <p><a href="/marine-mammals/">Marine mammals</a> · <a href="/marine-mammals/types-of-whales/">Types of whales</a> · <a href="/tools/whale-size-comparison/">Whale size comparison</a> · <a href="/tools/when-and-where-to-see-marine-animals/">When and where to see them</a></p>
-        </li>
-        <li>
-          <h3>Sea turtles</h3>
-          <p>The seven species, what they eat, and the life cycle that takes them from a beach to the open ocean and back.</p>
-          <p><a href="/sea-turtles/">Types of sea turtles</a> · <a href="/sea-turtles/life-cycle/">Life cycle</a> · <a href="/sea-turtles/what-do-sea-turtles-eat/">What they eat</a></p>
-        </li>
-        <li>
-          <h3>Keep exploring</h3>
-          <p>Browse everything on the site, or test what you know by comparing look-alike animals.</p>
-          <p><a href="/marine-life-a-z/">Marine life A–Z</a> · <a href="/compare/dolphin-vs-porpoise/">Dolphin vs porpoise</a> · <a href="/compare/seal-vs-sea-lion/">Seal vs sea lion</a></p>
-        </li>
-      </ol>
-
-      <h2 id="free">How to study marine biology at home, for free</h2>
-      <p>Each of these is free to read, watch or search.</p>
+      <h2 id="free">Go further, for free</h2>
       <ul>
-        <li><strong>Read short answers.</strong> NOAA's <a href="https://oceanservice.noaa.gov/facts/">Ocean Facts</a> answers common questions about the ocean in plain words. Its <a href="https://oceanservice.noaa.gov/education/for-students.html">tutorials</a> go further on corals, tides, currents and estuaries.</li>
-        <li><strong>Watch.</strong> <a href="https://oceantoday.noaa.gov/">NOAA Ocean Today</a> has short videos on marine life and ocean research. <a href="https://oceanexplorer.noaa.gov/livestreams/welcome.html">NOAA Ocean Exploration</a> streams live video from deep-sea dives while its ship, <i>Okeanos Explorer</i>, is on an expedition.</li>
-        <li><strong>Read a free textbook.</strong> <a href="https://openstax.org/books/biology-2e/pages/preface"><cite>Biology 2e</cite></a>, from OpenStax at Rice University, is a college biology textbook that is free online and as a PDF. Its section 44.4, "Aquatic Biomes", is a good place to begin. Paul Webb's <a href="https://rwu.pressbooks.pub/webboceanography/"><cite>Introduction to Oceanography</cite></a>, from Roger Williams University, is a free college textbook on the ocean itself.</li>
-        <li><strong>Record what you find.</strong> <a href="https://www.inaturalist.org/">iNaturalist</a> is free to use. Photograph a plant or animal on the shore, and it helps you put a name to it and adds your record to a shared atlas of life on Earth. Our <a href="/tools/what-could-i-see/">What could I see?</a> tool is built from those records.</li>
-        <li><strong>Look up a name.</strong> The <a href="https://www.marinespecies.org/">World Register of Marine Species</a> is the scientists' catalogue of marine species names, open to everyone at no charge.</li>
-        <li><strong>Test yourself here.</strong> Use our <a href="/tools/">tools and quizzes</a>. Keep a notebook, write each new term in your own words, then check it against the <a href="/glossary/">glossary</a>.</li>
+        <li><strong>Look up a word or an animal:</strong> our <a href="/glossary/">glossary</a> and <a href="/marine-life-a-z/">A to Z</a>.</li>
+        <li><strong>Read short answers:</strong> <a href="https://oceanservice.noaa.gov/facts/">NOAA Ocean Facts</a>, and its <a href="https://oceanservice.noaa.gov/education/for-students.html">tutorials</a> on corals, tides and currents.</li>
+        <li><strong>Watch:</strong> short films from <a href="https://oceantoday.noaa.gov/">NOAA Ocean Today</a>, and <a href="https://oceanexplorer.noaa.gov/livestreams/welcome.html">live video</a> from deep-sea dives while the ship <i>Okeanos Explorer</i> is at sea.</li>
+        <li><strong>Read a college textbook:</strong> <a href="https://openstax.org/books/biology-2e/pages/preface"><cite>Biology 2e</cite></a> from OpenStax, starting at section 44.4, “Aquatic Biomes”. For the ocean itself, Paul Webb’s <a href="https://rwu.pressbooks.pub/webboceanography/"><cite>Introduction to Oceanography</cite></a>.</li>
+        <li><strong>Name what you find:</strong> <a href="https://www.inaturalist.org/">iNaturalist</a> helps you identify a plant or animal from your photo.</li>
+        <li><strong>Check a scientific name:</strong> the <a href="https://www.marinespecies.org/">World Register of Marine Species</a>.</li>
       </ul>
 
-      <h2 id="books">Read alongside: the books in order</h2>
-      <p>The {{ site.series }} books by {{ site.author }} follow the same path. Each book stands on its own.</p>
-      <ol>
-        <li><a href="/books/marine-biology/"><cite>Marine Biology</cite></a>: the foundation, from phytoplankton to whales</li>
-        <li><a href="/books/marine-mammals/"><cite>Marine Mammals</cite></a> or <a href="/books/sea-turtles/"><cite>Sea Turtles</cite></a>: the animals people ask about most</li>
-        <li><a href="/books/coral-reefs/"><cite>Coral Reefs</cite></a>, <a href="/books/deep-sea-exploration/"><cite>Deep Sea Exploration</cite></a> or <a href="/books/plankton/"><cite>Plankton</cite></a>: the ocean's ecosystems</li>
-        <li><a href="/books/marine-conservation/"><cite>Marine Conservation</cite></a>: what threatens the ocean and what works to protect it</li>
-      </ol>
-      <p>Want more after that? See our <a href="/marine-biology/best-books/">marine biology reading guide</a>, from Rachel Carson to college textbooks.</p>
+      <h2 id="books">Want a book beside you?</h2>
+      <p>Answer three questions in our <a href="/marine-biology/best-books/">book finder</a> and it names one, from picture books to college textbooks. We publish one of the books it covers, <a href="/books/{{ b.slug }}/"><cite>{{ b.title }}</cite></a> by {{ site.author }}, and it is marked as ours.</p>
+      <p>Thinking of it as a job? See <a href="/marine-biology/how-to-become-a-marine-biologist/">how to become a marine biologist</a>.</p>
       <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
-      <p class="side-head">On this page</p>
-      <ul>
-        <li><a href="#what-is-marine-biology">What is marine biology?</a></li>
-        <li><a href="#ideas">Six ideas to learn first</a></li>
-        <li><a href="#path">Learn it in order</a></li>
-        <li><a href="#free">Study at home for free</a></li>
-        <li><a href="#books">The books in order</a></li>
-      </ul>
       <p class="side-head">Marine biology</p>
       <ul>
         <li><a href="/marine-biology/">Marine biology, explained</a></li>
@@ -123,3 +100,31 @@ permalink: /start-here/
     </aside>
   </div>
 </article>
+<script>
+/* The ticks are kept in this browser and nowhere else: one entry, "mlw-start-here", holding the names of the steps done,
+   such as ["science","layers"]. Nothing is written until the first tick, and clearing removes the entry. A browser that
+   blocks storage, or is full, still ticks: the page then says that the ticks will not be kept. */
+(function () {
+  var KEY = "mlw-start-here", $ = function (id) { return document.getElementById(id); };
+  var boxes = [].slice.call(document.querySelectorAll("[data-step]")), clear = $("course-clear"), kept = $("course-kept"), said = kept.innerHTML;
+  function read() { try { var v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function done() { return boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.getAttribute("data-step"); }); }
+  function save() {
+    var d = done(), ok = true;
+    try { if (d.length) localStorage.setItem(KEY, JSON.stringify(d)); else localStorage.removeItem(KEY); } catch (e) { ok = false; }
+    if (ok) kept.innerHTML = said; else kept.textContent = "This browser is not letting the page save. Your ticks will last until you leave or reload it. Print the sheet to keep a record.";
+  }
+  function show(cleared) {
+    var n = done().length, next = boxes.filter(function (b) { return !b.checked; })[0], say = $("course-say");
+    $("course-done").value = n; clear.hidden = !n;
+    say.textContent = cleared ? "Cleared. Tick a step when you have done it." : !n ? "Tick a step when you have done it." : n + " of " + boxes.length + " done. ";
+    if (n && !next) say.textContent = "All " + n + " done. Well done.";
+    if (n && next) { var a = document.createElement("a"); a.href = "#" + next.closest("li").id; a.textContent = "Next: " + next.nextElementSibling.textContent; say.appendChild(a); }
+  }
+  function load() { var d = read(); boxes.forEach(function (b) { b.checked = d.indexOf(b.getAttribute("data-step")) >= 0; }); show(); }
+  boxes.forEach(function (b) { b.addEventListener("change", function () { save(); show(); }); });
+  clear.addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); show(true); boxes[0].focus(); });
+  window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === null) load(); });
+  load();
+})();
+</script>

@@ -1,63 +1,66 @@
 ---
 layout: base.njk
 kind: article
-title: "Marine Biology Books: A Reading Guide from Beginner to Textbook"
-metaTitle: "Best Marine Biology Books: A Reading Guide | Marine Life Wonders"
-description: "Which marine biology book to read, by level: classic popular science from Rachel Carson, beginner guides, and the standard college textbooks from Castro and Huber and from Nybakken and Bertness."
+title: "Marine Biology Books: Three Questions to the Right One"
+metaTitle: "Best Marine Biology Books: Find the Right One | Marine Life Wonders"
+description: "Answer three questions and get one marine biology book: picture books, field guides for your coast, good reads and college textbooks, with the latest edition and a library link."
 modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Marine biology"
 aboutWiki: "https://en.wikipedia.org/wiki/Marine_biology"
-faq:
-  - ["What is a good marine biology book for beginners?", "For a readable introduction with no science background needed, start with a general guide such as Marine Biology by Lucas S. Smith, or Rachel Carson's The Sea Around Us for classic popular science. Move on to a college textbook such as Castro and Huber's Marine Biology when you want the full course."]
-  - ["What textbook is used for intro marine biology?", "A widely used one is Marine Biology by Peter Castro and Michael E. Huber (McGraw Hill), an introductory one-semester text designed for students who are not biology majors."]
-  - ["What did Rachel Carson write about the sea?", "Three books, often called her sea trilogy: Under the Sea Wind (1941), The Sea Around Us (1951) and The Edge of the Sea (1955). The Sea Around Us won the National Book Award for nonfiction."]
 permalink: /marine-biology/best-books/
 ---
-{% set b = books | bookBySlug("marine-biology") %}
+{% set pageReviewed = reviewed | isoDay %}{% set P = bookPicks %}
+{% set mb = books | bookBySlug("marine-biology") %}
+{% set count = 0 %}{% for a in P.questions %}{% for q in a.opts %}{% set count = count + q.opts.length %}{% endfor %}{% endfor %}
+{% macro book(id, k) %}<div class="bk" data-book="{{ id }}">
+  {% if k.ours %}<p class="bk-ours">Ours: we publish this one</p>{% endif %}
+  <h4><cite>{% if k.ours %}<a href="/books/marine-biology/">{{ k.title }}</a>{% else %}{{ k.title }}{% endif %}</cite></h4>
+  <p class="bk-by">{{ k.by }}. {{ k.ed }}</p>
+  <p>{{ k.use }}{% if k.note %} {{ k.note }}{% endif %}</p>
+  <p class="bk-links">{% if k.ours %}<a href="/books/marine-biology/">About the book</a> <a href="{{ mb.paperback | amazonLink }}" rel="sponsored nofollow noopener">Amazon (paid link)</a>{% else %}<a href="https://www.worldcat.org/isbn/{{ k.isbn }}">Find it in a library</a> <a href="{{ k.isbn | amazonFind }}" rel="sponsored nofollow noopener">Amazon (paid link)</a> <a href="{{ k.src }}">Our source</a>{% endif %}</p>
+  {% if k.alt %}<p class="bk-alt">Prefer another publisher? The nearest match is <cite>{{ P.books[k.alt].title }}</cite> by {{ P.books[k.alt].by }}, a textbook. <a href="https://www.worldcat.org/isbn/{{ P.books[k.alt].isbn }}">Find it in a library</a>.</p>{% endif %}
+</div>{% endmacro %}
 <article class="wrap">
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/marine-biology/">Marine biology</a> › Marine biology books</nav>
-  <p class="eyebrow eyebrow--dark">Reading guide</p>
-  <h1>Marine biology books: a reading guide</h1>
-  <p class="lead">The right marine biology book depends on where you are starting. Classic popular science builds the wonder, a beginner's guide builds the foundations, and a college textbook gives you the full course. Here is what to read at each stage.</p>
+  <p class="eyebrow eyebrow--dark">Book finder</p>
+  <h1>Marine biology books: find the right one</h1>
+  <p class="lead">Three questions, one book. We publish one of the {{ P.books | length }}, and it is marked.</p>
   </header>
-  <p class="disclosure"><strong>Disclosure:</strong> {{ site.publisher }} publishes both this site and the {{ site.series }} books by {{ site.author }}, which appear in this guide. We earn royalties on those books and may also earn an Amazon commission on purchases made through our Amazon links. We are not paid to include the other books, and we do not link to them on Amazon.</p>
   <div class="species-grid">
     <div class="species-main">
-      <h2>At a glance</h2>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Book</th><th scope="col">Author</th><th scope="col">Level</th><th scope="col">Best for</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><cite>The Sea Around Us</cite> (1951)</th><td>Rachel Carson</td><td>General reader</td><td>Falling in love with the ocean</td></tr>
-          <tr><th scope="row"><a href="/books/marine-biology/"><cite>Marine Biology</cite></a></th><td>{{ site.author }}</td><td>Beginner; no science background needed</td><td>A start-to-finish foundation</td></tr>
-          <tr><th scope="row"><cite>Marine Biology</cite></th><td>Peter Castro and Michael E. Huber</td><td>Intro college course</td><td>A one-semester course for non-majors</td></tr>
-          <tr><th scope="row"><cite>Marine Biology: An Ecological Approach</cite></th><td>James W. Nybakken and Mark D. Bertness</td><td>Undergraduate majors and graduate students</td><td>Marine ecology, habitat by habitat</td></tr>
-        </tbody>
-      </table>
-      </div>
+      <section class="pick js-only" id="pick" aria-label="Find a book">
+        <div class="pick-asks">
+          <label><span id="pick-l1">Who is it for?</span> <select id="pick-1"><option value="">Pick one</option>{% for a in P.questions %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select></label>
+          <label><span id="pick-l2">What should it do?</span> <select id="pick-2" disabled><option value="">Answer the first question</option></select></label>
+          <label><span id="pick-l3">About what?</span> <select id="pick-3" disabled><option value="">Answer the first two</option></select></label>
+        </div>
+        <div class="pick-out" id="pick-out" role="status"><p>Your book will appear here.</p></div>
+      </section>
+      <p class="nojs-only">Pick from <a href="#all">every book, by question</a>, below.</p>
+      <p class="disclosure"><strong>Who gains:</strong> {{ site.publisher }} publishes this site and the {{ site.series }} books by {{ site.author }}. One of them, <cite>{{ mb.title }}</cite>, is on this page, and we earn royalties on it. We may also earn a commission on anything bought through an Amazon link here. Nobody paid to be listed. As an Amazon Associate I earn from qualifying purchases.</p>
 
-      <h2>For wonder: Rachel Carson's sea trilogy</h2>
-      <p>Rachel Carson was a marine biologist before she was a famous writer. In 1936 the US Bureau of Fisheries hired her as a junior aquatic biologist, making her one of only two women in professional positions there (<a href="https://www.fws.gov/staff-profile/rachel-carson-1907-1964-author-modern-environmental-movement">US Fish and Wildlife Service</a>). Her three books about the sea are <cite>Under the Sea Wind</cite> (1941), <cite>The Sea Around Us</cite> (1951) and <cite>The Edge of the Sea</cite> (1955). <cite>The Sea Around Us</cite> won the National Book Award for nonfiction and spent more than 80 weeks on the <cite>New York Times</cite> best-seller list (<a href="https://www.nps.gov/people/rachel-carson.htm">National Park Service</a>). The science has moved on since the 1950s, so read them for their writing and pair them with a current guide.</p>
+      <h2 id="how">How the answers are set</h2>
+      <ul>
+        <li>Each set of answers leads to one book, chosen by age, level, subject or coast.</li>
+        <li>Ours is the answer to one set out of {{ count }}: an interested adult who wants the whole subject in plain language and does not want a textbook. That card names another publisher’s book as well.</li>
+        <li>These are not reviews. Each line says what the book is for, from its publisher, its author or a library record. “Our source” shows which.</li>
+        <li>Editions are as of December 29, 2026. A newer one may be out when you look.</li>
+      </ul>
 
-      <h2>For foundations: a beginner's guide</h2>
-      <p><a href="/books/{{ b.slug }}/"><cite>{{ b.title }}: {{ b.subtitle }}</cite></a> by {{ site.author }} is written for adults and teens with no science background. {{ b.summary }} It covers how marine organisms cope with pressure, darkness and cold, ocean zones and food webs, coral reefs, life at hydrothermal vents, and the threats facing the ocean.</p>
-      <aside class="go-deeper">
-        <p class="go-deeper-label">Then follow your interest</p>
-        <p>The rest of the {{ site.series }} series goes deeper on single topics: <a href="/books/marine-mammals/"><cite>Marine Mammals</cite></a>, <a href="/books/sea-turtles/"><cite>Sea Turtles</cite></a>, <a href="/books/coral-reefs/"><cite>Coral Reefs</cite></a>, <a href="/books/deep-sea-exploration/"><cite>Deep Sea Exploration</cite></a> and <a href="/books/plankton/"><cite>Plankton</cite></a>. See <a href="/books/">all the books</a>.</p>
-      </aside>
+      <h2 id="all">Every book, by question</h2>
+      {% for a in P.questions %}<h3>{{ a.name }}</h3>
+      {% for q in a.opts %}<details class="see-fold"><summary>{{ q.name }} <span class="see-n">{{ q.opts.length }}</span></summary>
+        <ul class="bk-list">{% for o in q.opts %}<li data-pick="{{ a.id }}-{{ q.id }}-{{ o[0] }}"><p class="bk-for">{{ o[1] }}</p>{{ book(o[2], P.books[o[2]]) }}</li>{% endfor %}</ul>
+      </details>{% endfor %}{% endfor %}
 
-      <h2>For a college course: Castro and Huber</h2>
-      <p><cite>Marine Biology</cite> by Peter Castro and Michael E. Huber, published by McGraw Hill, is an introductory one-semester textbook designed for students who are not biology majors. It covers the basics of marine biology with examples from regions and ecosystems around the world, and includes the basic biology, physical science and scientific method a general education course needs. The publisher updates it regularly, typically every two to four years, so check for the current edition (<a href="https://www.mheducation.com/highered/product/marine-biology-castro-huber/9781260722192.html">McGraw Hill</a>).</p>
+      <h2 id="free">Free to read online</h2>
+      <p>Two college textbooks cost nothing: <a href="https://openstax.org/books/biology-2e/pages/preface"><cite>Biology 2e</cite></a> from OpenStax, and Paul Webb’s <a href="https://rwu.pressbooks.pub/webboceanography/"><cite>Introduction to Oceanography</cite></a>. Our own <a href="/start-here/">Start here</a> course is free too.</p>
 
-      <h2>For majors: Nybakken and Bertness</h2>
-      <p><cite>Marine Biology: An Ecological Approach</cite> by James W. Nybakken and Mark D. Bertness is aimed at undergraduate majors and graduate students. It is organized by habitat rather than by type of organism, so each environment, from the open ocean and deep sea to intertidal zones, salt marshes, estuaries and coral reefs, gets its own in-depth treatment. The sixth edition is from 2005 (<a href="https://blackwells.co.uk/bookshop/product/Marine-Biology-by-James-W-Nybakken-Mark-D-Bertness/9780805345827">Blackwell's</a>, <a href="https://marineinfo.org/doc/publication/344363">Flanders Marine Institute</a>).</p>
-
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <h2 id="carson">Why does Rachel Carson come up so often?</h2>
+      <p>She was a marine biologist before she was famous. In 1936 the US Bureau of Fisheries hired her as a junior aquatic biologist, one of only two women in professional posts there (<a href="https://www.fws.gov/staff-profile/rachel-carson-1907-1964-author-modern-environmental-movement">US Fish and Wildlife Service</a>). <cite>The Sea Around Us</cite> then won the National Book Award and spent more than 80 weeks on the <cite>New York Times</cite> best-seller list (<a href="https://www.nps.gov/people/rachel-carson.htm">National Park Service</a>).</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">Marine biology</p>
@@ -66,8 +69,27 @@ permalink: /marine-biology/best-books/
         <li><a href="/start-here/">Start here</a></li>
         <li><a href="/marine-biology/how-to-become-a-marine-biologist/">Becoming a marine biologist</a></li>
       </ul>
-      <p class="side-head">Our beginner's guide</p>
-      <a class="side-book" href="/books/{{ b.slug }}/" aria-label="{{ b.title }}">{% include "cover.njk" %}</a>
     </aside>
   </div>
 </article>
+<script>
+/* The three questions. The answer is copied from the folded lists below. Nothing picked is sent, saved or put in the address. */
+(function () {
+  var Q = {{ P.questions | dump | safe }}, $ = function (id) { return document.getElementById(id); }, one = $("pick-1"), two = $("pick-2"), three = $("pick-3"), out = $("pick-out");
+  var by = function (list, id) { return list.filter(function (x) { return (x.id || x[0]) === id; })[0]; };
+  function fill(sel, list, wait) {
+    sel.innerHTML = ""; sel.disabled = !list;
+    [["", list ? "Pick one" : wait]].concat((list || []).map(function (x) { return x.id ? [x.id, x.name] : x; })).forEach(function (o) { var e = document.createElement("option"); e.value = o[0]; e.textContent = o[1]; sel.appendChild(e); });
+  }
+  function show(from) {
+    var a = by(Q, one.value), b = a && by(a.opts, two.value);
+    if (from === 1) { $("pick-l2").textContent = a ? a.ask : "What should it do?"; fill(two, a && a.opts, "Answer the first question"); b = null; }
+    if (from <= 2) { $("pick-l3").textContent = b ? b.ask : "About what?"; fill(three, b && b.opts, "Answer the first two"); }
+    var li = three.value && document.querySelector('[data-pick="' + a.id + "-" + b.id + "-" + three.value + '"] .bk');
+    out.innerHTML = li ? li.outerHTML.replace(/<(\/?)h4>/g, "<$1h2>") : "<p>Your book will appear here.</p>";
+    out.classList.toggle("is-on", !!li);
+  }
+  one.value = "";
+  one.addEventListener("change", function () { show(1); }); two.addEventListener("change", function () { show(2); }); three.addEventListener("change", function () { show(3); });
+})();
+</script>

@@ -454,41 +454,6 @@
       "why": "There are four living species: three manatees and the dugong."
     }
   ],
-  "/compare/marine-life-vs-marine-biology/": [
-    {
-      "q": "What is the difference between marine life and marine biology?",
-      "options": [
-        "They mean exactly the same thing",
-        "Marine life is animals and marine biology is plants",
-        "Marine life is a science and marine biology is a group of animals",
-        "Marine life is the living things of the sea, and marine biology is the science that studies them"
-      ],
-      "answer": 3,
-      "why": "Marine life is the living things in the sea; marine biology is the science that studies them."
-    },
-    {
-      "q": "Which of these is an example of marine life, not a part of marine biology?",
-      "options": [
-        "Ichthyology",
-        "Phycology",
-        "Phytoplankton",
-        "Invertebrate zoology"
-      ],
-      "answer": 2,
-      "why": "Phytoplankton are living things, so they are marine life, while ichthyology, phycology and invertebrate zoology are fields of marine biology."
-    },
-    {
-      "q": "How is oceanography different from marine biology?",
-      "options": [
-        "Oceanography only studies whales",
-        "Oceanography is the broader science of the ocean, also covering its circulation, seafloor geology and chemistry",
-        "Oceanography is the study of lakes and rivers",
-        "Oceanography is another name for fishing"
-      ],
-      "answer": 1,
-      "why": "Oceanography is the broader science of the ocean, which also covers its circulation, seafloor geology and chemistry, while marine biology focuses on the life in it."
-    }
-  ],
   "/marine-mammals/": [
     {
       "q": "What is a marine mammal?",

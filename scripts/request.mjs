@@ -18,7 +18,7 @@ const LIST = fileURLToPath(new URL('../REFUSED-SITES.md', import.meta.url));
 const WORK = join(tmpdir(), 'marine-life-requests');
 const AGENT = 'marine-life-research-script/1.0 (an automated tool, one request at a time)';
 const REFUSALS = new Set([401, 403, 405, 406, 418, 429, 451, 503]);
-const BOT_CHECKS = ['just a moment', 'cf-chl', 'awswafcookie', 'awswafintegration', 'verify you are human', 'are you a robot', 'request rejected', 'incapsula incident', 'access denied', 'checking your browser', 'unusual traffic'];
+const BOT_CHECKS = ['just a moment', 'cf-chl', 'awswafcookie', 'awswafintegration', 'verify you are human', 'are you a robot', 'request rejected', 'incapsula incident', 'access denied', 'checking your browser', 'unusual traffic', '<title>browser verification', 'making sure you&#39;re not a bot', "making sure you're not a bot"];
 const PAUSE = 1500, LIMIT = 90_000;
 
 export class Refused extends Error {}

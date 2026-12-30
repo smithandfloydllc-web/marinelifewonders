@@ -201,6 +201,28 @@ for (const f of files) {
   }
 }
 
+// The book finder never favors our own book: it may be the answer to one set of answers at most, and its card must name another publisher's book.
+const picks = JSON.parse(fs.readFileSync('src/_data/bookPicks.json', 'utf8')), answers = picks.questions.flatMap((a) => a.opts.flatMap((q) => q.opts.map((o) => o[2])));
+for (const id of answers) if (!picks.books[id]) errors.push(`bookPicks.json: no book called ${id}`);
+const mine = Object.keys(picks.books).filter((id) => picks.books[id].ours);
+if (answers.filter((id) => mine.includes(id)).length > 1) errors.push('bookPicks.json: our own book is the answer more than once');
+for (const id of mine) if (!picks.books[picks.books[id].alt] || picks.books[picks.books[id].alt].ours) errors.push(`bookPicks.json: ${id} is ours and names no book from another publisher`);
+
+// Career deadlines with a year in them go out of date. List the ones that have passed: a warning, not a failure.
+// "Opened September 1, 2026" and "listed on December 29, 2026" are not deadlines. CHECK_TODAY=2027-02-01 tries another day.
+const dayNow = process.env.CHECK_TODAY || new Date().toLocaleDateString('en-CA');
+const passed = [];
+for (const c of JSON.parse(fs.readFileSync('src/_data/careers.json', 'utf8')).countries) {
+  for (const [stage, steps] of Object.entries(c.steps)) {
+    for (const s of steps) {
+      for (const m of `${s.when} | ${s.who} | ${s.text}`.matchAll(/(\b(?:open(?:ed|s)?|listed|read)(?: on)? )?\b((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4})/gi)) {
+        if (!m[1] && new Date(`${m[2]} 12:00 UTC`).toISOString().slice(0, 10) < dayNow) passed.push(`${c.name}, ${stage}: "${s.prog}" gives ${m[2]}`);
+      }
+    }
+  }
+}
+if (passed.length) console.warn(`check: WARNING, career dates that have passed. Read each program's page and update src/_data/careers.json:\n  ${passed.join('\n  ')}`);
+
 // Permanent redirects (MOVED in worker.js).
 const moved = [...(fs.readFileSync('worker.js', 'utf8').match(/const MOVED = \{([\s\S]*?)\n\};/) || [, ''])[1].matchAll(/'([^']+)': '([^']+)'/g)];
 if (!moved.length) errors.push('worker.js: no redirects found in MOVED');

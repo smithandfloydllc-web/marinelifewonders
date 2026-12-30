@@ -339,4 +339,5 @@ One branch per batch, each from the latest `main`, stopping for review as with t
 | 5 | `guides-5` | Deep sea creatures, deep sea fish | Approved and merged 29 December 2026 |
 | 6 | `guides-6` | Overfishing, acidification, endangered animals, conservation hub, and a contact page | Approved with fixes, merged 29 December 2026 |
 | 7 | `guides-7` | When and where, marine mammals, A to Z, compare two animals | Approved with fixes, merged 29 December 2026 |
-| 8 | `guides-8` | Marine biology with the comparison, careers, best books, start here, records, glossary, tools | |
+| 8a | `guides-8a` | Marine biology with the comparison, careers, best books, start here | Approved with fixes, merged 29 December 2026 |
+| 8b | `guides-8b` | Records, glossary, tools. Last, because they link to everything else | |

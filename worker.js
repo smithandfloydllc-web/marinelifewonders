@@ -9,6 +9,7 @@
 // the old address live on other sites. scripts/check.mjs fails if a new address was not built, or an old one still is.
 const MOVED = {
   '/tools/which-whale-quiz/': '/marine-mammals/types-of-whales/#quiz',
+  '/compare/marine-life-vs-marine-biology/': '/marine-biology/#marine-life',
 };
 
 export default {

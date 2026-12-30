@@ -430,3 +430,29 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 - The Pembrokeshire Marine Code page returned no text to our tool. Not used.
 - Warrnambool City Council's site refused (403). The southern right whale season there rests on the Victorian Government and Visit Great Ocean Road.
 - The old month data for the US page (`sightings.json`) was removed. The page was its only user.
+
+## Marine biology, careers, books and start here (checked 29 December 2026)
+
+**NOAA facts read by the owner in a browser, 29 December 2026.** Our tool never asked noaa.gov.
+- Hollings scholarship: opened 1 September 2026, closes 31 January 2027; $9,500 a year for two years and a paid 10-week summer internship.
+- Knauss fellowship: the 2027 round is closed and no 2028 dates are posted. The page gives both 3 June and 1 July 2026 as the last deadline, so our page says "early summer".
+- Fishery observers: the list of companies by region; usually a natural science degree with 30 hours of biology; training of 2 to 3 weeks. NOAA gives no class dates or contract lengths there, so we give none.
+
+**Named the year you were born.** Terms read at marinespecies.org/about.php. The year is the one in the species' authority, which is the year of its first description. Animals were chosen from the register's lists for about 80 groups (fish, sharks, rays, whales, octopuses, sea slugs, sea stars, shrimps, jellyfish). Photos are from iNaturalist observations marked research grade, under CC0 or CC BY, and each was looked at. No free photo was found for 1930, 1934, 1942, 1965, 2019 or 2024. English names come from the register or iNaturalist. Where neither has one, the card says what kind of animal it is.
+
+**Careers, not confirmed**
+- No country publishes pay for marine biologists alone. Every figure covers a wider group or one employer's scale.
+- No official share of US marine jobs that are temporary was found. The Oregon line is from the Oregon Institute of Marine Biology.
+- The UK count (14,000) is from an Office for National Statistics table that warns its job counts are not accurate. The page says "very roughly".
+- Job Bank Canada does not say whether its 18 advertised jobs cover the job title or a wider group.
+- The Australian census gives 410 marine biologists by the new job list and 760 by the old one. Both are shown.
+- No opening month on the program's own page: Delaware's research summer, the UNOLS technical internship, the Canadian master's scholarship, the Newfoundland diploma, the Molly Spooner Studentship, IGNITE, the Marine Institute's Transition Year week, the Wollongong honors year. The page gives the closing date or what is known.
+- Left out because the site refused: USAJOBS Pathways, AmeriCorps, the Open University, Australian Marine Sciences Association awards, James Cook University.
+
+**Books, not confirmed**
+- Carwardine's whale guide: no publisher or author page could be read. The entry rests on a notice in The Canadian Field-Naturalist and says only what the title says.
+- Kaiser, Marine Ecology: edition and year are from a university library. Its line rests on the title.
+- McGraw Hill calls the next Castro and Huber a 2027 release. Change the entry when it is out.
+- Left out: Nybakken and Bertness, Karleskint, and Edgar's Australian Marine Life, whose latest editions are unclear.
+- No guide was confirmed for the US shore from New York to Virginia, or for tropical Australia.
+- The WorldCat link form is from OCLC's own help page, and one was opened to test it. Amazon links were not opened.
