@@ -8,7 +8,7 @@ redirects www, http:// and deepseaguide.com).
 
 | What | Where |
 | --- | --- |
-| Books (titles, ASINs, summaries; `page: true` gives a book its own page) | `src/_data/books.json` |
+| Books (titles, summaries, chapter lists, free guides, related books; `page: true` gives a book its own page) | `src/_data/books.json` |
 | Site name, publisher, topic cards, last-reviewed date (`updated`), last-changed date (`modified`) | `src/_data/site.json` |
 | Pages | `src/*.njk`, `src/books/` |
 | Structured data (JSON-LD) for every page | `schema` filter in `eleventy.config.js` |
@@ -420,6 +420,21 @@ Four pages share one set of facts, so that they cannot disagree: `/sea-turtles/`
 - **A pair link** is `/tools/compare-animals/?a=orca&b=walrus`, with `as` and `bs` for a size other than the first shown. Do not rename an animal's id: links that people have shared would break.
 - **The finder rules out, it does not identify.** An animal with no note for a clue stays in the list.
 - `js-print` marks something a script fills in that should also print.
+
+## Book pages
+
+Everything on a book page comes from its entry in `src/_data/books.json`. The layout is `src/books/book.njk`. `src/_data/bookPages.js` adds the drawings, holds the chooser on `/books/`, and stops the build when an entry is wrong.
+
+- **A new edition** needs a change to `books.json` only: `chapters`, `pages` and `published`.
+- `chapters`: the chapter titles from the book's own contents page, in order, without the word "Chapter". The page counts them. Copy no other text from a book. An empty list hides the section.
+- `chapterCount`: the number of chapters, used only while `chapters` is empty.
+- `pages` (a whole number) and `published` (`YYYY-MM-DD`), from the book's Amazon listing: `null` until known, and nothing shows until then. The page gives the month and year.
+- `right`: "Is this the right book?" `this` finishes "Choose this one if". `other` has one or two lines, and each names one or more books and finishes "Choose it if". Base it on the chapter lists and the books' own listings.
+- `series`: `true` for Ocean Life Explained, `false` for Protecting Our Oceans. The names are in `site.json`.
+- The comparison of similar titles on `/books/` is the `ALIKE` list in `bookPages.js`.
+- `free`: three to six of our guides or tools: name, address, the question it answers, drawing. The drawings are listed at the top of `bookPages.js`.
+- `related`: two or three books that fit, each with its reason.
+- Say what a reader will learn. No sales talk, and nothing about accuracy, reviews, prices or ratings. Set `reviewed` and `modified` in `book.njk` when the text changes.
 
 ## Marine biology, careers, books and start here
 

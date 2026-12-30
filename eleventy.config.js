@@ -41,6 +41,7 @@ export default function (eleventyConfig) {
     return dt.toISOString().slice(0, 10);
   };
   eleventyConfig.addFilter('isoDay', isoDay);
+  eleventyConfig.addFilter('monthYear', (iso) => new Date(`${isoDay(iso)}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' }));
   eleventyConfig.addFilter('longDate', (iso) => new Date(`${isoDay(iso)}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }));
 
   // Glossary terms: the first mention of each term in a guide's body text becomes a link to its definition. The script in
@@ -230,6 +231,8 @@ export default function (eleventyConfig) {
       name: site.series, url: `${site.url}/books/`, author: { '@id': author['@id'] },
       publisher: { '@id': org['@id'] },
     };
+    // Books with "series": false in books.json belong to the second series.
+    const protect = { ...series, '@id': `${site.url}/books/#protecting-our-oceans`, name: site.seriesProtect, url: `${site.url}/books/#protecting-our-oceans` };
     const website = {
       '@type': 'WebSite', '@id': `${site.url}/#website`,
       name: site.name, alternateName: site.tagline, url: `${site.url}/`,
@@ -242,10 +245,11 @@ export default function (eleventyConfig) {
       '@type': 'Book', '@id': bookId(b),
       name: `${b.title}: ${b.subtitle}`, author: { '@id': author['@id'] },
       publisher: { '@id': org['@id'] },
-      ...(b.series ? { isPartOf: { '@id': series['@id'] } } : {}),
+      isPartOf: { '@id': (b.series ? series : protect)['@id'] },
       ...(b.page ? { url: `${site.url}/books/${b.slug}/` } : {}),
+      ...(b.published ? { datePublished: b.published } : {}),
       workExample: [
-        { '@type': 'Book', bookFormat: 'https://schema.org/Paperback', url: amazon(b.paperback) },
+        { '@type': 'Book', bookFormat: 'https://schema.org/Paperback', url: amazon(b.paperback), ...(b.pages ? { numberOfPages: b.pages } : {}) },
         { '@type': 'Book', bookFormat: 'https://schema.org/EBook', url: amazon(b.kindle) },
       ],
     });
@@ -265,8 +269,9 @@ export default function (eleventyConfig) {
     if (data.kind === 'about') { webpage.mainEntity = { '@id': org['@id'] }; }
     if (data.kind === 'series') {
       series.hasPart = books.filter((b) => b.series).map((b) => ({ '@id': bookId(b) }));
+      protect.hasPart = books.filter((b) => !b.series).map((b) => ({ '@id': bookId(b) }));
       webpage.mainEntity = { '@id': series['@id'] };
-      graph.push(author, series, ...books.map(bookNode));
+      graph.push(author, series, protect, ...books.map(bookNode));
     }
     if (data.kind === 'species' && data.species) {
       const s = data.species;
@@ -311,7 +316,7 @@ export default function (eleventyConfig) {
     if (data.kind === 'book' && data.book) {
       webpage.mainEntity = { '@id': bookId(data.book) };
       graph.push(author, bookNode(data.book));
-      if (data.book.series) graph.push(series);
+      graph.push(data.book.series ? series : protect);
     }
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
   });
