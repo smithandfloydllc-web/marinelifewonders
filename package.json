@@ -8,6 +8,8 @@
     "build": "eleventy && pagefind --site _site --output-subdir pagefind",
     "start": "eleventy --serve --port=8792",
     "check": "eleventy --quiet && pagefind --site _site --output-subdir pagefind --silent && node scripts/check.mjs",
+    "check:sheets": "eleventy --quiet && node scripts/check-sheets.mjs",
+    "push:main": "node scripts/push-main.mjs",
     "dev": "wrangler dev --port 8793",
     "deploy": "npm run check && wrangler deploy"
   },

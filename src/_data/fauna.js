@@ -139,7 +139,16 @@ export default () => {
   for (const i of items) if (!i.saw.length) fail(`${i.id}: fits none of the things seen`);
 
   // The colors of the drawings live in style.css. A file of its own needs its own copy of the rules it uses.
-  const rules = [...css.matchAll(/^((?:\.(?:scale-art|orca-art) )?\.(?:ws|tu|bw|o)-[^{]*)\{([^}]*)\}/gm)].flatMap((m) => m[1].split(',').map((s) => [s.trim().replace(/^\.(scale-art|orca-art) /, ''), m[2].trim()]));
-  const used = (svg) => { const have = new Set([...svg.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/))); return [...new Set(rules.filter(([s]) => (s.match(/\.[\w-]+/g) || []).every((c) => have.has(c.slice(1)))).map(([s, b]) => `${s}{${b}}`))].join(''); };
-  return { items, groups: GROUPS, coasts: COASTS.map(([name, list]) => ({ name, items: list.map(([id, n]) => ({ id, name: n })) })), saw: SAW.map(([id, name]) => ({ id, name })), sizes: SIZES.map(([id, name]) => ({ id, name })), arts: Object.values(arts), art: arts, byId: Object.fromEntries(items.map((i) => [i.id, i])), style: used, cap };
+  const rulesOf = (re) => [...css.matchAll(re)].flatMap((m) => m[1].split(',').map((s) => [s.trim().replace(/^\.(scale-art|orca-art) /, ''), m[2].trim()]));
+  const styleWith = (rules) => (svg) => { const have = new Set([...svg.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/))); return [...new Set(rules.filter(([s]) => (s.match(/\.[\w-]+/g) || []).every((c) => have.has(c.slice(1)))).map(([s, b]) => `${s}{${b}}`))].join(''); };
+  // Reads the first rule of each line only, so a color that stands second on its line is missing from these files.
+  const used = styleWith(rulesOf(/^((?:\.(?:scale-art|orca-art) )?\.(?:ws|tu|bw|o)-[^{]*)\{([^}]*)\}/gm));
+  // The printed fact sheets have copies of their own (/img/art/sheet-{slug}.svg), with every color, and room around the outline.
+  const sheetStyle = styleWith(rulesOf(/(?<=^|\} )((?:\.(?:scale-art|orca-art) )?\.(?:ws|tu|bw|o)-[^{}]*)\{([^}]*)\}/gm));
+  const sheetKey = { orca: 'orca-male', 'kemps-ridley-sea-turtle': 'kemps', 'olive-ridley-sea-turtle': 'olive' };
+  const sheetArts = profiles.map(({ slug }) => {
+    const a = arts[sheetKey[slug] || slug.replace('-sea-turtle', '')]; if (!a) fail(`${slug}: no drawing for its fact sheet`);
+    const [x, y, w, h] = a.box, pad = w * 0.015; return { ...a, file: `sheet-${slug}`, sheet: true, box: [x - pad, y - pad, w + 2 * pad, h + 2 * pad].map(round) };
+  });
+  return { items, groups: GROUPS, coasts: COASTS.map(([name, list]) => ({ name, items: list.map(([id, n]) => ({ id, name: n })) })), saw: SAW.map(([id, name]) => ({ id, name })), sizes: SIZES.map(([id, name]) => ({ id, name })), arts: Object.values(arts), files: [...Object.values(arts), ...sheetArts], art: arts, byId: Object.fromEntries(items.map((i) => [i.id, i])), style: used, sheetStyle, cap };
 };
