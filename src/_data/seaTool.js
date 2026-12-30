@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import shapes from './deepShapes.js';
 import { fish, symbols, sheets, ruler, bar } from '../_lib/deepFish.js';
-import { depthPanel, depths, feet, meters, longest } from '../_lib/deepDepths.js';
+import { depthPanel, depths, depthsOf, feet, meters, longest } from '../_lib/deepDepths.js';
 
 const read = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 const SEA = new Function(`${read('../_includes/sea-render.js')}; return SEA;`)();
@@ -78,7 +78,7 @@ function zones(w) {
 }
 
 export default () => ({
-  art, lineup, zones, fish, symbols, sheets, ruler, bar, feet, meters, depthPanel, depths, depthCount: SEA.num(depths.reduce((s, d) => s + d.n, 0)), longest: (w) => longest(w, shapes.person),
+  art, lineup, zones, fish, symbols, sheets, ruler, bar, feet, meters, depthPanel, depths, depthsOf, depthCount: SEA.num(depths.reduce((s, d) => s + d.n, 0)), longest: (w) => longest(w, shapes.person),
   scene: (color, what, z, water) => SEA.scene({ color, what, z, water }),
   colorText: (color, what, z, water) => SEA.colorText(color, what, z, water),
   look: (color, z, water) => SEA.look(color, z, water),

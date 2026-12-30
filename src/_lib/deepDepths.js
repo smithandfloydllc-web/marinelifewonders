@@ -14,6 +14,8 @@ export const depths = data.animals.map((a) => ({
   middle: `${feet(a.q[3])} ft (${meters(a.q[3])} m)`, last: `${feet(a.q[6])} ft (${meters(a.q[6])} m)`,
 }));
 
+export const depthsOf = Object.fromEntries(depths.map((d) => [d.id, d]));
+
 const LABEL = {
   siphonophores: ['Giant', 'siphono-', 'phore'], 'giant-squid': ['Giant', 'squid'], 'light-vomiting-shrimp': ['Light-', 'vomiting', 'shrimp'], 'giant-phantom-jelly': ['Giant', 'phantom', 'jelly'], 'atolla-jellyfish': ['Atolla', 'jelly'],
   'vampire-squid': ['Vampire', 'squid'], 'colossal-squid': ['Colossal', 'squid'], 'headless-chicken-monster': ['Headless', 'chicken', 'monster'], tubeworms: ['Giant', 'tubeworm'], 'sea-pig': ['Sea pig'],

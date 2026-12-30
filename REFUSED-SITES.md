@@ -2,7 +2,7 @@
 
 The research rule: the first refusal, block or dropped connection from a site ends all requests to that site, with any tool, for the rest of the batch. A bot check, a 403 and a 429 are all refusals.
 
-**Read this list before every request. Add a site the moment it refuses, before doing anything else.** A site refused in an earlier batch stays on the list. Take one off only when the owner says so.
+**Read this list before every request. Add a site the moment it refuses, before doing anything else.** `scripts/request.mjs` does both, and is the only way to make a request. A site refused in an earlier batch stays on the list. Take one off only when the owner says so.
 
 Match the whole site, not one page: `nature.scot` covers every address that ends in it.
 
@@ -87,3 +87,4 @@ Match the whole site, not one page: `nature.scot` covers every address that ends
 - wikimedia.org (answered the image search with something other than data, probably a rate limit, batch 5)
 - repository.si.edu (403, batch 5)
 - bioone.org (bot check (incapsula incident), batch 5)
+- ejournals.epublishing.ekt.gr (403, 29 December 2026)

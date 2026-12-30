@@ -20,7 +20,7 @@ permalink: /deep-sea/
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Deep sea</nav>
   <p class="eyebrow eyebrow--dark">The deep sea</p>
   <h1>Deep sea creatures</h1>
-  <p class="lead">Below about 200 meters (656 feet), sunlight fades out. The water is close to freezing and food is scarce. Squid, jellies, sea cucumbers and worms live there all the same. Meet ten of them.</p>
+  <p class="lead">Below about 200 meters (656 feet), sunlight fades out. The water is close to freezing and food is scarce. Squid, jellies, sea cucumbers and worms live there. Meet ten of them.</p>
   </header>
   <ul class="ten">
     {% for c in deepSea.creatures %}<li><a href="#{{ c.id }}"><div class="ten-art">{% if c.photo %}<img src="/img/animals/{{ c.photo }}-600.webp" width="600" height="400" alt=""{% if loop.index > 4 %} loading="lazy"{% endif %} decoding="async">{% else %}{{ seaTool.art(c.shape) | safe }}{% endif %}</div><span>{{ c.name }}</span></a></li>
@@ -29,7 +29,7 @@ permalink: /deep-sea/
   <div class="species-grid">
     <div class="species-main">
       <h2>The ten, from the shallowest down</h2>
-      <p>They are in order of the middle depth of all their records. Some of the photos show a close relative, and their captions say so. Where no free photo exists, the drawing is ours.</p>
+      <p>They are in order of the middle depth of their records. Some of the photos show a close relative, and their captions say so. Where no free photo exists, the drawing is ours.</p>
       <ol class="das">
         {% for c in deepSea.creatures %}{{ creatureCard(c, seaTool.art, seaTool.depths[loop.index0], loop.index, photos, pic, credit) }}{% if loop.index == 5 %}
       </ol>
@@ -42,12 +42,12 @@ permalink: /deep-sea/
       </ol>
 
       <h2>How big are they?</h2>
-      <p>One is longer than a blue whale. Here it is beside a person, with nothing stretched except its thickness.</p>
+      <p>One is longer than a blue whale. Here it is beside a person.</p>
       <figure class="longest">
         <div class="wide">{{ seaTool.longest(720) | safe }}</div><div class="narrow">{{ seaTool.longest(328) | safe }}</div>
         <figcaption>The giant siphonophore. The solid line is 130 feet (40 meters) long and the dashes run on to 160 feet (50 meters), the two lengths our sources give.</figcaption>
       </figure>
-      <p>Four more are big enough to stand beside a person, all to one scale:</p>
+      <p>Four more beside a person, all to one scale:</p>
       {{ seaTool.lineup([
         { shape: "tubeworm", cm: 300, label: "Giant tubeworm", size: "10 ft (3 m) tube" }, { shape: "colossalSquid", cm: 420, label: "Colossal squid", size: "14 ft (4.2 m)" },
         { shape: "phantomJelly", cm: 1100, label: "Giant phantom jelly", size: "36 ft (11 m), bell and arms" }, { shape: "giantSquid", cm: 1200, label: "Giant squid", size: "39 ft (12 m), the longest" } ], true) | safe }}
@@ -58,10 +58,10 @@ permalink: /deep-sea/
       <p class="source-note">These are the largest sizes our sources give, not everyday ones. None of the sources says whether its record was a male or a female.</p>
 
       <h2 id="depths">How deep do they live?</h2>
-      <p>Scientists, museums and fishing surveys share their finds with the Ocean Biodiversity Information System (OBIS). This chart shows {{ seaTool.depthCount }} of its records.</p>
+      <p>Scientists, museums and fishing surveys share their finds with the Ocean Biodiversity Information System (OBIS). Here are {{ seaTool.depthCount }} of its records.</p>
       <figure class="depth-chart">
-        <div class="depth-panels">{{ seaTool.depthPanel(["siphonophores", "giant-squid", "light-vomiting-shrimp", "giant-phantom-jelly", "atolla-jellyfish"]) | safe }}{{ seaTool.depthPanel(["vampire-squid", "colossal-squid", "headless-chicken-monster", "tubeworms", "sea-pig"]) | safe }}</div>
-        <figcaption>Each shape is widest at the depth where that animal has the most records. The white line is its middle record. Compare depths between animals, not widths: the colossal squid has 20 records and the Atolla jelly has 332.</figcaption>
+        <div class="depth-panels">{{ seaTool.depthPanel(["siphonophores", "giant-squid", "light-vomiting-shrimp", "giant-phantom-jelly", "atolla-jellyfish"]) | safe }}{{ seaTool.depthPanel(["vampire-squid", "headless-chicken-monster", "colossal-squid", "tubeworms", "sea-pig"]) | safe }}</div>
+        <figcaption>Each shape is widest at the depth where that animal has the most records. The white line is its middle record. Compare depths, not widths: the colossal squid has {{ seaTool.depthsOf["colossal-squid"].n }} records and the Atolla jelly {{ seaTool.depthsOf["atolla-jellyfish"].n }}.</figcaption>
       </figure>
       <p><strong>Records show where people have looked, not only where the animal lives.</strong> An empty patch may only mean that nobody has looked there. A net can also catch an animal on its way down or up, and is logged at one depth.</p>
       <details class="more-fold"><summary>Table: the depths in numbers</summary>
@@ -69,9 +69,21 @@ permalink: /deep-sea/
           <thead><tr><th scope="col">Animal</th><th scope="col">Records</th><th scope="col">Shallowest</th><th scope="col">Half of them between</th><th scope="col">Deepest</th></tr></thead>
           <tbody>{% for d in seaTool.depths %}<tr><th scope="row"><em>{{ d.name }}</em></th><td data-label="Records">{{ d.n }}</td><td data-label="Shallowest">{{ d.first }}</td><td data-label="Half of them between">{{ d.half }}</td><td data-label="Deepest">{{ d.last }}</td></tr>{% endfor %}</tbody>
         </table>
+        <p><strong>Some of these are odd.</strong> Nothing shows that they are mistakes, so they stay in:</p>
+        <ul>
+          <li><b>Sea pig, 85 feet (26 meters).</b> One animal in a museum jar, from Antarctica in 1958. The next shallowest came from 1,470 feet (447 meters).</li>
+          <li><b>Headless chicken monster, 246 feet (75 meters).</b> The net was open from the surface to 490 feet (150 meters), over water more than 6,600 feet (2,000 meters) deep. This animal swims.</li>
+          <li><b>Giant phantom jelly, 3 feet (1 meter).</b> In the Ross Sea, Antarctica. Near Antarctica it <a href="https://doi.org/10.1017/S0025315410000536">comes closer to the surface</a> than elsewhere.</li>
+          <li><b>Giant phantom jelly, 21,870 feet (6,665 meters).</b> The net was logged deeper than the seabed is mapped there. The next deepest came from 13,450 feet (4,099 meters).</li>
+          <li><b>Giant squid, 66 and 246 feet (20 and 75 meters).</b> Both were babies, with bodies under an inch (2 centimeters) long.</li>
+          <li><b>Giant siphonophore, about 11,500 feet (3,500 meters).</b> Three records from one trip in 1984. The next deepest came from 5,410 feet (1,650 meters).</li>
+          <li><b>Vampire squid, 232 feet (71 meters).</b> From a fishing survey off Mallorca, and the only one from the Mediterranean Sea.</li>
+          <li><b>Light-vomiting shrimp off eastern Canada.</b> Eighteen survey records, from 253 feet (77 meters) down. Another study has it <a href="https://aquila.usm.edu/gcr/vol35/iss1/12/">no farther north than North Carolina</a> on that side of the Atlantic.</li>
+        </ul>
+        <p><strong>We left out 24 clear mistakes.</strong> Fifteen are other animals: old names for a siphonophore and a small jellyfish, filed under the vampire squid and the Atolla jelly. Eight put the <a href="https://nora.nerc.ac.uk/id/eprint/518000/">colossal squid</a>, which lives only around Antarctica, in the tropics or the north. One puts the <a href="https://tos.org/oceanography/assets/docs/20-1_ramirez_llodra.pdf">giant tubeworm</a>, which lives only in the eastern Pacific, in the Atlantic.</p>
       </details>
       <details class="more-fold"><summary>Credits: the {{ deepDepths.datasets.length }} sets of records</summary>
-        <p>Taken from <a href="https://obis.org/">OBIS</a> on {{ deepDepths.accessed | longDate }}. We counted each place, depth and year once. We left out records with no depth, records that cover more than 200 meters of depth, animals known only from traces of DNA in the water, and every set whose license does not clearly allow any use. The number after each set is how many of its records are in the chart.</p>
+        <p>Taken from <a href="https://obis.org/">OBIS</a> on {{ deepDepths.accessed | longDate }}. We counted each catch once. Besides the mistakes above, we left out records with no depth, records that cover more than 200 meters of depth, animals known only from traces of DNA in the water, and every set whose license does not clearly allow any use. The number after each set is how many of its records are in the chart.</p>
         <ul class="data-credits">{% for d in deepDepths.datasets %}<li><a href="https://obis.org/dataset/{{ d.id }}">{{ d.title }}</a>, {{ d.license }}, {{ d.n }}</li>{% endfor %}</ul>
       </details>
 
@@ -89,16 +101,16 @@ permalink: /deep-sea/
       <p>Work out any other depth with the <a href="/tools/ocean-pressure-calculator/">ocean pressure calculator</a>.</p>
 
       <h2>Why do so many of them glow?</h2>
-      <p>Below 3,300 feet (1,000 meters) the only light is what animals make. More than three-quarters of the animals in open water can do it (<a href="https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf">NOAA Ocean Exploration</a>). Three of the ten use it to get out of trouble, each in its own way:</p>
+      <p>Below 3,300 feet (1,000 meters) the only light is what animals make. More than three-quarters of the animals in open water can do it (<a href="https://www.oceanexplorer.noaa.gov/edu/materials/bioluminescence-fact-sheet.pdf">NOAA Ocean Exploration</a>). Three of the ten use it to get out of trouble:</p>
       <ul class="ways">
         <li>{{ seaTool.art("shrimp") | safe }}<b>Blind them</b>The light-vomiting shrimp leaves a glowing cloud and swims off.</li>
         <li>{{ seaTool.art("atolla") | safe }}<b>Call for help</b>The Atolla jelly flashes until something bigger comes to look.</li>
         <li>{{ seaTool.art("vampireSquid") | safe }}<b>Confuse them</b>The vampire squid waves glowing arm tips and hides the rest of itself.</li>
       </ul>
-      <p>Many are also deep red. Red light is absorbed quickly in seawater, so a red animal looks black down there. The <a href="/ocean-zones/">ocean zones guide</a> shows why, with a color test you can try.</p>
+      <p>Many are deep red. Red light is absorbed quickly in seawater, so a red animal looks black down there. The <a href="/ocean-zones/">ocean zones guide</a> shows why, with a color test to try.</p>
 
       <h2>What do they eat, with no plants?</h2>
-      <p>Plants need sunlight, so nothing grows down there. That leaves three ways to get a meal.</p>
+      <p>Plants need sunlight, so no plants grow down there. That leaves three ways to get a meal.</p>
       <ul class="ways">
         <li>{{ seaTool.art("seaPig") | safe }}<b>Wait for scraps</b>Marine snow is a steady fall of dead plankton, animals and other material from the waters above. The vampire squid, the sea pig and the headless chicken monster live on it.</li>
         <li>{{ seaTool.art("atolla") | safe }}<b>Catch something</b>The siphonophore and the Atolla jelly snag prey on their tentacles. The giant squid came to what looked like a jellyfish.</li>
@@ -107,16 +119,17 @@ permalink: /deep-sea/
       <p class="source-note">Source: <a href="https://oceanexplorer.noaa.gov/explainers/marine-life/">NOAA Ocean Exploration</a>, with the sources on each card.</p>
 
       <h2>Do any live off Britain and Ireland?</h2>
-      <p>Yes, in the deep water west and southwest of Ireland. Three of the ten have been recorded there.</p>
+      <p>Yes, in the deep water to the west. At least four of the ten have been recorded there.</p>
       <table class="facts">
-        <thead><tr><th scope="col">Animal</th><th scope="col">Records in OBIS</th></tr></thead>
+        <thead><tr><th scope="col">Animal</th><th scope="col">Where it has been caught</th></tr></thead>
         <tbody>
           <tr><th scope="row">Giant squid</th><td>Trawlers caught several west of Ireland in 1995, 360 to 980 feet (110 to 300 meters) down</td></tr>
+          <tr><th scope="row">Atolla jelly</th><td>In the Rockall Trough, west of Scotland and Ireland</td></tr>
           <tr><th scope="row">Giant siphonophore</th><td>Research nets caught it many times southwest of Ireland between 1979 and 1994</td></tr>
           <tr><th scope="row">Headless chicken monster</th><td>One was trawled up in 1991 from 15,900 feet (4,844 meters), southwest of Ireland</td></tr>
         </tbody>
       </table>
-      <p class="source-note">Sources: <a href="https://obis.org/dataset/4a058eda-7edc-400b-a5a2-49dc8c193412">Sizing Ocean Giants</a>, <a href="https://obis.org/dataset/2e9e9830-d7cf-43f3-ba38-12ac06a7c0ba">Discovery Collections Midwater Database</a> and <a href="https://obis.org/dataset/273f8cab-9272-400a-b0e9-10c7e2dc635b">Porcupine Abyssal Plain trawls</a>, through OBIS.</p>
+      <p class="source-note">Sources: <a href="https://obis.org/dataset/4a058eda-7edc-400b-a5a2-49dc8c193412">Sizing Ocean Giants</a>, <a href="https://obis.org/dataset/2e9e9830-d7cf-43f3-ba38-12ac06a7c0ba">Discovery Collections Midwater Database</a> and <a href="https://obis.org/dataset/273f8cab-9272-400a-b0e9-10c7e2dc635b">Porcupine Abyssal Plain trawls</a>, through OBIS. Atolla jelly: <a href="https://doi.org/10.1093/plankt/5.6.881">Mauchline and Harvey (1983)</a>.</p>
 
       <h2>Where are the fish?</h2>
       <p id="anglerfish">They have <a href="/deep-sea/deep-sea-fish/">a page of their own</a>. It shows the <a href="/deep-sea/deep-sea-fish/#anglerfish">anglerfish</a>, the <span id="deep-snailfish"><a href="/deep-sea/deep-sea-fish/#snailfish">Mariana snailfish</a></span>, the <span id="armored-searobin"><a href="/deep-sea/deep-sea-fish/#armored-searobin">armored searobin</a></span> and six more at their real size on your screen.</p>

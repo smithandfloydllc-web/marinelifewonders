@@ -105,24 +105,6 @@
    ]
   },
   {
-   "id": "colossal-squid",
-   "name": "Colossal squid",
-   "sci": "Mesonychoteuthis hamiltoni",
-   "shape": "colossalSquid",
-   "size": "14 ft (4.2 m) and about 1,040 lb (470 kg) for the one in a New Zealand museum",
-   "text": "The one on show is shorter than a giant squid and far heavier. Its two tentacles may have shrunk after it died. Bigger beaks than its own have turned up in the stomachs of sperm whales, so the species grows larger than this. An earlier one, caught in 2003, was 18 feet (5.4 meters) long but weighed only 660 pounds (300 kilograms).",
-   "src": [
-    [
-     "Te Papa, the colossal squid",
-     "https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/colossal-squid/colossal-squid-te-papa"
-    ],
-    [
-     "Te Papa, how big it is",
-     "https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/colossal-squid/colossal-squid-te-papa/how-big-colossal-squid-on"
-    ]
-   ]
-  },
-  {
    "id": "headless-chicken-monster",
    "name": "Headless chicken monster",
    "sci": "Enypniastes eximia",
@@ -137,6 +119,24 @@
     [
      "NOAA Ocean Exploration",
      "https://oceanexplorer.noaa.gov/ocean-fact/what-is-a-headless-chicken-monster/"
+    ]
+   ]
+  },
+  {
+   "id": "colossal-squid",
+   "name": "Colossal squid",
+   "sci": "Mesonychoteuthis hamiltoni",
+   "shape": "colossalSquid",
+   "size": "14 ft (4.2 m) and about 1,040 lb (470 kg) for the one in a New Zealand museum",
+   "text": "The one on show is shorter than a giant squid and far heavier. Its two tentacles may have shrunk after it died. Bigger beaks than its own have turned up in the stomachs of sperm whales, so the species grows larger than this. An earlier one, caught in 2003, was 18 feet (5.4 meters) long but weighed only 660 pounds (300 kilograms).",
+   "src": [
+    [
+     "Te Papa, the colossal squid",
+     "https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/colossal-squid/colossal-squid-te-papa"
+    ],
+    [
+     "Te Papa, how big it is",
+     "https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/colossal-squid/colossal-squid-te-papa/how-big-colossal-squid-on"
     ]
    ]
   },

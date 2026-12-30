@@ -70,6 +70,7 @@ About 4,000 words on show. `npm run build`, then `node scripts/words.mjs blue-wh
 - **Say what you are.** Never use a browser-like name, and never hide that a tool is asking.
 - **A refusal ends it.** After a site refuses, make no more requests to that site, not even to another page. A bot check, a 403 and a 429 are all refusals.
 - **The first refusal, block or dropped connection from a site ends all requests to that site, with any tool, for the rest of the batch.** Keep one shared list of refused sites, [REFUSED-SITES.md](REFUSED-SITES.md). Read it before every request, and add to it at once.
+- **Every request goes through [scripts/request.mjs](scripts/request.mjs).** It reads the list first, stops at the first refusal and adds the site. By hand: `node scripts/request.mjs URL FOLDER NAME`. In a script: `import { request } from './request.mjs'`. No script, helper, browser or fetch tool asks a site any other way. `npm run check` fails if a script here does. Keep one-off scripts to the same rule.
 - An official second copy of the same paper is fine: PubMed Central, Europe PMC, a university repository or the author's own page. Do not use a copy posted without permission.
 - These rules bind every helper too. Put them, word for word, in every helper's instructions.
 - Use a paper only where it adds something a reader would want.
@@ -321,7 +322,7 @@ Seven pages share one set of drawings and figures. Each answers its own question
 | Real cross-sections of the trench and of Everest | `src/_data/trenchShape.json` |
 | The descent, the measurements and every crewed dive | `src/_data/challengerDeep.json` |
 | The animals, with real sizes and sources | `src/_data/trenchAnimals.json`, `src/_data/zoneAnimals.json`, `src/_data/deepSea.json` (`creatures` and `fish`) |
-| Recorded depths of the ten creatures, and the data sets to credit (do not edit by hand) | `src/_data/deepDepths.json`, drawn by `src/_lib/deepDepths.js` |
+| Recorded depths of the ten creatures, and the data sets to credit (do not edit by hand) | `src/_data/deepDepths.json`, made by `node scripts/fetch-depths.mjs`, drawn by `src/_lib/deepDepths.js` |
 | Life sizes, the print sheet and its ruler | `src/_lib/deepFish.js` |
 
 - **One figure for each depth.** The Challenger Deep is about 10,935 meters (35,876 feet) and the average depth 3,682 meters (12,080 feet), as NOAA gives them. Only the Challenger Deep page compares other measurements. `npm run check` stops the build if another page gives a different figure.
@@ -329,8 +330,9 @@ Seven pages share one set of drawings and figures. Each answers its own question
 - **A new dive to the Challenger Deep** goes in `challengerDeep.json` with its source. Then change "at least 29 people" in the first paragraph. A dive known only from the diver's own account or company goes in on that basis, and the page says so.
 - **A new animal** needs a published size and depth. Without both, leave it out.
 - **Fish go on the fish page only.** The creatures page links to them. Old links to a fish on `/deep-sea/` still land on that link.
-- **A life-size fish** (`life` in `deepSea.json`) has a length in millimeters. Add `sl: true` when the source measured it without the tail fin. Say which sex was measured when the source does. On the page, the variable `--mm` holds how many CSS pixels make a millimeter; the bank-card match sets it, and print uses true millimeters. After any change, print to PDF and measure the ruler.
-- **The depth chart** shows records, not where an animal lives, and says so. The counts are stored in the site, so the page never calls the Ocean Biodiversity Information System. RESEARCH-NOTES.md has the rules for which records count.
+- **A life-size fish** (`life` in `deepSea.json`) has a length in millimeters. Add `sl: true` when the source measured it without the tail fin. Say which sex was measured when the source does. On the page, the variable `--mm` holds how many CSS pixels make a millimeter; the bank-card match sets it, and print uses true millimeters. After any change, print to PDF and measure the ruler. Where the screen is too narrow, the fish slides sideways in its box, by swipe or arrow keys, and the frame on the small whole fish follows.
+- **The depth chart** shows records, not where an animal lives, and says so. The counts are stored in the site, so the page never calls the Ocean Biodiversity Information System. `scripts/fetch-depths.mjs` holds the rules for which records count, and RESEARCH-NOTES.md the reasons. Leave out a record only when it is clearly a mistake, and note why. Keep one that is only odd, and say so under the table. After a new run, check the order of `creatures` in `deepSea.json` (shallowest middle record first), the notes under the table and the notes file.
+- **Where an animal lives.** A missing record does not mean an animal is absent. Say "at least", and never list one as "not recorded".
 - The 1960 descent counts from the moment the page opens and runs in the page only. Nothing is sent or stored.
 - When a photo is not at the top of the page, name it as `shareImage` in the front matter so shared links still show it.
 

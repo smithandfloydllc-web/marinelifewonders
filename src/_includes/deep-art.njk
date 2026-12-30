@@ -20,12 +20,13 @@
 {# One fish at life size. --mm is how many CSS pixels make a real millimeter: the bank-card match sets it, and print uses true millimeters. #}
 {% macro lifeFish(l, fish) %}{% set z = fish(l) %}<svg class="lf" viewBox="{{ z.box }}" style="--w:{{ z.w }};--h:{{ z.h }}" aria-hidden="true"><use href="#f-{{ l.shape }}"/></svg>{% endmacro %}
 
-{# A card on the deep sea fish page. With JavaScript the drawing is life-size once the bank card is matched; without it the sizes stay in words and beside the hand. #}
+{# A card on the deep sea fish page. With JavaScript the drawing is life-size once the bank card is matched, and slides sideways where the screen is too narrow for it; without it the size is in words. #}
 {% macro fishCard(f, n, fish, photos, pic, credit) %}<li class="fc" id="{{ f.id }}">
   <h3><b>{{ n }}</b> {{ f.name }} <em>{{ f.sci }}</em></h3>
   {% for l in f.life %}{% set z = fish(l) %}<div class="life" data-life data-w="{{ z.w }}">
-    <div class="life-box">{{ lifeFish(l, fish) }}</div>
-    <div class="life-rest" hidden><span class="life-small"><svg viewBox="{{ z.box }}" aria-hidden="true"><use href="#f-{{ l.shape }}"/></svg><i></i></span><small></small></div>
+    <div class="life-box"><div class="life-run">{{ lifeFish(l, fish) }}</div></div>
+    <p class="life-hint" hidden>Swipe sideways to see the rest of the fish. Arrow keys work too. <span aria-hidden="true">&rarr;</span></p>
+    <div class="life-rest" hidden><span class="life-small"><svg viewBox="{{ z.box }}" aria-hidden="true"><use href="#f-{{ l.shape }}"/></svg><i></i></span><small>The whole fish, small. The frame is the part you can see at life size, and it moves as you swipe.</small></div>
     <p class="life-say"><b>{{ l.label }}:</b> {{ l.say }}. <span data-life-note></span></p>
   </div>{% endfor %}
   <p class="da-size nojs-size"><b>Size</b> {{ f.size }}{{ " without the tail fin" if f.sl }}. {{ f.who }}</p>

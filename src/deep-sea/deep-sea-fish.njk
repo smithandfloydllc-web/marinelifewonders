@@ -29,13 +29,13 @@ permalink: /deep-sea/deep-sea-fish/
       <p>Hold any bank card flat on the screen, in the corner of the outline. Move the slider until the outline is the same size as the card.</p>
       <div class="match-row"><button type="button" data-step="-1" aria-label="Outline smaller">&minus;</button><input type="range" id="match-range" min="2.4" max="9" step="0.01" aria-label="Size of the card outline"><button type="button" data-step="1" aria-label="Outline bigger">+</button><button type="button" class="match-done">It matches</button></div>
       <div class="match-card" aria-hidden="true"><i></i><span>Bank card</span></div>
-      <p class="match-note">You only do this once. We never see the card, and nothing here is saved or sent.</p>
+      <p class="match-note">You only do this once per visit. We never see the card, and nothing here is saved or sent.</p>
     </div>
-    <p class="match-shut" hidden tabindex="-1"><b>Matched.</b> Every fish below is life-size on this screen. <button type="button" class="match-again">Match again</button></p>
+    <p class="match-shut" hidden tabindex="-1"><b>Matched.</b> Every fish below is life-size on this screen. Now hold your own hand beside each one. <button type="button" class="match-again">Match again</button></p>
   </section>
-  <div class="nojs-hand">
+  <div class="hand-row">
     <h2>How big are they?</h2>
-    <p>Here are the nine beside a hand, all to one scale. With JavaScript switched on, this page can show each one at life size.</p>
+    <p>Here are the nine beside a hand, all to one scale.<span class="nojs-only"> With JavaScript switched on, this page can show each one at life size.</span></p>
     {{ seaTool.lineup([
       { shape: "bristlemouth", cm: 7.6, label: "Bristlemouth", size: "3 in (7.6 cm)" }, { shape: "hatchetfish", cm: 9, label: "Hatchetfish", size: "3.5 in (9 cm)" }, { shape: "lanternfish", cm: 13.1, label: "Lanternfish", size: "4.3 in (11 cm) without the tail" }, { shape: "fangtooth", cm: 18, label: "Fangtooth", size: "7 in (18 cm)" },
       { shape: "anglerfish", cm: 18, label: "Anglerfish, female", size: "7 in (18 cm)" }, { shape: "anglerMale", cm: 2.9, label: "Anglerfish, male", size: "1.1 in (2.9 cm)" }, { shape: "snailfish", cm: 24.7, label: "Mariana snailfish", size: "9.3 in (23.5 cm) without the tail" }, { shape: "loosejaw", cm: 25.6, label: "Stoplight loosejaw", size: "10 in (25.6 cm)" }, { shape: "searobin", cm: 30, label: "Armored searobin", size: "12 in (30 cm)" }, { shape: "viperfish", cm: 39.8, label: "Viperfish", size: "14 in (35 cm) without the tail" } ]) | safe }}
@@ -83,12 +83,16 @@ permalink: /deep-sea/deep-sea-fish/
       <p>Most lanternfish rise to the surface every night to feed, then sink back before sunrise. In the 1950s ships using the new sonar saw the seafloor seem to rise each night, all over the world. It was a crowd of small fish (<a href="https://twilightzone.whoi.edu/explore-the-otz/creature-features/lanternfishes/">Woods Hole Oceanographic Institution</a>).</p>
 
       <h2>Do any live off Britain and Ireland?</h2>
-      <p>Six of the nine have been recorded in the deep water west of Ireland and Scotland.</p>
+      <p>Yes. At least seven of the nine have been recorded there.</p>
       <table class="facts">
-        <thead><tr><th scope="col">Recorded there</th><th scope="col">Not recorded there</th></tr></thead>
-        <tbody><tr><td>Bristlemouth, hatchetfish, spotted lanternfish, fangtooth, stoplight loosejaw and Sloane's viperfish</td><td>Humpback anglerfish, armored searobin (western Atlantic only) and Mariana snailfish (Mariana Trench only)</td></tr></tbody>
+        <thead><tr><th scope="col">Fish</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bristlemouth, hatchetfish, spotted lanternfish, fangtooth, stoplight loosejaw and Sloane's viperfish</th><td>West of Ireland and Scotland</td></tr>
+          <tr><th scope="row">Humpback anglerfish</th><td>Ireland and the United Kingdom are both on its list of countries</td></tr>
+        </tbody>
       </table>
-      <p class="source-note">Source: records held by the <a href="https://obis.org/">Ocean Biodiversity Information System</a>, checked on December 29, 2026.</p>
+      <p>The other two live far away: the armored searobin in the western Atlantic, and the Mariana snailfish in the Mariana Trench.</p>
+      <p class="source-note">Sources: records held by the <a href="https://obis.org/">Ocean Biodiversity Information System</a>, and the <a href="https://www.iucnredlist.org/species/18127840/45140337/pdf">Red List's European assessment</a> of the humpback anglerfish.</p>
 
       <p>For squid, jellies and worms of the dark, see <a href="/deep-sea/">deep sea creatures</a>.</p>
       {% include "page-tools.njk" %}
@@ -112,15 +116,27 @@ permalink: /deep-sea/deep-sea-fish/
   // A first guess: phones pack about 5.8 CSS pixels into a millimeter, computers about 4.2.
   var mm = Math.min(screen.width, screen.height) < 600 ? 5.8 : 4.2;
   function cm(v) { return (v / 25.4).toFixed(1).replace('.0', '') + ' in (' + (v / 10).toFixed(1).replace('.0', '') + ' cm)'; }
+  // On a small screen the fish slides sideways inside its box. The frame on the small whole fish shows which part is in view.
+  function frame(l) { var b = l.querySelector('.life-box'); l.querySelector('.life-small i').style.left = (b.scrollLeft / b.scrollWidth * 100) + '%'; }
+  lives.forEach(function (l) {
+    var b = l.querySelector('.life-box');
+    b.addEventListener('scroll', function () { frame(l); }, { passive: true });
+    b.addEventListener('keydown', function (e) {
+      var to = { ArrowRight: b.scrollLeft + b.clientWidth / 4, ArrowLeft: b.scrollLeft - b.clientWidth / 4, End: b.scrollWidth, Home: 0 }[e.key];
+      if (to === undefined || b.scrollWidth <= b.clientWidth || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault(); b.scrollLeft = to;
+    });
+  });
   function draw() {
     root.style.setProperty('--mm', mm + 'px');
     range.value = mm;
     if (!open.hidden) card.classList.toggle('is-tall', 85.6 * mm > open.clientWidth);
     lives.forEach(function (l) {
-      var w = Number(l.dataset.w), room = l.querySelector('.life-box').clientWidth / mm, rest = l.querySelector('.life-rest'), cut = room < w - 1;
-      rest.hidden = !cut;
-      if (cut) { rest.querySelector('i').style.width = (room / w * 100) + '%'; rest.querySelector('small').textContent = 'The whole fish, small. The frame is the part you can see at life size.'; }
-      l.querySelector('[data-life-note]').innerHTML = !done ? '<a href="#match">Match a card</a> to see it at life size.' : cut ? 'Life-size. Only the first ' + cm(room) + ' fits on this screen.' : 'Life-size.';
+      var w = Number(l.dataset.w), room = l.querySelector('.life-box').clientWidth / mm, rest = l.querySelector('.life-rest'), box1 = l.querySelector('.life-box'), cut = room < w - 1;
+      rest.hidden = l.querySelector('.life-hint').hidden = !cut;
+      if (cut) { rest.querySelector('i').style.width = (room / w * 100) + '%'; box1.tabIndex = 0; box1.setAttribute('role', 'region'); box1.setAttribute('aria-label', l.querySelector('.life-say b').textContent + ' life-size drawing. Use the arrow keys to move along it.'); } else { box1.removeAttribute('tabindex'); box1.removeAttribute('role'); box1.removeAttribute('aria-label'); }
+      frame(l);
+      l.querySelector('[data-life-note]').innerHTML = !done ? '<a href="#match">Match a card</a> to see it at life size.' : cut ? 'Life-size. ' + cm(room) + ' of it fits on this screen at a time.' : 'Life-size.';
     });
   }
   function finish(on) { done = on; open.hidden = on; shut.hidden = !on; draw(); if (on) shut.focus(); else range.focus(); }
