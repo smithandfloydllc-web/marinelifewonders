@@ -4,49 +4,43 @@ kind: article
 base: /sea-turtles/
 title: "What Do Sea Turtles Eat? Diet by Species and Age"
 metaTitle: "What Do Sea Turtles Eat? Diet of All 7 Species | Marine Life Wonders"
-description: "Sea turtles eat everything from seagrass to jellyfish, sponges and crabs, depending on the species. What each of the seven species eats, and how diet changes from hatchling to adult."
-modified: 2026-12-24
+description: "Pick a sea turtle and an age to see its food beside the beak that eats it. Also: what green turtles eat, what eats sea turtles, and what they swallow by mistake."
+modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Sea turtle"
 aboutWiki: "https://en.wikipedia.org/wiki/Sea_turtle"
-faq:
-  - ["What do sea turtles eat?", "It depends on the species. Green turtles eat mainly algae and seagrasses, leatherbacks eat jellyfish, hawksbills eat sponges, loggerheads and Kemp's ridleys eat crabs and shellfish, and olive ridleys eat a mix of algae and small animals."]
-  - ["Do sea turtles eat jellyfish?", "Yes. The leatherback lives mainly on jellyfish and other soft-bodied prey such as salps, and hawksbills also eat jellyfish."]
-  - ["Are sea turtles herbivores?", "Only one is: the green sea turtle, which eats mainly algae and seagrasses as an adult. The others are carnivores or omnivores."]
-  - ["Do sea turtles eat plastic?", "Some do by accident. NOAA Fisheries notes that young loggerheads in the open ocean eat floating items, including plastic debris."]
 permalink: /sea-turtles/what-do-sea-turtles-eat/
 ---
-{% from "pic.njk" import pic, thumb, headPhoto %}
-{% set b = books | bookBySlug("sea-turtles") %}
+{# The menus, beaks, enemies and plastic figures come from src/_lib/turtleDiet.js. #}
+{% from "turtle-tools.njk" import foodTool, enemyArt %}
+{% set b = books | bookBySlug("sea-turtles") %}{% set pageReviewed = reviewed | isoDay %}{% set g = turtleGuides %}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sea-turtles/">Sea turtles</a> › What sea turtles eat</nav>
   <h1>What do sea turtles eat?</h1>
-  <p class="lead">It depends on the species. Each of the seven sea turtles has its own menu: the green turtle grazes on seagrass, the leatherback hunts jellyfish, the hawksbill eats sponges, and the loggerhead crushes crabs and shellfish. What a turtle eats also changes as it grows.</p>
-  </div>
-  {{ headPhoto("green-sea-turtle", photos["green-sea-turtle"]) }}
+  <p class="lead">Jellyfish, seagrass, sponges or crabs, depending on the species and its age. Pick one to see its food beside the beak that eats it.</p>
   </header>
+
+  {{ foodTool(g.diet, g.kinds) }}
+
   <div class="species-grid">
     <div class="species-main">
-      <h2>Diet by species</h2>
-      <div class="table-scroll">
-      <table class="facts">
-        <thead><tr><th scope="col">Species</th><th scope="col">Type of eater</th><th scope="col">Main foods</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><a href="/sea-turtles/green-sea-turtle/">Green</a></th><td>Herbivore (adults)</td><td>Algae and seagrasses</td></tr>
-          <tr><th scope="row"><a href="/sea-turtles/leatherback-sea-turtle/">Leatherback</a></th><td>Carnivore</td><td>Jellyfish, salps and other soft-bodied prey</td></tr>
-          <tr><th scope="row"><a href="/sea-turtles/hawksbill-sea-turtle/">Hawksbill</a></th><td>Omnivore</td><td>Mainly sea sponges; also algae, corals, mollusks, crustaceans, sea urchins, small fish, jellyfish</td></tr>
-          <tr><th scope="row"><a href="/sea-turtles/loggerhead-sea-turtle/">Loggerhead</a></th><td>Carnivore</td><td>Whelks, conch, crabs, horseshoe crabs and other bottom-dwelling invertebrates</td></tr>
-          <tr><th scope="row">Kemp's ridley</th><td>Carnivore</td><td>Crabs are the preferred food</td></tr>
-          <tr><th scope="row">Olive ridley</th><td>Omnivore</td><td>Algae, crustaceans, tunicates and mollusks</td></tr>
-          <tr><th scope="row">Flatback</th><td>Carnivore</td><td>Mostly soft-bodied prey: sea cucumbers, soft corals and jellyfish</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p class="source-note">Sources: NOAA Fisheries species pages for the <a href="https://www.fisheries.noaa.gov/species/green-turtle">green</a>, <a href="https://www.fisheries.noaa.gov/species/leatherback-turtle">leatherback</a>, <a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">hawksbill</a>, <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>, <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a> and <a href="https://www.fisheries.noaa.gov/species/olive-ridley-turtle">olive ridley</a>; flatback from <a href="https://www.dcceew.gov.au/environment/marine/marine-species/marine-turtles/flatback">Australia's Department of Climate Change, Energy, the Environment and Water</a>.</p>
+      <details class="src-fold"><summary>Sources for the menus and beaks</summary><p class="source-note">What grown turtles eat: each turtle's own profile, linked from its card. Beaks: <a href="https://repository.library.noaa.gov/view/noaa/8502/noaa_8502_DS1.pdf">Wyneken (2001), <cite>The Anatomy of Sea Turtles</cite></a>; <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">FAO species catalogue (1990)</a> for the flatback; NOAA Fisheries on the <a href="https://www.fisheries.noaa.gov/species/leatherback-turtle">leatherback</a>, <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>, <a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">hawksbill</a> and <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a>. The young: leatherbacks, <a href="https://collections.lib.utah.edu/ark:/87278/s6gb2nd9">Salmon and others (2004)</a>, abstract; flatbacks, <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">FAO (1990)</a> and <a href="https://europepmc.org/article/PMC/PMC9299290">a growth study (2022)</a>; hawksbills, <a href="https://repository.library.noaa.gov/view/noaa/17041/noaa_17041_DS1.pdf">US five-year review (2013)</a>; olive ridleys, <a href="https://link.springer.com/article/10.1007/s00227-023-04275-4">Maruyama and others (2023)</a>, abstract; turtles in drifting seaweed off Florida, <a href="https://www.int-res.com/abstracts/meps/v463/p1-22">Witherington and others (2012)</a>, abstract. Drawings: Marine Life Wonders.</p></details>
 
-      <h2>The only plant-eater: the green sea turtle</h2>
-      <p>The green turtle is the only sea turtle that is herbivorous as an adult. It grazes mainly on algae and seagrasses, though it will sometimes take invertebrates or discarded fish, and green turtles in the eastern Pacific eat more animal prey than others (<a href="https://www.fisheries.noaa.gov/species/green-turtle">NOAA Fisheries</a>).</p>
+      <h2 id="age">Why does the menu change with age?</h2>
+      <p>Because the turtle moves house. Six of the seven species spend their first years out at sea, where food is whatever drifts past: jellyfish, tiny crabs, snails, and the small animals that shelter in floating seaweed. When a young turtle swims in to the coast, it can reach the seabed for the first time, and its beak starts to matter.</p>
+      <p>Two species break the pattern. The leatherback stays with jelly for life. The flatback never leaves the shallow sea around Australia at all. The <a href="/sea-turtles/life-cycle/">life cycle guide</a> follows one egg through each stage.</p>
+
+      <h2 id="green">What do green turtles eat?</h2>
+      <p>Mostly seagrass and seaweed, once they are grown. No other sea turtle lives mainly on plants. But "mainly" is the right word, and how strict they are changes with the water.</p>
+      <figure class="dt-split">
+        <div class="dt-row"><b>Warm water</b><span class="dt-bar"><i class="p" style="width: 93%">93% plants</i><i class="a" style="width: 7%"></i></span><span class="dt-under">Above 77°F (25°C) for half the year or more</span></div>
+        <div class="dt-row"><b>Cool water</b><span class="dt-bar"><i class="p" style="width: 49%">49% plants</i><i class="a" style="width: 51%">51% animals</i></span><span class="dt-under">Below 68°F (20°C) for half the year or more</span></div>
+        <figcaption>Average share of the diet, from studies around the world. Warmth explains only a small part of the difference between one place and the next.</figcaption>
+      </figure>
+      <p>In the eastern Pacific most green turtles eat both plants and animals. At Paracas, in Peru, they take large amounts of shellfish and fish eggs, and very little seaweed.</p>
+      <p>Plants are slow work. In an adult the large intestine is more than twice as long as the small one, and microbes there break down the fiber as well as they do in a cow. <a href="/sea-turtles/green-sea-turtle/">More on the green turtle</a>.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">Warm and cool water: <a href="https://link.springer.com/content/pdf/10.1007/s00227-020-03786-8.pdf">Esteban and others (2020), <cite>Marine Biology</cite></a>. Eastern Pacific and Peru: <a href="https://repository.library.noaa.gov/view/noaa/54622/noaa_54622_DS1.pdf">Seminoff and others (2021)</a>. The gut: sources on the profile.</p></details>
 
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
@@ -54,24 +48,38 @@ permalink: /sea-turtles/what-do-sea-turtles-eat/
         {% include "start-with-mb.njk" %}
       </aside>
 
-      <h2>Jellyfish hunters: leatherbacks</h2>
-      <p>Leatherbacks live on soft-bodied open-ocean animals such as jellyfish and salps. They have sharp-edged jaws with tooth-like points, and backward-pointing spines line their mouth and throat to keep slippery prey from escaping. Most of their dives are shallow, but one tagged leatherback reached 4,199 feet (1,280 m) (<a href="https://www.fisheries.noaa.gov/species/leatherback-turtle">NOAA Fisheries</a>; <a href="https://www.int-res.com/abstracts/esr/v4/n1-2/p23-31">Doyle and others, 2008</a>).</p>
+      <h2 id="how-much">How much do they eat?</h2>
+      <p>It has been worked out for only a few turtles, and the two best figures could hardly be further apart.</p>
+      <div class="dt-pair">
+        <div>{{ enemyArt("jelly") }}<p><strong>728 pounds (330 kg) of jellyfish a day.</strong> That is about 261 of them, for a leatherback feeding off Nova Scotia. Jellyfish are mostly water. The figure is scaled up from about two hours of video per turtle.</p></div>
+        <div>{{ enemyArt("grass") }}<p><strong>3 ounces (86 g) of seagrass a day.</strong> That is the dry weight, for a half-grown green turtle of 73 pounds (33 kg) in the Caribbean. Fresh, wet leaves would weigh far more.</p></div>
+      </div>
+      <p>We found no measured daily figure for a hawksbill or a loggerhead.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">Leatherback: sources on <a href="/sea-turtles/leatherback-sea-turtle/">its profile</a>. Green turtle: <a href="https://doi.org/10.1002/ecs2.4259">Gulick and others (2022), <cite>Ecosphere</cite></a>, abstract.</p></details>
 
-      <h2>Sponge specialists: hawksbills</h2>
-      <p>On coral reefs, hawksbills eat mostly sea sponges. NOAA Fisheries calls them the only sea turtle that can survive on a diet made up mainly of sponges. Where sponges are scarce, as in Hawaii, they eat whatever is available (<a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">NOAA Fisheries</a>).</p>
+      <h2 id="enemies">What eats sea turtles?</h2>
+      <p>Almost everything, at first. The bigger a turtle grows, the fewer animals can tackle it, until sharks are nearly the only ones left.</p>
+      <ol class="dt-foes">
+        {% for e in g.diet.enemies %}<li>{{ enemyArt(e.id) }}<div><h3>{{ e.stage }}</h3><p>{{ e.who }}.</p><p class="dt-note">{{ e.note }}</p></div></li>
+        {% endfor %}
+      </ol>
+      <p>Laying all at once helps. At Rushikulya in India, animals took up to 83% of olive ridley nests laid here and there, but only about 2 to 8% of those laid in the <a href="/sea-turtles/olive-ridley-sea-turtle/">great mass nestings</a>.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">Eggs and hatchlings: NOAA Fisheries on the <a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">hawksbill</a>, <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a> and <a href="https://www.fisheries.noaa.gov/species/olive-ridley-turtle">olive ridley</a>. Hatchlings, young and adults: FAO species catalogue (1990), <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E04.pdf">green and loggerhead</a>, <a href="https://www.fao.org/docrep/pdf/009/t0244e/T0244E05.pdf">hawksbill, ridleys and flatback</a>. Rushikulya: <a href="https://repository.library.noaa.gov/view/noaa/17036/noaa_17036_DS1.pdf">US five-year review of the olive ridley (2014)</a>. The other figures are on the <a href="/sea-turtles/loggerhead-sea-turtle/">loggerhead</a>, <a href="/sea-turtles/leatherback-sea-turtle/">leatherback</a> and <a href="/sea-turtles/flatback-sea-turtle/">flatback</a> profiles.</p></details>
 
-      <h2>Shell crushers: loggerheads and ridleys</h2>
-      <p>Loggerheads have huge heads and powerful jaws for crushing hard-shelled prey such as whelks, conch and horseshoe crabs. Kemp's ridleys prefer crabs once they move into shallow coastal water, and olive ridleys can dive to about 500 feet to feed on bottom-dwelling invertebrates (NOAA Fisheries: <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>, <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a>, <a href="https://www.fisheries.noaa.gov/species/olive-ridley-turtle">olive ridley</a>).</p>
+      <h2 id="plastic">What do they swallow by mistake?</h2>
+      <p>Plastic, above all: bags, balloons, broken pieces, rope and fishing line. Fishhooks too. Here is how often it was found inside the turtles that were examined.</p>
+      <figure class="dt-plastic">
+        {% for p in g.diet.plastic %}<div class="dt-row"><b>{{ p.short }}</b><span class="dt-bar"><i class="t" style="width: {{ p.pct }}%"></i><em>{{ p.pct if p.pct else "None" }}{{ "%" if p.pct }} of {{ p.n }}</em></span><span class="dt-under">{{ p.what }}</span></div>
+        {% endfor %}
+        <figcaption>These come from different years, places and methods, so do not read them as a ranking. The hawksbill's seven turtles are far too few to mean it is safe: an older review of 32 found it the likeliest of all to swallow trash.</figcaption>
+      </figure>
+      <p><strong>Why do they do it?</strong> Partly looks. A floating bag can pass for a jellyfish. Partly smell. In one test, plastic that had soaked in the sea for five weeks drew the same response from young loggerheads as food did. And partly place: the currents that gather drifting food gather plastic with it, where the youngest turtles feed.</p>
+      <p><strong>Does it kill them?</strong> Sometimes. An Australian study put the chance of dying at about even once a turtle had 14 pieces inside it. Two turtles in that study were killed by a single piece. In a review of 454 turtles that had swallowed trash, it was the cause of death in 42, or 9%.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">Pacific longlines: <a href="https://link.springer.com/article/10.1007/s00227-015-2738-1">Wedemeyer-Strombel and others (2015)</a>, abstract. Australia: <a href="https://www.frontiersin.org/articles/10.3389/fmars.2021.699521/full">Duncan and others (2021)</a>, pieces over 1 mm; in Western Australia the same study found it in 28% of 18 flatbacks. Texas, the review of 454 and the 32 hawksbills: <a href="https://europepmc.org/article/PMC/PMC4204513">Schuyler and others (2014)</a>. Smell: <a href="https://repository.library.noaa.gov/view/noaa/62576/noaa_62576_DS1.pdf">Pfaller and others (2020)</a>. The 14 pieces: <a href="https://europepmc.org/article/PMC/PMC6137038">Wilcox and others (2018)</a>. Drifting plastic: <a href="https://myfwc.com/research/wildlife/sea-turtles/research/sargassum-debris/">Florida wildlife agency</a>. Balloons: <a href="https://www.fisheries.noaa.gov/species/green-turtle">NOAA Fisheries</a>. Loggerhead and leatherback: sources on their profiles.</p></details>
+      <p><a href="/conservation/ocean-pollution/">What helps against plastic in the sea</a>. If you find a turtle with a hook or line in it, leave the hook where it is and <a href="/conservation/stranded-or-nesting-sea-turtle/">call for help</a>.</p>
 
-      <h2>How diet changes with age</h2>
-      <p>Most young sea turtles start life in the open ocean, eating whatever drifts near the surface. Young green turtles and Kemp's ridleys feed on small plants and animals living in floating mats of <em>Sargassum</em> seaweed. Young loggerheads spend 7 to 15 years in the open ocean eating floating food, and that sometimes includes plastic. When they move to coastal waters, each species switches to its adult diet (NOAA Fisheries: <a href="https://www.fisheries.noaa.gov/species/green-turtle">green</a>, <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a>, <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>). The <a href="/sea-turtles/life-cycle/">sea turtle life cycle</a> follows these stages.</p>
-
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">Sea turtle profiles</p>

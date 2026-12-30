@@ -230,7 +230,7 @@
         "Whelks and conch"
       ],
       "answer": 0,
-      "why": "Adults graze mainly on algae and seagrasses, and green turtles are the only herbivorous sea turtle."
+      "why": "Adults graze mainly on algae and seagrasses. No other sea turtle lives mainly on plants."
     },
     {
       "q": "How big is an adult green sea turtle?",
@@ -583,15 +583,15 @@
       "why": "The leatherback is the largest. A typical adult is about 6 and a half feet (2 m) from nose to tail and weighs 750 to 1,000 pounds (340 to 454 kg)."
     },
     {
-      "q": "Where do all sea turtles lay their eggs?",
+      "q": "Which sea turtles nest in Britain and Ireland?",
       "options": [
-        "In floating seaweed",
-        "On coral reefs",
-        "On the deep seafloor",
-        "On land, on sandy beaches"
+        "Leatherbacks",
+        "Loggerheads",
+        "All seven",
+        "None of them"
       ],
       "answer": 3,
-      "why": "Sea turtles spend nearly their whole lives at sea, but every one of them still lays its eggs on land, on sandy beaches."
+      "why": "None nest there. Six species have turned up at sea or on the shore, most often the leatherback."
     }
   ],
   "/sea-turtles/life-cycle/": [
@@ -631,7 +631,7 @@
   ],
   "/sea-turtles/what-do-sea-turtles-eat/": [
     {
-      "q": "Which is the only sea turtle that is a plant-eater as an adult?",
+      "q": "Which is the only sea turtle that lives mainly on plants?",
       "options": [
         "Leatherback",
         "Loggerhead",
@@ -639,7 +639,7 @@
         "Green"
       ],
       "answer": 3,
-      "why": "The green turtle is the only sea turtle that is herbivorous as an adult, grazing mainly on algae and seagrasses."
+      "why": "Grown green turtles eat mostly seagrass and seaweed. Many also take some animals, above all in cool water and the eastern Pacific."
     },
     {
       "q": "Which sea turtle eats mostly sea sponges?",
@@ -650,7 +650,7 @@
         "Kemp's ridley"
       ],
       "answer": 1,
-      "why": "On coral reefs, hawksbills eat mostly sea sponges."
+      "why": "In the Caribbean a hawksbill eats almost nothing but sponges. Elsewhere it may eat mostly algae."
     },
     {
       "q": "How does a sea turtle's diet change as it grows?",

@@ -124,6 +124,34 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 
 **Refused, not used:** marinemammalscience.org, iucnredlist.org, savethemanatee.org, pmc.ncbi.nlm.nih.gov (Europe PMC used instead), merriam-webster.com, etymonline.com, cites.org, ocean.si.edu, sealifebase.ca, gbrmpa.gov.au, rae.es, perseus.tufts.edu, howstuffworks.com, casrai.org, aims.gov.au, dcceew.gov.au, agriculture.gov.au, nature.scot, teara.govt.nz, wildlife.vic.gov.au, marineandcoasts.vic.gov.au, environment.vic.gov.au, pir.sa.gov.au, seawatchfoundation.org.uk, wwhandbook.iwc.int, floridastateparks.org, thecanadianencyclopedia.ca, marinemammalhabitat.org, core.ac.uk, amnh.org, csiro.au. In this batch some helpers sent more requests after a refusal, against the research rules: Sea Watch Foundation (8), the whale watching handbook (5 more), Smithsonian Ocean, the Spanish academy and the Great Barrier Reef authority (one more each). Nothing read from those sites in this batch is on a page.
 
+## Sea turtle guides (checked 29 December 2026)
+
+**Which turtles nest where**
+
+- **Months not found,** so the finder says "Can't be ruled out": Georgia (only the rangers' patrol months), hawksbills and green turtles in Puerto Rico and the US Virgin Islands, olive ridleys, green turtles and hawksbills in Gabon, hawksbills in Kenya, and a few rare nesters.
+- **Places left out** because their months could not be sourced, or the source refused us: Alabama, the Caribbean coast of Panama, Belize, the Maldives, Malaysia, Bali and Thailand. Ogasawara in Japan was left out because the only copy of the paper was on a third party's site.
+- **Britain and Ireland.** That no sea turtle nests there is from the site's owner. The British sources describe turtles there as visitors, but none read says outright that none nest.
+- A month on the list means nests are laid then. It does not mean a visitor will see one.
+
+**Life cycle**
+
+- **The day ranges join studies that counted in different ways:** some to hatching, others to the young reaching the surface.
+- **Flatback, 47 to 64 days,** is our own sum: 43 to 60 days in a laboratory, plus the 4 days before the count began. Only averages were found for beaches.
+- **Loggerhead, first nest.** 22.5 is the youngest found and 38 the top of an average, so older first nesters exist. The page says so.
+- **When warmth sets the sex.** Many sources say the middle third. A 2024 study says that is wrong by calendar days in real nests. The tool gives a wide band and the page says "around the middle".
+- **Not found:** where young leatherbacks and olive ridleys live, the range of warmth in which hawksbill nests give both sexes, and how long the climb out takes for any species but the loggerhead.
+- **Survival.** NOAA gives one in 1,000 to one in 10,000 hatchlings. A 1986 study worked from eggs and got about 1 to 2 in 1,000.
+
+**What they eat**
+
+- **Unknown or nearly so:** the first food of olive ridleys; young flatbacks, known from two animals; young leatherbacks, known only from trials with turtles raised by people.
+- **How much a day** was found for two species only.
+- **The beaks of the flatback and olive ridley.** No study found says what they are for, and the page says so.
+
+**Read only as abstracts:** Witherington and others (2012), Boyle and Limpus (2008), Maruyama and others (2023), Gulick and others (2022), Schuyler and others (2016), Wedemeyer-Strombel and others (2015), Marshall on bite force, Frazer (1986), Gyuris (1994), and the Tern Island green turtle and Hawaii hawksbill carbon dating studies.
+
+**Refused, not used:** the sites under "Refused in batch 4" in `REFUSED-SITES.md`. Two slips: gadnrle.org was asked after gadnr.org had refused, and environment.desi.qld.gov.au after environment.qld.gov.au. Each pair belongs to one department. Both also refused, and nothing from them was used. The Tern Island page on pubs.usgs.gov was read before www.usgs.gov refused, and was not opened again.
+
 ## Hawksbill sea turtle
 
 - **Largest hawksbill.** No verified record was found. The page gives the longest shell and heaviest turtle in the measured groups we read (Solomon Islands: 95.5 cm, 77.3 kg).

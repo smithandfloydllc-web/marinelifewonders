@@ -65,3 +65,19 @@ Match the whole site, not one page: `nature.scot` covers every address that ends
 
 ## Refused in batch 4
 
+- widecast.org (406, batch 4)
+- gadnr.org (403, batch 4)
+- gadnrle.org (403, batch 4)
+- masgc.org (403, batch 4)
+- researchonline.jcu.edu.au (401, batch 4)
+- tourismpanama.com (403, batch 4)
+- doaj.org (403, batch 4)
+- rm.coe.int (403, batch 4)
+- oliveridleyproject.org (403, batch 4)
+- bio-conferences.org (403, batch 4)
+- environment.qld.gov.au (403, batch 4)
+- nt.gov.au (403, batch 4)
+- datadryad.org (bot check (awswafintegration), batch 4)
+- environment.desi.qld.gov.au (403, batch 4)
+- library.sprep.org (403, batch 4)
+- usgs.gov (403, batch 4)

@@ -76,16 +76,20 @@
 {%- set T = {
   "leatherback": { "half": 0.98, "step": 0.62, "inner": 0.36, "paired": 1, "tail": "points" },
   "green":       { "half": 0.595, "step": 0.4, "inner": 0.22, "paired": 1, "tail": "points" },
-  "loggerhead":  { "half": 0.47, "step": 0.36, "inner": 0.15, "paired": 0, "tail": "" }
+  "loggerhead":  { "half": 0.47, "step": 0.36, "inner": 0.15, "paired": 0, "tail": "" },
+  "flatback":    { "half": 0.475, "step": 0.42, "inner": 0.19, "paired": 0, "tail": "" },
+  "hawksbill":   { "half": 0.39, "step": 0.32, "inner": 0.12, "paired": 0, "tail": "" },
+  "olive":       { "half": 0.375, "step": 0.31, "inner": 0.13, "paired": 0, "tail": "" },
+  "kemps":       { "half": 0.375, "step": 0.31, "inner": 0.13, "paired": 0, "tail": "" }
 }[key] -%}
 {%- set cx = 1.3 -%}{%- set h = T.half -%}{%- set n = (3.6 / T.step) | round(0, "ceil") | int -%}
-<svg class="track-art track-{{ key }}" viewBox="0 0 2.6 3.4" role="img" aria-label="{{ alt }}">
+<svg class="track-art track-{{ key }}" viewBox="0 0 2.6 3.4"{% if alt %} role="img" aria-label="{{ alt }}"{% else %} aria-hidden="true" focusable="false"{% endif %}>
   <rect class="t-sand" x="0" y="0" width="2.6" height="3.4"/>
   <path class="t-drag" d="M{{ cx - T.inner }},0 V3.4 H{{ cx + T.inner }} V0 Z"/>
   {%- for i in range(0, n) %}{% for s in [-1, 1] %}
   {%- set y = (3.3 - i * T.step - (0 if (T.paired or s < 0) else T.step / 2)) -%}
   {%- set w = h - T.inner -%}
-  {%- if key == "loggerhead" %}
+  {%- if not T.paired %}
   <path class="t-mark" d="M{{ (cx + s * T.inner) | round(3) }},{{ (y + 0.02) | round(3) }} C{{ (cx + s * (T.inner + w * 0.3)) | round(3) }},{{ (y - 0.12) | round(3) }} {{ (cx + s * (T.inner + w * 0.95)) | round(3) }},{{ (y - 0.1) | round(3) }} {{ (cx + s * h) | round(3) }},{{ (y + 0.03) | round(3) }} C{{ (cx + s * (h + 0.01)) | round(3) }},{{ (y + 0.1) | round(3) }} {{ (cx + s * (T.inner + w * 0.72)) | round(3) }},{{ (y + 0.12) | round(3) }} {{ (cx + s * (T.inner + w * 0.62)) | round(3) }},{{ (y + 0.06) | round(3) }} C{{ (cx + s * (T.inner + w * 0.5)) | round(3) }},{{ (y - 0.01) | round(3) }} {{ (cx + s * (T.inner + w * 0.2)) | round(3) }},{{ (y + 0.02) | round(3) }} {{ (cx + s * T.inner) | round(3) }},{{ (y + 0.09) | round(3) }} Z"/>
   {%- else %}
   <path class="t-mark" d="M{{ (cx + s * T.inner) | round(3) }},{{ (y - 0.02) | round(3) }} C{{ (cx + s * (T.inner + w * 0.35)) | round(3) }},{{ (y - T.step * 0.2) | round(3) }} {{ (cx + s * (T.inner + w * 0.8)) | round(3) }},{{ (y - T.step * 0.12) | round(3) }} {{ (cx + s * h) | round(3) }},{{ (y + T.step * 0.24) | round(3) }} C{{ (cx + s * (T.inner + w * 0.75)) | round(3) }},{{ (y + T.step * 0.1) | round(3) }} {{ (cx + s * (T.inner + w * 0.4)) | round(3) }},{{ (y + T.step * 0.08) | round(3) }} {{ (cx + s * T.inner) | round(3) }},{{ (y + T.step * 0.2) | round(3) }} Z"/>
@@ -255,8 +259,10 @@
     The pale scales are the prefrontals, which lie in pairs between the eyes and reach down toward the nostril;
     a side view shows one scale of each pair. Counts follow Pritchard and Mortimer (1999), the IUCN/SSC Marine
     Turtle Specialist Group manual: two pairs on a hawksbill and a loggerhead, one pair on a green turtle.
-    key: "hawksbill", "green" or "loggerhead". -#}
-{% macro headSide(key, alt) %}
+    The leatherback has no scales, and its upper jaw has a tooth-like point on each side. The two ridleys share one
+    drawing, because their heads cannot be told apart from the side.
+    key: "hawksbill", "green", "loggerhead", "ridley", "flatback" or "leatherback". -#}
+{% macro headSide(key, alt, uid) %}
 {%- set H = {
   "hawksbill": {
     "skin": "M130,21 C118,18 104,14 90,14 C74,14 60,19 48,27 C40,32 30,37 22,44 C17,49 14,55 15,61 C19,57 23,54.5 28,53.5 L27,56.5 C30,62 40,66 54,68.5 C74,72.5 100,75 130,76 Z",
@@ -288,19 +294,55 @@
     "seams": "M57.6,25.6 C62,20.6 71,20.6 76,26.4 M61,14.6 L72,11.6 L86,10.4 M76,26.4 L86,22 L98,23.6 M86,22 L86,10.4 M73.4,30.4 L82.4,28.6 L85,38.6 L75,38.4 M85,38.6 L82,48 L72.4,43.4 M82,48 L80,57.6 M58,41.6 L66,45 L72.4,43.4 M66,45 L67,59.6 M85,38.6 L97,41 L98,23.6 M97,41 L102,54 L94,65.6 L82,65.6 M102,54 L115,56.6 M94,65.6 L97,79.6 L88,86 M82,65.6 L80,57.6",
     "folds": "M113,9.6 C110,34 110.6,62 114.6,88.6 M122,10.8 C119.4,36 120,64 123.4,89.4",
     "eye": [64.4, 33.6, 5.6], "nose": [37.6, 31.6]
+  },
+  "ridley": {
+    "skin": "M130,17 C116,12 102,9.4 88,10 C72,11 58,16 47,25 C38,32 30.5,40 26.6,48 C24,53.4 23.4,59 24.8,63.6 C27.2,61.2 30,59.8 33,59.2 L32.6,62 C34,69 43,75 57,79 C78,84 104,85.5 130,86.5 Z",
+    "upper": "M38.6,32 C33.4,37 29,42.8 26.6,48 C24,53.4 23.4,59 24.8,63.6 C27.2,61.2 30,59.8 33,59.2 C43,57.6 55,58 65,61 C61,53.4 53.4,47.2 46,42.4 C42.4,40 40,36 38.6,32 Z",
+    "lower": "M32.6,62 C34,69 42,74.4 53.5,78.2 C58.5,72.8 62.5,66.6 65,61 C55,58.2 43,58 33,59.6 Z",
+    "mouth": "M33,59.2 C46,57.4 62,58.6 79,65",
+    "pf": ["M45.8,29 L53,22.4 L58.8,26.2 L54.8,33 L48.6,33.8 Z", "M54.2,21.6 L63,16.6 L68.4,20.4 L64.8,26 L60,25.4 Z"],
+    "seams": "M61.8,28.2 C66.2,23.2 75.2,23.2 80.2,29 M65.2,17.2 L76.2,14.2 L90.2,13 M80.2,29 L90.2,24.6 L102.2,26.2 M90.2,24.6 L90.2,13 M77.6,33 L86.6,31.2 L89.2,41.2 L79.2,41 M89.2,41.2 L86.2,50.6 L76.6,46 M86.2,50.6 L84.2,60.2 M62.2,44.2 L70.2,47.6 L76.6,46 M70.2,47.6 L71.2,62.2 M89.2,41.2 L101.2,43.6 L102.2,26.2 M101.2,43.6 L106.2,56.6 L98.2,68.2 L86.2,68.2 M106.2,56.6 L119.2,59.2 M98.2,68.2 L101.2,82.2 L92.2,88.6 M86.2,68.2 L84.2,60.2",
+    "folds": "M113,11.6 C110,35 110.6,60 114.6,85.4 M122,14 C119.4,37 120,62 123.4,86",
+    "eye": [68.6, 35.2, 5.9], "nose": [43, 33]
+  },
+  "flatback": {
+    "skin": "M130,20 C116,15.6 102,12.8 88,13.4 C73,14.4 60,19 50,26.6 C42,32.6 36.6,40 35.6,48 C35.2,52 36.4,55.8 39,58 L39.6,60.4 C41,66.4 49,71.4 60,74.4 C79,79.4 104,81.4 130,82.4 Z",
+    "upper": "M41,34.6 C38,38.6 36.2,43.4 35.6,48 C35.2,52 36.4,55.8 39,58 C48,57 57,57.6 65,59.6 C63,53.4 56,47.4 50,43 C46.4,40.6 43,37.6 41,34.6 Z",
+    "lower": "M39.6,60.4 C41,66 48,70.4 57.6,73.6 C60,69 63,64 65,59.6 C57,57.6 48,57.2 39,58.4 Z",
+    "mouth": "M39,58 C50,56.8 63,58 77,63.4",
+    "pf": ["M48.4,31.4 L59.6,22.8 L66.4,27.2 L61.4,34.8 L52,37.4 Z"],
+    "seams": "M63.8,29 C68.4,24.8 76.4,25 81.4,30.4 M66.4,21.8 L76.4,18.8 L88.4,17.4 M81.4,30.4 L90.4,26.4 L100.4,28 M90.4,26.4 L88.4,17.4 M78.8,34.4 L86.8,33 L88.8,40.8 L80,41 M88.8,40.8 L87.2,47.8 L78.8,46 M87.2,47.8 L84.4,55 L76,51 M84.4,55 L81.4,62 L76.4,61.8 M64.4,45.4 L71.4,49 L76,51 M71.4,49 L70.8,59.4 M88.8,40.8 L98.8,43.4 L100.4,28 M98.8,43.4 L102,55.4 L93.4,64 L81.4,62 M102,55.4 L113,57.4 M93.4,64 L95.8,75",
+    "folds": "M113,17.4 C110.4,37 111,60 114.6,80.8 M122,19 C119.6,39 120.2,62 123.2,81.8",
+    "eye": [70.6, 38.4, 6], "nose": [45, 34.4]
+  },
+  "leatherback": {
+    "skin": "M130,10 C113,4.6 95,4.4 80,8 C63,12 48,20 39,31 C32.6,38.6 29.6,46 30,53 C30.4,57 32.4,61 35.6,65.4 C37.6,61.8 40,59.6 43.4,58.8 L42,62.6 C42.6,70.6 50,77 62,80.6 C82,86.6 106,89 130,90 Z",
+    "upper": "",
+    "lower": "",
+    "mouth": "M30,53 C30.4,57 32.4,61 35.6,65.4 C37.6,61.8 40,59.6 43.4,58.8 C56,56.8 72,58.4 90,67",
+    "pf": [],
+    "flecks": "M56,30 h.1 M62,44 h.1 M80,22 h.1 M92,34 h.1 M84,50 h.1 M100,20 h.1 M106,46 h.1 M98,60 h.1 M116,30 h.1 M118,58 h.1 M72,72 h.1 M90,78 h.1 M108,76 h.1 M52,50 h.1 M122,74 h.1",
+    "folds": "M110,7.4 C107,32 107.6,62 111.6,87.6 M121,8.6 C118.4,34 119,64 122.4,89",
+    "eye": [66, 36, 5.4], "nose": [44.6, 32.4]
   }
 }[key] -%}
-<svg class="head-art head-{{ key }}" viewBox="6 0 124 96" role="img" aria-label="{{ alt }}">
-  <clipPath id="head-clip-{{ key }}"><path d="{{ H.skin }}"/></clipPath>
+<svg class="head-art head-{{ key }}" viewBox="6 0 124 96"{% if alt %} role="img" aria-label="{{ alt }}"{% else %} aria-hidden="true" focusable="false"{% endif %}>
+  <clipPath id="head-clip-{{ uid or key }}"><path d="{{ H.skin }}"/></clipPath>
   <path class="h-skin" d="{{ H.skin }}"/>
-  <g clip-path="url(#head-clip-{{ key }})">
+  <g clip-path="url(#head-clip-{{ uid or key }})">
     <path class="h-fold" d="{{ H.folds }}"/>
-    <path class="h-seam" d="{{ H.seams }}"/>
+    {%- if H.seams %}<path class="h-seam" d="{{ H.seams }}"/>{% endif %}
     {%- for p in H.pf %}
     <path class="h-scale" d="{{ p }}"/>
     {%- endfor %}
+    {%- if H.upper %}
     <path class="h-beak" d="{{ H.upper }}"/>
     <path class="h-beak h-beak-low" d="{{ H.lower }}"/>
+    {%- endif %}
+    {%- if H.flecks %}
+    <path class="h-fleck" d="{{ H.flecks }}"/>
+    <ellipse class="h-pink" cx="92" cy="7.6" rx="6" ry="2.6"/>
+    {%- endif %}
   </g>
   <path class="h-mouth" d="{{ H.mouth }}"/>
   {%- if H.teeth %}<path class="h-teeth" d="{{ H.teeth }}"/>{% endif %}
@@ -492,5 +534,88 @@
   {{ hardTurtle("olive", "translate(262,42) rotate(90) scale(0.4)", "km-young") }}
   <text class="sc-lab" x="78" y="120" text-anchor="middle">Flatback</text>
   <text class="sc-lab" x="236" y="120" text-anchor="middle">Olive ridley</text>
+</svg>
+{% endmacro %}
+
+{#- A new hatchling seen from above, head to the left, in the same units as the adults: the shell is 100 long. The head
+    and front flippers are drawn larger for the body than an adult's, as they are in life. Markings follow the keys
+    named in src/_lib/turtleKeys.js: white lines along a leatherback's ridges, a white edge to a green turtle's shell
+    and flippers, dark-edged plates on a flatback, three raised lines on a loggerhead, and plain dark on the rest.
+    key: "leatherback", "green", "loggerhead", "hawksbill", "ridley" or "flatback". -#}
+{% macro hatchling(key, transform) %}
+{%- set K = { "leatherback": 33, "green": 38, "loggerhead": 38, "hawksbill": 36, "ridley": 41, "flatback": 41 } -%}
+{%- set w = K[key] -%}{%- set n = 5 if key == "loggerhead" or key == "ridley" else 4 -%}{%- set long = 64 if key == "leatherback" else 46 -%}
+<g class="hb hb-{{ key }}"{% if transform %} transform="{{ transform }}"{% endif %}>
+  {%- for s in [-1, 1] %}
+  <path class="hb-skin" d="M8,{{ s * w * 0.55 }} C6,{{ s * (w + 8) }} 24,{{ s * (w + long * 0.72) }} 52,{{ s * (w + long) }} C57,{{ s * (w + long + 1) }} 59,{{ s * (w + long - 4) }} 56,{{ s * (w + long - 9) }} C46,{{ s * (w + long * 0.5) }} 36,{{ s * (w + 8) }} 30,{{ s * w * 0.8 }} Z M82,{{ s * w * 0.42 }} C88,{{ s * (w * 0.7 + 8) }} 98,{{ s * (w * 0.7 + 18) }} 109,{{ s * (w * 0.6 + 16) }} C112,{{ s * (w * 0.6 + 9) }} 106,{{ s * w * 0.4 }} 97,{{ s * w * 0.16 }} Z"/>
+  {%- endfor %}
+  <path class="hb-skin" d="M6,-15 C-4,-17 -14,-18 -22,-16 C-33,-13 -39,-6 -39,0 C-39,6 -33,13 -22,16 C-14,18 -4,17 6,15 Z"/>
+  <path class="hb-skin" d="M94,-3 L110,0 L94,3 Z"/>
+  <path class="hb-shell" d="M0,0 C0,-{{ w * 0.62 }} 16,-{{ w }} 42,-{{ w }} C68,-{{ w }} 90,-{{ w * 0.48 }} 100,0 C90,{{ w * 0.48 }} 68,{{ w }} 42,{{ w }} C16,{{ w }} 0,{{ w * 0.62 }} 0,0 Z"/>
+  {%- if key == "leatherback" %}
+  <path class="hb-white" d="M4,0 H95 M8,-13 C32,-19 66,-14 92,-3 M8,13 C32,19 66,14 92,3 M22,-26 C46,-29 70,-20 88,-8 M22,26 C46,29 70,20 88,8"/>
+  <path class="hb-white hb-edge" d="M12,-31 C16,-56 32,-78 52,-93 M12,31 C16,56 32,78 52,93"/>
+  {%- else %}
+  <path class="hb-seam" d="M8,{{ -w * 0.22 }} L24,{{ -w * 0.3 }} L42,{{ -w * 0.32 }} L60,{{ -w * 0.28 }} L76,{{ -w * 0.2 }} L91,0 L76,{{ w * 0.2 }} L60,{{ w * 0.28 }} L42,{{ w * 0.32 }} L24,{{ w * 0.3 }} L8,{{ w * 0.22 }} M24,{{ -w * 0.3 }} V{{ w * 0.3 }} M42,{{ -w * 0.32 }} V{{ w * 0.32 }} M60,{{ -w * 0.28 }} V{{ w * 0.28 }} M76,{{ -w * 0.2 }} V{{ w * 0.2 }}
+  {%- for s in [-1, 1] %}{% for i in range(1, n) %}{%- set x = 9 + 80 * i / n -%} M{{ x | round(1) }},{{ (s * w * (0.2 + 0.11 * (1 - ((x - 45) / 45) * ((x - 45) / 45)))) | round(1) }} L{{ (x + (x - 45) * 0.1) | round(1) }},{{ (s * w * 0.93 * (1 - ((x - 44) / 64) * ((x - 44) / 64))) | round(1) }}{% endfor %}{% endfor %}"/>
+  {%- if key == "loggerhead" %}<path class="hb-keel" d="M8,0 H92 M16,{{ -w * 0.56 }} C36,{{ -w * 0.68 }} 62,{{ -w * 0.6 }} 82,{{ -w * 0.3 }} M16,{{ w * 0.56 }} C36,{{ w * 0.68 }} 62,{{ w * 0.6 }} 82,{{ w * 0.3 }}"/>{% endif %}
+  {%- if key == "green" %}<path class="hb-white hb-edge" d="M0,0 C0,-{{ w * 0.62 }} 16,-{{ w }} 42,-{{ w }} C68,-{{ w }} 90,-{{ w * 0.48 }} 100,0 C90,{{ w * 0.48 }} 68,{{ w }} 42,{{ w }} C16,{{ w }} 0,{{ w * 0.62 }} 0,0 Z M30,-31 C38,-46 47,-62 56,-76 M30,31 C38,46 47,62 56,76 M97,-7 C105,-14 111,-28 109,-38 M97,7 C105,14 111,28 109,38"/>{% endif %}
+  {%- endif %}
+  <path class="hb-eye" d="M-24,-10 h.1 M-24,10 h.1"/>
+</g>
+{% endmacro %}
+
+{#- One side of a hard shell with n large plates filled in, seen from above with the head at the top: the row to count.
+    A diagram, not one species. n is 4, 5 or 6; 0 is a leatherback, which has none. -#}
+{% macro plates(n) %}
+<svg class="tg-plates" viewBox="-46 -4 92 108" aria-hidden="true" focusable="false">
+  {%- if n == 0 %}
+  <path class="tp-shell tp-dark" d="M-11,2 C-28,10 -34,24 -33,40 C-31,64 -14,88 0,100 C14,88 31,64 33,40 C34,24 28,10 11,2 Q0,-1 -11,2 Z"/>
+  <path class="tp-ridge" d="M0,4 V97 M-8,4 C-13,34 -9,66 -1,95 M8,4 C13,34 9,66 1,95 M-19,9 C-25,34 -17,64 -3,93 M19,9 C25,34 17,64 3,93"/>
+  {%- else %}
+  <path class="tp-shell" d="M-12,1 C-32,9 -41,27 -41,46 C-41,70 -21,92 0,101 C21,92 41,70 41,46 C41,27 32,9 12,1 Q0,-2 -12,1 Z"/>
+  <path class="tp-mid" d="M-8,8 L8,8 L12,28 L12,46 L11,64 L7,80 L0,92 L-7,80 L-11,64 L-12,46 L-12,28 Z M-12,28 H12 M-12,46 H12 M-11,64 H11 M-7,80 H7"/>
+  {%- for i in range(0, n) %}{%- set a = 9 + 74 * i / n -%}{%- set b = 9 + 74 * (i + 1) / n -%}{%- set oa = 35 * (1 - ((a - 46) / 66) * ((a - 46) / 66)) -%}{%- set ob = 35 * (1 - ((b - 46) / 66) * ((b - 46) / 66)) -%}{%- set ia = 9 + 5 * (1 - ((a - 46) / 46) * ((a - 46) / 46)) -%}{%- set ib = 9 + 5 * (1 - ((b - 46) / 46) * ((b - 46) / 46)) %}
+  <path class="tp-count" d="M{{ ia | round(1) }},{{ (a + 1) | round(1) }} L{{ oa | round(1) }},{{ (a + 1) | round(1) }} L{{ ob | round(1) }},{{ (b - 1) | round(1) }} L{{ ib | round(1) }},{{ (b - 1) | round(1) }} Z"/><path class="tp-mid" d="M{{ -ia | round(1) }},{{ (a + 1) | round(1) }} L{{ -oa | round(1) }},{{ (a + 1) | round(1) }} L{{ -ob | round(1) }},{{ (b - 1) | round(1) }} L{{ -ib | round(1) }},{{ (b - 1) | round(1) }} Z"/><text x="{{ ((oa + ia) / 2) | round(1) }}" y="{{ ((a + b) / 2 + 4) | round(1) }}" text-anchor="middle">{{ i + 1 }}</text>{% endfor %}
+  {%- endif %}
+</svg>
+{% endmacro %}
+
+{#- What a shell looks like, as a clue: "ridges", "shingles" (plates that overlap), "smooth" (plates edge to edge on a
+    domed shell) or "flat" (low, with the edges turned up). The last two are cut across the middle, because the
+    difference shows from the side. Diagrams. -#}
+{% macro shellClue(kind) %}
+<svg class="tg-shell" viewBox="0 0 92 70" aria-hidden="true" focusable="false">
+  {%- if kind == "ridges" %}
+  <path class="tp-shell tp-dark" d="M4,58 C8,26 28,10 46,10 C64,10 84,26 88,58 Z"/><path class="tp-ridge" d="M46,10 V58 M32,13 C28,26 27,42 27,58 M60,13 C64,26 65,42 65,58 M19,22 C14,34 13,46 13,58 M73,22 C78,34 79,46 79,58"/>
+  {%- elif kind == "shingles" %}
+  <path class="tp-plate" d="M10,60 L26,38 L46,66 L30,70 Z M46,66 L66,38 L82,60 L62,70 Z"/><path class="tp-plate" d="M8,40 L26,14 L46,46 L28,56 Z M46,46 L66,14 L84,40 L64,56 Z"/><path class="tp-plate" d="M26,20 L46,2 L66,20 L46,48 Z"/>
+  {%- elif kind == "smooth" %}
+  <path class="tp-shell" d="M4,54 C6,28 24,12 46,12 C68,12 86,28 88,54 C74,60 18,60 4,54 Z"/><path class="tp-mid" d="M34,14 C32,26 32,42 32,57 M58,14 C60,26 60,42 60,57 M10,36 C16,34 24,32 32,31 M82,36 C76,34 68,32 60,31 M32,34 H60"/>
+  {%- else %}
+  <path class="tp-shell" d="M2,34 C8,42 16,40 24,37 C36,33 56,33 68,37 C76,40 84,42 90,34 C88,48 74,56 46,56 C18,56 4,48 2,34 Z"/><path class="tp-arrow" d="M8,28 V14 M4,19 L8,13 L12,19 M84,28 V14 M80,19 L84,13 L88,19"/>
+  {%- endif %}
+</svg>
+{% endmacro %}
+
+{#- The top of the head, snout up: the long scales between the eyes, as a clue. n is 0, 1 or 2 pairs. Diagram. -#}
+{% macro browScales(n) %}
+<svg class="tg-shell tg-brow" viewBox="0 0 92 84" aria-hidden="true" focusable="false">
+  <path class="tp-shell{% if n == 0 %} tp-dark{% endif %}" d="M46,3 C60,4 68,16 72,32 C77,50 76,68 70,82 H22 C16,68 15,50 20,32 C24,16 32,4 46,3 Z"/>
+  <path class="tp-eye" d="M21,38 h.1 M71,38 h.1"/>
+  {%- if n == 1 %}
+  <path class="tp-count" d="M45,17 V46 L36,50 L33,34 L38,19 Z M47,17 V46 L56,50 L59,34 L54,19 Z"/>
+  {%- elif n == 2 %}
+  <path class="tp-count" d="M45,14 V29 L35,32 L36,20 Z M47,14 V29 L57,32 L56,20 Z M45,32 V49 L36,52 L34,36 Z M47,32 V49 L56,52 L58,36 Z"/>
+  {%- endif %}
+</svg>
+{% endmacro %}
+
+{#- A hatchling turned over: "white", "patchy", "tan" or "dark". Diagram. -#}
+{% macro belly(kind) %}
+<svg class="tg-shell tg-belly tg-{{ kind }}" viewBox="0 0 92 84" aria-hidden="true" focusable="false">
+  <path class="hb-limb" d="M28,26 C16,20 8,28 3,42 C14,38 22,40 28,42 Z M64,26 C76,20 84,28 89,42 C78,38 70,40 64,42 Z M34,66 L24,80 L38,74 Z M58,66 L68,80 L54,74 Z M38,18 C36,6 40,1 46,1 C52,1 56,6 54,18 Z"/>
+  <path class="hb-belly" d="M46,14 C62,14 70,28 69,46 C68,62 58,76 46,79 C34,76 24,62 23,46 C22,28 30,14 46,14 Z"/>
+  {%- if kind == "patchy" %}<path class="hb-patch" d="M32,24 q8,8 5,20 q-6,-4 -5,-20 Z M58,22 q-6,10 -1,20 q6,-8 1,-20 Z M34,52 q10,4 10,18 q-9,-4 -10,-18 Z M60,50 q-10,6 -8,20 q8,-6 8,-20 Z M45,22 q5,10 0,22 q-4,-10 0,-22 Z"/>{% else %}<path class="tp-mid" d="M46,16 V78 M28,34 H64 M25,50 H67 M32,65 H60"/>{% endif %}
 </svg>
 {% endmacro %}

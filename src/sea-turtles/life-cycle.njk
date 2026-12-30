@@ -4,70 +4,45 @@ kind: article
 base: /sea-turtles/
 title: "Sea Turtle Life Cycle: From Egg to Nesting Adult"
 metaTitle: "Sea Turtle Life Cycle Diagram (Printable) | Marine Life Wonders"
-description: "The sea turtle life cycle in six stages: nesting, incubation, hatching, the open-ocean years, coastal juveniles and breeding adults. With a printable diagram and sources."
+description: "Follow one sea turtle egg. Pick a species and a laying date to see when it may hatch and first nest, how nest warmth sets the sex, and a class timeline to print."
 modified: 2026-12-29
+reviewed: 2026-12-29
 aboutName: "Sea turtle"
 aboutWiki: "https://en.wikipedia.org/wiki/Sea_turtle"
-faq:
-  - ["How long do sea turtle eggs take to hatch?", "About two months for the green, loggerhead, leatherback and hawksbill, according to NOAA Fisheries."]
-  - ["How many eggs does a sea turtle lay?", "In most species, about 100 in a nest. Green turtles lay about 110, hawksbills 130 to 160 and flatbacks only about 50. Most females lay more than one nest in a season."]
-  - ["What decides whether a hatchling is male or female?", "The temperature of the sand. In loggerhead nests, cooler sand produces males and warmer sand produces females."]
-  - ["How old are sea turtles when they start to breed?", "It varies by species: leatherbacks at about 9 to 20 years, hawksbills at 20 to 35, green turtles at 25 to 35, and loggerheads at about 35."]
 permalink: /sea-turtles/life-cycle/
 ---
-{% from "pic.njk" import pic, thumb, headPhoto %}
-{% set b = books | bookBySlug("sea-turtles") %}
+{# The dates, ages and warmth come from src/_lib/turtleLife.js, which checks them against each turtle's profile. #}
+{% from "turtle-tools.njk" import eggTool, warmthTool, emergeArt, thousand %}
+{% set b = books | bookBySlug("sea-turtles") %}{% set pageReviewed = reviewed | isoDay %}{% set g = turtleGuides %}
 <article class="wrap">
-  <header class="page-head page-head--photo">
-  <div class="page-head-text">
+  <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/sea-turtles/">Sea turtles</a> › Life cycle</nav>
   <h1>The sea turtle life cycle</h1>
-  <p class="lead">A sea turtle's life is a loop between beach and ocean. A female lays her eggs on a sandy beach; the hatchlings dash to the sea and drift for years in the open ocean; the juveniles move to coastal feeding grounds; and decades later, the adults migrate back to a nesting beach to start the cycle again.</p>
-  </div>
-  {{ headPhoto("flatback-sea-turtle", photos["flatback-sea-turtle"]) }}
+  <p class="lead">Two months in the sand, years at sea, and often decades before she nests. Pick an egg and a date, and follow it.</p>
   </header>
 
-  <figure class="cycle-figure">
-    <svg viewBox="0 0 720 560" role="img" aria-labelledby="cycle-title cycle-desc">
-      <title id="cycle-title">Sea turtle life cycle diagram</title>
-      <desc id="cycle-desc">Six stages in a loop: 1 nesting on the beach, 2 eggs incubate for about two months, 3 hatchlings head to the sea, 4 juveniles drift in the open ocean for years, 5 juveniles move to coastal feeding grounds, 6 adults migrate and mate, then females return to nest.</desc>
-      <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#167D8D"/></marker></defs>
-      <rect width="720" height="560" fill="#F8FAFA"/>
-      <path d="M0 300 H720 V560 H0Z" fill="#E7F3F2"/>
-      <path d="M0 300 C120 290 200 310 300 300" fill="none" stroke="#DCCDB5" stroke-width="40" opacity=".7"/>
-      <text x="16" y="290" font-family="Source Sans 3, sans-serif" font-size="13" fill="#8a7a5e">BEACH</text>
-      <text x="610" y="325" font-family="Source Sans 3, sans-serif" font-size="13" fill="#167D8D">OCEAN</text>
-      <ellipse cx="360" cy="280" rx="220" ry="170" fill="none" stroke="#83C5BE" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-      <g fill="none" stroke="#167D8D" stroke-width="3" marker-end="url(#arr)">
-        <path d="M255 140 A220 170 0 0 1 300 122"/>
-        <path d="M455 126 A220 170 0 0 1 528 172"/>
-        <path d="M580 268 A220 170 0 0 1 568 330"/>
-        <path d="M478 424 A220 170 0 0 1 400 448"/>
-        <path d="M290 442 A220 170 0 0 1 200 392"/>
-        <path d="M143 260 A220 170 0 0 1 165 200"/>
-      </g>
-      <g font-family="Source Sans 3, sans-serif" text-anchor="middle">
-        <g transform="translate(200 160)"><circle r="44" fill="#DCCDB5"/><ellipse cx="0" cy="8" rx="26" ry="14" fill="#8a7a5e"/><ellipse cx="0" cy="-2" rx="20" ry="12" fill="#6b8f5e"/><circle cx="22" cy="-6" r="6" fill="#6b8f5e"/><text y="-56" font-size="17" font-weight="600" fill="#071D2B">1. Nesting</text><text y="-74" font-size="13" fill="#4d6470">female lays ~100 eggs</text></g>
-        <g transform="translate(378 110)"><circle r="44" fill="#DCCDB5"/><g fill="#F8FAFA" stroke="#8a7a5e"><circle cx="-12" cy="6" r="9"/><circle cx="8" cy="8" r="9"/><circle cx="-2" cy="-10" r="9"/><circle cx="16" cy="-8" r="8"/></g><text y="-58" font-size="17" font-weight="600" fill="#071D2B">2. Incubation</text><text y="-76" font-size="13" fill="#4d6470">about two months</text></g>
-        <g transform="translate(566 225)"><circle r="44" fill="#83C5BE"/><ellipse cx="-4" cy="4" rx="13" ry="9" fill="#203540"/><circle cx="11" cy="0" r="5" fill="#203540"/><path d="M-12 -2l-10-8M-12 10l-10 8M2 -2l6-10M2 10l6 10" stroke="#203540" stroke-width="3"/><text x="44" y="-56" font-size="17" font-weight="600" fill="#071D2B">3. Hatchlings</text><text x="44" y="-74" font-size="13" fill="#4d6470">dash for the sea</text></g>
-        <g transform="translate(540 395)"><circle r="44" fill="#167D8D"/><path d="M-30 -14c10 6 20-6 30 0s20-6 30 0" stroke="#DCCDB5" stroke-width="4" fill="none"/><ellipse cx="-2" cy="8" rx="16" ry="11" fill="#E7F3F2"/><circle cx="16" cy="4" r="6" fill="#E7F3F2"/><text y="66" font-size="17" font-weight="600" fill="#071D2B">4. Open ocean</text><text y="85" font-size="13" fill="#4d6470">the drifting years</text></g>
-        <g transform="translate(330 455)"><circle r="44" fill="#167D8D"/><path d="M-26 20v-22M-14 22v-30M18 22v-26M28 22v-16" stroke="#83C5BE" stroke-width="4" stroke-linecap="round"/><ellipse cx="2" cy="-4" rx="18" ry="12" fill="#E7F3F2"/><circle cx="22" cy="-8" r="6" fill="#E7F3F2"/><text y="66" font-size="17" font-weight="600" fill="#071D2B">5. Coastal juveniles</text><text y="85" font-size="13" fill="#4d6470">move to feeding grounds</text></g>
-        <g transform="translate(150 330)"><circle r="44" fill="#103B50"/><ellipse cx="-10" cy="6" rx="16" ry="11" fill="#83C5BE"/><ellipse cx="10" cy="-6" rx="16" ry="11" fill="#E7F3F2"/><text x="-18" y="66" font-size="17" font-weight="600" fill="#071D2B">6. Adults</text><text x="-18" y="85" font-size="13" fill="#4d6470">migrate and mate</text></g>
-      </g>
-      <text x="360" y="272" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="600" fill="#103B50">Sea turtle</text>
-      <text x="360" y="298" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="600" fill="#103B50">life cycle</text>
-      <text x="704" y="548" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="11" fill="#4d6470">marinelifewonders.com · Source: NOAA Fisheries</text>
-    </svg>
-    <figcaption>The six stages of the sea turtle life cycle. Timings vary by species; see the table below. <button type="button" class="print-button" onclick="window.print()">Print this diagram</button></figcaption>
-  </figure>
+  {{ eggTool(g.life, g.life.kinds) }}
 
   <div class="species-grid">
     <div class="species-main">
-      <h2>1. Nesting</h2>
-      <p>Adult females come ashore on sandy beaches to lay their eggs, about 100 at a time in most species. Hawksbills lay the most, 130 to 160, and flatbacks the fewest, about 50. Most species nest alone and at night; Kemp's ridley is the only one that routinely nests during the day. A female lays several nests in a season, about two weeks apart for green turtles and loggerheads (NOAA Fisheries: <a href="https://www.fisheries.noaa.gov/species/green-turtle">green</a>, <a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">hawksbill</a>, <a href="https://www.fisheries.noaa.gov/species/kemps-ridley-turtle">Kemp's ridley</a>, <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>).</p>
+      <details class="src-fold"><summary>Sources for the timeline</summary><p class="source-note">Eggs, ages and years at sea: each turtle's own profile, linked in the table below. Days in the nest: leatherbacks in Brazil, <a href="https://archimer.ifremer.fr/doc/00915/102696/118530.pdf">1988 to 2021</a>; green turtles, <a href="https://repository.library.noaa.gov/view/noaa/58380/noaa_58380_DS1.pdf">a table of studies, with Malaysia</a>, and <a href="https://pubs.usgs.gov/publication/5223441">Tern Island, Hawaii</a>, abstract; hawksbills, <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_3_Nos_1-4(1998-2000)/Dobbs_etal_1999.pdf">Milman Island (1999)</a> and <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.770424/full">Hawaii (2021)</a>; flatbacks, <a href="https://link.springer.com/content/pdf/10.1186/s40665-014-0003-3.pdf">Cape Domett eggs in a laboratory (2014)</a>, 43 to 60 days plus the 4 before the count began; olive ridleys, <a href="https://europepmc.org/article/PMC/PMC12838077">the Maldives</a>; Kemp's ridleys, <a href="https://repository.library.noaa.gov/view/noaa/17048/noaa_17048_DS1.pdf">US review (2015)</a>. These studies did not all count in the same way: some stop at hatching, others when the young reach the surface. Ages: <a href="https://swfsc-publications.fisheries.noaa.gov/publications/TM/SWFSC/NOAA-TM-NMFS-SWFSC-539.pdf">US green turtle review (2015)</a>; <a href="https://repository.library.noaa.gov/view/noaa/56904/noaa_56904_DS1.pdf">leatherback bone rings (2020)</a>; hawksbills, <a href="https://repository.library.noaa.gov/view/noaa/52514/noaa_52514_DS1.pdf">US bone rings (2021)</a> and <a href="https://repository.library.noaa.gov/view/noaa/17041/noaa_17041_DS1.pdf">US review (2013)</a>; <a href="https://repository.library.noaa.gov/view/noaa/17036/noaa_17036_DS1.pdf">US olive ridley review (2014)</a>. Young leatherbacks: <a href="https://www.tamar.org.br/publicacoes_html/pdf/2019/2019_At_sea_distribution_of_juvenile_leatherback_turtles.pdf">sightings at sea (2019)</a>. Drawings: Marine Life Wonders.</p></details>
 
-      <h2>2. Incubation</h2>
-      <p>The eggs incubate in the warm sand for about two months. The sand's temperature decides each hatchling's sex: in loggerhead nests, cooler sand produces males and warmer sand produces females. That is why NOAA lists hotter sand, from a changing climate, as a threat: it can kill eggs or produce too many females (<a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">NOAA Fisheries</a>).</p>
+      <h2 id="sex">How does a warm nest decide the sex?</h2>
+      <p>A sea turtle egg is neither male nor female when it is laid. The warmth of the sand decides, around the middle of the egg's development. Cooler nests give more males and warmer nests more females. Move the slider to try it.</p>
+      {{ warmthTool(g.life.warmth) }}
+      <p>It is not a switch. Near the pale band, most nests hold some of each. And there is a limit: eggs do well only between about 77 and 95°F (25 and 35°C), and fewer hatch as the average climbs past 84°F (29°C). A hotter climate can mean too few males, and eggs that never hatch.</p>
+      <p>On Australia's Raine Island and the reef around it, <a href="/sea-turtles/green-sea-turtle/">green turtle nests have given mostly females for more than 20 years</a>.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">Balance points: the <a href="https://swfsc-publications.fisheries.noaa.gov/publications/TM/SWFSC/NOAA-TM-NMFS-SWFSC-539.pdf">green</a>, <a href="https://repository.library.noaa.gov/view/noaa/3720/noaa_3720_DS1.pdf">loggerhead</a>, <a href="https://www.govinfo.gov/content/pkg/FR-2020-08-10/pdf/2020-16277.pdf">leatherback</a>, <a href="https://repository.library.noaa.gov/view/noaa/17041/noaa_17041_DS1.pdf">hawksbill</a> and <a href="https://repository.library.noaa.gov/view/noaa/17048/noaa_17048_DS1.pdf">Kemp's ridley</a> in US government reviews; <a href="https://www.tamar.org.br/publicacoes_html/pdf/1999/1999_Pivotal_temperature_and_Predicted_sex_ratios.pdf">hawksbills in Brazil</a>; <a href="https://europepmc.org/article/PMC/PMC7060753">olive ridleys</a>; the flatback's is on its profile. Many guides say "the middle third" of the time in the nest. <a href="https://europepmc.org/article/PMC/PMC11545689">A 2024 study</a> warns that in real nests, where the warmth rises and falls, that cannot be read off a calendar, so treat the dates in the timeline as a rough guide. Too warm: <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">NOAA Fisheries, loggerhead</a>; <a href="https://www.int-res.com/articles/esr2009/7/n007p137.pdf">Hawkes and others (2009)</a>; <a href="https://www.int-res.com/articles/esr2015/26/n026p075.pdf">Howard and others (2014)</a>.</p></details>
+
+      <h2 id="out">How does it get out?</h2>
+      <p>Not alone, and not at once. It can take days from the first crack to the open air.</p>
+      <ol class="lc-steps">
+        <li>{{ emergeArt("pip") }}<div><strong>It cuts the shell</strong> with a temporary spike on its snout, called an egg tooth. Then it rests while the last of the yolk is taken in.</div></li>
+        <li>{{ emergeArt("climb") }}<div><strong>They climb together.</strong> One wriggles and sets off the rest. Sand falls from the roof and packs under them, so the whole group rises. In 43 loggerhead nests this took from about 2 days to more than 7.</div></li>
+        <li>{{ emergeArt("run") }}<div><strong>They wait for the sand to cool,</strong> which usually means night, and then run. They head away from dark dunes and toward the brightest, lowest horizon. On a natural beach, that is the sea.</div></li>
+      </ol>
+      <p>A porch light can turn them the wrong way. <a href="/conservation/stranded-or-nesting-sea-turtle/">What to do if you find hatchlings</a>.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">Egg tooth and climbing: <a href="https://sccf.org/2025/07/15/the-science-of-how-sea-turtles-hatch/">Sanibel-Captiva Conservation Foundation (2025)</a>. Days to the surface: <a href="https://europepmc.org/article/PMC/PMC9605334">sensors in 43 loggerhead nests (2022)</a>. Night and cooling sand: <a href="https://repository.library.noaa.gov/view/noaa/3720/noaa_3720_DS1.pdf">US loggerhead recovery plan (2008)</a>. Finding the sea: <a href="https://www.fisheries.noaa.gov/species/green-turtle">NOAA Fisheries</a>.</p></details>
 
       <aside class="go-deeper">
         <p class="go-deeper-label">Go deeper</p>
@@ -75,41 +50,35 @@ permalink: /sea-turtles/life-cycle/
         {% include "start-with-mb.njk" %}
       </aside>
 
-      <h2>3. Hatching and the dash to the sea</h2>
-      <p>Hatchlings emerge from the nest and head for the water. They find it by moving away from the dark silhouette of the dunes and toward the brightest horizon, which on a natural beach is the open sky over the sea (<a href="https://www.fisheries.noaa.gov/species/green-turtle">NOAA Fisheries</a>). NOAA lists beachfront lighting among the threats to loggerhead nesting habitat.</p>
+      <h2 id="survive">How many live to be adults?</h2>
+      <p>Very few. The usual estimate is one hatchling in 1,000, and it may be as low as one in 10,000. Here is a thousand. One is colored.</p>
+      {{ thousand() }}
+      <p>Most eggs do hatch, if the nest is left alone. About 79% did in an average green turtle nest on Tern Island in Hawaii, and about 82% of hawksbill eggs on Australia's Milman Island. The losses come later. On one Queensland reef, fish took about a third of the green turtle hatchlings that researchers followed out, though each was on a line, which may have made it easier to catch. <a href="/sea-turtles/what-do-sea-turtles-eat/#enemies">What eats sea turtles</a>.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">One in 1,000 to one in 10,000: <a href="https://oceanservice.noaa.gov/news/june15/sea-turtles.html">NOAA Ocean Service</a>. A <a href="https://digitalcommons.usu.edu/envs_facpub/1399">1986 study of loggerheads</a>, abstract, worked it out from eggs, not hatchlings, and got about 1 to 2 in 1,000. Hatching: <a href="https://pubs.usgs.gov/publication/5223441">Tern Island</a>, abstract; <a href="https://chelonian.org/wp-content/uploads/file/CCB_Vol_3_Nos_1-4(1998-2000)/Dobbs_etal_1999.pdf">Milman Island</a>. The reef: <a href="https://link.springer.com/article/10.1007/BF00301189">Gyuris (1994)</a>, abstract; losses ran from none to 85%.</p></details>
 
-      <h2>4. The open-ocean years</h2>
-      <p>Young turtles then spend years far out at sea, feeding on small plants and animals near the surface, often in floating mats of <em>Sargassum</em> seaweed. How long varies: about 1 to 5 years for hawksbills, several years for green turtles, and 7 to 15 years for loggerheads (NOAA Fisheries: <a href="https://www.fisheries.noaa.gov/species/hawksbill-turtle">hawksbill</a>, <a href="https://www.fisheries.noaa.gov/species/green-turtle">green</a>, <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>).</p>
+      <h2 id="lost-years">Where do the young ones go?</h2>
+      <p>Out to sea, for years. People call them the lost years, because so few have been followed. For two species nobody can put a number on them.</p>
+      <div class="dt-split lc-sea">{% for s in g.life.seaBars %}<div class="dt-row"><b>{{ s.short }}</b><span class="dt-bar">{% if s.to %}<i class="t" style="margin-left: {{ s.from / 16 * 100 }}%; width: {{ (s.to - s.from) / 16 * 100 }}%"></i>{% endif %}<em>{{ s.text }}</em></span></div>
+        {% endfor %}</div>
+      <p>Then most move to the coast, and <a href="/sea-turtles/what-do-sea-turtles-eat/">their adult diet begins</a>.</p>
+      <p>Most of the loggerheads and Kemp's ridleys that turn up in Britain and Ireland are young ones, thought to have been carried over by Atlantic currents. They come mainly in winter. The shells of 86 loggerheads found there averaged only 11.7 inches (29.6 cm) long.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">Years at sea: each turtle's profile, and the US reviews listed under the timeline. Britain and Ireland: <a href="https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/longterm-insights-into-marine-turtle-sightings-strandings-and-captures-around-the-uk-and-ireland-19102018/6F91AE37C8EAE5C0CB143ABC18CAF03D">Botterell and others (2020)</a>, records from 1910 to 2018.</p></details>
 
-      <h2>5. Coastal juveniles</h2>
-      <p>Older juveniles leave the open ocean for shallow coastal feeding grounds, such as seagrass beds for green turtles and coral reefs for hawksbills, and switch to their adult diet. Loggerheads spend another decade or more in coastal waters before they mature. See <a href="/sea-turtles/what-do-sea-turtles-eat/">what sea turtles eat</a>.</p>
-
-      <h2>6. Adults: migration and mating</h2>
-      <p>Sea turtles mature slowly, and adults migrate hundreds to thousands of miles between their feeding grounds and nesting beaches. Green turtles make the trip every 2 to 5 years, loggerheads usually every 2 to 3, and leatherbacks every 2 to 4. The females then come ashore to nest, completing the cycle (NOAA Fisheries: <a href="https://www.fisheries.noaa.gov/species/green-turtle">green</a>, <a href="https://www.fisheries.noaa.gov/species/loggerhead-turtle">loggerhead</a>, <a href="https://www.fisheries.noaa.gov/species/leatherback-turtle">leatherback</a>).</p>
-
-      <h2>Life cycle by species</h2>
+      <h2 id="adult">When do they nest, and how often?</h2>
+      <p>Only the females come ashore to nest, and they do it again and again.</p>
       <div class="table-scroll">
       <table class="facts">
-        <thead><tr><th scope="col">Species</th><th scope="col">Eggs per nest</th><th scope="col">Age at maturity</th><th scope="col">Nests every</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><a href="/sea-turtles/green-sea-turtle/">Green</a></th><td>About 110</td><td>25–35 years (females)</td><td>2–5 years</td></tr>
-          <tr><th scope="row"><a href="/sea-turtles/loggerhead-sea-turtle/">Loggerhead</a></th><td>About 100</td><td>About 35 years (females)</td><td>2–3 years</td></tr>
-          <tr><th scope="row"><a href="/sea-turtles/leatherback-sea-turtle/">Leatherback</a></th><td>About 100</td><td>9–20 years</td><td>2–4 years</td></tr>
-          <tr><th scope="row"><a href="/sea-turtles/hawksbill-sea-turtle/">Hawksbill</a></th><td>130–160</td><td>20–35 years</td><td>1–5 years</td></tr>
-          <tr><th scope="row"><a href="/sea-turtles/kemps-ridley-sea-turtle/">Kemp's ridley</a></th><td>About 100</td><td>About 13 years</td><td>1–3 years</td></tr>
-          <tr><th scope="row"><a href="/sea-turtles/olive-ridley-sea-turtle/">Olive ridley</a></th><td>About 100</td><td>About 14 years</td><td>Every year for many</td></tr>
-          <tr><th scope="row"><a href="/sea-turtles/flatback-sea-turtle/">Flatback</a></th><td>About 50</td><td>About 16 years</td><td>About 3 years</td></tr>
-        </tbody>
+        <thead><tr><th scope="col">Species</th><th scope="col">Eggs in a nest</th><th scope="col">Age at first nest, in years</th><th scope="col">Nests again after</th></tr></thead>
+        <tbody>{% for k in g.life.kinds %}<tr><th scope="row"><a href="{{ k.url }}">{{ k.short }}</a></th><td>{{ k.eggs }}</td><td>{{ k.rowText }}</td><td>{{ k.back }}</td></tr>
+        {% endfor %}</tbody>
       </table>
       </div>
-      <p class="source-note">Sources: NOAA Fisheries species pages, and each turtle's own profile. The flatback's 3 years is from three Queensland islands studied from 2013 to 2020, where the averages ran from 2.6 to 3.3 (<a href="https://gpcl.com.au/wp-content/uploads/2022/08/DOCSCQPA-1793389-v1-Env_ERMP_CA120000291_FLATBACK_TURTLE__Natator_depressus__SEVEN_YEAR_REVIEW___2013-2014_to_2019-2020_BREEDING_SEASONS__AT_CURTIS__PEAK_AND_AVOID_.pdf">Limpus, FitzSimmons and Chaloupka, 2021</a>).</p>
+      <p>How does anyone know a turtle's age? From tags, from growth rings in bone, and from a few turtles marked when they were small. The methods do not always agree.</p>
+      <p><strong>Does she go back to the beach where she hatched?</strong> Roughly. Genes show that females return to the same stretch of coast, but not to the exact spot. Some hawksbills use beaches up to 24 miles (38 km) apart, and a leatherback may nest 250 miles (400 km) from her last beach. The best idea of how they find it is that each coast has its own magnetic signature, which the young turtle learns as it leaves. <a href="/sea-turtles/#nesting">Which turtles nest where, and when</a>.</p>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">Eggs, ages and years between nestings: each turtle's profile. The flatback's 3 years is from three Queensland islands studied from 2013 to 2020, where the averages ran from 2.6 to 3.3 (<a href="https://gpcl.com.au/wp-content/uploads/2022/08/DOCSCQPA-1793389-v1-Env_ERMP_CA120000291_FLATBACK_TURTLE__Natator_depressus__SEVEN_YEAR_REVIEW___2013-2014_to_2019-2020_BREEDING_SEASONS__AT_CURTIS__PEAK_AND_AVOID_.pdf">Limpus, FitzSimmons and Chaloupka, 2021</a>). Going back: US reviews of the <a href="https://repository.library.noaa.gov/view/noaa/17041/noaa_17041_DS1.pdf">hawksbill (2013)</a> and <a href="https://www.govinfo.gov/content/pkg/FR-2020-08-10/pdf/2020-16277.pdf">leatherback (2020)</a>. Magnetic signature: <a href="https://lohmannlab.web.unc.edu/wp-content/uploads/sites/8154/2019/03/2018_MagneticGenetics_BrothersLohmann_CB.pdf">Brothers and Lohmann (2018)</a>.</p></details>
 
-      <h2>Frequently asked questions</h2>
-      <dl class="faq">
-        {% for q in faq %}<dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd>{% endfor %}
-      </dl>
       {% include "page-tools.njk" %}
-      <p class="updated">Last reviewed: <time datetime="{{ site.updated }}">{{ site.updated | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
+      <p class="updated">Last reviewed: <time datetime="{{ pageReviewed }}">{{ pageReviewed | longDate }}</time>. Spotted an error? See our <a href="/editorial-standards/#corrections">corrections policy</a>.</p>
     </div>
     <aside class="species-side">
       <p class="side-head">Sea turtle profiles</p>

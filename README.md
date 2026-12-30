@@ -167,7 +167,7 @@ The leatherback page (`src/_includes/species-leatherback-sea-turtle.njk`) leads 
 | What | Where |
 | --- | --- |
 | The leatherback and the six hard-shelled turtles seen from above (`leatherback`, `hardTurtle`) | `src/_includes/turtle-art.njk` |
-| A leatherback at the surface (`leatherbackSurface`) and beach tracks (`track`, with keys `leatherback`, `green`, `loggerhead`) | `src/_includes/turtle-art.njk` |
+| A leatherback at the surface (`leatherbackSurface`) and beach tracks (`track`, with a key for each of the seven) | `src/_includes/turtle-art.njk` |
 | The turtle height tool (`youBesideTurtle`, `youTurtleScript`) | `src/_includes/turtle-art.njk` |
 | Months by place (`monthRows`) | `src/_includes/displays.njk` |
 | The numbers and labels (`you`, `sizes`, `heaviest`, `everShell`, `everWeight`, `nesting`, `feeding`, `britain`, `depth`, `regions`, `threats`) | `leatherback-sea-turtle` in `src/_data/animalDisplays.json` |
@@ -349,6 +349,29 @@ Four pages share one picker: `/compare/dolphin-vs-porpoise/`, `/compare/seal-vs-
 - **The map is ours**, drawn from written ranges over public domain coastlines (Natural Earth). Do not replace it with Red List range data: that is for non-commercial use, and this site earns money.
 - **Without JavaScript** every card shows, and the coasts are written on it. What a visitor picks stays in the page: nothing is sent or stored.
 - **To print one part of a page,** give a button `data-print-part="id"`, with the id of that part.
+
+## Sea turtle guides
+
+Four pages share one set of facts, so that they cannot disagree: `/sea-turtles/`, `/sea-turtles/life-cycle/`, `/sea-turtles/what-do-sea-turtles-eat/` and `/tools/sea-turtle-identifier/`.
+
+| What | Where |
+|---|---|
+| The seven species, with sizes and links taken from `turtles.json`, and the other four files joined | `src/_data/turtleGuides.js` |
+| Which turtles nest where, by month | `src/_lib/turtleNesting.js` |
+| Days to hatching, years at sea, first nests and nest warmth | `src/_lib/turtleLife.js` |
+| Menus by species and age, beaks, what eats turtles, plastic | `src/_lib/turtleDiet.js` |
+| The identifier's clues, tracks, hatchlings and seas | `src/_lib/turtleKeys.js` |
+| The tools on the pages | `src/_includes/turtle-tools.njk` |
+| The date sums for "follow one egg", used by the build and by the browser | `src/_includes/egg-render.js` |
+| Drawings | `src/_includes/turtle-art.njk`, `src/_includes/turtle-food.njk` |
+
+- **Helper files that need to be given something live in `src/_lib/`.** Eleventy runs everything in `src/_data/` as page data.
+- **The profiles come first.** Each fact a profile gives is listed as a proof: words that must be in that profile. The build stops when they are not. Change the profile and the guide together.
+- **Every answer in "follow one egg" is a range, or "not known".** The build stops on a single date.
+- **A nesting row needs a source for its months.** With no months, set `on: null`: the finder says "Can't be ruled out". Never guess a month.
+- **The identifier lists an animal under "Can't be ruled out"** when a clue isn't known for it.
+- **A turtle on a beach by day, or one that looks hurt,** goes to the turtle rescue guide before any clue. Keep that first.
+- **Buttons that need JavaScript** in a `sheet-actions` line are hidden without it.
 
 ## When a page moves
 
