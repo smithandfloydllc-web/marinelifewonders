@@ -140,7 +140,7 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 
 - **The day ranges join studies that counted in different ways:** some to hatching, others to the young reaching the surface.
 - **Flatback, 47 to 64 days,** is our own sum: 43 to 60 days in a laboratory, plus the 4 days before the count began. Only averages were found for beaches.
-- **First nests.** An average is not a limit. The loggerhead, green turtle and hawksbill have a youngest age found but no known upper limit, so the tool says "or later" and gives the averages beside it. The leatherback, flatback, olive ridley and Kemp's ridley show the youngest and oldest ages found in bone. Whether the flatback's 12 and 23 are single turtles or modeled ages could not be confirmed.
+- **First nests.** An average is not a limit. The loggerhead, green turtle and hawksbill have a youngest age found but no known upper limit, so the tool says "or later" and gives the averages beside it. The leatherback, flatback, olive ridley and Kemp's ridley show the youngest and oldest ages found in bone. The flatback's 12 to 23 are single ages, from 29 turtles in one study.
 - **When warmth sets the sex.** Many sources say the middle third. A 2024 study says that is wrong by calendar days in real nests. The tool gives a wide band and the page says "around the middle".
 - **Not found:** where young leatherbacks and olive ridleys live, the range of warmth in which hawksbill nests give both sexes, and how long the climb out takes for any species but the loggerhead.
 - **Survival.** NOAA gives one in 1,000 to one in 10,000 hatchlings. A 1986 study worked from eggs and got about 1 to 2 in 1,000.
