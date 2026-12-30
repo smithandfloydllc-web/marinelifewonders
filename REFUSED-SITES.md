@@ -113,3 +113,4 @@ Match the whole site, not one page: `nature.scot` covers every address that ends
 - library.dpird.wa.gov.au (403, 29 December 2026)
 - gov.scot (202 with an empty page, taken as a bot check, 29 December 2026)
 - warrnambool.vic.gov.au (403, 29 December 2026)
+- seadarwin.rezdy.com (403, 29 December 2026)

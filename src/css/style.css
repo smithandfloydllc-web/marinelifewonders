@@ -549,8 +549,14 @@ a.term:hover { color: var(--sea); }
 .compare-tool, .calc { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; margin: 0 0 2rem; box-shadow: 0 1px 2px rgba(7,29,43,.04); }
 .compare-picks .button { margin: 0; padding: .5rem .9rem; flex: none; }
 .compare-summary { font-family: var(--serif); font-size: 1.2rem; color: var(--abyss); margin: .4rem 0 1rem; min-height: 1.5em; }
-.compare-table tbody th { width: 22%; } .compare-table td, .compare-table th { overflow-wrap: break-word; }
-@media (max-width: 480px) { .compare-table { font-size: .92rem; table-layout: fixed; } .compare-table thead th:first-child { width: 28%; } .compare-table td, .compare-table th { padding-right: .5rem; } }
+.compare-table tbody th { width: 22%; } .pair-where summary { cursor: pointer; min-height: 2rem; } @media print { .pair-where::details-content { content-visibility: visible; height: auto; } }
+/* On a phone each fact stands above its two answers. The roles in the page keep it a table for a screen reader. */
+@media screen and (max-width: 640px) {
+  .compare-table, .compare-table thead, .compare-table tbody { display: block; } .compare-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 .8rem; border-bottom: 1px solid var(--line); padding: .6rem 0; }
+  .compare-table th, .compare-table td { display: block; width: auto !important; border: 0; padding: .1rem 0; } .compare-table tbody th { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+  .compare-table thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .compare-table thead th:not(:first-child) { white-space: normal; }
+  .pair-picks { grid-template-columns: minmax(0, 1fr); }
+}
 /* Drawings to one scale (src/_includes/pair-render.js): every width is a share of the same number of meters. */
 .pair-pic { background: var(--foam); border-radius: var(--radius); padding: 1rem max(1rem, calc(50% - 25rem)); margin: 1rem 0; }
 .pair-row { display: flex; justify-content: center; align-items: flex-end; gap: .6rem; margin: .5rem 0; }
@@ -558,7 +564,9 @@ a.term:hover { color: var(--sea); }
 .pair-you { position: relative; margin: .8rem 0; color: #7f301f; font-size: .92rem; font-weight: 600; }
 .pair-you span { position: absolute; left: 56%; bottom: 0; line-height: 1.25; }
 .pair-name { margin: 0 !important; text-align: center; } .pair-name b { font-family: var(--serif); font-size: 1.15rem; color: var(--abyss); } .pair-name span { display: block; font-size: .95rem; }
-.pair-picks { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1rem; } .pair-picks select { width: 100%; min-width: 0; } .pair-tall { flex-wrap: nowrap; } .pair-tall label { flex: 0 1 9rem; min-width: 0; } .pair-tall input { width: 100%; }
+.pair-picks { display: grid; gap: .7rem 1rem; } @media (min-width: 641px) { .pair-picks { grid-template-columns: 1fr 1fr; } } .pair-picks select { width: 100%; min-width: 0; } .pair-tall { flex-wrap: nowrap; } .pair-tall label { flex: 0 1 9rem; min-width: 0; } .pair-tall input { width: 100%; }
+.pair-picks { align-items: start !important; } .pair-size { border: 0; margin: 0; padding: 0; min-width: 0; } .pair-size legend { padding: 0; font-size: .88rem; font-weight: 600; color: var(--muted); }
+.compare-picks .pair-size label { display: flex; align-items: center; gap: .5rem; min-height: 2.2rem; font-size: 1rem; font-weight: 400; line-height: 1.35; color: var(--ink); cursor: pointer; } .compare-picks .pair-size input { width: 1.15rem; height: 1.15rem; flex: none; margin: 0; padding: 0; }
 .pair-warn { border-left: 4px solid var(--coral); padding: .3rem 0 .3rem .9rem; font-weight: 600; }
 .pair-share { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; overflow-wrap: anywhere; }
 .mm-line { list-style: none; padding: 0; margin: 1rem 0; } .mm-line li { background: var(--foam); border-radius: var(--radius); padding: .8rem 1rem; margin: 0 0 .7rem; }

@@ -9,7 +9,7 @@ const CM = 170;
 const LINE = [
   ['orca', 'usual-male', 'Dolphins', 'The orca is the largest of them.', ['Which dolphin was it?', '/compare/dolphin-vs-porpoise/']],
   ['beluga-whale', 'usual-male', 'Whales', 'A small whale. A usual blue whale is more than five times as long.', ['Whales to scale', '/tools/whale-size-comparison/']],
-  ['dugong', 'longest', 'Dugongs', 'A sea cow with a tail like a whale\'s.', ['Manatee vs dugong', '/compare/manatee-vs-dugong/']],
+  ['dugong', 'usual', 'Dugongs', 'A sea cow with a tail like a whale\'s.', ['Manatee vs dugong', '/compare/manatee-vs-dugong/']],
   ['manatee', 'usual', 'Manatees', 'A sea cow with a round tail. It grazes on plants in warm, shallow water.', null],
   ['walrus', 'usual-male', 'Walrus', 'Both sexes grow tusks.', ['Which seal was it?', '/compare/seal-vs-sea-lion/']],
   ['polar-bear', 'usual-male', 'Polar bear', 'A bear that hunts seals from the sea ice.', null],

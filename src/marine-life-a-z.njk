@@ -33,7 +33,6 @@ permalink: /marine-life-a-z/
 {%- set entries = (entries.push({ name: "North Atlantic right whale", url: "/conservation/endangered-marine-animals/", note: "Endangered species" }), entries) -%}
 {%- set entries = (entries.push({ name: "Hawaiian monk seal", url: "/conservation/endangered-marine-animals/", note: "Endangered species" }), entries) -%}
 {%- set entries = (entries.push({ name: "Elkhorn coral", url: "/conservation/endangered-marine-animals/", note: "Endangered species" }), entries) -%}
-{%- set entries = (entries.push({ name: "Mariana snailfish", url: "/deep-sea/mariana-trench-animals/#mariana-snailfish", note: "Trench animal" }), entries) -%}
 {%- set entries = (entries.push({ name: "Xenophyophores", url: "/deep-sea/mariana-trench-animals/#xenophyophores", note: "Trench life" }), entries) -%}
 {%- set entries = (entries.push({ name: "Challenger Deep", url: "/deep-sea/challenger-deep/", note: "Deepest point in the ocean" }), entries) -%}
 {%- set entries = (entries.push({ name: "Ocean animal records", url: "/ocean-animal-records/", note: "Largest, deepest, oldest, loudest" }), entries) -%}
@@ -76,6 +75,7 @@ permalink: /marine-life-a-z/
   </header>
 
   <h2 id="finder">What did you see?</h2>
+  <p>This finder covers sea mammals and sea turtles. Fish, sharks and jellyfish aren't in it.</p>
   <p class="nojs-only">Picking needs JavaScript. Without it, open a group below to see its animals.</p>
   <form class="finder-controls js-only" id="finder-controls">
     <label>Coast <select id="f-coast"><option value="">Any coast</option>{% for c in fauna.coasts %}<optgroup label="{{ c.name }}">{% for r in c.items %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
@@ -88,7 +88,7 @@ permalink: /marine-life-a-z/
   <p class="js-only"><button type="button" class="button button--ghost" id="finder-more" hidden></button></p>
   <p class="az-next js-only" id="finder-next" hidden></p>
   <div class="az-bar js-only" id="finder-bar" role="status" hidden></div>
-  <p class="source-note">The finder holds {{ fauna.items.length }} whales, dolphins, seals, sea cows, sea turtles and others that are seen on these coasts. It leaves an animal in unless something you picked rules it out. Drawings are not to one scale here. Sources are on each animal's page, or on the page for its group: <a href="/marine-mammals/types-of-whales/">whales</a>, <a href="/compare/dolphin-vs-porpoise/">dolphins and porpoises</a>, <a href="/compare/seal-vs-sea-lion/">seals and sea lions</a>. Deep-sea animals are in the A to Z below.</p>
+  <p class="source-note">The finder holds {{ fauna.items.length }} animals that are seen on these coasts. It leaves an animal in unless something you picked rules it out. Drawings are not to one scale here. Sources are on each animal's page, or on the page for its group: <a href="/marine-mammals/types-of-whales/">whales</a>, <a href="/compare/dolphin-vs-porpoise/">dolphins and porpoises</a>, <a href="/compare/seal-vs-sea-lion/">seals and sea lions</a>. Deep-sea animals are in the A to Z below.</p>
   <div class="az-groups" id="groups">
   {% for g in fauna.groups %}{% set n = 0 %}{% for a in fauna.items %}{% if a.group == g %}{% set n = n + 1 %}{% endif %}{% endfor %}<details class="see-fold"><summary>{{ g }} <span class="see-n">{{ n }}</span></summary><ul class="az-found">{% for a in fauna.items %}{% if a.group == g %}{{ found(a, true) }}{% endif %}{% endfor %}</ul></details>
   {% endfor %}
@@ -120,9 +120,9 @@ permalink: /marine-life-a-z/
     [].forEach.call(list.querySelectorAll("input"), function (c) { c.checked = two.indexOf(c.value) >= 0; });
   }
   function show() {
-    var q = name.value.trim().toLowerCase().replace(/[’]/g, "'"), hits = A.filter(function (a) {
-      return (!coast.value || a[1].indexOf(coast.value) >= 0) && (!saw.value || a[2].indexOf(saw.value) >= 0) && (!size.value || a[3].indexOf(size.value) >= 0) && (!q || (called(a[0]) + " " + card(a[0]).querySelector("em").textContent).toLowerCase().indexOf(q) >= 0);
-    });
+    var q = name.value.trim().toLowerCase().replace(/[’]/g, "'");
+    var tests = [function (a) { return !coast.value || a[1].indexOf(coast.value) >= 0; }, function (a) { return !saw.value || a[2].indexOf(saw.value) >= 0; }, function (a) { return !size.value || a[3].indexOf(size.value) >= 0; }, function (a) { return !q || (called(a[0]) + " " + card(a[0]).querySelector("em").textContent).toLowerCase().indexOf(q) >= 0; }];
+    var fits = function (skip) { return A.filter(function (a) { return tests.every(function (t, i) { return skip.indexOf(i) >= 0 || t(a); }); }); }, hits = fits([]);
     var asked = coast.value || saw.value || size.value || q, some = all ? hits : hits.slice(0, FIRST);
     list.textContent = "";
     some.forEach(function (a) {
@@ -130,9 +130,20 @@ permalink: /marine-life-a-z/
       c.type = "checkbox"; c.value = a[0]; l.className = "az-pick"; l.appendChild(c); l.appendChild(document.createTextNode(" Compare")); var sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = " " + called(a[0]); l.appendChild(sr);
       li.appendChild(l); list.appendChild(li);
     });
-    $("finder-count").textContent = !asked ? "All " + hits.length + " animals. Pick something above to narrow them down." : hits.length ? hits.length + (hits.length === 1 ? " animal fits." : " animals fit.") : "Nothing in the finder fits all of that. Set one of them back to Not sure.";
+    $("finder-count").textContent = !asked ? "All " + hits.length + " animals. Pick something above to narrow them down." : hits.length ? hits.length + (hits.length === 1 ? " animal fits." : " animals fit.") : "Nothing in the finder fits all of that.";
     $("finder-more").hidden = hits.length <= some.length; $("finder-more").textContent = "Show all " + hits.length;
     var next = $("finder-next"), n = 0; next.textContent = "";
+    /* Nothing fits: name the choice, or the fewest choices, that rule everything out, and offer to clear them. */
+    if (!hits.length) {
+      var box = [coast, saw, size, name], on = [0, 1, 2, 3].filter(function (i) { return i === 3 ? q : box[i].value; }), NAME = ["\u201cCoast\u201d", "\u201cWhat you saw\u201d", "\u201cAbout how long\u201d", "the name"], sets = [], top = null;
+      for (var m = 1; m < 16; m++) { var s = on.filter(function (i) { return m >> i & 1; }); if (s.length && [0, 1, 2, 3].every(function (i) { return !(m >> i & 1) || on.indexOf(i) >= 0; })) sets.push(s); }
+      sets.sort(function (x, y) { return x.length - y.length; }).forEach(function (s) { var c = fits(s).length; if (c && (!top || (s.length === top.s.length && c > top.c))) top = { s: s, c: c }; });
+      if (top) {
+        var k = document.createElement("button"), words = top.s.map(function (i) { return NAME[i]; }).join(" and "); k.type = "button"; k.className = "button button--ghost"; k.textContent = "Clear " + words;
+        k.addEventListener("click", function () { top.s.forEach(function (i) { box[i].value = ""; }); show(); box[top.s[0]].focus(); });
+        next.appendChild(document.createTextNode("Try changing " + words + ". Without " + (top.s.length > 1 ? "them" : "it") + ", " + (top.c === 1 ? "one animal fits. " : top.c + " animals fit. "))); next.appendChild(k); next.hidden = false; picks(); return;
+      }
+    }
     if (asked && hits.length > 1) NEXT.forEach(function (x) { if (hits.filter(function (a) { return x[0].indexOf(a[4]) >= 0; }).length > 1) { if (n++) next.appendChild(document.createTextNode(" ")); var l = document.createElement("a"); l.href = x[2]; l.textContent = x[1]; next.appendChild(l); } });
     if (n) next.insertBefore(document.createTextNode("Look closer: "), next.firstChild);
     next.hidden = !n; picks();

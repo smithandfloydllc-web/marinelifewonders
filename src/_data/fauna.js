@@ -46,7 +46,7 @@ const DASH = 'https://www.adfg.alaska.gov/index.cfm?adfg=';
 // The animals that are on no picker. Turtle coasts: where they nest or feed, by the turtle finder and the profiles.
 const EXTRA = [
   { id: 'manatee', group: 'Manatee and dugong', name: 'West Indian manatee', sci: 'Trichechus manatus', places: 'us-se' },
-  { id: 'dugong', group: 'Manatee and dugong', name: 'Dugong', sci: 'Dugong dugon', places: 'au', size: 'Up to about 10.8 ft (3.3 m)', src: [['Manatee vs dugong', '/compare/manatee-vs-dugong/']] },
+  { id: 'dugong', group: 'Manatee and dugong', name: 'Dugong', sci: 'Dugong dugon', places: 'au', size: 'About 10 ft (3 m), up to about 10.8 ft (3.3 m)', src: [['Queensland Government', 'https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/dugongs'], ['FAO, Marine Mammals of the World', 'https://www.fao.org/docrep/pdf/009/t0725e/t0725e32.pdf']] },
   { id: 'sea-otter', group: 'Sea otter', name: 'Sea otter', sci: 'Enhydra lutris', places: 'us-ca us-nw us-ak ca-bc', size: 'Female 3.3 to 4.6 ft (1 to 1.4 m), male 3.9 to 4.9 ft (1.2 to 1.5 m)', src: [['University of Michigan Museum of Zoology', 'https://animaldiversity.org/accounts/Enhydra_lutris/'], ['Alaska Department of Fish and Game', DASH + 'seaotter.main']] },
   { id: 'polar-bear', group: 'Polar bear', name: 'Polar bear', sci: 'Ursus maritimus', places: 'us-ak ca-arc', size: 'Female 5.9 to 6.6 ft (1.8 to 2 m), male 8 to 10 ft (2.4 to 3 m)', src: [['Alaska Department of Fish and Game', DASH + 'polarbear.main'], ['University of Michigan Museum of Zoology', 'https://animaldiversity.org/accounts/Ursus_maritimus/']] },
   { id: 'green-sea-turtle', places: 'us-ne us-se us-ca us-hi au' }, { id: 'loggerhead-sea-turtle', places: 'us-ne us-se au' },

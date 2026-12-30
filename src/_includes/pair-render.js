@@ -7,6 +7,7 @@ var PAIR = (function () {
   var r2 = function (n) { return Math.round(n * 100) / 100; };
   var tall = function (cm) { var t = Math.round(cm / 2.54); return Math.floor(t / 12) + " ft " + (t % 12) + " in (" + Math.round(cm) + "\u00a0cm)"; };
   var low = function (n) { return /^(North (Atlantic|Pacific)|Kemp|Dall|Risso|Baird|Bryde|Cuvier|Hector|Rice|California|Austral|New Zealand|Hawaiian|Steller|Indo|Atlantic|Pacific|West Indian|Antarctic)/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); };
+  var hold = function (s) { return s.replace(/ (c?m\))/g, "\u00a0$1"); };
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
   /* The figures that compare like with like best: the same kind first, then the same sex, then usual before longest. */
   var best = function (a, b) {
@@ -20,7 +21,7 @@ var PAIR = (function () {
   var fig = function (a, id) { for (var i = 0; i < a.figs.length; i++) if (a.figs[i].id === id) return a.figs[i]; return null; };
   var wide = function (f, arts) { var s = arts[f.art]; return s[0] * f.m / s[2]; };
   var img = function (key, w, W, arts) { var s = arts[key]; return '<img src="/img/art/' + key + '.svg" alt="" width="' + Math.round(s[0] * 6) + '" height="' + Math.round(s[1] * 6) + '" style="width:' + r2(w / W * 100) + '%">'; };
-  var cap2 = function (a, f) { return '<p class="pair-name"><b>' + a.name + "</b> <span>" + f.label + ": " + f.text + (f.mid ? ". Drawn at the middle of that" : "") + "</span></p>"; };
+  var cap2 = function (a, f) { return '<p class="pair-name"><b>' + a.name + "</b> <span>" + f.label + ": " + hold(f.text) + (f.mid ? ". Drawn at the middle of that" : "") + "</span></p>"; };
   var picture = function (a, f, b, g, cm, arts) {
     var h = cm / 100, W = Math.max(wide(f, arts), wide(g, arts), h * 3.4);
     return cap2(a, f) + '<div class="pair-row">' + img(f.art, wide(f, arts), W, arts) + '</div><div class="pair-row pair-you">' + img("person", 0.28 * h, W, arts) + "<span>You, " + tall(cm) + '</span></div><div class="pair-row">' + img(g.art, wide(g, arts), W, arts) + "</div>" + cap2(b, g);
@@ -43,5 +44,5 @@ var PAIR = (function () {
     if (f.sex && g.sex && f.sex !== g.sex) w.push("This sets a " + f.sex + " against a " + g.sex + ".");
     return w.join(" ");
   };
-  return { best: best, fig: fig, picture: picture, lines: lines, warn: warn, tall: tall, low: low, cap: cap, wide: wide, img: img };
+  return { best: best, fig: fig, picture: picture, lines: lines, warn: warn, tall: tall, low: low, hold: hold, cap: cap, wide: wide, img: img };
 })();

@@ -416,7 +416,7 @@ Four pages share one set of facts, so that they cannot disagree: `/sea-turtles/`
 - **Never promise a sighting.** "Best months" needs a source that names a peak. "Luck needed" marks an animal that is rarely seen even in season.
 - **The calendar file** is made in the browser. Dates, coast and height are never sent, stored or put in a link.
 - **Sizes have a kind.** In `fauna.js`, `cls` is `usual` or `most`. The compare tool starts with two of the same kind where it can, and warns when they differ. Never add a figure without its label, or a record as a usual size.
-- **Every figure in `fauna.js` comes from a page or data file already on the site**, except the sea otter and polar bear, whose sources are in the entry.
+- **Every figure in `fauna.js` comes from a page or data file already on the site**, except the sea otter, the polar bear and the dugong's usual size, whose sources are in the entry.
 - **A pair link** is `/tools/compare-animals/?a=orca&b=walrus`, with `as` and `bs` for a size other than the first shown. Do not rename an animal's id: links that people have shared would break.
 - **The finder rules out, it does not identify.** An animal with no note for a clue stays in the list.
 - `js-print` marks something a script fills in that should also print.

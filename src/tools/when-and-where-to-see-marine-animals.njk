@@ -16,7 +16,7 @@ permalink: /tools/when-and-where-to-see-marine-animals/
   <h3>{{ it.animal }}<span class="sr-only">, </span><span class="see-what">{{ it.where }}</span></h3>
   <p class="see-when">{{ it.when }}</p>
   <p class="see-strip" aria-hidden="true">{% for ch in it.strip %}<span class="{% if ch == "2" %}peak{% elif ch == "1" %}on{% endif %}">{{ letters[loop.index0] }}</span>{% endfor %}</p>
-  <p>{{ it.see | safe }}{% if it.url %} <a href="{{ it.url }}">About the animal</a>.{% endif %}</p>
+  <p>{{ it.see | safe }}{% if it.url %} <a class="see-link" href="{{ it.url }}">{{ it.link }}</a>.{% endif %}</p>
   <p class="see-rule"><strong>Stay back:</strong> {{ it.stay[0] }} (<a href="{{ it.stay[2] }}">{{ it.stay[1] }}</a>).</p>
   <p class="source-note">{% for s in it.src %}<a href="{{ s[1] }}">{{ s[0] }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</p>
 </li>{% endmacro %}
@@ -24,14 +24,14 @@ permalink: /tools/when-and-where-to-see-marine-animals/
   <header class="page-head">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › When and where to see marine animals</nav>
   <h1>When and where to see marine animals</h1>
-  <p class="lead">Put in your travel dates and pick a coast. You get only what is in season then, best chance first.</p>
+  <p class="lead">Put in your travel dates, then pick a coast or an animal. You get only what is in season then, best chance first.</p>
   </header>
 
   <div class="compare-tool see-tool js-print" id="see-tool">
     <div class="finder-controls">
       <label>First day <input type="date" id="see-from"></label>
       <label>Last day <input type="date" id="see-to"></label>
-      <label>Coast <select id="see-coast"><option value="">Any coast</option>{% for c in S.coasts %}<optgroup label="{{ c.name }}">{% for r in c.items %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+      <label>Coast <select id="see-coast"><option value="">Pick a coast</option><option value="any">Any coast</option>{% for c in S.coasts %}<optgroup label="{{ c.name }}">{% for r in c.items %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
       <label>Animal <select id="see-group"><option value="">Any animal</option>{% for g in S.groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></label>
     </div>
     <h2 class="see-h" id="see-count" role="status"></h2>
@@ -89,7 +89,7 @@ permalink: /tools/when-and-where-to-see-marine-animals/
   var M = {{ S.months | dump | safe }};
   /* id: [coasts, group, 24 half months, luck needed] */
   var ROWS = [{% for it in S.items %}{{ [it.id, it.coasts, it.group, it.on, it.rare] | dump | safe }}{% if not loop.last %},{% endif %}{% endfor %}];
-  var from = $("see-from"), to = $("see-to"), coast = $("see-coast"), group = $("see-group"), list = $("see-list"), FIRST = 6, all = false, shown = [];
+  var from = $("see-from"), to = $("see-to"), coast = $("see-coast"), group = $("see-group"), list = $("see-list"), FIRST = 6, all = false, shown = [], ended = false; /* ended: the visitor has set the last day, so it is not moved for them */
   var DAY = 864e5, pad = function (n) { return (n < 10 ? "0" : "") + n; };
   var iso = function (d) { return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); };
   var say = function (d) { return M[d.getUTCMonth()] + " " + d.getUTCDate(); };
@@ -102,24 +102,27 @@ permalink: /tools/when-and-where-to-see-marine-animals/
 
   function trip() {
     var a = Date.parse(from.value), b = Date.parse(to.value);
-    if (isNaN(a) && isNaN(b)) return null;
-    if (isNaN(a)) a = b; if (isNaN(b) || b < a) b = a;
+    if (isNaN(a)) return "Enter the first day of your trip.";
+    if (isNaN(b)) return "Enter the last day of your trip.";
+    if (b < a) return "The last day is before the first. Enter the last day again.";
     return [a, Math.min(b, a + 365 * DAY)];
   }
   function show() {
     var t = trip(); shown = []; list.innerHTML = "";
     $("see-saved").textContent = "";
-    if (!t) { $("see-count").textContent = "Enter the first day of your trip."; $("see-more").hidden = $("see-save").hidden = true; return; }
+    var wrong = typeof t === "string", where = coast.value === "any" ? "" : coast.value;
+    if (wrong && /last/.test(t)) to.setAttribute("aria-invalid", "true"); else to.removeAttribute("aria-invalid");
+    if (wrong || (!coast.value && !group.value)) { $("see-count").textContent = wrong ? t : "Pick a coast or an animal to see what is in season."; $("see-more").hidden = $("see-save").hidden = true; return; }
     var days = Math.round((t[1] - t[0]) / DAY) + 1, hits = [], next = null;
     ROWS.forEach(function (r, i) {
-      if ((coast.value && r[1].indexOf(coast.value) < 0) || (group.value && r[2] !== group.value)) return;
+      if ((where && r[1].indexOf(where) < 0) || (group.value && r[2] !== group.value)) return;
       var best = 0, on = 0, first = null, last = null, d, v;
       for (var k = 0; k < days; k++) { d = new Date(t[0] + k * DAY); v = at(r[3], d); if (v) { on++; if (!first) first = d; last = d; } if (v === 2) best++; }
       if (on) hits.push({ r: r, i: i, tier: r[4] ? 0 : best ? 2 : 1, part: (best || on) / days, on: on, first: first, last: last });
       else if (!r[4]) for (k = 0; k < 366; k++) { d = new Date(t[1] + (k + 1) * DAY); if (at(r[3], d)) { if (!next || d < next.d) next = { r: r, d: d }; break; } }
     });
     hits.sort(function (x, y) { return y.tier - x.tier || y.part - x.part || x.i - y.i; });
-    var place = coast.value ? coast.options[coast.selectedIndex].text : "all the coasts we list";
+    var place = where ? coast.options[coast.selectedIndex].text : "all the coasts we list";
     var when = days === 1 ? "on " + say(new Date(t[0])) : say(new Date(t[0])) + " to " + say(new Date(t[1]));
     $("see-count").textContent = hits.length ? hits.length + " in season, " + place + ", " + when : "Nothing on our list is in season there, " + when + (next ? ". Next: " + card(next.r[0]).querySelector("h3").firstChild.textContent.toLowerCase().replace(/^kemp/, "Kemp").replace(/^north atlantic/, "North Atlantic").replace(/^risso/, "Risso").replace(/^steller/, "Steller") + ", from about " + say(next.d) + "." : ".");
     shown = all ? hits : hits.slice(0, FIRST);
@@ -127,7 +130,7 @@ permalink: /tools/when-and-where-to-see-marine-animals/
       var li = card(h.r[0]).cloneNode(true), b = document.createElement("p"); li.removeAttribute("id");
       b.className = "see-badge see-badge--" + h.tier;
       b.textContent = ["Luck needed", "In season", "Best months"][h.tier] + (h.on < days ? ". " + h.on + (h.on === 1 ? " day" : " days") + " of your trip, " + (h.first > t[0] ? "from " + say(h.first) : "until " + say(h.last)) : "");
-      if (!coast.value) { var w = li.querySelector(".see-what"), o = coast.querySelector('option[value="' + h.r[1][0] + '"]'); if (h.r[1].length === 1 && w.textContent.indexOf(o.text) < 0) w.textContent += ". " + o.text + (o.parentNode.label === "Australia" ? ", Australia" : o.parentNode.label === "Canada" ? ", Canada" : ""); }
+      if (!where) { var w = li.querySelector(".see-what"), o = coast.querySelector('option[value="' + h.r[1][0] + '"]'); if (h.r[1].length === 1 && w.textContent.indexOf(o.text) < 0) w.textContent += ". " + o.text + (o.parentNode.label === "Australia" ? ", Australia" : o.parentNode.label === "Canada" ? ", Canada" : ""); }
       li.insertBefore(b, li.firstChild); list.appendChild(li);
     });
     $("see-more").hidden = hits.length <= shown.length; $("see-more").textContent = "Show all " + hits.length;
@@ -143,7 +146,7 @@ permalink: /tools/when-and-where-to-see-marine-animals/
       var c = card(h.r[0]), what = c.querySelector("h3").firstChild.textContent, where = c.querySelector(".see-what").textContent, p = c.querySelectorAll("p");
       L.push("BEGIN:VEVENT", "UID:" + h.r[0] + "-" + day(h.first) + "@marinelifewonders.com", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + day(h.first), "DTEND;VALUE=DATE:" + day(new Date(+h.last + DAY)),
         "SUMMARY:" + clean("In season: " + what), "LOCATION:" + clean(where),
-        "DESCRIPTION:" + clean(p[0].textContent + ". " + p[2].textContent.replace(/ ?About the animal\./, "") + " " + c.querySelector(".see-rule").textContent + " No sighting is certain."),
+        "DESCRIPTION:" + clean(p[0].textContent + ". " + (function (x) { var l = x.querySelector(".see-link"); if (l) { l.nextSibling.remove(); l.remove(); } return x.textContent.trim(); })(p[2].cloneNode(true)) + " " + c.querySelector(".see-rule").textContent + " No sighting is certain."),
         "URL:https://marinelifewonders.com/tools/when-and-where-to-see-marine-animals/#" + h.r[0], "TRANSP:TRANSPARENT", "END:VEVENT");
     });
     L.push("END:VCALENDAR");
@@ -151,7 +154,7 @@ permalink: /tools/when-and-where-to-see-marine-animals/
     a.href = u; a.download = "marine-animals-in-season.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
     $("see-saved").textContent = "Saved " + shown.length + (shown.length === 1 ? " season" : " seasons") + " as marine-animals-in-season.ics. Open the file to add " + (shown.length === 1 ? "it" : "them") + " to your calendar.";
   }
-  [from, to, coast, group].forEach(function (x) { x.addEventListener("change", function () { all = false; if (x === from && to.value < from.value) to.value = from.value; show(); }); });
+  [from, to, coast, group].forEach(function (x) { x.addEventListener("change", function () { all = false; if (x === to) ended = true; if (x === from && !ended && from.value) to.value = iso(new Date(Date.parse(from.value) + 6 * DAY)); show(); }); });
   $("see-more").addEventListener("click", function () { var n = shown.length; all = true; show(); var li = list.children[n]; if (li) { li.tabIndex = -1; li.focus(); } });
   $("see-save").addEventListener("click", calendar);
   function open() { var x = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), d = x && x.closest(".see-fold"); if (d) { d.open = true; x.scrollIntoView(); } }

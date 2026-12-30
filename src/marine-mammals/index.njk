@@ -34,7 +34,7 @@ reviewed: 2026-12-29
           <p class="mm-more">{{ l.note }} {% if l.x.page %}<a href="{{ l.x.url }}">{{ l.x.name }}</a>{% else %}No page for the {{ l.low }} yet{% endif %}.{% if l.more %} <a href="{{ l.more[1] }}">{{ l.more[0] }}</a>{% endif %}</p>
         </li>{% endfor %}
       </ol>
-      <p class="source-note">The person is 5 ft 7 in (170 cm). Where a source gives a range, the animal is drawn at the middle of it. The dugong is the exception: it is drawn at the longest it can reach, not a usual size. Drawings: Marine Life Wonders. Set any two side by side with the <a href="/tools/compare-animals/">compare tool</a>.</p>
+      <p class="source-note">The person is 5 ft 7 in (170 cm). Where a source gives a range, the animal is drawn at the middle of it. Drawings: Marine Life Wonders. Set any two side by side with the <a href="/tools/compare-animals/">compare tool</a>.</p>
       <details class="src-fold"><summary>Sources</summary><p class="source-note">Sizes of animals with a page are sourced there. {% for l in pairTool.line %}{% if not l.x.page %}{{ l.x.name }}: {% for s in l.x.src.slice(0, 2) %}<a href="{{ s[1] }}">{{ s[0] }}</a>{{ ", " if not loop.last }}{% endfor %}. {% endif %}{% endfor %}</p></details>
 
       <h2 id="what">What makes an animal a marine mammal?</h2>
