@@ -61,7 +61,7 @@ reviewed: 2026-12-29
       </table></div>
 
       <h2 id="families">All 14 families</h2>
-      <p>The IUCN Cetacean Specialist Group recognizes 94 species of whales, dolphins and porpoises. It had assessed {{ fam.count.all }} of them when we checked in December 2026, and those are the ones counted here. It follows the list kept by the Society for Marine Mammalogy, which is revised as species are split or found.</p>
+      <p>The Society for Marine Mammalogy lists {{ fam.count.all }} species of whales, dolphins and porpoises, one of them possibly extinct. The IUCN Cetacean Specialist Group, which follows that list, had assessed 93. The list is revised as species are split or found: it now has Tamanend's bottlenose dolphin (<em>Tursiops erebennus</em>), which lives along the US East Coast, as a species of its own.</p>
       {% for g in fam.groups %}
       <h3 id="{{ g.id }}">{{ g.name }}: {{ fam.count[g.id] }} species</h3>
       <ul class="fam-list">
@@ -74,7 +74,7 @@ reviewed: 2026-12-29
       {% endfor %}
       <p class="source-note">The number is how many species. Each family is drawn as the animal whose size is given, and the drawings are not to one scale. To see them to scale, use the <a href="/tools/whale-size-comparison/">whale size comparison</a>. Drawings: Marine Life Wonders.</p>
       <p>The line between "whale" and "dolphin" is a habit of speech, not of science. <a href="/marine-mammals/are-orcas-dolphins/">Are orcas dolphins?</a> has the family tree.</p>
-      <details class="src-fold"><summary>Sources</summary><p class="source-note">IUCN Cetacean Specialist Group, <a href="https://iucn-csg.org/">species recognized</a>, <a href="https://iucn-csg.org/red-list-status-of-cetaceans/">species assessed</a>, <a href="https://iucn-csg.org/taxonomy/">whose list it follows</a> and <a href="https://iucn-csg.org/baiji/">the baiji</a>; FAO, Marine Mammals of the World, <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e07.pdf">baleen whales</a>, <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e10.pdf">toothed whales</a>, <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e28.pdf">porpoises</a> and river dolphins <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e29.pdf">one</a> and <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e30.pdf">two</a>, for marks, for the pygmy right whale and for the river dolphins; other sizes from NOAA Fisheries, linked on each whale's card and in the <a href="/tools/whale-size-comparison/">size comparison</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4304853/">McClain and others (2015)</a>, the sperm whale record.</p></details>
+      <details class="src-fold"><summary>Sources</summary><p class="source-note">Society for Marine Mammalogy, <a href="https://marinemammalscience.org/science-and-publications/list-marine-mammal-species-subspecies/">list of marine mammal species and subspecies</a>, updated April 2026; IUCN Cetacean Specialist Group, <a href="https://iucn-csg.org/red-list-status-of-cetaceans/">species assessed</a>, <a href="https://iucn-csg.org/taxonomy/">whose list it follows</a> and <a href="https://iucn-csg.org/baiji/">the baiji</a>; FAO, Marine Mammals of the World, <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e07.pdf">baleen whales</a>, <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e10.pdf">toothed whales</a>, <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e28.pdf">porpoises</a> and river dolphins <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e29.pdf">one</a> and <a href="https://www.fao.org/docrep/pdf/009/t0725e/t0725e30.pdf">two</a>, for marks, for the pygmy right whale and for the river dolphins; other sizes from NOAA Fisheries, linked on each whale's card and in the <a href="/tools/whale-size-comparison/">size comparison</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4304853/">McClain and others (2015)</a>, the sperm whale record.</p></details>
 
       <h3 id="list">The list, to print and tick off</h3>
       <p class="sheet-actions"><button type="button" class="print-button" data-print-part="whale-list">Print the list</button> <span>All {{ fam.count.all }} species by family.</span></p>
@@ -82,8 +82,8 @@ reviewed: 2026-12-29
         <div class="tick-sheet" id="whale-list">
           <p class="tick-title">Whales, dolphins and porpoises: {{ fam.count.all }} species in 14 families</p>
           <div class="tick-cols">{% for g in fam.groups %}<p class="tick-group">{{ g.name }}: {{ fam.count[g.id] }}</p>
-          {% for f in fam.families %}{% if f.group == g.id %}<div class="tick-fam{% if f.species.length > 12 %} tick-fam--long{% endif %}"><p><strong>{{ f.name }}</strong> (<em>{{ f.sci }}</em>)</p><ul>{% for s in f.species %}<li>{{ s }}{% if s == "Baiji" %} (probably extinct){% endif %}</li>{% endfor %}</ul></div>{% endif %}{% endfor %}{% endfor %}</div>
-          <p class="tick-foot">Species assessed by the IUCN Cetacean Specialist Group, as read in December 2026. It recognizes one more. From {{ site.url | replace("https://", "") }}{{ page.url }}</p>
+          {% for f in fam.families %}{% if f.group == g.id %}<div class="tick-fam{% if f.species.length > 12 %} tick-fam--long{% endif %}"><p><strong>{{ f.name }}</strong> (<em>{{ f.sci }}</em>)</p><ul>{% for s in f.species %}<li>{{ s }}{% if s == "Baiji" %} (possibly extinct){% endif %}</li>{% endfor %}</ul></div>{% endif %}{% endfor %}{% endfor %}</div>
+          <p class="tick-foot">From the Society for Marine Mammalogy's list, updated April 2026. Printed from {{ site.url | replace("https://", "") }}{{ page.url }}</p>
         </div>
       </details>
 

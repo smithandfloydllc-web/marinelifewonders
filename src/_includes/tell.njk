@@ -2,7 +2,8 @@
     tellWhales.js with our own drawings.
       {% from "tell.njk" import tellTool, tellScript %}
       {{ tellTool(tell.dolphins) }} {{ tellScript() }}
-    A clue an animal has no data for (no source gave it) never counts against that animal.
+    A clue an animal has no data for (no source gave it) is not a match and not a miss: that animal goes under
+    "Can't be ruled out".
     Without JavaScript the questions stay hidden and every animal is listed, each with the coasts it lives on.
     Nothing a visitor picks is sent or stored. -#}
 {% from "whale-art.njk" import blueWhale %}
@@ -38,6 +39,7 @@
       {% if a.notes %}<script type="application/json" data-tell-notes>{{ a.notes | dump | safe }}</script>{% endif %}
     </li>
     {% endfor %}
+    <li class="tell-rest" data-tell-maybe hidden></li>
     <li class="tell-rest" data-tell-rest hidden></li>
   </ol>
   <p class="tell-foot">{{ t.foot | safe }}</p>
@@ -49,7 +51,7 @@
 (function () {
   var box = document.querySelector("[data-tell]"); if (!box) return;
   var $ = function (s) { return box.querySelector(s); }, all = function (s) { return [].slice.call(box.querySelectorAll(s)); };
-  var place = $("[data-tell-place]"), say = $("[data-tell-say]"), none = $("[data-tell-none]"), list = $(".tell-list"), rest = $("[data-tell-rest]");
+  var place = $("[data-tell-place]"), say = $("[data-tell-say]"), none = $("[data-tell-none]"), list = $(".tell-list"), rest = $("[data-tell-rest]"), perhaps = $("[data-tell-maybe]");
   var qs = all("[data-q]"), cards = all(".tell-card");
   var start = cards.slice(), showAll = false, go = $("[data-tell-go]"), allB = $("[data-tell-all]"), clear = $("[data-tell-clear]");
   var has = function (c, k, v) { return (" " + (c.getAttribute("data-" + k) || "") + " ").indexOf(" " + v + " ") >= 0; };
@@ -60,7 +62,8 @@
     qs.forEach(function (q) { var i = q.querySelector("input:checked"); if (i && i.value) picked.push([q.getAttribute("data-q"), i.value]); });
     var here = start.filter(function (c) { return !p || has(c, "places", p); }), max = 0.48;
     here.forEach(function (c) { c._miss = picked.filter(function (k) { return c.hasAttribute("data-" + k[0]) && !has(c, k[0], k[1]); }).length; });
-    var match = here.filter(function (c) { return !c._miss; }), others = here.filter(function (c) { return c._miss; }).sort(function (a, b) { return a._miss - b._miss; });
+    here.forEach(function (c) { c._unknown = picked.filter(function (k) { return !c.hasAttribute("data-" + k[0]); }).length; });
+    var match = here.filter(function (c) { return !c._miss && !c._unknown; }), maybe = here.filter(function (c) { return !c._miss && c._unknown; }), others = here.filter(function (c) { return c._miss; }).sort(function (a, b) { return a._miss - b._miss; });
     /* The widest animal on this coast sets the scale, so it does not jump as clues are picked. */
     here.forEach(function (c) { max = Math.max(max, Number(c.getAttribute("data-w"))); });
     list.style.setProperty("--max", max);
@@ -70,18 +73,22 @@
       line.hidden = !n; line.textContent = n || "";
     });
     match.forEach(function (c) { list.insertBefore(c, null); });
-    rest.hidden = !(picked.length && others.length); rest.textContent = match.length ? "Also on this list, but not a full match" : "The nearest";
-    if (!p && !rest.hidden && match.length) rest.textContent = "Not a full match";
+    perhaps.hidden = !maybe.length; perhaps.textContent = "Can't be ruled out: at least one of your clues isn't known for " + (maybe.length === 1 ? "this one" : "these");
+    list.insertBefore(perhaps, null);
+    maybe.forEach(function (c) { list.insertBefore(c, null); });
+    rest.hidden = !(picked.length && others.length); rest.textContent = match.length || maybe.length ? (p ? "Also on this list, but not a match" : "Not a match") : "The nearest";
     list.insertBefore(rest, null);
     others.forEach(function (c) { list.insertBefore(c, null); });
-    var names = match.map(function (c) { return c.getAttribute("data-name"); }), kinds = [];
+    var nameOf = function (c) { return c.getAttribute("data-name"); }, names = match.map(nameOf), kinds = [];
     match.forEach(function (c) { var k = c.getAttribute("data-kind"); if (kinds.indexOf(k) < 0) kinds.push(k); });
     var text;
     if (!picked.length) text = p ? here.length + " " + (here.length === 1 ? box.getAttribute("data-one") || "kind lives on this coast" : box.getAttribute("data-more") || "kinds live on this coast") + ". Now pick what you saw." : "Pick a coast, then what you saw.";
+    else if (!match.length && maybe.length) text = "No full match" + (p ? " on this coast" : "") + ".";
     else if (!match.length) text = "Nothing " + (p ? "on this coast" : "on this page") + " fits every clue. The nearest are first in the list. Try \"Not sure\" on the clue you trust least.";
     else if (match.length === 1) text = "<b>" + names[0] + "</b> (" + kinds[0].toLowerCase() + ") is the only match.";
     else if (match.length <= 4) text = num(match.length) + " match: <b>" + join(names) + "</b>." + (kinds.length === 1 ? " All " + kinds[0].toLowerCase() + "s." : "");
-    else text = match.length + " animals still match." + (p ? "" : " Pick a coast to cut the list.");
+    else text = match.length + " animals match." + (p ? "" : " Pick a coast to cut the list.");
+    if (picked.length && maybe.length) text += " Can't be ruled out: " + (maybe.length <= 3 ? "<b>" + join(maybe.map(nameOf)) + "</b>" : maybe.length + " more") + ".";
     if (!here.length) text = "None is regular on this coast.";
     say.innerHTML = text;
     var note = p && place.options[place.selectedIndex].getAttribute("data-note"), idle = !p && !picked.length && !showAll;

@@ -59,10 +59,10 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 - **Piccard's own dictated log,** at UC San Diego, has a time for each depth. The site shows a bot check to some requests, so nothing on the page rests on it.
 - **Dives.** One source each: Jim Kitchen and Dylan Taylor (their own accounts), and most of the Chinese crew names (Chinese Academy of Sciences). The days of the Lahey and Connor dive (April 2021) and the Taylor dive (July 2022) were not confirmed. Kathryn Sullivan's dive is June 7 in the scientific paper and June 6 in the press release.
 - **Victor Vescovo.** Guinness counts 15 dives. The table names 14 and the page says so.
-- **Aaron Newman, July 2022: not on the page.** Wikipedia lists the dive with no source. His own company says he went on July 3, 2022 (cloudstoragesecurity.com, October 13, 2025), but names neither the submersible nor the pilot. Blue Origin's biography refused us.
+- **Aaron Newman, July 3, 2022.** On the page since 29 December 2026, on the word of his own company (cloudstoragesecurity.com, October 13, 2025). It names no submersible and no pilot, and the page says so. Nothing connects his dive to the one of Vescovo's that the table does not name. Blue Origin's biography refused us.
 - **Fendouzhe** made other dives in 2020 and 2021 whose crews and places we could not find. China's count of 32 people below 10,000 m includes another trench.
 - **2023 to 2026.** No report of a crewed dive to the bottom was found. That does not prove there was none.
-- **"At least 28 people"** is the number of different people named in the page's table. No official total exists. The often-repeated 27 counts three Chinese divers only.
+- **"At least 29 people"** is the number of different people named in the page's table. No official total exists. The often-repeated 27 counts three Chinese divers only.
 
 **Mariana Trench animals**
 
@@ -88,8 +88,8 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 
 **How many whales, dolphins and porpoises**
 
-- **93 or 94.** The IUCN Cetacean Specialist Group recognizes 94 and has assessed 93. The page lists and counts the 93. The 94th is probably Tamanend's bottlenose dolphin, but that is our inference. The World Cetacea Database said 92 on the same day.
-- **Society for Marine Mammalogy.** Its list is the one the others follow. Its site refused us, so the list itself was not read.
+- **94 species.** The Society for Marine Mammalogy's list, updated April 2026, has 94, one of them possibly extinct, and includes Tamanend's bottlenose dolphin. The site's owner read the list and supplied this. The page lists and counts all 94, 38 of them ocean dolphins. The IUCN Cetacean Specialist Group follows that list and had assessed 93. The World Cetacea Database said 92 in December 2026.
+- **Society for Marine Mammalogy.** Its site refuses our tools, so we have not opened the list ourselves. 93 of the names are as on the IUCN group's page, and the 94th is from the owner's reading.
 
 **Whales picker**
 
@@ -115,7 +115,7 @@ Every number and its source page is in `src/_data/rescue.json`. The steps for ea
 
 - **The map** is drawn from written ranges, mainly Marsh and others (2025), the African manatee action plan and the US Fish and Wildlife Service. The Red List's terms page refused us; its partner IBAT counts any use "for the purposes of revenue generation" as commercial, so Red List map data was not used.
 - **Not found:** a reliable number of Amazonian or African manatees, a world total for dugongs, and whether dugongs live off Oman, Kuwait, Israel or Jordan today.
-- **Steller's sea cow.** The manatee page says up to 33 feet (10 m). The same museum's species account gives 7.5 m measured and about 7.9 m at most. The manatee page needs a decision; the comparison gives no length.
+- **Steller's sea cow.** The University of Michigan Museum of Zoology gives 7.5 m (24.6 ft) measured by Steller and about 7.9 m (26 ft) as Domning's upper limit in 1978. Both are on the manatee page. Its page on the order says "up to 10 meters", an older and larger claim that we no longer print.
 
 **Are orcas dolphins**
 

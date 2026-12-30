@@ -8,15 +8,33 @@ import dolphinShapes from './dolphinShapes.js';
 import whales from './tellWhales.js';
 import whaleShapes from './whaleShapes.js';
 import whaleShapesMore from './whaleShapesMore.js';
+import shared from './tellShared.js';
 
 const person = '<g fill="#a8452f"><circle cx="0" cy="-91.6" r="8.4"/><path d="M-12,-79.6 C-12,-83.4 12,-83.4 12,-79.6 L13.9,-40.7 L8.3,-40.7 L7.4,-64.8 L6.5,-1.9 C6.5,0.9 0.9,0.9 0.9,-1.9 L0,-37 L-0.9,-1.9 C-0.9,0.9 -6.5,0.9 -6.5,-1.9 L-7.4,-64.8 L-8.3,-40.7 L-13.9,-40.7 Z"/></g>';
+
+// The coasts of an animal that two pickers share, in this picker's own coasts. Notes that meet on one coast are joined.
+function sharedCoasts(id, map) {
+  const own = (p) => (p in map ? map[p] : p), places = [], notes = {};
+  for (const p of shared[id].places.split(' ')) {
+    const to = own(p), note = shared[id].notes[p];
+    if (!to) continue;
+    if (!places.includes(to)) places.push(to);
+    if (note && !(notes[to] || '').includes(note)) notes[to] = notes[to] ? `${notes[to]} ${note}` : note;
+  }
+  return { places: places.join(' '), notes, src: shared[id].src };
+}
 
 function build(name, t, shapes) {
   const fail = (m) => { throw new Error(`${name}: ${m}`); };
   const places = t.places.map((g) => ({ name: g.name, items: g.items.map(([id, label, note]) => ({ id, name: label, note })) }));
   const flat = places.flatMap((g) => g.items);
   const clues = t.clues.map((q) => ({ ...q, options: q.options.map(([id, label, pic]) => ({ id, name: label, svg: art[pic || id] || fail(`no picture for ${id}`) })) }));
-  const animals = t.animals.map((a) => {
+  const animals = t.animals.map((given) => {
+    let a = given;
+    if (shared[a.id]) {
+      if (a.places || a.notes || a.src) fail(`${a.id}: its coasts, notes and sources belong in tellShared.js`);
+      a = { ...a, ...sharedCoasts(a.id, t.coastMap || {}) };
+    }
     const s = shapes[a.art || a.id] || fail(`no drawing for ${a.id}`);
     const ids = a.places.split(' ');
     for (const p of [...ids, ...Object.keys(a.notes || {})]) if (!flat.some((f) => f.id === p)) fail(`${a.id}: unknown coast ${p}`);
@@ -31,6 +49,8 @@ function build(name, t, shapes) {
   });
   return { ...t, places, clues, animals, person, max: Math.max(...animals.map((a) => a.w)) };
 }
+
+for (const a of dolphins.animals) if (whales.animals.some((w) => w.id === a.id) && !shared[a.id]) throw new Error(`${a.id} is on both pickers, so its coasts belong in tellShared.js`);
 
 // Only a default export: a named one beside it would make Eleventy read this file as empty.
 export default () => ({ seals: build('seals', seals, sealShapes), dolphins: build('dolphins', dolphins, dolphinShapes), whales: build('whales', whales, { ...dolphinShapes, ...whaleShapes, ...whaleShapesMore }) });

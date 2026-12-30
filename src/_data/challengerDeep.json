@@ -28,7 +28,7 @@
   { "year": "2019", "rows": [["April 28 and May 1", "Victor Vescovo, alone both times", "Limiting Factor", "maritime"], ["May 3", "Patrick Lahey and Jonathan Struwe", "Limiting Factor", "maritime"], ["May 5", "Patrick Lahey and John Ramsay", "Limiting Factor", "maritime"]] },
   { "year": "2020", "rows": [["June 7", "Kathryn Sullivan, the first woman, with Vescovo", "Limiting Factor", "c20"], ["June 12", "Vanessa O'Brien, with Vescovo", "Limiting Factor", "c20"], ["June 14", "John Rost, with Vescovo", "Limiting Factor", "c20"], ["June 20", "Kelly Walsh, son of Don Walsh, with Vescovo", "Limiting Factor", "c20"], ["June 22", "Ying-Tsong Lin, with Vescovo", "Limiting Factor", "whoi"], ["June 26", "Jim Wigginton, with Vescovo", "Limiting Factor", "c20"], ["November 10", "Zhang Wei, Zhao Yang and a second pilot", "Fendouzhe", "cas", "cctv"], ["November 19", "He Lisheng, Ye Yanying and Wang Zhiqiang", "Fendouzhe", "cas"]] },
   { "year": "2021", "rows": [["March 1", "Richard Garriott, with Vescovo", "Limiting Factor", "c21"], ["March 3", "Michael Dubno, with Vescovo", "Limiting Factor", "c21"], ["March 5", "Hamish Harding, with Vescovo", "Limiting Factor", "c21"], ["March 11", "Nicole Yamase, with Vescovo", "Limiting Factor", "c21"], ["April 8", "Rob McCallum and Tim Macdonald", "Limiting Factor", "divernet1"], ["April", "Larry Connor and Patrick Lahey", "Limiting Factor", "divernet2"]] },
-  { "year": "2022", "rows": [["July 5", "Jim Kitchen and Tim Macdonald", "Limiting Factor", "kitchen"], ["July", "Dylan Taylor, with Vescovo", "Limiting Factor", "taylor"], ["July 12", "Dawn Wright, with Vescovo", "Limiting Factor", "wright"]] }
+  { "year": "2022", "rows": [["July 3", "Aaron Newman", "", "newman"], ["July 5", "Jim Kitchen and Tim Macdonald", "Limiting Factor", "kitchen"], ["July", "Dylan Taylor, with Vescovo", "Limiting Factor", "taylor"], ["July 12", "Dawn Wright, with Vescovo", "Limiting Factor", "wright"]] }
  ],
  "src": {
   "ebsco": ["EBSCO Research Starters", "https://www.ebsco.com/research-starters/history/trieste-dive"],
@@ -41,6 +41,7 @@
   "c21": ["Caladan Oceanic, March 2021 (PDF)", "https://caladanoceanic.com/wp-content/uploads/2021/03/2021_ChallengerDeep_Release_FINAL.pdf"],
   "divernet1": ["Divernet, April 2021", "https://divernet.com/scuba-news/two-good-mates-dive-to-deepest-point/"],
   "divernet2": ["Divernet, May 2021", "https://divernet.com/2021/05/03/deep-sub-divers-strike-fish-gold/"],
+  "newman": ["Aaron Newman's company, October 2025", "https://cloudstoragesecurity.com/news/newman-challenger-deep-karman-line"],
   "kitchen": ["Jim Kitchen's own account", "https://blog.geogarage.com/2022/08/ive-been-to-deepest-point-of-oceanheres.html"],
   "taylor": ["Dylan Taylor's own account", "https://spaceref.com/science-and-exploration/dylan-taylor-diving-to-the-challenger-deep-while-reaching-above-the-sky/"],
   "wright": ["Mongabay, August 2022", "https://news.mongabay.com/2022/08/weve-got-to-help-the-oceans-to-help-us-qa-with-deep-sea-explorer-dawn-wright/"]

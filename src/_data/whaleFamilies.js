@@ -1,5 +1,6 @@
 // The 14 families of whales, dolphins and porpoises, for /marine-mammals/types-of-whales/ and its printed list.
-// Species: the 93 the IUCN Cetacean Specialist Group has assessed, by the names on its page (read in December 2026).
+// Species: the 94 on the Society for Marine Mammalogy's list, updated April 2026. The site's owner read that list and gave us
+// the count, because the society's site refuses our tools. 93 of the names are as on the IUCN Cetacean Specialist Group's page.
 // Sizes and marks: the sources linked under the list on that page. Drawings: Marine Life Wonders.
 import whaleShapes from './whaleShapes.js';
 import more from './whaleShapesMore.js';
@@ -17,10 +18,10 @@ const list = [
   { group: 'toothed', name: 'South Asian river dolphins', sci: 'Platanistidae', art: 'ganges-river-dolphin', mark: 'Nearly blind, with a long narrow beak.', size: 'Ganges river dolphin, up to 8.5 ft (2.6 m)', species: ['Ganges river dolphin', 'Indus river dolphin'] },
   { group: 'toothed', name: 'Amazon river dolphin', sci: 'Iniidae', art: 'amazon-river-dolphin', mark: 'Many adults are nearly all pink.', size: 'Up to 9.2 ft (2.8 m)', species: ['Amazon river dolphin'] },
   { group: 'toothed', name: 'Franciscana', sci: 'Pontoporiidae', art: 'franciscana', mark: 'A very long, thin beak. Kin to river dolphins, but it lives in the sea.', size: 'Up to 5.8 ft (1.77 m)', species: ['Franciscana'] },
-  { group: 'toothed', name: 'Baiji', sci: 'Lipotidae', art: 'baiji', mark: 'From the Yangtze River in China. Probably extinct: not seen for certain since 2002.', size: 'Up to 8.5 ft (2.6 m)', species: ['Baiji'] },
+  { group: 'toothed', name: 'Baiji', sci: 'Lipotidae', art: 'baiji', mark: 'From the Yangtze River in China. Possibly extinct: not seen for certain since 2002.', size: 'Up to 8.5 ft (2.6 m)', species: ['Baiji'] },
   { group: 'toothed', name: 'Beluga and narwhal', sci: 'Monodontidae', art: 'beluga-whale', mark: 'Arctic whales with a blunt head and no fin.', size: 'Beluga, up to 16 ft (4.9 m)', species: ['Beluga whale', 'Narwhal'] },
   { group: 'toothed', name: 'Porpoises', sci: 'Phocoenidae', art: 'harbor-porpoise', mark: 'Small, with little or no beak and flat, spade-shaped teeth.', size: 'Harbor porpoise, 5 to 5.5 ft (1.5 to 1.7 m)', species: ["Burmeister's porpoise", "Dall's porpoise", 'Harbor porpoise', 'Indo-Pacific finless porpoise', 'Narrow-ridged finless porpoise', 'Spectacled porpoise', 'Vaquita'] },
-  { group: 'toothed', name: 'Ocean dolphins', sci: 'Delphinidae', art: 'orca-male', mark: 'Cone-shaped teeth, usually a beak and a curved fin. The orca and the pilot whales belong here.', size: 'Orca, male about 23 ft (7.1 m)', species: ['Atlantic humpback dolphin', 'Atlantic spotted dolphin', 'Atlantic white-sided dolphin', 'Australian humpback dolphin', 'Australian snubfin dolphin', 'Chilean dolphin', 'Clymene dolphin', "Commerson's dolphin", 'Common bottlenose dolphin', 'Common dolphin', 'Dusky dolphin', 'False killer whale', "Fraser's dolphin", 'Guiana dolphin', "Heaviside's dolphin", "Hector's dolphin", 'Hourglass dolphin', 'Indian Ocean humpback dolphin', 'Indo-Pacific bottlenose dolphin', 'Indo-Pacific humpback dolphin', 'Irrawaddy dolphin', 'Long-finned pilot whale', 'Melon-headed whale', 'Northern right whale dolphin', 'Orca (killer whale)', 'Pacific white-sided dolphin', 'Pantropical spotted dolphin', "Peale's dolphin", 'Pygmy killer whale', "Risso's dolphin", 'Rough-toothed dolphin', 'Short-finned pilot whale', 'Southern right whale dolphin', 'Spinner dolphin', 'Striped dolphin', 'Tucuxi', 'White-beaked dolphin'] },
+  { group: 'toothed', name: 'Ocean dolphins', sci: 'Delphinidae', art: 'orca-male', mark: 'Cone-shaped teeth, usually a beak and a curved fin. The orca and the pilot whales belong here.', size: 'Orca, male about 23 ft (7.1 m)', species: ['Atlantic humpback dolphin', 'Atlantic spotted dolphin', 'Atlantic white-sided dolphin', 'Australian humpback dolphin', 'Australian snubfin dolphin', 'Chilean dolphin', 'Clymene dolphin', "Commerson's dolphin", 'Common bottlenose dolphin', 'Common dolphin', 'Dusky dolphin', 'False killer whale', "Fraser's dolphin", 'Guiana dolphin', "Heaviside's dolphin", "Hector's dolphin", 'Hourglass dolphin', 'Indian Ocean humpback dolphin', 'Indo-Pacific bottlenose dolphin', 'Indo-Pacific humpback dolphin', 'Irrawaddy dolphin', 'Long-finned pilot whale', 'Melon-headed whale', 'Northern right whale dolphin', 'Orca (killer whale)', 'Pacific white-sided dolphin', 'Pantropical spotted dolphin', "Peale's dolphin", 'Pygmy killer whale', "Risso's dolphin", 'Rough-toothed dolphin', 'Short-finned pilot whale', 'Southern right whale dolphin', 'Spinner dolphin', 'Striped dolphin', "Tamanend's bottlenose dolphin", 'Tucuxi', 'White-beaked dolphin'] },
 ];
 
 export default () => {
@@ -30,7 +31,8 @@ export default () => {
     return { ...f, box: s.box.join(' '), macro: s.macro, svg: (s.svg || '').replace(/(id="|url\(#)((?:ds|df|ws)-)/g, `$1fam-$2`) };
   });
   const total = (g) => families.filter((f) => !g || f.group === g).reduce((n, f) => n + f.species.length, 0);
-  const count = { all: total(), baleen: total('baleen'), toothed: total('toothed') };
-  if (count.all !== 93 || count.baleen !== 15) throw new Error(`whaleFamilies.js: ${count.all} species, ${count.baleen} baleen. The page says 93 and 15.`);
+  const size = (name) => families.find((f) => f.name === name).species.length, ocean = size('Ocean dolphins');
+  const count = { all: total(), baleen: total('baleen'), toothed: total('toothed'), ocean, porpoises: size('Porpoises') };
+  if (count.all !== 94 || count.baleen !== 15 || ocean !== 38) throw new Error(`whaleFamilies.js: ${count.all} species, ${count.baleen} baleen, ${ocean} ocean dolphins. The list has 94, 15 and 38.`);
   return { families, count, groups: [{ id: 'baleen', name: 'Baleen whales' }, { id: 'toothed', name: 'Toothed whales' }] };
 };

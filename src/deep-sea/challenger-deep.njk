@@ -19,7 +19,7 @@ permalink: /deep-sea/challenger-deep/
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/deep-sea/">Deep sea</a> › Challenger Deep</nav>
   <p class="eyebrow eyebrow--dark">The deepest place in the ocean</p>
   <h1>Challenger Deep: the deepest part of the ocean</h1>
-  <p class="lead">The Challenger Deep is about 35,876 feet (10,935 meters) deep, nearly 7 miles, with a margin of error of about 20 feet (6 meters) either way. We know from sound and from pressure sensors carried to the bottom, and at least 28 people have been there, the first two in 1960.</p>
+  <p class="lead">The Challenger Deep is about 35,876 feet (10,935 meters) deep, nearly 7 miles, with a margin of error of about 20 feet (6 meters) either way. We know from sound and from pressure sensors carried to the bottom, and at least 29 people have been there, the first two in 1960.</p>
   </header>
 
   <section class="descent" id="descent" aria-labelledby="descent-h">
@@ -88,12 +88,12 @@ permalink: /deep-sea/challenger-deep/
       {{ figPhoto("trieste-1960", photos["trieste-1960"]) }}
 
       <h2>Who has been to the bottom?</h2>
-      <p>After 1960 nobody went back for 52 years. Then one submersible, the <em>Limiting Factor</em>, made most of the dives on this list. Each dive here has its source beside it. A few may be missing, because not every crew has published a record.</p>
+      <p>After 1960 nobody went back for 52 years. Then one submersible, the <em>Limiting Factor</em>, made most of the dives on this list. Each dive here has its source beside it. For Aaron Newman, Jim Kitchen and Dylan Taylor, that is their own account or their company's. A few may be missing, because not every crew has published a record.</p>
       <table class="facts facts--stack dives">
         <thead><tr><th scope="col">Date</th><th scope="col">Who</th><th scope="col">Vessel and source</th></tr></thead>
         {% for y in cd.dives %}<tbody>
           <tr class="dives-year"><th colspan="3" scope="rowgroup">{{ y.year }}</th></tr>
-          {% for r in y.rows %}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td><td><em>{{ r[2] }}</em>. <a href="{{ cd.src[r[3]][1] }}">{{ cd.src[r[3]][0] }}</a>{% if r[4] %}; <a href="{{ cd.src[r[4]][1] }}">{{ cd.src[r[4]][0] }}</a>{% endif %}</td></tr>
+          {% for r in y.rows %}<tr><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td><td>{% if r[2] %}<em>{{ r[2] }}</em>{% else %}No submersible or pilot named{% endif %}. <a href="{{ cd.src[r[3]][1] }}">{{ cd.src[r[3]][0] }}</a>{% if r[4] %}; <a href="{{ cd.src[r[4]][1] }}">{{ cd.src[r[4]][0] }}</a>{% endif %}</td></tr>
           {% endfor %}</tbody>
         {% endfor %}
       </table>

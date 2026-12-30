@@ -1,6 +1,7 @@
 // Species, coasts and clues for "Was it a dolphin or a porpoise?" (src/_includes/tell.njk). Joined with the drawings in
 // tell.js. m is the length drawn, in meters: the longest usual length in "size". A clue left out is one no source gave:
-// the picker then never counts it against the animal. Each coast is one that a source linked on the card names.
+// the picker then says the animal can't be ruled out. Each coast is one that a source linked on the card names. The orca,
+// the pilot whales and the false killer whale get their coasts from tellShared.js, which the whale picker uses too.
 const N = (slug) => [`NOAA Fisheries, ${slug.replace(/-/g, ' ')}`.replace('rissos', "Risso's").replace('dalls', "Dall's"), `https://www.fisheries.noaa.gov/species/${slug}`];
 const S = {
   stell: ['Stellwagen Bank National Marine Sanctuary', 'https://stellwagen.noaa.gov/visit/whalewatching/what-species-will-i-see.html'],
@@ -25,6 +26,7 @@ const DOC = (slug) => ['New Zealand Department of Conservation', `https://www.do
 const D = { kind: 'Dolphin' }, P = { kind: 'Porpoise', tone: 'b' };
 
 export default {
+  coastMap: { 'ca-arc': null },
   title: 'Which one did you see?',
   foot: 'Each animal is drawn at the longest usual length given. "Offshore" means you are unlikely to see it from the beach. If the animal is on the beach, do not push it back: use <a href="/conservation/stranded-whale-or-dolphin/">what to do for a stranded whale or dolphin</a>. Nothing you pick here is sent or stored.',
   clues: [
@@ -87,13 +89,9 @@ export default {
       places: 'au-n', notes: { 'au-n': 'Close to shore, from Shark Bay round to the New South Wales border.' }, src: [['Western Australia, humpback dolphin', 'https://marinewaters.fish.wa.gov.au/resource/australian-humpack-dolphin/'], S.trop] },
     { id: 'australian-snubfin-dolphin', name: 'Australian snubfin dolphin', sci: 'Orcaella heinsohni', ...D, m: 2.3, size: '6.9 to 7.5 ft (2.1 to 2.3 m)', look: 'A round head, no beak and a tiny fin. Easy to miss.', clues: { fin: 'tri hook', size: 'mid', surf: 'roll', group: 'few some', face: 'blunt' },
       places: 'au-n', notes: { 'au-n': 'River mouths and shallow coast, from Roebuck Bay to the Fitzroy River in Queensland.' }, src: [['University of Michigan Museum of Zoology', 'https://animaldiversity.org/accounts/Orcaella_heinsohni/'], S.trop] },
-    { id: 'orca', art: 'orca-male', name: 'Orca', aka: 'Killer whale. The largest dolphin', url: '/marine-mammals/orca/', sci: 'Orcinus orca', ...D, m: 7.1, size: 'Female about 21 ft (6.3 m), male about 23 ft (7.1 m)', look: 'Black, with a white patch behind the eye. The male\'s fin stands straight up. The female\'s is shorter and curved.', clues: { fin: 'tall hook', size: 'long', surf: 'roll leap', group: 'few some', face: 'blunt' },
-      places: 'us-ca us-nw us-ak ca-atl ca-bc scotland ni ireland au-s nz', notes: { 'us-nw': 'Lime Kiln Point in Washington, and Depoe Bay and Newport in Oregon in mid-April.', 'ca-atl': 'Strait of Belle Isle, summer and fall.', scotland: 'Shetland and Orkney above all.', ni: 'Not often.', 'au-s': 'Mostly offshore, and near seal colonies.', nz: 'Many parts of the coast. About 150 to 200 live here.' }, src: [N('killer-whale'), S.west, S.or, S.nl, S.bc, WT('orca'), S.heb, S.ni, IW('killer-whale'), S.nsw, ['New Zealand Department of Conservation (2019)', 'https://www.doc.govt.nz/globalassets/documents/conservation/native-animals/marine-mammals/marine-mammals-count.pdf']] },
-    { id: 'false-killer-whale', name: 'False killer whale', sci: 'Pseudorca crassidens', ...D, m: 6.1, size: 'Female up to 16 ft (4.9 m), male up to 20 ft (6.1 m)', look: 'Long, slim and dark all over.', clues: { fin: 'hook', size: 'long', surf: 'roll leap', face: 'blunt' },
-      places: 'us-hi au-n au-s', notes: { 'us-hi': 'One group rarely goes more than 45 miles (70 km) out.', 'au-n': 'Offshore.', 'au-s': 'Offshore.' }, src: [N('false-killer-whale'), S.hi, S.nsw] },
-    { id: 'long-finned-pilot-whale', name: 'Long-finned pilot whale', sci: 'Globicephala melas', ...D, m: 5.7, size: 'Male about 19 ft (5.7 m)', look: 'Black, with a bulb of a head and a broad, low fin set well forward. Often lies still at the surface in a line.', clues: { fin: 'round', size: 'long', surf: 'roll', group: 'some many', face: 'blunt' },
-      places: 'us-ne ca-atl scotland ireland au-s nz', notes: { 'us-ne': 'Offshore, nearer land in summer and autumn.', 'ca-atl': 'Common off Newfoundland in summer.', scotland: 'Offshore.', ireland: 'Offshore. Rare inshore.', 'au-s': 'Offshore.', nz: 'Offshore, though large groups strand here.' }, src: [N('long-finned-pilot-whale'), ['Newfoundland and Labrador government', 'https://www.gov.nl.ca/eccc/files/env-assessment-projects-y2010-1407-marine-mammals-seaturtles-mammals-sea-birds.pdf'], S.scot, IW('long-finned-pilot-whale'), S.nsw, DOC('pilot-whales')] },
-    { id: 'short-finned-pilot-whale', name: 'Short-finned pilot whale', sci: 'Globicephala macrorhynchus', ...D, m: 7.3, size: '12 to 24 ft (3.7 to 7.3 m)', look: 'Almost impossible to tell from the long-finned pilot whale at sea.', clues: { fin: 'round', size: 'long', surf: 'roll', group: 'some many', face: 'blunt' },
-      places: 'us-se us-hi au-n', notes: { 'us-se': 'Offshore.', 'us-hi': 'Offshore, and the toothed whale seen most on surveys.', 'au-n': 'Offshore.' }, src: [N('short-finned-pilot-whale'), S.hi, S.nsw, DOC('pilot-whales')] },
+    { id: 'orca', art: 'orca-male', name: 'Orca', aka: 'Killer whale. The largest dolphin', url: '/marine-mammals/orca/', sci: 'Orcinus orca', ...D, m: 7.1, size: 'Female about 21 ft (6.3 m), male about 23 ft (7.1 m)', look: 'Black, with a white patch behind the eye. The male\'s fin stands straight up. The female\'s is shorter and curved.', clues: { fin: 'tall hook', size: 'long', surf: 'roll leap', group: 'few some', face: 'blunt' } },
+    { id: 'false-killer-whale', name: 'False killer whale', sci: 'Pseudorca crassidens', ...D, m: 6.1, size: 'Female up to 16 ft (4.9 m), male up to 20 ft (6.1 m)', look: 'Long, slim and dark all over.', clues: { fin: 'hook', size: 'long', surf: 'roll leap', face: 'blunt' } },
+    { id: 'long-finned-pilot-whale', name: 'Long-finned pilot whale', sci: 'Globicephala melas', ...D, m: 5.7, size: 'Male about 19 ft (5.7 m)', look: 'Black, with a bulb of a head and a broad, low fin set well forward. Often lies still at the surface in a line.', clues: { fin: 'round', size: 'long', surf: 'roll', group: 'some many', face: 'blunt' } },
+    { id: 'short-finned-pilot-whale', name: 'Short-finned pilot whale', sci: 'Globicephala macrorhynchus', ...D, m: 7.3, size: '12 to 24 ft (3.7 to 7.3 m)', look: 'Almost impossible to tell from the long-finned pilot whale at sea.', clues: { fin: 'round', size: 'long', surf: 'roll', group: 'some many', face: 'blunt' } },
   ],
 };

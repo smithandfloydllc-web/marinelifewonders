@@ -1,7 +1,8 @@
 // Species, coasts and clues for "Which whale did I see?" (src/_includes/tell.njk). Joined with the drawings in tell.js.
 // m is the length drawn, in meters: the length in "size", or the adult male where two are given. A clue left out is one
-// no source gave: the picker then never counts it against the animal. "tail: high slip" means the sources disagree, or
-// that it does both. Each coast is one that a source linked on the card names.
+// no source gave: the picker then says the animal can't be ruled out. "tail: high slip" means the sources disagree, or
+// that it does both. Each coast is one that a source linked on the card names. The orca, the pilot
+// whales and the false killer whale get their coasts from tellShared.js, which the dolphin picker uses too.
 const N = (slug) => [`NOAA Fisheries, ${slug.replace(/-/g, ' ').replace('brydes', "Bryde's").replace('rices', "Rice's").replace('cuviers', "Cuvier's").replace('bairds', "Baird's").replace('north atlantic', 'North Atlantic').replace('north pacific', 'North Pacific')}`, `https://www.fisheries.noaa.gov/species/${slug}`];
 const IW = (slug) => [`Irish Whale and Dolphin Group, ${slug.replace(/-/g, ' ').replace('cuviers', "Cuvier's")}`, `https://iwdg.ie/${slug}/`];
 const S = {
@@ -20,18 +21,17 @@ const S = {
   wales: ['Natural Resources Wales atlas (2023)', 'https://cdn.cyfoethnaturiol.cymru/ytclzl3g/welsh-cetacean-and-seabird-atlas-2023-accessible.pdf'],
   pem: ['Pembrokeshire Coast National Park', 'https://www.pembrokeshirecoast.wales/about-the-national-park/wildlife/seasonal-wildlife/ocean-visitors/'],
   ni: ['Ulster Wildlife', 'https://www.ulsterwildlife.org/sites/default/files/2019-08/111085%20Ulster%20Wildlife%20-%20Ocean%20Giants.pdf'],
-  ie: ['Irish Cetacean Checklist (2026)', 'https://biodiversityireland.ie/app/uploads/2026/04/Irish-Cetacean-Checklist-2026.pdf'],
   qld: ['Queensland Government', 'https://www.qld.gov.au/environment/plants-animals/animals/discovering-wildlife/watching-wildlife/watching-marine-mammals/marine-mammals-you-might-see'],
   nsw: ['New South Wales National Parks', 'https://www.nationalparks.nsw.gov.au/wild-about-whales/whale-species'],
   nswr: ['New South Wales government review (2001)', 'https://www2.environment.nsw.gov.au/sites/default/files/2024-09/review-of-the-conservation-status-of-marine-mammal-species.pdf'],
   tas: ['Tasmanian Government whale guide', 'https://nre.tas.gov.au/Documents/Whale%20ID%20A4%20FINAL.pdf'],
   nz: ['New Zealand Department of Conservation', 'https://www.doc.govt.nz/globalassets/documents/conservation/native-animals/marine-mammals/marine-mammals-count.pdf'],
-  nzc: ['New Zealand Department of Conservation, whale cards', 'https://www.doc.govt.nz/globalassets/documents/conservation/native-animals/marine-mammals/whale-id-flip-cards-web.pdf'],
 };
 const DOC = (slug) => [`New Zealand Department of Conservation, ${slug.replace(/-/g, ' ')}`, `https://www.doc.govt.nz/nature/native-animals/marine-mammals/whales/${slug}/`];
 const B = { kind: 'Baleen whale', tone: 'b' }, T = { kind: 'Toothed whale' };
 
 export default {
+  coastMap: { 'us-ca': 'us-w', 'us-nw': 'us-w', 'au-n': 'au', 'au-s': 'au' },
   title: 'Which whale did I see?',
   foot: 'Each whale is drawn at the length given, or the male\'s where there are two. A whale is listed on a coast if a source records it there. That does not make it common. For smaller animals, use <a href="/compare/dolphin-vs-porpoise/">dolphin vs porpoise</a>. If it is on the beach, see <a href="/conservation/stranded-whale-or-dolphin/">what to do for a stranded whale</a>. Nothing you pick here is sent or stored.',
   live: ['kind has been recorded on this coast', 'kinds have been recorded on this coast'],
@@ -87,14 +87,10 @@ export default {
       places: 'us-w us-ak ca-bc', src: [N('bairds-beaked-whale'), S.pac, S.bc] },
     { id: 'northern-bottlenose-whale', name: 'Northern bottlenose whale', sci: 'Hyperoodon ampullatus', ...T, m: 11.2, size: 'Up to 36.7 ft (11.2 m)', look: 'Brown, with a bulging forehead and a short beak. A small blow every 30 to 40 seconds.', clues: { blow: 'bushy', back: 'farfin', tail: 'slip' },
       places: 'us-ne ca-atl scotland ireland', notes: { 'ca-atl': 'The Gully, off Nova Scotia.', scotland: 'Sometimes close inshore, July to October.', ireland: 'Offshore.' }, src: [N('northern-bottlenose-whale'), S.atl, ['Fisheries and Oceans Canada', 'https://www.dfo-mpo.gc.ca/videos/identify-northern-bottlenose-whales-identifier-baleine-bec-eng.html'], S.heb, IW('northern-bottlenose-whale')] },
-    { id: 'orca', name: 'Orca', art: 'orca-male', sci: 'Orcinus orca', aka: 'Killer whale', url: '/marine-mammals/orca/', ...T, m: 7.1, size: 'Male about 23 ft (7.1 m), female about 21 ft (6.3 m)', look: 'Black and white, with a white patch behind the eye. The male\'s fin stands up to 6 ft (1.8 m) tall.', clues: { blow: 'bushy', back: 'midfin', tail: 'high slip' },
-      places: 'us-ne us-se us-w us-ak us-hi ca-atl ca-bc ca-arc scotland ni ireland au nz', notes: { 'us-hi': 'Seen very few times.', 'ca-atl': 'Uncommon.', scotland: 'Shetland and Orkney above all.', ni: 'Not often.', nz: 'About 150 to 200 live here.' }, src: [N('killer-whale'), S.pac, S.atl, S.hi, S.ns, S.bc, ['Parks Canada', 'https://parks.canada.ca/lhn-nhs/bc/fortroddhill/nature/erds-srkw/epaulards-whales'], S.nun, S.heb, S.ni, S.ie, S.qld, S.nz] },
-    { id: 'long-finned-pilot-whale', name: 'Long-finned pilot whale', sci: 'Globicephala melas', ...T, m: 5.7, size: 'Male about 19 ft (5.7 m)', look: 'Black, with a round head and a low, broad fin set well forward. Groups lie still at the surface.', clues: { blow: 'bushy', back: 'midfin', tail: 'slip high' },
-      places: 'us-ne us-se ca-atl wales scotland ireland au nz', notes: { 'ca-atl': 'Summer.', wales: 'Rare.', scotland: 'Deep water.', ireland: 'Offshore.' }, src: [N('long-finned-pilot-whale'), DOC('pilot-whales'), S.atl, S.nl, S.ns, S.pem, S.wales, ['Joint Nature Conservation Committee atlas (2003)', 'https://data.jncc.gov.uk/data/a5a51895-50a1-4cd8-8f9d-8e2512345adf/atlas-cetacean-distribution-web.pdf'], IW('long-finned-pilot-whale'), S.tas, S.nzc] },
-    { id: 'short-finned-pilot-whale', name: 'Short-finned pilot whale', sci: 'Globicephala macrorhynchus', ...T, m: 7.3, size: '12 to 24 ft (3.7 to 7.3 m)', look: 'Almost impossible to tell from the long-finned pilot whale at sea.', clues: { back: 'midfin', tail: 'slip' },
-      places: 'us-ne us-se us-w us-ak us-hi ca-bc', notes: { 'us-hi': 'Offshore, and the toothed whale seen most on surveys.' }, src: [N('short-finned-pilot-whale'), S.atl, S.hi, S.bc] },
-    { id: 'false-killer-whale', name: 'False killer whale', sci: 'Pseudorca crassidens', ...T, m: 6.1, size: 'Female up to 16 ft (4.9 m), male up to 20 ft (6.1 m)', look: 'Long, slim and dark all over, with a small pointed fin. Rides bow waves.', clues: { back: 'midfin' },
-      places: 'us-se us-w us-ak us-hi au nz', notes: { 'us-hi': 'One group rarely goes more than 45 miles (70 km) out.' }, src: [N('false-killer-whale'), S.atl, S.hi, S.nswr, S.nzc] },
+    { id: 'orca', name: 'Orca', art: 'orca-male', sci: 'Orcinus orca', aka: 'Killer whale', url: '/marine-mammals/orca/', ...T, m: 7.1, size: 'Male about 23 ft (7.1 m), female about 21 ft (6.3 m)', look: 'Black and white, with a white patch behind the eye. The male\'s fin stands up to 6 ft (1.8 m) tall.', clues: { blow: 'bushy', back: 'midfin', tail: 'high slip' } },
+    { id: 'long-finned-pilot-whale', name: 'Long-finned pilot whale', sci: 'Globicephala melas', ...T, m: 5.7, size: 'Male about 19 ft (5.7 m)', look: 'Black, with a round head and a low, broad fin set well forward. Groups lie still at the surface.', clues: { blow: 'bushy', back: 'midfin', tail: 'slip high' } },
+    { id: 'short-finned-pilot-whale', name: 'Short-finned pilot whale', sci: 'Globicephala macrorhynchus', ...T, m: 7.3, size: '12 to 24 ft (3.7 to 7.3 m)', look: 'Almost impossible to tell from the long-finned pilot whale at sea.', clues: { back: 'midfin', tail: 'slip' } },
+    { id: 'false-killer-whale', name: 'False killer whale', sci: 'Pseudorca crassidens', ...T, m: 6.1, size: 'Female up to 16 ft (4.9 m), male up to 20 ft (6.1 m)', look: 'Long, slim and dark all over, with a small pointed fin. Rides bow waves.', clues: { back: 'midfin' } },
     { id: 'beluga-whale', name: 'Beluga whale', sci: 'Delphinapterus leucas', url: '/marine-mammals/beluga-whale/', ...T, m: 4.9, size: 'Up to 16 ft (4.9 m)', look: 'Adults are white, and the young are gray. A white back breaks the surface with a small spray.', clues: { blow: 'faint', back: 'white' },
       places: 'us-ak ca-atl ca-arc', notes: { 'us-ak': 'Turnagain Arm, mid-July to August.', 'ca-atl': 'The St. Lawrence, all year.', 'ca-arc': 'Coasts, in summer.' }, src: [N('beluga-whale'), ['Alaska Department of Fish and Game', 'https://www.adfg.alaska.gov/index.cfm?adfg=viewing.marinemammals&species=belugawhale'], S.atl, S.nun] },
     { id: 'narwhal', name: 'Narwhal', sci: 'Monodon monoceros', ...T, m: 5.4, size: 'Up to about 18 ft (5.4 m), not counting the tusk', look: 'Mottled gray. Most males carry a tusk of up to 9.8 ft (3 m).', clues: { back: 'smooth' },
