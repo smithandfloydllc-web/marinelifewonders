@@ -10,6 +10,9 @@
 const MOVED = {
   '/tools/which-whale-quiz/': '/marine-mammals/types-of-whales/#quiz',
   '/compare/marine-life-vs-marine-biology/': '/marine-biology/#marine-life',
+  '/books/marine-biodiversity/': '/books/#marine-biodiversity',
+  '/books/aquatic-life/': '/books/#aquatic-life',
+  '/books/amazing-sea-animals/': '/books/#amazing-sea-animals',
 };
 
 export default {
